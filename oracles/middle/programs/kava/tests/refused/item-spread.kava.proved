@@ -1,2 +1,2 @@
 kava-proved 1
-refused	found	3	18	`...rows` copies `rows`'s items into another value, which would share them: hand `rows` over whole, or take each item out (`rows.take(...)`)
+refused	found	2	18	`...rows` copies `rows`'s items into another value, which would share them: hand `rows` over whole, or take each item out (`rows.take(...)`)

@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	10	3	type: `B.get` is `get(): number`, and the method it overrides is `get(): i32`: a subclass's member keeps its parent's types
+refused	typing	9	3	type: `B.get` is `get(): number`, and the method it overrides is `get(): i32`: a subclass's member keeps its parent's types

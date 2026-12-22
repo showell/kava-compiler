@@ -1,20 +1,20 @@
 kava-reader 1
 file	"map-no-type.kava"
 strip_edits	1
-strip_edits	0	{start=315, end=333, text=""}
+strip_edits	0	{start=80, end=98, text=""}
 checked_edits	3
-checked_edits	0	{start=315, end=333, text=""}
-checked_edits	1	{start=361, end=367, text="{ const result ="}
-checked_edits	2	{start=370, end=370, text=" if (!((result instanceof Map && Array.from(result).every(([$kava_key_1, $kava_value_1]) => typeof $kava_key_1 === \"string\" && $kava_is_i32($kava_value_1))))) $kava_fail(\"kava: type result: Map<string, i32> failed (map-no-type.kava, line 3)\"); return result; }"}
+checked_edits	0	{start=80, end=98, text=""}
+checked_edits	1	{start=126, end=132, text="{ const result ="}
+checked_edits	2	{start=135, end=135, text=" if (!((result instanceof Map && Array.from(result).every(([$kava_key_1, $kava_value_1]) => typeof $kava_key_1 === \"string\" && $kava_is_i32($kava_value_1))))) $kava_fail(\"kava: type result: Map<string, i32> failed (map-no-type.kava, line 2)\"); return result; }"}
 body_wraps	0
 uses	7
-uses	0	{name="made", index=1, line=3, column=10, role=Bound, code=Ordinary}
-uses	1	{name="m", index=13, line=4, column=9, role=Bound, code=Ordinary}
-uses	2	{name="Map", index=16, line=4, column=17, role=Read, code=Ordinary}
-uses	3	{name="m", index=21, line=5, column=10, role=Read, code=Ordinary}
-uses	4	{name="print_line", index=24, line=7, column=1, role=Read, code=Ordinary}
-uses	5	{name="made", index=27, line=7, column=15, role=Read, code=Ordinary}
-uses	6	{name="size", index=31, line=7, column=22, role=Field, code=Ordinary}
+uses	0	{name="made", index=1, line=2, column=10, role=Bound, code=Ordinary}
+uses	1	{name="m", index=13, line=3, column=9, role=Bound, code=Ordinary}
+uses	2	{name="Map", index=16, line=3, column=17, role=Read, code=Ordinary}
+uses	3	{name="m", index=21, line=4, column=10, role=Read, code=Ordinary}
+uses	4	{name="print_line", index=24, line=6, column=1, role=Read, code=Ordinary}
+uses	5	{name="made", index=27, line=6, column=15, role=Read, code=Ordinary}
+uses	6	{name="size", index=31, line=6, column=22, role=Field, code=Ordinary}
 constants	1
 constants	0	13
 ghost_names	0

@@ -1,30 +1,30 @@
 kava-reader 1
 file	"type-infinity-number.kava"
 strip_edits	3
-strip_edits	0	{start=309, end=317, text=""}
-strip_edits	1	{start=318, end=326, text=""}
-strip_edits	2	{start=394, end=399, text=""}
+strip_edits	0	{start=143, end=151, text=""}
+strip_edits	1	{start=152, end=160, text=""}
+strip_edits	2	{start=228, end=233, text=""}
 checked_edits	6
-checked_edits	0	{start=309, end=317, text=""}
-checked_edits	1	{start=318, end=326, text=""}
-checked_edits	2	{start=331, end=337, text="{ const result ="}
-checked_edits	3	{start=340, end=340, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (type-infinity-number.kava, line 4)\"); return result; }"}
-checked_edits	4	{start=394, end=399, text=""}
-checked_edits	5	{start=411, end=411, text=" if (!($kava_is_i32(n))) $kava_fail(\"kava: type n: i32 failed (type-infinity-number.kava, line 8)\");"}
+checked_edits	0	{start=143, end=151, text=""}
+checked_edits	1	{start=152, end=160, text=""}
+checked_edits	2	{start=165, end=171, text="{ const result ="}
+checked_edits	3	{start=174, end=174, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (type-infinity-number.kava, line 3)\"); return result; }"}
+checked_edits	4	{start=228, end=233, text=""}
+checked_edits	5	{start=245, end=245, text=" if (!($kava_is_i32(n))) $kava_fail(\"kava: type n: i32 failed (type-infinity-number.kava, line 7)\");"}
 body_wraps	0
 uses	12
-uses	0	{name="low", index=1, line=4, column=10, role=Bound, code=Ordinary}
-uses	1	{name="x", index=3, line=4, column=14, role=Bound, code=Ordinary}
-uses	2	{name="x", index=11, line=5, column=10, role=Read, code=Ordinary}
-uses	3	{name="print_line", index=14, line=7, column=1, role=Read, code=Ordinary}
-uses	4	{name="low", index=17, line=7, column=15, role=Read, code=Ordinary}
-uses	5	{name="Infinity", index=19, line=7, column=19, role=Read, code=Ordinary}
-uses	6	{name="low", index=22, line=7, column=32, role=Read, code=Ordinary}
-uses	7	{name="NaN", index=24, line=7, column=36, role=Read, code=Ordinary}
-uses	8	{name="n", index=30, line=8, column=7, role=Bound, code=Ordinary}
-uses	9	{name="Infinity", index=34, line=8, column=16, role=Read, code=Ordinary}
-uses	10	{name="print_line", index=36, line=9, column=1, role=Read, code=Ordinary}
-uses	11	{name="n", index=39, line=9, column=15, role=Read, code=Ordinary}
+uses	0	{name="low", index=1, line=3, column=10, role=Bound, code=Ordinary}
+uses	1	{name="x", index=3, line=3, column=14, role=Bound, code=Ordinary}
+uses	2	{name="x", index=11, line=4, column=10, role=Read, code=Ordinary}
+uses	3	{name="print_line", index=14, line=6, column=1, role=Read, code=Ordinary}
+uses	4	{name="low", index=17, line=6, column=15, role=Read, code=Ordinary}
+uses	5	{name="Infinity", index=19, line=6, column=19, role=Read, code=Ordinary}
+uses	6	{name="low", index=22, line=6, column=32, role=Read, code=Ordinary}
+uses	7	{name="NaN", index=24, line=6, column=36, role=Read, code=Ordinary}
+uses	8	{name="n", index=30, line=7, column=7, role=Bound, code=Ordinary}
+uses	9	{name="Infinity", index=34, line=7, column=16, role=Read, code=Ordinary}
+uses	10	{name="print_line", index=36, line=8, column=1, role=Read, code=Ordinary}
+uses	11	{name="n", index=39, line=8, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	30
 ghost_names	0
@@ -42,7 +42,7 @@ functions	0	{name="low", first=10, past=13}
 bodies_typed	1
 bodies_typed	0	{first=10, past=13, typed=true}
 edge_guards	1
-edge_guards	0	{name="low", guards=[{position=0, test="typeof $kava_a[0] === \"number\"", what="type x: number", line=4}]}
+edge_guards	0	{name="low", guards=[{position=0, test="typeof $kava_a[0] === \"number\"", what="type x: number", line=3}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

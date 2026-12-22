@@ -13,8 +13,8 @@
 -- program's arguments (its first two lines' `// arguments:` or
 -- `// arguments-json:`, or its race's MANIFEST line), and prints node's run
 -- beside the .wasm-run and their first differing line. Reading the
--- difference is by hand: a program whose first line states how it ends
--- (`// trap: <text>` or `// stop: <text>`) ends where node goes on, and
+-- difference is by hand: a program that traps or stops ends where node
+-- goes on, and
 -- kava's meaning may differ from JavaScript's on purpose (docs/LANGUAGE.md
 -- 2.19). It fails nothing and leaves nothing behind.
 -- on demand: once, when a program is first written.

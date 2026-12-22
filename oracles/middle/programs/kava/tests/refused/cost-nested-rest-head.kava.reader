@@ -1,38 +1,38 @@
 kava-reader 1
 file	"cost-nested-rest-head.kava"
 strip_edits	5
-strip_edits	0	{start=246, end=255, text=""}
-strip_edits	1	{start=256, end=261, text=""}
-strip_edits	2	{start=261, end=286, text=""}
-strip_edits	3	{start=296, end=301, text=""}
-strip_edits	4	{start=358, end=413, text=""}
+strip_edits	0	{start=18, end=27, text=""}
+strip_edits	1	{start=28, end=33, text=""}
+strip_edits	2	{start=33, end=58, text=""}
+strip_edits	3	{start=68, end=73, text=""}
+strip_edits	4	{start=130, end=185, text=""}
 checked_edits	9
-checked_edits	0	{start=246, end=255, text=""}
-checked_edits	1	{start=256, end=261, text=""}
-checked_edits	2	{start=262, end=262, text="/* "}
-checked_edits	3	{start=286, end=286, text=" */"}
-checked_edits	4	{start=296, end=301, text=""}
-checked_edits	5	{start=306, end=306, text=" if (!($kava_is_i64(t))) $kava_fail(\"kava: type t: i64 failed (cost-nested-rest-head.kava, line 3)\");"}
-checked_edits	6	{start=346, end=352, text="{ const result ="}
-checked_edits	7	{start=355, end=355, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-nested-rest-head.kava, line 2)\"); return result; }"}
-checked_edits	8	{start=358, end=367, text="function $kava_size_main"}
+checked_edits	0	{start=18, end=27, text=""}
+checked_edits	1	{start=28, end=33, text=""}
+checked_edits	2	{start=34, end=34, text="/* "}
+checked_edits	3	{start=58, end=58, text=" */"}
+checked_edits	4	{start=68, end=73, text=""}
+checked_edits	5	{start=78, end=78, text=" if (!($kava_is_i64(t))) $kava_fail(\"kava: type t: i64 failed (cost-nested-rest-head.kava, line 2)\");"}
+checked_edits	6	{start=118, end=124, text="{ const result ="}
+checked_edits	7	{start=127, end=127, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-nested-rest-head.kava, line 1)\"); return result; }"}
+checked_edits	8	{start=130, end=139, text="function $kava_size_main"}
 body_wraps	0
 uses	15
-uses	0	{name="main", index=1, line=2, column=10, role=Bound, code=Ordinary}
-uses	1	{name="grid", index=3, line=2, column=15, role=Bound, code=Ordinary}
-uses	2	{name="grid", index=16, line=2, column=47, role=Read, code=Clausal}
-uses	3	{name="length", index=18, line=2, column=52, role=Field, code=Clausal}
-uses	4	{name="t", index=22, line=3, column=7, role=Bound, code=Ordinary}
-uses	5	{name="rest", index=33, line=4, column=18, role=Bound, code=Ordinary}
-uses	6	{name="grid", index=36, line=4, column=27, role=Read, code=Ordinary}
-uses	7	{name="t", index=39, line=4, column=35, role=Updated, code=Ordinary}
-uses	8	{name="t", index=42, line=5, column=10, role=Read, code=Ordinary}
-uses	9	{name="n", index=48, line=7, column=11, role=Bound, code=Ordinary}
-uses	10	{name="range", index=53, line=8, column=11, role=Read, code=Ordinary}
-uses	11	{name="n", index=55, line=8, column=17, role=Read, code=Ordinary}
-uses	12	{name="map", index=58, line=8, column=20, role=Field, code=Ordinary}
-uses	13	{name="print_line", index=72, line=10, column=1, role=Read, code=Ordinary}
-uses	14	{name="main", index=75, line=10, column=15, role=Read, code=Ordinary}
+uses	0	{name="main", index=1, line=1, column=10, role=Bound, code=Ordinary}
+uses	1	{name="grid", index=3, line=1, column=15, role=Bound, code=Ordinary}
+uses	2	{name="grid", index=16, line=1, column=47, role=Read, code=Clausal}
+uses	3	{name="length", index=18, line=1, column=52, role=Field, code=Clausal}
+uses	4	{name="t", index=22, line=2, column=7, role=Bound, code=Ordinary}
+uses	5	{name="rest", index=33, line=3, column=18, role=Bound, code=Ordinary}
+uses	6	{name="grid", index=36, line=3, column=27, role=Read, code=Ordinary}
+uses	7	{name="t", index=39, line=3, column=35, role=Updated, code=Ordinary}
+uses	8	{name="t", index=42, line=4, column=10, role=Read, code=Ordinary}
+uses	9	{name="n", index=48, line=6, column=11, role=Bound, code=Ordinary}
+uses	10	{name="range", index=53, line=7, column=11, role=Read, code=Ordinary}
+uses	11	{name="n", index=55, line=7, column=17, role=Read, code=Ordinary}
+uses	12	{name="map", index=58, line=7, column=20, role=Field, code=Ordinary}
+uses	13	{name="print_line", index=72, line=9, column=1, role=Read, code=Ordinary}
+uses	14	{name="main", index=75, line=9, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	33
 ghost_names	0
@@ -44,11 +44,11 @@ bodies	0	{first=21, past=44}
 bodies	1	{first=63, past=68}
 bodies	2	{first=51, past=71}
 loop_bodies	1
-loop_bodies	0	{line=4, first=38, past=41}
+loop_bodies	0	{line=3, first=38, past=41}
 sites	1
 sites	0	{index=58, kind=Called("map")}
 cost_claims	1
-cost_claims	0	{name="main", claim={over=Over({class=Linear, size={text="grid.length", terms=[Plain({root="grid", measure=Length})]}}), token=13, line=2, column=35}, body=Framed({open=288, close=356}), kind=Function, parameters=[{name=Named("grid"), shape=Typed(Items(Items(i64)), "i64[][]"), hold=Shared, rest=false, line=2, index=3}], result_said=true, bound_to=""}
+cost_claims	0	{name="main", claim={over=Over({class=Linear, size={text="grid.length", terms=[Plain({root="grid", measure=Length})]}}), token=13, line=1, column=35}, body=Framed({open=60, close=128}), kind=Function, parameters=[{name=Named("grid"), shape=Typed(Items(Items(i64)), "i64[][]"), hold=Shared, rest=false, line=1, index=3}], result_said=true, bound_to=""}
 loop_claims	0
 sizes	1
 sizes	0	"main"
@@ -59,7 +59,7 @@ bodies_typed	0	{first=21, past=44, typed=true}
 bodies_typed	1	{first=63, past=68, typed=false}
 bodies_typed	2	{first=51, past=71, typed=false}
 edge_guards	1
-edge_guards	0	{name="main", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => (Array.isArray($kava_item_1) && $kava_item_1.every(($kava_item_2) => $kava_is_i64($kava_item_2)))))", what="type grid: i64[][]", line=2}]}
+edge_guards	0	{name="main", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => (Array.isArray($kava_item_1) && $kava_item_1.every(($kava_item_2) => $kava_is_i64($kava_item_2)))))", what="type grid: i64[][]", line=1}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

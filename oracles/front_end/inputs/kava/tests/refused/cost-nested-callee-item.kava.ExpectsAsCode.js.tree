@@ -14,12 +14,12 @@ n	6	pattern	Leaf
 n	7	1	ToName
 a	8	1	t
 a	8	2	Local	0	1
-a	8	3	3	7
+a	8	3	2	7
 n	6	init	Initialized
 n	9	1	Number
 a	10	1	0000000000000000
 a	10	2	Integer
-a	6	at	3	7
+a	6	at	2	7
 n	3	statements	ForOf
 n	11	1	ForOfLoop
 a	12	binding	Const
@@ -27,12 +27,12 @@ n	12	pattern	Leaf
 n	13	1	ToName
 a	14	1	row
 a	14	2	Local	0	0
-a	14	3	4	14
+a	14	3	3	14
 a	12	names	row
 n	12	iterable	Name
 a	15	1	g
 a	15	2	Local	0	0
-a	15	3	4	21
+a	15	3	3	21
 n	12	body	BlockStatement
 n	16	1	Block
 n	17	statements	ForOf
@@ -42,34 +42,34 @@ n	19	pattern	Leaf
 n	20	1	ToName
 a	21	1	c
 a	21	2	Local	0	0
-a	21	3	5	16
+a	21	3	4	16
 a	19	names	c
 n	19	iterable	Name
 a	22	1	row
 a	22	2	Local	0	0
-a	22	3	5	21
+a	22	3	4	21
 n	19	body	Expression
 n	23	1	Update
 n	24	1	ToName
 a	25	1	t
 a	25	2	Local	2	1
-a	25	3	5	28
+a	25	3	4	28
 a	24	2	Increment
-a	24	3	5	26
+a	24	3	4	26
 a	19	capture	CapturesNothing
-a	19	at	5	16
+a	19	at	4	16
 n	17	scoping	Unscoped
 a	17	capture	CapturesNothing
 a	12	capture	CapturesNothing
-a	12	at	4	14
+a	12	at	3	14
 n	3	statements	Return
 n	27	1	Name
 a	28	1	t
 a	28	2	Local	0	1
-a	28	3	7	10
+a	28	3	6	10
 a	3	capture	CapturesNothing
 a	3	form	Ordinary
-a	3	at	2	1
+a	3	at	1	1
 a	2	2	Local	0	0
 n	1	statements	FunctionDeclaration
 n	29	1	FunctionDefinition
@@ -82,23 +82,23 @@ n	32	1	Call
 n	33	1	Name
 a	34	1	walk
 a	34	2	Local	1	0
-a	34	3	10	10
+a	34	3	9	10
 n	33	2	Single
 n	35	1	Name
 a	36	1	grid
 a	36	2	Local	0	0
-a	36	3	10	15
-a	33	3	10	14
+a	36	3	9	15
+a	33	3	9	14
 a	30	capture	CapturesNothing
 a	30	form	Ordinary
-a	30	at	9	1
+a	30	at	8	1
 a	29	2	Local	0	1
 n	1	statements	Expression
 n	37	1	Call
 n	38	1	Name
 a	39	1	print_line
 a	39	2	Global	19
-a	39	3	15	1
+a	39	3	14	1
 n	38	2	Single
 n	40	1	Template
 a	41	1	
@@ -107,7 +107,7 @@ n	41	2	Call
 n	42	1	Name
 a	43	1	main
 a	43	2	Local	0	1
-a	43	3	15	15
+a	43	3	14	15
 n	42	2	Single
 n	44	1	ArrayLit
 n	45	1	Single
@@ -120,18 +120,18 @@ n	47	1	Single
 n	50	1	Number
 a	51	1	4000000000000000
 a	51	2	Integer
-a	47	2	15	21
+a	47	2	14	21
 n	45	1	Single
 n	52	1	ArrayLit
 n	53	1	Single
 n	54	1	Number
 a	55	1	4008000000000000
 a	55	2	Integer
-a	53	2	15	29
-a	45	2	15	20
-a	42	3	15	19
-a	41	3	15	13
-a	38	3	15	11
+a	53	2	14	29
+a	45	2	14	20
+a	42	3	14	19
+a	41	3	14	13
+a	38	3	14	11
 n	1	scoping	Scoped
 a	56	1	walk
 a	56	1	main

@@ -1,21 +1,21 @@
 kava-reader 1
 file	"holes-b14_default_pattern_param.kava"
 strip_edits	1
-strip_edits	0	{start=195, end=202, text=""}
+strip_edits	0	{start=8, end=15, text=""}
 checked_edits	2
-checked_edits	0	{start=195, end=202, text=""}
-checked_edits	1	{start=208, end=208, text=" if (!((Array.isArray(XS) && XS.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type XS: i64[] failed (holes-b14_default_pattern_param.kava, line 2)\");"}
+checked_edits	0	{start=8, end=15, text=""}
+checked_edits	1	{start=21, end=21, text=" if (!((Array.isArray(XS) && XS.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type XS: i64[] failed (holes-b14_default_pattern_param.kava, line 1)\");"}
 body_wraps	0
 uses	9
-uses	0	{name="XS", index=1, line=2, column=7, role=Bound, code=Ordinary}
-uses	1	{name="u", index=11, line=3, column=10, role=Bound, code=Ordinary}
-uses	2	{name="a", index=14, line=3, column=13, role=Bound, code=Ordinary}
-uses	3	{name="XS", index=18, line=3, column=19, role=Read, code=Ordinary}
-uses	4	{name="a", index=22, line=4, column=3, role=Read, code=Ordinary}
-uses	5	{name="u", index=30, line=6, column=1, role=Read, code=Ordinary}
-uses	6	{name="print_line", index=34, line=7, column=1, role=Read, code=Ordinary}
-uses	7	{name="XS", index=37, line=7, column=15, role=Read, code=Ordinary}
-uses	8	{name="length", index=39, line=7, column=18, role=Field, code=Ordinary}
+uses	0	{name="XS", index=1, line=1, column=7, role=Bound, code=Ordinary}
+uses	1	{name="u", index=11, line=2, column=10, role=Bound, code=Ordinary}
+uses	2	{name="a", index=14, line=2, column=13, role=Bound, code=Ordinary}
+uses	3	{name="XS", index=18, line=2, column=19, role=Read, code=Ordinary}
+uses	4	{name="a", index=22, line=3, column=3, role=Read, code=Ordinary}
+uses	5	{name="u", index=30, line=5, column=1, role=Read, code=Ordinary}
+uses	6	{name="print_line", index=34, line=6, column=1, role=Read, code=Ordinary}
+uses	7	{name="XS", index=37, line=6, column=15, role=Read, code=Ordinary}
+uses	8	{name="length", index=39, line=6, column=18, role=Field, code=Ordinary}
 constants	1
 constants	0	1
 ghost_names	0

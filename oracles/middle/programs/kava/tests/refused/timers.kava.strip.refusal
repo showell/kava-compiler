@@ -1,1 +1,1 @@
-kava: type: `clearInterval`: timers run only in the playground, not in typed Kava: run the work in order (a loop) instead (line 13, column 35)
+kava: type: `clearInterval`: timers run only in the playground, not in typed Kava: run the work in order (a loop) instead (line 12, column 35)

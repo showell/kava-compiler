@@ -100,6 +100,40 @@ and where that fact lives. A fix that would add a copy of the fact goes to
 Steve as a question, not into a commit (Steve 12-21, after q325's review
 patched four symptoms where they showed: q327 to q330).
 
+**The review brief.** One review agent, read-only, kept for a run of
+commits (a lane): the first brief starts it, each later one is sent to it.
+Gates and commits stay with the session. Each brief fills these slots:
+
+1. **Simplicity first** (Steve 12-22: "The review agent needs to evaluate
+   changes for simplicity"). The reviewer answers before anything else:
+   - Does each fact the commit touches live in one place afterwards? Name
+     any fact that now has two homes: code and a comment, code and a doc,
+     two lists, a check comparing two copies.
+   - What did the commit delete? A commit that adds code, docs or tests
+     without removing any is suspect until the brief says why nothing could
+     go ("We can't have constant drift. We can't keep repeating the same
+     mistakes.").
+   - Is there a simpler shape that meets the same obligation? A type in
+     place of a list a caller must remember; a match with no fallback arm in
+     place of an "anything else" case.
+2. **The fact behind it:** the queue item and the fact that drove the
+   change (a bug, a measured cost, a stated rule). A part of the diff with
+   no fact behind it is a finding.
+3. **Read first:** the commit (`git show <hash>`), then the files and
+   functions to open, in order, and the scripts to reuse.
+4. **What should hold:** the invariants the change claims, each with where
+   it is enforced (a type, a gate, an oracle) or "taste".
+5. **Known unknowns:** written before the code, revised after it with the
+   surprises.
+6. **Repeated mistakes to look for:** a comment or doc restating code; a
+   stale comment left by a codemod; a rename or delete by substring; a
+   change made for symmetry; a special case beside a list instead of in it;
+   docs describing mechanism (LANGUAGE.md holds rules, never mechanism).
+7. **Out of scope:** what not to report, and why.
+8. **How to report:** most severe first; each finding as the symptom, the
+   fact that was wrong, and where that fact lives; a fix that would add a
+   copy is a question for Steve.
+
 ## Day to day
 
 From a kava-compiler checkout, all through Shale:

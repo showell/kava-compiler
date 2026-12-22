@@ -16,12 +16,12 @@ n	6	pattern	Leaf
 n	7	1	ToName
 a	8	1	s
 a	8	2	Local	0	2
-a	8	3	5	7
+a	8	3	4	7
 n	6	init	Initialized
 n	9	1	Number
 a	10	1	0000000000000000
 a	10	2	Integer
-a	6	at	5	7
+a	6	at	4	7
 n	3	statements	For
 n	11	1	ForLoop
 a	12	names	i
@@ -32,66 +32,66 @@ n	14	pattern	Leaf
 n	15	1	ToName
 a	16	1	i
 a	16	2	Local	0	0
-a	16	3	6	12
+a	16	3	5	12
 n	14	init	Initialized
 n	17	1	Member
 n	18	1	Name
 a	19	1	k
 a	19	2	Local	1	1
-a	19	3	6	21
+a	19	3	5	21
 a	18	2	length
-a	18	3	6	22
-a	14	at	6	12
+a	18	3	5	22
+a	14	at	5	12
 n	12	test	Tested
 n	20	1	Binary
 a	21	1	Less
 n	21	2	Name
 a	22	1	i
 a	22	2	Local	0	0
-a	22	3	6	31
+a	22	3	5	31
 n	21	3	Member
 n	23	1	Name
 a	24	1	xs
 a	24	2	Local	1	0
-a	24	3	6	35
+a	24	3	5	35
 a	23	2	length
-a	23	3	6	37
-a	21	4	6	33
+a	23	3	5	37
+a	21	4	5	33
 n	12	update	Updated
 n	25	1	Update
 n	26	1	ToName
 a	27	1	i
 a	27	2	Local	0	0
-a	27	3	6	48
+a	27	3	5	48
 a	26	2	Increment
-a	26	3	6	46
+a	26	3	5	46
 n	12	body	Expression
 n	28	1	Assign
 n	29	1	ToName
 a	30	1	s
 a	30	2	Local	1	2
-a	30	3	6	51
+a	30	3	5	51
 a	29	2	Combine	Add
 n	29	3	Number
 a	31	1	3ff0000000000000
 a	31	2	Integer
-a	29	4	6	51
+a	29	4	5	51
 a	12	capture	CapturesNothing
 n	3	statements	Return
 n	32	1	Name
 a	33	1	s
 a	33	2	Local	0	2
-a	33	3	7	10
+a	33	3	6	10
 a	3	capture	CapturesNothing
 a	3	form	Ordinary
-a	3	at	4	1
+a	3	at	3	1
 a	2	2	Local	0	0
 n	1	statements	Expression
 n	34	1	Call
 n	35	1	Name
 a	36	1	print_line
 a	36	2	Global	19
-a	36	3	12	1
+a	36	3	11	1
 n	35	2	Single
 n	37	1	Template
 a	38	1	
@@ -100,7 +100,7 @@ n	38	2	Call
 n	39	1	Name
 a	40	1	f
 a	40	2	Local	0	0
-a	40	3	12	15
+a	40	3	11	15
 n	39	2	Single
 n	41	1	ArrayLit
 n	42	1	Single
@@ -115,17 +115,17 @@ n	42	1	Single
 n	47	1	Number
 a	48	1	4008000000000000
 a	48	2	Integer
-a	42	2	12	17
+a	42	2	11	17
 n	39	2	Single
 n	49	1	ArrayLit
 n	50	1	Single
 n	51	1	Number
 a	52	1	3ff0000000000000
 a	52	2	Integer
-a	50	2	12	28
-a	39	3	12	16
-a	38	3	12	13
-a	35	3	12	11
+a	50	2	11	28
+a	39	3	11	16
+a	38	3	11	13
+a	35	3	11	11
 n	1	scoping	Scoped
 a	53	1	f
 a	1	capture	Captures

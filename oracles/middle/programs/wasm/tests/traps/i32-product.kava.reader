@@ -1,47 +1,47 @@
 kava-reader 1
 file	"i32-product.kava"
 strip_edits	8
-strip_edits	0	{start=237, end=242, text=""}
-strip_edits	1	{start=245, end=250, text=""}
-strip_edits	2	{start=253, end=258, text=""}
-strip_edits	3	{start=259, end=264, text=""}
-strip_edits	4	{start=336, end=341, text=""}
-strip_edits	5	{start=344, end=349, text=""}
-strip_edits	6	{start=352, end=357, text=""}
-strip_edits	7	{start=358, end=363, text=""}
+strip_edits	0	{start=166, end=171, text=""}
+strip_edits	1	{start=174, end=179, text=""}
+strip_edits	2	{start=182, end=187, text=""}
+strip_edits	3	{start=188, end=193, text=""}
+strip_edits	4	{start=265, end=270, text=""}
+strip_edits	5	{start=273, end=278, text=""}
+strip_edits	6	{start=281, end=286, text=""}
+strip_edits	7	{start=287, end=292, text=""}
 checked_edits	12
-checked_edits	0	{start=237, end=242, text=""}
-checked_edits	1	{start=245, end=250, text=""}
-checked_edits	2	{start=253, end=258, text=""}
-checked_edits	3	{start=259, end=264, text=""}
-checked_edits	4	{start=267, end=273, text="{ const result ="}
-checked_edits	5	{start=284, end=284, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (i32-product.kava, line 4)\"); return result; }"}
-checked_edits	6	{start=336, end=341, text=""}
-checked_edits	7	{start=344, end=349, text=""}
-checked_edits	8	{start=352, end=357, text=""}
-checked_edits	9	{start=358, end=363, text=""}
-checked_edits	10	{start=366, end=372, text="{ const result ="}
-checked_edits	11	{start=383, end=383, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (i32-product.kava, line 6)\"); return result; }"}
+checked_edits	0	{start=166, end=171, text=""}
+checked_edits	1	{start=174, end=179, text=""}
+checked_edits	2	{start=182, end=187, text=""}
+checked_edits	3	{start=188, end=193, text=""}
+checked_edits	4	{start=196, end=202, text="{ const result ="}
+checked_edits	5	{start=213, end=213, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (i32-product.kava, line 3)\"); return result; }"}
+checked_edits	6	{start=265, end=270, text=""}
+checked_edits	7	{start=273, end=278, text=""}
+checked_edits	8	{start=281, end=286, text=""}
+checked_edits	9	{start=287, end=292, text=""}
+checked_edits	10	{start=295, end=301, text="{ const result ="}
+checked_edits	11	{start=312, end=312, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (i32-product.kava, line 5)\"); return result; }"}
 body_wraps	0
 uses	18
-uses	0	{name="f", index=1, line=4, column=10, role=Bound, code=Ordinary}
-uses	1	{name="s", index=3, line=4, column=12, role=Bound, code=Ordinary}
-uses	2	{name="d", index=7, line=4, column=20, role=Bound, code=Ordinary}
-uses	3	{name="k", index=11, line=4, column=28, role=Bound, code=Ordinary}
-uses	4	{name="s", index=19, line=4, column=50, role=Read, code=Ordinary}
-uses	5	{name="d", index=21, line=4, column=54, role=Read, code=Ordinary}
-uses	6	{name="k", index=23, line=4, column=58, role=Read, code=Ordinary}
-uses	7	{name="print_line", index=26, line=5, column=1, role=Read, code=Ordinary}
-uses	8	{name="f", index=29, line=5, column=15, role=Read, code=Ordinary}
-uses	9	{name="g", index=41, line=6, column=10, role=Bound, code=Ordinary}
-uses	10	{name="s", index=43, line=6, column=12, role=Bound, code=Ordinary}
-uses	11	{name="d", index=47, line=6, column=20, role=Bound, code=Ordinary}
-uses	12	{name="k", index=51, line=6, column=28, role=Bound, code=Ordinary}
-uses	13	{name="s", index=59, line=6, column=50, role=Read, code=Ordinary}
-uses	14	{name="d", index=61, line=6, column=54, role=Read, code=Ordinary}
-uses	15	{name="k", index=63, line=6, column=58, role=Read, code=Ordinary}
-uses	16	{name="print_line", index=66, line=7, column=1, role=Read, code=Ordinary}
-uses	17	{name="g", index=69, line=7, column=15, role=Read, code=Ordinary}
+uses	0	{name="f", index=1, line=3, column=10, role=Bound, code=Ordinary}
+uses	1	{name="s", index=3, line=3, column=12, role=Bound, code=Ordinary}
+uses	2	{name="d", index=7, line=3, column=20, role=Bound, code=Ordinary}
+uses	3	{name="k", index=11, line=3, column=28, role=Bound, code=Ordinary}
+uses	4	{name="s", index=19, line=3, column=50, role=Read, code=Ordinary}
+uses	5	{name="d", index=21, line=3, column=54, role=Read, code=Ordinary}
+uses	6	{name="k", index=23, line=3, column=58, role=Read, code=Ordinary}
+uses	7	{name="print_line", index=26, line=4, column=1, role=Read, code=Ordinary}
+uses	8	{name="f", index=29, line=4, column=15, role=Read, code=Ordinary}
+uses	9	{name="g", index=41, line=5, column=10, role=Bound, code=Ordinary}
+uses	10	{name="s", index=43, line=5, column=12, role=Bound, code=Ordinary}
+uses	11	{name="d", index=47, line=5, column=20, role=Bound, code=Ordinary}
+uses	12	{name="k", index=51, line=5, column=28, role=Bound, code=Ordinary}
+uses	13	{name="s", index=59, line=5, column=50, role=Read, code=Ordinary}
+uses	14	{name="d", index=61, line=5, column=54, role=Read, code=Ordinary}
+uses	15	{name="k", index=63, line=5, column=58, role=Read, code=Ordinary}
+uses	16	{name="print_line", index=66, line=6, column=1, role=Read, code=Ordinary}
+uses	17	{name="g", index=69, line=6, column=15, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -61,8 +61,8 @@ bodies_typed	2
 bodies_typed	0	{first=18, past=25, typed=true}
 bodies_typed	1	{first=58, past=65, typed=true}
 edge_guards	2
-edge_guards	0	{name="f", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type s: i32", line=4}, {position=1, test="$kava_is_i32($kava_a[1])", what="type d: i32", line=4}, {position=2, test="$kava_is_i32($kava_a[2])", what="type k: i32", line=4}]}
-edge_guards	1	{name="g", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type s: i32", line=6}, {position=1, test="$kava_is_i32($kava_a[1])", what="type d: i32", line=6}, {position=2, test="$kava_is_i32($kava_a[2])", what="type k: i32", line=6}]}
+edge_guards	0	{name="f", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type s: i32", line=3}, {position=1, test="$kava_is_i32($kava_a[1])", what="type d: i32", line=3}, {position=2, test="$kava_is_i32($kava_a[2])", what="type k: i32", line=3}]}
+edge_guards	1	{name="g", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type s: i32", line=5}, {position=1, test="$kava_is_i32($kava_a[1])", what="type d: i32", line=5}, {position=2, test="$kava_is_i32($kava_a[2])", what="type k: i32", line=5}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	5	15	type: `b ** e` isn't an integer power: `**` takes two i32s or two i64s (an integer literal takes the other side's type); a power of numbers is `math_pow(x, y)` from kava/lib/math.kava, with no operator
+refused	typing	4	15	type: `b ** e` isn't an integer power: `**` takes two i32s or two i64s (an integer literal takes the other side's type); a power of numbers is `math_pow(x, y)` from kava/lib/math.kava, with no operator

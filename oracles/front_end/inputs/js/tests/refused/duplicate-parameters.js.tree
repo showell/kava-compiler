@@ -1,2 +1,2 @@
 kava-tree 1
-fault	2	15	unsupported: two parameters named `a`
+fault	1	15	unsupported: two parameters named `a`

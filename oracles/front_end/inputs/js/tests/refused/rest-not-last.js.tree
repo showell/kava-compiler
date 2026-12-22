@@ -1,2 +1,2 @@
 kava-tree 1
-fault	2	16	SyntaxError: Rest parameter must be last formal parameter
+fault	1	16	SyntaxError: Rest parameter must be last formal parameter

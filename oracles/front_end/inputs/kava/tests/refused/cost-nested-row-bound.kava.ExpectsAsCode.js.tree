@@ -14,12 +14,12 @@ n	6	pattern	Leaf
 n	7	1	ToName
 a	8	1	t
 a	8	2	Local	0	1
-a	8	3	3	7
+a	8	3	2	7
 n	6	init	Initialized
 n	9	1	Number
 a	10	1	0000000000000000
 a	10	2	Integer
-a	6	at	3	7
+a	6	at	2	7
 n	3	statements	ForOf
 n	11	1	ForOfLoop
 a	12	binding	Const
@@ -27,12 +27,12 @@ n	12	pattern	Leaf
 n	13	1	ToName
 a	14	1	row
 a	14	2	Local	0	0
-a	14	3	4	14
+a	14	3	3	14
 a	12	names	row
 n	12	iterable	Name
 a	15	1	grid
 a	15	2	Local	0	0
-a	15	3	4	21
+a	15	3	3	21
 n	12	body	BlockStatement
 n	16	1	Block
 n	17	statements	For
@@ -45,73 +45,73 @@ n	21	pattern	Leaf
 n	22	1	ToName
 a	23	1	j
 a	23	2	Local	0	0
-a	23	3	5	14
+a	23	3	4	14
 n	21	init	Initialized
 n	24	1	Number
 a	25	1	0000000000000000
 a	25	2	Integer
-a	21	at	5	14
+a	21	at	4	14
 n	19	test	Tested
 n	26	1	Binary
 a	27	1	Less
 n	27	2	Name
 a	28	1	j
 a	28	2	Local	0	0
-a	28	3	5	26
+a	28	3	4	26
 n	27	3	Member
 n	29	1	Name
 a	30	1	row
 a	30	2	Local	1	0
-a	30	3	5	30
+a	30	3	4	30
 a	29	2	length
-a	29	3	5	33
-a	27	4	5	28
+a	29	3	4	33
+a	27	4	4	28
 n	19	update	Updated
 n	31	1	Update
 n	32	1	ToName
 a	33	1	j
 a	33	2	Local	0	0
-a	33	3	5	44
+a	33	3	4	44
 a	32	2	Increment
-a	32	3	5	42
+a	32	3	4	42
 n	19	body	Expression
 n	34	1	Assign
 n	35	1	ToName
 a	36	1	t
 a	36	2	Local	2	1
-a	36	3	5	47
+a	36	3	4	47
 a	35	2	Combine	Add
 n	35	3	Index
 n	37	1	Name
 a	38	1	row
 a	38	2	Local	1	0
-a	38	3	5	52
+a	38	3	4	52
 n	37	2	Name
 a	39	1	j
 a	39	2	Local	0	0
-a	39	3	5	56
-a	37	3	5	55
-a	35	4	5	47
+a	39	3	4	56
+a	37	3	4	55
+a	35	4	4	47
 a	19	capture	CapturesNothing
 n	17	scoping	Unscoped
 a	17	capture	CapturesNothing
 a	12	capture	CapturesNothing
-a	12	at	4	14
+a	12	at	3	14
 n	3	statements	Return
 n	41	1	Name
 a	42	1	t
 a	42	2	Local	0	1
-a	42	3	7	10
+a	42	3	6	10
 a	3	capture	CapturesNothing
 a	3	form	Ordinary
-a	3	at	2	1
+a	3	at	1	1
 a	2	2	Local	0	0
 n	1	statements	Expression
 n	43	1	Call
 n	44	1	Name
 a	45	1	print_line
 a	45	2	Global	19
-a	45	3	12	1
+a	45	3	11	1
 n	44	2	Single
 n	46	1	Template
 a	47	1	
@@ -120,7 +120,7 @@ n	47	2	Call
 n	48	1	Name
 a	49	1	cells
 a	49	2	Local	0	0
-a	49	3	12	15
+a	49	3	11	15
 n	48	2	Single
 n	50	1	ArrayLit
 n	51	1	Single
@@ -133,18 +133,18 @@ n	53	1	Single
 n	56	1	Number
 a	57	1	4000000000000000
 a	57	2	Integer
-a	53	2	12	22
+a	53	2	11	22
 n	51	1	Single
 n	58	1	ArrayLit
 n	59	1	Single
 n	60	1	Number
 a	61	1	4008000000000000
 a	61	2	Integer
-a	59	2	12	30
-a	51	2	12	21
-a	48	3	12	20
-a	47	3	12	13
-a	44	3	12	11
+a	59	2	11	30
+a	51	2	11	21
+a	48	3	11	20
+a	47	3	11	13
+a	44	3	11	11
 n	1	scoping	Scoped
 a	62	1	cells
 a	1	capture	Captures

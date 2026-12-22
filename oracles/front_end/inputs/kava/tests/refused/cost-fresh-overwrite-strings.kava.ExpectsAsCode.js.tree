@@ -16,7 +16,7 @@ n	6	pattern	Leaf
 n	7	1	ToName
 a	8	1	m
 a	8	2	Local	0	1
-a	8	3	3	9
+a	8	3	2	9
 n	6	init	Initialized
 n	9	1	Binary
 a	10	1	Multiply
@@ -24,18 +24,18 @@ n	10	2	Member
 n	11	1	Name
 a	12	1	xs
 a	12	2	Local	0	0
-a	12	3	3	13
+a	12	3	2	13
 a	11	2	length
-a	11	3	3	15
+a	11	3	2	15
 n	10	3	Member
 n	13	1	Name
 a	14	1	xs
 a	14	2	Local	0	0
-a	14	3	3	25
+a	14	3	2	25
 a	13	2	length
-a	13	3	3	27
-a	10	4	3	23
-a	6	at	3	9
+a	13	3	2	27
+a	10	4	2	23
+a	6	at	2	9
 n	3	statements	Declare
 a	15	1	Const
 n	15	2	Declarator
@@ -43,11 +43,11 @@ n	16	pattern	Leaf
 n	17	1	ToName
 a	18	1	out
 a	18	2	Local	0	2
-a	18	3	6	9
+a	18	3	5	9
 n	16	init	Initialized
 n	19	1	ArrayLit
-a	20	2	6	25
-a	16	at	6	9
+a	20	2	5	25
+a	16	at	5	9
 n	3	statements	ForOf
 n	21	1	ForOfLoop
 a	22	binding	Const
@@ -55,27 +55,27 @@ n	22	pattern	Leaf
 n	23	1	ToName
 a	24	1	x
 a	24	2	Local	0	0
-a	24	3	7	14
+a	24	3	6	14
 a	22	names	x
 n	22	iterable	Name
 a	25	1	xs
 a	25	2	Local	0	0
-a	25	3	7	19
+a	25	3	6	19
 n	22	body	Expression
 n	26	1	Call
 n	27	1	Member
 n	28	1	Name
 a	29	1	out
 a	29	2	Local	1	2
-a	29	3	7	23
+a	29	3	6	23
 a	28	2	push
-a	28	3	7	26
+a	28	3	6	26
 n	27	2	Single
 n	30	1	Text
 a	31	1	s
-a	27	3	7	31
+a	27	3	6	31
 a	22	capture	CapturesNothing
-a	22	at	7	14
+a	22	at	6	14
 n	3	statements	ForOf
 n	32	1	ForOfLoop
 a	33	binding	Const
@@ -83,12 +83,12 @@ n	33	pattern	Leaf
 n	34	1	ToName
 a	35	1	k
 a	35	2	Local	0	0
-a	35	3	8	14
+a	35	3	7	14
 a	33	names	k
 n	33	iterable	Name
 a	36	1	xs
 a	36	2	Local	0	0
-a	36	3	8	19
+a	36	3	7	19
 n	33	body	BlockStatement
 n	37	1	Block
 n	38	statements	For
@@ -101,35 +101,35 @@ n	42	pattern	Leaf
 n	43	1	ToName
 a	44	1	i
 a	44	2	Local	0	0
-a	44	3	9	14
+a	44	3	8	14
 n	42	init	Initialized
 n	45	1	Number
 a	46	1	0000000000000000
 a	46	2	Integer
-a	42	at	9	14
+a	42	at	8	14
 n	40	test	Tested
 n	47	1	Binary
 a	48	1	Less
 n	48	2	Name
 a	49	1	i
 a	49	2	Local	0	0
-a	49	3	9	26
+a	49	3	8	26
 n	48	3	Member
 n	50	1	Name
 a	51	1	out
 a	51	2	Local	2	2
-a	51	3	9	30
+a	51	3	8	30
 a	50	2	length
-a	50	3	9	33
-a	48	4	9	28
+a	50	3	8	33
+a	48	4	8	28
 n	40	update	Updated
 n	52	1	Update
 n	53	1	ToName
 a	54	1	i
 a	54	2	Local	0	0
-a	54	3	9	44
+a	54	3	8	44
 a	53	2	Increment
-a	53	3	9	42
+a	53	3	8	42
 n	40	body	BlockStatement
 n	55	1	Block
 n	56	statements	If
@@ -140,30 +140,30 @@ n	59	1	Index
 n	60	1	Name
 a	61	1	out
 a	61	2	Local	2	2
-a	61	3	10	11
+a	61	3	9	11
 n	60	2	Name
 a	62	1	i
 a	62	2	Local	0	0
-a	62	3	10	15
-a	60	3	10	14
+a	62	3	9	15
+a	60	3	9	14
 a	59	2	length
-a	59	3	10	17
+a	59	3	9	17
 n	58	3	Name
 a	63	1	m
 a	63	2	Local	2	1
-a	63	3	10	27
-a	58	4	10	25
+a	63	3	9	27
+a	58	4	9	25
 n	57	2	Expression
 n	64	1	Assign
 n	65	1	ToIndex
 n	66	1	Name
 a	67	1	out
 a	67	2	Local	2	2
-a	67	3	10	30
+a	67	3	9	30
 n	66	2	Name
 a	68	1	i
 a	68	2	Local	0	0
-a	68	3	10	34
+a	68	3	9	34
 a	65	2	Set
 n	65	3	Binary
 a	69	1	Add
@@ -171,24 +171,24 @@ n	69	2	Index
 n	70	1	Name
 a	71	1	out
 a	71	2	Local	2	2
-a	71	3	10	39
+a	71	3	9	39
 n	70	2	Name
 a	72	1	i
 a	72	2	Local	0	0
-a	72	3	10	43
-a	70	3	10	42
+a	72	3	9	43
+a	70	3	9	42
 n	69	3	Index
 n	73	1	Name
 a	74	1	out
 a	74	2	Local	2	2
-a	74	3	10	48
+a	74	3	9	48
 n	73	2	Name
 a	75	1	i
 a	75	2	Local	0	0
-a	75	3	10	52
-a	73	3	10	51
-a	69	4	10	46
-a	65	4	10	30
+a	75	3	9	52
+a	73	3	9	51
+a	69	4	9	46
+a	65	4	9	30
 n	57	3	Empty
 n	56	scoping	Unscoped
 a	56	capture	CapturesNothing
@@ -196,7 +196,7 @@ a	40	capture	CapturesNothing
 n	38	scoping	Unscoped
 a	38	capture	CapturesNothing
 a	33	capture	CapturesNothing
-a	33	at	8	14
+a	33	at	7	14
 n	3	statements	Declare
 a	79	1	Let
 n	79	2	Declarator
@@ -204,12 +204,12 @@ n	80	pattern	Leaf
 n	81	1	ToName
 a	82	1	t
 a	82	2	Local	0	3
-a	82	3	13	7
+a	82	3	12	7
 n	80	init	Initialized
 n	83	1	Number
 a	84	1	0000000000000000
 a	84	2	Integer
-a	80	at	13	7
+a	80	at	12	7
 n	3	statements	For
 n	85	1	ForLoop
 a	86	names	i
@@ -220,35 +220,35 @@ n	88	pattern	Leaf
 n	89	1	ToName
 a	90	1	i
 a	90	2	Local	0	0
-a	90	3	14	12
+a	90	3	13	12
 n	88	init	Initialized
 n	91	1	Number
 a	92	1	0000000000000000
 a	92	2	Integer
-a	88	at	14	12
+a	88	at	13	12
 n	86	test	Tested
 n	93	1	Binary
 a	94	1	Less
 n	94	2	Name
 a	95	1	i
 a	95	2	Local	0	0
-a	95	3	14	24
+a	95	3	13	24
 n	94	3	Member
 n	96	1	Name
 a	97	1	out
 a	97	2	Local	1	2
-a	97	3	14	28
+a	97	3	13	28
 a	96	2	length
-a	96	3	14	31
-a	94	4	14	26
+a	96	3	13	31
+a	94	4	13	26
 n	86	update	Updated
 n	98	1	Update
 n	99	1	ToName
 a	100	1	i
 a	100	2	Local	0	0
-a	100	3	14	42
+a	100	3	13	42
 a	99	2	Increment
-a	99	3	14	40
+a	99	3	13	40
 n	86	body	BlockStatement
 n	101	1	Block
 n	102	statements	Declare
@@ -258,43 +258,43 @@ n	104	pattern	Leaf
 n	105	1	ToName
 a	106	1	s
 a	106	2	Local	0	0
-a	106	3	15	11
+a	106	3	14	11
 n	104	init	Initialized
 n	107	1	Index
 n	108	1	Name
 a	109	1	out
 a	109	2	Local	2	2
-a	109	3	15	23
+a	109	3	14	23
 n	108	2	Name
 a	110	1	i
 a	110	2	Local	1	0
-a	110	3	15	27
-a	108	3	15	26
-a	104	at	15	11
+a	110	3	14	27
+a	108	3	14	26
+a	104	at	14	11
 n	102	statements	If
 n	111	1	Call
 n	112	1	Member
 n	113	1	Name
 a	114	1	s
 a	114	2	Local	0	0
-a	114	3	16	9
+a	114	3	15	9
 a	113	2	includes
-a	113	3	16	10
+a	113	3	15	10
 n	112	2	Single
 n	115	1	Text
 a	116	1	z
-a	112	3	16	19
+a	112	3	15	19
 n	111	2	Expression
 n	117	1	Assign
 n	118	1	ToName
 a	119	1	t
 a	119	2	Local	2	3
-a	119	3	16	26
+a	119	3	15	26
 a	118	2	Combine	Add
 n	118	3	Number
 a	120	1	3ff0000000000000
 a	120	2	Integer
-a	118	4	16	26
+a	118	4	15	26
 n	111	3	Empty
 n	102	scoping	Scoped
 a	122	1	s
@@ -304,17 +304,17 @@ n	3	statements	Return
 n	123	1	Name
 a	124	1	t
 a	124	2	Local	0	3
-a	124	3	18	10
+a	124	3	17	10
 a	3	capture	CapturesNothing
 a	3	form	Ordinary
-a	3	at	2	1
+a	3	at	1	1
 a	2	2	Local	0	0
 n	1	statements	Expression
 n	125	1	Call
 n	126	1	Name
 a	127	1	print_line
 a	127	2	Global	19
-a	127	3	23	1
+a	127	3	22	1
 n	126	2	Single
 n	128	1	Template
 a	129	1	
@@ -323,7 +323,7 @@ n	129	2	Call
 n	130	1	Name
 a	131	1	f
 a	131	2	Local	0	0
-a	131	3	23	15
+a	131	3	22	15
 n	130	2	Single
 n	132	1	ArrayLit
 n	133	1	Single
@@ -338,10 +338,10 @@ n	133	1	Single
 n	138	1	Number
 a	139	1	4008000000000000
 a	139	2	Integer
-a	133	2	23	17
-a	130	3	23	16
-a	129	3	23	13
-a	126	3	23	11
+a	133	2	22	17
+a	130	3	22	16
+a	129	3	22	13
+a	126	3	22	11
 n	1	scoping	Scoped
 a	140	1	f
 a	1	capture	Captures

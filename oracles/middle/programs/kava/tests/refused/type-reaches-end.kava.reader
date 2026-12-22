@@ -1,21 +1,21 @@
 kava-reader 1
 file	"type-reaches-end.kava"
 strip_edits	2
-strip_edits	0	{start=149, end=154, text=""}
-strip_edits	1	{start=155, end=160, text=""}
+strip_edits	0	{start=12, end=17, text=""}
+strip_edits	1	{start=18, end=23, text=""}
 checked_edits	4
-checked_edits	0	{start=149, end=154, text=""}
-checked_edits	1	{start=155, end=160, text=""}
-checked_edits	2	{start=176, end=182, text="{ const result ="}
-checked_edits	3	{start=185, end=185, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (type-reaches-end.kava, line 2)\"); return result; }"}
+checked_edits	0	{start=12, end=17, text=""}
+checked_edits	1	{start=18, end=23, text=""}
+checked_edits	2	{start=39, end=45, text="{ const result ="}
+checked_edits	3	{start=48, end=48, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (type-reaches-end.kava, line 1)\"); return result; }"}
 body_wraps	0
 uses	6
-uses	0	{name="f", index=1, line=2, column=10, role=Bound, code=Ordinary}
-uses	1	{name="x", index=3, line=2, column=12, role=Bound, code=Ordinary}
-uses	2	{name="x", index=12, line=3, column=7, role=Read, code=Ordinary}
-uses	3	{name="x", index=17, line=3, column=21, role=Read, code=Ordinary}
-uses	4	{name="print_line", index=20, line=5, column=1, role=Read, code=Ordinary}
-uses	5	{name="f", index=23, line=5, column=15, role=Read, code=Ordinary}
+uses	0	{name="f", index=1, line=1, column=10, role=Bound, code=Ordinary}
+uses	1	{name="x", index=3, line=1, column=12, role=Bound, code=Ordinary}
+uses	2	{name="x", index=12, line=2, column=7, role=Read, code=Ordinary}
+uses	3	{name="x", index=17, line=2, column=21, role=Read, code=Ordinary}
+uses	4	{name="print_line", index=20, line=4, column=1, role=Read, code=Ordinary}
+uses	5	{name="f", index=23, line=4, column=15, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -32,7 +32,7 @@ functions	0	{name="f", first=10, past=19}
 bodies_typed	1
 bodies_typed	0	{first=10, past=19, typed=true}
 edge_guards	1
-edge_guards	0	{name="f", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type x: i32", line=2}]}
+edge_guards	0	{name="f", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type x: i32", line=1}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	6	3	type: `"s"` is string, and `x` is number, the type its declaration at line 8 gave it: write the value to a local of its own
+refused	typing	5	3	type: `"s"` is string, and `x` is number, the type its declaration at line 7 gave it: write the value to a local of its own

@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	4	3	type: `xs[3]` is changed from its old value, an item of a i64[], which may be `undefined`: write it a new value: `xs[3] = <a value>`
+refused	typing	3	3	type: `xs[3]` is changed from its old value, an item of a i64[], which may be `undefined`: write it a new value: `xs[3] = <a value>`

@@ -11,7 +11,7 @@ n	5	1	SwitchStatement
 n	6	discriminant	Name
 a	7	1	job
 a	7	2	Local	0	0
-a	7	3	5	11
+a	7	3	4	11
 n	6	cases	Case
 n	8	test	Matches
 n	9	1	Text
@@ -27,14 +27,14 @@ n	6	scoping	Unscoped
 a	6	capture	CapturesNothing
 a	3	capture	CapturesNothing
 a	3	form	Ordinary
-a	3	at	4	1
+a	3	at	3	1
 a	2	2	Local	0	0
 n	1	statements	Expression
 n	17	1	Call
 n	18	1	Name
 a	19	1	print_line
 a	19	2	Global	19
-a	19	3	13	1
+a	19	3	12	1
 n	18	2	Single
 n	20	1	Template
 a	21	1	
@@ -43,13 +43,13 @@ n	21	2	Call
 n	22	1	Name
 a	23	1	sectorOf
 a	23	2	Local	0	0
-a	23	3	13	15
+a	23	3	12	15
 n	22	2	Single
 n	24	1	Text
 a	25	1	nurse
-a	22	3	13	23
-a	21	3	13	13
-a	18	3	13	11
+a	22	3	12	23
+a	21	3	12	13
+a	18	3	12	11
 n	1	scoping	Scoped
 a	26	1	sectorOf
 a	1	capture	Captures

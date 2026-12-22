@@ -1,32 +1,32 @@
 kava-reader 1
 file	"cost-claim-method.kava"
 strip_edits	3
-strip_edits	0	{start=260, end=265, text=""}
-strip_edits	1	{start=265, end=288, text=""}
-strip_edits	2	{start=300, end=305, text=""}
+strip_edits	0	{start=155, end=160, text=""}
+strip_edits	1	{start=160, end=183, text=""}
+strip_edits	2	{start=195, end=200, text=""}
 checked_edits	7
-checked_edits	0	{start=260, end=265, text=""}
-checked_edits	1	{start=266, end=266, text="/* "}
-checked_edits	2	{start=288, end=288, text=" */"}
-checked_edits	3	{start=300, end=305, text=""}
-checked_edits	4	{start=310, end=310, text=" if (!($kava_is_i64(s))) $kava_fail(\"kava: type s: i64 failed (cost-claim-method.kava, line 6)\");"}
-checked_edits	5	{start=347, end=353, text="{ const result ="}
-checked_edits	6	{start=356, end=356, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-claim-method.kava, line 5)\"); return result; }"}
+checked_edits	0	{start=155, end=160, text=""}
+checked_edits	1	{start=161, end=161, text="/* "}
+checked_edits	2	{start=183, end=183, text=" */"}
+checked_edits	3	{start=195, end=200, text=""}
+checked_edits	4	{start=205, end=205, text=" if (!($kava_is_i64(s))) $kava_fail(\"kava: type s: i64 failed (cost-claim-method.kava, line 5)\");"}
+checked_edits	5	{start=242, end=248, text="{ const result ="}
+checked_edits	6	{start=251, end=251, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-claim-method.kava, line 4)\"); return result; }"}
 body_wraps	0
 uses	13
-uses	0	{name="Bag", index=1, line=4, column=7, role=Bound, code=Ordinary}
-uses	1	{name="xs", index=5, line=5, column=9, role=Bound, code=Ordinary}
-uses	2	{name="xs", index=12, line=5, column=30, role=Read, code=Clausal}
-uses	3	{name="length", index=14, line=5, column=33, role=Field, code=Clausal}
-uses	4	{name="s", index=18, line=6, column=9, role=Bound, code=Ordinary}
-uses	5	{name="x", index=27, line=7, column=16, role=Bound, code=Ordinary}
-uses	6	{name="xs", index=29, line=7, column=21, role=Read, code=Ordinary}
-uses	7	{name="s", index=31, line=7, column=25, role=Updated, code=Ordinary}
-uses	8	{name="x", index=33, line=7, column=30, role=Read, code=Ordinary}
-uses	9	{name="s", index=36, line=8, column=12, role=Read, code=Ordinary}
-uses	10	{name="print_line", index=40, line=12, column=1, role=Read, code=Ordinary}
-uses	11	{name="Bag", index=44, line=12, column=19, role=Read, code=Ordinary}
-uses	12	{name="total", index=48, line=12, column=25, role=Field, code=Ordinary}
+uses	0	{name="Bag", index=1, line=3, column=7, role=Bound, code=Ordinary}
+uses	1	{name="xs", index=5, line=4, column=9, role=Bound, code=Ordinary}
+uses	2	{name="xs", index=12, line=4, column=30, role=Read, code=Clausal}
+uses	3	{name="length", index=14, line=4, column=33, role=Field, code=Clausal}
+uses	4	{name="s", index=18, line=5, column=9, role=Bound, code=Ordinary}
+uses	5	{name="x", index=27, line=6, column=16, role=Bound, code=Ordinary}
+uses	6	{name="xs", index=29, line=6, column=21, role=Read, code=Ordinary}
+uses	7	{name="s", index=31, line=6, column=25, role=Updated, code=Ordinary}
+uses	8	{name="x", index=33, line=6, column=30, role=Read, code=Ordinary}
+uses	9	{name="s", index=36, line=7, column=12, role=Read, code=Ordinary}
+uses	10	{name="print_line", index=40, line=11, column=1, role=Read, code=Ordinary}
+uses	11	{name="Bag", index=44, line=11, column=19, role=Read, code=Ordinary}
+uses	12	{name="total", index=48, line=11, column=25, role=Field, code=Ordinary}
 constants	1
 constants	0	27
 ghost_names	0
@@ -36,12 +36,12 @@ loops	0	{first=24, past=35}
 bodies	1
 bodies	0	{first=17, past=38}
 loop_bodies	1
-loop_bodies	0	{line=7, first=31, past=35}
+loop_bodies	0	{line=6, first=31, past=35}
 sites	2
 sites	0	{index=31, kind=Grown("s")}
 sites	1	{index=48, kind=Called("total")}
 cost_claims	1
-cost_claims	0	{name="", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=9, line=5, column=18}, body=Framed({open=290, close=359}), kind=Method, parameters=[{name=Named("xs"), shape=Untyped, hold=Shared, rest=false, line=5, index=5}], result_said=true, bound_to=""}
+cost_claims	0	{name="", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=9, line=4, column=18}, body=Framed({open=185, close=254}), kind=Method, parameters=[{name=Named("xs"), shape=Untyped, hold=Shared, rest=false, line=4, index=5}], result_said=true, bound_to=""}
 loop_claims	0
 sizes	0
 functions	0

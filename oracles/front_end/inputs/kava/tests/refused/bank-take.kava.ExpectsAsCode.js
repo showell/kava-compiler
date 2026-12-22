@@ -1,4 +1,3 @@
-// refused: type: `take` on a Account[] isn't among the methods the type rules know: use `push`, `pop`, `includes`, `index_of`, `join`, `slice` or `filter`, or a loop (line 15, column 39)
 // The bank's transfer by idiom a (kava/bank.shale): take both
 // accounts out of the owned array, change them, put them back. The
 // ownership rules' own fix for keeping an item is `take`, but the type

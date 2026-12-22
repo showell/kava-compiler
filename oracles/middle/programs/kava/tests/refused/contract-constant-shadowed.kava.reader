@@ -1,44 +1,44 @@
 kava-reader 1
 file	"contract-constant-shadowed.kava"
 strip_edits	7
-strip_edits	0	{start=272, end=277, text=""}
-strip_edits	1	{start=303, end=308, text=""}
-strip_edits	2	{start=309, end=314, text=""}
-strip_edits	3	{start=314, end=329, text=""}
-strip_edits	4	{start=366, end=373, text=""}
-strip_edits	5	{start=374, end=379, text=""}
-strip_edits	6	{start=391, end=396, text=""}
+strip_edits	0	{start=7, end=12, text=""}
+strip_edits	1	{start=38, end=43, text=""}
+strip_edits	2	{start=44, end=49, text=""}
+strip_edits	3	{start=49, end=64, text=""}
+strip_edits	4	{start=101, end=108, text=""}
+strip_edits	5	{start=109, end=114, text=""}
+strip_edits	6	{start=126, end=131, text=""}
 checked_edits	13
-checked_edits	0	{start=272, end=277, text=""}
-checked_edits	1	{start=283, end=283, text=" if (!($kava_is_i64(K))) $kava_fail(\"kava: type K: i64 failed (contract-constant-shadowed.kava, line 2)\");"}
-checked_edits	2	{start=303, end=308, text=""}
-checked_edits	3	{start=309, end=314, text=""}
-checked_edits	4	{start=314, end=329, text=""}
-checked_edits	5	{start=334, end=340, text="{ const result ="}
-checked_edits	6	{start=343, end=343, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (contract-constant-shadowed.kava, line 3)\"); return result; }"}
-checked_edits	7	{start=366, end=373, text=""}
-checked_edits	8	{start=374, end=379, text=""}
-checked_edits	9	{start=391, end=396, text=""}
-checked_edits	10	{start=405, end=405, text=" if (!($kava_is_i64(K))) $kava_fail(\"kava: type K: i64 failed (contract-constant-shadowed.kava, line 7)\");"}
-checked_edits	11	{start=408, end=414, text="{ const result ="}
-checked_edits	12	{start=427, end=427, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (contract-constant-shadowed.kava, line 6)\"); return result; }"}
+checked_edits	0	{start=7, end=12, text=""}
+checked_edits	1	{start=18, end=18, text=" if (!($kava_is_i64(K))) $kava_fail(\"kava: type K: i64 failed (contract-constant-shadowed.kava, line 1)\");"}
+checked_edits	2	{start=38, end=43, text=""}
+checked_edits	3	{start=44, end=49, text=""}
+checked_edits	4	{start=49, end=64, text=""}
+checked_edits	5	{start=69, end=75, text="{ const result ="}
+checked_edits	6	{start=78, end=78, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (contract-constant-shadowed.kava, line 2)\"); return result; }"}
+checked_edits	7	{start=101, end=108, text=""}
+checked_edits	8	{start=109, end=114, text=""}
+checked_edits	9	{start=126, end=131, text=""}
+checked_edits	10	{start=140, end=140, text=" if (!($kava_is_i64(K))) $kava_fail(\"kava: type K: i64 failed (contract-constant-shadowed.kava, line 6)\");"}
+checked_edits	11	{start=143, end=149, text="{ const result ="}
+checked_edits	12	{start=162, end=162, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (contract-constant-shadowed.kava, line 5)\"); return result; }"}
 body_wraps	0
 uses	15
-uses	0	{name="K", index=1, line=2, column=7, role=Bound, code=Ordinary}
-uses	1	{name="positive", index=8, line=3, column=10, role=Bound, code=Ordinary}
-uses	2	{name="n", index=10, line=3, column=19, role=Bound, code=Ordinary}
-uses	3	{name="n", index=19, line=3, column=45, role=Read, code=Clausal}
-uses	4	{name="n", index=22, line=4, column=10, role=Read, code=Ordinary}
-uses	5	{name="shadowed", index=26, line=6, column=10, role=Bound, code=Ordinary}
-uses	6	{name="xs", index=28, line=6, column=19, role=Bound, code=Ordinary}
-uses	7	{name="K", index=38, line=7, column=9, role=Bound, code=Ordinary}
-uses	8	{name="xs", index=42, line=7, column=18, role=Read, code=Ordinary}
-uses	9	{name="positive", index=48, line=8, column=10, role=Read, code=Ordinary}
-uses	10	{name="K", index=50, line=8, column=19, role=Read, code=Ordinary}
-uses	11	{name="print_line", index=54, line=10, column=1, role=Read, code=Ordinary}
-uses	12	{name="positive", index=57, line=10, column=15, role=Read, code=Ordinary}
-uses	13	{name="K", index=59, line=10, column=24, role=Read, code=Ordinary}
-uses	14	{name="shadowed", index=62, line=10, column=30, role=Read, code=Ordinary}
+uses	0	{name="K", index=1, line=1, column=7, role=Bound, code=Ordinary}
+uses	1	{name="positive", index=8, line=2, column=10, role=Bound, code=Ordinary}
+uses	2	{name="n", index=10, line=2, column=19, role=Bound, code=Ordinary}
+uses	3	{name="n", index=19, line=2, column=45, role=Read, code=Clausal}
+uses	4	{name="n", index=22, line=3, column=10, role=Read, code=Ordinary}
+uses	5	{name="shadowed", index=26, line=5, column=10, role=Bound, code=Ordinary}
+uses	6	{name="xs", index=28, line=5, column=19, role=Bound, code=Ordinary}
+uses	7	{name="K", index=38, line=6, column=9, role=Bound, code=Ordinary}
+uses	8	{name="xs", index=42, line=6, column=18, role=Read, code=Ordinary}
+uses	9	{name="positive", index=48, line=7, column=10, role=Read, code=Ordinary}
+uses	10	{name="K", index=50, line=7, column=19, role=Read, code=Ordinary}
+uses	11	{name="print_line", index=54, line=9, column=1, role=Read, code=Ordinary}
+uses	12	{name="positive", index=57, line=9, column=15, role=Read, code=Ordinary}
+uses	13	{name="K", index=59, line=9, column=24, role=Read, code=Ordinary}
+uses	14	{name="shadowed", index=62, line=9, column=30, role=Read, code=Ordinary}
 constants	2
 constants	0	1
 constants	1	38
@@ -60,8 +60,8 @@ bodies_typed	2
 bodies_typed	0	{first=21, past=24, typed=true}
 bodies_typed	1	{first=37, past=53, typed=true}
 edge_guards	2
-edge_guards	0	{name="positive", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type n: i64", line=3}]}
-edge_guards	1	{name="shadowed", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type xs: i64[]", line=6}]}
+edge_guards	0	{name="positive", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type n: i64", line=2}]}
+edge_guards	1	{name="shadowed", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type xs: i64[]", line=5}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

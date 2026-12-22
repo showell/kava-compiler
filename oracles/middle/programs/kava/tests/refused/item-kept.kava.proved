@@ -1,2 +1,2 @@
 kava-proved 1
-refused	found	3	11	`xs[...]` is lent by `xs`, and this use would keep it: use it in place, or take it out (`xs.take(i)`)
+refused	found	2	11	`xs[...]` is lent by `xs`, and this use would keep it: use it in place, or take it out (`xs.take(i)`)

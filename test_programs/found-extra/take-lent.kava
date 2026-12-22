@@ -1,4 +1,3 @@
-// Refused at `found`: a take of a `lent` parameter, which it would change (take-lent-near-miss is its near miss).
 function first(lent q) {
   return q.take(0);
 }

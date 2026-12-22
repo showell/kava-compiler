@@ -7,12 +7,12 @@ n	3	pattern	Leaf
 n	4	1	ToName
 a	5	1	a
 a	5	2	Local	0	0
-a	5	3	4	7
+a	5	3	3	7
 n	3	init	Initialized
 n	6	1	Number
 a	7	1	3ff0000000000000
 a	7	2	Integer
-a	3	at	4	7
+a	3	at	3	7
 n	1	statements	Declare
 a	8	1	Const
 n	8	2	Declarator
@@ -20,12 +20,12 @@ n	9	pattern	Leaf
 n	10	1	ToName
 a	11	1	b
 a	11	2	Local	0	1
-a	11	3	5	7
+a	11	3	4	7
 n	9	init	Initialized
 n	12	1	Number
 a	13	1	4008000000000000
 a	13	2	Integer
-a	9	at	5	7
+a	9	at	4	7
 n	1	statements	Declare
 a	14	1	Const
 n	14	2	Declarator
@@ -33,18 +33,18 @@ n	15	pattern	Leaf
 n	16	1	ToName
 a	17	1	c
 a	17	2	Local	0	2
-a	17	3	6	7
+a	17	3	5	7
 n	15	init	Initialized
 n	18	1	Number
 a	19	1	4000000000000000
 a	19	2	Integer
-a	15	at	6	7
+a	15	at	5	7
 n	1	statements	Expression
 n	20	1	Call
 n	21	1	Name
 a	22	1	print_line
 a	22	2	Global	19
-a	22	3	7	1
+a	22	3	6	1
 n	21	2	Single
 n	23	1	Template
 a	24	1	
@@ -53,25 +53,25 @@ n	24	2	Call
 n	25	1	Name
 a	26	1	math_max
 a	26	2	Global	30
-a	26	3	7	15
+a	26	3	6	15
 n	25	2	Single
 n	27	1	Name
 a	28	1	a
 a	28	2	Local	0	0
-a	28	3	7	24
+a	28	3	6	24
 n	25	2	Single
 n	29	1	Name
 a	30	1	b
 a	30	2	Local	0	1
-a	30	3	7	27
+a	30	3	6	27
 n	25	2	Single
 n	31	1	Name
 a	32	1	c
 a	32	2	Local	0	2
-a	32	3	7	30
-a	25	3	7	23
-a	24	3	7	13
-a	21	3	7	11
+a	32	3	6	30
+a	25	3	6	23
+a	24	3	6	13
+a	21	3	6	11
 n	1	scoping	Scoped
 a	33	1	a
 a	33	1	b

@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	4	6	type: `"one"` is string, and the Map<string, i32>'s value is i32: type the Map<string, i32>'s value as `string`
+refused	typing	3	6	type: `"one"` is string, and the Map<string, i32>'s value is i32: type the Map<string, i32>'s value as `string`

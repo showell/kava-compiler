@@ -1,27 +1,27 @@
 kava-reader 1
 file	"holes-f04_async_result.kava"
 strip_edits	1
-strip_edits	0	{start=135, end=142, text=""}
+strip_edits	0	{start=8, end=15, text=""}
 checked_edits	2
-checked_edits	0	{start=135, end=142, text=""}
-checked_edits	1	{start=148, end=148, text=" if (!((Array.isArray(XS) && XS.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type XS: i64[] failed (holes-f04_async_result.kava, line 2)\");"}
+checked_edits	0	{start=8, end=15, text=""}
+checked_edits	1	{start=21, end=21, text=" if (!((Array.isArray(XS) && XS.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type XS: i64[] failed (holes-f04_async_result.kava, line 1)\");"}
 body_wraps	0
 uses	15
-uses	0	{name="XS", index=1, line=2, column=7, role=Bound, code=Ordinary}
-uses	1	{name="async", index=10, line=3, column=1, role=Read, code=Ordinary}
-uses	2	{name="u", index=12, line=3, column=16, role=Bound, code=Ordinary}
-uses	3	{name="XS", index=17, line=4, column=10, role=Read, code=Ordinary}
-uses	4	{name="async", index=20, line=6, column=1, role=Read, code=Ordinary}
-uses	5	{name="w", index=22, line=6, column=16, role=Bound, code=Ordinary}
-uses	6	{name="a", index=27, line=7, column=9, role=Bound, code=Ordinary}
-uses	7	{name="await", index=29, line=7, column=13, role=Read, code=Ordinary}
-uses	8	{name="u", index=30, line=7, column=19, role=Read, code=Ordinary}
-uses	9	{name="a", index=34, line=8, column=3, role=Read, code=Ordinary}
-uses	10	{name="length", index=36, line=8, column=5, role=FieldWritten, code=Ordinary}
-uses	11	{name="print_line", index=40, line=9, column=3, role=Read, code=Ordinary}
-uses	12	{name="XS", index=43, line=9, column=17, role=Read, code=Ordinary}
-uses	13	{name="length", index=45, line=9, column=20, role=Field, code=Ordinary}
-uses	14	{name="w", index=50, line=11, column=1, role=Read, code=Ordinary}
+uses	0	{name="XS", index=1, line=1, column=7, role=Bound, code=Ordinary}
+uses	1	{name="async", index=10, line=2, column=1, role=Read, code=Ordinary}
+uses	2	{name="u", index=12, line=2, column=16, role=Bound, code=Ordinary}
+uses	3	{name="XS", index=17, line=3, column=10, role=Read, code=Ordinary}
+uses	4	{name="async", index=20, line=5, column=1, role=Read, code=Ordinary}
+uses	5	{name="w", index=22, line=5, column=16, role=Bound, code=Ordinary}
+uses	6	{name="a", index=27, line=6, column=9, role=Bound, code=Ordinary}
+uses	7	{name="await", index=29, line=6, column=13, role=Read, code=Ordinary}
+uses	8	{name="u", index=30, line=6, column=19, role=Read, code=Ordinary}
+uses	9	{name="a", index=34, line=7, column=3, role=Read, code=Ordinary}
+uses	10	{name="length", index=36, line=7, column=5, role=FieldWritten, code=Ordinary}
+uses	11	{name="print_line", index=40, line=8, column=3, role=Read, code=Ordinary}
+uses	12	{name="XS", index=43, line=8, column=17, role=Read, code=Ordinary}
+uses	13	{name="length", index=45, line=8, column=20, role=Field, code=Ordinary}
+uses	14	{name="w", index=50, line=10, column=1, role=Read, code=Ordinary}
 constants	2
 constants	0	1
 constants	1	27

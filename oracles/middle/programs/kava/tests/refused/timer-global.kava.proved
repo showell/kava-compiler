@@ -1,2 +1,2 @@
 kava-proved 1
-refused	builtins	6	1	builtins: `globalThis` reaches every builtin by another name, past the rules that hold each one: call a builtin by its own name
+refused	builtins	5	1	builtins: `globalThis` reaches every builtin by another name, past the rules that hold each one: call a builtin by its own name

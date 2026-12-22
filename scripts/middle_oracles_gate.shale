@@ -11,9 +11,9 @@
 -- see. Each check that fails stops the run; it prints one
 -- `ok   3 middle ...` line a check:
 --
--- - refusals: each kava/tests/refused program's oracle, in every mode, is
---   exactly `kava: ` and the refusal its own first line states
---   (`// refused: <why> (line <n>, column <n>)`);
+-- - refusals: each kava/tests/refused program is refused in every mode (its
+--   `.strip.refusal` is the frozen refusal), or held in HELD_REFUSALS while
+--   the port reads past its rule; a held program kava refuses itself fails;
 -- - outputs: every program has exactly one strip output, one `.found`, one `.reader` and one `.proved`, and every output
 --   its program; each is read by its format's reader
 --   (scripts/found_format.shale, reader_format.shale, proved_format.shale)
@@ -28,8 +28,7 @@
 -- - found extras: each program of EXTRAS (oracles/found-extra, written to
 --   exercise the ownership rules) is its copy under PROGRAMS/found-extra
 --   byte for byte; each Found there holds at least one item; each refused
---   one is refused at the U3 step its first line states (STATED_STEP), and
---   a Found's states none; and each refused one has its `<name>-near-miss`
+--   one is refused at a U3 step, and has its `<name>-near-miss`
 --   beside it with a Found, and each near miss its refused program
 --  .
 
@@ -48,17 +47,10 @@ function program_stems(folder)
 end
 const REFUSED = "kava/tests/refused"
 const MODES = {"strip"}
-const MARK = "// refused: "
--- The steps the port hasn't written (U6, U7): a stated refusal whose first
--- word names one is the language's rule, held by its statement, until the
--- step is written; the port reads past it.
-const UNWRITTEN = {"cost", "contracts"}
-function in_list(list, x)
-  for y in list do
-    if y == x then return true end
-  end
-  return false
-end
+-- The refusals of rules the port hasn't written yet (U6, U7: cost and
+-- contracts), frozen by hand: a line `<program>\tkava: <why>` each, its
+-- line dropped when the port refuses the program itself.
+const HELD_REFUSALS = "oracles/middle/held_refusals.txt"
 -- The steps of a `kava-found 1` refusal that are U3's (the format's steps
 -- are scripts/found_format.shale's FOUND_STEPS).
 const U3_STEPS = {tree = true, expects = true, found = true}
@@ -67,40 +59,34 @@ const U3_STEPS = {tree = true, expects = true, found = true}
 const EXTRAS = oracles_found_extra()
 const EXTRAS_COPIED = "found-extra"
 const NEAR_MISS = "-near-miss"
--- How a program of EXTRAS that kava refuses states the step on its first
--- line: "// Refused at `found`: ...".
-const STATED_STEP = "^// Refused at `([a-z]+)`:"
 
 function check_refusals()
   local programs = program_stems(PROGRAMS .. "/" .. REFUSED)
   if #programs == 0 then fail(WHO .. ": 3 middle refusals: " .. PROGRAMS .. "/" .. REFUSED .. " holds no program") end
+  local held = {}
+  for l in lines(read(HELD_REFUSALS)) do
+    local f = split(l, "\t")
+    if #f ~= 2 or not starts_with(f[2], "kava: ") then fail(WHO .. ": 3 middle refusals: " .. HELD_REFUSALS .. ": `" .. l .. "` is not a program, a tab and `kava: <why>`") end
+    held[f[1]] = true
+  end
   local wrong = {}
-  local held = 0
-  for p in programs do
-    local first = lines(read(corpus_source(SOURCES, p)))[1]
-    if first == nil or not starts_with(first, MARK) then
-      push(wrong, p .. ": its first line states no refusal (`" .. MARK .. "<why>`)")
-      continue
-    end
-    local want = "kava: " .. sub(first, #MARK + 1) .. "\n"
-    local step = re_find(sub(first, #MARK + 1), "^([a-z-]+): ")
-    local unwritten = step ~= nil and in_list(UNWRITTEN, step.groups[1])
+  for key in keys(held) do
+    if not exists(PROGRAMS .. "/" .. key .. ".proved") then push(wrong, HELD_REFUSALS .. ": " .. key .. " is no program of the middle's") end
     for mode in MODES do
-      local oracle = p .. "." .. mode .. ".refusal"
-      if unwritten and not exists(oracle) then
-        held = held + 1
-      elseif not exists(oracle) then
-        push(wrong, p .. ": kava " .. mode .. " accepted it (no " .. basename(oracle) .. ")")
-      elseif read(oracle) ~= want then
-        push(wrong, oracle .. ": `" .. trim(read(oracle)) .. "`, not its first line's `" .. trim(want) .. "`")
-      end
+      if exists(PROGRAMS .. "/" .. key .. "." .. mode .. ".refusal") then push(wrong, HELD_REFUSALS .. ": kava " .. mode .. " now refuses " .. key .. " itself: drop its line") end
+    end
+  end
+  for p in programs do
+    local key = sub(p, #PROGRAMS + 2)
+    for mode in MODES do
+      if not exists(p .. "." .. mode .. ".refusal") and not has_key(held, key) then push(wrong, p .. ": kava " .. mode .. " accepted it (no ." .. mode .. ".refusal, and no line in " .. HELD_REFUSALS .. ")") end
     end
   end
   if #wrong > 0 then
     for w in take(wrong, 10) do print(w) end
-    fail(WHO .. ": 3 middle refusals: " .. #wrong .. " of " .. (#programs * #MODES) .. " oracles of " .. REFUSED .. " are not their program's stated refusal")
+    fail(WHO .. ": 3 middle refusals: " .. #wrong .. " refused programs or held refusals are wrong")
   end
-  print("ok   3 middle refusals: " .. #programs .. " programs of " .. REFUSED .. ", each oracle in " .. join(MODES, " and ") .. " its own first line's refusal, or read past by the port where that refusal is a step it hasn't written (" .. held .. ": " .. join(UNWRITTEN, ", ") .. ")")
+  print("ok   3 middle refusals: " .. #programs .. " programs of " .. REFUSED .. ", each refused by kava " .. join(MODES, " and ") .. " or held in " .. HELD_REFUSALS .. " (" .. #keys(held) .. ")")
   return nil
 end
 
@@ -307,14 +293,6 @@ function check_found_extras(steps)
     end
     local step = steps[f]
     local is_near_miss = ends_with(name, NEAR_MISS)
-    local stated = re_find(get(lines(read(EXTRAS .. "/" .. name .. ".kava")), 1, ""), STATED_STEP)
-    local stated_step = ""
-    if stated ~= nil then stated_step = stated.group end
-    if step ~= stated_step then
-      local said = stated_step == "" and "states no refusal" or ("states it is refused at " .. stated_step)
-      local got = step == "" and "a Found" or ("refused at " .. step)
-      push(wrong, f .. ": " .. got .. ", but its first line " .. said)
-    end
     if step == "" then
       founds = founds + 1
       if not holds_an_item(read(f)) then push(wrong, f .. ": a Found with no item") end

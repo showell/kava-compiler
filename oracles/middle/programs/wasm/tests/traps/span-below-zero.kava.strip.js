@@ -1,4 +1,3 @@
-// trap: kava: item read outside the array: `[]`
 // A span that starts left of its row's first pixel, in row 0: the read at
 // index -1 traps, as checked mode's does, before any pixel prints.
 function span_sum(px, row, from, to) {

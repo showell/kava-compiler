@@ -1,18 +1,18 @@
 kava-reader 1
 file	"owned-param-taken.kava"
 strip_edits	1
-strip_edits	0	{start=106, end=110, text=""}
+strip_edits	0	{start=14, end=18, text=""}
 checked_edits	1
-checked_edits	0	{start=106, end=110, text=""}
+checked_edits	0	{start=14, end=18, text=""}
 body_wraps	0
 uses	7
-uses	0	{name="keep", index=1, line=2, column=10, role=Bound, code=Ordinary}
-uses	1	{name="list", index=4, line=2, column=19, role=Bound, code=Ordinary}
-uses	2	{name="list", index=8, line=2, column=34, role=Read, code=Ordinary}
-uses	3	{name="length", index=10, line=2, column=39, role=Field, code=Ordinary}
-uses	4	{name="xs", index=14, line=3, column=5, role=Bound, code=Ordinary}
-uses	5	{name="keep", index=20, line=4, column=1, role=Read, code=Ordinary}
-uses	6	{name="xs", index=22, line=4, column=6, role=Read, code=Ordinary}
+uses	0	{name="keep", index=1, line=1, column=10, role=Bound, code=Ordinary}
+uses	1	{name="list", index=4, line=1, column=19, role=Bound, code=Ordinary}
+uses	2	{name="list", index=8, line=1, column=34, role=Read, code=Ordinary}
+uses	3	{name="length", index=10, line=1, column=39, role=Field, code=Ordinary}
+uses	4	{name="xs", index=14, line=2, column=5, role=Bound, code=Ordinary}
+uses	5	{name="keep", index=20, line=3, column=1, role=Read, code=Ordinary}
+uses	6	{name="xs", index=22, line=3, column=6, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0

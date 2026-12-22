@@ -7,7 +7,7 @@ n	3	pattern	Leaf
 n	4	1	ToName
 a	5	1	xs
 a	5	2	Local	0	0
-a	5	3	2	5
+a	5	3	1	5
 n	3	init	Initialized
 n	6	1	ArrayLit
 n	7	1	Single
@@ -18,8 +18,8 @@ n	7	1	Single
 n	10	1	Number
 a	11	1	4000000000000000
 a	11	2	Integer
-a	7	2	2	10
-a	3	at	2	5
+a	7	2	1	10
+a	3	at	1	5
 n	1	statements	Expression
 n	12	1	Binary
 a	13	1	StrictEqual
@@ -28,24 +28,24 @@ n	14	1	Member
 n	15	1	Name
 a	16	1	xs
 a	16	2	Local	0	0
-a	16	3	3	8
+a	16	3	2	8
 a	15	2	push
-a	15	3	3	10
+a	15	3	2	10
 n	14	2	Single
 n	17	1	Number
 a	18	1	4008000000000000
 a	18	2	Integer
-a	14	3	3	15
+a	14	3	2	15
 n	13	3	Number
 a	19	1	4008000000000000
 a	19	2	Integer
-a	13	4	3	19
+a	13	4	2	19
 n	1	statements	Expression
 n	20	1	Call
 n	21	1	Name
 a	22	1	print_line
 a	22	2	Global	19
-a	22	3	4	1
+a	22	3	3	1
 n	21	2	Single
 n	23	1	Template
 a	24	1	
@@ -54,11 +54,11 @@ n	24	2	Member
 n	25	1	Name
 a	26	1	xs
 a	26	2	Local	0	0
-a	26	3	4	15
+a	26	3	3	15
 a	25	2	length
-a	25	3	4	17
-a	24	3	4	13
-a	21	3	4	11
+a	25	3	3	17
+a	24	3	3	13
+a	21	3	3	11
 n	1	scoping	Scoped
 a	27	1	xs
 a	1	capture	CapturesNothing

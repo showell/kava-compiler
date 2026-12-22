@@ -1,23 +1,23 @@
 kava-reader 1
 file	"comparator-three.kava"
 strip_edits	1
-strip_edits	0	{start=401, end=408, text=""}
+strip_edits	0	{start=229, end=236, text=""}
 checked_edits	2
-checked_edits	0	{start=401, end=408, text=""}
-checked_edits	1	{start=421, end=421, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail(\"kava: type xs: i32[] failed (comparator-three.kava, line 5)\");"}
+checked_edits	0	{start=229, end=236, text=""}
+checked_edits	1	{start=249, end=249, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail(\"kava: type xs: i32[] failed (comparator-three.kava, line 4)\");"}
 body_wraps	0
 uses	11
-uses	0	{name="xs", index=1, line=5, column=7, role=Bound, code=Ordinary}
-uses	1	{name="xs", index=15, line=6, column=1, role=Read, code=Ordinary}
-uses	2	{name="sort", index=17, line=6, column=4, role=Field, code=Ordinary}
-uses	3	{name="a", index=20, line=6, column=10, role=Bound, code=Ordinary}
-uses	4	{name="b", index=22, line=6, column=13, role=Bound, code=Ordinary}
-uses	5	{name="c", index=24, line=6, column=16, role=Bound, code=Ordinary}
-uses	6	{name="a", index=27, line=6, column=22, role=Read, code=Ordinary}
-uses	7	{name="b", index=29, line=6, column=26, role=Read, code=Ordinary}
-uses	8	{name="print_line", index=32, line=7, column=1, role=Read, code=Ordinary}
-uses	9	{name="xs", index=35, line=7, column=15, role=Read, code=Ordinary}
-uses	10	{name="join", index=37, line=7, column=18, role=Field, code=Ordinary}
+uses	0	{name="xs", index=1, line=4, column=7, role=Bound, code=Ordinary}
+uses	1	{name="xs", index=15, line=5, column=1, role=Read, code=Ordinary}
+uses	2	{name="sort", index=17, line=5, column=4, role=Field, code=Ordinary}
+uses	3	{name="a", index=20, line=5, column=10, role=Bound, code=Ordinary}
+uses	4	{name="b", index=22, line=5, column=13, role=Bound, code=Ordinary}
+uses	5	{name="c", index=24, line=5, column=16, role=Bound, code=Ordinary}
+uses	6	{name="a", index=27, line=5, column=22, role=Read, code=Ordinary}
+uses	7	{name="b", index=29, line=5, column=26, role=Read, code=Ordinary}
+uses	8	{name="print_line", index=32, line=6, column=1, role=Read, code=Ordinary}
+uses	9	{name="xs", index=35, line=6, column=15, role=Read, code=Ordinary}
+uses	10	{name="join", index=37, line=6, column=18, role=Field, code=Ordinary}
 constants	1
 constants	0	1
 ghost_names	0

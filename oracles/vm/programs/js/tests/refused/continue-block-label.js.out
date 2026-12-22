@@ -1,2 +1,2 @@
-js: SyntaxError: Illegal continue statement: 'block' does not denote an iteration statement (line 4, column 5)
+js: SyntaxError: Illegal continue statement: 'block' does not denote an iteration statement (line 3, column 5)
 [exit 1]

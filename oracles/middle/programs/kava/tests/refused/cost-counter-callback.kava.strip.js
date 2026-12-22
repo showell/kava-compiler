@@ -1,4 +1,3 @@
-// refused: cost: the loop at line 6 walks `n`, and `n` is stepped inside a function, as often as it is called (line 4), so kava can't trace it to a size the claim `xs.length` names: walk a parameter or a local by name (line 6, column 3)
 function f(xs, ys) {
   let n = 0;
   xs.forEach((x) => { ++n; });

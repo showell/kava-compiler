@@ -1,4 +1,3 @@
-// refused: type: `n / 2` is number, and `half`'s result is i32: a number may hold a fraction or NaN, so name the rounding: `to_i32(math_floor(n / 2))`, or `div_trunc(a, b)` for a division rounded toward zero (line 3, column 10)
 function half(n: i32): i32 {
   return n / 2;
 }

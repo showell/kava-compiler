@@ -1,15 +1,15 @@
 kava-reader 1
 file	"class-not-a-class.kava"
 strip_edits	1
-strip_edits	0	{start=131, end=137, text=""}
+strip_edits	0	{start=5, end=11, text=""}
 checked_edits	2
-checked_edits	0	{start=131, end=137, text=""}
-checked_edits	1	{start=142, end=142, text=" if (!(c instanceof Nope)) $kava_fail(\"kava: type c: Nope failed (class-not-a-class.kava, line 2)\");"}
+checked_edits	0	{start=5, end=11, text=""}
+checked_edits	1	{start=16, end=16, text=" if (!(c instanceof Nope)) $kava_fail(\"kava: type c: Nope failed (class-not-a-class.kava, line 1)\");"}
 body_wraps	0
 uses	3
-uses	0	{name="c", index=1, line=2, column=5, role=Bound, code=Ordinary}
-uses	1	{name="print_line", index=7, line=3, column=1, role=Read, code=Ordinary}
-uses	2	{name="c", index=10, line=3, column=15, role=Read, code=Ordinary}
+uses	0	{name="c", index=1, line=1, column=5, role=Bound, code=Ordinary}
+uses	1	{name="print_line", index=7, line=2, column=1, role=Read, code=Ordinary}
+uses	2	{name="c", index=10, line=2, column=15, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0

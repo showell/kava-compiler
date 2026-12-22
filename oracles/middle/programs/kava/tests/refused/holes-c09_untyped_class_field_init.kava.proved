@@ -1,2 +1,2 @@
 kava-proved 1
-refused	tree	4	3	the program without its additions is not in the JavaScript subset: unsupported: class fields (set them on `this` in the constructor)
+refused	tree	3	3	the program without its additions is not in the JavaScript subset: unsupported: class fields (set them on `this` in the constructor)

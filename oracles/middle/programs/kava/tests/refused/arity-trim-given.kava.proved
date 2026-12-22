@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	4	21	arity: `a string's trim` takes no arguments, and is given 1: call it with none
+refused	typing	3	21	arity: `a string's trim` takes no arguments, and is given 1: call it with none

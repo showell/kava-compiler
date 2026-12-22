@@ -1,22 +1,22 @@
 kava-reader 1
 file	"arity-push-spread.kava"
 strip_edits	2
-strip_edits	0	{start=161, end=168, text=""}
-strip_edits	1	{start=183, end=190, text=""}
+strip_edits	0	{start=8, end=15, text=""}
+strip_edits	1	{start=30, end=37, text=""}
 checked_edits	4
-checked_edits	0	{start=161, end=168, text=""}
-checked_edits	1	{start=174, end=174, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type xs: i64[] failed (arity-push-spread.kava, line 2)\");"}
-checked_edits	2	{start=183, end=190, text=""}
-checked_edits	3	{start=200, end=200, text=" if (!((Array.isArray(ys) && ys.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type ys: i64[] failed (arity-push-spread.kava, line 3)\");"}
+checked_edits	0	{start=8, end=15, text=""}
+checked_edits	1	{start=21, end=21, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type xs: i64[] failed (arity-push-spread.kava, line 1)\");"}
+checked_edits	2	{start=30, end=37, text=""}
+checked_edits	3	{start=47, end=47, text=" if (!((Array.isArray(ys) && ys.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type ys: i64[] failed (arity-push-spread.kava, line 2)\");"}
 body_wraps	0
 uses	7
-uses	0	{name="xs", index=1, line=2, column=7, role=Bound, code=Ordinary}
-uses	1	{name="ys", index=11, line=3, column=7, role=Bound, code=Ordinary}
-uses	2	{name="xs", index=23, line=4, column=1, role=Read, code=Ordinary}
-uses	3	{name="push", index=25, line=4, column=4, role=Field, code=Ordinary}
-uses	4	{name="ys", index=28, line=4, column=12, role=Read, code=Ordinary}
-uses	5	{name="print_line", index=31, line=5, column=1, role=Read, code=Ordinary}
-uses	6	{name="xs", index=34, line=5, column=15, role=Read, code=Ordinary}
+uses	0	{name="xs", index=1, line=1, column=7, role=Bound, code=Ordinary}
+uses	1	{name="ys", index=11, line=2, column=7, role=Bound, code=Ordinary}
+uses	2	{name="xs", index=23, line=3, column=1, role=Read, code=Ordinary}
+uses	3	{name="push", index=25, line=3, column=4, role=Field, code=Ordinary}
+uses	4	{name="ys", index=28, line=3, column=12, role=Read, code=Ordinary}
+uses	5	{name="print_line", index=31, line=4, column=1, role=Read, code=Ordinary}
+uses	6	{name="xs", index=34, line=4, column=15, role=Read, code=Ordinary}
 constants	2
 constants	0	1
 constants	1	11

@@ -1,12 +1,12 @@
 code 0: form Ordinary
 code 1 (main): form Ordinary
-declaration 0 5:7
-1  MethodLookup 4:12
-3  CallMethod 4:12
-8  MakeClosure 5:26
-12  MethodLookup 6:12
-14  LoadBoxed 6:16
-15  TemplatePart 6:14
-16  CallMethod 6:12
+declaration 0 4:7
+1  MethodLookup 3:12
+3  CallMethod 3:12
+8  MakeClosure 4:26
+12  MethodLookup 5:12
+14  LoadBoxed 5:16
+15  TemplatePart 5:14
+16  CallMethod 5:12
 frame none
 [exit 0]

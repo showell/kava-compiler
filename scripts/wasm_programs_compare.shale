@@ -28,7 +28,7 @@
 -- and `COUNTED HAND: ...`, and fails on any difference. The three node
 -- checks run one after another (Steve 12-21: "Don't parallelize them,
 -- please. That never scales on this box."). take=1 writes this run's
--- census.txt, lowering_refused.txt, modules.txt, each differing .wasm-run
+-- census.txt, lowering_refused.txt, modules.txt, refused.txt, each differing .wasm-run
 -- (one that ends by proc_exit), each differing .wasm-frames and each differing .wasm-counted count over
 -- the held ones (scripts/held_files.shale), for a commit that moves them on
 -- purpose; a new program's .wasm-run is taken so (an empty file first), then
@@ -57,7 +57,7 @@ function main()
   local counts = run({"node", checks_dir() .. "/wasm_counted.mjs", real(folder)}, {timeout_ms = 300000, whole = 10000000, want = NODE_WANT})
   print(trim(join(last(lines(counts.out), 120), "\n")))
   if is_taking() then
-    taken_over(folder, {{"census.txt", oracles_wasm_census()}, {"lowering_refused.txt", oracles_wasm() .. "/lowering_refused.txt"}, {"modules.txt", oracles_wasm() .. "/modules.txt"}})
+    taken_over(folder, {{"census.txt", oracles_wasm_census()}, {"lowering_refused.txt", oracles_wasm() .. "/lowering_refused.txt"}, {"modules.txt", oracles_wasm() .. "/modules.txt"}, {"refused.txt", oracles_wasm() .. "/refused.txt"}})
     counts_taken(counts.out)
   end
   remove_tree(folder)

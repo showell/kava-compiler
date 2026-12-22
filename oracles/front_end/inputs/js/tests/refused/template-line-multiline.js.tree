@@ -6,13 +6,13 @@ n	3	1	Member
 n	4	1	Name
 a	5	1	console
 a	5	2	Global	0
-a	5	3	3	1
+a	5	3	2	1
 a	4	2	log
-a	4	3	3	8
+a	4	3	2	8
 n	3	2	Single
 n	6	1	Text
 a	7	1	before
-a	3	3	3	12
+a	3	3	2	12
 n	1	statements	Declare
 a	8	1	Const
 n	8	2	Declarator
@@ -20,7 +20,7 @@ n	9	pattern	Leaf
 n	10	1	ToName
 a	11	1	o
 a	11	2	Local	0	0
-a	11	3	4	7
+a	11	3	3	7
 n	9	init	Initialized
 n	12	1	ObjectLit
 n	13	1	Field
@@ -29,7 +29,7 @@ a	15	key	toString
 n	15	value	Number
 a	16	1	4014000000000000
 a	16	2	Integer
-a	9	at	4	7
+a	9	at	3	7
 n	1	statements	Declare
 a	17	1	Const
 n	17	2	Declarator
@@ -37,7 +37,7 @@ n	18	pattern	Leaf
 n	19	1	ToName
 a	20	1	s
 a	20	2	Local	0	1
-a	20	3	5	7
+a	20	3	4	7
 n	18	init	Initialized
 n	21	1	Template
 a	22	1	a\nb 
@@ -49,25 +49,25 @@ a	23	2	Integer
 n	22	2	Name
 a	24	1	o
 a	24	2	Local	0	0
-a	24	3	7	5
+a	24	3	6	5
+a	22	3	5	3
 a	22	3	6	3
-a	22	3	7	3
-a	18	at	5	7
+a	18	at	4	7
 n	1	statements	Expression
 n	25	1	Call
 n	26	1	Member
 n	27	1	Name
 a	28	1	console
 a	28	2	Global	0
-a	28	3	8	1
+a	28	3	7	1
 a	27	2	log
-a	27	3	8	8
+a	27	3	7	8
 n	26	2	Single
 n	29	1	Name
 a	30	1	s
 a	30	2	Local	0	1
-a	30	3	8	13
-a	26	3	8	12
+a	30	3	7	13
+a	26	3	7	12
 n	1	scoping	Scoped
 a	31	1	o
 a	31	1	s

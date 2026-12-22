@@ -7,16 +7,16 @@ n	3	pattern	Leaf
 n	4	1	ToName
 a	5	1	#methods Box
 a	5	2	Local	0	0
-a	5	3	2	1
+a	5	3	1	1
 n	3	init	Initialized
 n	6	1	ObjectLit
-a	3	at	2	1
+a	3	at	1	1
 n	2	2	Declarator
 n	8	pattern	Leaf
 n	9	1	ToName
 a	10	1	#construct Box
 a	10	2	Local	0	1
-a	10	3	2	1
+a	10	3	1	1
 n	8	init	Initialized
 n	11	1	Function
 n	12	1	FunctionDefinition
@@ -32,23 +32,23 @@ n	16	1	ToMember
 n	17	1	Name
 a	18	1	a
 a	18	2	Local	0	1
-a	18	3	5	5
+a	18	3	4	5
 a	17	2	length
 a	16	2	Set
 n	16	3	Number
 a	19	1	4022000000000000
 a	19	2	Integer
-a	16	4	5	5
+a	16	4	4	5
 a	13	capture	CapturesNothing
 a	13	form	Ordinary
-a	13	at	4	3
-a	8	at	2	1
+a	13	at	3	3
+a	8	at	1	1
 n	2	2	Declarator
 n	20	pattern	Leaf
 n	21	1	ToName
 a	22	1	Box
 a	22	2	Local	0	2
-a	22	3	2	1
+a	22	3	1	1
 n	20	init	Initialized
 n	23	1	Function
 n	24	1	FunctionDefinition
@@ -64,41 +64,41 @@ n	28	pattern	Leaf
 n	29	1	ToName
 a	30	1	this
 a	30	2	Local	0	1
-a	30	3	2	1
+a	30	3	1	1
 n	28	init	Initialized
 n	31	1	Instance
 a	32	1	Box
 n	32	2	Name
 a	33	1	#methods Box
 a	33	2	Local	1	0
-a	33	3	2	1
-a	28	at	2	1
+a	33	3	1	1
+a	28	at	1	1
 n	25	statements	Expression
 n	34	1	Call
 n	35	1	Name
 a	36	1	#construct Box
 a	36	2	Local	1	1
-a	36	3	2	1
+a	36	3	1	1
 n	35	2	Single
 n	37	1	Name
 a	38	1	this
 a	38	2	Local	0	1
-a	38	3	2	1
+a	38	3	1	1
 n	35	2	Single
 n	39	1	Name
 a	40	1	a
 a	40	2	Local	0	0
-a	40	3	2	1
-a	35	3	2	1
+a	40	3	1	1
+a	35	3	1	1
 n	25	statements	Return
 n	41	1	Name
 a	42	1	this
 a	42	2	Local	0	1
-a	42	3	2	1
+a	42	3	1	1
 a	25	capture	CapturesNothing
 a	25	form	MakesInstances
-a	25	at	2	1
-a	20	at	2	1
+a	25	at	1	1
+a	20	at	1	1
 n	1	statements	Declare
 a	43	1	Const
 n	43	2	Declarator
@@ -106,11 +106,11 @@ n	44	pattern	Leaf
 n	45	1	ToName
 a	46	1	XS
 a	46	2	Local	0	3
-a	46	3	8	7
+a	46	3	7	7
 n	44	init	Initialized
 n	47	1	ArrayLit
-a	48	2	8	19
-a	44	at	8	7
+a	48	2	7	19
+a	44	at	7	7
 n	1	statements	FunctionDeclaration
 n	49	1	FunctionDefinition
 a	50	name	g
@@ -123,38 +123,38 @@ n	53	pattern	Leaf
 n	54	1	ToName
 a	55	1	b
 a	55	2	Local	0	0
-a	55	3	10	9
+a	55	3	9	9
 n	53	init	Initialized
 n	56	1	Call
 n	57	1	Name
 a	58	1	Box
 a	58	2	Local	1	2
-a	58	3	10	22
+a	58	3	9	22
 n	57	2	Single
 n	59	1	Name
 a	60	1	XS
 a	60	2	Local	1	3
-a	60	3	10	26
-a	57	3	10	18
-a	53	at	10	9
+a	60	3	9	26
+a	57	3	9	18
+a	53	at	9	9
 n	50	statements	Return
 n	61	1	Member
 n	62	1	Name
 a	63	1	XS
 a	63	2	Local	1	3
-a	63	3	11	10
+a	63	3	10	10
 a	62	2	length
-a	62	3	11	12
+a	62	3	10	12
 a	50	capture	CapturesNothing
 a	50	form	Ordinary
-a	50	at	9	1
+a	50	at	8	1
 a	49	2	Local	0	4
 n	1	statements	Expression
 n	64	1	Call
 n	65	1	Name
 a	66	1	print_line
 a	66	2	Global	19
-a	66	3	13	1
+a	66	3	12	1
 n	65	2	Single
 n	67	1	Template
 a	68	1	
@@ -163,10 +163,10 @@ n	68	2	Call
 n	69	1	Name
 a	70	1	g
 a	70	2	Local	0	4
-a	70	3	13	15
-a	69	3	13	16
-a	68	3	13	13
-a	65	3	13	11
+a	70	3	12	15
+a	69	3	12	16
+a	68	3	12	13
+a	65	3	12	11
 n	1	scoping	Scoped
 a	71	1	#methods Box
 a	71	1	#construct Box

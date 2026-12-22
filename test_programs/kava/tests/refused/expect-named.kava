@@ -1,3 +1,2 @@
-// refused: `expect` is kava's: it states an example at the top level (`expect e;`), so a name can't be `expect`: rename it (line 2, column 5)
 let expect = 1;
 print_line(`${expect}`);

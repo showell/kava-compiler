@@ -1,39 +1,39 @@
 kava-reader 1
 file	"array-pop-proved-loop.kava"
 strip_edits	5
-strip_edits	0	{start=677, end=684, text=""}
-strip_edits	1	{start=687, end=692, text=""}
-strip_edits	2	{start=693, end=698, text=""}
-strip_edits	3	{start=713, end=718, text=""}
-strip_edits	4	{start=797, end=804, text=""}
+strip_edits	0	{start=463, end=470, text=""}
+strip_edits	1	{start=473, end=478, text=""}
+strip_edits	2	{start=479, end=484, text=""}
+strip_edits	3	{start=499, end=504, text=""}
+strip_edits	4	{start=583, end=590, text=""}
 checked_edits	8
-checked_edits	0	{start=677, end=684, text=""}
-checked_edits	1	{start=687, end=692, text=""}
-checked_edits	2	{start=693, end=698, text=""}
-checked_edits	3	{start=713, end=718, text=""}
-checked_edits	4	{start=771, end=777, text="{ const result ="}
-checked_edits	5	{start=787, end=787, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (array-pop-proved-loop.kava, line 8)\"); return result; }"}
-checked_edits	6	{start=797, end=804, text=""}
-checked_edits	7	{start=820, end=820, text=" if (!((Array.isArray(a) && a.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type a: i64[] failed (array-pop-proved-loop.kava, line 15)\");"}
+checked_edits	0	{start=463, end=470, text=""}
+checked_edits	1	{start=473, end=478, text=""}
+checked_edits	2	{start=479, end=484, text=""}
+checked_edits	3	{start=499, end=504, text=""}
+checked_edits	4	{start=557, end=563, text="{ const result ="}
+checked_edits	5	{start=573, end=573, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (array-pop-proved-loop.kava, line 7)\"); return result; }"}
+checked_edits	6	{start=583, end=590, text=""}
+checked_edits	7	{start=606, end=606, text=" if (!((Array.isArray(a) && a.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type a: i64[] failed (array-pop-proved-loop.kava, line 14)\");"}
 body_wraps	0
 uses	17
-uses	0	{name="shrink", index=1, line=8, column=10, role=Bound, code=Ordinary}
-uses	1	{name="a", index=3, line=8, column=17, role=Bound, code=Ordinary}
-uses	2	{name="n", index=9, line=8, column=27, role=Bound, code=Ordinary}
-uses	3	{name="x", index=19, line=9, column=12, role=Bound, code=Ordinary}
-uses	4	{name="x", index=25, line=9, column=24, role=Read, code=Ordinary}
-uses	5	{name="n", index=27, line=9, column=28, role=Read, code=Ordinary}
-uses	6	{name="x", index=30, line=9, column=33, role=Updated, code=Ordinary}
-uses	7	{name="a", index=33, line=10, column=5, role=Read, code=Ordinary}
-uses	8	{name="x", index=35, line=10, column=7, role=Read, code=Ordinary}
-uses	9	{name="a", index=40, line=11, column=5, role=Read, code=Ordinary}
-uses	10	{name="pop", index=42, line=11, column=7, role=Field, code=Ordinary}
-uses	11	{name="a", index=48, line=13, column=10, role=Read, code=Ordinary}
-uses	12	{name="length", index=50, line=13, column=12, role=Field, code=Ordinary}
-uses	13	{name="a", index=54, line=15, column=7, role=Bound, code=Ordinary}
-uses	14	{name="print_line", index=70, line=16, column=1, role=Read, code=Ordinary}
-uses	15	{name="shrink", index=73, line=16, column=15, role=Read, code=Ordinary}
-uses	16	{name="a", index=75, line=16, column=22, role=Read, code=Ordinary}
+uses	0	{name="shrink", index=1, line=7, column=10, role=Bound, code=Ordinary}
+uses	1	{name="a", index=3, line=7, column=17, role=Bound, code=Ordinary}
+uses	2	{name="n", index=9, line=7, column=27, role=Bound, code=Ordinary}
+uses	3	{name="x", index=19, line=8, column=12, role=Bound, code=Ordinary}
+uses	4	{name="x", index=25, line=8, column=24, role=Read, code=Ordinary}
+uses	5	{name="n", index=27, line=8, column=28, role=Read, code=Ordinary}
+uses	6	{name="x", index=30, line=8, column=33, role=Updated, code=Ordinary}
+uses	7	{name="a", index=33, line=9, column=5, role=Read, code=Ordinary}
+uses	8	{name="x", index=35, line=9, column=7, role=Read, code=Ordinary}
+uses	9	{name="a", index=40, line=10, column=5, role=Read, code=Ordinary}
+uses	10	{name="pop", index=42, line=10, column=7, role=Field, code=Ordinary}
+uses	11	{name="a", index=48, line=12, column=10, role=Read, code=Ordinary}
+uses	12	{name="length", index=50, line=12, column=12, role=Field, code=Ordinary}
+uses	13	{name="a", index=54, line=14, column=7, role=Bound, code=Ordinary}
+uses	14	{name="print_line", index=70, line=15, column=1, role=Read, code=Ordinary}
+uses	15	{name="shrink", index=73, line=15, column=15, role=Read, code=Ordinary}
+uses	16	{name="a", index=75, line=15, column=22, role=Read, code=Ordinary}
 constants	1
 constants	0	54
 ghost_names	0
@@ -43,7 +43,7 @@ loops	0	{first=16, past=47}
 bodies	1
 bodies	0	{first=16, past=52}
 loop_bodies	1
-loop_bodies	0	{line=9, first=32, past=47}
+loop_bodies	0	{line=8, first=32, past=47}
 sites	1
 sites	0	{index=42, kind=Called("pop")}
 cost_claims	0
@@ -54,7 +54,7 @@ functions	0	{name="shrink", first=16, past=52}
 bodies_typed	1
 bodies_typed	0	{first=16, past=52, typed=true}
 edge_guards	1
-edge_guards	0	{name="shrink", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type a: i64[]", line=8}, {position=1, test="$kava_is_i64($kava_a[1])", what="type n: i64", line=8}]}
+edge_guards	0	{name="shrink", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type a: i64[]", line=7}, {position=1, test="$kava_is_i64($kava_a[1])", what="type n: i64", line=7}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

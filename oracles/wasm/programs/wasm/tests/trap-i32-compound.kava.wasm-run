@@ -1,3 +1,3 @@
 2147483647
-kava: i32 overflow: `+=` (trap-i32-compound.kava, line 6, column 3)
+kava: i32 overflow: `+=` (trap-i32-compound.kava, line 5, column 3)
 [exit 1]

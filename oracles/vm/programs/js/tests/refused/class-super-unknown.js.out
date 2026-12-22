@@ -1,2 +1,2 @@
-js: unsupported: `super.fly`, which no parent class has (line 5, column 12)
+js: unsupported: `super.fly`, which no parent class has (line 4, column 12)
 [exit 1]

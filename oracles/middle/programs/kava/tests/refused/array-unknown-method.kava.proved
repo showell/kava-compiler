@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	3	14	type: `copyWithin` on a number[] isn't among the methods the type rules know: use `push`, `pop`, `includes`, `index_of`, `join`, `slice` or `filter`, or a loop
+refused	typing	2	14	type: `copyWithin` on a number[] isn't among the methods the type rules know: use `push`, `pop`, `includes`, `index_of`, `join`, `slice` or `filter`, or a loop

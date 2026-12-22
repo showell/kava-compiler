@@ -1,18 +1,18 @@
 kava-proved 1
 traps	2
-trap	0	9	31	Stepped(Increment)	i64
-trap	1	10	5	Stored	-
+trap	0	8	31	Stepped(Increment)	i64
+trap	1	9	5	Stored	-
 declared-fields	0
 bindings	4
-binding	0	8	17	Items(i64)
-binding	1	8	27	i64
-binding	2	9	12	i64
-binding	3	15	7	Items(i64)
+binding	0	7	17	Items(i64)
+binding	1	7	27	i64
+binding	2	8	12	i64
+binding	3	14	7	Items(i64)
 expressions	5
-expression	0	9	26	Binary	boolean
-expression	1	9	31	Step	i64
-expression	2	13	11	Member	i64
-expression	3	15	18	ArrayLit	Items(i64)
-expression	4	16	21	Call	i64
+expression	0	8	26	Binary	boolean
+expression	1	8	31	Step	i64
+expression	2	12	11	Member	i64
+expression	3	14	18	ArrayLit	Items(i64)
+expression	4	15	21	Call	i64
 signatures	1
-signature	0	8	1	"shrink"	Proved(i64)	[("a", Proved(Items(i64))), ("n", Proved(i64))]
+signature	0	7	1	"shrink"	Proved(i64)	[("a", Proved(Items(i64))), ("n", Proved(i64))]

@@ -1,5 +1,5 @@
 trip 0
 trip 1
 trip 2
-kava: i64 remainder by zero: `%` (trap-wrapped-remainder-zero.kava, line 9, column 21)
+kava: i64 remainder by zero: `%` (trap-wrapped-remainder-zero.kava, line 8, column 21)
 [exit 1]

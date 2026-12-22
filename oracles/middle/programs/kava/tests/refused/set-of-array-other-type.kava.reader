@@ -1,27 +1,27 @@
 kava-reader 1
 file	"set-of-array-other-type.kava"
 strip_edits	3
-strip_edits	0	{start=355, end=362, text=""}
-strip_edits	1	{start=363, end=368, text=""}
-strip_edits	2	{start=383, end=393, text=""}
+strip_edits	0	{start=145, end=152, text=""}
+strip_edits	1	{start=153, end=158, text=""}
+strip_edits	2	{start=173, end=183, text=""}
 checked_edits	6
-checked_edits	0	{start=355, end=362, text=""}
-checked_edits	1	{start=363, end=368, text=""}
-checked_edits	2	{start=383, end=393, text=""}
-checked_edits	3	{start=408, end=408, text=" if (!((seen instanceof Set && Array.from(seen).every(($kava_member_1) => $kava_is_i64($kava_member_1))))) $kava_fail(\"kava: type seen: Set<i64> failed (set-of-array-other-type.kava, line 5)\");"}
-checked_edits	4	{start=411, end=417, text="{ const result ="}
-checked_edits	5	{start=428, end=428, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (set-of-array-other-type.kava, line 4)\"); return result; }"}
+checked_edits	0	{start=145, end=152, text=""}
+checked_edits	1	{start=153, end=158, text=""}
+checked_edits	2	{start=173, end=183, text=""}
+checked_edits	3	{start=198, end=198, text=" if (!((seen instanceof Set && Array.from(seen).every(($kava_member_1) => $kava_is_i64($kava_member_1))))) $kava_fail(\"kava: type seen: Set<i64> failed (set-of-array-other-type.kava, line 4)\");"}
+checked_edits	4	{start=201, end=207, text="{ const result ="}
+checked_edits	5	{start=218, end=218, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (set-of-array-other-type.kava, line 3)\"); return result; }"}
 body_wraps	0
 uses	9
-uses	0	{name="distinct", index=1, line=4, column=10, role=Bound, code=Ordinary}
-uses	1	{name="xs", index=3, line=4, column=19, role=Bound, code=Ordinary}
-uses	2	{name="seen", index=13, line=5, column=9, role=Bound, code=Ordinary}
-uses	3	{name="Set", index=21, line=5, column=30, role=Read, code=Ordinary}
-uses	4	{name="xs", index=23, line=5, column=34, role=Read, code=Ordinary}
-uses	5	{name="seen", index=27, line=6, column=10, role=Read, code=Ordinary}
-uses	6	{name="size", index=29, line=6, column=15, role=Field, code=Ordinary}
-uses	7	{name="print_line", index=32, line=8, column=1, role=Read, code=Ordinary}
-uses	8	{name="distinct", index=35, line=8, column=15, role=Read, code=Ordinary}
+uses	0	{name="distinct", index=1, line=3, column=10, role=Bound, code=Ordinary}
+uses	1	{name="xs", index=3, line=3, column=19, role=Bound, code=Ordinary}
+uses	2	{name="seen", index=13, line=4, column=9, role=Bound, code=Ordinary}
+uses	3	{name="Set", index=21, line=4, column=30, role=Read, code=Ordinary}
+uses	4	{name="xs", index=23, line=4, column=34, role=Read, code=Ordinary}
+uses	5	{name="seen", index=27, line=5, column=10, role=Read, code=Ordinary}
+uses	6	{name="size", index=29, line=5, column=15, role=Field, code=Ordinary}
+uses	7	{name="print_line", index=32, line=7, column=1, role=Read, code=Ordinary}
+uses	8	{name="distinct", index=35, line=7, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	13
 ghost_names	0
@@ -39,7 +39,7 @@ functions	0	{name="distinct", first=12, past=31}
 bodies_typed	1
 bodies_typed	0	{first=12, past=31, typed=true}
 edge_guards	1
-edge_guards	0	{name="distinct", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i32($kava_item_1)))", what="type xs: i32[]", line=4}]}
+edge_guards	0	{name="distinct", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i32($kava_item_1)))", what="type xs: i32[]", line=3}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

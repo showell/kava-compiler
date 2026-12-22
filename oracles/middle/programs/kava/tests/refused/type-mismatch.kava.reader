@@ -1,25 +1,25 @@
 kava-reader 1
 file	"type-mismatch.kava"
 strip_edits	3
-strip_edits	0	{start=180, end=185, text=""}
-strip_edits	1	{start=186, end=191, text=""}
-strip_edits	2	{start=215, end=223, text=""}
+strip_edits	0	{start=12, end=17, text=""}
+strip_edits	1	{start=18, end=23, text=""}
+strip_edits	2	{start=47, end=55, text=""}
 checked_edits	6
-checked_edits	0	{start=180, end=185, text=""}
-checked_edits	1	{start=186, end=191, text=""}
-checked_edits	2	{start=196, end=202, text="{ const result ="}
-checked_edits	3	{start=205, end=205, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (type-mismatch.kava, line 2)\"); return result; }"}
-checked_edits	4	{start=215, end=223, text=""}
-checked_edits	5	{start=230, end=230, text=" if (!(typeof x === \"number\")) $kava_fail(\"kava: type x: number failed (type-mismatch.kava, line 5)\");"}
+checked_edits	0	{start=12, end=17, text=""}
+checked_edits	1	{start=18, end=23, text=""}
+checked_edits	2	{start=28, end=34, text="{ const result ="}
+checked_edits	3	{start=37, end=37, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (type-mismatch.kava, line 1)\"); return result; }"}
+checked_edits	4	{start=47, end=55, text=""}
+checked_edits	5	{start=62, end=62, text=" if (!(typeof x === \"number\")) $kava_fail(\"kava: type x: number failed (type-mismatch.kava, line 4)\");"}
 body_wraps	0
 uses	7
-uses	0	{name="f", index=1, line=2, column=10, role=Bound, code=Ordinary}
-uses	1	{name="n", index=3, line=2, column=12, role=Bound, code=Ordinary}
-uses	2	{name="n", index=11, line=3, column=10, role=Read, code=Ordinary}
-uses	3	{name="x", index=15, line=5, column=7, role=Bound, code=Ordinary}
-uses	4	{name="print_line", index=21, line=6, column=1, role=Read, code=Ordinary}
-uses	5	{name="f", index=24, line=6, column=15, role=Read, code=Ordinary}
-uses	6	{name="x", index=26, line=6, column=17, role=Read, code=Ordinary}
+uses	0	{name="f", index=1, line=1, column=10, role=Bound, code=Ordinary}
+uses	1	{name="n", index=3, line=1, column=12, role=Bound, code=Ordinary}
+uses	2	{name="n", index=11, line=2, column=10, role=Read, code=Ordinary}
+uses	3	{name="x", index=15, line=4, column=7, role=Bound, code=Ordinary}
+uses	4	{name="print_line", index=21, line=5, column=1, role=Read, code=Ordinary}
+uses	5	{name="f", index=24, line=5, column=15, role=Read, code=Ordinary}
+uses	6	{name="x", index=26, line=5, column=17, role=Read, code=Ordinary}
 constants	1
 constants	0	15
 ghost_names	0
@@ -37,7 +37,7 @@ functions	0	{name="f", first=10, past=13}
 bodies_typed	1
 bodies_typed	0	{first=10, past=13, typed=true}
 edge_guards	1
-edge_guards	0	{name="f", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type n: i32", line=2}]}
+edge_guards	0	{name="f", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type n: i32", line=1}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

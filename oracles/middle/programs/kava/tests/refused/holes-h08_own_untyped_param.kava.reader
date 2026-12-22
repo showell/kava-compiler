@@ -1,33 +1,33 @@
 kava-reader 1
 file	"holes-h08_own_untyped_param.kava"
 strip_edits	5
-strip_edits	0	{start=162, end=166, text=""}
-strip_edits	1	{start=201, end=206, text=""}
-strip_edits	2	{start=211, end=215, text=""}
-strip_edits	3	{start=223, end=230, text=""}
-strip_edits	4	{start=241, end=245, text=""}
+strip_edits	0	{start=11, end=15, text=""}
+strip_edits	1	{start=50, end=55, text=""}
+strip_edits	2	{start=60, end=64, text=""}
+strip_edits	3	{start=72, end=79, text=""}
+strip_edits	4	{start=90, end=94, text=""}
 checked_edits	9
-checked_edits	0	{start=162, end=166, text=""}
-checked_edits	1	{start=201, end=206, text=""}
-checked_edits	2	{start=211, end=215, text=""}
-checked_edits	3	{start=215, end=220, text="let"}
-checked_edits	4	{start=223, end=230, text=""}
-checked_edits	5	{start=236, end=236, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type xs: i64[] failed (holes-h08_own_untyped_param.kava, line 6)\");"}
-checked_edits	6	{start=241, end=247, text="((v) => (xs = $kava_poison(\"kava: xs is spent: it was handed over (holes-h08_own_untyped_param.kava, line 7)\"), v))($kava_live(xs))"}
-checked_edits	7	{start=252, end=258, text="{ const result ="}
-checked_edits	8	{start=261, end=261, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (holes-h08_own_untyped_param.kava, line 5)\"); return result; }"}
+checked_edits	0	{start=11, end=15, text=""}
+checked_edits	1	{start=50, end=55, text=""}
+checked_edits	2	{start=60, end=64, text=""}
+checked_edits	3	{start=64, end=69, text="let"}
+checked_edits	4	{start=72, end=79, text=""}
+checked_edits	5	{start=85, end=85, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type xs: i64[] failed (holes-h08_own_untyped_param.kava, line 5)\");"}
+checked_edits	6	{start=90, end=96, text="((v) => (xs = $kava_poison(\"kava: xs is spent: it was handed over (holes-h08_own_untyped_param.kava, line 6)\"), v))($kava_live(xs))"}
+checked_edits	7	{start=101, end=107, text="{ const result ="}
+checked_edits	8	{start=110, end=110, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (holes-h08_own_untyped_param.kava, line 4)\"); return result; }"}
 body_wraps	0
 uses	10
-uses	0	{name="f", index=1, line=2, column=10, role=Bound, code=Ordinary}
-uses	1	{name="a", index=4, line=2, column=16, role=Bound, code=Ordinary}
-uses	2	{name="a", index=7, line=3, column=3, role=Read, code=Ordinary}
-uses	3	{name="length", index=9, line=3, column=5, role=FieldWritten, code=Ordinary}
-uses	4	{name="g", index=15, line=5, column=10, role=Bound, code=Ordinary}
-uses	5	{name="xs", index=23, line=6, column=13, role=Bound, code=Ordinary}
-uses	6	{name="f", index=32, line=7, column=3, role=Read, code=Ordinary}
-uses	7	{name="xs", index=35, line=7, column=9, role=Handed, code=Ordinary}
-uses	8	{name="print_line", index=42, line=10, column=1, role=Read, code=Ordinary}
-uses	9	{name="g", index=45, line=10, column=15, role=Read, code=Ordinary}
+uses	0	{name="f", index=1, line=1, column=10, role=Bound, code=Ordinary}
+uses	1	{name="a", index=4, line=1, column=16, role=Bound, code=Ordinary}
+uses	2	{name="a", index=7, line=2, column=3, role=Read, code=Ordinary}
+uses	3	{name="length", index=9, line=2, column=5, role=FieldWritten, code=Ordinary}
+uses	4	{name="g", index=15, line=4, column=10, role=Bound, code=Ordinary}
+uses	5	{name="xs", index=23, line=5, column=13, role=Bound, code=Ordinary}
+uses	6	{name="f", index=32, line=6, column=3, role=Read, code=Ordinary}
+uses	7	{name="xs", index=35, line=6, column=9, role=Handed, code=Ordinary}
+uses	8	{name="print_line", index=42, line=9, column=1, role=Read, code=Ordinary}
+uses	9	{name="g", index=45, line=9, column=15, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0

@@ -1,17 +1,17 @@
 kava-reader 1
 file	"type-no-result.kava"
 strip_edits	1
-strip_edits	0	{start=266, end=274, text=""}
+strip_edits	0	{start=42, end=50, text=""}
 checked_edits	2
-checked_edits	0	{start=266, end=274, text=""}
-checked_edits	1	{start=284, end=284, text=" if (!(typeof rows === \"number\")) $kava_fail(\"kava: type rows: number failed (type-no-result.kava, line 5)\");"}
+checked_edits	0	{start=42, end=50, text=""}
+checked_edits	1	{start=60, end=60, text=" if (!(typeof rows === \"number\")) $kava_fail(\"kava: type rows: number failed (type-no-result.kava, line 4)\");"}
 body_wraps	0
 uses	5
-uses	0	{name="load", index=1, line=2, column=10, role=Bound, code=Ordinary}
-uses	1	{name="rows", index=10, line=5, column=7, role=Bound, code=Ordinary}
-uses	2	{name="load", index=14, line=5, column=22, role=Read, code=Ordinary}
-uses	3	{name="print_line", index=18, line=6, column=1, role=Read, code=Ordinary}
-uses	4	{name="rows", index=21, line=6, column=15, role=Read, code=Ordinary}
+uses	0	{name="load", index=1, line=1, column=10, role=Bound, code=Ordinary}
+uses	1	{name="rows", index=10, line=4, column=7, role=Bound, code=Ordinary}
+uses	2	{name="load", index=14, line=4, column=22, role=Read, code=Ordinary}
+uses	3	{name="print_line", index=18, line=5, column=1, role=Read, code=Ordinary}
+uses	4	{name="rows", index=21, line=5, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	10
 ghost_names	0

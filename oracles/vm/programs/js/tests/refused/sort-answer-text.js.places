@@ -1,12 +1,12 @@
 code 0: form Ordinary
-3  Binary 3:44
-4  Call 3:41
+3  Binary 2:44
+4  Call 2:41
 code 1 (main): form Ordinary
-1  MethodLookup 3:12
-4  MakeArray 3:13
-5  MethodLookup 3:24
-6  MakeClosure 3:25
-7  CallMethod 3:24
-8  CallMethod 3:12
+1  MethodLookup 2:12
+4  MakeArray 2:13
+5  MethodLookup 2:24
+6  MakeClosure 2:25
+7  CallMethod 2:24
+8  CallMethod 2:12
 frame none
 [exit 0]

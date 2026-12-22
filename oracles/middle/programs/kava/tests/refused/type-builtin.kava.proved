@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	2	19	type: `Number` has no known type (it is a builtin), and `m` is number: `Number` is a builtin kava gives no type: write a number value in its place
+refused	typing	1	19	type: `Number` has no known type (it is a builtin), and `m` is number: `Number` is a builtin kava gives no type: write a number value in its place

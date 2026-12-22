@@ -1,2 +1,2 @@
 kava-proved 1
-refused	expects	6	13	an `expect` only reads, so it can't hold `own`
+refused	expects	5	13	an `expect` only reads, so it can't hold `own`

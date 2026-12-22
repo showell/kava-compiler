@@ -1,17 +1,17 @@
 kava-reader 1
 file	"arity-push-two.kava"
 strip_edits	1
-strip_edits	0	{start=145, end=152, text=""}
+strip_edits	0	{start=8, end=15, text=""}
 checked_edits	2
-checked_edits	0	{start=145, end=152, text=""}
-checked_edits	1	{start=158, end=158, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type xs: i64[] failed (arity-push-two.kava, line 2)\");"}
+checked_edits	0	{start=8, end=15, text=""}
+checked_edits	1	{start=21, end=21, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type xs: i64[] failed (arity-push-two.kava, line 1)\");"}
 body_wraps	0
 uses	5
-uses	0	{name="xs", index=1, line=2, column=7, role=Bound, code=Ordinary}
-uses	1	{name="xs", index=10, line=3, column=1, role=Read, code=Ordinary}
-uses	2	{name="push", index=12, line=3, column=4, role=Field, code=Ordinary}
-uses	3	{name="print_line", index=19, line=4, column=1, role=Read, code=Ordinary}
-uses	4	{name="xs", index=22, line=4, column=15, role=Read, code=Ordinary}
+uses	0	{name="xs", index=1, line=1, column=7, role=Bound, code=Ordinary}
+uses	1	{name="xs", index=10, line=2, column=1, role=Read, code=Ordinary}
+uses	2	{name="push", index=12, line=2, column=4, role=Field, code=Ordinary}
+uses	3	{name="print_line", index=19, line=3, column=1, role=Read, code=Ordinary}
+uses	4	{name="xs", index=22, line=3, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	1
 ghost_names	0

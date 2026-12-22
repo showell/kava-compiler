@@ -1,42 +1,42 @@
 kava-reader 1
 file	"cost-constant-claim.kava"
 strip_edits	6
-strip_edits	0	{start=219, end=229, text=""}
-strip_edits	1	{start=233, end=243, text=""}
-strip_edits	2	{start=244, end=252, text=""}
-strip_edits	3	{start=252, end=266, text=""}
-strip_edits	4	{start=281, end=286, text=""}
-strip_edits	5	{start=364, end=414, text=""}
+strip_edits	0	{start=19, end=29, text=""}
+strip_edits	1	{start=33, end=43, text=""}
+strip_edits	2	{start=44, end=52, text=""}
+strip_edits	3	{start=52, end=66, text=""}
+strip_edits	4	{start=81, end=86, text=""}
+strip_edits	5	{start=164, end=214, text=""}
 checked_edits	11
-checked_edits	0	{start=219, end=229, text=""}
-checked_edits	1	{start=233, end=243, text=""}
-checked_edits	2	{start=244, end=252, text=""}
-checked_edits	3	{start=253, end=253, text="/* "}
-checked_edits	4	{start=266, end=266, text=" */"}
-checked_edits	5	{start=281, end=286, text=""}
-checked_edits	6	{start=334, end=340, text="{ const result ="}
-checked_edits	7	{start=343, end=343, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (cost-constant-claim.kava, line 2)\"); return result; }"}
-checked_edits	8	{start=350, end=356, text="{ const result ="}
-checked_edits	9	{start=360, end=360, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (cost-constant-claim.kava, line 2)\"); return result; }"}
-checked_edits	10	{start=364, end=376, text="function $kava_size_firstOf"}
+checked_edits	0	{start=19, end=29, text=""}
+checked_edits	1	{start=33, end=43, text=""}
+checked_edits	2	{start=44, end=52, text=""}
+checked_edits	3	{start=53, end=53, text="/* "}
+checked_edits	4	{start=66, end=66, text=" */"}
+checked_edits	5	{start=81, end=86, text=""}
+checked_edits	6	{start=134, end=140, text="{ const result ="}
+checked_edits	7	{start=143, end=143, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (cost-constant-claim.kava, line 1)\"); return result; }"}
+checked_edits	8	{start=150, end=156, text="{ const result ="}
+checked_edits	9	{start=160, end=160, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (cost-constant-claim.kava, line 1)\"); return result; }"}
+checked_edits	10	{start=164, end=176, text="function $kava_size_firstOf"}
 body_wraps	0
 uses	16
-uses	0	{name="firstOf", index=1, line=2, column=10, role=Bound, code=Ordinary}
-uses	1	{name="xs", index=3, line=2, column=18, role=Bound, code=Ordinary}
-uses	2	{name="ys", index=9, line=2, column=32, role=Bound, code=Ordinary}
-uses	3	{name="i", index=23, line=3, column=12, role=Bound, code=Ordinary}
-uses	4	{name="i", index=29, line=3, column=24, role=Read, code=Ordinary}
-uses	5	{name="i", index=34, line=3, column=33, role=Updated, code=Ordinary}
-uses	6	{name="ys", index=39, line=4, column=9, role=Read, code=Ordinary}
-uses	7	{name="includes", index=41, line=4, column=12, role=Field, code=Ordinary}
-uses	8	{name="xs", index=43, line=4, column=21, role=Read, code=Ordinary}
-uses	9	{name="i", index=45, line=4, column=24, role=Read, code=Ordinary}
-uses	10	{name="i", index=50, line=4, column=36, role=Read, code=Ordinary}
-uses	11	{name="n", index=61, line=9, column=14, role=Bound, code=Ordinary}
-uses	12	{name="range", index=66, line=10, column=11, role=Read, code=Ordinary}
-uses	13	{name="n", index=68, line=10, column=17, role=Read, code=Ordinary}
-uses	14	{name="range", index=71, line=10, column=21, role=Read, code=Ordinary}
-uses	15	{name="n", index=73, line=10, column=27, role=Read, code=Ordinary}
+uses	0	{name="firstOf", index=1, line=1, column=10, role=Bound, code=Ordinary}
+uses	1	{name="xs", index=3, line=1, column=18, role=Bound, code=Ordinary}
+uses	2	{name="ys", index=9, line=1, column=32, role=Bound, code=Ordinary}
+uses	3	{name="i", index=23, line=2, column=12, role=Bound, code=Ordinary}
+uses	4	{name="i", index=29, line=2, column=24, role=Read, code=Ordinary}
+uses	5	{name="i", index=34, line=2, column=33, role=Updated, code=Ordinary}
+uses	6	{name="ys", index=39, line=3, column=9, role=Read, code=Ordinary}
+uses	7	{name="includes", index=41, line=3, column=12, role=Field, code=Ordinary}
+uses	8	{name="xs", index=43, line=3, column=21, role=Read, code=Ordinary}
+uses	9	{name="i", index=45, line=3, column=24, role=Read, code=Ordinary}
+uses	10	{name="i", index=50, line=3, column=36, role=Read, code=Ordinary}
+uses	11	{name="n", index=61, line=8, column=14, role=Bound, code=Ordinary}
+uses	12	{name="range", index=66, line=9, column=11, role=Read, code=Ordinary}
+uses	13	{name="n", index=68, line=9, column=17, role=Read, code=Ordinary}
+uses	14	{name="range", index=71, line=9, column=21, role=Read, code=Ordinary}
+uses	15	{name="n", index=73, line=9, column=27, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -46,11 +46,11 @@ bodies	2
 bodies	0	{first=20, past=57}
 bodies	1	{first=64, past=77}
 loop_bodies	1
-loop_bodies	0	{line=3, first=36, past=53}
+loop_bodies	0	{line=2, first=36, past=53}
 sites	1
 sites	0	{index=41, kind=Called("includes")}
 cost_claims	1
-cost_claims	0	{name="firstOf", claim={over=Constant, token=17, line=2, column=54}, body=Framed({open=268, close=361}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(number), "number[]"), hold=Shared, rest=false, line=2, index=3}, {name=Named("ys"), shape=Typed(Items(number), "number[]"), hold=Shared, rest=false, line=2, index=9}], result_said=true, bound_to=""}
+cost_claims	0	{name="firstOf", claim={over=Constant, token=17, line=1, column=54}, body=Framed({open=68, close=161}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(number), "number[]"), hold=Shared, rest=false, line=1, index=3}, {name=Named("ys"), shape=Typed(Items(number), "number[]"), hold=Shared, rest=false, line=1, index=9}], result_said=true, bound_to=""}
 loop_claims	0
 sizes	1
 sizes	0	"firstOf"
@@ -60,7 +60,7 @@ bodies_typed	2
 bodies_typed	0	{first=20, past=57, typed=true}
 bodies_typed	1	{first=64, past=77, typed=false}
 edge_guards	1
-edge_guards	0	{name="firstOf", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => typeof $kava_item_1 === \"number\"))", what="type xs: number[]", line=2}, {position=1, test="(Array.isArray($kava_a[1]) && $kava_a[1].every(($kava_item_1) => typeof $kava_item_1 === \"number\"))", what="type ys: number[]", line=2}]}
+edge_guards	0	{name="firstOf", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => typeof $kava_item_1 === \"number\"))", what="type xs: number[]", line=1}, {position=1, test="(Array.isArray($kava_a[1]) && $kava_a[1].every(($kava_item_1) => typeof $kava_item_1 === \"number\"))", what="type ys: number[]", line=1}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

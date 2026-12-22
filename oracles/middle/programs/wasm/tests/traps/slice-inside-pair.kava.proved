@@ -2,8 +2,8 @@ kava-proved 1
 traps	0
 declared-fields	0
 bindings	1
-binding	0	5	7	string
+binding	0	4	7	string
 expressions	2
-expression	0	6	19	Call	string
-expression	1	7	19	Call	string
+expression	0	5	19	Call	string
+expression	1	6	19	Call	string
 signatures	0

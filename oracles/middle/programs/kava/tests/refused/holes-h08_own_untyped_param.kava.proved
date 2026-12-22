@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	7	9	type: `xs` is i64[], and `f`'s parameters have no type, so untyped code could change it: type that parameter as `i64[]`
+refused	typing	6	9	type: `xs` is i64[], and `f`'s parameters have no type, so untyped code could change it: type that parameter as `i64[]`

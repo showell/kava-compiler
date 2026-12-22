@@ -1,27 +1,27 @@
 kava-reader 1
 file	"contract-difference-unrelated.kava"
 strip_edits	4
-strip_edits	0	{start=220, end=225, text=""}
-strip_edits	1	{start=228, end=233, text=""}
-strip_edits	2	{start=234, end=239, text=""}
-strip_edits	3	{start=239, end=259, text=""}
+strip_edits	0	{start=14, end=19, text=""}
+strip_edits	1	{start=22, end=27, text=""}
+strip_edits	2	{start=28, end=33, text=""}
+strip_edits	3	{start=33, end=53, text=""}
 checked_edits	6
-checked_edits	0	{start=220, end=225, text=""}
-checked_edits	1	{start=228, end=233, text=""}
-checked_edits	2	{start=234, end=239, text=""}
-checked_edits	3	{start=239, end=259, text=""}
-checked_edits	4	{start=264, end=270, text="{ const result ="}
-checked_edits	5	{start=277, end=277, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (contract-difference-unrelated.kava, line 2)\"); return result; }"}
+checked_edits	0	{start=14, end=19, text=""}
+checked_edits	1	{start=22, end=27, text=""}
+checked_edits	2	{start=28, end=33, text=""}
+checked_edits	3	{start=33, end=53, text=""}
+checked_edits	4	{start=58, end=64, text="{ const result ="}
+checked_edits	5	{start=71, end=71, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (contract-difference-unrelated.kava, line 1)\"); return result; }"}
 body_wraps	0
 uses	8
-uses	0	{name="gap", index=1, line=2, column=10, role=Bound, code=Ordinary}
-uses	1	{name="a", index=3, line=2, column=14, role=Bound, code=Ordinary}
-uses	2	{name="b", index=7, line=2, column=22, role=Bound, code=Ordinary}
-uses	3	{name="result", index=16, line=2, column=48, role=Read, code=Clausal}
-uses	4	{name="b", index=19, line=3, column=10, role=Read, code=Ordinary}
-uses	5	{name="a", index=21, line=3, column=14, role=Read, code=Ordinary}
-uses	6	{name="print_line", index=24, line=5, column=1, role=Read, code=Ordinary}
-uses	7	{name="gap", index=27, line=5, column=15, role=Read, code=Ordinary}
+uses	0	{name="gap", index=1, line=1, column=10, role=Bound, code=Ordinary}
+uses	1	{name="a", index=3, line=1, column=14, role=Bound, code=Ordinary}
+uses	2	{name="b", index=7, line=1, column=22, role=Bound, code=Ordinary}
+uses	3	{name="result", index=16, line=1, column=48, role=Read, code=Clausal}
+uses	4	{name="b", index=19, line=2, column=10, role=Read, code=Ordinary}
+uses	5	{name="a", index=21, line=2, column=14, role=Read, code=Ordinary}
+uses	6	{name="print_line", index=24, line=4, column=1, role=Read, code=Ordinary}
+uses	7	{name="gap", index=27, line=4, column=15, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -38,7 +38,7 @@ functions	0	{name="gap", first=18, past=23}
 bodies_typed	1
 bodies_typed	0	{first=18, past=23, typed=true}
 edge_guards	1
-edge_guards	0	{name="gap", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type a: i32", line=2}, {position=1, test="$kava_is_i32($kava_a[1])", what="type b: i32", line=2}]}
+edge_guards	0	{name="gap", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type a: i32", line=1}, {position=1, test="$kava_is_i32($kava_a[1])", what="type b: i32", line=1}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

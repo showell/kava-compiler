@@ -2,10 +2,10 @@ kava-proved 1
 traps	0
 declared-fields	0
 bindings	1
-binding	0	4	15	Items(string)
+binding	0	3	15	Items(string)
 expressions	3
-expression	0	6	15	Member	i64
-expression	1	12	19	Call	i64
-expression	2	12	20	ArrayLit	Items(string)
+expression	0	5	15	Member	i64
+expression	1	11	19	Call	i64
+expression	2	11	20	ArrayLit	Items(string)
 signatures	1
-signature	0	4	1	"main"	Proved(i64)	[("words", Proved(Items(string)))]
+signature	0	3	1	"main"	Proved(i64)	[("words", Proved(Items(string)))]

@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	5	8	arity: `an array's fill` takes exactly 1 argument, and is given 0: fill the whole array with one value, `fill(v)`, or a part with a loop
+refused	typing	4	8	arity: `an array's fill` takes exactly 1 argument, and is given 0: fill the whole array with one value, `fill(v)`, or a part with a loop

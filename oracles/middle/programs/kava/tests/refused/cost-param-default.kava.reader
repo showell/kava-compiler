@@ -1,30 +1,30 @@
 kava-reader 1
 file	"cost-param-default.kava"
 strip_edits	2
-strip_edits	0	{start=388, end=402, text=""}
-strip_edits	1	{start=424, end=474, text=""}
+strip_edits	0	{start=200, end=214, text=""}
+strip_edits	1	{start=236, end=286, text=""}
 checked_edits	3
-checked_edits	0	{start=389, end=389, text="/* "}
-checked_edits	1	{start=402, end=402, text=" */"}
-checked_edits	2	{start=424, end=433, text="function $kava_size_main"}
+checked_edits	0	{start=201, end=201, text="/* "}
+checked_edits	1	{start=214, end=214, text=" */"}
+checked_edits	2	{start=236, end=245, text="function $kava_size_main"}
 body_wraps	0
 uses	16
-uses	0	{name="h", index=1, line=4, column=10, role=Bound, code=Ordinary}
-uses	1	{name="a", index=3, line=4, column=12, role=Bound, code=Ordinary}
-uses	2	{name="c", index=5, line=4, column=15, role=Bound, code=Ordinary}
-uses	3	{name="a", index=9, line=4, column=23, role=Read, code=Ordinary}
-uses	4	{name="c", index=14, line=5, column=10, role=Read, code=Ordinary}
-uses	5	{name="length", index=16, line=5, column=12, role=Field, code=Ordinary}
-uses	6	{name="main", index=20, line=8, column=10, role=Bound, code=Ordinary}
-uses	7	{name="xs", index=22, line=8, column=15, role=Bound, code=Ordinary}
-uses	8	{name="h", index=28, line=9, column=10, role=Read, code=Ordinary}
-uses	9	{name="xs", index=30, line=9, column=12, role=Read, code=Ordinary}
-uses	10	{name="n", index=37, line=12, column=11, role=Bound, code=Ordinary}
-uses	11	{name="range", index=42, line=13, column=11, role=Read, code=Ordinary}
-uses	12	{name="n", index=44, line=13, column=17, role=Read, code=Ordinary}
-uses	13	{name="map", index=47, line=13, column=20, role=Field, code=Ordinary}
-uses	14	{name="print_line", index=57, line=15, column=1, role=Read, code=Ordinary}
-uses	15	{name="main", index=60, line=15, column=15, role=Read, code=Ordinary}
+uses	0	{name="h", index=1, line=3, column=10, role=Bound, code=Ordinary}
+uses	1	{name="a", index=3, line=3, column=12, role=Bound, code=Ordinary}
+uses	2	{name="c", index=5, line=3, column=15, role=Bound, code=Ordinary}
+uses	3	{name="a", index=9, line=3, column=23, role=Read, code=Ordinary}
+uses	4	{name="c", index=14, line=4, column=10, role=Read, code=Ordinary}
+uses	5	{name="length", index=16, line=4, column=12, role=Field, code=Ordinary}
+uses	6	{name="main", index=20, line=7, column=10, role=Bound, code=Ordinary}
+uses	7	{name="xs", index=22, line=7, column=15, role=Bound, code=Ordinary}
+uses	8	{name="h", index=28, line=8, column=10, role=Read, code=Ordinary}
+uses	9	{name="xs", index=30, line=8, column=12, role=Read, code=Ordinary}
+uses	10	{name="n", index=37, line=11, column=11, role=Bound, code=Ordinary}
+uses	11	{name="range", index=42, line=12, column=11, role=Read, code=Ordinary}
+uses	12	{name="n", index=44, line=12, column=17, role=Read, code=Ordinary}
+uses	13	{name="map", index=47, line=12, column=20, role=Field, code=Ordinary}
+uses	14	{name="print_line", index=57, line=14, column=1, role=Read, code=Ordinary}
+uses	15	{name="main", index=60, line=14, column=15, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -39,7 +39,7 @@ sites	2
 sites	0	{index=8, kind=Spread}
 sites	1	{index=47, kind=Called("map")}
 cost_claims	1
-cost_claims	0	{name="main", claim={over=Constant, token=24, line=8, column=19}, body=Framed({open=404, close=421}), kind=Function, parameters=[{name=Named("xs"), shape=Untyped, hold=Shared, rest=false, line=8, index=22}], result_said=false, bound_to=""}
+cost_claims	0	{name="main", claim={over=Constant, token=24, line=7, column=19}, body=Framed({open=216, close=233}), kind=Function, parameters=[{name=Named("xs"), shape=Untyped, hold=Shared, rest=false, line=7, index=22}], result_said=false, bound_to=""}
 loop_claims	0
 sizes	1
 sizes	0	"main"

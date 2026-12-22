@@ -1,16 +1,16 @@
 kava-reader 1
 file	"literal-return-trailing-point.kava"
 strip_edits	1
-strip_edits	0	{start=233, end=238, text=""}
+strip_edits	0	{start=88, end=93, text=""}
 checked_edits	3
-checked_edits	0	{start=233, end=238, text=""}
-checked_edits	1	{start=243, end=249, text="{ const result ="}
-checked_edits	2	{start=253, end=253, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (literal-return-trailing-point.kava, line 3)\"); return result; }"}
+checked_edits	0	{start=88, end=93, text=""}
+checked_edits	1	{start=98, end=104, text="{ const result ="}
+checked_edits	2	{start=108, end=108, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (literal-return-trailing-point.kava, line 2)\"); return result; }"}
 body_wraps	0
 uses	3
-uses	0	{name="g", index=1, line=3, column=10, role=Bound, code=Ordinary}
-uses	1	{name="print_line", index=11, line=6, column=1, role=Read, code=Ordinary}
-uses	2	{name="g", index=14, line=6, column=15, role=Read, code=Ordinary}
+uses	0	{name="g", index=1, line=2, column=10, role=Bound, code=Ordinary}
+uses	1	{name="print_line", index=11, line=5, column=1, role=Read, code=Ordinary}
+uses	2	{name="g", index=14, line=5, column=15, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0

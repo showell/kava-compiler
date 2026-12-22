@@ -1,8 +1,8 @@
 code 0 (main): form Ordinary
-declaration 0 2:7
-3  MethodLookup 3:12
-5  MethodLookup 3:29
-7  CallMethod 3:29
-8  CallMethod 3:12
+declaration 0 1:7
+3  MethodLookup 2:12
+5  MethodLookup 2:29
+7  CallMethod 2:29
+8  CallMethod 2:12
 frame none
 [exit 0]

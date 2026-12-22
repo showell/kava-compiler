@@ -11,12 +11,12 @@ n	5	1	Member
 n	6	1	Name
 a	7	1	list
 a	7	2	Local	0	0
-a	7	3	2	34
+a	7	3	1	34
 a	6	2	length
-a	6	3	2	38
+a	6	3	1	38
 a	3	capture	CapturesNothing
 a	3	form	Ordinary
-a	3	at	2	1
+a	3	at	1	1
 a	2	2	Local	0	0
 n	1	statements	Declare
 a	8	1	Let
@@ -25,7 +25,7 @@ n	9	pattern	Leaf
 n	10	1	ToName
 a	11	1	items
 a	11	2	Local	0	1
-a	11	3	3	9
+a	11	3	2	9
 n	9	init	Initialized
 n	12	1	ArrayLit
 n	13	1	Single
@@ -36,14 +36,14 @@ n	13	1	Single
 n	16	1	Number
 a	17	1	4000000000000000
 a	17	2	Integer
-a	13	2	3	17
-a	9	at	3	9
+a	13	2	2	17
+a	9	at	2	9
 n	1	statements	Expression
 n	18	1	Call
 n	19	1	Name
 a	20	1	print_line
 a	20	2	Global	19
-a	20	3	4	1
+a	20	3	3	1
 n	19	2	Single
 n	21	1	Template
 a	22	1	
@@ -52,15 +52,15 @@ n	22	2	Call
 n	23	1	Name
 a	24	1	keep
 a	24	2	Local	0	0
-a	24	3	4	15
+a	24	3	3	15
 n	23	2	Single
 n	25	1	Name
 a	26	1	items
 a	26	2	Local	0	1
-a	26	3	4	25
-a	23	3	4	19
-a	22	3	4	13
-a	19	3	4	11
+a	26	3	3	25
+a	23	3	3	19
+a	22	3	3	13
+a	19	3	3	11
 n	1	scoping	Scoped
 a	27	1	keep
 a	27	1	items

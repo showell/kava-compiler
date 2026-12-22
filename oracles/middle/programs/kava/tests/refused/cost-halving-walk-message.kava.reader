@@ -1,69 +1,69 @@
 kava-reader 1
 file	"cost-halving-walk-message.kava"
 strip_edits	8
-strip_edits	0	{start=461, end=471, text=""}
-strip_edits	1	{start=474, end=482, text=""}
-strip_edits	2	{start=483, end=488, text=""}
-strip_edits	3	{start=488, end=516, text=""}
-strip_edits	4	{start=527, end=532, text=""}
-strip_edits	5	{start=546, end=551, text=""}
-strip_edits	6	{start=606, end=611, text=""}
-strip_edits	7	{start=724, end=827, text=""}
+strip_edits	0	{start=174, end=184, text=""}
+strip_edits	1	{start=187, end=195, text=""}
+strip_edits	2	{start=196, end=201, text=""}
+strip_edits	3	{start=201, end=229, text=""}
+strip_edits	4	{start=240, end=245, text=""}
+strip_edits	5	{start=259, end=264, text=""}
+strip_edits	6	{start=319, end=324, text=""}
+strip_edits	7	{start=437, end=540, text=""}
 checked_edits	14
-checked_edits	0	{start=461, end=471, text=""}
-checked_edits	1	{start=474, end=482, text=""}
-checked_edits	2	{start=483, end=488, text=""}
-checked_edits	3	{start=489, end=489, text="/* "}
-checked_edits	4	{start=516, end=516, text=" */"}
-checked_edits	5	{start=527, end=532, text=""}
-checked_edits	6	{start=537, end=537, text=" if (!($kava_is_i32(lo))) $kava_fail(\"kava: type lo: i32 failed (cost-halving-walk-message.kava, line 5)\");"}
-checked_edits	7	{start=546, end=551, text=""}
-checked_edits	8	{start=572, end=572, text=" if (!($kava_is_i32(hi))) $kava_fail(\"kava: type hi: i32 failed (cost-halving-walk-message.kava, line 6)\");"}
-checked_edits	9	{start=606, end=611, text=""}
-checked_edits	10	{start=636, end=636, text=" if (!($kava_is_i32(mid))) $kava_fail(\"kava: type mid: i32 failed (cost-halving-walk-message.kava, line 8)\");"}
-checked_edits	11	{start=710, end=716, text="{ const result ="}
-checked_edits	12	{start=720, end=720, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (cost-halving-walk-message.kava, line 4)\"); return result; }"}
-checked_edits	13	{start=724, end=737, text="function $kava_size_searched"}
+checked_edits	0	{start=174, end=184, text=""}
+checked_edits	1	{start=187, end=195, text=""}
+checked_edits	2	{start=196, end=201, text=""}
+checked_edits	3	{start=202, end=202, text="/* "}
+checked_edits	4	{start=229, end=229, text=" */"}
+checked_edits	5	{start=240, end=245, text=""}
+checked_edits	6	{start=250, end=250, text=" if (!($kava_is_i32(lo))) $kava_fail(\"kava: type lo: i32 failed (cost-halving-walk-message.kava, line 4)\");"}
+checked_edits	7	{start=259, end=264, text=""}
+checked_edits	8	{start=285, end=285, text=" if (!($kava_is_i32(hi))) $kava_fail(\"kava: type hi: i32 failed (cost-halving-walk-message.kava, line 5)\");"}
+checked_edits	9	{start=319, end=324, text=""}
+checked_edits	10	{start=349, end=349, text=" if (!($kava_is_i32(mid))) $kava_fail(\"kava: type mid: i32 failed (cost-halving-walk-message.kava, line 7)\");"}
+checked_edits	11	{start=423, end=429, text="{ const result ="}
+checked_edits	12	{start=433, end=433, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (cost-halving-walk-message.kava, line 3)\"); return result; }"}
+checked_edits	13	{start=437, end=450, text="function $kava_size_searched"}
 body_wraps	0
 uses	38
-uses	0	{name="searched", index=1, line=4, column=10, role=Bound, code=Ordinary}
-uses	1	{name="xs", index=3, line=4, column=19, role=Bound, code=Ordinary}
-uses	2	{name="x", index=9, line=4, column=33, role=Bound, code=Ordinary}
-uses	3	{name="xs", index=18, line=4, column=66, role=Read, code=Clausal}
-uses	4	{name="length", index=20, line=4, column=69, role=Field, code=Clausal}
-uses	5	{name="lo", index=24, line=5, column=7, role=Bound, code=Ordinary}
-uses	6	{name="hi", index=31, line=6, column=7, role=Bound, code=Ordinary}
-uses	7	{name="to_i32", index=35, line=6, column=17, role=Read, code=Ordinary}
-uses	8	{name="xs", index=37, line=6, column=24, role=Read, code=Ordinary}
-uses	9	{name="length", index=39, line=6, column=27, role=Field, code=Ordinary}
-uses	10	{name="lo", index=44, line=7, column=10, role=Read, code=Ordinary}
-uses	11	{name="hi", index=46, line=7, column=15, role=Read, code=Ordinary}
-uses	12	{name="mid", index=50, line=8, column=11, role=Bound, code=Ordinary}
-uses	13	{name="div_trunc", index=54, line=8, column=22, role=Read, code=Ordinary}
-uses	14	{name="lo", index=56, line=8, column=32, role=Read, code=Ordinary}
-uses	15	{name="hi", index=58, line=8, column=37, role=Read, code=Ordinary}
-uses	16	{name="xs", index=65, line=9, column=9, role=Read, code=Ordinary}
-uses	17	{name="index_of", index=67, line=9, column=12, role=Field, code=Ordinary}
-uses	18	{name="x", index=69, line=9, column=21, role=Read, code=Ordinary}
-uses	19	{name="mid", index=72, line=9, column=26, role=Read, code=Ordinary}
-uses	20	{name="lo", index=74, line=9, column=31, role=Assigned, code=Ordinary}
-uses	21	{name="mid", index=76, line=9, column=36, role=Read, code=Ordinary}
-uses	22	{name="hi", index=81, line=10, column=10, role=Assigned, code=Ordinary}
-uses	23	{name="mid", index=83, line=10, column=15, role=Read, code=Ordinary}
-uses	24	{name="lo", index=89, line=12, column=10, role=Read, code=Ordinary}
-uses	25	{name="n", index=95, line=15, column=15, role=Bound, code=Ordinary}
-uses	26	{name="xs", index=99, line=16, column=9, role=Bound, code=Ordinary}
-uses	27	{name="i", index=107, line=17, column=12, role=Bound, code=Ordinary}
-uses	28	{name="i", index=111, line=17, column=19, role=Read, code=Ordinary}
-uses	29	{name="n", index=113, line=17, column=23, role=Read, code=Ordinary}
-uses	30	{name="i", index=116, line=17, column=28, role=Updated, code=Ordinary}
-uses	31	{name="xs", index=118, line=17, column=31, role=Read, code=Ordinary}
-uses	32	{name="push", index=120, line=17, column=34, role=Field, code=Ordinary}
-uses	33	{name="i", index=122, line=17, column=39, role=Read, code=Ordinary}
-uses	34	{name="xs", index=127, line=18, column=11, role=Read, code=Ordinary}
-uses	35	{name="n", index=129, line=18, column=15, role=Read, code=Ordinary}
-uses	36	{name="print_line", index=135, line=20, column=1, role=Read, code=Ordinary}
-uses	37	{name="searched", index=138, line=20, column=15, role=Read, code=Ordinary}
+uses	0	{name="searched", index=1, line=3, column=10, role=Bound, code=Ordinary}
+uses	1	{name="xs", index=3, line=3, column=19, role=Bound, code=Ordinary}
+uses	2	{name="x", index=9, line=3, column=33, role=Bound, code=Ordinary}
+uses	3	{name="xs", index=18, line=3, column=66, role=Read, code=Clausal}
+uses	4	{name="length", index=20, line=3, column=69, role=Field, code=Clausal}
+uses	5	{name="lo", index=24, line=4, column=7, role=Bound, code=Ordinary}
+uses	6	{name="hi", index=31, line=5, column=7, role=Bound, code=Ordinary}
+uses	7	{name="to_i32", index=35, line=5, column=17, role=Read, code=Ordinary}
+uses	8	{name="xs", index=37, line=5, column=24, role=Read, code=Ordinary}
+uses	9	{name="length", index=39, line=5, column=27, role=Field, code=Ordinary}
+uses	10	{name="lo", index=44, line=6, column=10, role=Read, code=Ordinary}
+uses	11	{name="hi", index=46, line=6, column=15, role=Read, code=Ordinary}
+uses	12	{name="mid", index=50, line=7, column=11, role=Bound, code=Ordinary}
+uses	13	{name="div_trunc", index=54, line=7, column=22, role=Read, code=Ordinary}
+uses	14	{name="lo", index=56, line=7, column=32, role=Read, code=Ordinary}
+uses	15	{name="hi", index=58, line=7, column=37, role=Read, code=Ordinary}
+uses	16	{name="xs", index=65, line=8, column=9, role=Read, code=Ordinary}
+uses	17	{name="index_of", index=67, line=8, column=12, role=Field, code=Ordinary}
+uses	18	{name="x", index=69, line=8, column=21, role=Read, code=Ordinary}
+uses	19	{name="mid", index=72, line=8, column=26, role=Read, code=Ordinary}
+uses	20	{name="lo", index=74, line=8, column=31, role=Assigned, code=Ordinary}
+uses	21	{name="mid", index=76, line=8, column=36, role=Read, code=Ordinary}
+uses	22	{name="hi", index=81, line=9, column=10, role=Assigned, code=Ordinary}
+uses	23	{name="mid", index=83, line=9, column=15, role=Read, code=Ordinary}
+uses	24	{name="lo", index=89, line=11, column=10, role=Read, code=Ordinary}
+uses	25	{name="n", index=95, line=14, column=15, role=Bound, code=Ordinary}
+uses	26	{name="xs", index=99, line=15, column=9, role=Bound, code=Ordinary}
+uses	27	{name="i", index=107, line=16, column=12, role=Bound, code=Ordinary}
+uses	28	{name="i", index=111, line=16, column=19, role=Read, code=Ordinary}
+uses	29	{name="n", index=113, line=16, column=23, role=Read, code=Ordinary}
+uses	30	{name="i", index=116, line=16, column=28, role=Updated, code=Ordinary}
+uses	31	{name="xs", index=118, line=16, column=31, role=Read, code=Ordinary}
+uses	32	{name="push", index=120, line=16, column=34, role=Field, code=Ordinary}
+uses	33	{name="i", index=122, line=16, column=39, role=Read, code=Ordinary}
+uses	34	{name="xs", index=127, line=17, column=11, role=Read, code=Ordinary}
+uses	35	{name="n", index=129, line=17, column=15, role=Read, code=Ordinary}
+uses	36	{name="print_line", index=135, line=19, column=1, role=Read, code=Ordinary}
+uses	37	{name="searched", index=138, line=19, column=15, role=Read, code=Ordinary}
 constants	2
 constants	0	50
 constants	1	99
@@ -76,13 +76,13 @@ bodies	2
 bodies	0	{first=23, past=91}
 bodies	1	{first=98, past=134}
 loop_bodies	2
-loop_bodies	0	{line=7, first=48, past=88}
-loop_bodies	1	{line=17, first=118, past=125}
+loop_bodies	0	{line=6, first=48, past=88}
+loop_bodies	1	{line=16, first=118, past=125}
 sites	2
 sites	0	{index=67, kind=Called("index_of")}
 sites	1	{index=120, kind=Called("push")}
 cost_claims	1
-cost_claims	0	{name="searched", claim={over=Over({class=Logarithmic, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=15, line=4, column=49}, body=Framed({open=518, close=721}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(number), "number[]"), hold=Shared, rest=false, line=4, index=3}, {name=Named("x"), shape=Typed(number, "number"), hold=Shared, rest=false, line=4, index=9}], result_said=true, bound_to=""}
+cost_claims	0	{name="searched", claim={over=Over({class=Logarithmic, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=15, line=3, column=49}, body=Framed({open=231, close=434}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(number), "number[]"), hold=Shared, rest=false, line=3, index=3}, {name=Named("x"), shape=Typed(number, "number"), hold=Shared, rest=false, line=3, index=9}], result_said=true, bound_to=""}
 loop_claims	0
 sizes	1
 sizes	0	"searched"
@@ -92,7 +92,7 @@ bodies_typed	2
 bodies_typed	0	{first=23, past=91, typed=true}
 bodies_typed	1	{first=98, past=134, typed=false}
 edge_guards	1
-edge_guards	0	{name="searched", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => typeof $kava_item_1 === \"number\"))", what="type xs: number[]", line=4}, {position=1, test="typeof $kava_a[1] === \"number\"", what="type x: number", line=4}]}
+edge_guards	0	{name="searched", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => typeof $kava_item_1 === \"number\"))", what="type xs: number[]", line=3}, {position=1, test="typeof $kava_a[1] === \"number\"", what="type x: number", line=3}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

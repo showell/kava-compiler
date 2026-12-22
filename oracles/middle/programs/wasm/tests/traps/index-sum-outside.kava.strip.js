@@ -1,4 +1,3 @@
-// trap: kava: item read outside the array: `[]`
 // A sum within 2^53 read at once as an item past the array's length traps
 // with the read's message (wasm/roc/LowerTraps.roc, `index_sum_trap`).
 const xs = [1, 2, 3];

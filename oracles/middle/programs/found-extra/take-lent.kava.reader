@@ -1,29 +1,29 @@
 kava-reader 1
 file	"take-lent.kava"
 strip_edits	3
-strip_edits	0	{start=130, end=135, text=""}
-strip_edits	1	{start=162, end=166, text=""}
-strip_edits	2	{start=208, end=213, text=""}
+strip_edits	0	{start=15, end=20, text=""}
+strip_edits	1	{start=47, end=51, text=""}
+strip_edits	2	{start=93, end=98, text=""}
 checked_edits	6
-checked_edits	0	{start=130, end=135, text=""}
-checked_edits	1	{start=139, end=139, text=" q = $kava_lend(q, \"kava: lent q failed: it was written (take-lent.kava, line 2)\");"}
-checked_edits	2	{start=162, end=166, text=""}
-checked_edits	3	{start=166, end=171, text="let"}
-checked_edits	4	{start=208, end=213, text="$kava_lend("}
-checked_edits	5	{start=214, end=214, text=", \"kava: lent q failed: it was written (take-lent.kava, line 6)\")"}
+checked_edits	0	{start=15, end=20, text=""}
+checked_edits	1	{start=24, end=24, text=" q = $kava_lend(q, \"kava: lent q failed: it was written (take-lent.kava, line 1)\");"}
+checked_edits	2	{start=47, end=51, text=""}
+checked_edits	3	{start=51, end=56, text="let"}
+checked_edits	4	{start=93, end=98, text="$kava_lend("}
+checked_edits	5	{start=99, end=99, text=", \"kava: lent q failed: it was written (take-lent.kava, line 5)\")"}
 body_wraps	0
 uses	11
-uses	0	{name="first", index=1, line=2, column=10, role=Bound, code=Ordinary}
-uses	1	{name="q", index=4, line=2, column=21, role=Bound, code=Ordinary}
-uses	2	{name="q", index=8, line=3, column=10, role=Read, code=Ordinary}
-uses	3	{name="take", index=10, line=3, column=12, role=Field, code=Ordinary}
-uses	4	{name="q", index=18, line=5, column=11, role=Bound, code=Ordinary}
-uses	5	{name="print_line", index=30, line=6, column=1, role=Read, code=Ordinary}
-uses	6	{name="first", index=33, line=6, column=15, role=Read, code=Ordinary}
-uses	7	{name="q", index=36, line=6, column=26, role=Read, code=Ordinary}
-uses	8	{name="length", index=39, line=6, column=29, role=Field, code=Ordinary}
-uses	9	{name="q", index=41, line=6, column=39, role=Read, code=Ordinary}
-uses	10	{name="length", index=43, line=6, column=41, role=Field, code=Ordinary}
+uses	0	{name="first", index=1, line=1, column=10, role=Bound, code=Ordinary}
+uses	1	{name="q", index=4, line=1, column=21, role=Bound, code=Ordinary}
+uses	2	{name="q", index=8, line=2, column=10, role=Read, code=Ordinary}
+uses	3	{name="take", index=10, line=2, column=12, role=Field, code=Ordinary}
+uses	4	{name="q", index=18, line=4, column=11, role=Bound, code=Ordinary}
+uses	5	{name="print_line", index=30, line=5, column=1, role=Read, code=Ordinary}
+uses	6	{name="first", index=33, line=5, column=15, role=Read, code=Ordinary}
+uses	7	{name="q", index=36, line=5, column=26, role=Read, code=Ordinary}
+uses	8	{name="length", index=39, line=5, column=29, role=Field, code=Ordinary}
+uses	9	{name="q", index=41, line=5, column=39, role=Read, code=Ordinary}
+uses	10	{name="length", index=43, line=5, column=41, role=Field, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0

@@ -12,30 +12,30 @@ n	6	pattern	Leaf
 n	7	1	ToName
 a	8	1	m
 a	8	2	Local	0	0
-a	8	3	4	9
+a	8	3	3	9
 n	6	init	Initialized
 n	9	1	New
 n	10	1	Name
 a	11	1	Map
 a	11	2	Global	17
-a	11	3	4	17
-a	10	3	4	13
-a	6	at	4	9
+a	11	3	3	17
+a	10	3	3	13
+a	6	at	3	9
 n	3	statements	Return
 n	12	1	Name
 a	13	1	m
 a	13	2	Local	0	0
-a	13	3	5	10
+a	13	3	4	10
 a	3	capture	CapturesNothing
 a	3	form	Ordinary
-a	3	at	3	1
+a	3	at	2	1
 a	2	2	Local	0	0
 n	1	statements	Expression
 n	14	1	Call
 n	15	1	Name
 a	16	1	print_line
 a	16	2	Global	19
-a	16	3	7	1
+a	16	3	6	1
 n	15	2	Single
 n	17	1	Template
 a	18	1	
@@ -45,12 +45,12 @@ n	19	1	Call
 n	20	1	Name
 a	21	1	made
 a	21	2	Local	0	0
-a	21	3	7	15
-a	20	3	7	19
+a	21	3	6	15
+a	20	3	6	19
 a	19	2	size
-a	19	3	7	21
-a	18	3	7	13
-a	15	3	7	11
+a	19	3	6	21
+a	18	3	6	13
+a	15	3	6	11
 n	1	scoping	Scoped
 a	22	1	made
 a	1	capture	Captures

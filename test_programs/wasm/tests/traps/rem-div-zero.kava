@@ -1,4 +1,3 @@
-// trap: kava: i64 remainder by zero: `%`
 // A `%` paired with the `divTrunc` after it (wasm/roc/LowerDivisions.roc)
 // still traps on a 0 divisor, at the `%`, before the division.
 function split(a: i64, b: i64): i64 {

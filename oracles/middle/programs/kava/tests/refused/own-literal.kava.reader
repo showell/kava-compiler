@@ -1,2 +1,2 @@
 kava-reader 1
-refused	reader	3	20	`own` hands over a variable: a literal has no owner to hand it over; name it first (`const o = {...}`) or pass it bare
+refused	reader	2	20	`own` hands over a variable: a literal has no owner to hand it over; name it first (`const o = {...}`) or pass it bare

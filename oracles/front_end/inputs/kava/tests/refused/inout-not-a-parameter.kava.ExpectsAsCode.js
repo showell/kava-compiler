@@ -1,4 +1,3 @@
-// refused: `size`'s parameter `xs` is not `inout` (line 4, column 12)
 function size(xs) { return xs.length; }
 let items = [1];
 size(      items);

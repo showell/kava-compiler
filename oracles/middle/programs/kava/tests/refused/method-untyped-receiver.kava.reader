@@ -1,20 +1,20 @@
 kava-reader 1
 file	"method-untyped-receiver.kava"
 strip_edits	1
-strip_edits	0	{start=423, end=428, text=""}
+strip_edits	0	{start=221, end=226, text=""}
 checked_edits	2
-checked_edits	0	{start=423, end=428, text=""}
-checked_edits	1	{start=447, end=447, text=" if (!($kava_is_i32(n))) $kava_fail(\"kava: type n: i32 failed (method-untyped-receiver.kava, line 9)\");"}
+checked_edits	0	{start=221, end=226, text=""}
+checked_edits	1	{start=245, end=245, text=" if (!($kava_is_i32(n))) $kava_fail(\"kava: type n: i32 failed (method-untyped-receiver.kava, line 8)\");"}
 body_wraps	0
 uses	8
-uses	0	{name="made", index=1, line=5, column=10, role=Bound, code=Ordinary}
-uses	1	{name="arr", index=16, line=8, column=7, role=Bound, code=Ordinary}
-uses	2	{name="made", index=18, line=8, column=13, role=Read, code=Ordinary}
-uses	3	{name="n", index=23, line=9, column=7, role=Bound, code=Ordinary}
-uses	4	{name="arr", index=27, line=9, column=16, role=Read, code=Ordinary}
-uses	5	{name="index_of", index=29, line=9, column=20, role=Field, code=Ordinary}
-uses	6	{name="print_line", index=34, line=10, column=1, role=Read, code=Ordinary}
-uses	7	{name="n", index=37, line=10, column=15, role=Read, code=Ordinary}
+uses	0	{name="made", index=1, line=4, column=10, role=Bound, code=Ordinary}
+uses	1	{name="arr", index=16, line=7, column=7, role=Bound, code=Ordinary}
+uses	2	{name="made", index=18, line=7, column=13, role=Read, code=Ordinary}
+uses	3	{name="n", index=23, line=8, column=7, role=Bound, code=Ordinary}
+uses	4	{name="arr", index=27, line=8, column=16, role=Read, code=Ordinary}
+uses	5	{name="index_of", index=29, line=8, column=20, role=Field, code=Ordinary}
+uses	6	{name="print_line", index=34, line=9, column=1, role=Read, code=Ordinary}
+uses	7	{name="n", index=37, line=9, column=15, role=Read, code=Ordinary}
 constants	2
 constants	0	16
 constants	1	23

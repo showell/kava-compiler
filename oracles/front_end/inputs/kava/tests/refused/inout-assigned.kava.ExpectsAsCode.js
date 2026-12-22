@@ -1,4 +1,3 @@
-// refused: `xs` is lent for change (`inout`): a new value wouldn't reach the caller, so change it in place (line 3, column 3)
 function reset(      xs) {
   xs = [];
 }

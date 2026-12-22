@@ -1,4 +1,3 @@
-// refused: the program without its additions is not in the JavaScript subset: unsupported: `this` outside a class's constructor and methods (line 3, column 3)
 Array.prototype.push = function (v) {
   this[this.length + 2] = v;
   return this.length;

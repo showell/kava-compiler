@@ -1,18 +1,18 @@
 kava-reader 1
 file	"unenforced-class-invariant.kava"
 strip_edits	1
-strip_edits	0	{start=105, end=133, text=""}
+strip_edits	0	{start=16, end=44, text=""}
 checked_edits	2
-checked_edits	0	{start=105, end=133, text=""}
-checked_edits	1	{start=174, end=174, text="{ const result = undefined; if (!(this.count >= 0)) $kava_fail(\"kava: invariant this.count >= 0 failed (unenforced-class-invariant.kava, line 3)\"); } "}
+checked_edits	0	{start=16, end=44, text=""}
+checked_edits	1	{start=85, end=85, text="{ const result = undefined; if (!(this.count >= 0)) $kava_fail(\"kava: invariant this.count >= 0 failed (unenforced-class-invariant.kava, line 2)\"); } "}
 body_wraps	0
 uses	6
-uses	0	{name="Counter", index=1, line=2, column=7, role=Bound, code=Ordinary}
-uses	1	{name="count", index=6, line=3, column=18, role=Field, code=Clausal}
-uses	2	{name="count", index=16, line=5, column=10, role=FieldWritten, code=Ordinary}
-uses	3	{name="print_line", index=22, line=8, column=1, role=Read, code=Ordinary}
-uses	4	{name="Counter", index=26, line=8, column=19, role=Read, code=Ordinary}
-uses	5	{name="count", index=30, line=8, column=29, role=Field, code=Ordinary}
+uses	0	{name="Counter", index=1, line=1, column=7, role=Bound, code=Ordinary}
+uses	1	{name="count", index=6, line=2, column=18, role=Field, code=Clausal}
+uses	2	{name="count", index=16, line=4, column=10, role=FieldWritten, code=Ordinary}
+uses	3	{name="print_line", index=22, line=7, column=1, role=Read, code=Ordinary}
+uses	4	{name="Counter", index=26, line=7, column=19, role=Read, code=Ordinary}
+uses	5	{name="count", index=30, line=7, column=29, role=Field, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0

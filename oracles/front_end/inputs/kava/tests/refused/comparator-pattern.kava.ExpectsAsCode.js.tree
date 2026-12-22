@@ -7,7 +7,7 @@ n	3	pattern	Leaf
 n	4	1	ToName
 a	5	1	people
 a	5	2	Local	0	0
-a	5	3	7	7
+a	5	3	6	7
 n	3	init	Initialized
 n	6	1	ArrayLit
 n	7	1	Single
@@ -38,17 +38,17 @@ a	22	key	age
 n	22	value	Number
 a	23	1	4044000000000000
 a	23	2	Integer
-a	7	2	7	26
-a	3	at	7	7
+a	7	2	6	26
+a	3	at	6	7
 n	1	statements	Expression
 n	24	1	Call
 n	25	1	Member
 n	26	1	Name
 a	27	1	people
 a	27	2	Local	0	0
-a	27	3	8	1
+a	27	3	7	1
 a	26	2	sort
-a	26	3	8	7
+a	26	3	7	7
 n	25	2	Single
 n	28	1	Function
 n	29	1	FunctionDefinition
@@ -64,7 +64,7 @@ n	34	pattern	Leaf
 n	35	1	ToName
 a	36	1	age
 a	36	2	Local	0	0
-a	36	3	8	16
+a	36	3	7	16
 n	34	default	NoDefault
 n	33	2	NoRest
 n	32	default	NoDefault
@@ -73,7 +73,7 @@ n	40	pattern	Leaf
 n	41	1	ToName
 a	42	1	b
 a	42	2	Local	0	1
-a	42	3	8	23
+a	42	3	7	23
 n	40	default	NoDefault
 n	31	rest	NoRest
 a	30	names	age
@@ -84,25 +84,25 @@ a	46	1	Subtract
 n	46	2	Name
 a	47	1	age
 a	47	2	Local	0	0
-a	47	3	8	29
+a	47	3	7	29
 n	46	3	Member
 n	48	1	Name
 a	49	1	b
 a	49	2	Local	0	1
-a	49	3	8	35
+a	49	3	7	35
 a	48	2	age
-a	48	3	8	36
-a	46	4	8	33
+a	48	3	7	36
+a	46	4	7	33
 a	30	capture	CapturesNothing
 a	30	form	Ordinary
-a	30	at	8	13
-a	25	3	8	12
+a	30	at	7	13
+a	25	3	7	12
 n	1	statements	Expression
 n	50	1	Call
 n	51	1	Name
 a	52	1	print_line
 a	52	2	Global	19
-a	52	3	9	1
+a	52	3	8	1
 n	51	2	Single
 n	53	1	Template
 a	54	1	
@@ -111,11 +111,11 @@ n	54	2	Member
 n	55	1	Name
 a	56	1	people
 a	56	2	Local	0	0
-a	56	3	9	15
+a	56	3	8	15
 a	55	2	length
-a	55	3	9	21
-a	54	3	9	13
-a	51	3	9	11
+a	55	3	8	21
+a	54	3	8	13
+a	51	3	8	11
 n	1	scoping	Scoped
 a	57	1	people
 a	1	capture	Captures

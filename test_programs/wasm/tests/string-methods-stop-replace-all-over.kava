@@ -1,4 +1,3 @@
-// stop: RangeError: Invalid string length
 // replaceAll whose answer passes node's longest string (2^29 - 24 units)
 // but fits 32 bits stops with node's RangeError: 30000 by 30000.
 const text: string = "a".repeat(30000);

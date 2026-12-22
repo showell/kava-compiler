@@ -1,2 +1,2 @@
 kava-proved 1
-refused	reader	5	9	expected `,` or `}`, found `a`
+refused	reader	4	9	expected `,` or `}`, found `a`

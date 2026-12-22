@@ -1,16 +1,16 @@
 kava-reader 1
 file	"array-join-default.kava"
 strip_edits	1
-strip_edits	0	{start=144, end=154, text=""}
+strip_edits	0	{start=7, end=17, text=""}
 checked_edits	2
-checked_edits	0	{start=144, end=154, text=""}
-checked_edits	1	{start=168, end=168, text=" if (!((Array.isArray(a) && a.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type a: string[] failed (array-join-default.kava, line 2)\");"}
+checked_edits	0	{start=7, end=17, text=""}
+checked_edits	1	{start=31, end=31, text=" if (!((Array.isArray(a) && a.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type a: string[] failed (array-join-default.kava, line 1)\");"}
 body_wraps	0
 uses	4
-uses	0	{name="a", index=1, line=2, column=7, role=Bound, code=Ordinary}
-uses	1	{name="print_line", index=13, line=3, column=1, role=Read, code=Ordinary}
-uses	2	{name="a", index=16, line=3, column=15, role=Read, code=Ordinary}
-uses	3	{name="join", index=18, line=3, column=17, role=Field, code=Ordinary}
+uses	0	{name="a", index=1, line=1, column=7, role=Bound, code=Ordinary}
+uses	1	{name="print_line", index=13, line=2, column=1, role=Read, code=Ordinary}
+uses	2	{name="a", index=16, line=2, column=15, role=Read, code=Ordinary}
+uses	3	{name="join", index=18, line=2, column=17, role=Field, code=Ordinary}
 constants	1
 constants	0	1
 ghost_names	0

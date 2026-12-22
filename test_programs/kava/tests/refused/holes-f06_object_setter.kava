@@ -1,4 +1,3 @@
-// refused: expected `,` or `}`, found `a` (line 5, column 9)
 const XS: i64[] = [];
 function u() {
   const o = {

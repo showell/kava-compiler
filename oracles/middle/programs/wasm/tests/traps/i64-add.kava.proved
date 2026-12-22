@@ -1,15 +1,15 @@
 kava-proved 1
 traps	1
-trap	0	4	44	Overflow	i64
+trap	0	3	44	Overflow	i64
 declared-fields	0
 bindings	2
-binding	0	4	12	i64
-binding	1	4	20	i64
+binding	0	3	12	i64
+binding	1	3	20	i64
 expressions	5
-expression	0	4	44	Binary	i64
-expression	1	5	16	Call	i64
-expression	2	6	16	Call	i64
-expression	3	6	17	Unary	i64
-expression	4	6	36	Unary	i64
+expression	0	3	44	Binary	i64
+expression	1	4	16	Call	i64
+expression	2	5	16	Call	i64
+expression	3	5	17	Unary	i64
+expression	4	5	36	Unary	i64
 signatures	1
-signature	0	4	1	"f"	Proved(i64)	[("a", Proved(i64)), ("b", Proved(i64))]
+signature	0	3	1	"f"	Proved(i64)	[("a", Proved(i64)), ("b", Proved(i64))]

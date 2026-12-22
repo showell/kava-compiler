@@ -1,49 +1,49 @@
 kava-reader 1
 file	"contract-toward-zero-negative.kava"
 strip_edits	7
-strip_edits	0	{start=295, end=300, text=""}
-strip_edits	1	{start=301, end=306, text=""}
-strip_edits	2	{start=306, end=332, text=""}
-strip_edits	3	{start=369, end=374, text=""}
-strip_edits	4	{start=375, end=380, text=""}
-strip_edits	5	{start=390, end=395, text=""}
-strip_edits	6	{start=410, end=415, text=""}
+strip_edits	0	{start=18, end=23, text=""}
+strip_edits	1	{start=24, end=29, text=""}
+strip_edits	2	{start=29, end=55, text=""}
+strip_edits	3	{start=92, end=97, text=""}
+strip_edits	4	{start=98, end=103, text=""}
+strip_edits	5	{start=113, end=118, text=""}
+strip_edits	6	{start=133, end=138, text=""}
 checked_edits	13
-checked_edits	0	{start=295, end=300, text=""}
-checked_edits	1	{start=301, end=306, text=""}
-checked_edits	2	{start=306, end=332, text=""}
-checked_edits	3	{start=337, end=343, text="{ const result ="}
-checked_edits	4	{start=346, end=346, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (contract-toward-zero-negative.kava, line 2)\"); return result; }"}
-checked_edits	5	{start=369, end=374, text=""}
-checked_edits	6	{start=375, end=380, text=""}
-checked_edits	7	{start=390, end=395, text=""}
-checked_edits	8	{start=400, end=400, text=" if (!($kava_is_i32(v))) $kava_fail(\"kava: type v: i32 failed (contract-toward-zero-negative.kava, line 6)\");"}
-checked_edits	9	{start=410, end=415, text=""}
-checked_edits	10	{start=420, end=420, text=" if (!($kava_is_i32(sum))) $kava_fail(\"kava: type sum: i32 failed (contract-toward-zero-negative.kava, line 7)\");"}
-checked_edits	11	{start=501, end=507, text="{ const result ="}
-checked_edits	12	{start=512, end=512, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (contract-toward-zero-negative.kava, line 5)\"); return result; }"}
+checked_edits	0	{start=18, end=23, text=""}
+checked_edits	1	{start=24, end=29, text=""}
+checked_edits	2	{start=29, end=55, text=""}
+checked_edits	3	{start=60, end=66, text="{ const result ="}
+checked_edits	4	{start=69, end=69, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (contract-toward-zero-negative.kava, line 1)\"); return result; }"}
+checked_edits	5	{start=92, end=97, text=""}
+checked_edits	6	{start=98, end=103, text=""}
+checked_edits	7	{start=113, end=118, text=""}
+checked_edits	8	{start=123, end=123, text=" if (!($kava_is_i32(v))) $kava_fail(\"kava: type v: i32 failed (contract-toward-zero-negative.kava, line 5)\");"}
+checked_edits	9	{start=133, end=138, text=""}
+checked_edits	10	{start=143, end=143, text=" if (!($kava_is_i32(sum))) $kava_fail(\"kava: type sum: i32 failed (contract-toward-zero-negative.kava, line 6)\");"}
+checked_edits	11	{start=224, end=230, text="{ const result ="}
+checked_edits	12	{start=235, end=235, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (contract-toward-zero-negative.kava, line 4)\"); return result; }"}
 body_wraps	0
 uses	20
-uses	0	{name="digit16", index=1, line=2, column=10, role=Bound, code=Ordinary}
-uses	1	{name="d", index=3, line=2, column=18, role=Bound, code=Ordinary}
-uses	2	{name="d", index=12, line=2, column=45, role=Read, code=Clausal}
-uses	3	{name="d", index=14, line=2, column=50, role=Read, code=Clausal}
-uses	4	{name="d", index=19, line=3, column=10, role=Read, code=Ordinary}
-uses	5	{name="digit_sum", index=23, line=5, column=10, role=Bound, code=Ordinary}
-uses	6	{name="n", index=25, line=5, column=20, role=Bound, code=Ordinary}
-uses	7	{name="v", index=33, line=6, column=7, role=Bound, code=Ordinary}
-uses	8	{name="n", index=37, line=6, column=16, role=Read, code=Ordinary}
-uses	9	{name="sum", index=40, line=7, column=7, role=Bound, code=Ordinary}
-uses	10	{name="v", index=48, line=8, column=10, role=Read, code=Ordinary}
-uses	11	{name="sum", index=53, line=9, column=5, role=Updated, code=Ordinary}
-uses	12	{name="digit16", index=55, line=9, column=12, role=Read, code=Ordinary}
-uses	13	{name="v", index=57, line=9, column=20, role=Read, code=Ordinary}
-uses	14	{name="v", index=62, line=10, column=5, role=Assigned, code=Ordinary}
-uses	15	{name="div_trunc", index=64, line=10, column=9, role=Read, code=Ordinary}
-uses	16	{name="v", index=66, line=10, column=19, role=Read, code=Ordinary}
-uses	17	{name="sum", index=73, line=12, column=10, role=Read, code=Ordinary}
-uses	18	{name="print_line", index=76, line=14, column=1, role=Read, code=Ordinary}
-uses	19	{name="digit_sum", index=79, line=14, column=15, role=Read, code=Ordinary}
+uses	0	{name="digit16", index=1, line=1, column=10, role=Bound, code=Ordinary}
+uses	1	{name="d", index=3, line=1, column=18, role=Bound, code=Ordinary}
+uses	2	{name="d", index=12, line=1, column=45, role=Read, code=Clausal}
+uses	3	{name="d", index=14, line=1, column=50, role=Read, code=Clausal}
+uses	4	{name="d", index=19, line=2, column=10, role=Read, code=Ordinary}
+uses	5	{name="digit_sum", index=23, line=4, column=10, role=Bound, code=Ordinary}
+uses	6	{name="n", index=25, line=4, column=20, role=Bound, code=Ordinary}
+uses	7	{name="v", index=33, line=5, column=7, role=Bound, code=Ordinary}
+uses	8	{name="n", index=37, line=5, column=16, role=Read, code=Ordinary}
+uses	9	{name="sum", index=40, line=6, column=7, role=Bound, code=Ordinary}
+uses	10	{name="v", index=48, line=7, column=10, role=Read, code=Ordinary}
+uses	11	{name="sum", index=53, line=8, column=5, role=Updated, code=Ordinary}
+uses	12	{name="digit16", index=55, line=8, column=12, role=Read, code=Ordinary}
+uses	13	{name="v", index=57, line=8, column=20, role=Read, code=Ordinary}
+uses	14	{name="v", index=62, line=9, column=5, role=Assigned, code=Ordinary}
+uses	15	{name="div_trunc", index=64, line=9, column=9, role=Read, code=Ordinary}
+uses	16	{name="v", index=66, line=9, column=19, role=Read, code=Ordinary}
+uses	17	{name="sum", index=73, line=11, column=10, role=Read, code=Ordinary}
+uses	18	{name="print_line", index=76, line=13, column=1, role=Read, code=Ordinary}
+uses	19	{name="digit_sum", index=79, line=13, column=15, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -53,7 +53,7 @@ bodies	2
 bodies	0	{first=18, past=21}
 bodies	1	{first=32, past=75}
 loop_bodies	1
-loop_bodies	0	{line=8, first=52, past=72}
+loop_bodies	0	{line=7, first=52, past=72}
 sites	1
 sites	0	{index=53, kind=Grown("sum")}
 cost_claims	0
@@ -66,8 +66,8 @@ bodies_typed	2
 bodies_typed	0	{first=18, past=21, typed=true}
 bodies_typed	1	{first=32, past=75, typed=true}
 edge_guards	2
-edge_guards	0	{name="digit16", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type d: i32", line=2}]}
-edge_guards	1	{name="digit_sum", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type n: i32", line=5}]}
+edge_guards	0	{name="digit16", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type d: i32", line=1}]}
+edge_guards	1	{name="digit_sum", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type n: i32", line=4}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

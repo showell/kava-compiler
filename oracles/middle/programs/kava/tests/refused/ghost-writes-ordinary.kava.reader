@@ -1,19 +1,19 @@
 kava-reader 1
 file	"ghost-writes-ordinary.kava"
 strip_edits	2
-strip_edits	0	{start=100, end=122, text=""}
-strip_edits	1	{start=123, end=158, text=""}
+strip_edits	0	{start=18, end=40, text=""}
+strip_edits	1	{start=41, end=76, text=""}
 checked_edits	2
-checked_edits	0	{start=100, end=106, text=""}
-checked_edits	1	{start=123, end=129, text=""}
+checked_edits	0	{start=18, end=24, text=""}
+checked_edits	1	{start=41, end=47, text=""}
 body_wraps	0
 uses	6
-uses	0	{name="balance", index=1, line=2, column=5, role=Bound, code=Ordinary}
-uses	1	{name="audited", index=7, line=3, column=11, role=Bound, code=Ghostly}
-uses	2	{name="balance", index=13, line=4, column=9, role=Assigned, code=Ghostly}
-uses	3	{name="audited", index=17, line=4, column=22, role=Assigned, code=Ghostly}
-uses	4	{name="print_line", index=22, line=5, column=1, role=Read, code=Ordinary}
-uses	5	{name="balance", index=25, line=5, column=15, role=Read, code=Ordinary}
+uses	0	{name="balance", index=1, line=1, column=5, role=Bound, code=Ordinary}
+uses	1	{name="audited", index=7, line=2, column=11, role=Bound, code=Ghostly}
+uses	2	{name="balance", index=13, line=3, column=9, role=Assigned, code=Ghostly}
+uses	3	{name="audited", index=17, line=3, column=22, role=Assigned, code=Ghostly}
+uses	4	{name="print_line", index=22, line=4, column=1, role=Read, code=Ordinary}
+uses	5	{name="balance", index=25, line=4, column=15, role=Read, code=Ordinary}
 constants	0
 ghost_names	1
 ghost_names	0	"audited"

@@ -1,4 +1,3 @@
-// refused: unsupported: a numeric separator or a BigInt (line 3, column 19)
 // `**` of bigints.
 const b: bigint = 2n;
 print_line(`${b ** 3n}`);

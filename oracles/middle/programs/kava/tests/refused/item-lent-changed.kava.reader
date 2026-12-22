@@ -1,30 +1,30 @@
 kava-reader 1
 file	"item-lent-changed.kava"
 strip_edits	3
-strip_edits	0	{start=305, end=310, text=""}
-strip_edits	1	{start=382, end=386, text=""}
-strip_edits	2	{start=423, end=428, text=""}
+strip_edits	0	{start=151, end=156, text=""}
+strip_edits	1	{start=228, end=232, text=""}
+strip_edits	2	{start=269, end=274, text=""}
 checked_edits	6
-checked_edits	0	{start=305, end=310, text=""}
-checked_edits	1	{start=317, end=317, text=" rows = $kava_lend(rows, \"kava: lent rows failed: it was written (item-lent-changed.kava, line 4)\");"}
-checked_edits	2	{start=382, end=386, text=""}
-checked_edits	3	{start=386, end=391, text="let"}
-checked_edits	4	{start=423, end=428, text="$kava_lend("}
-checked_edits	5	{start=433, end=433, text=", \"kava: lent table failed: it was written (item-lent-changed.kava, line 10)\")"}
+checked_edits	0	{start=151, end=156, text=""}
+checked_edits	1	{start=163, end=163, text=" rows = $kava_lend(rows, \"kava: lent rows failed: it was written (item-lent-changed.kava, line 3)\");"}
+checked_edits	2	{start=228, end=232, text=""}
+checked_edits	3	{start=232, end=237, text="let"}
+checked_edits	4	{start=269, end=274, text="$kava_lend("}
+checked_edits	5	{start=279, end=279, text=", \"kava: lent table failed: it was written (item-lent-changed.kava, line 9)\")"}
 body_wraps	0
 uses	12
-uses	0	{name="f", index=1, line=4, column=10, role=Bound, code=Ordinary}
-uses	1	{name="rows", index=4, line=4, column=17, role=Bound, code=Ordinary}
-uses	2	{name="row", index=10, line=5, column=14, role=Bound, code=Ordinary}
-uses	3	{name="rows", index=12, line=5, column=21, role=Read, code=Ordinary}
-uses	4	{name="row", index=14, line=5, column=27, role=Read, code=Ordinary}
-uses	5	{name="push", index=16, line=5, column=31, role=Field, code=Ordinary}
-uses	6	{name="rows", index=22, line=6, column=10, role=Read, code=Ordinary}
-uses	7	{name="length", index=24, line=6, column=15, role=Field, code=Ordinary}
-uses	8	{name="table", index=29, line=9, column=11, role=Bound, code=Ordinary}
-uses	9	{name="print_line", index=37, line=10, column=1, role=Read, code=Ordinary}
-uses	10	{name="f", index=40, line=10, column=15, role=Read, code=Ordinary}
-uses	11	{name="table", index=43, line=10, column=22, role=Read, code=Ordinary}
+uses	0	{name="f", index=1, line=3, column=10, role=Bound, code=Ordinary}
+uses	1	{name="rows", index=4, line=3, column=17, role=Bound, code=Ordinary}
+uses	2	{name="row", index=10, line=4, column=14, role=Bound, code=Ordinary}
+uses	3	{name="rows", index=12, line=4, column=21, role=Read, code=Ordinary}
+uses	4	{name="row", index=14, line=4, column=27, role=Read, code=Ordinary}
+uses	5	{name="push", index=16, line=4, column=31, role=Field, code=Ordinary}
+uses	6	{name="rows", index=22, line=5, column=10, role=Read, code=Ordinary}
+uses	7	{name="length", index=24, line=5, column=15, role=Field, code=Ordinary}
+uses	8	{name="table", index=29, line=8, column=11, role=Bound, code=Ordinary}
+uses	9	{name="print_line", index=37, line=9, column=1, role=Read, code=Ordinary}
+uses	10	{name="f", index=40, line=9, column=15, role=Read, code=Ordinary}
+uses	11	{name="table", index=43, line=9, column=22, role=Read, code=Ordinary}
 constants	1
 constants	0	10
 ghost_names	0
@@ -34,7 +34,7 @@ loops	0	{first=7, past=21}
 bodies	1
 bodies	0	{first=7, past=26}
 loop_bodies	1
-loop_bodies	0	{line=5, first=14, past=21}
+loop_bodies	0	{line=4, first=14, past=21}
 sites	1
 sites	0	{index=16, kind=Called("push")}
 cost_claims	0

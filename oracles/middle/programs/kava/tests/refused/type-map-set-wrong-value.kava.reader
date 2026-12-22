@@ -1,22 +1,22 @@
 kava-reader 1
 file	"type-map-set-wrong-value.kava"
 strip_edits	2
-strip_edits	0	{start=158, end=162, text=""}
-strip_edits	1	{start=169, end=192, text=""}
+strip_edits	0	{start=0, end=4, text=""}
+strip_edits	1	{start=11, end=34, text=""}
 checked_edits	4
-checked_edits	0	{start=158, end=162, text=""}
-checked_edits	1	{start=162, end=167, text="let"}
-checked_edits	2	{start=169, end=192, text=""}
-checked_edits	3	{start=205, end=205, text=" if (!((m instanceof Map && Array.from(m).every(([$kava_key_1, $kava_value_1]) => typeof $kava_key_1 === \"string\" && (Array.isArray($kava_value_1) && $kava_value_1.every(($kava_item_2) => typeof $kava_item_2 === \"number\")))))) $kava_fail(\"kava: type m: Map<string, number[]> failed (type-map-set-wrong-value.kava, line 2)\");"}
+checked_edits	0	{start=0, end=4, text=""}
+checked_edits	1	{start=4, end=9, text="let"}
+checked_edits	2	{start=11, end=34, text=""}
+checked_edits	3	{start=47, end=47, text=" if (!((m instanceof Map && Array.from(m).every(([$kava_key_1, $kava_value_1]) => typeof $kava_key_1 === \"string\" && (Array.isArray($kava_value_1) && $kava_value_1.every(($kava_item_2) => typeof $kava_item_2 === \"number\")))))) $kava_fail(\"kava: type m: Map<string, number[]> failed (type-map-set-wrong-value.kava, line 1)\");"}
 body_wraps	0
 uses	7
-uses	0	{name="m", index=2, line=2, column=11, role=Bound, code=Ordinary}
-uses	1	{name="Map", index=14, line=2, column=42, role=Read, code=Ordinary}
-uses	2	{name="m", index=18, line=3, column=1, role=Read, code=Ordinary}
-uses	3	{name="set", index=20, line=3, column=3, role=Field, code=Ordinary}
-uses	4	{name="print_line", index=27, line=4, column=1, role=Read, code=Ordinary}
-uses	5	{name="m", index=30, line=4, column=15, role=Read, code=Ordinary}
-uses	6	{name="size", index=32, line=4, column=17, role=Field, code=Ordinary}
+uses	0	{name="m", index=2, line=1, column=11, role=Bound, code=Ordinary}
+uses	1	{name="Map", index=14, line=1, column=42, role=Read, code=Ordinary}
+uses	2	{name="m", index=18, line=2, column=1, role=Read, code=Ordinary}
+uses	3	{name="set", index=20, line=2, column=3, role=Field, code=Ordinary}
+uses	4	{name="print_line", index=27, line=3, column=1, role=Read, code=Ordinary}
+uses	5	{name="m", index=30, line=3, column=15, role=Read, code=Ordinary}
+uses	6	{name="size", index=32, line=3, column=17, role=Field, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0

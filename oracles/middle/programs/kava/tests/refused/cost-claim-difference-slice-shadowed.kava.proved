@@ -1,18 +1,18 @@
 kava-proved 1
 traps	1
-trap	0	7	9	Converted(i32)	i32
+trap	0	6	9	Converted(i32)	i32
 declared-fields	0
 bindings	6
-binding	0	2	15	i32
-binding	1	2	26	i32
-binding	2	2	35	Items(i32)
-binding	3	3	7	i32
-binding	4	5	11	i64
-binding	5	6	11	Items(i32)
+binding	0	1	15	i32
+binding	1	1	26	i32
+binding	2	1	35	Items(i32)
+binding	3	2	7	i32
+binding	4	4	11	i64
+binding	5	5	11	Items(i32)
 expressions	4
-expression	0	5	18	Member	i64
-expression	1	6	24	Call	Items(i32)
-expression	2	7	15	Call	i32
-expression	3	7	18	Member	i64
+expression	0	4	18	Member	i64
+expression	1	5	24	Call	Items(i32)
+expression	2	6	15	Call	i32
+expression	3	6	18	Member	i64
 signatures	1
-signature	0	2	1	"main"	Proved(i32)	[("from", Proved(i32)), ("to", Proved(i32)), ("ys", Proved(Items(i32)))]
+signature	0	1	1	"main"	Proved(i32)	[("from", Proved(i32)), ("to", Proved(i32)), ("ys", Proved(Items(i32)))]

@@ -1,4 +1,3 @@
-// refused: type: `B.f` is `f(...xs: i32[]): i32`, and the method it overrides is `f(xs: i32[]): i32`: a subclass's member keeps its parent's types (line 10, column 3)
 // A rest parameter can't stand in for an array parameter: a call through
 // an `A` passes the array itself, which `B.f` would take as its first item.
 class A {

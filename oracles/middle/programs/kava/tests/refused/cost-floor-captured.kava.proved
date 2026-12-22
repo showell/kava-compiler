@@ -1,33 +1,33 @@
 kava-proved 1
 traps	6
-trap	0	5	40	Stepped(Increment)	i64
-trap	1	6	23	Remainder	i64
-trap	2	7	41	Overflow	i64
-trap	3	8	48	Stepped(Increment)	i64
-trap	4	8	57	Stepped(Increment)	i64
-trap	5	9	5	Compound("+=")	i64
+trap	0	4	40	Stepped(Increment)	i64
+trap	1	5	23	Remainder	i64
+trap	2	6	41	Overflow	i64
+trap	3	7	48	Stepped(Increment)	i64
+trap	4	7	57	Stepped(Increment)	i64
+trap	5	8	5	Compound("+=")	i64
 declared-fields	0
 bindings	7
-binding	0	2	16	Items(boolean)
-binding	1	2	34	i64
-binding	2	3	7	i64
-binding	3	4	9	i64
-binding	4	5	12	i64
-binding	5	6	9	i64
-binding	6	8	14	i64
+binding	0	1	16	Items(boolean)
+binding	1	1	34	i64
+binding	2	2	7	i64
+binding	3	3	9	i64
+binding	4	4	12	i64
+binding	5	5	9	i64
+binding	6	7	14	i64
 expressions	12
-expression	0	4	32	Member	i64
-expression	1	5	26	Binary	boolean
-expression	2	5	40	Step	i64
-expression	3	6	23	Binary	i64
-expression	4	7	41	Binary	i64
-expression	5	8	39	Binary	boolean
-expression	6	8	48	Step	i64
-expression	7	8	57	Step	i64
-expression	8	9	5	Binary	i64
-expression	9	9	19	Call	i64
-expression	10	21	20	Call	i64
-expression	11	21	21	ArrayLit	Items(boolean)
+expression	0	3	32	Member	i64
+expression	1	4	26	Binary	boolean
+expression	2	4	40	Step	i64
+expression	3	5	23	Binary	i64
+expression	4	6	41	Binary	i64
+expression	5	7	39	Binary	boolean
+expression	6	7	48	Step	i64
+expression	7	7	57	Step	i64
+expression	8	8	5	Binary	i64
+expression	9	8	19	Call	i64
+expression	10	20	20	Call	i64
+expression	11	20	21	ArrayLit	Items(boolean)
 signatures	2
-signature	0	2	1	"pairs"	Proved(i64)	[("cells", Proved(Items(boolean))), ("width", Proved(i64))]
-signature	1	7	19	"lower"	Proved(i64)	[]
+signature	0	1	1	"pairs"	Proved(i64)	[("cells", Proved(Items(boolean))), ("width", Proved(i64))]
+signature	1	6	19	"lower"	Proved(i64)	[]

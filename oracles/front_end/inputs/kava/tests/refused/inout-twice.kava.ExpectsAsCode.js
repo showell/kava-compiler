@@ -1,4 +1,3 @@
-// refused: `items` is lent for change in this call, and used in it again (line 6, column 14)
 function append(      xs          , ys          )       {
   for (const y of ys) xs.push(y);
 }

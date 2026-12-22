@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	6	8	type: `n` has no known type (it is a parameter with no type), and `post`'s parameter `amount` is i32: type the parameter `n` as `i32`
+refused	typing	5	8	type: `n` has no known type (it is a parameter with no type), and `post`'s parameter `amount` is i32: type the parameter `n` as `i32`

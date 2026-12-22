@@ -1,4 +1,3 @@
-// stop: kava: `Number` of text past its exact reader is not compiled yet
 // Number of a power of ten past 22 stops; of 22 it reads.
 print_line(`${Number("1e22")}`);
 print_line(`${Number("1e23")}`);

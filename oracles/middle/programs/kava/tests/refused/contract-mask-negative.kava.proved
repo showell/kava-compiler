@@ -2,13 +2,13 @@ kava-proved 1
 traps	0
 declared-fields	0
 bindings	2
-binding	0	2	15	i32
-binding	1	5	14	i32
+binding	0	1	15	i32
+binding	1	4	14	i32
 expressions	4
-expression	0	6	14	Call	i32
-expression	1	6	17	Binary	i32
-expression	2	6	19	Unary	i32
-expression	3	8	18	Call	i32
+expression	0	5	14	Call	i32
+expression	1	5	17	Binary	i32
+expression	2	5	19	Unary	i32
+expression	3	7	18	Call	i32
 signatures	2
-signature	0	2	1	"byte"	Proved(i32)	[("b", Proved(i32))]
-signature	1	5	1	"low"	Proved(i32)	[("d", Proved(i32))]
+signature	0	1	1	"byte"	Proved(i32)	[("b", Proved(i32))]
+signature	1	4	1	"low"	Proved(i32)	[("d", Proved(i32))]

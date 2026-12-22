@@ -1,4 +1,4 @@
 0
 1
-kava: item read outside the array: `[]` (if-conversion-test-traps.kava, line 7, column 19)
+kava: item read outside the array: `[]` (if-conversion-test-traps.kava, line 6, column 19)
 [exit 1]

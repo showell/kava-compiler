@@ -15,15 +15,15 @@ n	6	pattern	Leaf
 n	7	1	ToName
 a	8	1	seen
 a	8	2	Local	0	1
-a	8	3	6	9
+a	8	3	5	9
 n	6	init	Initialized
 n	9	1	New
 n	10	1	Name
 a	11	1	Set
 a	11	2	Global	18
-a	11	3	6	33
-a	10	3	6	29
-a	6	at	6	9
+a	11	3	5	33
+a	10	3	5	29
+a	6	at	5	9
 n	3	statements	Declare
 a	12	1	Const
 n	12	2	Declarator
@@ -31,11 +31,11 @@ n	13	pattern	Leaf
 n	14	1	ToName
 a	15	1	out
 a	15	2	Local	0	2
-a	15	3	7	9
+a	15	3	6	9
 n	13	init	Initialized
 n	16	1	ArrayLit
-a	17	2	7	25
-a	13	at	7	9
+a	17	2	6	25
+a	13	at	6	9
 n	3	statements	ForOf
 n	18	1	ForOfLoop
 a	19	binding	Const
@@ -43,12 +43,12 @@ n	19	pattern	Leaf
 n	20	1	ToName
 a	21	1	x
 a	21	2	Local	0	0
-a	21	3	8	14
+a	21	3	7	14
 a	19	names	x
 n	19	iterable	Name
 a	22	1	xs
 a	22	2	Local	0	0
-a	22	3	8	19
+a	22	3	7	19
 n	19	body	BlockStatement
 n	23	1	Block
 n	24	statements	If
@@ -59,16 +59,16 @@ n	27	1	Member
 n	28	1	Name
 a	29	1	seen
 a	29	2	Local	1	1
-a	29	3	9	10
+a	29	3	8	10
 a	28	2	has
-a	28	3	9	14
+a	28	3	8	14
 n	27	2	Single
 n	30	1	Name
 a	31	1	x
 a	31	2	Local	0	0
-a	31	3	9	19
-a	27	3	9	18
-a	26	3	9	9
+a	31	3	8	19
+a	27	3	8	18
+a	26	3	8	9
 n	25	2	BlockStatement
 n	32	1	Block
 n	33	statements	Expression
@@ -77,52 +77,52 @@ n	35	1	Member
 n	36	1	Name
 a	37	1	seen
 a	37	2	Local	1	1
-a	37	3	9	25
+a	37	3	8	25
 a	36	2	add
-a	36	3	9	29
+a	36	3	8	29
 n	35	2	Single
 n	38	1	Name
 a	39	1	x
 a	39	2	Local	0	0
-a	39	3	9	34
-a	35	3	9	33
+a	39	3	8	34
+a	35	3	8	33
 n	33	statements	Expression
 n	40	1	Call
 n	41	1	Member
 n	42	1	Name
 a	43	1	out
 a	43	2	Local	1	2
-a	43	3	9	38
+a	43	3	8	38
 a	42	2	push
-a	42	3	9	41
+a	42	3	8	41
 n	41	2	Single
 n	44	1	Name
 a	45	1	x
 a	45	2	Local	0	0
-a	45	3	9	47
-a	41	3	9	46
+a	45	3	8	47
+a	41	3	8	46
 n	33	scoping	Unscoped
 a	33	capture	CapturesNothing
 n	25	3	Empty
 n	24	scoping	Unscoped
 a	24	capture	CapturesNothing
 a	19	capture	CapturesNothing
-a	19	at	8	14
+a	19	at	7	14
 n	3	statements	Return
 n	49	1	Name
 a	50	1	out
 a	50	2	Local	0	2
-a	50	3	11	10
+a	50	3	10	10
 a	3	capture	CapturesNothing
 a	3	form	Ordinary
-a	3	at	5	1
+a	3	at	4	1
 a	2	2	Local	0	0
 n	1	statements	Expression
 n	51	1	Call
 n	52	1	Name
 a	53	1	print_line
 a	53	2	Global	19
-a	53	3	21	1
+a	53	3	20	1
 n	52	2	Single
 n	54	1	Call
 n	55	1	Member
@@ -130,7 +130,7 @@ n	56	1	Call
 n	57	1	Name
 a	58	1	dedupe
 a	58	2	Local	0	0
-a	58	3	21	12
+a	58	3	20	12
 n	57	2	Single
 n	59	1	ArrayLit
 n	60	1	Single
@@ -145,15 +145,15 @@ a	66	1	kava
 n	60	1	Single
 n	67	1	Text
 a	68	1	roc
-a	60	2	21	19
-a	57	3	21	18
+a	60	2	20	19
+a	57	3	20	18
 a	56	2	join
-a	56	3	21	51
+a	56	3	20	51
 n	55	2	Single
 n	69	1	Text
 a	70	1	,
-a	55	3	21	56
-a	52	3	21	11
+a	55	3	20	56
+a	52	3	20	11
 n	1	scoping	Scoped
 a	71	1	dedupe
 a	1	capture	Captures

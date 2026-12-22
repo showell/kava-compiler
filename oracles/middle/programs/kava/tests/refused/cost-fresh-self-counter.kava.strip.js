@@ -1,4 +1,3 @@
-// refused: cost: the loop at line 10 walks `n`, and `n` is written from its own value at line 6, again each trip of a loop, so its size may pass n, past what the claim `xs.length` bounds: grow it at most once a trip of one loop (`push`, `++`), or walk what it is built from instead (line 10, column 5)
 function f(xs) {
   // n = n + 1 in nested loops: n^2, then a loop to n inside a loop.
   let n = 0;

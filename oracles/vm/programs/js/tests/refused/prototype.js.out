@@ -1,2 +1,2 @@
-js: unsupported: Object.prototype's `hasOwnProperty` (line 3)
+js: unsupported: Object.prototype's `hasOwnProperty` (line 2)
 [exit 1]

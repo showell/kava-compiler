@@ -1,25 +1,25 @@
 kava-reader 1
 file	"comparator-pattern.kava"
 strip_edits	2
-strip_edits	0	{start=369, end=405, text=""}
-strip_edits	1	{start=419, end=429, text=""}
+strip_edits	0	{start=196, end=232, text=""}
+strip_edits	1	{start=246, end=256, text=""}
 checked_edits	3
-checked_edits	0	{start=369, end=405, text=""}
-checked_edits	1	{start=419, end=429, text=""}
-checked_edits	2	{start=473, end=473, text=" if (!((Array.isArray(people) && people.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"id\", \"age\"]) && $kava_is_i64($kava_item_1.id) && $kava_is_i32($kava_item_1.age)))))) $kava_fail(\"kava: type people: Person[] failed (comparator-pattern.kava, line 7)\");"}
+checked_edits	0	{start=196, end=232, text=""}
+checked_edits	1	{start=246, end=256, text=""}
+checked_edits	2	{start=300, end=300, text=" if (!((Array.isArray(people) && people.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"id\", \"age\"]) && $kava_is_i64($kava_item_1.id) && $kava_is_i32($kava_item_1.age)))))) $kava_fail(\"kava: type people: Person[] failed (comparator-pattern.kava, line 6)\");"}
 body_wraps	0
 uses	11
-uses	0	{name="people", index=14, line=7, column=7, role=Bound, code=Ordinary}
-uses	1	{name="people", index=42, line=8, column=1, role=Read, code=Ordinary}
-uses	2	{name="sort", index=44, line=8, column=8, role=Field, code=Ordinary}
-uses	3	{name="age", index=48, line=8, column=16, role=Bound, code=Ordinary}
-uses	4	{name="b", index=51, line=8, column=23, role=Bound, code=Ordinary}
-uses	5	{name="age", index=54, line=8, column=29, role=Read, code=Ordinary}
-uses	6	{name="b", index=56, line=8, column=35, role=Read, code=Ordinary}
-uses	7	{name="age", index=58, line=8, column=37, role=Field, code=Ordinary}
-uses	8	{name="print_line", index=61, line=9, column=1, role=Read, code=Ordinary}
-uses	9	{name="people", index=64, line=9, column=15, role=Read, code=Ordinary}
-uses	10	{name="length", index=66, line=9, column=22, role=Field, code=Ordinary}
+uses	0	{name="people", index=14, line=6, column=7, role=Bound, code=Ordinary}
+uses	1	{name="people", index=42, line=7, column=1, role=Read, code=Ordinary}
+uses	2	{name="sort", index=44, line=7, column=8, role=Field, code=Ordinary}
+uses	3	{name="age", index=48, line=7, column=16, role=Bound, code=Ordinary}
+uses	4	{name="b", index=51, line=7, column=23, role=Bound, code=Ordinary}
+uses	5	{name="age", index=54, line=7, column=29, role=Read, code=Ordinary}
+uses	6	{name="b", index=56, line=7, column=35, role=Read, code=Ordinary}
+uses	7	{name="age", index=58, line=7, column=37, role=Field, code=Ordinary}
+uses	8	{name="print_line", index=61, line=8, column=1, role=Read, code=Ordinary}
+uses	9	{name="people", index=64, line=8, column=15, role=Read, code=Ordinary}
+uses	10	{name="length", index=66, line=8, column=22, role=Field, code=Ordinary}
 constants	1
 constants	0	14
 ghost_names	0

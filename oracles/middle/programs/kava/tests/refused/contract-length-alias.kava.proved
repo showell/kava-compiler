@@ -1,18 +1,18 @@
 kava-proved 1
 traps	1
-trap	0	9	28	Converted(i32)	i32
+trap	0	8	28	Converted(i32)	i32
 declared-fields	0
 bindings	3
-binding	0	2	19	i32
-binding	1	5	15	Items(i32)
-binding	2	6	9	Items(i32)
+binding	0	1	19	i32
+binding	1	4	15	Items(i32)
+binding	2	5	9	Items(i32)
 expressions	6
-expression	0	7	9	Member	i64
-expression	1	7	17	Binary	boolean
-expression	2	9	27	Call	i32
-expression	3	9	34	Call	i32
-expression	4	9	37	Member	i64
-expression	5	12	6	ArrayLit	Items(i32)
+expression	0	6	9	Member	i64
+expression	1	6	17	Binary	boolean
+expression	2	8	27	Call	i32
+expression	3	8	34	Call	i32
+expression	4	8	37	Member	i64
+expression	5	11	6	ArrayLit	Items(i32)
 signatures	2
-signature	0	2	1	"positive"	Proved(i32)	[("n", Proved(i32))]
-signature	1	5	1	"main"	Unknown	[("xs", Proved(Items(i32)))]
+signature	0	1	1	"positive"	Proved(i32)	[("n", Proved(i32))]
+signature	1	4	1	"main"	Unknown	[("xs", Proved(Items(i32)))]

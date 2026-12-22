@@ -1,20 +1,20 @@
 kava-reader 1
 file	"type-negative-zero-ternary.kava"
 strip_edits	2
-strip_edits	0	{start=169, end=178, text=""}
-strip_edits	1	{start=194, end=199, text=""}
+strip_edits	0	{start=103, end=112, text=""}
+strip_edits	1	{start=128, end=133, text=""}
 checked_edits	4
-checked_edits	0	{start=169, end=178, text=""}
-checked_edits	1	{start=186, end=186, text=" if (!(typeof c === \"boolean\")) $kava_fail(\"kava: type c: boolean failed (type-negative-zero-ternary.kava, line 4)\");"}
-checked_edits	2	{start=194, end=199, text=""}
-checked_edits	3	{start=204, end=204, text=" if (!($kava_is_i64(x))) $kava_fail(\"kava: type x: i64 failed (type-negative-zero-ternary.kava, line 5)\");"}
+checked_edits	0	{start=103, end=112, text=""}
+checked_edits	1	{start=120, end=120, text=" if (!(typeof c === \"boolean\")) $kava_fail(\"kava: type c: boolean failed (type-negative-zero-ternary.kava, line 3)\");"}
+checked_edits	2	{start=128, end=133, text=""}
+checked_edits	3	{start=138, end=138, text=" if (!($kava_is_i64(x))) $kava_fail(\"kava: type x: i64 failed (type-negative-zero-ternary.kava, line 4)\");"}
 body_wraps	0
 uses	5
-uses	0	{name="c", index=1, line=4, column=7, role=Bound, code=Ordinary}
-uses	1	{name="x", index=8, line=5, column=7, role=Bound, code=Ordinary}
-uses	2	{name="print_line", index=14, line=6, column=1, role=Read, code=Ordinary}
-uses	3	{name="c", index=17, line=6, column=15, role=Read, code=Ordinary}
-uses	4	{name="x", index=22, line=6, column=24, role=Read, code=Ordinary}
+uses	0	{name="c", index=1, line=3, column=7, role=Bound, code=Ordinary}
+uses	1	{name="x", index=8, line=4, column=7, role=Bound, code=Ordinary}
+uses	2	{name="print_line", index=14, line=5, column=1, role=Read, code=Ordinary}
+uses	3	{name="c", index=17, line=5, column=15, role=Read, code=Ordinary}
+uses	4	{name="x", index=22, line=5, column=24, role=Read, code=Ordinary}
 constants	2
 constants	0	1
 constants	1	8

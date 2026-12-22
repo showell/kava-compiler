@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	8	41	type: `ys` is string[], and it meets `tmp` at `?:` with no type in common, so untyped code could change it: type `tmp` where it is declared: `let tmp: string[] = ...`
+refused	typing	7	41	type: `ys` is string[], and it meets `tmp` at `?:` with no type in common, so untyped code could change it: type `tmp` where it is declared: `let tmp: string[] = ...`

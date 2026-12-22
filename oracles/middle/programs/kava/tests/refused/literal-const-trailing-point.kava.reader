@@ -1,15 +1,15 @@
 kava-reader 1
 file	"literal-const-trailing-point.kava"
 strip_edits	1
-strip_edits	0	{start=227, end=232, text=""}
+strip_edits	0	{start=82, end=87, text=""}
 checked_edits	2
-checked_edits	0	{start=227, end=232, text=""}
-checked_edits	1	{start=238, end=238, text=" if (!($kava_is_i32(i))) $kava_fail(\"kava: type i: i32 failed (literal-const-trailing-point.kava, line 3)\");"}
+checked_edits	0	{start=82, end=87, text=""}
+checked_edits	1	{start=93, end=93, text=" if (!($kava_is_i32(i))) $kava_fail(\"kava: type i: i32 failed (literal-const-trailing-point.kava, line 2)\");"}
 body_wraps	0
 uses	3
-uses	0	{name="i", index=1, line=3, column=7, role=Bound, code=Ordinary}
-uses	1	{name="print_line", index=7, line=4, column=1, role=Read, code=Ordinary}
-uses	2	{name="i", index=10, line=4, column=15, role=Read, code=Ordinary}
+uses	0	{name="i", index=1, line=2, column=7, role=Bound, code=Ordinary}
+uses	1	{name="print_line", index=7, line=3, column=1, role=Read, code=Ordinary}
+uses	2	{name="i", index=10, line=3, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	1
 ghost_names	0

@@ -1,40 +1,40 @@
 kava-reader 1
 file	"cost-claim-number-length.kava"
 strip_edits	6
-strip_edits	0	{start=234, end=239, text=""}
-strip_edits	1	{start=240, end=245, text=""}
-strip_edits	2	{start=245, end=267, text=""}
-strip_edits	3	{start=277, end=282, text=""}
-strip_edits	4	{start=300, end=305, text=""}
-strip_edits	5	{start=346, end=377, text=""}
+strip_edits	0	{start=89, end=94, text=""}
+strip_edits	1	{start=95, end=100, text=""}
+strip_edits	2	{start=100, end=122, text=""}
+strip_edits	3	{start=132, end=137, text=""}
+strip_edits	4	{start=155, end=160, text=""}
+strip_edits	5	{start=201, end=232, text=""}
 checked_edits	10
-checked_edits	0	{start=234, end=239, text=""}
-checked_edits	1	{start=240, end=245, text=""}
-checked_edits	2	{start=246, end=246, text="/* "}
-checked_edits	3	{start=267, end=267, text=" */"}
-checked_edits	4	{start=277, end=282, text=""}
-checked_edits	5	{start=287, end=287, text=" if (!($kava_is_i64(t))) $kava_fail(\"kava: type t: i64 failed (cost-claim-number-length.kava, line 4)\");"}
-checked_edits	6	{start=300, end=305, text=""}
-checked_edits	7	{start=333, end=339, text="{ const result ="}
-checked_edits	8	{start=342, end=342, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-claim-number-length.kava, line 3)\"); return result; }"}
-checked_edits	9	{start=346, end=356, text="function $kava_size_total"}
+checked_edits	0	{start=89, end=94, text=""}
+checked_edits	1	{start=95, end=100, text=""}
+checked_edits	2	{start=101, end=101, text="/* "}
+checked_edits	3	{start=122, end=122, text=" */"}
+checked_edits	4	{start=132, end=137, text=""}
+checked_edits	5	{start=142, end=142, text=" if (!($kava_is_i64(t))) $kava_fail(\"kava: type t: i64 failed (cost-claim-number-length.kava, line 3)\");"}
+checked_edits	6	{start=155, end=160, text=""}
+checked_edits	7	{start=188, end=194, text="{ const result ="}
+checked_edits	8	{start=197, end=197, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-claim-number-length.kava, line 2)\"); return result; }"}
+checked_edits	9	{start=201, end=211, text="function $kava_size_total"}
 body_wraps	0
 uses	15
-uses	0	{name="total", index=1, line=3, column=10, role=Bound, code=Ordinary}
-uses	1	{name="n", index=3, line=3, column=16, role=Bound, code=Ordinary}
-uses	2	{name="n", index=12, line=3, column=41, role=Read, code=Clausal}
-uses	3	{name="length", index=14, line=3, column=43, role=Field, code=Clausal}
-uses	4	{name="t", index=18, line=4, column=7, role=Bound, code=Ordinary}
-uses	5	{name="i", index=27, line=5, column=12, role=Bound, code=Ordinary}
-uses	6	{name="i", index=33, line=5, column=24, role=Read, code=Ordinary}
-uses	7	{name="n", index=35, line=5, column=28, role=Read, code=Ordinary}
-uses	8	{name="i", index=38, line=5, column=33, role=Updated, code=Ordinary}
-uses	9	{name="t", index=40, line=5, column=36, role=Updated, code=Ordinary}
-uses	10	{name="t", index=45, line=6, column=10, role=Read, code=Ordinary}
-uses	11	{name="n", index=51, line=9, column=12, role=Bound, code=Ordinary}
-uses	12	{name="n", index=56, line=10, column=11, role=Read, code=Ordinary}
-uses	13	{name="print_line", index=60, line=13, column=1, role=Read, code=Ordinary}
-uses	14	{name="total", index=63, line=13, column=15, role=Read, code=Ordinary}
+uses	0	{name="total", index=1, line=2, column=10, role=Bound, code=Ordinary}
+uses	1	{name="n", index=3, line=2, column=16, role=Bound, code=Ordinary}
+uses	2	{name="n", index=12, line=2, column=41, role=Read, code=Clausal}
+uses	3	{name="length", index=14, line=2, column=43, role=Field, code=Clausal}
+uses	4	{name="t", index=18, line=3, column=7, role=Bound, code=Ordinary}
+uses	5	{name="i", index=27, line=4, column=12, role=Bound, code=Ordinary}
+uses	6	{name="i", index=33, line=4, column=24, role=Read, code=Ordinary}
+uses	7	{name="n", index=35, line=4, column=28, role=Read, code=Ordinary}
+uses	8	{name="i", index=38, line=4, column=33, role=Updated, code=Ordinary}
+uses	9	{name="t", index=40, line=4, column=36, role=Updated, code=Ordinary}
+uses	10	{name="t", index=45, line=5, column=10, role=Read, code=Ordinary}
+uses	11	{name="n", index=51, line=8, column=12, role=Bound, code=Ordinary}
+uses	12	{name="n", index=56, line=9, column=11, role=Read, code=Ordinary}
+uses	13	{name="print_line", index=60, line=12, column=1, role=Read, code=Ordinary}
+uses	14	{name="total", index=63, line=12, column=15, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -44,11 +44,11 @@ bodies	2
 bodies	0	{first=17, past=47}
 bodies	1	{first=54, past=59}
 loop_bodies	1
-loop_bodies	0	{line=5, first=40, past=44}
+loop_bodies	0	{line=4, first=40, past=44}
 sites	1
 sites	0	{index=40, kind=Grown("t")}
 cost_claims	1
-cost_claims	0	{name="total", claim={over=Over({class=Linear, size={text="n.length", terms=[Plain({root="n", measure=Length})]}}), token=9, line=3, column=29}, body=Framed({open=269, close=343}), kind=Function, parameters=[{name=Named("n"), shape=Typed(i64, "i64"), hold=Shared, rest=false, line=3, index=3}], result_said=true, bound_to=""}
+cost_claims	0	{name="total", claim={over=Over({class=Linear, size={text="n.length", terms=[Plain({root="n", measure=Length})]}}), token=9, line=2, column=29}, body=Framed({open=124, close=198}), kind=Function, parameters=[{name=Named("n"), shape=Typed(i64, "i64"), hold=Shared, rest=false, line=2, index=3}], result_said=true, bound_to=""}
 loop_claims	0
 sizes	1
 sizes	0	"total"
@@ -58,7 +58,7 @@ bodies_typed	2
 bodies_typed	0	{first=17, past=47, typed=true}
 bodies_typed	1	{first=54, past=59, typed=false}
 edge_guards	1
-edge_guards	0	{name="total", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type n: i64", line=3}]}
+edge_guards	0	{name="total", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type n: i64", line=2}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

@@ -1,4 +1,3 @@
-// refused: `xs` is lent for change (`inout`): it can't be handed over (line 3, column 10)
 function grab(      xs) {
   return xs;
 }

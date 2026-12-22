@@ -1,32 +1,32 @@
 kava-reader 1
 file	"contract-typed-unnarrowed.kava"
 strip_edits	4
-strip_edits	0	{start=213, end=220, text=""}
-strip_edits	1	{start=221, end=226, text=""}
-strip_edits	2	{start=226, end=246, text=""}
-strip_edits	3	{start=292, end=297, text=""}
+strip_edits	0	{start=17, end=24, text=""}
+strip_edits	1	{start=25, end=30, text=""}
+strip_edits	2	{start=30, end=50, text=""}
+strip_edits	3	{start=96, end=101, text=""}
 checked_edits	9
-checked_edits	0	{start=213, end=220, text=""}
-checked_edits	1	{start=221, end=226, text=""}
-checked_edits	2	{start=226, end=246, text=""}
-checked_edits	3	{start=292, end=297, text=""}
-checked_edits	4	{start=306, end=306, text=" if (!($kava_is_i64(x0))) $kava_fail(\"kava: type x0: i64 failed (contract-typed-unnarrowed.kava, line 4)\");"}
-checked_edits	5	{start=272, end=278, text="{ const result ="}
-checked_edits	6	{start=281, end=281, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (contract-typed-unnarrowed.kava, line 2)\"); return result; }"}
-checked_edits	7	{start=309, end=315, text="{ const result ="}
-checked_edits	8	{start=319, end=319, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (contract-typed-unnarrowed.kava, line 2)\"); return result; }"}
+checked_edits	0	{start=17, end=24, text=""}
+checked_edits	1	{start=25, end=30, text=""}
+checked_edits	2	{start=30, end=50, text=""}
+checked_edits	3	{start=96, end=101, text=""}
+checked_edits	4	{start=110, end=110, text=" if (!($kava_is_i64(x0))) $kava_fail(\"kava: type x0: i64 failed (contract-typed-unnarrowed.kava, line 3)\");"}
+checked_edits	5	{start=76, end=82, text="{ const result ="}
+checked_edits	6	{start=85, end=85, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (contract-typed-unnarrowed.kava, line 1)\"); return result; }"}
+checked_edits	7	{start=113, end=119, text="{ const result ="}
+checked_edits	8	{start=123, end=123, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (contract-typed-unnarrowed.kava, line 1)\"); return result; }"}
 body_wraps	0
 uses	10
-uses	0	{name="first", index=1, line=2, column=10, role=Bound, code=Ordinary}
-uses	1	{name="xs", index=3, line=2, column=16, role=Bound, code=Ordinary}
-uses	2	{name="result", index=14, line=2, column=45, role=Read, code=Clausal}
-uses	3	{name="xs", index=18, line=3, column=7, role=Read, code=Ordinary}
-uses	4	{name="length", index=20, line=3, column=10, role=Field, code=Ordinary}
-uses	5	{name="x0", index=28, line=4, column=9, role=Bound, code=Ordinary}
-uses	6	{name="xs", index=32, line=4, column=19, role=Read, code=Ordinary}
-uses	7	{name="x0", index=38, line=5, column=10, role=Read, code=Ordinary}
-uses	8	{name="print_line", index=41, line=7, column=1, role=Read, code=Ordinary}
-uses	9	{name="first", index=44, line=7, column=15, role=Read, code=Ordinary}
+uses	0	{name="first", index=1, line=1, column=10, role=Bound, code=Ordinary}
+uses	1	{name="xs", index=3, line=1, column=16, role=Bound, code=Ordinary}
+uses	2	{name="result", index=14, line=1, column=45, role=Read, code=Clausal}
+uses	3	{name="xs", index=18, line=2, column=7, role=Read, code=Ordinary}
+uses	4	{name="length", index=20, line=2, column=10, role=Field, code=Ordinary}
+uses	5	{name="x0", index=28, line=3, column=9, role=Bound, code=Ordinary}
+uses	6	{name="xs", index=32, line=3, column=19, role=Read, code=Ordinary}
+uses	7	{name="x0", index=38, line=4, column=10, role=Read, code=Ordinary}
+uses	8	{name="print_line", index=41, line=6, column=1, role=Read, code=Ordinary}
+uses	9	{name="first", index=44, line=6, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	28
 ghost_names	0
@@ -44,7 +44,7 @@ functions	0	{name="first", first=16, past=40}
 bodies_typed	1
 bodies_typed	0	{first=16, past=40, typed=true}
 edge_guards	1
-edge_guards	0	{name="first", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type xs: i64[]", line=2}]}
+edge_guards	0	{name="first", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type xs: i64[]", line=1}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

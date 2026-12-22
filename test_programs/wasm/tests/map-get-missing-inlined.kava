@@ -1,4 +1,3 @@
-// trap: kava: get of a key the Map doesn't hold: `get`
 // get's trap inside a function the lowering copies at its call (the
 // review's finding 9): one trap in the census, checked once.
 function at(m: Map<string, i64>, k: string): i64 {

@@ -7,19 +7,19 @@ n	3	pattern	Leaf
 n	4	1	ToName
 a	5	1	m
 a	5	2	Local	0	0
-a	5	3	2	7
+a	5	3	1	7
 n	3	init	Initialized
 n	6	1	Name
 a	7	1	Number
 a	7	2	Global	5
-a	7	3	2	19
-a	3	at	2	7
+a	7	3	1	19
+a	3	at	1	7
 n	1	statements	Expression
 n	8	1	Call
 n	9	1	Name
 a	10	1	print_line
 a	10	2	Global	19
-a	10	3	3	1
+a	10	3	2	1
 n	9	2	Single
 n	11	1	Template
 a	12	1	
@@ -27,9 +27,9 @@ a	12	1
 n	12	2	Name
 a	13	1	m
 a	13	2	Local	0	0
-a	13	3	3	15
-a	12	3	3	13
-a	9	3	3	11
+a	13	3	2	15
+a	12	3	2	13
+a	9	3	2	11
 n	1	scoping	Scoped
 a	14	1	m
 a	1	capture	CapturesNothing

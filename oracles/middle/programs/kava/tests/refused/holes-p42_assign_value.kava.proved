@@ -1,2 +1,2 @@
 kava-proved 1
-refused	one-effect	4	19	`xs[2] = 1` is an assignment inside an expression: write it as a statement of its own, then use what it sets
+refused	one-effect	3	19	`xs[2] = 1` is an assignment inside an expression: write it as a statement of its own, then use what it sets

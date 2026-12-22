@@ -281,11 +281,10 @@ let () =
       end;
       let refused_folder = Filename.concat (Filename.dirname (Filename.dirname oracles)) "test_programs/wasm/tests/refused" in
       let refused_programs = if Sys.file_exists refused_folder then Corpus.files_under ~suffix:".kava" refused_folder else [] in
-      let as_stated = ref 0 in
-      List.iter
+      let refused_lines =
+        Long_lists.map
         (fun source ->
           let text = In_channel.with_open_bin source In_channel.input_all in
-          let stated = match String.index_opt text '\n' with Some i -> String.sub text 0 i | None -> text in
           let outcome =
             match Wasm_lowering.Program_module.compiled ~file:(Filename.basename source) ~exports:[] ~keep:[] ~free_body:Listing text with
             | exception (Failure why | Invalid_argument why) -> incr kava_bugs; "crashed: " ^ why
@@ -295,13 +294,16 @@ let () =
                 let place = match r.position with Some p -> Printf.sprintf " (line %d, column %d)" p.line p.column | None -> "" in
                 (match r.kind with Lowering_gap -> "not compiled yet: " | Page_contract -> "breaks the page contract: ") ^ r.what ^ place
           in
-          if String.equal stated ("// refused: " ^ outcome) then incr as_stated
-          else begin
-            incr census_differ;
-            Printf.printf "DIFFER %s: its first line states %S, and kava's outcome is %S\n" source stated outcome
-          end)
-        refused_programs;
-      Printf.printf "REFUSALS: %d of %d programs refused as their first line states\n" !as_stated (List.length refused_programs);
+          Printf.sprintf "wasm/tests/refused/%s\t%s\n" (Filename.basename source) outcome)
+        refused_programs
+      in
+      let refused_text = String.concat "" (List.sort compare refused_lines) in
+      Out_channel.with_open_bin (Filename.concat output "refused.txt") (fun c -> output_string c refused_text);
+      let held_refused = Filename.concat oracles "refused.txt" in
+      if (if Sys.file_exists held_refused then In_channel.with_open_bin held_refused In_channel.input_all else "") <> refused_text then begin
+        incr census_differ;
+        print_endline "DIFFER oracles/wasm/refused.txt: this run's refused programs' outcomes are not the held ones (take=1 writes them)"
+      end;
       Printf.printf "TRAPS: %d of %d recorded; %d checked, %d kept; 0 moved, %d elided\n" (!total.checked + !total.kept + !total.elided)
         !expected_traps !total.checked !total.kept !total.elided;
       let exports_equal = ref 0 in

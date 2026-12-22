@@ -1,18 +1,18 @@
 kava-proved 1
 traps	2
-trap	0	4	37	Stepped(Increment)	i32
-trap	1	5	5	Stepped(Increment)	i32
+trap	0	3	37	Stepped(Increment)	i32
+trap	1	4	5	Stepped(Increment)	i32
 declared-fields	0
 bindings	4
-binding	0	2	15	Items(i32)
-binding	1	2	26	i32
-binding	2	3	7	i32
-binding	3	4	12	i32
+binding	0	1	15	Items(i32)
+binding	1	1	26	i32
+binding	2	2	7	i32
+binding	3	3	12	i32
 expressions	5
-expression	0	4	24	Binary	boolean
-expression	1	4	28	Member	i64
-expression	2	4	37	Step	i32
-expression	3	5	5	Step	i32
-expression	4	6	12	Call	i64
+expression	0	3	24	Binary	boolean
+expression	1	3	28	Member	i64
+expression	2	3	37	Step	i32
+expression	3	4	5	Step	i32
+expression	4	5	12	Call	i64
 signatures	1
-signature	0	2	1	"main"	Proved(i32)	[("xs", Proved(Items(i32))), ("from", Proved(i32))]
+signature	0	1	1	"main"	Proved(i32)	[("xs", Proved(Items(i32))), ("from", Proved(i32))]

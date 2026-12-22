@@ -1,1 +1,1 @@
-kava: type: `with` on a i64[] isn't among the methods the type rules know: use `push`, `pop`, `includes`, `index_of`, `join`, `slice` or `filter`, or a loop (line 4, column 28)
+kava: type: `with` on a i64[] isn't among the methods the type rules know: use `push`, `pop`, `includes`, `index_of`, `join`, `slice` or `filter`, or a loop (line 3, column 28)

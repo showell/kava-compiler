@@ -156,7 +156,7 @@ wasm/tests/map-basics.kava	refused	band	9:31	a `new Map`
 wasm/tests/map-churn.kava	refused	band	6:28	a `new Map`
 wasm/tests/map-delete-growth.kava	refused	band	5:31	a `new Map`
 wasm/tests/map-get-missing-chained.kava	refused	band	-	an object literal
-wasm/tests/map-get-missing-inlined.kava	refused	band	5:15	a call of the method get
+wasm/tests/map-get-missing-inlined.kava	refused	band	4:15	a call of the method get
 wasm/tests/map-memory-drop.kava	refused	band	6:28	a `new Map`
 wasm/tests/map-number-values.kava	refused	band	8:36	a `new Map`
 wasm/tests/map-set-value-order.kava	refused	band	5:42	a call of the method set
@@ -211,29 +211,29 @@ wasm/tests/set-walk-live-string.kava	refused	band	4:26	a `new Set`
 wasm/tests/short-circuit.kava	compiled
 wasm/tests/sort-comparators.kava	refused	band	23:10	a call of the method sort
 wasm/tests/sort-scratch-poison.kava	refused	band	6:8	a call of the method sort
-wasm/tests/sort-trap-merge.kava	refused	band	9:8	a call of the method sort
-wasm/tests/sort-trap-short.kava	refused	band	8:8	a call of the method sort
+wasm/tests/sort-trap-merge.kava	refused	band	8:8	a call of the method sort
+wasm/tests/sort-trap-short.kava	refused	band	7:8	a call of the method sort
 wasm/tests/split-hole-a.kava	refused	band	10:49	a call of the method split
 wasm/tests/split-hole-c.kava	refused	band	9:47	a call of the method split
 wasm/tests/string-canary-builder.kava	refused	band	9:30	a call of the method split
 wasm/tests/string-canary-scanner.kava	refused	band	20:30	a call of the method char_code_at
 wasm/tests/string-joins.kava	compiled
-wasm/tests/string-methods-stop-case.kava	refused	band	4:31	a call of the method to_upper_case
-wasm/tests/string-methods-stop-repeat.kava	refused	band	4:23	a call of the method repeat
-wasm/tests/string-methods-stop-replace-all-long.kava	refused	band	5:32	a call of the method repeat
-wasm/tests/string-methods-stop-replace-all-over.kava	refused	band	4:32	a call of the method repeat
-wasm/tests/string-methods-stop-replace-all.kava	refused	band	5:29	a call of the method replace_all
-wasm/tests/string-methods-stop-split.kava	refused	band	5:22	a call of the method split
+wasm/tests/string-methods-stop-case.kava	refused	band	3:31	a call of the method to_upper_case
+wasm/tests/string-methods-stop-repeat.kava	refused	band	3:23	a call of the method repeat
+wasm/tests/string-methods-stop-replace-all-long.kava	refused	band	4:32	a call of the method repeat
+wasm/tests/string-methods-stop-replace-all-over.kava	refused	band	3:32	a call of the method repeat
+wasm/tests/string-methods-stop-replace-all.kava	refused	band	4:29	a call of the method replace_all
+wasm/tests/string-methods-stop-split.kava	refused	band	4:22	a call of the method split
 wasm/tests/string-methods.kava	refused	band	6:27	a call of the method trim
 wasm/tests/string-of-number.kava	compiled
 wasm/tests/string-order-equal.kava	compiled
 wasm/tests/string-producers.kava	refused	band	8:26	a call of the method substring
-wasm/tests/string-queries-stop-at.kava	refused	band	5:16	a call of the method at
-wasm/tests/string-queries-stop-char-at-pair.kava	refused	band	5:21	a call of the method char_at
-wasm/tests/string-queries-stop-char-at.kava	refused	band	4:21	a call of the method char_at
-wasm/tests/string-queries-stop-char-code-at.kava	refused	band	5:29	a call of the method char_code_at
-wasm/tests/string-queries-stop-code-point-at.kava	refused	band	5:30	a call of the method code_point_at
-wasm/tests/string-queries-stop-item.kava	refused	band	5:12	an item of something other than an array
+wasm/tests/string-queries-stop-at.kava	refused	band	4:16	a call of the method at
+wasm/tests/string-queries-stop-char-at-pair.kava	refused	band	4:21	a call of the method char_at
+wasm/tests/string-queries-stop-char-at.kava	refused	band	3:21	a call of the method char_at
+wasm/tests/string-queries-stop-char-code-at.kava	refused	band	4:29	a call of the method char_code_at
+wasm/tests/string-queries-stop-code-point-at.kava	refused	band	4:30	a call of the method code_point_at
+wasm/tests/string-queries-stop-item.kava	refused	band	4:12	an item of something other than an array
 wasm/tests/string-queries-temporaries.kava	refused	band	9:19	a call of the method at
 wasm/tests/string-queries.kava	refused	band	15:35	a call of the method char_code_at
 wasm/tests/string-slices.kava	refused	band	5:18	an item of something other than an array
@@ -280,7 +280,7 @@ wasm/tests/trap-item-read-length.kava	compiled
 wasm/tests/trap-item-read-negative.kava	compiled
 wasm/tests/trap-item-read-strings.kava	compiled
 wasm/tests/trap-item-store-negative.kava	compiled
-wasm/tests/trap-item-store-past.kava	refused	x86	3:7	a binding of a kind other than an integer, a boolean, a string, a number or an array of them
+wasm/tests/trap-item-store-past.kava	refused	x86	2:7	a binding of a kind other than an integer, a boolean, a string, a number or an array of them
 wasm/tests/trap-item-store-strings.kava	compiled
 wasm/tests/trap-loop-span-past.kava	compiled
 wasm/tests/trap-math-abs-i32.kava	compiled
@@ -308,19 +308,19 @@ wasm/tests/traps/i64-product.kava	compiled
 wasm/tests/traps/i64-step-at-most.kava	compiled
 wasm/tests/traps/i64-step-written.kava	compiled
 wasm/tests/traps/i64-step.kava	compiled
-wasm/tests/traps/index-difference-below.kava	refused	x86	5:7	a binding of a kind other than an integer, a boolean, a string, a number or an array of them
-wasm/tests/traps/index-difference-past-range.kava	refused	x86	5:43	an array of items other than i64s, numbers, strings, booleans or such arrays
-wasm/tests/traps/index-sum-outside.kava	refused	x86	5:43	an array of items other than i64s, numbers, strings, booleans or such arrays
-wasm/tests/traps/index-sum-past-range.kava	refused	x86	6:43	an array of items other than i64s, numbers, strings, booleans or such arrays
-wasm/tests/traps/item-outside.kava	refused	x86	3:7	a binding of a kind other than an integer, a boolean, a string, a number or an array of them
+wasm/tests/traps/index-difference-below.kava	refused	x86	4:7	a binding of a kind other than an integer, a boolean, a string, a number or an array of them
+wasm/tests/traps/index-difference-past-range.kava	refused	x86	4:43	an array of items other than i64s, numbers, strings, booleans or such arrays
+wasm/tests/traps/index-sum-outside.kava	refused	x86	4:43	an array of items other than i64s, numbers, strings, booleans or such arrays
+wasm/tests/traps/index-sum-past-range.kava	refused	x86	5:43	an array of items other than i64s, numbers, strings, booleans or such arrays
+wasm/tests/traps/item-outside.kava	refused	x86	2:7	a binding of a kind other than an integer, a boolean, a string, a number or an array of them
 wasm/tests/traps/number-text.kava	compiled
 wasm/tests/traps/rem-div-zero.kava	compiled
 wasm/tests/traps/remainder-literal-zero.kava	compiled
 wasm/tests/traps/remainder-zero.kava	compiled
 wasm/tests/traps/select-product.kava	compiled
 wasm/tests/traps/slice-inside-pair.kava	compiled
-wasm/tests/traps/span-below-zero.kava	refused	x86	4:19	a parameter of a kind other than an integer, a boolean, a string, a number or an array of them
-wasm/tests/traps/span-past-end.kava	refused	x86	5:19	a parameter of a kind other than an integer, a boolean, a string, a number or an array of them
+wasm/tests/traps/span-below-zero.kava	refused	x86	3:19	a parameter of a kind other than an integer, a boolean, a string, a number or an array of them
+wasm/tests/traps/span-past-end.kava	refused	x86	4:19	a parameter of a kind other than an integer, a boolean, a string, a number or an array of them
 wasm/tests/traps/store-key-read.kava	compiled
 wasm/tests/traps/store-literal.kava	compiled
 wasm/tests/traps/store-outside.kava	compiled

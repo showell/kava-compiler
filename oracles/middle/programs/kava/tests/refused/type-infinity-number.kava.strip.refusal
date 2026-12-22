@@ -1,1 +1,1 @@
-kava: type: `Infinity` is number, and `n` is i32: a number may hold a fraction or NaN, so name the rounding: `to_i32(math_floor(Infinity))` (line 8, column 16)
+kava: type: `Infinity` is number, and `n` is i32: a number may hold a fraction or NaN, so name the rounding: `to_i32(math_floor(Infinity))` (line 7, column 16)

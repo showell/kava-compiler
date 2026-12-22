@@ -1,4 +1,3 @@
-// trap: kava: item read outside the array: `[]`
 // An item read past an array's end traps before it lands.
 const xs = [1, 2, 3];
 console.log(`${xs[2]}`);

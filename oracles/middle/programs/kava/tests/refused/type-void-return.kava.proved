@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	5	10	type: `show`'s result is `void`, so a `return` gives no value: write `return;`, or give `show` its result's type
+refused	typing	4	10	type: `show`'s result is `void`, so a `return` gives no value: write `return;`, or give `show` its result's type

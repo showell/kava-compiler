@@ -1,47 +1,47 @@
 kava-reader 1
 file	"cost-recursive-helper.kava"
 strip_edits	7
-strip_edits	0	{start=203, end=208, text=""}
-strip_edits	1	{start=209, end=214, text=""}
-strip_edits	2	{start=280, end=287, text=""}
-strip_edits	3	{start=288, end=293, text=""}
-strip_edits	4	{start=293, end=316, text=""}
-strip_edits	5	{start=329, end=334, text=""}
-strip_edits	6	{start=385, end=425, text=""}
+strip_edits	0	{start=16, end=21, text=""}
+strip_edits	1	{start=22, end=27, text=""}
+strip_edits	2	{start=93, end=100, text=""}
+strip_edits	3	{start=101, end=106, text=""}
+strip_edits	4	{start=106, end=129, text=""}
+strip_edits	5	{start=142, end=147, text=""}
+strip_edits	6	{start=198, end=238, text=""}
 checked_edits	13
-checked_edits	0	{start=203, end=208, text=""}
-checked_edits	1	{start=209, end=214, text=""}
-checked_edits	2	{start=219, end=225, text="{ const result ="}
-checked_edits	3	{start=257, end=257, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-recursive-helper.kava, line 2)\"); return result; }"}
-checked_edits	4	{start=280, end=287, text=""}
-checked_edits	5	{start=288, end=293, text=""}
-checked_edits	6	{start=294, end=294, text="/* "}
-checked_edits	7	{start=316, end=316, text=" */"}
-checked_edits	8	{start=329, end=334, text=""}
-checked_edits	9	{start=339, end=339, text=" if (!($kava_is_i64(most))) $kava_fail(\"kava: type most: i64 failed (cost-recursive-helper.kava, line 7)\");"}
-checked_edits	10	{start=369, end=375, text="{ const result ="}
-checked_edits	11	{start=381, end=381, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-recursive-helper.kava, line 6)\"); return result; }"}
-checked_edits	12	{start=385, end=397, text="function $kava_size_deepest"}
+checked_edits	0	{start=16, end=21, text=""}
+checked_edits	1	{start=22, end=27, text=""}
+checked_edits	2	{start=32, end=38, text="{ const result ="}
+checked_edits	3	{start=70, end=70, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-recursive-helper.kava, line 1)\"); return result; }"}
+checked_edits	4	{start=93, end=100, text=""}
+checked_edits	5	{start=101, end=106, text=""}
+checked_edits	6	{start=107, end=107, text="/* "}
+checked_edits	7	{start=129, end=129, text=" */"}
+checked_edits	8	{start=142, end=147, text=""}
+checked_edits	9	{start=152, end=152, text=" if (!($kava_is_i64(most))) $kava_fail(\"kava: type most: i64 failed (cost-recursive-helper.kava, line 6)\");"}
+checked_edits	10	{start=182, end=188, text="{ const result ="}
+checked_edits	11	{start=194, end=194, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-recursive-helper.kava, line 5)\"); return result; }"}
+checked_edits	12	{start=198, end=210, text="function $kava_size_deepest"}
 body_wraps	0
 uses	18
-uses	0	{name="depth", index=1, line=2, column=10, role=Bound, code=Ordinary}
-uses	1	{name="n", index=3, line=2, column=16, role=Bound, code=Ordinary}
-uses	2	{name="n", index=11, line=3, column=10, role=Read, code=Ordinary}
-uses	3	{name="depth", index=19, line=3, column=28, role=Read, code=Ordinary}
-uses	4	{name="n", index=21, line=3, column=34, role=Read, code=Ordinary}
-uses	5	{name="deepest", index=28, line=6, column=10, role=Bound, code=Ordinary}
-uses	6	{name="xs", index=30, line=6, column=18, role=Bound, code=Ordinary}
-uses	7	{name="xs", index=41, line=6, column=46, role=Read, code=Clausal}
-uses	8	{name="length", index=43, line=6, column=49, role=Field, code=Clausal}
-uses	9	{name="most", index=47, line=7, column=7, role=Bound, code=Ordinary}
-uses	10	{name="most", index=53, line=8, column=3, role=Assigned, code=Ordinary}
-uses	11	{name="depth", index=55, line=8, column=10, role=Read, code=Ordinary}
-uses	12	{name="xs", index=57, line=8, column=16, role=Read, code=Ordinary}
-uses	13	{name="length", index=59, line=8, column=19, role=Field, code=Ordinary}
-uses	14	{name="most", index=63, line=9, column=10, role=Read, code=Ordinary}
-uses	15	{name="n", index=69, line=12, column=14, role=Bound, code=Ordinary}
-uses	16	{name="range", index=74, line=13, column=11, role=Read, code=Ordinary}
-uses	17	{name="n", index=76, line=13, column=17, role=Read, code=Ordinary}
+uses	0	{name="depth", index=1, line=1, column=10, role=Bound, code=Ordinary}
+uses	1	{name="n", index=3, line=1, column=16, role=Bound, code=Ordinary}
+uses	2	{name="n", index=11, line=2, column=10, role=Read, code=Ordinary}
+uses	3	{name="depth", index=19, line=2, column=28, role=Read, code=Ordinary}
+uses	4	{name="n", index=21, line=2, column=34, role=Read, code=Ordinary}
+uses	5	{name="deepest", index=28, line=5, column=10, role=Bound, code=Ordinary}
+uses	6	{name="xs", index=30, line=5, column=18, role=Bound, code=Ordinary}
+uses	7	{name="xs", index=41, line=5, column=46, role=Read, code=Clausal}
+uses	8	{name="length", index=43, line=5, column=49, role=Field, code=Clausal}
+uses	9	{name="most", index=47, line=6, column=7, role=Bound, code=Ordinary}
+uses	10	{name="most", index=53, line=7, column=3, role=Assigned, code=Ordinary}
+uses	11	{name="depth", index=55, line=7, column=10, role=Read, code=Ordinary}
+uses	12	{name="xs", index=57, line=7, column=16, role=Read, code=Ordinary}
+uses	13	{name="length", index=59, line=7, column=19, role=Field, code=Ordinary}
+uses	14	{name="most", index=63, line=8, column=10, role=Read, code=Ordinary}
+uses	15	{name="n", index=69, line=11, column=14, role=Bound, code=Ordinary}
+uses	16	{name="range", index=74, line=12, column=11, role=Read, code=Ordinary}
+uses	17	{name="n", index=76, line=12, column=17, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -53,7 +53,7 @@ bodies	2	{first=72, past=80}
 loop_bodies	0
 sites	0
 cost_claims	1
-cost_claims	0	{name="deepest", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=38, line=6, column=34}, body=Framed({open=318, close=382}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=6, index=30}], result_said=true, bound_to=""}
+cost_claims	0	{name="deepest", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=38, line=5, column=34}, body=Framed({open=131, close=195}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=5, index=30}], result_said=true, bound_to=""}
 loop_claims	0
 sizes	1
 sizes	0	"deepest"
@@ -65,8 +65,8 @@ bodies_typed	0	{first=10, past=26, typed=true}
 bodies_typed	1	{first=46, past=65, typed=true}
 bodies_typed	2	{first=72, past=80, typed=false}
 edge_guards	2
-edge_guards	0	{name="depth", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type n: i64", line=2}]}
-edge_guards	1	{name="deepest", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type xs: i64[]", line=6}]}
+edge_guards	0	{name="depth", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type n: i64", line=1}]}
+edge_guards	1	{name="deepest", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type xs: i64[]", line=5}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

@@ -1,4 +1,3 @@
-// refused: type: `XS` is i64[], and `w.a` is a property of a value with no known type, so untyped code could change it: type that value as the type it holds, or keep `XS` from it (line 10, column 3)
 class U {
   constructor() {
     this.a = null;

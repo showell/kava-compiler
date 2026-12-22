@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	8	18	type: `B()` is B, and `a` is A: type `a` as `B`
+refused	typing	7	18	type: `B()` is B, and `a` is A: type `a` as `B`

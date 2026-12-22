@@ -1,2 +1,2 @@
 kava-proved 1
-refused	found	3	10	`q` is lent, and `take` would change it: lend it for change instead (`inout q`)
+refused	found	2	10	`q` is lent, and `take` would change it: lend it for change instead (`inout q`)

@@ -10,10 +10,10 @@ n	3	statements	Return
 n	5	1	Name
 a	6	1	d
 a	6	2	Local	0	0
-a	6	3	7	10
+a	6	3	6	10
 a	3	capture	CapturesNothing
 a	3	form	Ordinary
-a	3	at	6	1
+a	3	at	5	1
 a	2	2	Local	0	0
 n	1	statements	FunctionDeclaration
 n	7	1	FunctionDefinition
@@ -25,7 +25,7 @@ a	11	1	4008000000000000
 a	11	2	Integer
 a	8	capture	CapturesNothing
 a	8	form	Ordinary
-a	8	at	10	1
+a	8	at	9	1
 a	7	2	Local	0	1
 n	1	statements	FunctionDeclaration
 n	12	1	FunctionDefinition
@@ -39,11 +39,11 @@ a	16	1	Greater
 n	16	2	Name
 a	17	1	n
 a	17	2	Local	0	0
-a	17	3	15	7
+a	17	3	14	7
 n	16	3	Number
 a	18	1	0000000000000000
 a	18	2	Integer
-a	16	4	15	9
+a	16	4	14	9
 n	15	2	BlockStatement
 n	19	1	Block
 n	20	statements	FunctionDeclaration
@@ -56,14 +56,14 @@ a	25	1	4058c00000000000
 a	25	2	Integer
 a	22	capture	CapturesNothing
 a	22	form	Ordinary
-a	22	at	16	5
+a	22	at	15	5
 a	21	2	Local	0	0
 n	20	statements	Expression
 n	26	1	Call
 n	27	1	Name
 a	28	1	print_line
 a	28	2	Global	19
-a	28	3	19	5
+a	28	3	18	5
 n	27	2	Single
 n	29	1	Template
 a	30	1	
@@ -72,10 +72,10 @@ n	30	2	Call
 n	31	1	Name
 a	32	1	small
 a	32	2	Local	0	0
-a	32	3	19	19
-a	31	3	19	24
-a	30	3	19	17
-a	27	3	19	15
+a	32	3	18	19
+a	31	3	18	24
+a	30	3	18	17
+a	27	3	18	15
 n	20	scoping	Scoped
 a	33	1	small
 a	20	capture	Captures
@@ -85,25 +85,25 @@ n	35	1	Call
 n	36	1	Name
 a	37	1	digit16
 a	37	2	Local	1	0
-a	37	3	21	10
+a	37	3	20	10
 n	36	2	Single
 n	38	1	Call
 n	39	1	Name
 a	40	1	small
 a	40	2	Local	1	1
-a	40	3	21	18
-a	39	3	21	23
-a	36	3	21	17
+a	40	3	20	18
+a	39	3	20	23
+a	36	3	20	17
 a	13	capture	Captures
 a	13	form	Ordinary
-a	13	at	14	1
+a	13	at	13	1
 a	12	2	Local	0	2
 n	1	statements	Expression
 n	41	1	Call
 n	42	1	Name
 a	43	1	print_line
 a	43	2	Global	19
-a	43	3	24	1
+a	43	3	23	1
 n	42	2	Single
 n	44	1	Template
 a	45	1	
@@ -112,14 +112,14 @@ n	45	2	Call
 n	46	1	Name
 a	47	1	outer
 a	47	2	Local	0	2
-a	47	3	24	15
+a	47	3	23	15
 n	46	2	Single
 n	48	1	Number
 a	49	1	3ff0000000000000
 a	49	2	Integer
-a	46	3	24	20
-a	45	3	24	13
-a	42	3	24	11
+a	46	3	23	20
+a	45	3	23	13
+a	42	3	23	11
 n	1	scoping	Scoped
 a	50	1	digit16
 a	50	1	small

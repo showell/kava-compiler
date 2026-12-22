@@ -1,4 +1,3 @@
-// refused: type: `people.sort(byAge)` hands the items of a { id: i64, age: i32 }[] to a comparator the rules don't see, which could change them: write the comparator at the call, `(a, b) => compare(a, b)`, where `a` and `b` take the items' type (line 11, column 12)
 // A named comparator over typed records: the rules don't see its parameters
 // at the call. The near miss is sort-records.kava.
                                     

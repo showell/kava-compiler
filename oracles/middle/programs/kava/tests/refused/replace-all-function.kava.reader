@@ -1,20 +1,20 @@
 kava-reader 1
 file	"replace-all-function.kava"
 strip_edits	2
-strip_edits	0	{start=240, end=248, text=""}
-strip_edits	1	{start=273, end=279, text=""}
+strip_edits	0	{start=121, end=129, text=""}
+strip_edits	1	{start=154, end=160, text=""}
 checked_edits	3
-checked_edits	0	{start=240, end=248, text=""}
-checked_edits	1	{start=257, end=257, text=" if (!(typeof s === \"string\")) $kava_fail(\"kava: type s: string failed (replace-all-function.kava, line 4)\");"}
-checked_edits	2	{start=273, end=279, text=""}
+checked_edits	0	{start=121, end=129, text=""}
+checked_edits	1	{start=138, end=138, text=" if (!(typeof s === \"string\")) $kava_fail(\"kava: type s: string failed (replace-all-function.kava, line 3)\");"}
+checked_edits	2	{start=154, end=160, text=""}
 body_wraps	0
 uses	6
-uses	0	{name="s", index=1, line=4, column=7, role=Bound, code=Ordinary}
-uses	1	{name="main", index=8, line=5, column=10, role=Bound, code=Ordinary}
-uses	2	{name="print_line", index=14, line=6, column=3, role=Read, code=Ordinary}
-uses	3	{name="s", index=17, line=6, column=17, role=Read, code=Ordinary}
-uses	4	{name="replace_all", index=19, line=6, column=19, role=Field, code=Ordinary}
-uses	5	{name="main", index=32, line=8, column=1, role=Read, code=Ordinary}
+uses	0	{name="s", index=1, line=3, column=7, role=Bound, code=Ordinary}
+uses	1	{name="main", index=8, line=4, column=10, role=Bound, code=Ordinary}
+uses	2	{name="print_line", index=14, line=5, column=3, role=Read, code=Ordinary}
+uses	3	{name="s", index=17, line=5, column=17, role=Read, code=Ordinary}
+uses	4	{name="replace_all", index=19, line=5, column=19, role=Field, code=Ordinary}
+uses	5	{name="main", index=32, line=7, column=1, role=Read, code=Ordinary}
 constants	1
 constants	0	1
 ghost_names	0

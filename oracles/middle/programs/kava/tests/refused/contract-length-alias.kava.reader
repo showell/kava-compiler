@@ -1,42 +1,42 @@
 kava-reader 1
 file	"contract-length-alias.kava"
 strip_edits	6
-strip_edits	0	{start=293, end=298, text=""}
-strip_edits	1	{start=299, end=304, text=""}
-strip_edits	2	{start=304, end=320, text=""}
-strip_edits	3	{start=353, end=360, text=""}
-strip_edits	4	{start=361, end=367, text=""}
-strip_edits	5	{start=380, end=387, text=""}
+strip_edits	0	{start=19, end=24, text=""}
+strip_edits	1	{start=25, end=30, text=""}
+strip_edits	2	{start=30, end=46, text=""}
+strip_edits	3	{start=79, end=86, text=""}
+strip_edits	4	{start=87, end=93, text=""}
+strip_edits	5	{start=106, end=113, text=""}
 checked_edits	9
-checked_edits	0	{start=293, end=298, text=""}
-checked_edits	1	{start=299, end=304, text=""}
-checked_edits	2	{start=304, end=320, text=""}
-checked_edits	3	{start=325, end=331, text="{ const result ="}
-checked_edits	4	{start=334, end=334, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (contract-length-alias.kava, line 2)\"); return result; }"}
-checked_edits	5	{start=353, end=360, text=""}
-checked_edits	6	{start=361, end=367, text=""}
-checked_edits	7	{start=380, end=387, text=""}
-checked_edits	8	{start=393, end=393, text=" if (!((Array.isArray(ys) && ys.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail(\"kava: type ys: i32[] failed (contract-length-alias.kava, line 6)\");"}
+checked_edits	0	{start=19, end=24, text=""}
+checked_edits	1	{start=25, end=30, text=""}
+checked_edits	2	{start=30, end=46, text=""}
+checked_edits	3	{start=51, end=57, text="{ const result ="}
+checked_edits	4	{start=60, end=60, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (contract-length-alias.kava, line 1)\"); return result; }"}
+checked_edits	5	{start=79, end=86, text=""}
+checked_edits	6	{start=87, end=93, text=""}
+checked_edits	7	{start=106, end=113, text=""}
+checked_edits	8	{start=119, end=119, text=" if (!((Array.isArray(ys) && ys.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail(\"kava: type ys: i32[] failed (contract-length-alias.kava, line 5)\");"}
 body_wraps	0
 uses	18
-uses	0	{name="positive", index=1, line=2, column=10, role=Bound, code=Ordinary}
-uses	1	{name="n", index=3, line=2, column=19, role=Bound, code=Ordinary}
-uses	2	{name="n", index=10, line=2, column=41, role=Read, code=Clausal}
-uses	3	{name="n", index=15, line=3, column=10, role=Read, code=Ordinary}
-uses	4	{name="main", index=19, line=5, column=10, role=Bound, code=Ordinary}
-uses	5	{name="xs", index=21, line=5, column=15, role=Bound, code=Ordinary}
-uses	6	{name="ys", index=31, line=6, column=9, role=Bound, code=Ordinary}
-uses	7	{name="xs", index=37, line=6, column=21, role=Read, code=Ordinary}
-uses	8	{name="xs", index=41, line=7, column=7, role=Read, code=Ordinary}
-uses	9	{name="length", index=43, line=7, column=10, role=Field, code=Ordinary}
-uses	10	{name="ys", index=48, line=8, column=5, role=Read, code=Ordinary}
-uses	11	{name="pop", index=50, line=8, column=8, role=Field, code=Ordinary}
-uses	12	{name="print_line", index=54, line=9, column=5, role=Read, code=Ordinary}
-uses	13	{name="positive", index=57, line=9, column=19, role=Read, code=Ordinary}
-uses	14	{name="to_i32", index=59, line=9, column=28, role=Read, code=Ordinary}
-uses	15	{name="xs", index=61, line=9, column=35, role=Read, code=Ordinary}
-uses	16	{name="length", index=63, line=9, column=38, role=Field, code=Ordinary}
-uses	17	{name="main", index=71, line=12, column=1, role=Read, code=Ordinary}
+uses	0	{name="positive", index=1, line=1, column=10, role=Bound, code=Ordinary}
+uses	1	{name="n", index=3, line=1, column=19, role=Bound, code=Ordinary}
+uses	2	{name="n", index=10, line=1, column=41, role=Read, code=Clausal}
+uses	3	{name="n", index=15, line=2, column=10, role=Read, code=Ordinary}
+uses	4	{name="main", index=19, line=4, column=10, role=Bound, code=Ordinary}
+uses	5	{name="xs", index=21, line=4, column=15, role=Bound, code=Ordinary}
+uses	6	{name="ys", index=31, line=5, column=9, role=Bound, code=Ordinary}
+uses	7	{name="xs", index=37, line=5, column=21, role=Read, code=Ordinary}
+uses	8	{name="xs", index=41, line=6, column=7, role=Read, code=Ordinary}
+uses	9	{name="length", index=43, line=6, column=10, role=Field, code=Ordinary}
+uses	10	{name="ys", index=48, line=7, column=5, role=Read, code=Ordinary}
+uses	11	{name="pop", index=50, line=7, column=8, role=Field, code=Ordinary}
+uses	12	{name="print_line", index=54, line=8, column=5, role=Read, code=Ordinary}
+uses	13	{name="positive", index=57, line=8, column=19, role=Read, code=Ordinary}
+uses	14	{name="to_i32", index=59, line=8, column=28, role=Read, code=Ordinary}
+uses	15	{name="xs", index=61, line=8, column=35, role=Read, code=Ordinary}
+uses	16	{name="length", index=63, line=8, column=38, role=Field, code=Ordinary}
+uses	17	{name="main", index=71, line=11, column=1, role=Read, code=Ordinary}
 constants	1
 constants	0	31
 ghost_names	0
@@ -58,8 +58,8 @@ bodies_typed	2
 bodies_typed	0	{first=14, past=17, typed=true}
 bodies_typed	1	{first=30, past=70, typed=true}
 edge_guards	2
-edge_guards	0	{name="positive", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type n: i32", line=2}]}
-edge_guards	1	{name="main", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i32($kava_item_1)))", what="type xs: i32[]", line=5}]}
+edge_guards	0	{name="positive", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type n: i32", line=1}]}
+edge_guards	1	{name="main", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i32($kava_item_1)))", what="type xs: i32[]", line=4}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

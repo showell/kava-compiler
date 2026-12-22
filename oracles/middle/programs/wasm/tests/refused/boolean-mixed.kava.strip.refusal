@@ -1,1 +1,1 @@
-kava: type: `1` is an integer literal, and `flag` is boolean, the type its declaration at line 2 gave it: write the value to a local of its own (line 3, column 1)
+kava: type: `1` is an integer literal, and `flag` is boolean, the type its declaration at line 1 gave it: write the value to a local of its own (line 2, column 1)

@@ -1,15 +1,15 @@
 kava-reader 1
 file	"record-field-step.kava"
 strip_edits	1
-strip_edits	0	{start=112, end=127, text=""}
+strip_edits	0	{start=7, end=22, text=""}
 checked_edits	2
-checked_edits	0	{start=112, end=127, text=""}
-checked_edits	1	{start=141, end=141, text=" if (!(($kava_is_record(r, [\"a\"]) && typeof r.a === \"string\"))) $kava_fail(\"kava: type r: { a: string } failed (record-field-step.kava, line 2)\");"}
+checked_edits	0	{start=7, end=22, text=""}
+checked_edits	1	{start=36, end=36, text=" if (!(($kava_is_record(r, [\"a\"]) && typeof r.a === \"string\"))) $kava_fail(\"kava: type r: { a: string } failed (record-field-step.kava, line 1)\");"}
 body_wraps	0
 uses	3
-uses	0	{name="r", index=1, line=2, column=7, role=Bound, code=Ordinary}
-uses	1	{name="r", index=16, line=3, column=3, role=Updated, code=Ordinary}
-uses	2	{name="a", index=18, line=3, column=5, role=Field, code=Ordinary}
+uses	0	{name="r", index=1, line=1, column=7, role=Bound, code=Ordinary}
+uses	1	{name="r", index=16, line=2, column=3, role=Updated, code=Ordinary}
+uses	2	{name="a", index=18, line=2, column=5, role=Field, code=Ordinary}
 constants	1
 constants	0	1
 ghost_names	0

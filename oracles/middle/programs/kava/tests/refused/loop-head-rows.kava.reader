@@ -1,23 +1,23 @@
 kava-reader 1
 file	"loop-head-rows.kava"
 strip_edits	1
-strip_edits	0	{start=589, end=610, text=""}
+strip_edits	0	{start=244, end=265, text=""}
 checked_edits	2
-checked_edits	0	{start=589, end=610, text=""}
-checked_edits	1	{start=623, end=623, text=" if (!((seen instanceof Map && Array.from(seen).every(([$kava_key_1, $kava_value_1]) => typeof $kava_key_1 === \"string\" && typeof $kava_value_1 === \"string\")))) $kava_fail(\"kava: type seen: Map<string, string> failed (loop-head-rows.kava, line 5)\");"}
+checked_edits	0	{start=244, end=265, text=""}
+checked_edits	1	{start=278, end=278, text=" if (!((seen instanceof Map && Array.from(seen).every(([$kava_key_1, $kava_value_1]) => typeof $kava_key_1 === \"string\" && typeof $kava_value_1 === \"string\")))) $kava_fail(\"kava: type seen: Map<string, string> failed (loop-head-rows.kava, line 4)\");"}
 body_wraps	0
 uses	11
-uses	0	{name="seen", index=1, line=5, column=7, role=Bound, code=Ordinary}
-uses	1	{name="Map", index=11, line=5, column=39, role=Read, code=Ordinary}
-uses	2	{name="from", index=19, line=6, column=13, role=Bound, code=Ordinary}
-uses	3	{name="to", index=21, line=6, column=19, role=Bound, code=Ordinary}
-uses	4	{name="seen", index=38, line=6, column=52, role=Read, code=Ordinary}
-uses	5	{name="set", index=40, line=6, column=57, role=Field, code=Ordinary}
-uses	6	{name="from", index=42, line=6, column=61, role=Read, code=Ordinary}
-uses	7	{name="to", index=44, line=6, column=67, role=Read, code=Ordinary}
-uses	8	{name="print_line", index=47, line=7, column=1, role=Read, code=Ordinary}
-uses	9	{name="seen", index=50, line=7, column=15, role=Read, code=Ordinary}
-uses	10	{name="size", index=52, line=7, column=20, role=Field, code=Ordinary}
+uses	0	{name="seen", index=1, line=4, column=7, role=Bound, code=Ordinary}
+uses	1	{name="Map", index=11, line=4, column=39, role=Read, code=Ordinary}
+uses	2	{name="from", index=19, line=5, column=13, role=Bound, code=Ordinary}
+uses	3	{name="to", index=21, line=5, column=19, role=Bound, code=Ordinary}
+uses	4	{name="seen", index=38, line=5, column=52, role=Read, code=Ordinary}
+uses	5	{name="set", index=40, line=5, column=57, role=Field, code=Ordinary}
+uses	6	{name="from", index=42, line=5, column=61, role=Read, code=Ordinary}
+uses	7	{name="to", index=44, line=5, column=67, role=Read, code=Ordinary}
+uses	8	{name="print_line", index=47, line=6, column=1, role=Read, code=Ordinary}
+uses	9	{name="seen", index=50, line=6, column=15, role=Read, code=Ordinary}
+uses	10	{name="size", index=52, line=6, column=20, role=Field, code=Ordinary}
 constants	3
 constants	0	1
 constants	1	19
@@ -28,7 +28,7 @@ loops	1
 loops	0	{first=15, past=47}
 bodies	0
 loop_bodies	1
-loop_bodies	0	{line=6, first=38, past=47}
+loop_bodies	0	{line=5, first=38, past=47}
 sites	1
 sites	0	{index=40, kind=Called("set")}
 cost_claims	0

@@ -1,38 +1,38 @@
 kava-proved 1
 traps	6
-trap	0	4	31	Stepped(Increment)	i32
-trap	1	4	36	Stepped(Increment)	i32
-trap	2	12	14	Overflow	i32
-trap	3	18	31	Stepped(Increment)	i32
-trap	4	18	36	Stepped(Increment)	i32
-trap	5	19	12	Overflow	i32
+trap	0	3	31	Stepped(Increment)	i32
+trap	1	3	36	Stepped(Increment)	i32
+trap	2	11	14	Overflow	i32
+trap	3	17	31	Stepped(Increment)	i32
+trap	4	17	36	Stepped(Increment)	i32
+trap	5	18	12	Overflow	i32
 declared-fields	0
 bindings	9
-binding	0	2	15	i32
-binding	1	3	7	i32
-binding	2	4	12	i32
-binding	3	11	17	i32
-binding	4	11	25	i32
-binding	5	16	15	i32
-binding	6	16	23	i32
-binding	7	17	7	i32
-binding	8	18	12	i32
+binding	0	1	15	i32
+binding	1	2	7	i32
+binding	2	3	12	i32
+binding	3	10	17	i32
+binding	4	10	25	i32
+binding	5	15	15	i32
+binding	6	15	23	i32
+binding	7	16	7	i32
+binding	8	17	12	i32
 expressions	13
-expression	0	4	26	Binary	boolean
-expression	1	4	31	Step	i32
-expression	2	4	36	Step	i32
-expression	3	12	14	Binary	i32
-expression	4	14	14	Call	i32
-expression	5	18	26	Binary	boolean
-expression	6	18	31	Step	i32
-expression	7	18	36	Step	i32
-expression	8	19	12	Binary	i32
-expression	9	19	18	Call	i32
-expression	10	24	19	Call	i32
-expression	11	24	32	Call	i32
-expression	12	24	42	Call	i32
+expression	0	3	26	Binary	boolean
+expression	1	3	31	Step	i32
+expression	2	3	36	Step	i32
+expression	3	11	14	Binary	i32
+expression	4	13	14	Call	i32
+expression	5	17	26	Binary	boolean
+expression	6	17	31	Step	i32
+expression	7	17	36	Step	i32
+expression	8	18	12	Binary	i32
+expression	9	18	18	Call	i32
+expression	10	23	19	Call	i32
+expression	11	23	32	Call	i32
+expression	12	23	42	Call	i32
 signatures	4
-signature	0	2	1	"scan"	Proved(i32)	[("k", Proved(i32))]
-signature	1	10	1	"helper"	Proved(i32)	[]
-signature	2	11	3	"rows"	Proved(i32)	[("k", Proved(i32)), ("n", Proved(i32))]
-signature	3	16	1	"rows"	Proved(i32)	[("k", Proved(i32)), ("n", Proved(i32))]
+signature	0	1	1	"scan"	Proved(i32)	[("k", Proved(i32))]
+signature	1	9	1	"helper"	Proved(i32)	[]
+signature	2	10	3	"rows"	Proved(i32)	[("k", Proved(i32)), ("n", Proved(i32))]
+signature	3	15	1	"rows"	Proved(i32)	[("k", Proved(i32)), ("n", Proved(i32))]

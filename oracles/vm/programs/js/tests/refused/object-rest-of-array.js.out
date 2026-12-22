@@ -1,2 +1,2 @@
-js: unsupported: `...rest` of anything but a plain object (line 2)
+js: unsupported: `...rest` of anything but a plain object (line 1)
 [exit 1]

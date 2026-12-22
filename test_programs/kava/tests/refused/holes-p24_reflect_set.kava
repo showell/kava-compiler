@@ -1,4 +1,3 @@
-// refused: builtins: `Reflect` reaches every object's properties by a call, past the rules that hold each one: read and write each property by name (line 4, column 3)
 function g(): i64 {
   const xs: i64[] = [];
   Reflect.set(xs, 3, 1);

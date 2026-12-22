@@ -1,4 +1,3 @@
-// refused: cost: the loop at line 12 walks `xs`, which its body passes to a call at line 14 that may grow it, so kava can't bound its trips by the claim `xs.length`: grow a fresh array instead, and walk it after the loop (line 12, column 3)
 function grow(vs: i64[]): i64 cost constant {
   vs.push(0);
   return 0;

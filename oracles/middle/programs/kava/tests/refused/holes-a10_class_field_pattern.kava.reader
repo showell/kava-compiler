@@ -1,28 +1,28 @@
 kava-reader 1
 file	"holes-a10_class_field_pattern.kava"
 strip_edits	3
-strip_edits	0	{start=156, end=161, text=""}
-strip_edits	1	{start=181, end=186, text=""}
-strip_edits	2	{start=198, end=201, text=""}
+strip_edits	0	{start=13, end=18, text=""}
+strip_edits	1	{start=38, end=43, text=""}
+strip_edits	2	{start=55, end=58, text=""}
 checked_edits	6
-checked_edits	0	{start=156, end=161, text=""}
-checked_edits	1	{start=181, end=186, text=""}
-checked_edits	2	{start=198, end=201, text=""}
-checked_edits	3	{start=212, end=212, text=" if (!(c instanceof C)) $kava_fail(\"kava: type c: C failed (holes-a10_class_field_pattern.kava, line 6)\");"}
-checked_edits	4	{start=232, end=238, text="{ const result ="}
-checked_edits	5	{start=247, end=247, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (holes-a10_class_field_pattern.kava, line 5)\"); return result; }"}
+checked_edits	0	{start=13, end=18, text=""}
+checked_edits	1	{start=38, end=43, text=""}
+checked_edits	2	{start=55, end=58, text=""}
+checked_edits	3	{start=69, end=69, text=" if (!(c instanceof C)) $kava_fail(\"kava: type c: C failed (holes-a10_class_field_pattern.kava, line 5)\");"}
+checked_edits	4	{start=89, end=95, text="{ const result ="}
+checked_edits	5	{start=104, end=104, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (holes-a10_class_field_pattern.kava, line 4)\"); return result; }"}
 body_wraps	0
 uses	10
-uses	0	{name="C", index=1, line=2, column=7, role=Bound, code=Ordinary}
-uses	1	{name="g", index=11, line=5, column=10, role=Bound, code=Ordinary}
-uses	2	{name="c", index=18, line=6, column=9, role=Bound, code=Ordinary}
-uses	3	{name="C", index=23, line=6, column=20, role=Read, code=Ordinary}
-uses	4	{name="c", index=28, line=7, column=4, role=Read, code=Ordinary}
-uses	5	{name="n", index=30, line=7, column=6, role=Field, code=Ordinary}
-uses	6	{name="c", index=38, line=8, column=10, role=Read, code=Ordinary}
-uses	7	{name="n", index=40, line=8, column=12, role=Field, code=Ordinary}
-uses	8	{name="print_line", index=45, line=10, column=1, role=Read, code=Ordinary}
-uses	9	{name="g", index=48, line=10, column=15, role=Read, code=Ordinary}
+uses	0	{name="C", index=1, line=1, column=7, role=Bound, code=Ordinary}
+uses	1	{name="g", index=11, line=4, column=10, role=Bound, code=Ordinary}
+uses	2	{name="c", index=18, line=5, column=9, role=Bound, code=Ordinary}
+uses	3	{name="C", index=23, line=5, column=20, role=Read, code=Ordinary}
+uses	4	{name="c", index=28, line=6, column=4, role=Read, code=Ordinary}
+uses	5	{name="n", index=30, line=6, column=6, role=Field, code=Ordinary}
+uses	6	{name="c", index=38, line=7, column=10, role=Read, code=Ordinary}
+uses	7	{name="n", index=40, line=7, column=12, role=Field, code=Ordinary}
+uses	8	{name="print_line", index=45, line=9, column=1, role=Read, code=Ordinary}
+uses	9	{name="g", index=48, line=9, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	18
 ghost_names	0
@@ -54,6 +54,6 @@ typed_parameters	0
 typed_fields	1
 typed_fields	0	{class_name="C", index=3, shape=i64, initializer={first=7, past=8}}
 tree_cuts	2
-tree_cuts	0	{start=155, end=156, text=""}
-tree_cuts	1	{start=162, end=166, text=""}
+tree_cuts	0	{start=12, end=13, text=""}
+tree_cuts	1	{start=19, end=23, text=""}
 expects	0

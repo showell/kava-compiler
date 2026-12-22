@@ -1,1 +1,1 @@
-kava: `first` is owned, and this use would share it: hand it over (`own first`) or lend it (`lent first`) (line 4, column 12)
+kava: `first` is owned, and this use would share it: hand it over (`own first`) or lend it (`lent first`) (line 3, column 12)

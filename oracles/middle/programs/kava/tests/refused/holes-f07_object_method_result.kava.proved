@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	6	14	type: `XS` is i64[], and `f` has no result type, so untyped code could change it: give it the result type `i64[]`
+refused	typing	5	14	type: `XS` is i64[], and `f` has no result type, so untyped code could change it: give it the result type `i64[]`

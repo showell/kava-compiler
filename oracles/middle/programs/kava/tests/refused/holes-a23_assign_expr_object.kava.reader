@@ -1,28 +1,28 @@
 kava-reader 1
 file	"holes-a23_assign_expr_object.kava"
 strip_edits	3
-strip_edits	0	{start=150, end=155, text=""}
-strip_edits	1	{start=168, end=175, text=""}
-strip_edits	2	{start=190, end=197, text=""}
+strip_edits	0	{start=12, end=17, text=""}
+strip_edits	1	{start=30, end=37, text=""}
+strip_edits	2	{start=52, end=59, text=""}
 checked_edits	7
-checked_edits	0	{start=150, end=155, text=""}
-checked_edits	1	{start=168, end=175, text=""}
-checked_edits	2	{start=181, end=181, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type xs: i64[] failed (holes-a23_assign_expr_object.kava, line 3)\");"}
-checked_edits	3	{start=190, end=197, text=""}
-checked_edits	4	{start=203, end=203, text=" if (!((Array.isArray(ys) && ys.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type ys: i64[] failed (holes-a23_assign_expr_object.kava, line 4)\");"}
-checked_edits	5	{start=226, end=232, text="{ const result ="}
-checked_edits	6	{start=243, end=243, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (holes-a23_assign_expr_object.kava, line 2)\"); return result; }"}
+checked_edits	0	{start=12, end=17, text=""}
+checked_edits	1	{start=30, end=37, text=""}
+checked_edits	2	{start=43, end=43, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type xs: i64[] failed (holes-a23_assign_expr_object.kava, line 2)\");"}
+checked_edits	3	{start=52, end=59, text=""}
+checked_edits	4	{start=65, end=65, text=" if (!((Array.isArray(ys) && ys.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type ys: i64[] failed (holes-a23_assign_expr_object.kava, line 3)\");"}
+checked_edits	5	{start=88, end=94, text="{ const result ="}
+checked_edits	6	{start=105, end=105, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (holes-a23_assign_expr_object.kava, line 1)\"); return result; }"}
 body_wraps	0
 uses	9
-uses	0	{name="g", index=1, line=2, column=10, role=Bound, code=Ordinary}
-uses	1	{name="xs", index=8, line=3, column=9, role=Bound, code=Ordinary}
-uses	2	{name="ys", index=18, line=4, column=7, role=Bound, code=Ordinary}
-uses	3	{name="ys", index=28, line=5, column=4, role=Assigned, code=Ordinary}
-uses	4	{name="xs", index=30, line=5, column=9, role=Read, code=Ordinary}
-uses	5	{name="xs", index=39, line=6, column=10, role=Read, code=Ordinary}
-uses	6	{name="length", index=41, line=6, column=13, role=Field, code=Ordinary}
-uses	7	{name="print_line", index=44, line=8, column=1, role=Read, code=Ordinary}
-uses	8	{name="g", index=47, line=8, column=15, role=Read, code=Ordinary}
+uses	0	{name="g", index=1, line=1, column=10, role=Bound, code=Ordinary}
+uses	1	{name="xs", index=8, line=2, column=9, role=Bound, code=Ordinary}
+uses	2	{name="ys", index=18, line=3, column=7, role=Bound, code=Ordinary}
+uses	3	{name="ys", index=28, line=4, column=4, role=Assigned, code=Ordinary}
+uses	4	{name="xs", index=30, line=4, column=9, role=Read, code=Ordinary}
+uses	5	{name="xs", index=39, line=5, column=10, role=Read, code=Ordinary}
+uses	6	{name="length", index=41, line=5, column=13, role=Field, code=Ordinary}
+uses	7	{name="print_line", index=44, line=7, column=1, role=Read, code=Ordinary}
+uses	8	{name="g", index=47, line=7, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	8
 ghost_names	0

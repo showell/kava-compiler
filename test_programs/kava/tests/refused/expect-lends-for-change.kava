@@ -1,4 +1,3 @@
-// refused: an `expect` only reads, so it can't hold `inout` (line 7, column 13)
 function grow(inout xs) {
   xs.push(1);
   return xs.length;

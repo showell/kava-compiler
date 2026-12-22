@@ -1,2 +1,2 @@
 kava-reader 1
-refused	reader	3	3	`requires` goes between a function's parameters and its body
+refused	reader	2	3	`requires` goes between a function's parameters and its body

@@ -1,1 +1,1 @@
-kava: type: `"a"` is string, and the number[]'s item is number: type the number[]'s item as `string` (line 3, column 1)
+kava: type: `"a"` is string, and the number[]'s item is number: type the number[]'s item as `string` (line 2, column 1)

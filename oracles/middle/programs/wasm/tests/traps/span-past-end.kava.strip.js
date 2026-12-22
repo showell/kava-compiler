@@ -1,4 +1,3 @@
-// trap: kava: item read outside the array: `[]`
 // A span's reads, `px[row + x]` for x in from..to, past the buffer's end:
 // the first pixels print, and the read at the length traps there. A
 // lowering that tests the span once before its loop must still come here.

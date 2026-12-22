@@ -1,4 +1,3 @@
-// refused: arity: `Number` takes exactly 1 argument, and is given 0: pass exactly those (line 5, column 21)
 // `Number()` with no argument is refused, in a program with
 // no types too: x86/tests/number-reading.kava and builtins.kava dropped
 // theirs.

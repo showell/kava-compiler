@@ -1,1 +1,1 @@
-kava: `invariant` isn't enforced yet, so a program can't use it (line 17, column 18)
+kava: `invariant` isn't enforced yet, so a program can't use it (line 16, column 18)

@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	8	12	type: a spread can't give `f`'s typed parameters their values: pass each one
+refused	typing	7	12	type: a spread can't give `f`'s typed parameters their values: pass each one

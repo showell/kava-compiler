@@ -1,31 +1,31 @@
 kava-reader 1
 file	"object-untyped-index.kava"
 strip_edits	4
-strip_edits	0	{start=463, end=504, text=""}
-strip_edits	1	{start=525, end=533, text=""}
-strip_edits	2	{start=534, end=542, text=""}
-strip_edits	3	{start=586, end=596, text=""}
+strip_edits	0	{start=191, end=232, text=""}
+strip_edits	1	{start=253, end=261, text=""}
+strip_edits	2	{start=262, end=270, text=""}
+strip_edits	3	{start=314, end=324, text=""}
 checked_edits	7
-checked_edits	0	{start=463, end=504, text=""}
-checked_edits	1	{start=525, end=533, text=""}
-checked_edits	2	{start=534, end=542, text=""}
-checked_edits	3	{start=547, end=553, text="{ const result ="}
-checked_edits	4	{start=570, end=570, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (object-untyped-index.kava, line 7)\"); return result; }"}
-checked_edits	5	{start=586, end=596, text=""}
-checked_edits	6	{start=626, end=626, text=" if (!((Array.isArray(people) && people.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"name\", \"age\"]) && typeof $kava_item_1.name === \"string\" && $kava_is_i32($kava_item_1.age)))))) $kava_fail(\"kava: type people: Person[] failed (object-untyped-index.kava, line 11)\");"}
+checked_edits	0	{start=191, end=232, text=""}
+checked_edits	1	{start=253, end=261, text=""}
+checked_edits	2	{start=262, end=270, text=""}
+checked_edits	3	{start=275, end=281, text="{ const result ="}
+checked_edits	4	{start=298, end=298, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (object-untyped-index.kava, line 6)\"); return result; }"}
+checked_edits	5	{start=314, end=324, text=""}
+checked_edits	6	{start=354, end=354, text=" if (!((Array.isArray(people) && people.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"name\", \"age\"]) && typeof $kava_item_1.name === \"string\" && $kava_is_i32($kava_item_1.age)))))) $kava_fail(\"kava: type people: Person[] failed (object-untyped-index.kava, line 10)\");"}
 body_wraps	0
 uses	11
-uses	0	{name="greet", index=14, line=7, column=10, role=Bound, code=Ordinary}
-uses	1	{name="name", index=16, line=7, column=16, role=Bound, code=Ordinary}
-uses	2	{name="name", index=25, line=8, column=19, role=Read, code=Ordinary}
-uses	3	{name="people", index=30, line=11, column=7, role=Bound, code=Ordinary}
-uses	4	{name="stats", index=49, line=12, column=7, role=Bound, code=Ordinary}
-uses	5	{name="print_line", index=57, line=13, column=1, role=Read, code=Ordinary}
-uses	6	{name="greet", index=60, line=13, column=15, role=Read, code=Ordinary}
-uses	7	{name="people", index=62, line=13, column=21, role=Read, code=Ordinary}
-uses	8	{name="stats", index=64, line=13, column=28, role=Read, code=Ordinary}
-uses	9	{name="oldestAt", index=66, line=13, column=34, role=Field, code=Ordinary}
-uses	10	{name="name", index=69, line=13, column=44, role=Field, code=Ordinary}
+uses	0	{name="greet", index=14, line=6, column=10, role=Bound, code=Ordinary}
+uses	1	{name="name", index=16, line=6, column=16, role=Bound, code=Ordinary}
+uses	2	{name="name", index=25, line=7, column=19, role=Read, code=Ordinary}
+uses	3	{name="people", index=30, line=10, column=7, role=Bound, code=Ordinary}
+uses	4	{name="stats", index=49, line=11, column=7, role=Bound, code=Ordinary}
+uses	5	{name="print_line", index=57, line=12, column=1, role=Read, code=Ordinary}
+uses	6	{name="greet", index=60, line=12, column=15, role=Read, code=Ordinary}
+uses	7	{name="people", index=62, line=12, column=21, role=Read, code=Ordinary}
+uses	8	{name="stats", index=64, line=12, column=28, role=Read, code=Ordinary}
+uses	9	{name="oldestAt", index=66, line=12, column=34, role=Field, code=Ordinary}
+uses	10	{name="name", index=69, line=12, column=44, role=Field, code=Ordinary}
 constants	2
 constants	0	30
 constants	1	49
@@ -44,7 +44,7 @@ functions	0	{name="greet", first=23, past=28}
 bodies_typed	1
 bodies_typed	0	{first=23, past=28, typed=true}
 edge_guards	1
-edge_guards	0	{name="greet", guards=[{position=0, test="typeof $kava_a[0] === \"string\"", what="type name: string", line=7}]}
+edge_guards	0	{name="greet", guards=[{position=0, test="typeof $kava_a[0] === \"string\"", what="type name: string", line=6}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

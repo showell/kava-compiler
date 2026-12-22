@@ -1,2 +1,2 @@
 kava-proved 1
-refused	block-functions	16	5	`small` is a function declared inside a block: declare it at the top of a function or the program, or bind it with `const`
+refused	block-functions	15	5	`small` is a function declared inside a block: declare it at the top of a function or the program, or bind it with `const`

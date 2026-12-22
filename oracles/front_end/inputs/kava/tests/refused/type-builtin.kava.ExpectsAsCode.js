@@ -1,3 +1,2 @@
-// refused: type: `Number` has no known type (it is a builtin), and `m` is number: `Number` is a builtin kava gives no type: write a number value in its place (line 2, column 19)
 const m         = Number;
 print_line(`${m}`);

@@ -1,4 +1,3 @@
-// trap: kava: i64 overflow: `+`
 // An i64's `+` past 2^53 - 1 traps, by one unsigned compare in i64
 // (wasm/roc/LowerTraps.roc, `range_guarded`), after a sum at the edge.
 function f(a, b) { return a + b; }

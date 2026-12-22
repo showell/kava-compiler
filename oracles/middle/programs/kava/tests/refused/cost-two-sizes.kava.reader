@@ -1,2 +1,2 @@
 kava-reader 1
-refused	reader	2	63	a claim is over one size: write several as a sum, `cost linear(xs.length + ys.length)`
+refused	reader	1	63	a claim is over one size: write several as a sum, `cost linear(xs.length + ys.length)`

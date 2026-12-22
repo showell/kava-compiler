@@ -1,2 +1,2 @@
-js: unsupported: loose equality, use `===` or `!==` (`==`) (line 2, column 15)
+js: unsupported: loose equality, use `===` or `!==` (`==`) (line 1, column 15)
 [exit 1]

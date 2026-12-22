@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	11	12	type: `people.sort(byAge)` hands the items of a { id: i64, age: i32 }[] to a comparator the rules don't see, which could change them: write the comparator at the call, `(a, b) => compare(a, b)`, where `a` and `b` take the items' type
+refused	typing	10	12	type: `people.sort(byAge)` hands the items of a { id: i64, age: i32 }[] to a comparator the rules don't see, which could change them: write the comparator at the call, `(a, b) => compare(a, b)`, where `a` and `b` take the items' type

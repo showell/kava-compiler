@@ -1,2 +1,2 @@
 kava-proved 1
-refused	found	3	3	`take` is kava's: it moves an item out of a Map or an Array, so a method can't be named `take`: name it otherwise
+refused	found	2	3	`take` is kava's: it moves an item out of a Map or an Array, so a method can't be named `take`: name it otherwise

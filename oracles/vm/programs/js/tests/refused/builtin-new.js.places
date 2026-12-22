@@ -1,11 +1,11 @@
 code 0 (main): form Ordinary
-declaration 0 3:50
-2  MethodLookup 3:18
-5  Construct 3:19
-6  GetProperty 3:31
-7  CallMethod 3:18
-13  MethodLookup 3:66
-16  GetProperty 3:78
-17  CallMethod 3:66
+declaration 0 2:50
+2  MethodLookup 2:18
+5  Construct 2:19
+6  GetProperty 2:31
+7  CallMethod 2:18
+13  MethodLookup 2:66
+16  GetProperty 2:78
+17  CallMethod 2:66
 frame none
 [exit 0]

@@ -1,4 +1,3 @@
-// trap: kava: i64 overflow: `-`
 // A difference read at once as an item past -(2^53 - 1) traps with its
 // own message, not the read's (wasm/roc/LowerTraps.roc, `index_sum_trap`).
 const xs = [1, 2, 3];

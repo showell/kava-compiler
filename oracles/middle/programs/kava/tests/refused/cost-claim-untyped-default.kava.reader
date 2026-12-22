@@ -1,29 +1,29 @@
 kava-reader 1
 file	"cost-claim-untyped-default.kava"
 strip_edits	2
-strip_edits	0	{start=473, end=496, text=""}
-strip_edits	1	{start=566, end=599, text=""}
+strip_edits	0	{start=217, end=240, text=""}
+strip_edits	1	{start=310, end=343, text=""}
 checked_edits	3
-checked_edits	0	{start=474, end=474, text="/* "}
-checked_edits	1	{start=496, end=496, text=" */"}
-checked_edits	2	{start=566, end=576, text="function $kava_size_total"}
+checked_edits	0	{start=218, end=218, text="/* "}
+checked_edits	1	{start=240, end=240, text=" */"}
+checked_edits	2	{start=310, end=320, text="function $kava_size_total"}
 body_wraps	0
 uses	15
-uses	0	{name="total", index=1, line=5, column=10, role=Bound, code=Ordinary}
-uses	1	{name="xs", index=3, line=5, column=16, role=Bound, code=Ordinary}
-uses	2	{name="xs", index=11, line=5, column=37, role=Read, code=Clausal}
-uses	3	{name="length", index=13, line=5, column=40, role=Field, code=Clausal}
-uses	4	{name="s", index=17, line=6, column=7, role=Bound, code=Ordinary}
-uses	5	{name="i", index=24, line=7, column=12, role=Bound, code=Ordinary}
-uses	6	{name="i", index=28, line=7, column=19, role=Read, code=Ordinary}
-uses	7	{name="xs", index=30, line=7, column=23, role=Read, code=Ordinary}
-uses	8	{name="i", index=33, line=7, column=29, role=Updated, code=Ordinary}
-uses	9	{name="s", index=35, line=7, column=32, role=Updated, code=Ordinary}
-uses	10	{name="s", index=40, line=8, column=10, role=Read, code=Ordinary}
-uses	11	{name="n", index=46, line=11, column=12, role=Bound, code=Ordinary}
-uses	12	{name="n", index=52, line=12, column=12, role=Read, code=Ordinary}
-uses	13	{name="print_line", index=57, line=15, column=1, role=Read, code=Ordinary}
-uses	14	{name="total", index=60, line=15, column=15, role=Read, code=Ordinary}
+uses	0	{name="total", index=1, line=4, column=10, role=Bound, code=Ordinary}
+uses	1	{name="xs", index=3, line=4, column=16, role=Bound, code=Ordinary}
+uses	2	{name="xs", index=11, line=4, column=37, role=Read, code=Clausal}
+uses	3	{name="length", index=13, line=4, column=40, role=Field, code=Clausal}
+uses	4	{name="s", index=17, line=5, column=7, role=Bound, code=Ordinary}
+uses	5	{name="i", index=24, line=6, column=12, role=Bound, code=Ordinary}
+uses	6	{name="i", index=28, line=6, column=19, role=Read, code=Ordinary}
+uses	7	{name="xs", index=30, line=6, column=23, role=Read, code=Ordinary}
+uses	8	{name="i", index=33, line=6, column=29, role=Updated, code=Ordinary}
+uses	9	{name="s", index=35, line=6, column=32, role=Updated, code=Ordinary}
+uses	10	{name="s", index=40, line=7, column=10, role=Read, code=Ordinary}
+uses	11	{name="n", index=46, line=10, column=12, role=Bound, code=Ordinary}
+uses	12	{name="n", index=52, line=11, column=12, role=Read, code=Ordinary}
+uses	13	{name="print_line", index=57, line=14, column=1, role=Read, code=Ordinary}
+uses	14	{name="total", index=60, line=14, column=15, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -33,11 +33,11 @@ bodies	2
 bodies	0	{first=16, past=42}
 bodies	1	{first=49, past=56}
 loop_bodies	1
-loop_bodies	0	{line=7, first=35, past=39}
+loop_bodies	0	{line=6, first=35, past=39}
 sites	1
 sites	0	{index=35, kind=Grown("s")}
 cost_claims	1
-cost_claims	0	{name="total", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=8, line=5, column=25}, body=Framed({open=498, close=563}), kind=Function, parameters=[{name=Named("xs"), shape=Untyped, hold=Shared, rest=false, line=5, index=3}], result_said=false, bound_to=""}
+cost_claims	0	{name="total", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=8, line=4, column=25}, body=Framed({open=242, close=307}), kind=Function, parameters=[{name=Named("xs"), shape=Untyped, hold=Shared, rest=false, line=4, index=3}], result_said=false, bound_to=""}
 loop_claims	0
 sizes	1
 sizes	0	"total"

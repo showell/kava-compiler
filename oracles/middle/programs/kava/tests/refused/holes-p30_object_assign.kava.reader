@@ -1,29 +1,29 @@
 kava-reader 1
 file	"holes-p30_object_assign.kava"
 strip_edits	3
-strip_edits	0	{start=130, end=135, text=""}
-strip_edits	1	{start=148, end=155, text=""}
-strip_edits	2	{start=202, end=207, text=""}
+strip_edits	0	{start=12, end=17, text=""}
+strip_edits	1	{start=30, end=37, text=""}
+strip_edits	2	{start=84, end=89, text=""}
 checked_edits	7
-checked_edits	0	{start=130, end=135, text=""}
-checked_edits	1	{start=148, end=155, text=""}
-checked_edits	2	{start=161, end=161, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type xs: i64[] failed (holes-p30_object_assign.kava, line 3)\");"}
-checked_edits	3	{start=202, end=207, text=""}
-checked_edits	4	{start=216, end=216, text=" if (!($kava_is_i64(v))) $kava_fail(\"kava: type v: i64 failed (holes-p30_object_assign.kava, line 5)\");"}
-checked_edits	5	{start=219, end=225, text="{ const result ="}
-checked_edits	6	{start=228, end=228, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (holes-p30_object_assign.kava, line 2)\"); return result; }"}
+checked_edits	0	{start=12, end=17, text=""}
+checked_edits	1	{start=30, end=37, text=""}
+checked_edits	2	{start=43, end=43, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type xs: i64[] failed (holes-p30_object_assign.kava, line 2)\");"}
+checked_edits	3	{start=84, end=89, text=""}
+checked_edits	4	{start=98, end=98, text=" if (!($kava_is_i64(v))) $kava_fail(\"kava: type v: i64 failed (holes-p30_object_assign.kava, line 4)\");"}
+checked_edits	5	{start=101, end=107, text="{ const result ="}
+checked_edits	6	{start=110, end=110, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (holes-p30_object_assign.kava, line 1)\"); return result; }"}
 body_wraps	0
 uses	10
-uses	0	{name="g", index=1, line=2, column=10, role=Bound, code=Ordinary}
-uses	1	{name="xs", index=8, line=3, column=9, role=Bound, code=Ordinary}
-uses	2	{name="Object", index=17, line=4, column=3, role=Read, code=Ordinary}
-uses	3	{name="assign", index=19, line=4, column=10, role=Field, code=Ordinary}
-uses	4	{name="xs", index=21, line=4, column=17, role=Read, code=Ordinary}
-uses	5	{name="v", index=31, line=5, column=9, role=Bound, code=Ordinary}
-uses	6	{name="xs", index=35, line=5, column=18, role=Read, code=Ordinary}
-uses	7	{name="v", index=41, line=6, column=10, role=Read, code=Ordinary}
-uses	8	{name="print_line", index=44, line=8, column=1, role=Read, code=Ordinary}
-uses	9	{name="g", index=47, line=8, column=15, role=Read, code=Ordinary}
+uses	0	{name="g", index=1, line=1, column=10, role=Bound, code=Ordinary}
+uses	1	{name="xs", index=8, line=2, column=9, role=Bound, code=Ordinary}
+uses	2	{name="Object", index=17, line=3, column=3, role=Read, code=Ordinary}
+uses	3	{name="assign", index=19, line=3, column=10, role=Field, code=Ordinary}
+uses	4	{name="xs", index=21, line=3, column=17, role=Read, code=Ordinary}
+uses	5	{name="v", index=31, line=4, column=9, role=Bound, code=Ordinary}
+uses	6	{name="xs", index=35, line=4, column=18, role=Read, code=Ordinary}
+uses	7	{name="v", index=41, line=5, column=10, role=Read, code=Ordinary}
+uses	8	{name="print_line", index=44, line=7, column=1, role=Read, code=Ordinary}
+uses	9	{name="g", index=47, line=7, column=15, role=Read, code=Ordinary}
 constants	2
 constants	0	8
 constants	1	31

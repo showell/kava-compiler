@@ -1,2 +1,2 @@
 kava-proved 1
-refused	reader	4	1	an `expect` ends with `;`: the line starting with `[` reads as part of the `expect` above it
+refused	reader	3	1	an `expect` ends with `;`: the line starting with `[` reads as part of the `expect` above it

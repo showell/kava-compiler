@@ -1,4 +1,3 @@
-// trap: kava: item read outside the array: `[]`
 // A branch-free count's read past the end is skipped while a read before it
 // is false, and traps, with checked mode's message, once all before it are
 // true.

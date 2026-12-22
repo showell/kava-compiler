@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	6	9	type: a comparator takes exactly two plain parameters, the two items it compares: write `(a, b) => ...`, and read the items' parts inside it
+refused	typing	5	9	type: a comparator takes exactly two plain parameters, the two items it compares: write `(a, b) => ...`, and read the items' parts inside it

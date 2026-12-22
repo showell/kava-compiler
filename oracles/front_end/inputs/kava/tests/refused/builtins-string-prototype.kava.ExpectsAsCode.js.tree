@@ -7,9 +7,9 @@ n	4	1	Member
 n	5	1	Name
 a	6	1	String
 a	6	2	Global	3
-a	6	3	3	1
+a	6	3	2	1
 a	5	2	prototype
-a	5	3	3	7
+a	5	3	2	7
 a	4	2	slice
 a	3	2	Set
 n	3	3	Function
@@ -22,17 +22,17 @@ n	8	statements	Return
 n	10	1	Name
 a	11	1	a
 a	11	2	Local	0	0
-a	11	3	4	10
+a	11	3	3	10
 a	8	capture	CapturesNothing
 a	8	form	Ordinary
-a	8	at	3	26
-a	3	4	3	1
+a	8	at	2	26
+a	3	4	2	1
 n	1	statements	Expression
 n	12	1	Call
 n	13	1	Name
 a	14	1	print_line
 a	14	2	Global	19
-a	14	3	6	1
+a	14	3	5	1
 n	13	2	Single
 n	15	1	Template
 a	16	1	
@@ -42,13 +42,13 @@ n	17	1	Member
 n	18	1	Text
 a	19	1	ab
 a	18	2	slice
-a	18	3	6	19
+a	18	3	5	19
 n	17	2	Single
 n	20	1	Number
 a	21	1	3ff0000000000000
 a	21	2	Integer
-a	17	3	6	25
-a	16	3	6	13
-a	13	3	6	11
+a	17	3	5	25
+a	16	3	5	13
+a	13	3	5	11
 n	1	scoping	Scoped
 a	1	capture	Captures

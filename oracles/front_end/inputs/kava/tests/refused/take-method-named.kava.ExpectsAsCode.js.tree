@@ -7,7 +7,7 @@ n	3	pattern	Leaf
 n	4	1	ToName
 a	5	1	#methods Account
 a	5	2	Local	0	0
-a	5	3	2	1
+a	5	3	1	1
 n	3	init	Initialized
 n	6	1	ObjectLit
 n	7	1	Field
@@ -25,17 +25,17 @@ n	11	statements	Return
 n	13	1	Name
 a	14	1	n
 a	14	2	Local	0	1
-a	14	3	4	12
+a	14	3	3	12
 a	11	capture	CapturesNothing
 a	11	form	Method
-a	11	at	3	3
-a	3	at	2	1
+a	11	at	2	3
+a	3	at	1	1
 n	2	2	Declarator
 n	15	pattern	Leaf
 n	16	1	ToName
 a	17	1	#construct Account
 a	17	2	Local	0	1
-a	17	3	2	1
+a	17	3	1	1
 n	15	init	Initialized
 n	18	1	Function
 n	19	1	FunctionDefinition
@@ -45,14 +45,14 @@ n	20	binding	Plain
 a	20	names	this
 a	20	capture	CapturesNothing
 a	20	form	Ordinary
-a	20	at	2	1
-a	15	at	2	1
+a	20	at	1	1
+a	15	at	1	1
 n	2	2	Declarator
 n	22	pattern	Leaf
 n	23	1	ToName
 a	24	1	Account
 a	24	2	Local	0	2
-a	24	3	2	1
+a	24	3	1	1
 n	22	init	Initialized
 n	25	1	Function
 n	26	1	FunctionDefinition
@@ -66,42 +66,42 @@ n	30	pattern	Leaf
 n	31	1	ToName
 a	32	1	this
 a	32	2	Local	0	0
-a	32	3	2	1
+a	32	3	1	1
 n	30	init	Initialized
 n	33	1	Instance
 a	34	1	Account
 n	34	2	Name
 a	35	1	#methods Account
 a	35	2	Local	1	0
-a	35	3	2	1
-a	30	at	2	1
+a	35	3	1	1
+a	30	at	1	1
 n	27	statements	Expression
 n	36	1	Call
 n	37	1	Name
 a	38	1	#construct Account
 a	38	2	Local	1	1
-a	38	3	2	1
+a	38	3	1	1
 n	37	2	Single
 n	39	1	Name
 a	40	1	this
 a	40	2	Local	0	0
-a	40	3	2	1
-a	37	3	2	1
+a	40	3	1	1
+a	37	3	1	1
 n	27	statements	Return
 n	41	1	Name
 a	42	1	this
 a	42	2	Local	0	0
-a	42	3	2	1
+a	42	3	1	1
 a	27	capture	CapturesNothing
 a	27	form	MakesInstances
-a	27	at	2	1
-a	22	at	2	1
+a	27	at	1	1
+a	22	at	1	1
 n	1	statements	Expression
 n	43	1	Call
 n	44	1	Name
 a	45	1	print_line
 a	45	2	Global	19
-a	45	3	7	1
+a	45	3	6	1
 n	44	2	Single
 n	46	1	Template
 a	47	1	
@@ -112,17 +112,17 @@ n	49	1	Call
 n	50	1	Name
 a	51	1	Account
 a	51	2	Local	0	2
-a	51	3	7	19
-a	50	3	7	15
+a	51	3	6	19
+a	50	3	6	15
 a	49	2	take
-a	49	3	7	28
+a	49	3	6	28
 n	48	2	Single
 n	52	1	Number
 a	53	1	3ff0000000000000
 a	53	2	Integer
-a	48	3	7	33
-a	47	3	7	13
-a	44	3	7	11
+a	48	3	6	33
+a	47	3	6	13
+a	44	3	6	11
 n	1	scoping	Scoped
 a	54	1	#methods Account
 a	54	1	#construct Account

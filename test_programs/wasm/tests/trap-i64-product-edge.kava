@@ -1,4 +1,3 @@
-// trap: kava: i64 overflow: `*`
 // An i64's `*` of exactly 2^53 - 1 (6361 * 1416003655831) passes; the next multiple traps.
 function f(a: i64, b: i64): i64 { return a * b; }
 print_line(`${f(6361, 1416003655831)}`);

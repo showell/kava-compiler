@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	5	22	type: a record update spreads one record first, then its new fields: write `{ ...a, f: v }`
+refused	typing	4	22	type: a record update spreads one record first, then its new fields: write `{ ...a, f: v }`

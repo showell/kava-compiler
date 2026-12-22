@@ -13,28 +13,28 @@ n	5	1	Call
 n	6	1	Name
 a	7	1	math_min
 a	7	2	Global	29
-a	7	3	4	10
+a	7	3	3	10
 n	6	2	Single
 n	8	1	Name
 a	9	1	x
 a	9	2	Local	0	0
-a	9	3	4	19
+a	9	3	3	19
 n	6	2	Single
 n	10	1	Name
 a	11	1	most
 a	11	2	Local	0	1
-a	11	3	4	22
-a	6	3	4	18
+a	11	3	3	22
+a	6	3	3	18
 a	3	capture	CapturesNothing
 a	3	form	Ordinary
-a	3	at	3	1
+a	3	at	2	1
 a	2	2	Local	0	0
 n	1	statements	Expression
 n	12	1	Call
 n	13	1	Name
 a	14	1	print_line
 a	14	2	Global	19
-a	14	3	6	1
+a	14	3	5	1
 n	13	2	Single
 n	15	1	Template
 a	16	1	
@@ -43,7 +43,7 @@ n	16	2	Call
 n	17	1	Name
 a	18	1	clamp
 a	18	2	Local	0	0
-a	18	3	6	15
+a	18	3	5	15
 n	17	2	Single
 n	19	1	Number
 a	20	1	4014000000000000
@@ -52,10 +52,10 @@ n	17	2	Single
 n	21	1	Name
 a	22	1	limit
 a	22	2	Local	0	1
-a	22	3	6	24
-a	17	3	6	20
-a	16	3	6	13
-a	13	3	6	11
+a	22	3	5	24
+a	17	3	5	20
+a	16	3	5	13
+a	13	3	5	11
 n	1	statements	Declare
 a	23	1	Const
 n	23	2	Declarator
@@ -63,12 +63,12 @@ n	24	pattern	Leaf
 n	25	1	ToName
 a	26	1	limit
 a	26	2	Local	0	1
-a	26	3	7	7
+a	26	3	6	7
 n	24	init	Initialized
 n	27	1	Number
 a	28	1	4008000000000000
 a	28	2	Integer
-a	24	at	7	7
+a	24	at	6	7
 n	1	scoping	Scoped
 a	29	1	clamp
 a	29	1	limit

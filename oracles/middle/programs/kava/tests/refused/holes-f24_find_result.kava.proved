@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	4	22	type: `GRID.find(a function)` hands the items of a i64[][] to untyped code, which could change them: loop with `for (const item of ...)`, where each item keeps its type
+refused	typing	3	22	type: `GRID.find(a function)` hands the items of a i64[][] to untyped code, which could change them: loop with `for (const item of ...)`, where each item keeps its type

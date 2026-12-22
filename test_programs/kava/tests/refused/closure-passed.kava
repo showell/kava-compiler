@@ -1,4 +1,3 @@
-// refused: type: `people[0]` is { name: string, age: i32 }, and `compare` is a function value, which Kava can't type yet, so untyped code could change it: call the function by its own name, or keep a closure's state in a record and pass it to named functions (line 12, column 15)
 // A function passed as an argument and called by its parameter's name,
 // given a typed record. The near miss is closure-state.kava, whose `byAge`
 // is called by its own name.

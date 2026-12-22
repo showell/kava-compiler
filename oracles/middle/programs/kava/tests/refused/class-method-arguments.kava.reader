@@ -1,27 +1,27 @@
 kava-reader 1
 file	"class-method-arguments.kava"
 strip_edits	4
-strip_edits	0	{start=147, end=155, text=""}
-strip_edits	1	{start=168, end=176, text=""}
-strip_edits	2	{start=177, end=183, text=""}
-strip_edits	3	{start=216, end=219, text=""}
+strip_edits	0	{start=13, end=21, text=""}
+strip_edits	1	{start=34, end=42, text=""}
+strip_edits	2	{start=43, end=49, text=""}
+strip_edits	3	{start=82, end=85, text=""}
 checked_edits	6
-checked_edits	0	{start=147, end=155, text=""}
-checked_edits	1	{start=168, end=176, text=""}
-checked_edits	2	{start=177, end=183, text=""}
-checked_edits	3	{start=185, end=185, text=" if (!(typeof k === \"number\")) $kava_fail(\"kava: type k: number failed (class-method-arguments.kava, line 4)\");"}
-checked_edits	4	{start=216, end=219, text=""}
-checked_edits	5	{start=230, end=230, text=" if (!(c instanceof C)) $kava_fail(\"kava: type c: C failed (class-method-arguments.kava, line 8)\");"}
+checked_edits	0	{start=13, end=21, text=""}
+checked_edits	1	{start=34, end=42, text=""}
+checked_edits	2	{start=43, end=49, text=""}
+checked_edits	3	{start=51, end=51, text=" if (!(typeof k === \"number\")) $kava_fail(\"kava: type k: number failed (class-method-arguments.kava, line 3)\");"}
+checked_edits	4	{start=82, end=85, text=""}
+checked_edits	5	{start=96, end=96, text=" if (!(c instanceof C)) $kava_fail(\"kava: type c: C failed (class-method-arguments.kava, line 7)\");"}
 body_wraps	0
 uses	8
-uses	0	{name="C", index=1, line=2, column=7, role=Bound, code=Ordinary}
-uses	1	{name="k", index=11, line=4, column=7, role=Bound, code=Ordinary}
-uses	2	{name="n", index=20, line=5, column=10, role=FieldWritten, code=Ordinary}
-uses	3	{name="k", index=22, line=5, column=15, role=Read, code=Ordinary}
-uses	4	{name="c", index=27, line=8, column=7, role=Bound, code=Ordinary}
-uses	5	{name="C", index=32, line=8, column=18, role=Read, code=Ordinary}
-uses	6	{name="c", index=36, line=9, column=1, role=Read, code=Ordinary}
-uses	7	{name="add", index=38, line=9, column=3, role=Field, code=Ordinary}
+uses	0	{name="C", index=1, line=1, column=7, role=Bound, code=Ordinary}
+uses	1	{name="k", index=11, line=3, column=7, role=Bound, code=Ordinary}
+uses	2	{name="n", index=20, line=4, column=10, role=FieldWritten, code=Ordinary}
+uses	3	{name="k", index=22, line=4, column=15, role=Read, code=Ordinary}
+uses	4	{name="c", index=27, line=7, column=7, role=Bound, code=Ordinary}
+uses	5	{name="C", index=32, line=7, column=18, role=Read, code=Ordinary}
+uses	6	{name="c", index=36, line=8, column=1, role=Read, code=Ordinary}
+uses	7	{name="add", index=38, line=8, column=3, role=Field, code=Ordinary}
 constants	1
 constants	0	27
 ghost_names	0
@@ -54,6 +54,6 @@ typed_parameters	0	{index=11, shape=number}
 typed_fields	1
 typed_fields	0	{class_name="C", index=3, shape=number, initializer={first=7, past=8}}
 tree_cuts	2
-tree_cuts	0	{start=146, end=147, text=""}
-tree_cuts	1	{start=156, end=160, text=""}
+tree_cuts	0	{start=12, end=13, text=""}
+tree_cuts	1	{start=22, end=26, text=""}
 expects	0

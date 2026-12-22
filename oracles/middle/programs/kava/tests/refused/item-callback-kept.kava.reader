@@ -1,22 +1,22 @@
 kava-reader 1
 file	"item-callback-kept.kava"
 strip_edits	1
-strip_edits	0	{start=154, end=158, text=""}
+strip_edits	0	{start=0, end=4, text=""}
 checked_edits	2
-checked_edits	0	{start=154, end=158, text=""}
-checked_edits	1	{start=158, end=163, text="let"}
+checked_edits	0	{start=0, end=4, text=""}
+checked_edits	1	{start=4, end=9, text="let"}
 body_wraps	0
 uses	10
-uses	0	{name="rows", index=2, line=2, column=11, role=Bound, code=Ordinary}
-uses	1	{name="out", index=15, line=3, column=7, role=Bound, code=Ordinary}
-uses	2	{name="rows", index=20, line=4, column=1, role=Read, code=Ordinary}
-uses	3	{name="for_each", index=22, line=4, column=6, role=Field, code=Ordinary}
-uses	4	{name="row", index=25, line=4, column=16, role=Bound, code=Ordinary}
-uses	5	{name="out", index=28, line=4, column=24, role=Read, code=Ordinary}
-uses	6	{name="push", index=30, line=4, column=28, role=Field, code=Ordinary}
-uses	7	{name="row", index=32, line=4, column=33, role=Read, code=Ordinary}
-uses	8	{name="print_line", index=36, line=5, column=1, role=Read, code=Ordinary}
-uses	9	{name="out", index=39, line=5, column=15, role=Read, code=Ordinary}
+uses	0	{name="rows", index=2, line=1, column=11, role=Bound, code=Ordinary}
+uses	1	{name="out", index=15, line=2, column=7, role=Bound, code=Ordinary}
+uses	2	{name="rows", index=20, line=3, column=1, role=Read, code=Ordinary}
+uses	3	{name="for_each", index=22, line=3, column=6, role=Field, code=Ordinary}
+uses	4	{name="row", index=25, line=3, column=16, role=Bound, code=Ordinary}
+uses	5	{name="out", index=28, line=3, column=24, role=Read, code=Ordinary}
+uses	6	{name="push", index=30, line=3, column=28, role=Field, code=Ordinary}
+uses	7	{name="row", index=32, line=3, column=33, role=Read, code=Ordinary}
+uses	8	{name="print_line", index=36, line=4, column=1, role=Read, code=Ordinary}
+uses	9	{name="out", index=39, line=4, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	15
 ghost_names	0

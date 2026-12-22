@@ -1,2 +1,2 @@
 kava-tree 1
-fault	5	16	expected `;`, found `of`
+fault	4	16	expected `;`, found `of`

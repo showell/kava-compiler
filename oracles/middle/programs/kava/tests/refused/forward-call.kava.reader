@@ -1,25 +1,25 @@
 kava-reader 1
 file	"forward-call.kava"
 strip_edits	3
-strip_edits	0	{start=310, end=316, text=""}
-strip_edits	1	{start=365, end=370, text=""}
-strip_edits	2	{start=414, end=419, text=""}
+strip_edits	0	{start=145, end=151, text=""}
+strip_edits	1	{start=200, end=205, text=""}
+strip_edits	2	{start=249, end=254, text=""}
 checked_edits	6
-checked_edits	0	{start=310, end=316, text=""}
-checked_edits	1	{start=365, end=370, text=""}
-checked_edits	2	{start=375, end=381, text="{ const result ="}
-checked_edits	3	{start=391, end=391, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (forward-call.kava, line 6)\"); return result; }"}
-checked_edits	4	{start=414, end=419, text=""}
-checked_edits	5	{start=424, end=424, text=" if (!($kava_is_i32(base))) $kava_fail(\"kava: type base: i32 failed (forward-call.kava, line 10)\");"}
+checked_edits	0	{start=145, end=151, text=""}
+checked_edits	1	{start=200, end=205, text=""}
+checked_edits	2	{start=210, end=216, text="{ const result ="}
+checked_edits	3	{start=226, end=226, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (forward-call.kava, line 5)\"); return result; }"}
+checked_edits	4	{start=249, end=254, text=""}
+checked_edits	5	{start=259, end=259, text=" if (!($kava_is_i32(base))) $kava_fail(\"kava: type base: i32 failed (forward-call.kava, line 9)\");"}
 body_wraps	0
 uses	7
-uses	0	{name="report", index=1, line=3, column=10, role=Bound, code=Ordinary}
-uses	1	{name="print_line", index=7, line=4, column=3, role=Read, code=Ordinary}
-uses	2	{name="total", index=10, line=4, column=17, role=Read, code=Ordinary}
-uses	3	{name="total", index=18, line=6, column=10, role=Bound, code=Ordinary}
-uses	4	{name="base", index=25, line=7, column=10, role=Read, code=Ordinary}
-uses	5	{name="report", index=30, line=9, column=1, role=Read, code=Ordinary}
-uses	6	{name="base", index=35, line=10, column=7, role=Bound, code=Ordinary}
+uses	0	{name="report", index=1, line=2, column=10, role=Bound, code=Ordinary}
+uses	1	{name="print_line", index=7, line=3, column=3, role=Read, code=Ordinary}
+uses	2	{name="total", index=10, line=3, column=17, role=Read, code=Ordinary}
+uses	3	{name="total", index=18, line=5, column=10, role=Bound, code=Ordinary}
+uses	4	{name="base", index=25, line=6, column=10, role=Read, code=Ordinary}
+uses	5	{name="report", index=30, line=8, column=1, role=Read, code=Ordinary}
+uses	6	{name="base", index=35, line=9, column=7, role=Bound, code=Ordinary}
 constants	1
 constants	0	35
 ghost_names	0

@@ -1,2 +1,2 @@
 kava-proved 1
-refused	tree	3	3	the program without its additions is not in the JavaScript subset: unsupported: `this` outside a class's constructor and methods
+refused	tree	2	3	the program without its additions is not in the JavaScript subset: unsupported: `this` outside a class's constructor and methods

@@ -1,21 +1,21 @@
 kava-reader 1
 file	"join-untyped-side.kava"
 strip_edits	1
-strip_edits	0	{start=482, end=493, text=""}
+strip_edits	0	{start=227, end=238, text=""}
 checked_edits	2
-checked_edits	0	{start=482, end=493, text=""}
-checked_edits	1	{start=510, end=510, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => typeof $kava_item_1 === \"boolean\")))) $kava_fail(\"kava: type xs: boolean[] failed (join-untyped-side.kava, line 5)\");"}
+checked_edits	0	{start=227, end=238, text=""}
+checked_edits	1	{start=255, end=255, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => typeof $kava_item_1 === \"boolean\")))) $kava_fail(\"kava: type xs: boolean[] failed (join-untyped-side.kava, line 4)\");"}
 body_wraps	0
 uses	9
-uses	0	{name="xs", index=1, line=5, column=7, role=Bound, code=Ordinary}
-uses	1	{name="ys", index=14, line=6, column=7, role=Bound, code=Ordinary}
-uses	2	{name="xs", index=16, line=6, column=12, role=Read, code=Ordinary}
-uses	3	{name="ys", index=21, line=7, column=1, role=Read, code=Ordinary}
-uses	4	{name="c", index=31, line=8, column=12, role=Bound, code=Ordinary}
-uses	5	{name="xs", index=33, line=8, column=17, role=Read, code=Ordinary}
-uses	6	{name="c", index=38, line=9, column=7, role=Read, code=Ordinary}
-uses	7	{name="print_line", index=40, line=9, column=10, role=Read, code=Ordinary}
-uses	8	{name="print_line", index=46, line=9, column=34, role=Read, code=Ordinary}
+uses	0	{name="xs", index=1, line=4, column=7, role=Bound, code=Ordinary}
+uses	1	{name="ys", index=14, line=5, column=7, role=Bound, code=Ordinary}
+uses	2	{name="xs", index=16, line=5, column=12, role=Read, code=Ordinary}
+uses	3	{name="ys", index=21, line=6, column=1, role=Read, code=Ordinary}
+uses	4	{name="c", index=31, line=7, column=12, role=Bound, code=Ordinary}
+uses	5	{name="xs", index=33, line=7, column=17, role=Read, code=Ordinary}
+uses	6	{name="c", index=38, line=8, column=7, role=Read, code=Ordinary}
+uses	7	{name="print_line", index=40, line=8, column=10, role=Read, code=Ordinary}
+uses	8	{name="print_line", index=46, line=8, column=34, role=Read, code=Ordinary}
 constants	3
 constants	0	1
 constants	1	14
@@ -26,7 +26,7 @@ loops	1
 loops	0	{first=28, past=52}
 bodies	0
 loop_bodies	1
-loop_bodies	0	{line=8, first=35, past=52}
+loop_bodies	0	{line=7, first=35, past=52}
 sites	0
 cost_claims	0
 loop_claims	0

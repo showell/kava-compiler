@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	4	24	arity: `parse_int` takes exactly 2 arguments, and is given 1: pass the text and its radix, `parse_int(s, 10)`
+refused	typing	3	24	arity: `parse_int` takes exactly 2 arguments, and is given 1: pass the text and its radix, `parse_int(s, 10)`

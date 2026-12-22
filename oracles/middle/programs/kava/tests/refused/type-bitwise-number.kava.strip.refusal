@@ -1,1 +1,1 @@
-kava: type: `a | 0` takes i32s, and its operands are number: JavaScript would cut their bits to 32: convert them, `to_i32(...)` (line 3, column 15)
+kava: type: `a | 0` takes i32s, and its operands are number: JavaScript would cut their bits to 32: convert them, `to_i32(...)` (line 2, column 15)

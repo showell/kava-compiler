@@ -1,2 +1,2 @@
 kava-proved 1
-refused	found	4	33	`row` is an item lent by `rows`, and this use would keep it: use it in place, or take it out of `rows` (`rows.take(...)`)
+refused	found	3	33	`row` is an item lent by `rows`, and this use would keep it: use it in place, or take it out of `rows` (`rows.take(...)`)

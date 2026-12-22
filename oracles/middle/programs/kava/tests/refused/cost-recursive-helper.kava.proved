@@ -1,19 +1,19 @@
 kava-proved 1
 traps	2
-trap	0	3	36	Overflow	i64
-trap	1	3	26	Overflow	i64
+trap	0	2	36	Overflow	i64
+trap	1	2	26	Overflow	i64
 declared-fields	0
 bindings	3
-binding	0	2	16	i64
-binding	1	6	18	Items(i64)
-binding	2	7	7	i64
+binding	0	1	16	i64
+binding	1	5	18	Items(i64)
+binding	2	6	7	i64
 expressions	6
-expression	0	3	12	Binary	boolean
-expression	1	3	26	Binary	i64
-expression	2	3	33	Call	i64
-expression	3	3	36	Binary	i64
-expression	4	8	15	Call	i64
-expression	5	8	18	Member	i64
+expression	0	2	12	Binary	boolean
+expression	1	2	26	Binary	i64
+expression	2	2	33	Call	i64
+expression	3	2	36	Binary	i64
+expression	4	7	15	Call	i64
+expression	5	7	18	Member	i64
 signatures	2
-signature	0	2	1	"depth"	Proved(i64)	[("n", Proved(i64))]
-signature	1	6	1	"deepest"	Proved(i64)	[("xs", Proved(Items(i64)))]
+signature	0	1	1	"depth"	Proved(i64)	[("n", Proved(i64))]
+signature	1	5	1	"deepest"	Proved(i64)	[("xs", Proved(Items(i64)))]

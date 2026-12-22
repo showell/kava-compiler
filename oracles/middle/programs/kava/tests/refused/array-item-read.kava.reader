@@ -1,17 +1,17 @@
 kava-reader 1
 file	"array-item-read.kava"
 strip_edits	1
-strip_edits	0	{start=282, end=301, text=""}
+strip_edits	0	{start=8, end=27, text=""}
 checked_edits	2
-checked_edits	0	{start=282, end=301, text=""}
-checked_edits	1	{start=317, end=317, text=" if (!((Array.isArray(rs) && rs.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"a\"]) && (Array.isArray($kava_item_1.a) && $kava_item_1.a.every(($kava_item_2) => typeof $kava_item_2 === \"number\"))))))) $kava_fail(\"kava: type rs: { a: number[] }[] failed (array-item-read.kava, line 2)\");"}
+checked_edits	0	{start=8, end=27, text=""}
+checked_edits	1	{start=43, end=43, text=" if (!((Array.isArray(rs) && rs.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"a\"]) && (Array.isArray($kava_item_1.a) && $kava_item_1.a.every(($kava_item_2) => typeof $kava_item_2 === \"number\"))))))) $kava_fail(\"kava: type rs: { a: number[] }[] failed (array-item-read.kava, line 1)\");"}
 body_wraps	0
 uses	5
-uses	0	{name="rs", index=1, line=2, column=7, role=Bound, code=Ordinary}
-uses	1	{name="r", index=24, line=3, column=7, role=Bound, code=Ordinary}
-uses	2	{name="rs", index=26, line=3, column=11, role=Read, code=Ordinary}
-uses	3	{name="print_line", index=31, line=4, column=1, role=Read, code=Ordinary}
-uses	4	{name="r", index=34, line=4, column=15, role=Read, code=Ordinary}
+uses	0	{name="rs", index=1, line=1, column=7, role=Bound, code=Ordinary}
+uses	1	{name="r", index=24, line=2, column=7, role=Bound, code=Ordinary}
+uses	2	{name="rs", index=26, line=2, column=11, role=Read, code=Ordinary}
+uses	3	{name="print_line", index=31, line=3, column=1, role=Read, code=Ordinary}
+uses	4	{name="r", index=34, line=3, column=15, role=Read, code=Ordinary}
 constants	2
 constants	0	1
 constants	1	24

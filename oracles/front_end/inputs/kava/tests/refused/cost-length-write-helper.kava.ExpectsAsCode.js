@@ -1,4 +1,3 @@
-// refused: cost: an array's `length` is written at line 2, so nothing bounds the size it sets by the claim: make a new array instead, `xs.slice(0, k)` (line 2, column 54)
 function setlen(a                 , k     )      { a.length = k; return 0; }
 function main(xs       , k     , rs                 )                             {
   setlen(rs, k);

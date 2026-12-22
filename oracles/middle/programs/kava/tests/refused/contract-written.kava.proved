@@ -2,11 +2,11 @@ kava-proved 1
 traps	0
 declared-fields	0
 bindings	1
-binding	0	3	18	i32
+binding	0	2	18	i32
 expressions	2
-expression	0	16	22	Call	i32
-expression	1	16	28	Call	i32
+expression	0	15	22	Call	i32
+expression	1	15	28	Call	i32
 signatures	3
-signature	0	3	1	"digit16"	Proved(i32)	[("d", Proved(i32))]
-signature	1	7	1	"small"	Proved(i32)	[]
-signature	2	11	1	"big"	Proved(i32)	[]
+signature	0	2	1	"digit16"	Proved(i32)	[("d", Proved(i32))]
+signature	1	6	1	"small"	Proved(i32)	[]
+signature	2	10	1	"big"	Proved(i32)	[]

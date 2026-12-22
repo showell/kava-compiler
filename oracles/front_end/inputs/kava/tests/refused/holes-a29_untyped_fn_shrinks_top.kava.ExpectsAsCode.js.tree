@@ -7,7 +7,7 @@ n	3	pattern	Leaf
 n	4	1	ToName
 a	5	1	XS
 a	5	2	Local	0	0
-a	5	3	2	7
+a	5	3	1	7
 n	3	init	Initialized
 n	6	1	ArrayLit
 n	7	1	Single
@@ -22,8 +22,8 @@ n	7	1	Single
 n	12	1	Number
 a	13	1	4008000000000000
 a	13	2	Integer
-a	7	2	2	19
-a	3	at	2	7
+a	7	2	1	19
+a	3	at	1	7
 n	1	statements	FunctionDeclaration
 n	14	1	FunctionDefinition
 a	15	name	u
@@ -34,22 +34,22 @@ n	18	1	ToMember
 n	19	1	Name
 a	20	1	XS
 a	20	2	Local	1	0
-a	20	3	4	3
+a	20	3	3	3
 a	19	2	length
 a	18	2	Set
 n	18	3	Number
 a	21	1	4022000000000000
 a	21	2	Integer
-a	18	4	4	3
+a	18	4	3	3
 n	15	statements	Expression
 n	22	1	Call
 n	23	1	Member
 n	24	1	Name
 a	25	1	XS
 a	25	2	Local	1	0
-a	25	3	5	3
+a	25	3	4	3
 a	24	2	splice
-a	24	3	5	5
+a	24	3	4	5
 n	23	2	Single
 n	26	1	Number
 a	27	1	3ff0000000000000
@@ -62,24 +62,24 @@ n	23	2	Single
 n	30	1	Number
 a	31	1	4014000000000000
 a	31	2	Integer
-a	23	3	5	12
+a	23	3	4	12
 a	15	capture	CapturesNothing
 a	15	form	Ordinary
-a	15	at	3	1
+a	15	at	2	1
 a	14	2	Local	0	1
 n	1	statements	Expression
 n	32	1	Call
 n	33	1	Name
 a	34	1	u
 a	34	2	Local	0	1
-a	34	3	7	1
-a	33	3	7	2
+a	34	3	6	1
+a	33	3	6	2
 n	1	statements	Expression
 n	35	1	Call
 n	36	1	Name
 a	37	1	print_line
 a	37	2	Global	19
-a	37	3	8	1
+a	37	3	7	1
 n	36	2	Single
 n	38	1	Template
 a	39	1	
@@ -88,11 +88,11 @@ n	39	2	Member
 n	40	1	Name
 a	41	1	XS
 a	41	2	Local	0	0
-a	41	3	8	15
+a	41	3	7	15
 a	40	2	length
-a	40	3	8	17
-a	39	3	8	13
-a	36	3	8	11
+a	40	3	7	17
+a	39	3	7	13
+a	36	3	7	11
 n	1	scoping	Scoped
 a	42	1	XS
 a	42	1	u

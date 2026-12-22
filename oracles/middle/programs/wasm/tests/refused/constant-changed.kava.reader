@@ -4,14 +4,14 @@ strip_edits	0
 checked_edits	0
 body_wraps	0
 uses	8
-uses	0	{name="n", index=1, line=2, column=5, role=Bound, code=Ordinary}
-uses	1	{name="f", index=6, line=3, column=10, role=Bound, code=Ordinary}
-uses	2	{name="n", index=11, line=4, column=10, role=Read, code=Ordinary}
-uses	3	{name="print_line", index=14, line=6, column=1, role=Read, code=Ordinary}
-uses	4	{name="f", index=17, line=6, column=15, role=Read, code=Ordinary}
-uses	5	{name="n", index=23, line=7, column=1, role=Assigned, code=Ordinary}
-uses	6	{name="print_line", index=27, line=8, column=1, role=Read, code=Ordinary}
-uses	7	{name="f", index=30, line=8, column=15, role=Read, code=Ordinary}
+uses	0	{name="n", index=1, line=1, column=5, role=Bound, code=Ordinary}
+uses	1	{name="f", index=6, line=2, column=10, role=Bound, code=Ordinary}
+uses	2	{name="n", index=11, line=3, column=10, role=Read, code=Ordinary}
+uses	3	{name="print_line", index=14, line=5, column=1, role=Read, code=Ordinary}
+uses	4	{name="f", index=17, line=5, column=15, role=Read, code=Ordinary}
+uses	5	{name="n", index=23, line=6, column=1, role=Assigned, code=Ordinary}
+uses	6	{name="print_line", index=27, line=7, column=1, role=Read, code=Ordinary}
+uses	7	{name="f", index=30, line=7, column=15, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0

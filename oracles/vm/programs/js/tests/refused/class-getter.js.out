@@ -1,2 +1,2 @@
-js: unsupported: getters, setters and async methods (line 3, column 3)
+js: unsupported: getters, setters and async methods (line 2, column 3)
 [exit 1]

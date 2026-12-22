@@ -1,34 +1,34 @@
 kava-reader 1
 file	"holes-p47_edge_sparse.kava"
 strip_edits	3
-strip_edits	0	{start=197, end=204, text=""}
-strip_edits	1	{start=205, end=210, text=""}
-strip_edits	2	{start=255, end=260, text=""}
+strip_edits	0	{start=17, end=24, text=""}
+strip_edits	1	{start=25, end=30, text=""}
+strip_edits	2	{start=75, end=80, text=""}
 checked_edits	8
-checked_edits	0	{start=197, end=204, text=""}
-checked_edits	1	{start=205, end=210, text=""}
-checked_edits	2	{start=255, end=260, text=""}
-checked_edits	3	{start=273, end=273, text=" if (!($kava_is_i64(v))) $kava_fail(\"kava: type v: i64 failed (holes-p47_edge_sparse.kava, line 4)\");"}
-checked_edits	4	{start=236, end=242, text="{ const result ="}
-checked_edits	5	{start=245, end=245, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (holes-p47_edge_sparse.kava, line 2)\"); return result; }"}
-checked_edits	6	{start=276, end=282, text="{ const result ="}
-checked_edits	7	{start=285, end=285, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (holes-p47_edge_sparse.kava, line 2)\"); return result; }"}
+checked_edits	0	{start=17, end=24, text=""}
+checked_edits	1	{start=25, end=30, text=""}
+checked_edits	2	{start=75, end=80, text=""}
+checked_edits	3	{start=93, end=93, text=" if (!($kava_is_i64(v))) $kava_fail(\"kava: type v: i64 failed (holes-p47_edge_sparse.kava, line 3)\");"}
+checked_edits	4	{start=56, end=62, text="{ const result ="}
+checked_edits	5	{start=65, end=65, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (holes-p47_edge_sparse.kava, line 1)\"); return result; }"}
+checked_edits	6	{start=96, end=102, text="{ const result ="}
+checked_edits	7	{start=105, end=105, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (holes-p47_edge_sparse.kava, line 1)\"); return result; }"}
 body_wraps	0
 uses	14
-uses	0	{name="first", index=1, line=2, column=10, role=Bound, code=Ordinary}
-uses	1	{name="xs", index=3, line=2, column=16, role=Bound, code=Ordinary}
-uses	2	{name="xs", index=14, line=3, column=7, role=Read, code=Ordinary}
-uses	3	{name="length", index=16, line=3, column=10, role=Field, code=Ordinary}
-uses	4	{name="v", index=24, line=4, column=9, role=Bound, code=Ordinary}
-uses	5	{name="xs", index=28, line=4, column=18, role=Read, code=Ordinary}
-uses	6	{name="v", index=36, line=5, column=10, role=Read, code=Ordinary}
-uses	7	{name="untyped", index=40, line=7, column=10, role=Bound, code=Ordinary}
-uses	8	{name="a", index=45, line=8, column=9, role=Bound, code=Ordinary}
-uses	9	{name="a", index=50, line=9, column=3, role=Read, code=Ordinary}
-uses	10	{name="first", index=58, line=10, column=10, role=Read, code=Ordinary}
-uses	11	{name="a", index=60, line=10, column=16, role=Read, code=Ordinary}
-uses	12	{name="print_line", index=64, line=12, column=1, role=Read, code=Ordinary}
-uses	13	{name="untyped", index=67, line=12, column=15, role=Read, code=Ordinary}
+uses	0	{name="first", index=1, line=1, column=10, role=Bound, code=Ordinary}
+uses	1	{name="xs", index=3, line=1, column=16, role=Bound, code=Ordinary}
+uses	2	{name="xs", index=14, line=2, column=7, role=Read, code=Ordinary}
+uses	3	{name="length", index=16, line=2, column=10, role=Field, code=Ordinary}
+uses	4	{name="v", index=24, line=3, column=9, role=Bound, code=Ordinary}
+uses	5	{name="xs", index=28, line=3, column=18, role=Read, code=Ordinary}
+uses	6	{name="v", index=36, line=4, column=10, role=Read, code=Ordinary}
+uses	7	{name="untyped", index=40, line=6, column=10, role=Bound, code=Ordinary}
+uses	8	{name="a", index=45, line=7, column=9, role=Bound, code=Ordinary}
+uses	9	{name="a", index=50, line=8, column=3, role=Read, code=Ordinary}
+uses	10	{name="first", index=58, line=9, column=10, role=Read, code=Ordinary}
+uses	11	{name="a", index=60, line=9, column=16, role=Read, code=Ordinary}
+uses	12	{name="print_line", index=64, line=11, column=1, role=Read, code=Ordinary}
+uses	13	{name="untyped", index=67, line=11, column=15, role=Read, code=Ordinary}
 constants	2
 constants	0	24
 constants	1	45
@@ -50,7 +50,7 @@ bodies_typed	2
 bodies_typed	0	{first=12, past=38, typed=true}
 bodies_typed	1	{first=44, past=63, typed=false}
 edge_guards	1
-edge_guards	0	{name="first", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type xs: i64[]", line=2}]}
+edge_guards	0	{name="first", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type xs: i64[]", line=1}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

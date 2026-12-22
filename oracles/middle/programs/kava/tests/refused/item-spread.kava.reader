@@ -1,17 +1,17 @@
 kava-reader 1
 file	"item-spread.kava"
 strip_edits	1
-strip_edits	0	{start=173, end=177, text=""}
+strip_edits	0	{start=0, end=4, text=""}
 checked_edits	2
-checked_edits	0	{start=173, end=177, text=""}
-checked_edits	1	{start=177, end=182, text="let"}
+checked_edits	0	{start=0, end=4, text=""}
+checked_edits	1	{start=4, end=9, text="let"}
 body_wraps	0
 uses	5
-uses	0	{name="rows", index=2, line=2, column=11, role=Bound, code=Ordinary}
-uses	1	{name="copy", index=15, line=3, column=7, role=Bound, code=Ordinary}
-uses	2	{name="rows", index=19, line=3, column=18, role=Read, code=Ordinary}
-uses	3	{name="print_line", index=22, line=4, column=1, role=Read, code=Ordinary}
-uses	4	{name="copy", index=25, line=4, column=15, role=Read, code=Ordinary}
+uses	0	{name="rows", index=2, line=1, column=11, role=Bound, code=Ordinary}
+uses	1	{name="copy", index=15, line=2, column=7, role=Bound, code=Ordinary}
+uses	2	{name="rows", index=19, line=2, column=18, role=Read, code=Ordinary}
+uses	3	{name="print_line", index=22, line=3, column=1, role=Read, code=Ordinary}
+uses	4	{name="copy", index=25, line=3, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	15
 ghost_names	0

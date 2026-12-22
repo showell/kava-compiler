@@ -1,25 +1,25 @@
 kava-reader 1
 file	"arity-slice-one.kava"
 strip_edits	3
-strip_edits	0	{start=154, end=162, text=""}
-strip_edits	1	{start=165, end=170, text=""}
-strip_edits	2	{start=171, end=179, text=""}
+strip_edits	0	{start=12, end=20, text=""}
+strip_edits	1	{start=23, end=28, text=""}
+strip_edits	2	{start=29, end=37, text=""}
 checked_edits	5
-checked_edits	0	{start=154, end=162, text=""}
-checked_edits	1	{start=165, end=170, text=""}
-checked_edits	2	{start=171, end=179, text=""}
-checked_edits	3	{start=184, end=190, text="{ const result ="}
-checked_edits	4	{start=202, end=202, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (arity-slice-one.kava, line 2)\"); return result; }"}
+checked_edits	0	{start=12, end=20, text=""}
+checked_edits	1	{start=23, end=28, text=""}
+checked_edits	2	{start=29, end=37, text=""}
+checked_edits	3	{start=42, end=48, text="{ const result ="}
+checked_edits	4	{start=60, end=60, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (arity-slice-one.kava, line 1)\"); return result; }"}
 body_wraps	0
 uses	8
-uses	0	{name="f", index=1, line=2, column=10, role=Bound, code=Ordinary}
-uses	1	{name="s", index=3, line=2, column=12, role=Bound, code=Ordinary}
-uses	2	{name="i", index=7, line=2, column=23, role=Bound, code=Ordinary}
-uses	3	{name="s", index=15, line=3, column=10, role=Read, code=Ordinary}
-uses	4	{name="slice", index=17, line=3, column=12, role=Field, code=Ordinary}
-uses	5	{name="i", index=19, line=3, column=18, role=Read, code=Ordinary}
-uses	6	{name="print_line", index=23, line=5, column=1, role=Read, code=Ordinary}
-uses	7	{name="f", index=26, line=5, column=15, role=Read, code=Ordinary}
+uses	0	{name="f", index=1, line=1, column=10, role=Bound, code=Ordinary}
+uses	1	{name="s", index=3, line=1, column=12, role=Bound, code=Ordinary}
+uses	2	{name="i", index=7, line=1, column=23, role=Bound, code=Ordinary}
+uses	3	{name="s", index=15, line=2, column=10, role=Read, code=Ordinary}
+uses	4	{name="slice", index=17, line=2, column=12, role=Field, code=Ordinary}
+uses	5	{name="i", index=19, line=2, column=18, role=Read, code=Ordinary}
+uses	6	{name="print_line", index=23, line=4, column=1, role=Read, code=Ordinary}
+uses	7	{name="f", index=26, line=4, column=15, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -37,7 +37,7 @@ functions	0	{name="f", first=14, past=22}
 bodies_typed	1
 bodies_typed	0	{first=14, past=22, typed=true}
 edge_guards	1
-edge_guards	0	{name="f", guards=[{position=0, test="typeof $kava_a[0] === \"string\"", what="type s: string", line=2}, {position=1, test="$kava_is_i64($kava_a[1])", what="type i: i64", line=2}]}
+edge_guards	0	{name="f", guards=[{position=0, test="typeof $kava_a[0] === \"string\"", what="type s: string", line=1}, {position=1, test="$kava_is_i64($kava_a[1])", what="type i: i64", line=1}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

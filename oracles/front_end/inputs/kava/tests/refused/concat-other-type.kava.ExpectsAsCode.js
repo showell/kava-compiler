@@ -1,4 +1,3 @@
-// refused: type: `xs.concat(ys)` has no known type (it is a new array with no type), and `joined`'s result is i64[]: annotate where `xs.concat(ys)` comes from as `i64[]` (line 5, column 10)
 // Arrays don't widen, so an i32[] concatenated to an i64[] mixes two types:
 // the near miss of concat.kava.
 function joined(xs       , ys       )        {

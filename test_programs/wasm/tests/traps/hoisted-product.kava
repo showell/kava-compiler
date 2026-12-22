@@ -1,4 +1,3 @@
-// trap: kava: i64 overflow: `*`
 // A product made before its loop (wasm/roc/LowerLoops.roc, `invariant_products`)
 // keeps its range trap at the `*`: a loop whose pass reaches it traps there,
 // after the loops that ran no pass or stayed within 2^53.

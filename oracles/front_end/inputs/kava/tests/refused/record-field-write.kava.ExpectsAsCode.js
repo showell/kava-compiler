@@ -1,3 +1,2 @@
-// refused: type: `"x"` is string, and `r.a` is number: type `r.a` as `string` (line 3, column 1)
 const r                = { a: 1 };
 r.a = "x";

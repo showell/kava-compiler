@@ -1,4 +1,3 @@
-// refused: the program without its additions is not in the JavaScript subset: unsupported: class fields (set them on `this` in the constructor) (line 4, column 3)
 const XS        = [];
 class U {
   a = XS;

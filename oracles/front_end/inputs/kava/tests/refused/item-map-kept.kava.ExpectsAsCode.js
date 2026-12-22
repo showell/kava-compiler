@@ -1,4 +1,3 @@
-// refused: `m.get(...)` is lent by `m`, and this use would keep it: use it in place, or take it out (`m.take(k)`) (line 8, column 13)
 function first(     m) {
   return 0;
 }

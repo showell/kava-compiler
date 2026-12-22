@@ -1,4 +1,3 @@
-// refused: cost: the loop at line 7 walks `n`, and `m` is written from its own value at line 5, so kava can't trace it to a size the claim `xs.length` names: walk a parameter or a local by name (line 7, column 3)
 function f(xs) {
   let n = xs.length;
   let m = xs.length;

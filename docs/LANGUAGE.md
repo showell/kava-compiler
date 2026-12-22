@@ -2,7 +2,7 @@
 
 This is the reference for Kava as a language. Its main readers are agents porting code into it, so it says what a program may write, what the compiler proves, and what each refusal asks for. It describes Kava as kava-compiler implements it, or as decided. How the compiler is built is in [ARCHITECTURE.md](ARCHITECTURE.md), and [oracles/README.md](../oracles/README.md) for the oracles.
 
-Where a rule names a test, the test is one of the middle oracles' programs. `refused/x.kava` means the program `kava/tests/refused/x.kava` under `test_programs/`, whose first line is its exact refusal, held as its `.strip.refusal` under `oracles/middle/programs/`. Every other program path (`kava/tests/...`, `kava/lib/...`, `canvas/...`, `wasm/tests/...`) is under `test_programs/`, its outputs under `oracles/middle/programs/`. A path under `test/` is one of kava-compiler's own OCaml tests.
+Where a rule names a test, the test is one of the middle oracles' programs. `refused/x.kava` means the program `kava/tests/refused/x.kava` under `test_programs/`, its exact refusal held as its `.strip.refusal` under `oracles/middle/programs/`. Every other program path (`kava/tests/...`, `kava/lib/...`, `canvas/...`, `wasm/tests/...`) is under `test_programs/`, its outputs under `oracles/middle/programs/`. A path under `test/` is one of kava-compiler's own OCaml tests.
 
 ## How to read this document
 
@@ -11,7 +11,7 @@ Every claim here has a status. A claim that doesn't have the default status of i
 | Status | Meaning | Its tag |
 |---|---|---|
 | Built | kava-compiler enforces it today; the claim names the test that shows it | none in section 2, where a claim is Built unless it is tagged or is about what a program does when it runs (section 2's opening says how); elsewhere `**[Status: Built]**` |
-| Held | the language's rule, held by the cited test's stated refusal (its first line), but the middle layer that enforces it isn't written yet: the compiler reads past it | `**[Status: Held]**` |
+| Held | the language's rule, held by the cited test's refusal in `oracles/middle/held_refusals.txt`, but the middle layer that enforces it isn't written yet: the compiler reads past it | `**[Status: Held]**` |
 | Decided | decided and not built, and no oracle holds it, or the oracles still hold the old behaviour; the claim says how | `**[Status: Decided]**` |
 | In progress | decided and being built | `**[Status: In progress: branch <name>]**` |
 | Planned | not decided: an open question or a possibility | `**[Status: Planned]**` |
@@ -31,7 +31,7 @@ Kava is a strict, typed language whose syntax is JavaScript's: a JavaScript subs
 | Reader | What it does with a program | What it requires of the program |
 |---|---|---|
 | the x86 and wasm backends | compile it to x86-64 and wasm | nothing: written types make code fast, and code that leaves them out runs correctly, more slowly (**[Status: Decided]**, section 3, "Targets") |
-| the VM (`vm/`) | interprets it, with a garbage collector | nothing (**[Status: Decided]**; today the VM runs plain JavaScript, and the playground refuses a program marked `// Kava:`) |
+| the VM (`vm/`) | interprets it, with a garbage collector: correctly, not necessarily fast, and simple enough to keep evolving | nothing kava adds: it runs the plain JavaScript a program is once kava's checks pass it (**[Status: Decided]**, Steve 12-22: "The x86 and wasm backends should use all the power of kava to run both correctly and fast. The VM needs to run programs correctly but not necessarily fast." The playground enforces every rule kava can check statically, erring toward refusal, then hands the program to the VM; no playground program may regress. **[Status: Built]** in part: today the playground runs a program through the front end alone, and refuses one marked `// Kava:`) |
 | strip mode | writes plain JavaScript for node's one look at a new program (section 2.19), never a speed check | a program that writes an annotation must pass every rule for it |
 | checked mode | the same, with the run-time traps written in | the same |
 

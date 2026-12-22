@@ -1,30 +1,30 @@
 kava-reader 1
 file	"holes-p40_swap.kava"
 strip_edits	3
-strip_edits	0	{start=163, end=168, text=""}
-strip_edits	1	{start=181, end=188, text=""}
-strip_edits	2	{start=243, end=248, text=""}
+strip_edits	0	{start=12, end=17, text=""}
+strip_edits	1	{start=30, end=37, text=""}
+strip_edits	2	{start=92, end=97, text=""}
 checked_edits	7
-checked_edits	0	{start=163, end=168, text=""}
-checked_edits	1	{start=181, end=188, text=""}
-checked_edits	2	{start=198, end=198, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type xs: i64[] failed (holes-p40_swap.kava, line 3)\");"}
-checked_edits	3	{start=243, end=248, text=""}
-checked_edits	4	{start=257, end=257, text=" if (!($kava_is_i64(v))) $kava_fail(\"kava: type v: i64 failed (holes-p40_swap.kava, line 5)\");"}
-checked_edits	5	{start=260, end=266, text="{ const result ="}
-checked_edits	6	{start=269, end=269, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (holes-p40_swap.kava, line 2)\"); return result; }"}
+checked_edits	0	{start=12, end=17, text=""}
+checked_edits	1	{start=30, end=37, text=""}
+checked_edits	2	{start=47, end=47, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type xs: i64[] failed (holes-p40_swap.kava, line 2)\");"}
+checked_edits	3	{start=92, end=97, text=""}
+checked_edits	4	{start=106, end=106, text=" if (!($kava_is_i64(v))) $kava_fail(\"kava: type v: i64 failed (holes-p40_swap.kava, line 4)\");"}
+checked_edits	5	{start=109, end=115, text="{ const result ="}
+checked_edits	6	{start=118, end=118, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (holes-p40_swap.kava, line 1)\"); return result; }"}
 body_wraps	0
 uses	11
-uses	0	{name="g", index=1, line=2, column=10, role=Bound, code=Ordinary}
-uses	1	{name="xs", index=8, line=3, column=9, role=Bound, code=Ordinary}
-uses	2	{name="xs", index=21, line=4, column=4, role=Read, code=Ordinary}
-uses	3	{name="xs", index=26, line=4, column=11, role=Read, code=Ordinary}
-uses	4	{name="xs", index=33, line=4, column=21, role=Read, code=Ordinary}
-uses	5	{name="xs", index=38, line=4, column=28, role=Read, code=Ordinary}
-uses	6	{name="v", index=45, line=5, column=9, role=Bound, code=Ordinary}
-uses	7	{name="xs", index=49, line=5, column=18, role=Read, code=Ordinary}
-uses	8	{name="v", index=55, line=6, column=10, role=Read, code=Ordinary}
-uses	9	{name="print_line", index=58, line=8, column=1, role=Read, code=Ordinary}
-uses	10	{name="g", index=61, line=8, column=15, role=Read, code=Ordinary}
+uses	0	{name="g", index=1, line=1, column=10, role=Bound, code=Ordinary}
+uses	1	{name="xs", index=8, line=2, column=9, role=Bound, code=Ordinary}
+uses	2	{name="xs", index=21, line=3, column=4, role=Read, code=Ordinary}
+uses	3	{name="xs", index=26, line=3, column=11, role=Read, code=Ordinary}
+uses	4	{name="xs", index=33, line=3, column=21, role=Read, code=Ordinary}
+uses	5	{name="xs", index=38, line=3, column=28, role=Read, code=Ordinary}
+uses	6	{name="v", index=45, line=4, column=9, role=Bound, code=Ordinary}
+uses	7	{name="xs", index=49, line=4, column=18, role=Read, code=Ordinary}
+uses	8	{name="v", index=55, line=5, column=10, role=Read, code=Ordinary}
+uses	9	{name="print_line", index=58, line=7, column=1, role=Read, code=Ordinary}
+uses	10	{name="g", index=61, line=7, column=15, role=Read, code=Ordinary}
 constants	2
 constants	0	8
 constants	1	45

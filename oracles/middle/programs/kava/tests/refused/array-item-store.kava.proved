@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	3	1	type: `"a"` is string, and the number[]'s item is number: type the number[]'s item as `string`
+refused	typing	2	1	type: `"a"` is string, and the number[]'s item is number: type the number[]'s item as `string`

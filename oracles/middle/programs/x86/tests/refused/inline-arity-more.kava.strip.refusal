@@ -1,1 +1,1 @@
-kava: type: `pair` takes 2 parameters, and this call passes 3 arguments: pass exactly one for each parameter (JavaScript would drop the rest) (line 11, column 24)
+kava: type: `pair` takes 2 parameters, and this call passes 3 arguments: pass exactly one for each parameter (JavaScript would drop the rest) (line 10, column 24)

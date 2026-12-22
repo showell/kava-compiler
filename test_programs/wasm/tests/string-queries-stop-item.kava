@@ -1,4 +1,3 @@
-// trap: kava: item read outside the string: `[]`
 // A string's item read at its length stops, as charCodeAt's does; at
 // length - 1 it reads.
 const t: string = "aé€";

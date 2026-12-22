@@ -1,2 +1,2 @@
 kava-proved 1
-refused	found	6	24	`rows.map`'s callback must be written in place, so its use of each item can be held: write `rows.map((item) => ...)`
+refused	found	5	24	`rows.map`'s callback must be written in place, so its use of each item can be held: write `rows.map((item) => ...)`

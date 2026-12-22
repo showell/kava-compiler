@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	3	17	arity: `a string's slice` takes exactly 2 arguments, and is given 1: pass both ends, `slice(start, s.length)`
+refused	typing	2	17	arity: `a string's slice` takes exactly 2 arguments, and is given 1: pass both ends, `slice(start, s.length)`

@@ -1,16 +1,16 @@
 kava-reader 1
 file	"class-escape.kava"
 strip_edits	1
-strip_edits	0	{start=161, end=169, text=""}
+strip_edits	0	{start=13, end=21, text=""}
 checked_edits	1
-checked_edits	0	{start=161, end=169, text=""}
+checked_edits	0	{start=13, end=21, text=""}
 body_wraps	0
 uses	5
-uses	0	{name="C", index=1, line=2, column=7, role=Bound, code=Ordinary}
-uses	1	{name="keep", index=11, line=5, column=10, role=Bound, code=Ordinary}
-uses	2	{name="v", index=13, line=5, column=15, role=Bound, code=Ordinary}
-uses	3	{name="keep", index=20, line=8, column=1, role=Read, code=Ordinary}
-uses	4	{name="C", index=23, line=8, column=10, role=Read, code=Ordinary}
+uses	0	{name="C", index=1, line=1, column=7, role=Bound, code=Ordinary}
+uses	1	{name="keep", index=11, line=4, column=10, role=Bound, code=Ordinary}
+uses	2	{name="v", index=13, line=4, column=15, role=Bound, code=Ordinary}
+uses	3	{name="keep", index=20, line=7, column=1, role=Read, code=Ordinary}
+uses	4	{name="C", index=23, line=7, column=10, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -39,6 +39,6 @@ typed_parameters	0
 typed_fields	1
 typed_fields	0	{class_name="C", index=3, shape=number, initializer={first=7, past=8}}
 tree_cuts	2
-tree_cuts	0	{start=160, end=161, text=""}
-tree_cuts	1	{start=170, end=174, text=""}
+tree_cuts	0	{start=12, end=13, text=""}
+tree_cuts	1	{start=22, end=26, text=""}
 expects	0

@@ -1,4 +1,3 @@
-// trap: kava: i64 remainder by zero: `%`
 // Site inlining (Inlining's plans): m's Cold copy (a straight call in
 // main) calls g, past the small tier; its Hot copy (main's first loop)
 // copies g in; main's budget spent, the second loop calls m, whose own

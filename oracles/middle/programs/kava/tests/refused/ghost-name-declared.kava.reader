@@ -1,24 +1,24 @@
 kava-reader 1
 file	"ghost-name-declared.kava"
 strip_edits	2
-strip_edits	0	{start=95, end=114, text=""}
-strip_edits	1	{start=136, end=162, text=""}
+strip_edits	0	{start=0, end=19, text=""}
+strip_edits	1	{start=41, end=67, text=""}
 checked_edits	2
-checked_edits	0	{start=95, end=101, text=""}
-checked_edits	1	{start=138, end=144, text=""}
+checked_edits	0	{start=0, end=6, text=""}
+checked_edits	1	{start=43, end=49, text=""}
 body_wraps	0
 uses	11
-uses	0	{name="seen", index=2, line=2, column=11, role=Bound, code=Ghostly}
-uses	1	{name="count", index=7, line=3, column=10, role=Bound, code=Ordinary}
-uses	2	{name="xs", index=9, line=3, column=16, role=Bound, code=Ordinary}
-uses	3	{name="seen", index=13, line=4, column=9, role=Updated, code=Ghostly}
-uses	4	{name="xs", index=15, line=4, column=17, role=Read, code=Ghostly}
-uses	5	{name="length", index=17, line=4, column=20, role=Field, code=Ghostly}
-uses	6	{name="seen", index=22, line=5, column=14, role=Bound, code=Ordinary}
-uses	7	{name="xs", index=24, line=5, column=22, role=Read, code=Ordinary}
-uses	8	{name="print_line", index=26, line=5, column=26, role=Read, code=Ordinary}
-uses	9	{name="seen", index=29, line=5, column=40, role=Read, code=Ordinary}
-uses	10	{name="count", index=34, line=7, column=1, role=Read, code=Ordinary}
+uses	0	{name="seen", index=2, line=1, column=11, role=Bound, code=Ghostly}
+uses	1	{name="count", index=7, line=2, column=10, role=Bound, code=Ordinary}
+uses	2	{name="xs", index=9, line=2, column=16, role=Bound, code=Ordinary}
+uses	3	{name="seen", index=13, line=3, column=9, role=Updated, code=Ghostly}
+uses	4	{name="xs", index=15, line=3, column=17, role=Read, code=Ghostly}
+uses	5	{name="length", index=17, line=3, column=20, role=Field, code=Ghostly}
+uses	6	{name="seen", index=22, line=4, column=14, role=Bound, code=Ordinary}
+uses	7	{name="xs", index=24, line=4, column=22, role=Read, code=Ordinary}
+uses	8	{name="print_line", index=26, line=4, column=26, role=Read, code=Ordinary}
+uses	9	{name="seen", index=29, line=4, column=40, role=Read, code=Ordinary}
+uses	10	{name="count", index=34, line=6, column=1, role=Read, code=Ordinary}
 constants	1
 constants	0	22
 ghost_names	1
@@ -29,7 +29,7 @@ loops	0	{first=19, past=33}
 bodies	1
 bodies	0	{first=12, past=33}
 loop_bodies	1
-loop_bodies	0	{line=5, first=26, past=33}
+loop_bodies	0	{line=4, first=26, past=33}
 sites	0
 cost_claims	0
 loop_claims	0

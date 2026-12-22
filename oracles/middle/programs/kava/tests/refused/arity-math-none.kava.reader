@@ -4,9 +4,9 @@ strip_edits	0
 checked_edits	0
 body_wraps	0
 uses	3
-uses	0	{name="print_line", index=0, line=5, column=1, role=Read, code=Ordinary}
-uses	1	{name="math_floor", index=3, line=5, column=15, role=Read, code=Ordinary}
-uses	2	{name="math_fround", index=7, line=5, column=31, role=Read, code=Ordinary}
+uses	0	{name="print_line", index=0, line=4, column=1, role=Read, code=Ordinary}
+uses	1	{name="math_floor", index=3, line=4, column=15, role=Read, code=Ordinary}
+uses	2	{name="math_fround", index=7, line=4, column=31, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0

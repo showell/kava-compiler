@@ -1,24 +1,24 @@
 kava-reader 1
 file	"lent-for-own.kava"
 strip_edits	3
-strip_edits	0	{start=133, end=137, text=""}
-strip_edits	1	{start=167, end=171, text=""}
-strip_edits	2	{start=210, end=215, text=""}
+strip_edits	0	{start=14, end=18, text=""}
+strip_edits	1	{start=48, end=52, text=""}
+strip_edits	2	{start=91, end=96, text=""}
 checked_edits	4
-checked_edits	0	{start=133, end=137, text=""}
-checked_edits	1	{start=167, end=171, text=""}
-checked_edits	2	{start=210, end=215, text="$kava_lend("}
-checked_edits	3	{start=220, end=220, text=", \"kava: lent items failed: it was written (lent-for-own.kava, line 4)\")"}
+checked_edits	0	{start=14, end=18, text=""}
+checked_edits	1	{start=48, end=52, text=""}
+checked_edits	2	{start=91, end=96, text="$kava_lend("}
+checked_edits	3	{start=101, end=101, text=", \"kava: lent items failed: it was written (lent-for-own.kava, line 3)\")"}
 body_wraps	0
 uses	8
-uses	0	{name="keep", index=1, line=2, column=10, role=Bound, code=Ordinary}
-uses	1	{name="list", index=4, line=2, column=19, role=Bound, code=Ordinary}
-uses	2	{name="list", index=8, line=2, column=34, role=Read, code=Ordinary}
-uses	3	{name="length", index=10, line=2, column=39, role=Field, code=Ordinary}
-uses	4	{name="items", index=15, line=3, column=9, role=Bound, code=Ordinary}
-uses	5	{name="print_line", index=23, line=4, column=1, role=Read, code=Ordinary}
-uses	6	{name="keep", index=26, line=4, column=15, role=Read, code=Ordinary}
-uses	7	{name="items", index=29, line=4, column=25, role=Read, code=Ordinary}
+uses	0	{name="keep", index=1, line=1, column=10, role=Bound, code=Ordinary}
+uses	1	{name="list", index=4, line=1, column=19, role=Bound, code=Ordinary}
+uses	2	{name="list", index=8, line=1, column=34, role=Read, code=Ordinary}
+uses	3	{name="length", index=10, line=1, column=39, role=Field, code=Ordinary}
+uses	4	{name="items", index=15, line=2, column=9, role=Bound, code=Ordinary}
+uses	5	{name="print_line", index=23, line=3, column=1, role=Read, code=Ordinary}
+uses	6	{name="keep", index=26, line=3, column=15, role=Read, code=Ordinary}
+uses	7	{name="items", index=29, line=3, column=25, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0

@@ -1,4 +1,3 @@
-// trap: kava: i32 division by zero: `div_floor` (div-floor-zero.kava, line 3, column 42)
 // `divFloor` by 0 traps.
 function d(a: i32, b: i32): i32 { return div_floor(a, b); }
 print_line(`${d(-7, 2)}`);

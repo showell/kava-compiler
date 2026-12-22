@@ -7,7 +7,7 @@ n	3	pattern	Leaf
 n	4	1	ToName
 a	5	1	one
 a	5	2	Local	0	0
-a	5	3	4	7
+a	5	3	3	7
 n	3	init	Initialized
 n	6	1	ObjectLit
 n	7	1	Field
@@ -18,14 +18,14 @@ n	10	1	Single
 n	11	1	Number
 a	12	1	3ff0000000000000
 a	12	2	Integer
-a	10	2	4	27
+a	10	2	3	27
 n	7	1	Field
 n	13	1	Property
 a	14	key	count
 n	14	value	Number
 a	15	1	3ff0000000000000
 a	15	2	Integer
-a	3	at	4	7
+a	3	at	3	7
 n	1	statements	Declare
 a	16	1	Const
 n	16	2	Declarator
@@ -33,28 +33,28 @@ n	17	pattern	Leaf
 n	18	1	ToName
 a	19	1	two
 a	19	2	Local	0	1
-a	19	3	5	7
+a	19	3	4	7
 n	17	init	Initialized
 n	20	1	ObjectLit
 n	21	1	Spread
 n	22	1	Name
 a	23	1	one
 a	23	2	Local	0	0
-a	23	3	5	23
-a	22	2	5	20
+a	23	3	4	23
+a	22	2	4	20
 n	21	1	Field
 n	24	1	Property
 a	25	key	count
 n	25	value	Number
 a	26	1	4000000000000000
 a	26	2	Integer
-a	17	at	5	7
+a	17	at	4	7
 n	1	statements	Expression
 n	27	1	Call
 n	28	1	Name
 a	29	1	print_line
 a	29	2	Global	19
-a	29	3	6	1
+a	29	3	5	1
 n	28	2	Single
 n	30	1	Template
 a	31	1	
@@ -62,9 +62,9 @@ a	31	1
 n	31	2	Name
 a	32	1	two
 a	32	2	Local	0	1
-a	32	3	6	15
-a	31	3	6	13
-a	28	3	6	11
+a	32	3	5	15
+a	31	3	5	13
+a	28	3	5	11
 n	1	scoping	Scoped
 a	33	1	one
 a	33	1	two

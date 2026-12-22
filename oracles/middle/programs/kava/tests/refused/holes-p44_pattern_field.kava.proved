@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	4	4	type: `r.a` is a place of a { a: i64 }, and a pattern can't hold what it writes to a type: write it by `r.a = <a value>`
+refused	typing	3	4	type: `r.a` is a place of a { a: i64 }, and a pattern can't hold what it writes to a type: write it by `r.a = <a value>`

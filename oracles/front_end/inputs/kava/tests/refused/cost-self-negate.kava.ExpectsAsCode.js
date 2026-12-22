@@ -1,4 +1,3 @@
-// refused: cost: the loop at line 6 walks `n`, and `n` is written from its own value at line 4, so kava can't trace it to a size the claim `xs.length` names: walk a parameter or a local by name (line 6, column 3)
 function f(xs       )                             {
   let n      = xs.length;
   for (const x of xs) n = -(-n - xs.length);

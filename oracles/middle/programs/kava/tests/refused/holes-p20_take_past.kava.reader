@@ -1,30 +1,30 @@
 kava-reader 1
 file	"holes-p20_take_past.kava"
 strip_edits	4
-strip_edits	0	{start=195, end=200, text=""}
-strip_edits	1	{start=205, end=209, text=""}
-strip_edits	2	{start=217, end=224, text=""}
-strip_edits	3	{start=240, end=245, text=""}
+strip_edits	0	{start=12, end=17, text=""}
+strip_edits	1	{start=22, end=26, text=""}
+strip_edits	2	{start=34, end=41, text=""}
+strip_edits	3	{start=57, end=62, text=""}
 checked_edits	9
-checked_edits	0	{start=195, end=200, text=""}
-checked_edits	1	{start=205, end=209, text=""}
-checked_edits	2	{start=209, end=214, text="let"}
-checked_edits	3	{start=217, end=224, text=""}
-checked_edits	4	{start=230, end=230, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type xs: i64[] failed (holes-p20_take_past.kava, line 3)\");"}
-checked_edits	5	{start=240, end=245, text=""}
-checked_edits	6	{start=259, end=259, text=" if (!($kava_is_i64(v))) $kava_fail(\"kava: type v: i64 failed (holes-p20_take_past.kava, line 4)\");"}
-checked_edits	7	{start=262, end=268, text="{ const result ="}
-checked_edits	8	{start=271, end=271, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (holes-p20_take_past.kava, line 2)\"); return result; }"}
+checked_edits	0	{start=12, end=17, text=""}
+checked_edits	1	{start=22, end=26, text=""}
+checked_edits	2	{start=26, end=31, text="let"}
+checked_edits	3	{start=34, end=41, text=""}
+checked_edits	4	{start=47, end=47, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type xs: i64[] failed (holes-p20_take_past.kava, line 2)\");"}
+checked_edits	5	{start=57, end=62, text=""}
+checked_edits	6	{start=76, end=76, text=" if (!($kava_is_i64(v))) $kava_fail(\"kava: type v: i64 failed (holes-p20_take_past.kava, line 3)\");"}
+checked_edits	7	{start=79, end=85, text="{ const result ="}
+checked_edits	8	{start=88, end=88, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (holes-p20_take_past.kava, line 1)\"); return result; }"}
 body_wraps	0
 uses	8
-uses	0	{name="g", index=1, line=2, column=10, role=Bound, code=Ordinary}
-uses	1	{name="xs", index=9, line=3, column=13, role=Bound, code=Ordinary}
-uses	2	{name="v", index=19, line=4, column=9, role=Bound, code=Ordinary}
-uses	3	{name="xs", index=23, line=4, column=18, role=Read, code=Ordinary}
-uses	4	{name="take", index=25, line=4, column=21, role=Field, code=Ordinary}
-uses	5	{name="v", index=31, line=5, column=10, role=Read, code=Ordinary}
-uses	6	{name="print_line", index=34, line=7, column=1, role=Read, code=Ordinary}
-uses	7	{name="g", index=37, line=7, column=15, role=Read, code=Ordinary}
+uses	0	{name="g", index=1, line=1, column=10, role=Bound, code=Ordinary}
+uses	1	{name="xs", index=9, line=2, column=13, role=Bound, code=Ordinary}
+uses	2	{name="v", index=19, line=3, column=9, role=Bound, code=Ordinary}
+uses	3	{name="xs", index=23, line=3, column=18, role=Read, code=Ordinary}
+uses	4	{name="take", index=25, line=3, column=21, role=Field, code=Ordinary}
+uses	5	{name="v", index=31, line=4, column=10, role=Read, code=Ordinary}
+uses	6	{name="print_line", index=34, line=6, column=1, role=Read, code=Ordinary}
+uses	7	{name="g", index=37, line=6, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	19
 ghost_names	0

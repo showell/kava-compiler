@@ -1,2 +1,1 @@
-// refused: kava: builtins: `Math` isn't in kava: its builtins are listed in LANGUAGE.md, section 2.19 (line 2, column 15)
 print_line(`${Math.random()}`);

@@ -1,1 +1,1 @@
-kava: type: `q` takes 2 parameters, and this call passes 1 argument: pass exactly one for each parameter (JavaScript would pass `undefined`) (line 5, column 15)
+kava: type: `q` takes 2 parameters, and this call passes 1 argument: pass exactly one for each parameter (JavaScript would pass `undefined`) (line 4, column 15)

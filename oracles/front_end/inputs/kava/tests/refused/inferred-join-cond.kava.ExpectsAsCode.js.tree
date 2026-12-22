@@ -12,17 +12,17 @@ n	6	1	Member
 n	7	1	Name
 a	8	1	v
 a	8	2	Local	0	0
-a	8	3	4	19
+a	8	3	3	19
 a	7	2	push
-a	7	3	4	20
+a	7	3	3	20
 n	6	2	Single
 n	9	1	Number
 a	10	1	4014000000000000
 a	10	2	Integer
-a	6	3	4	25
+a	6	3	3	25
 a	3	capture	CapturesNothing
 a	3	form	Ordinary
-a	3	at	4	1
+a	3	at	3	1
 a	2	2	Local	0	0
 n	1	statements	FunctionDeclaration
 n	11	1	FunctionDefinition
@@ -41,7 +41,7 @@ n	15	pattern	Leaf
 n	16	1	ToName
 a	17	1	tmp
 a	17	2	Local	0	2
-a	17	3	6	9
+a	17	3	5	9
 n	15	init	Initialized
 n	18	1	ArrayLit
 n	19	1	Single
@@ -50,20 +50,20 @@ a	21	1	x
 n	19	1	Single
 n	22	1	Text
 a	23	1	y
-a	19	2	6	15
-a	15	at	6	9
+a	19	2	5	15
+a	15	at	5	9
 n	12	statements	Expression
 n	24	1	Call
 n	25	1	Name
 a	26	1	bad
 a	26	2	Local	1	0
-a	26	3	7	3
+a	26	3	6	3
 n	25	2	Single
 n	27	1	Name
 a	28	1	tmp
 a	28	2	Local	0	2
-a	28	3	7	7
-a	25	3	7	6
+a	28	3	6	7
+a	25	3	6	6
 n	12	statements	Declare
 a	29	1	Const
 n	29	2	Declarator
@@ -71,42 +71,42 @@ n	30	pattern	Leaf
 n	31	1	ToName
 a	32	1	out
 a	32	2	Local	0	3
-a	32	3	8	9
+a	32	3	7	9
 n	30	init	Initialized
 n	33	1	Conditional
 n	34	1	Name
 a	35	1	c
 a	35	2	Local	0	1
-a	35	3	8	25
+a	35	3	7	25
 n	34	2	Name
 a	36	1	ys
 a	36	2	Local	0	0
-a	36	3	8	29
+a	36	3	7	29
 n	34	3	Name
 a	37	1	tmp
 a	37	2	Local	0	2
-a	37	3	8	34
-a	30	at	8	9
+a	37	3	7	34
+a	30	at	7	9
 n	12	statements	Return
 n	38	1	Index
 n	39	1	Name
 a	40	1	out
 a	40	2	Local	0	3
-a	40	3	9	10
+a	40	3	8	10
 n	39	2	Number
 a	41	1	4000000000000000
 a	41	2	Integer
-a	39	3	9	13
+a	39	3	8	13
 a	12	capture	CapturesNothing
 a	12	form	Ordinary
-a	12	at	5	1
+a	12	at	4	1
 a	11	2	Local	0	1
 n	1	statements	Expression
 n	42	1	Call
 n	43	1	Name
 a	44	1	print_line
 a	44	2	Global	19
-a	44	3	11	1
+a	44	3	10	1
 n	43	2	Single
 n	45	1	Template
 a	46	1	
@@ -115,19 +115,19 @@ n	46	2	Call
 n	47	1	Name
 a	48	1	g
 a	48	2	Local	0	1
-a	48	3	11	15
+a	48	3	10	15
 n	47	2	Single
 n	49	1	ArrayLit
 n	50	1	Single
 n	51	1	Text
 a	52	1	a
-a	50	2	11	17
+a	50	2	10	17
 n	47	2	Single
 n	53	1	Boolean
 a	54	1	False
-a	47	3	11	16
-a	46	3	11	13
-a	43	3	11	11
+a	47	3	10	16
+a	46	3	10	13
+a	43	3	10	11
 n	1	scoping	Scoped
 a	55	1	bad
 a	55	1	g

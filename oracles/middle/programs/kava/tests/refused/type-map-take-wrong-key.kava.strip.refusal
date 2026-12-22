@@ -1,1 +1,1 @@
-kava: type: `1` is a number, and the Map<string, number[]>'s key is string: a Map's key or a Set's item can't be a number: write its text as a template: `${1}` (line 3, column 29)
+kava: type: `1` is a number, and the Map<string, number[]>'s key is string: a Map's key or a Set's item can't be a number: write its text as a template: `${1}` (line 2, column 29)

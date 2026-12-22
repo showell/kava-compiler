@@ -1,4 +1,3 @@
-// trap: kava: item read outside the array: `[]`
 // `if (c) x++` converted (If_conversion's step) when c traps: the item
 // read's trap, at c, before x is read or stepped.
 function f(flags: boolean[]): void {

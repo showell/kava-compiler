@@ -1,4 +1,3 @@
-// refused: `row` is an item lent by `rows`, and this use would keep it: use it in place, or take it out of `rows` (`rows.take(...)`) (line 4, column 33)
     const rows = [[1], [2]];
 const out = [];
 rows.for_each((row) => out.push(row));

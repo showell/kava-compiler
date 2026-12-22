@@ -1,2 +1,2 @@
-js: unsupported: console.log format directives (`%`) (line 2)
+js: unsupported: console.log format directives (`%`) (line 1)
 [exit 1]

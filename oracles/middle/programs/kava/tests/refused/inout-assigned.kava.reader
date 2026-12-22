@@ -1,19 +1,19 @@
 kava-reader 1
 file	"inout-assigned.kava"
 strip_edits	2
-strip_edits	0	{start=142, end=148, text=""}
-strip_edits	1	{start=190, end=196, text=""}
+strip_edits	0	{start=15, end=21, text=""}
+strip_edits	1	{start=63, end=69, text=""}
 checked_edits	2
-checked_edits	0	{start=142, end=148, text=""}
-checked_edits	1	{start=190, end=196, text=""}
+checked_edits	0	{start=15, end=21, text=""}
+checked_edits	1	{start=63, end=69, text=""}
 body_wraps	0
 uses	6
-uses	0	{name="reset", index=1, line=2, column=10, role=Bound, code=Ordinary}
-uses	1	{name="xs", index=4, line=2, column=22, role=Bound, code=Ordinary}
-uses	2	{name="xs", index=7, line=3, column=3, role=Assigned, code=Ordinary}
-uses	3	{name="items", index=14, line=5, column=5, role=Bound, code=Ordinary}
-uses	4	{name="reset", index=20, line=6, column=1, role=Read, code=Ordinary}
-uses	5	{name="items", index=23, line=6, column=13, role=Read, code=Ordinary}
+uses	0	{name="reset", index=1, line=1, column=10, role=Bound, code=Ordinary}
+uses	1	{name="xs", index=4, line=1, column=22, role=Bound, code=Ordinary}
+uses	2	{name="xs", index=7, line=2, column=3, role=Assigned, code=Ordinary}
+uses	3	{name="items", index=14, line=4, column=5, role=Bound, code=Ordinary}
+uses	4	{name="reset", index=20, line=5, column=1, role=Read, code=Ordinary}
+uses	5	{name="items", index=23, line=5, column=13, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0

@@ -1,17 +1,17 @@
 kava-proved 1
 traps	1
-trap	0	6	3	Stored	-
+trap	0	5	3	Stored	-
 declared-fields	0
 bindings	4
-binding	0	5	14	Items(i64)
-binding	1	5	25	i64
-binding	2	5	33	i64
-binding	3	9	7	Items(i64)
+binding	0	4	14	Items(i64)
+binding	1	4	25	i64
+binding	2	4	33	i64
+binding	3	8	7	Items(i64)
 expressions	5
-expression	0	7	12	Member	i64
-expression	1	9	19	ArrayLit	Items(i64)
-expression	2	10	18	Call	i64
-expression	3	11	18	Call	i64
-expression	4	12	18	Call	i64
+expression	0	6	12	Member	i64
+expression	1	8	19	ArrayLit	Items(i64)
+expression	2	9	18	Call	i64
+expression	3	10	18	Call	i64
+expression	4	11	18	Call	i64
 signatures	1
-signature	0	5	1	"put"	Proved(i64)	[("xs", Proved(Items(i64))), ("i", Proved(i64)), ("v", Proved(i64))]
+signature	0	4	1	"put"	Proved(i64)	[("xs", Proved(Items(i64))), ("i", Proved(i64)), ("v", Proved(i64))]

@@ -1,19 +1,19 @@
 kava-reader 1
 file	"array-escape-property.kava"
 strip_edits	1
-strip_edits	0	{start=232, end=242, text=""}
+strip_edits	0	{start=26, end=36, text=""}
 checked_edits	2
-checked_edits	0	{start=232, end=242, text=""}
-checked_edits	1	{start=249, end=249, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type xs: number[] failed (array-escape-property.kava, line 3)\");"}
+checked_edits	0	{start=26, end=36, text=""}
+checked_edits	1	{start=43, end=43, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type xs: number[] failed (array-escape-property.kava, line 2)\");"}
 body_wraps	0
 uses	7
-uses	0	{name="f", index=1, line=2, column=10, role=Bound, code=Ordinary}
-uses	1	{name="o", index=3, line=2, column=12, role=Bound, code=Ordinary}
-uses	2	{name="xs", index=7, line=3, column=9, role=Bound, code=Ordinary}
-uses	3	{name="o", index=17, line=4, column=3, role=Read, code=Ordinary}
-uses	4	{name="items", index=19, line=4, column=5, role=FieldWritten, code=Ordinary}
-uses	5	{name="xs", index=21, line=4, column=13, role=Read, code=Ordinary}
-uses	6	{name="f", index=24, line=6, column=1, role=Read, code=Ordinary}
+uses	0	{name="f", index=1, line=1, column=10, role=Bound, code=Ordinary}
+uses	1	{name="o", index=3, line=1, column=12, role=Bound, code=Ordinary}
+uses	2	{name="xs", index=7, line=2, column=9, role=Bound, code=Ordinary}
+uses	3	{name="o", index=17, line=3, column=3, role=Read, code=Ordinary}
+uses	4	{name="items", index=19, line=3, column=5, role=FieldWritten, code=Ordinary}
+uses	5	{name="xs", index=21, line=3, column=13, role=Read, code=Ordinary}
+uses	6	{name="f", index=24, line=5, column=1, role=Read, code=Ordinary}
 constants	1
 constants	0	7
 ghost_names	0

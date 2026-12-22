@@ -1,15 +1,15 @@
 kava-reader 1
 file	"type-power-point-zero-left.kava"
 strip_edits	1
-strip_edits	0	{start=250, end=255, text=""}
+strip_edits	0	{start=57, end=62, text=""}
 checked_edits	2
-checked_edits	0	{start=250, end=255, text=""}
-checked_edits	1	{start=260, end=260, text=" if (!($kava_is_i32(k))) $kava_fail(\"kava: type k: i32 failed (type-power-point-zero-left.kava, line 3)\");"}
+checked_edits	0	{start=57, end=62, text=""}
+checked_edits	1	{start=67, end=67, text=" if (!($kava_is_i32(k))) $kava_fail(\"kava: type k: i32 failed (type-power-point-zero-left.kava, line 2)\");"}
 body_wraps	0
 uses	3
-uses	0	{name="k", index=1, line=3, column=7, role=Bound, code=Ordinary}
-uses	1	{name="print_line", index=7, line=4, column=1, role=Read, code=Ordinary}
-uses	2	{name="k", index=12, line=4, column=22, role=Read, code=Ordinary}
+uses	0	{name="k", index=1, line=2, column=7, role=Bound, code=Ordinary}
+uses	1	{name="print_line", index=7, line=3, column=1, role=Read, code=Ordinary}
+uses	2	{name="k", index=12, line=3, column=22, role=Read, code=Ordinary}
 constants	1
 constants	0	1
 ghost_names	0

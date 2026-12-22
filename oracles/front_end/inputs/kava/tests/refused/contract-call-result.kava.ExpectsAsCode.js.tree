@@ -10,10 +10,10 @@ n	3	statements	Return
 n	5	1	Name
 a	6	1	n
 a	6	2	Local	0	0
-a	6	3	3	10
+a	6	3	2	10
 a	3	capture	CapturesNothing
 a	3	form	Ordinary
-a	3	at	2	1
+a	3	at	1	1
 a	2	2	Local	0	0
 n	1	statements	FunctionDeclaration
 n	7	1	FunctionDefinition
@@ -25,14 +25,14 @@ a	11	1	4008000000000000
 a	11	2	Integer
 a	8	capture	CapturesNothing
 a	8	form	Ordinary
-a	8	at	5	1
+a	8	at	4	1
 a	7	2	Local	0	1
 n	1	statements	Expression
 n	12	1	Call
 n	13	1	Name
 a	14	1	print_line
 a	14	2	Global	19
-a	14	3	8	1
+a	14	3	7	1
 n	13	2	Single
 n	15	1	Template
 a	16	1	
@@ -41,17 +41,17 @@ n	16	2	Call
 n	17	1	Name
 a	18	1	index
 a	18	2	Local	0	0
-a	18	3	8	15
+a	18	3	7	15
 n	17	2	Single
 n	19	1	Call
 n	20	1	Name
 a	21	1	source
 a	21	2	Local	0	1
-a	21	3	8	21
-a	20	3	8	27
-a	17	3	8	20
-a	16	3	8	13
-a	13	3	8	11
+a	21	3	7	21
+a	20	3	7	27
+a	17	3	7	20
+a	16	3	7	13
+a	13	3	7	11
 n	1	scoping	Scoped
 a	22	1	index
 a	22	1	source

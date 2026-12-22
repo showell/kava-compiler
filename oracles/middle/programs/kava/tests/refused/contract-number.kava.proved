@@ -2,8 +2,8 @@ kava-proved 1
 traps	0
 declared-fields	0
 bindings	1
-binding	0	2	16	number
+binding	0	1	16	number
 expressions	1
-expression	0	5	20	Call	number
+expression	0	4	20	Call	number
 signatures	1
-signature	0	2	1	"scale"	Proved(number)	[("x", Proved(number))]
+signature	0	1	1	"scale"	Proved(number)	[("x", Proved(number))]

@@ -1,4 +1,3 @@
-// refused: `push2` lends its parameter `xs` for change: write `inout items` (line 6, column 7)
 function push2(      xs) {
   xs.push(2);
 }

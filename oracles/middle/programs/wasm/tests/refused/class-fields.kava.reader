@@ -1,21 +1,21 @@
 kava-reader 1
 file	"class-fields.kava"
 strip_edits	2
-strip_edits	0	{start=248, end=253, text=""}
-strip_edits	1	{start=274, end=279, text=""}
+strip_edits	0	{start=100, end=105, text=""}
+strip_edits	1	{start=126, end=131, text=""}
 checked_edits	3
-checked_edits	0	{start=248, end=253, text=""}
-checked_edits	1	{start=274, end=279, text=""}
-checked_edits	2	{start=282, end=282, text=" if (!($kava_is_i32(x))) $kava_fail(\"kava: type x: i32 failed (class-fields.kava, line 5)\");"}
+checked_edits	0	{start=100, end=105, text=""}
+checked_edits	1	{start=126, end=131, text=""}
+checked_edits	2	{start=134, end=134, text=" if (!($kava_is_i32(x))) $kava_fail(\"kava: type x: i32 failed (class-fields.kava, line 4)\");"}
 body_wraps	0
 uses	7
-uses	0	{name="P", index=1, line=3, column=7, role=Bound, code=Ordinary}
-uses	1	{name="x", index=11, line=5, column=15, role=Bound, code=Ordinary}
-uses	2	{name="x", index=18, line=6, column=10, role=FieldWritten, code=Ordinary}
-uses	3	{name="x", index=20, line=6, column=14, role=Read, code=Ordinary}
-uses	4	{name="print_line", index=24, line=9, column=1, role=Read, code=Ordinary}
-uses	5	{name="P", index=28, line=9, column=19, role=Read, code=Ordinary}
-uses	6	{name="x", index=33, line=9, column=24, role=Field, code=Ordinary}
+uses	0	{name="P", index=1, line=2, column=7, role=Bound, code=Ordinary}
+uses	1	{name="x", index=11, line=4, column=15, role=Bound, code=Ordinary}
+uses	2	{name="x", index=18, line=5, column=10, role=FieldWritten, code=Ordinary}
+uses	3	{name="x", index=20, line=5, column=14, role=Read, code=Ordinary}
+uses	4	{name="print_line", index=24, line=8, column=1, role=Read, code=Ordinary}
+uses	5	{name="P", index=28, line=8, column=19, role=Read, code=Ordinary}
+uses	6	{name="x", index=33, line=8, column=24, role=Field, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -45,6 +45,6 @@ typed_parameters	0	{index=11, shape=i32}
 typed_fields	1
 typed_fields	0	{class_name="P", index=3, shape=i32, initializer={first=7, past=8}}
 tree_cuts	2
-tree_cuts	0	{start=247, end=248, text=""}
-tree_cuts	1	{start=254, end=258, text=""}
+tree_cuts	0	{start=99, end=100, text=""}
+tree_cuts	1	{start=106, end=110, text=""}
 expects	0

@@ -1,4 +1,3 @@
-// refused: a `cost` claim on a method isn't enforced yet, so a program can't use it (line 5, column 18)
 // A claim on a method isn't enforced yet: its call isn't found by a
 // name, so no claim of a method is measured. Refused by name.
 class Bag {

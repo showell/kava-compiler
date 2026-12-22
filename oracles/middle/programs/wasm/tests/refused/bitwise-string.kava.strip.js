@@ -1,4 +1,3 @@
-// refused: not compiled yet: a bitwise operator of a value that is not an integer (line 6, column 17)
 // A bitwise operator is compiled of numbers alone: a string's ToInt32 would
 // read it as a number as the program runs. js-x86's front end refuses it
 // first, and Lower.roc's `numbers` would refuse it too.

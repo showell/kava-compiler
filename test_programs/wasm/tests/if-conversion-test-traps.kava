@@ -1,4 +1,3 @@
-// trap: kava: item read outside the array: `[]`
 // A conditional whose test traps: the item read's trap, at the test,
 // before either arm runs (If_conversion converts the arms, never the test).
 const xs: i64[] = [1, 2];

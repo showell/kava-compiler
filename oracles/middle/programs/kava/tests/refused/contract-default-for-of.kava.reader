@@ -1,25 +1,25 @@
 kava-reader 1
 file	"contract-default-for-of.kava"
 strip_edits	3
-strip_edits	0	{start=257, end=262, text=""}
-strip_edits	1	{start=263, end=268, text=""}
-strip_edits	2	{start=268, end=284, text=""}
+strip_edits	0	{start=12, end=17, text=""}
+strip_edits	1	{start=18, end=23, text=""}
+strip_edits	2	{start=23, end=39, text=""}
 checked_edits	5
-checked_edits	0	{start=257, end=262, text=""}
-checked_edits	1	{start=263, end=268, text=""}
-checked_edits	2	{start=268, end=284, text=""}
-checked_edits	3	{start=289, end=295, text="{ const result ="}
-checked_edits	4	{start=302, end=302, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (contract-default-for-of.kava, line 2)\"); return result; }"}
+checked_edits	0	{start=12, end=17, text=""}
+checked_edits	1	{start=18, end=23, text=""}
+checked_edits	2	{start=23, end=39, text=""}
+checked_edits	3	{start=44, end=50, text="{ const result ="}
+checked_edits	4	{start=57, end=57, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (contract-default-for-of.kava, line 1)\"); return result; }"}
 body_wraps	0
 uses	8
-uses	0	{name="q", index=1, line=2, column=10, role=Bound, code=Ordinary}
-uses	1	{name="x", index=3, line=2, column=12, role=Bound, code=Ordinary}
-uses	2	{name="x", index=12, line=2, column=39, role=Read, code=Clausal}
-uses	3	{name="x", index=15, line=3, column=10, role=Read, code=Ordinary}
-uses	4	{name="a", index=24, line=5, column=13, role=Bound, code=Ordinary}
-uses	5	{name="q", index=26, line=5, column=17, role=Read, code=Ordinary}
-uses	6	{name="print_line", index=39, line=6, column=3, role=Read, code=Ordinary}
-uses	7	{name="a", index=42, line=6, column=17, role=Read, code=Ordinary}
+uses	0	{name="q", index=1, line=1, column=10, role=Bound, code=Ordinary}
+uses	1	{name="x", index=3, line=1, column=12, role=Bound, code=Ordinary}
+uses	2	{name="x", index=12, line=1, column=39, role=Read, code=Clausal}
+uses	3	{name="x", index=15, line=2, column=10, role=Read, code=Ordinary}
+uses	4	{name="a", index=24, line=4, column=13, role=Bound, code=Ordinary}
+uses	5	{name="q", index=26, line=4, column=17, role=Read, code=Ordinary}
+uses	6	{name="print_line", index=39, line=5, column=3, role=Read, code=Ordinary}
+uses	7	{name="a", index=42, line=5, column=17, role=Read, code=Ordinary}
 constants	1
 constants	0	24
 ghost_names	0
@@ -29,7 +29,7 @@ loops	0	{first=20, past=47}
 bodies	1
 bodies	0	{first=14, past=19}
 loop_bodies	1
-loop_bodies	0	{line=5, first=38, past=47}
+loop_bodies	0	{line=4, first=38, past=47}
 sites	0
 cost_claims	0
 loop_claims	0
@@ -39,7 +39,7 @@ functions	0	{name="q", first=14, past=19}
 bodies_typed	1
 bodies_typed	0	{first=14, past=19, typed=true}
 edge_guards	1
-edge_guards	0	{name="q", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type x: i64", line=2}]}
+edge_guards	0	{name="q", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type x: i64", line=1}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

@@ -1,60 +1,60 @@
 kava-reader 1
 file	"span-below-zero.kava"
 strip_edits	9
-strip_edits	0	{start=212, end=219, text=""}
-strip_edits	1	{start=224, end=229, text=""}
-strip_edits	2	{start=235, end=240, text=""}
-strip_edits	3	{start=244, end=249, text=""}
-strip_edits	4	{start=250, end=255, text=""}
-strip_edits	5	{start=266, end=271, text=""}
-strip_edits	6	{start=288, end=293, text=""}
-strip_edits	7	{start=326, end=331, text=""}
-strip_edits	8	{start=412, end=419, text=""}
+strip_edits	0	{start=163, end=170, text=""}
+strip_edits	1	{start=175, end=180, text=""}
+strip_edits	2	{start=186, end=191, text=""}
+strip_edits	3	{start=195, end=200, text=""}
+strip_edits	4	{start=201, end=206, text=""}
+strip_edits	5	{start=217, end=222, text=""}
+strip_edits	6	{start=239, end=244, text=""}
+strip_edits	7	{start=277, end=282, text=""}
+strip_edits	8	{start=363, end=370, text=""}
 checked_edits	14
-checked_edits	0	{start=212, end=219, text=""}
-checked_edits	1	{start=224, end=229, text=""}
-checked_edits	2	{start=235, end=240, text=""}
-checked_edits	3	{start=244, end=249, text=""}
-checked_edits	4	{start=250, end=255, text=""}
-checked_edits	5	{start=266, end=271, text=""}
-checked_edits	6	{start=276, end=276, text=" if (!($kava_is_i32(sum))) $kava_fail(\"kava: type sum: i32 failed (span-below-zero.kava, line 5)\");"}
-checked_edits	7	{start=288, end=293, text=""}
-checked_edits	8	{start=326, end=331, text=""}
-checked_edits	9	{start=346, end=346, text=" if (!($kava_is_i32(d))) $kava_fail(\"kava: type d: i32 failed (span-below-zero.kava, line 7)\");"}
-checked_edits	10	{start=390, end=396, text="{ const result ="}
-checked_edits	11	{start=401, end=401, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (span-below-zero.kava, line 4)\"); return result; }"}
-checked_edits	12	{start=412, end=419, text=""}
-checked_edits	13	{start=441, end=441, text=" if (!((Array.isArray(px) && px.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail(\"kava: type px: i32[] failed (span-below-zero.kava, line 13)\");"}
+checked_edits	0	{start=163, end=170, text=""}
+checked_edits	1	{start=175, end=180, text=""}
+checked_edits	2	{start=186, end=191, text=""}
+checked_edits	3	{start=195, end=200, text=""}
+checked_edits	4	{start=201, end=206, text=""}
+checked_edits	5	{start=217, end=222, text=""}
+checked_edits	6	{start=227, end=227, text=" if (!($kava_is_i32(sum))) $kava_fail(\"kava: type sum: i32 failed (span-below-zero.kava, line 4)\");"}
+checked_edits	7	{start=239, end=244, text=""}
+checked_edits	8	{start=277, end=282, text=""}
+checked_edits	9	{start=297, end=297, text=" if (!($kava_is_i32(d))) $kava_fail(\"kava: type d: i32 failed (span-below-zero.kava, line 6)\");"}
+checked_edits	10	{start=341, end=347, text="{ const result ="}
+checked_edits	11	{start=352, end=352, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (span-below-zero.kava, line 3)\"); return result; }"}
+checked_edits	12	{start=363, end=370, text=""}
+checked_edits	13	{start=392, end=392, text=" if (!((Array.isArray(px) && px.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail(\"kava: type px: i32[] failed (span-below-zero.kava, line 12)\");"}
 body_wraps	0
 uses	28
-uses	0	{name="span_sum", index=1, line=4, column=10, role=Bound, code=Ordinary}
-uses	1	{name="px", index=3, line=4, column=19, role=Bound, code=Ordinary}
-uses	2	{name="row", index=9, line=4, column=30, role=Bound, code=Ordinary}
-uses	3	{name="from", index=13, line=4, column=40, role=Bound, code=Ordinary}
-uses	4	{name="to", index=17, line=4, column=51, role=Bound, code=Ordinary}
-uses	5	{name="sum", index=25, line=5, column=6, role=Bound, code=Ordinary}
-uses	6	{name="x", index=34, line=6, column=11, role=Bound, code=Ordinary}
-uses	7	{name="from", index=38, line=6, column=20, role=Read, code=Ordinary}
-uses	8	{name="x", index=40, line=6, column=26, role=Read, code=Ordinary}
-uses	9	{name="to", index=42, line=6, column=30, role=Read, code=Ordinary}
-uses	10	{name="x", index=45, line=6, column=36, role=Updated, code=Ordinary}
-uses	11	{name="d", index=49, line=7, column=9, role=Bound, code=Ordinary}
-uses	12	{name="px", index=53, line=7, column=18, role=Read, code=Ordinary}
-uses	13	{name="row", index=55, line=7, column=21, role=Read, code=Ordinary}
-uses	14	{name="x", index=57, line=7, column=27, role=Read, code=Ordinary}
-uses	15	{name="print_line", index=60, line=8, column=3, role=Read, code=Ordinary}
-uses	16	{name="d", index=63, line=8, column=17, role=Read, code=Ordinary}
-uses	17	{name="sum", index=67, line=9, column=3, role=Assigned, code=Ordinary}
-uses	18	{name="sum", index=69, line=9, column=9, role=Read, code=Ordinary}
-uses	19	{name="d", index=71, line=9, column=15, role=Read, code=Ordinary}
-uses	20	{name="sum", index=75, line=11, column=9, role=Read, code=Ordinary}
-uses	21	{name="px", index=79, line=13, column=7, role=Bound, code=Ordinary}
-uses	22	{name="print_line", index=99, line=14, column=1, role=Read, code=Ordinary}
-uses	23	{name="span_sum", index=102, line=14, column=15, role=Read, code=Ordinary}
-uses	24	{name="px", index=104, line=14, column=24, role=Read, code=Ordinary}
-uses	25	{name="print_line", index=115, line=15, column=1, role=Read, code=Ordinary}
-uses	26	{name="span_sum", index=118, line=15, column=15, role=Read, code=Ordinary}
-uses	27	{name="px", index=120, line=15, column=24, role=Read, code=Ordinary}
+uses	0	{name="span_sum", index=1, line=3, column=10, role=Bound, code=Ordinary}
+uses	1	{name="px", index=3, line=3, column=19, role=Bound, code=Ordinary}
+uses	2	{name="row", index=9, line=3, column=30, role=Bound, code=Ordinary}
+uses	3	{name="from", index=13, line=3, column=40, role=Bound, code=Ordinary}
+uses	4	{name="to", index=17, line=3, column=51, role=Bound, code=Ordinary}
+uses	5	{name="sum", index=25, line=4, column=6, role=Bound, code=Ordinary}
+uses	6	{name="x", index=34, line=5, column=11, role=Bound, code=Ordinary}
+uses	7	{name="from", index=38, line=5, column=20, role=Read, code=Ordinary}
+uses	8	{name="x", index=40, line=5, column=26, role=Read, code=Ordinary}
+uses	9	{name="to", index=42, line=5, column=30, role=Read, code=Ordinary}
+uses	10	{name="x", index=45, line=5, column=36, role=Updated, code=Ordinary}
+uses	11	{name="d", index=49, line=6, column=9, role=Bound, code=Ordinary}
+uses	12	{name="px", index=53, line=6, column=18, role=Read, code=Ordinary}
+uses	13	{name="row", index=55, line=6, column=21, role=Read, code=Ordinary}
+uses	14	{name="x", index=57, line=6, column=27, role=Read, code=Ordinary}
+uses	15	{name="print_line", index=60, line=7, column=3, role=Read, code=Ordinary}
+uses	16	{name="d", index=63, line=7, column=17, role=Read, code=Ordinary}
+uses	17	{name="sum", index=67, line=8, column=3, role=Assigned, code=Ordinary}
+uses	18	{name="sum", index=69, line=8, column=9, role=Read, code=Ordinary}
+uses	19	{name="d", index=71, line=8, column=15, role=Read, code=Ordinary}
+uses	20	{name="sum", index=75, line=10, column=9, role=Read, code=Ordinary}
+uses	21	{name="px", index=79, line=12, column=7, role=Bound, code=Ordinary}
+uses	22	{name="print_line", index=99, line=13, column=1, role=Read, code=Ordinary}
+uses	23	{name="span_sum", index=102, line=13, column=15, role=Read, code=Ordinary}
+uses	24	{name="px", index=104, line=13, column=24, role=Read, code=Ordinary}
+uses	25	{name="print_line", index=115, line=14, column=1, role=Read, code=Ordinary}
+uses	26	{name="span_sum", index=118, line=14, column=15, role=Read, code=Ordinary}
+uses	27	{name="px", index=120, line=14, column=24, role=Read, code=Ordinary}
 constants	2
 constants	0	49
 constants	1	79
@@ -65,7 +65,7 @@ loops	0	{first=31, past=74}
 bodies	1
 bodies	0	{first=24, past=77}
 loop_bodies	1
-loop_bodies	0	{line=6, first=47, past=74}
+loop_bodies	0	{line=5, first=47, past=74}
 sites	1
 sites	0	{index=69, kind=GrownBy("sum")}
 cost_claims	0
@@ -76,7 +76,7 @@ functions	0	{name="span_sum", first=24, past=77}
 bodies_typed	1
 bodies_typed	0	{first=24, past=77, typed=true}
 edge_guards	1
-edge_guards	0	{name="span_sum", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i32($kava_item_1)))", what="type px: i32[]", line=4}, {position=1, test="$kava_is_i64($kava_a[1])", what="type row: i64", line=4}, {position=2, test="$kava_is_i64($kava_a[2])", what="type from: i64", line=4}, {position=3, test="$kava_is_i64($kava_a[3])", what="type to: i64", line=4}]}
+edge_guards	0	{name="span_sum", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i32($kava_item_1)))", what="type px: i32[]", line=3}, {position=1, test="$kava_is_i64($kava_a[1])", what="type row: i64", line=3}, {position=2, test="$kava_is_i64($kava_a[2])", what="type from: i64", line=3}, {position=3, test="$kava_is_i64($kava_a[3])", what="type to: i64", line=3}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

@@ -1,15 +1,15 @@
 kava-reader 1
 file	"type-literal-range.kava"
 strip_edits	1
-strip_edits	0	{start=124, end=129, text=""}
+strip_edits	0	{start=5, end=10, text=""}
 checked_edits	2
-checked_edits	0	{start=124, end=129, text=""}
-checked_edits	1	{start=143, end=143, text=" if (!($kava_is_i32(n))) $kava_fail(\"kava: type n: i32 failed (type-literal-range.kava, line 2)\");"}
+checked_edits	0	{start=5, end=10, text=""}
+checked_edits	1	{start=24, end=24, text=" if (!($kava_is_i32(n))) $kava_fail(\"kava: type n: i32 failed (type-literal-range.kava, line 1)\");"}
 body_wraps	0
 uses	3
-uses	0	{name="n", index=1, line=2, column=5, role=Bound, code=Ordinary}
-uses	1	{name="print_line", index=7, line=3, column=1, role=Read, code=Ordinary}
-uses	2	{name="n", index=10, line=3, column=15, role=Read, code=Ordinary}
+uses	0	{name="n", index=1, line=1, column=5, role=Bound, code=Ordinary}
+uses	1	{name="print_line", index=7, line=2, column=1, role=Read, code=Ordinary}
+uses	2	{name="n", index=10, line=2, column=15, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0

@@ -1,2 +1,2 @@
-js: unsupported: an operator on a string and a number (a coercion) (line 2)
+js: unsupported: an operator on a string and a number (a coercion) (line 1)
 [exit 1]

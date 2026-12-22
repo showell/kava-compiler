@@ -1,2 +1,2 @@
 kava-proved 1
-refused	claims	17	18	`invariant` isn't enforced yet, so a program can't use it
+refused	claims	16	18	`invariant` isn't enforced yet, so a program can't use it

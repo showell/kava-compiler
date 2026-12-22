@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	2	5	type: `Nope` names no class of this program: declare `class Nope`, or name a class it declares
+refused	typing	1	5	type: `Nope` names no class of this program: declare `class Nope`, or name a class it declares

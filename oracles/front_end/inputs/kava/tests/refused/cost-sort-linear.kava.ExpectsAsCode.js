@@ -1,4 +1,3 @@
-// refused: cost: `out.sort` at line 5 costs linearithmic(out.length), so `ranked` can be linearithmic, not the declared linear(xs.length): claim `cost linearithmic(xs.length)`, or take `out.sort` out (line 5, column 7)
 // A sort under a linear claim: the static check prices it n log n.
 function ranked(xs       )                             {
   const out        = [...xs];

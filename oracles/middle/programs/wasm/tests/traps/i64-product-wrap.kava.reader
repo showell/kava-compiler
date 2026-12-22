@@ -1,30 +1,30 @@
 kava-reader 1
 file	"i64-product-wrap.kava"
 strip_edits	4
-strip_edits	0	{start=263, end=268, text=""}
-strip_edits	1	{start=271, end=276, text=""}
-strip_edits	2	{start=279, end=284, text=""}
-strip_edits	3	{start=285, end=290, text=""}
+strip_edits	0	{start=230, end=235, text=""}
+strip_edits	1	{start=238, end=243, text=""}
+strip_edits	2	{start=246, end=251, text=""}
+strip_edits	3	{start=252, end=257, text=""}
 checked_edits	6
-checked_edits	0	{start=263, end=268, text=""}
-checked_edits	1	{start=271, end=276, text=""}
-checked_edits	2	{start=279, end=284, text=""}
-checked_edits	3	{start=285, end=290, text=""}
-checked_edits	4	{start=293, end=299, text="{ const result ="}
-checked_edits	5	{start=310, end=310, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (i64-product-wrap.kava, line 5)\"); return result; }"}
+checked_edits	0	{start=230, end=235, text=""}
+checked_edits	1	{start=238, end=243, text=""}
+checked_edits	2	{start=246, end=251, text=""}
+checked_edits	3	{start=252, end=257, text=""}
+checked_edits	4	{start=260, end=266, text="{ const result ="}
+checked_edits	5	{start=277, end=277, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (i64-product-wrap.kava, line 4)\"); return result; }"}
 body_wraps	0
 uses	11
-uses	0	{name="f", index=1, line=5, column=10, role=Bound, code=Ordinary}
-uses	1	{name="s", index=3, line=5, column=12, role=Bound, code=Ordinary}
-uses	2	{name="d", index=7, line=5, column=20, role=Bound, code=Ordinary}
-uses	3	{name="k", index=11, line=5, column=28, role=Bound, code=Ordinary}
-uses	4	{name="s", index=19, line=5, column=50, role=Read, code=Ordinary}
-uses	5	{name="d", index=21, line=5, column=54, role=Read, code=Ordinary}
-uses	6	{name="k", index=23, line=5, column=58, role=Read, code=Ordinary}
-uses	7	{name="print_line", index=26, line=6, column=1, role=Read, code=Ordinary}
-uses	8	{name="f", index=29, line=6, column=15, role=Read, code=Ordinary}
-uses	9	{name="print_line", index=40, line=7, column=1, role=Read, code=Ordinary}
-uses	10	{name="f", index=43, line=7, column=15, role=Read, code=Ordinary}
+uses	0	{name="f", index=1, line=4, column=10, role=Bound, code=Ordinary}
+uses	1	{name="s", index=3, line=4, column=12, role=Bound, code=Ordinary}
+uses	2	{name="d", index=7, line=4, column=20, role=Bound, code=Ordinary}
+uses	3	{name="k", index=11, line=4, column=28, role=Bound, code=Ordinary}
+uses	4	{name="s", index=19, line=4, column=50, role=Read, code=Ordinary}
+uses	5	{name="d", index=21, line=4, column=54, role=Read, code=Ordinary}
+uses	6	{name="k", index=23, line=4, column=58, role=Read, code=Ordinary}
+uses	7	{name="print_line", index=26, line=5, column=1, role=Read, code=Ordinary}
+uses	8	{name="f", index=29, line=5, column=15, role=Read, code=Ordinary}
+uses	9	{name="print_line", index=40, line=6, column=1, role=Read, code=Ordinary}
+uses	10	{name="f", index=43, line=6, column=15, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -41,7 +41,7 @@ functions	0	{name="f", first=18, past=25}
 bodies_typed	1
 bodies_typed	0	{first=18, past=25, typed=true}
 edge_guards	1
-edge_guards	0	{name="f", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type s: i64", line=5}, {position=1, test="$kava_is_i64($kava_a[1])", what="type d: i64", line=5}, {position=2, test="$kava_is_i64($kava_a[2])", what="type k: i64", line=5}]}
+edge_guards	0	{name="f", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type s: i64", line=4}, {position=1, test="$kava_is_i64($kava_a[1])", what="type d: i64", line=4}, {position=2, test="$kava_is_i64($kava_a[2])", what="type k: i64", line=4}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

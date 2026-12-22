@@ -1,4 +1,3 @@
-// refused: not compiled yet: a function value (closures come later) (line 24, column 3)
 // Classes: instances of a known shape, a constructor setting fields from its parameters and literals, methods called directly, `this` read and
 // written, a method's boolean and number results, instances through
 // functions and in variables, and more fields than an object's first

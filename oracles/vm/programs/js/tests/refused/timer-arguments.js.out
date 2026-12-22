@@ -1,2 +1,2 @@
-js: unsupported: setTimeout's arguments after the delay (line 2)
+js: unsupported: setTimeout's arguments after the delay (line 1)
 [exit 1]

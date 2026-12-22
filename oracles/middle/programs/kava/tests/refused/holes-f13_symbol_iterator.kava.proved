@@ -1,2 +1,2 @@
 kava-proved 1
-refused	tree	5	5	the program without its additions is not in the JavaScript subset: unsupported: computed property names
+refused	tree	4	5	the program without its additions is not in the JavaScript subset: unsupported: computed property names

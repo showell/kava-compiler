@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	6	12	type: `xs` is boolean[], and it meets `[...]` at `||` with no type in common, so untyped code could change it: give the place the value goes to the type `boolean[]`, so `[...]` takes it: `const <its name>: boolean[] = ...`
+refused	typing	5	12	type: `xs` is boolean[], and it meets `[...]` at `||` with no type in common, so untyped code could change it: give the place the value goes to the type `boolean[]`, so `[...]` takes it: `const <its name>: boolean[] = ...`

@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	5	26	arity: `a string's to_string` takes no arguments, and is given 1: a string is its own text, so drop the argument; a number's text in a radix, `n.to_string(16)`, is read in typed code, where `n`'s type says it is a number
+refused	typing	4	26	arity: `a string's to_string` takes no arguments, and is given 1: a string is its own text, so drop the argument; a number's text in a radix, `n.to_string(16)`, is read in typed code, where `n`'s type says it is a number

@@ -1,4 +1,3 @@
-// refused: cost: the loop at line 5 walks `zs.length`, and `zs` holds `ys` (line 3), which the claim's size `xs.length` doesn't name, so nothing bounds it by n: claim `cost linear(xs.length + ys.length)` (line 5, column 3)
 function f(xs, ys) {
   const zs = xs.length > 0 ? ys : xs;
   let s = 0;

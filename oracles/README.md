@@ -22,6 +22,14 @@ one copy."). scripts/one_copy.shale holds that. A new program goes in its
 own folder of `test_programs/` (`front-end-extra`, `found-extra`,
 `vm-extra`, `wasm/tests`), its outputs in each layer that holds it.
 
+**A program states nothing about its own outcome** (Steve 12-22): its
+verdict, a refusal, a stop, a trap or a run, is its frozen outputs at the
+same key under each layer's `programs/` folder. Two listings hold the
+verdicts no layer prints: `middle/held_refusals.txt`, each refusal of a
+rule the port hasn't written yet (cost, contracts), typed by hand and
+dropped when the port refuses the program itself; and `wasm/refused.txt`,
+what wasm makes of each program of `wasm/tests/refused/`.
+
 ## Editing an oracle
 
 An oracle changes only by a deliberate edit, committed with its reason. The
@@ -113,9 +121,7 @@ by both backends' compares.
   A `.wasm-pages` beside a program holds its memory's pages after the run at
   or below it.
 - A program wasm refuses lives in `test_programs/wasm/tests/refused/` and
-  has no wasm output: its first line states kava's outcome (`// refused: not
-  compiled yet: <what> (line <n>, column <n>)`, or `// refused: kava:
-  <why>`), which checks/compare_wasm_programs.ml holds.
+  has no wasm output: its outcome is its line of `wasm/refused.txt`.
 - `wasm/MANIFEST`: each race and canvas module, with its keep set.
 - `wasm/runtime/oracle/runtime.txt` (`wasm-runtime 2`): the runtime block
   every module links in (scripts/wasm_runtime_compare.shale). Every block

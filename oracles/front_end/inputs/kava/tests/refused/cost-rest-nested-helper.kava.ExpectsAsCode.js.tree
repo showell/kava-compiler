@@ -18,26 +18,26 @@ n	10	1	Leaf
 n	11	1	ToName
 a	12	1	r
 a	12	2	Local	0	1
-a	12	3	5	14
+a	12	3	4	14
 n	8	2	NoDefault
 n	7	2	NoRest
 n	6	init	Initialized
 n	15	1	Name
 a	16	1	g
 a	16	2	Local	0	0
-a	16	3	5	20
-a	6	at	5	9
+a	16	3	4	20
+a	6	at	4	9
 n	3	statements	Return
 n	17	1	Member
 n	18	1	Name
 a	19	1	g
 a	19	2	Local	0	0
-a	19	3	6	10
+a	19	3	5	10
 a	18	2	length
-a	18	3	6	11
+a	18	3	5	11
 a	3	capture	CapturesNothing
 a	3	form	Ordinary
-a	3	at	4	1
+a	3	at	3	1
 a	2	2	Local	0	0
 n	1	statements	FunctionDeclaration
 n	20	1	FunctionDefinition
@@ -52,31 +52,31 @@ n	24	2	Call
 n	25	1	Name
 a	26	1	h
 a	26	2	Local	1	0
-a	26	3	10	10
+a	26	3	9	10
 n	25	2	Single
 n	27	1	Name
 a	28	1	words
 a	28	2	Local	0	0
-a	28	3	10	12
-a	25	3	10	11
+a	28	3	9	12
+a	25	3	9	11
 n	24	3	Member
 n	29	1	Name
 a	30	1	words
 a	30	2	Local	0	0
-a	30	3	10	21
+a	30	3	9	21
 a	29	2	length
-a	29	3	10	26
-a	24	4	10	19
+a	29	3	9	26
+a	24	4	9	19
 a	21	capture	CapturesNothing
 a	21	form	Ordinary
-a	21	at	9	1
+a	21	at	8	1
 a	20	2	Local	0	1
 n	1	statements	Expression
 n	31	1	Call
 n	32	1	Name
 a	33	1	print_line
 a	33	2	Global	19
-a	33	3	16	1
+a	33	3	15	1
 n	32	2	Single
 n	34	1	Template
 a	35	1	
@@ -85,7 +85,7 @@ n	35	2	Call
 n	36	1	Name
 a	37	1	main
 a	37	2	Local	0	1
-a	37	3	16	15
+a	37	3	15	15
 n	36	2	Single
 n	38	1	ArrayLit
 n	39	1	Single
@@ -94,10 +94,10 @@ a	41	1	ab
 n	39	1	Single
 n	42	1	Text
 a	43	1	c
-a	39	2	16	20
-a	36	3	16	19
-a	35	3	16	13
-a	32	3	16	11
+a	39	2	15	20
+a	36	3	15	19
+a	35	3	15	13
+a	32	3	15	11
 n	1	scoping	Scoped
 a	44	1	h
 a	44	1	main

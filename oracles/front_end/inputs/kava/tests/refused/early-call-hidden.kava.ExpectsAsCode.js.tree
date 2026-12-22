@@ -13,18 +13,18 @@ n	8	pattern	Leaf
 n	9	1	ToName
 a	10	1	K
 a	10	2	Local	0	0
-a	10	3	5	11
+a	10	3	4	11
 n	8	init	Initialized
 n	11	1	Number
 a	12	1	3ff0000000000000
 a	12	2	Integer
-a	8	at	5	11
+a	8	at	4	11
 n	6	statements	Expression
 n	13	1	Call
 n	14	1	Name
 a	15	1	print_line
 a	15	2	Global	19
-a	15	3	6	5
+a	15	3	5	5
 n	14	2	Single
 n	16	1	Template
 a	17	1	
@@ -32,9 +32,9 @@ a	17	1
 n	17	2	Name
 a	18	1	K
 a	18	2	Local	0	0
-a	18	3	6	19
-a	17	3	6	17
-a	14	3	6	15
+a	18	3	5	19
+a	17	3	5	17
+a	14	3	5	15
 n	6	scoping	Scoped
 a	19	1	K
 a	6	capture	CapturesNothing
@@ -42,17 +42,17 @@ n	3	statements	Return
 n	20	1	Name
 a	21	1	K
 a	21	2	Local	1	1
-a	21	3	8	10
+a	21	3	7	10
 a	3	capture	CapturesNothing
 a	3	form	Ordinary
-a	3	at	3	1
+a	3	at	2	1
 a	2	2	Local	0	0
 n	1	statements	Expression
 n	22	1	Call
 n	23	1	Name
 a	24	1	print_line
 a	24	2	Global	19
-a	24	3	11	1
+a	24	3	10	1
 n	23	2	Single
 n	25	1	Template
 a	26	1	
@@ -61,10 +61,10 @@ n	26	2	Call
 n	27	1	Name
 a	28	1	f
 a	28	2	Local	0	0
-a	28	3	11	15
-a	27	3	11	16
-a	26	3	11	13
-a	23	3	11	11
+a	28	3	10	15
+a	27	3	10	16
+a	26	3	10	13
+a	23	3	10	11
 n	1	statements	Declare
 a	29	1	Const
 n	29	2	Declarator
@@ -72,12 +72,12 @@ n	30	pattern	Leaf
 n	31	1	ToName
 a	32	1	K
 a	32	2	Local	0	1
-a	32	3	12	7
+a	32	3	11	7
 n	30	init	Initialized
 n	33	1	Number
 a	34	1	4014000000000000
 a	34	2	Integer
-a	30	at	12	7
+a	30	at	11	7
 n	1	scoping	Scoped
 a	35	1	f
 a	35	1	K

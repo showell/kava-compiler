@@ -12,33 +12,33 @@ a	6	1	Add
 n	6	2	Name
 a	7	1	n
 a	7	2	Local	0	0
-a	7	3	2	38
+a	7	3	1	38
 n	6	3	Name
 a	8	1	n
 a	8	2	Local	0	0
-a	8	3	2	42
-a	6	4	2	40
+a	8	3	1	42
+a	6	4	1	40
 a	3	capture	CapturesNothing
 a	3	form	Ordinary
-a	3	at	2	1
+a	3	at	1	1
 a	2	2	Local	0	0
 n	1	statements	Expression
 n	9	1	Call
 n	10	1	Name
 a	11	1	twice
 a	11	2	Local	0	0
-a	11	3	3	8
+a	11	3	2	8
 n	10	2	Single
 n	12	1	Number
 a	13	1	4000000000000000
 a	13	2	Integer
-a	10	3	3	13
+a	10	3	2	13
 n	1	statements	Expression
 n	14	1	Call
 n	15	1	Name
 a	16	1	print_line
 a	16	2	Global	19
-a	16	3	4	1
+a	16	3	3	1
 n	15	2	Single
 n	17	1	Template
 a	18	1	
@@ -47,14 +47,14 @@ n	18	2	Call
 n	19	1	Name
 a	20	1	twice
 a	20	2	Local	0	0
-a	20	3	4	15
+a	20	3	3	15
 n	19	2	Single
 n	21	1	Number
 a	22	1	4000000000000000
 a	22	2	Integer
-a	19	3	4	20
-a	18	3	4	13
-a	15	3	4	11
+a	19	3	3	20
+a	18	3	3	13
+a	15	3	3	11
 n	1	scoping	Scoped
 a	23	1	twice
 a	1	capture	Captures

@@ -4,5 +4,5 @@ declared-fields	0
 bindings	0
 expressions	0
 signatures	2
-signature	0	3	3	""	Unknown	[("this", Unknown), ("x", Unknown)]
-signature	1	8	3	""	Unknown	[("this", Unknown), ("x", Unknown)]
+signature	0	2	3	""	Unknown	[("this", Unknown), ("x", Unknown)]
+signature	1	7	3	""	Unknown	[("this", Unknown), ("x", Unknown)]

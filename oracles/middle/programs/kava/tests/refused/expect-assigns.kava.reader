@@ -1,16 +1,16 @@
 kava-reader 1
 file	"expect-assigns.kava"
 strip_edits	1
-strip_edits	0	{start=82, end=87, text=""}
+strip_edits	0	{start=5, end=10, text=""}
 checked_edits	2
-checked_edits	0	{start=82, end=87, text=""}
-checked_edits	1	{start=92, end=92, text=" if (!($kava_is_i32(x))) $kava_fail(\"kava: type x: i32 failed (expect-assigns.kava, line 2)\");"}
+checked_edits	0	{start=5, end=10, text=""}
+checked_edits	1	{start=15, end=15, text=" if (!($kava_is_i32(x))) $kava_fail(\"kava: type x: i32 failed (expect-assigns.kava, line 1)\");"}
 body_wraps	0
 uses	4
-uses	0	{name="x", index=1, line=2, column=5, role=Bound, code=Ordinary}
-uses	1	{name="x", index=8, line=3, column=8, role=Assigned, code=Ordinary}
-uses	2	{name="print_line", index=12, line=4, column=1, role=Read, code=Ordinary}
-uses	3	{name="x", index=15, line=4, column=15, role=Read, code=Ordinary}
+uses	0	{name="x", index=1, line=1, column=5, role=Bound, code=Ordinary}
+uses	1	{name="x", index=8, line=2, column=8, role=Assigned, code=Ordinary}
+uses	2	{name="print_line", index=12, line=3, column=1, role=Read, code=Ordinary}
+uses	3	{name="x", index=15, line=3, column=15, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -37,4 +37,4 @@ typed_parameters	0
 typed_fields	0
 tree_cuts	0
 expects	1
-expects	0	{keyword=7, past=12, span={start=93, end=106, first={line=3, column=1}, past={line=3, column=14}}}
+expects	0	{keyword=7, past=12, span={start=16, end=29, first={line=2, column=1}, past={line=2, column=14}}}

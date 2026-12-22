@@ -7,7 +7,7 @@ n	3	pattern	Leaf
 n	4	1	ToName
 a	5	1	total
 a	5	2	Local	0	0
-a	5	3	3	7
+a	5	3	2	7
 n	3	init	Initialized
 n	6	1	Function
 n	7	1	FunctionDefinition
@@ -23,12 +23,12 @@ n	11	pattern	Leaf
 n	12	1	ToName
 a	13	1	s
 a	13	2	Local	0	1
-a	13	3	4	7
+a	13	3	3	7
 n	11	init	Initialized
 n	14	1	Number
 a	15	1	0000000000000000
 a	15	2	Integer
-a	11	at	4	7
+a	11	at	3	7
 n	8	statements	ForOf
 n	16	1	ForOfLoop
 a	17	binding	Const
@@ -36,41 +36,41 @@ n	17	pattern	Leaf
 n	18	1	ToName
 a	19	1	x
 a	19	2	Local	0	0
-a	19	3	5	14
+a	19	3	4	14
 a	17	names	x
 n	17	iterable	Name
 a	20	1	xs
 a	20	2	Local	0	0
-a	20	3	5	19
+a	20	3	4	19
 n	17	body	Expression
 n	21	1	Assign
 n	22	1	ToName
 a	23	1	s
 a	23	2	Local	1	1
-a	23	3	5	23
+a	23	3	4	23
 a	22	2	Combine	Add
 n	22	3	Name
 a	24	1	x
 a	24	2	Local	0	0
-a	24	3	5	28
-a	22	4	5	23
+a	24	3	4	28
+a	22	4	4	23
 a	17	capture	CapturesNothing
-a	17	at	5	14
+a	17	at	4	14
 n	8	statements	Return
 n	25	1	Name
 a	26	1	s
 a	26	2	Local	0	1
-a	26	3	6	10
+a	26	3	5	10
 a	8	capture	CapturesNothing
 a	8	form	Ordinary
-a	8	at	3	15
-a	3	at	3	7
+a	8	at	2	15
+a	3	at	2	7
 n	1	statements	Expression
 n	27	1	Call
 n	28	1	Name
 a	29	1	print_line
 a	29	2	Global	19
-a	29	3	13	1
+a	29	3	12	1
 n	28	2	Single
 n	30	1	Template
 a	31	1	
@@ -79,7 +79,7 @@ n	31	2	Call
 n	32	1	Name
 a	33	1	total
 a	33	2	Local	0	0
-a	33	3	13	15
+a	33	3	12	15
 n	32	2	Single
 n	34	1	ArrayLit
 n	35	1	Single
@@ -90,10 +90,10 @@ n	35	1	Single
 n	38	1	Number
 a	39	1	4000000000000000
 a	39	2	Integer
-a	35	2	13	21
-a	32	3	13	20
-a	31	3	13	13
-a	28	3	13	11
+a	35	2	12	21
+a	32	3	12	20
+a	31	3	12	13
+a	28	3	12	11
 n	1	scoping	Scoped
 a	40	1	total
 a	1	capture	Captures

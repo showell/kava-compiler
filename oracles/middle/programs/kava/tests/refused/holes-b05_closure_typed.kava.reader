@@ -1,32 +1,32 @@
 kava-reader 1
 file	"holes-b05_closure_typed.kava"
 strip_edits	4
-strip_edits	0	{start=129, end=134, text=""}
-strip_edits	1	{start=147, end=154, text=""}
-strip_edits	2	{start=177, end=182, text=""}
-strip_edits	3	{start=183, end=189, text=""}
+strip_edits	0	{start=12, end=17, text=""}
+strip_edits	1	{start=30, end=37, text=""}
+strip_edits	2	{start=60, end=65, text=""}
+strip_edits	3	{start=66, end=72, text=""}
 checked_edits	8
-checked_edits	0	{start=129, end=134, text=""}
-checked_edits	1	{start=147, end=154, text=""}
-checked_edits	2	{start=160, end=160, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type xs: i64[] failed (holes-b05_closure_typed.kava, line 3)\");"}
-checked_edits	3	{start=177, end=182, text=""}
-checked_edits	4	{start=183, end=189, text=""}
-checked_edits	5	{start=194, end=194, text=" if (!($kava_is_i64(k))) $kava_fail(\"kava: type k: i64 failed (holes-b05_closure_typed.kava, line 4)\");"}
-checked_edits	6	{start=229, end=235, text="{ const result ="}
-checked_edits	7	{start=246, end=246, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (holes-b05_closure_typed.kava, line 2)\"); return result; }"}
+checked_edits	0	{start=12, end=17, text=""}
+checked_edits	1	{start=30, end=37, text=""}
+checked_edits	2	{start=43, end=43, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type xs: i64[] failed (holes-b05_closure_typed.kava, line 2)\");"}
+checked_edits	3	{start=60, end=65, text=""}
+checked_edits	4	{start=66, end=72, text=""}
+checked_edits	5	{start=77, end=77, text=" if (!($kava_is_i64(k))) $kava_fail(\"kava: type k: i64 failed (holes-b05_closure_typed.kava, line 3)\");"}
+checked_edits	6	{start=112, end=118, text="{ const result ="}
+checked_edits	7	{start=129, end=129, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (holes-b05_closure_typed.kava, line 1)\"); return result; }"}
 body_wraps	0
 uses	11
-uses	0	{name="g", index=1, line=2, column=10, role=Bound, code=Ordinary}
-uses	1	{name="xs", index=8, line=3, column=9, role=Bound, code=Ordinary}
-uses	2	{name="put", index=18, line=4, column=9, role=Bound, code=Ordinary}
-uses	3	{name="k", index=21, line=4, column=16, role=Bound, code=Ordinary}
-uses	4	{name="xs", index=29, line=5, column=5, role=Read, code=Ordinary}
-uses	5	{name="k", index=31, line=5, column=8, role=Read, code=Ordinary}
-uses	6	{name="put", index=38, line=7, column=3, role=Read, code=Ordinary}
-uses	7	{name="xs", index=44, line=8, column=10, role=Read, code=Ordinary}
-uses	8	{name="length", index=46, line=8, column=13, role=Field, code=Ordinary}
-uses	9	{name="print_line", index=49, line=10, column=1, role=Read, code=Ordinary}
-uses	10	{name="g", index=52, line=10, column=15, role=Read, code=Ordinary}
+uses	0	{name="g", index=1, line=1, column=10, role=Bound, code=Ordinary}
+uses	1	{name="xs", index=8, line=2, column=9, role=Bound, code=Ordinary}
+uses	2	{name="put", index=18, line=3, column=9, role=Bound, code=Ordinary}
+uses	3	{name="k", index=21, line=3, column=16, role=Bound, code=Ordinary}
+uses	4	{name="xs", index=29, line=4, column=5, role=Read, code=Ordinary}
+uses	5	{name="k", index=31, line=4, column=8, role=Read, code=Ordinary}
+uses	6	{name="put", index=38, line=6, column=3, role=Read, code=Ordinary}
+uses	7	{name="xs", index=44, line=7, column=10, role=Read, code=Ordinary}
+uses	8	{name="length", index=46, line=7, column=13, role=Field, code=Ordinary}
+uses	9	{name="print_line", index=49, line=9, column=1, role=Read, code=Ordinary}
+uses	10	{name="g", index=52, line=9, column=15, role=Read, code=Ordinary}
 constants	2
 constants	0	8
 constants	1	18

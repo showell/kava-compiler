@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	2	5	type: `n` is i32, and it has no value: write `= <a value>`
+refused	typing	1	5	type: `n` is i32, and it has no value: write `= <a value>`

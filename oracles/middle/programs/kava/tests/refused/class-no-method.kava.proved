@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	9	1	type: `c.nope()`: class `C` has no method `nope`: declare it among its members
+refused	typing	8	1	type: `c.nope()`: class `C` has no method `nope`: declare it among its members

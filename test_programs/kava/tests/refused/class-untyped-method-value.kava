@@ -1,4 +1,3 @@
-// refused: type: `a.h` is a method of class `A`, whose `this` is typed: as a value it could be called with any other `this`: call it, `a.h(...)`, or hand on a function that does, `() => a.h()` (line 15, column 11)
 // A method of a typed class with no type of its own still has a typed
 // `this`: taken as a value and called as `o.g()`, its `this` is `o`, whose
 // `get` gives 2.5 where `x: i32` was proved.

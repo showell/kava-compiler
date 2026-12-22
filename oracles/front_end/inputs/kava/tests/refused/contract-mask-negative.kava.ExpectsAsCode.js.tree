@@ -10,10 +10,10 @@ n	3	statements	Return
 n	5	1	Name
 a	6	1	b
 a	6	2	Local	0	0
-a	6	3	3	10
+a	6	3	2	10
 a	3	capture	CapturesNothing
 a	3	form	Ordinary
-a	3	at	2	1
+a	3	at	1	1
 a	2	2	Local	0	0
 n	1	statements	FunctionDeclaration
 n	7	1	FunctionDefinition
@@ -26,32 +26,32 @@ n	10	1	Call
 n	11	1	Name
 a	12	1	byte
 a	12	2	Local	1	0
-a	12	3	6	10
+a	12	3	5	10
 n	11	2	Single
 n	13	1	Binary
 a	14	1	BitAnd
 n	14	2	Name
 a	15	1	d
 a	15	2	Local	0	0
-a	15	3	6	15
+a	15	3	5	15
 n	14	3	Unary
 a	16	1	Negate
 n	16	2	Number
 a	17	1	3ff0000000000000
 a	17	2	Integer
-a	16	3	6	19
-a	14	4	6	17
-a	11	3	6	14
+a	16	3	5	19
+a	14	4	5	17
+a	11	3	5	14
 a	8	capture	CapturesNothing
 a	8	form	Ordinary
-a	8	at	5	1
+a	8	at	4	1
 a	7	2	Local	0	1
 n	1	statements	Expression
 n	18	1	Call
 n	19	1	Name
 a	20	1	print_line
 a	20	2	Global	19
-a	20	3	8	1
+a	20	3	7	1
 n	19	2	Single
 n	21	1	Template
 a	22	1	
@@ -60,14 +60,14 @@ n	22	2	Call
 n	23	1	Name
 a	24	1	low
 a	24	2	Local	0	1
-a	24	3	8	15
+a	24	3	7	15
 n	23	2	Single
 n	25	1	Number
 a	26	1	401c000000000000
 a	26	2	Integer
-a	23	3	8	18
-a	22	3	8	13
-a	19	3	8	11
+a	23	3	7	18
+a	22	3	7	13
+a	19	3	7	11
 n	1	scoping	Scoped
 a	27	1	byte
 a	27	1	low

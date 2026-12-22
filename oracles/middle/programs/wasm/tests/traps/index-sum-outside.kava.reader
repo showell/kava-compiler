@@ -1,31 +1,31 @@
 kava-reader 1
 file	"index-sum-outside.kava"
 strip_edits	4
-strip_edits	0	{start=204, end=211, text=""}
-strip_edits	1	{start=238, end=243, text=""}
-strip_edits	2	{start=246, end=251, text=""}
-strip_edits	3	{start=252, end=257, text=""}
+strip_edits	0	{start=155, end=162, text=""}
+strip_edits	1	{start=189, end=194, text=""}
+strip_edits	2	{start=197, end=202, text=""}
+strip_edits	3	{start=203, end=208, text=""}
 checked_edits	7
-checked_edits	0	{start=204, end=211, text=""}
-checked_edits	1	{start=224, end=224, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail(\"kava: type xs: i32[] failed (index-sum-outside.kava, line 4)\");"}
-checked_edits	2	{start=238, end=243, text=""}
-checked_edits	3	{start=246, end=251, text=""}
-checked_edits	4	{start=252, end=257, text=""}
-checked_edits	5	{start=260, end=266, text="{ const result ="}
-checked_edits	6	{start=277, end=277, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (index-sum-outside.kava, line 5)\"); return result; }"}
+checked_edits	0	{start=155, end=162, text=""}
+checked_edits	1	{start=175, end=175, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail(\"kava: type xs: i32[] failed (index-sum-outside.kava, line 3)\");"}
+checked_edits	2	{start=189, end=194, text=""}
+checked_edits	3	{start=197, end=202, text=""}
+checked_edits	4	{start=203, end=208, text=""}
+checked_edits	5	{start=211, end=217, text="{ const result ="}
+checked_edits	6	{start=228, end=228, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (index-sum-outside.kava, line 4)\"); return result; }"}
 body_wraps	0
 uses	11
-uses	0	{name="xs", index=1, line=4, column=7, role=Bound, code=Ordinary}
-uses	1	{name="at", index=16, line=5, column=10, role=Bound, code=Ordinary}
-uses	2	{name="a", index=18, line=5, column=13, role=Bound, code=Ordinary}
-uses	3	{name="b", index=22, line=5, column=21, role=Bound, code=Ordinary}
-uses	4	{name="xs", index=30, line=5, column=43, role=Read, code=Ordinary}
-uses	5	{name="a", index=32, line=5, column=46, role=Read, code=Ordinary}
-uses	6	{name="b", index=34, line=5, column=50, role=Read, code=Ordinary}
-uses	7	{name="print_line", index=38, line=6, column=1, role=Read, code=Ordinary}
-uses	8	{name="at", index=41, line=6, column=15, role=Read, code=Ordinary}
-uses	9	{name="print_line", index=50, line=7, column=1, role=Read, code=Ordinary}
-uses	10	{name="at", index=53, line=7, column=15, role=Read, code=Ordinary}
+uses	0	{name="xs", index=1, line=3, column=7, role=Bound, code=Ordinary}
+uses	1	{name="at", index=16, line=4, column=10, role=Bound, code=Ordinary}
+uses	2	{name="a", index=18, line=4, column=13, role=Bound, code=Ordinary}
+uses	3	{name="b", index=22, line=4, column=21, role=Bound, code=Ordinary}
+uses	4	{name="xs", index=30, line=4, column=43, role=Read, code=Ordinary}
+uses	5	{name="a", index=32, line=4, column=46, role=Read, code=Ordinary}
+uses	6	{name="b", index=34, line=4, column=50, role=Read, code=Ordinary}
+uses	7	{name="print_line", index=38, line=5, column=1, role=Read, code=Ordinary}
+uses	8	{name="at", index=41, line=5, column=15, role=Read, code=Ordinary}
+uses	9	{name="print_line", index=50, line=6, column=1, role=Read, code=Ordinary}
+uses	10	{name="at", index=53, line=6, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	1
 ghost_names	0
@@ -43,7 +43,7 @@ functions	0	{name="at", first=29, past=37}
 bodies_typed	1
 bodies_typed	0	{first=29, past=37, typed=true}
 edge_guards	1
-edge_guards	0	{name="at", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type a: i64", line=5}, {position=1, test="$kava_is_i64($kava_a[1])", what="type b: i64", line=5}]}
+edge_guards	0	{name="at", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type a: i64", line=4}, {position=1, test="$kava_is_i64($kava_a[1])", what="type b: i64", line=4}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

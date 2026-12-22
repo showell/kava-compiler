@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	5	15	type: `q` takes 2 parameters, and this call passes 1 argument: pass exactly one for each parameter (JavaScript would pass `undefined`)
+refused	typing	4	15	type: `q` takes 2 parameters, and this call passes 1 argument: pass exactly one for each parameter (JavaScript would pass `undefined`)

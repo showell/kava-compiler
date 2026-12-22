@@ -18,7 +18,7 @@ Each layer's own doc holds its detail.
   docs/BAND.md.
 - **wasm/** and **x86/**: the backends. Each writes its own code from the
   same facts (docs/X86.md).
-- **vm/**: the VM, which runs kava programs.
+- **vm/**: the VM, which runs a program correctly, not fast (LANGUAGE.md section 1, its readers).
 - **checks/** and the gates: hold each layer's output to its oracles
   (docs/GATES.md).
 

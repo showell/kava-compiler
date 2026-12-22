@@ -88,11 +88,11 @@ no kind	push()	2 sites in 1 program	first kava/tests/wasm/array-empty-untyped.ka
 process	.argv	24 sites in 13 programs	first benchmark_kava_programs/bank.kava:121:27	-
 record	.<field>	3027 sites in 74 programs	first benchmark_kava_programs/bank.kava:40:28	-
 string	.length	233 sites in 68 programs	first benchmark_kava_programs/city.kava:106:37	-
-string	[]	8 sites in 3 programs	first wasm/tests/string-queries-stop-item.kava:5:13	-
-string	at()	8 sites in 3 programs	first wasm/tests/string-queries-stop-at.kava:5:13	in the table
-string	char_at()	8 sites in 4 programs	first wasm/tests/string-queries-stop-char-at-pair.kava:5:13	in the table
+string	[]	8 sites in 3 programs	first wasm/tests/string-queries-stop-item.kava:4:13	-
+string	at()	8 sites in 3 programs	first wasm/tests/string-queries-stop-at.kava:4:13	in the table
+string	char_at()	8 sites in 4 programs	first wasm/tests/string-queries-stop-char-at-pair.kava:4:13	in the table
 string	char_code_at()	37 sites in 11 programs	first benchmark_kava_programs/city.kava:42:74	in the table
-string	code_point_at()	4 sites in 3 programs	first wasm/tests/string-queries-stop-code-point-at.kava:5:16	in the table
+string	code_point_at()	4 sites in 3 programs	first wasm/tests/string-queries-stop-code-point-at.kava:4:16	in the table
 string	concat()	5 sites in 1 program	first wasm/tests/string-producers.kava:12:19	in the table
 string	ends_with()	8 sites in 2 programs	first wasm/tests/string-queries-temporaries.kava:10:83	in the table
 string	includes()	12 sites in 6 programs	first benchmark_kava_programs/city.kava:110:60	in the table

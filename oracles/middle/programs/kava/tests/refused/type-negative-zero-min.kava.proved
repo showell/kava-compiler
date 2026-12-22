@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	5	27	type: an i64 has no -0: write `0`
+refused	typing	4	27	type: an i64 has no -0: write `0`

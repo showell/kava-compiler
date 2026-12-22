@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	3	21	type: `m.take("a")` is number[], and `row` is string: type `row` as `number[]`
+refused	typing	2	21	type: `m.take("a")` is number[], and `row` is string: type `row` as `number[]`

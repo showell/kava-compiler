@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	6	19	type: `n` is i64, and `x` is number: an i64 becomes a number only by `to_number`, so the switch to floating-point arithmetic shows in the code: write `to_number(n)`
+refused	typing	5	19	type: `n` is i64, and `x` is number: an i64 becomes a number only by `to_number`, so the switch to floating-point arithmetic shows in the code: write `to_number(n)`

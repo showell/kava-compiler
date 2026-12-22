@@ -1,4 +1,3 @@
-// trap: kava: i64 overflow: `--`
 // `if (c) x--` converted (If_conversion's step) at the i64 bottom, -(2^53 - 1): the step's own trap
 // when c is true, its text at the --.
 function f(): void {

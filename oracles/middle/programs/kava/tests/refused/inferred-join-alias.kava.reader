@@ -1,36 +1,36 @@
 kava-reader 1
 file	"inferred-join-alias.kava"
 strip_edits	3
-strip_edits	0	{start=421, end=431, text=""}
-strip_edits	1	{start=432, end=440, text=""}
-strip_edits	2	{start=517, end=527, text=""}
+strip_edits	0	{start=209, end=219, text=""}
+strip_edits	1	{start=220, end=228, text=""}
+strip_edits	2	{start=305, end=315, text=""}
 checked_edits	6
-checked_edits	0	{start=421, end=431, text=""}
-checked_edits	1	{start=432, end=440, text=""}
-checked_edits	2	{start=517, end=527, text=""}
-checked_edits	3	{start=532, end=532, text=" if (!((Array.isArray(out) && out.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type out: string[] failed (inferred-join-alias.kava, line 11)\");"}
-checked_edits	4	{start=535, end=541, text="{ const result ="}
-checked_edits	5	{start=549, end=549, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (inferred-join-alias.kava, line 6)\"); return result; }"}
+checked_edits	0	{start=209, end=219, text=""}
+checked_edits	1	{start=220, end=228, text=""}
+checked_edits	2	{start=305, end=315, text=""}
+checked_edits	3	{start=320, end=320, text=" if (!((Array.isArray(out) && out.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type out: string[] failed (inferred-join-alias.kava, line 10)\");"}
+checked_edits	4	{start=323, end=329, text="{ const result ="}
+checked_edits	5	{start=337, end=337, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (inferred-join-alias.kava, line 5)\"); return result; }"}
 body_wraps	0
 uses	18
-uses	0	{name="bad", index=1, line=5, column=10, role=Bound, code=Ordinary}
-uses	1	{name="v", index=3, line=5, column=14, role=Bound, code=Ordinary}
-uses	2	{name="v", index=6, line=5, column=19, role=Read, code=Ordinary}
-uses	3	{name="push", index=8, line=5, column=21, role=Field, code=Ordinary}
-uses	4	{name="g", index=15, line=6, column=10, role=Bound, code=Ordinary}
-uses	5	{name="ys", index=17, line=6, column=12, role=Bound, code=Ordinary}
-uses	6	{name="tmp", index=27, line=7, column=9, role=Bound, code=Ordinary}
-uses	7	{name="bad", index=35, line=8, column=3, role=Read, code=Ordinary}
-uses	8	{name="tmp", index=37, line=8, column=7, role=Read, code=Ordinary}
-uses	9	{name="a", index=41, line=9, column=7, role=Bound, code=Ordinary}
-uses	10	{name="ys", index=43, line=9, column=11, role=Read, code=Ordinary}
-uses	11	{name="a", index=45, line=10, column=3, role=Assigned, code=Ordinary}
-uses	12	{name="tmp", index=47, line=10, column=7, role=Read, code=Ordinary}
-uses	13	{name="out", index=50, line=11, column=9, role=Bound, code=Ordinary}
-uses	14	{name="a", index=56, line=11, column=25, role=Read, code=Ordinary}
-uses	15	{name="out", index=59, line=12, column=10, role=Read, code=Ordinary}
-uses	16	{name="print_line", index=65, line=14, column=1, role=Read, code=Ordinary}
-uses	17	{name="g", index=68, line=14, column=15, role=Read, code=Ordinary}
+uses	0	{name="bad", index=1, line=4, column=10, role=Bound, code=Ordinary}
+uses	1	{name="v", index=3, line=4, column=14, role=Bound, code=Ordinary}
+uses	2	{name="v", index=6, line=4, column=19, role=Read, code=Ordinary}
+uses	3	{name="push", index=8, line=4, column=21, role=Field, code=Ordinary}
+uses	4	{name="g", index=15, line=5, column=10, role=Bound, code=Ordinary}
+uses	5	{name="ys", index=17, line=5, column=12, role=Bound, code=Ordinary}
+uses	6	{name="tmp", index=27, line=6, column=9, role=Bound, code=Ordinary}
+uses	7	{name="bad", index=35, line=7, column=3, role=Read, code=Ordinary}
+uses	8	{name="tmp", index=37, line=7, column=7, role=Read, code=Ordinary}
+uses	9	{name="a", index=41, line=8, column=7, role=Bound, code=Ordinary}
+uses	10	{name="ys", index=43, line=8, column=11, role=Read, code=Ordinary}
+uses	11	{name="a", index=45, line=9, column=3, role=Assigned, code=Ordinary}
+uses	12	{name="tmp", index=47, line=9, column=7, role=Read, code=Ordinary}
+uses	13	{name="out", index=50, line=10, column=9, role=Bound, code=Ordinary}
+uses	14	{name="a", index=56, line=10, column=25, role=Read, code=Ordinary}
+uses	15	{name="out", index=59, line=11, column=10, role=Read, code=Ordinary}
+uses	16	{name="print_line", index=65, line=13, column=1, role=Read, code=Ordinary}
+uses	17	{name="g", index=68, line=13, column=15, role=Read, code=Ordinary}
 constants	2
 constants	0	27
 constants	1	50
@@ -53,7 +53,7 @@ bodies_typed	2
 bodies_typed	0	{first=6, past=13, typed=false}
 bodies_typed	1	{first=26, past=64, typed=true}
 edge_guards	1
-edge_guards	0	{name="g", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => typeof $kava_item_1 === \"string\"))", what="type ys: string[]", line=6}]}
+edge_guards	0	{name="g", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => typeof $kava_item_1 === \"string\"))", what="type ys: string[]", line=5}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

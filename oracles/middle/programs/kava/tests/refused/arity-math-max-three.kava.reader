@@ -1,26 +1,26 @@
 kava-reader 1
 file	"arity-math-max-three.kava"
 strip_edits	3
-strip_edits	0	{start=242, end=247, text=""}
-strip_edits	1	{start=260, end=265, text=""}
-strip_edits	2	{start=278, end=283, text=""}
+strip_edits	0	{start=96, end=101, text=""}
+strip_edits	1	{start=114, end=119, text=""}
+strip_edits	2	{start=132, end=137, text=""}
 checked_edits	6
-checked_edits	0	{start=242, end=247, text=""}
-checked_edits	1	{start=252, end=252, text=" if (!($kava_is_i64(a))) $kava_fail(\"kava: type a: i64 failed (arity-math-max-three.kava, line 4)\");"}
-checked_edits	2	{start=260, end=265, text=""}
-checked_edits	3	{start=270, end=270, text=" if (!($kava_is_i64(b))) $kava_fail(\"kava: type b: i64 failed (arity-math-max-three.kava, line 5)\");"}
-checked_edits	4	{start=278, end=283, text=""}
-checked_edits	5	{start=288, end=288, text=" if (!($kava_is_i64(c))) $kava_fail(\"kava: type c: i64 failed (arity-math-max-three.kava, line 6)\");"}
+checked_edits	0	{start=96, end=101, text=""}
+checked_edits	1	{start=106, end=106, text=" if (!($kava_is_i64(a))) $kava_fail(\"kava: type a: i64 failed (arity-math-max-three.kava, line 3)\");"}
+checked_edits	2	{start=114, end=119, text=""}
+checked_edits	3	{start=124, end=124, text=" if (!($kava_is_i64(b))) $kava_fail(\"kava: type b: i64 failed (arity-math-max-three.kava, line 4)\");"}
+checked_edits	4	{start=132, end=137, text=""}
+checked_edits	5	{start=142, end=142, text=" if (!($kava_is_i64(c))) $kava_fail(\"kava: type c: i64 failed (arity-math-max-three.kava, line 5)\");"}
 body_wraps	0
 uses	8
-uses	0	{name="a", index=1, line=4, column=7, role=Bound, code=Ordinary}
-uses	1	{name="b", index=8, line=5, column=7, role=Bound, code=Ordinary}
-uses	2	{name="c", index=15, line=6, column=7, role=Bound, code=Ordinary}
-uses	3	{name="print_line", index=21, line=7, column=1, role=Read, code=Ordinary}
-uses	4	{name="math_max", index=24, line=7, column=15, role=Read, code=Ordinary}
-uses	5	{name="a", index=26, line=7, column=24, role=Read, code=Ordinary}
-uses	6	{name="b", index=28, line=7, column=27, role=Read, code=Ordinary}
-uses	7	{name="c", index=30, line=7, column=30, role=Read, code=Ordinary}
+uses	0	{name="a", index=1, line=3, column=7, role=Bound, code=Ordinary}
+uses	1	{name="b", index=8, line=4, column=7, role=Bound, code=Ordinary}
+uses	2	{name="c", index=15, line=5, column=7, role=Bound, code=Ordinary}
+uses	3	{name="print_line", index=21, line=6, column=1, role=Read, code=Ordinary}
+uses	4	{name="math_max", index=24, line=6, column=15, role=Read, code=Ordinary}
+uses	5	{name="a", index=26, line=6, column=24, role=Read, code=Ordinary}
+uses	6	{name="b", index=28, line=6, column=27, role=Read, code=Ordinary}
+uses	7	{name="c", index=30, line=6, column=30, role=Read, code=Ordinary}
 constants	3
 constants	0	1
 constants	1	8

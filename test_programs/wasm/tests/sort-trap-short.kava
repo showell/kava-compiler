@@ -1,4 +1,3 @@
-// trap: kava: to_i32 of 3400000017 traps: no i32 holds it
 // A comparator that traps, below 64 items: the comparisons are V8's own
 // there, so the first that traps is node's. toI32's message names the pair
 // compared, a * 100000000 + b; it traps once a is 22 or more.

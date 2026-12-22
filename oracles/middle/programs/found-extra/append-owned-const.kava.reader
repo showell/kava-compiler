@@ -1,16 +1,16 @@
 kava-reader 1
 file	"append-owned-const.kava"
 strip_edits	1
-strip_edits	0	{start=132, end=136, text=""}
+strip_edits	0	{start=0, end=4, text=""}
 checked_edits	2
-checked_edits	0	{start=132, end=136, text=""}
-checked_edits	1	{start=136, end=141, text="let"}
+checked_edits	0	{start=0, end=4, text=""}
+checked_edits	1	{start=4, end=9, text="let"}
 body_wraps	0
 uses	4
-uses	0	{name="s", index=2, line=2, column=11, role=Bound, code=Ordinary}
-uses	1	{name="s", index=6, line=3, column=1, role=Updated, code=Ordinary}
-uses	2	{name="print_line", index=10, line=4, column=1, role=Read, code=Ordinary}
-uses	3	{name="s", index=13, line=4, column=15, role=Read, code=Ordinary}
+uses	0	{name="s", index=2, line=1, column=11, role=Bound, code=Ordinary}
+uses	1	{name="s", index=6, line=2, column=1, role=Updated, code=Ordinary}
+uses	2	{name="print_line", index=10, line=3, column=1, role=Read, code=Ordinary}
+uses	3	{name="s", index=13, line=3, column=15, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0

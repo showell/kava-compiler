@@ -1,20 +1,20 @@
 kava-reader 1
 file	"type-coerce-closure.kava"
 strip_edits	2
-strip_edits	0	{start=184, end=196, text=""}
-strip_edits	1	{start=197, end=203, text=""}
+strip_edits	0	{start=13, end=25, text=""}
+strip_edits	1	{start=26, end=32, text=""}
 checked_edits	2
-checked_edits	0	{start=184, end=196, text=""}
-checked_edits	1	{start=197, end=203, text=""}
+checked_edits	0	{start=13, end=25, text=""}
+checked_edits	1	{start=26, end=32, text=""}
 body_wraps	0
 uses	7
-uses	0	{name="f", index=1, line=2, column=10, role=Bound, code=Ordinary}
-uses	1	{name="xs", index=3, line=2, column=12, role=Bound, code=Ordinary}
-uses	2	{name="g", index=15, line=3, column=9, role=Bound, code=Ordinary}
-uses	3	{name="print_line", index=21, line=4, column=5, role=Read, code=Ordinary}
-uses	4	{name="xs", index=26, line=4, column=28, role=Read, code=Ordinary}
-uses	5	{name="g", index=32, line=6, column=3, role=Read, code=Ordinary}
-uses	6	{name="f", index=37, line=8, column=1, role=Read, code=Ordinary}
+uses	0	{name="f", index=1, line=1, column=10, role=Bound, code=Ordinary}
+uses	1	{name="xs", index=3, line=1, column=12, role=Bound, code=Ordinary}
+uses	2	{name="g", index=15, line=2, column=9, role=Bound, code=Ordinary}
+uses	3	{name="print_line", index=21, line=3, column=5, role=Read, code=Ordinary}
+uses	4	{name="xs", index=26, line=3, column=28, role=Read, code=Ordinary}
+uses	5	{name="g", index=32, line=5, column=3, role=Read, code=Ordinary}
+uses	6	{name="f", index=37, line=7, column=1, role=Read, code=Ordinary}
 constants	1
 constants	0	15
 ghost_names	0
@@ -34,7 +34,7 @@ bodies_typed	2
 bodies_typed	0	{first=21, past=30, typed=false}
 bodies_typed	1	{first=14, past=36, typed=true}
 edge_guards	1
-edge_guards	0	{name="f", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => (Array.isArray($kava_item_1) && $kava_item_1.every(($kava_item_2) => typeof $kava_item_2 === \"number\"))))", what="type xs: number[][]", line=2}]}
+edge_guards	0	{name="f", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => (Array.isArray($kava_item_1) && $kava_item_1.every(($kava_item_2) => typeof $kava_item_2 === \"number\"))))", what="type xs: number[][]", line=1}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

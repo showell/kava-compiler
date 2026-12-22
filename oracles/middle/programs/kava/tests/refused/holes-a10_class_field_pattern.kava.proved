@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	7	4	type: `c.n` is a place of a C, and a pattern can't hold what it writes to a type: write it by `c.n = <a value>`
+refused	typing	6	4	type: `c.n` is a place of a C, and a pattern can't hold what it writes to a type: write it by `c.n = <a value>`

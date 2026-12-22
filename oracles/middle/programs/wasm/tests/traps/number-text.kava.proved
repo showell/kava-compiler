@@ -1,11 +1,11 @@
 kava-proved 1
 traps	1
-trap	0	6	26	Indexed	-
+trap	0	5	26	Indexed	-
 declared-fields	0
 bindings	1
-binding	0	5	7	Items(string)
+binding	0	4	7	Items(string)
 expressions	3
-expression	0	5	31	Member	Items(string)
-expression	1	6	21	Call	number
-expression	2	6	26	Index	string
+expression	0	4	31	Member	Items(string)
+expression	1	5	21	Call	number
+expression	2	5	26	Index	string
 signatures	0

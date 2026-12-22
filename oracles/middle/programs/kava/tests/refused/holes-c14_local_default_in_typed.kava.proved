@@ -1,2 +1,2 @@
 kava-proved 1
-refused	defaults	4	14	defaults: `f`'s parameter `a` has a default value, but a function takes exactly the parameters it declares: drop the default and pass the value at the call
+refused	defaults	3	14	defaults: `f`'s parameter `a` has a default value, but a function takes exactly the parameters it declares: drop the default and pass the value at the call

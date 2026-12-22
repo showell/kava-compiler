@@ -7,11 +7,11 @@ n	3	pattern	Leaf
 n	4	1	ToName
 a	5	1	XS
 a	5	2	Local	0	0
-a	5	3	2	7
+a	5	3	1	7
 n	3	init	Initialized
 n	6	1	ArrayLit
-a	7	2	2	19
-a	3	at	2	7
+a	7	2	1	19
+a	3	at	1	7
 n	1	statements	FunctionDeclaration
 n	8	1	FunctionDefinition
 a	9	name	u
@@ -22,12 +22,12 @@ n	11	pattern	Leaf
 n	12	1	ToName
 a	13	1	a
 a	13	2	Local	0	0
-a	13	3	3	12
+a	13	3	2	12
 n	11	default	Defaulted
 n	14	1	Name
 a	15	1	XS
 a	15	2	Local	1	0
-a	15	3	3	16
+a	15	3	2	16
 n	10	rest	NoRest
 a	9	names	a
 n	9	statements	Expression
@@ -36,7 +36,7 @@ n	18	1	ToIndex
 n	19	1	Name
 a	20	1	a
 a	20	2	Local	0	0
-a	20	3	4	3
+a	20	3	3	3
 n	19	2	Number
 a	21	1	4008000000000000
 a	21	2	Integer
@@ -44,10 +44,10 @@ a	18	2	Set
 n	18	3	Number
 a	22	1	3ff0000000000000
 a	22	2	Integer
-a	18	4	4	3
+a	18	4	3	3
 a	9	capture	CapturesNothing
 a	9	form	Ordinary
-a	9	at	3	1
+a	9	at	2	1
 a	8	2	Local	0	1
 n	1	statements	FunctionDeclaration
 n	23	1	FunctionDefinition
@@ -61,18 +61,18 @@ n	27	pattern	Leaf
 n	28	1	ToName
 a	29	1	loose
 a	29	2	Local	0	0
-a	29	3	7	9
+a	29	3	6	9
 n	27	init	Initialized
 n	30	1	ArrayLit
-a	31	2	7	17
-a	27	at	7	9
+a	31	2	6	17
+a	27	at	6	9
 n	24	statements	Expression
 n	32	1	Assign
 n	33	1	ToIndex
 n	34	1	Name
 a	35	1	loose
 a	35	2	Local	0	0
-a	35	3	8	3
+a	35	3	7	3
 n	34	2	Number
 a	36	1	4014000000000000
 a	36	2	Integer
@@ -80,43 +80,43 @@ a	33	2	Set
 n	33	3	Number
 a	37	1	3ff0000000000000
 a	37	2	Integer
-a	33	4	8	3
+a	33	4	7	3
 n	24	statements	Expression
 n	38	1	Call
 n	39	1	Name
 a	40	1	u
 a	40	2	Local	1	1
-a	40	3	9	3
+a	40	3	8	3
 n	39	2	Single
 n	41	1	Name
 a	42	1	loose
 a	42	2	Local	0	0
-a	42	3	9	5
-a	39	3	9	4
+a	42	3	8	5
+a	39	3	8	4
 a	24	capture	CapturesNothing
 a	24	form	Ordinary
-a	24	at	6	1
+a	24	at	5	1
 a	23	2	Local	0	2
 n	1	statements	Expression
 n	43	1	Call
 n	44	1	Name
 a	45	1	w
 a	45	2	Local	0	2
-a	45	3	11	1
-a	44	3	11	2
+a	45	3	10	1
+a	44	3	10	2
 n	1	statements	Expression
 n	46	1	Call
 n	47	1	Name
 a	48	1	u
 a	48	2	Local	0	1
-a	48	3	12	1
-a	47	3	12	2
+a	48	3	11	1
+a	47	3	11	2
 n	1	statements	Expression
 n	49	1	Call
 n	50	1	Name
 a	51	1	print_line
 a	51	2	Global	19
-a	51	3	13	1
+a	51	3	12	1
 n	50	2	Single
 n	52	1	Template
 a	53	1	
@@ -125,11 +125,11 @@ n	53	2	Member
 n	54	1	Name
 a	55	1	XS
 a	55	2	Local	0	0
-a	55	3	13	15
+a	55	3	12	15
 a	54	2	length
-a	54	3	13	17
-a	53	3	13	13
-a	50	3	13	11
+a	54	3	12	17
+a	53	3	12	13
+a	50	3	12	11
 n	1	scoping	Scoped
 a	56	1	XS
 a	56	1	u

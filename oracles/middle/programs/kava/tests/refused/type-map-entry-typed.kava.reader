@@ -1,28 +1,28 @@
 kava-reader 1
 file	"type-map-entry-typed.kava"
 strip_edits	3
-strip_edits	0	{start=92, end=96, text=""}
-strip_edits	1	{start=103, end=126, text=""}
-strip_edits	2	{start=179, end=184, text=""}
+strip_edits	0	{start=0, end=4, text=""}
+strip_edits	1	{start=11, end=34, text=""}
+strip_edits	2	{start=87, end=92, text=""}
 checked_edits	6
-checked_edits	0	{start=92, end=96, text=""}
-checked_edits	1	{start=96, end=101, text="let"}
-checked_edits	2	{start=103, end=126, text=""}
-checked_edits	3	{start=139, end=139, text=" if (!((m instanceof Map && Array.from(m).every(([$kava_key_1, $kava_value_1]) => typeof $kava_key_1 === \"string\" && (Array.isArray($kava_value_1) && $kava_value_1.every(($kava_item_2) => typeof $kava_item_2 === \"number\")))))) $kava_fail(\"kava: type m: Map<string, number[]> failed (type-map-entry-typed.kava, line 2)\");"}
-checked_edits	4	{start=179, end=184, text=""}
-checked_edits	5	{start=191, end=191, text=" if (!($kava_is_i64(n))) $kava_fail(\"kava: type n: i64 failed (type-map-entry-typed.kava, line 4)\");"}
+checked_edits	0	{start=0, end=4, text=""}
+checked_edits	1	{start=4, end=9, text="let"}
+checked_edits	2	{start=11, end=34, text=""}
+checked_edits	3	{start=47, end=47, text=" if (!((m instanceof Map && Array.from(m).every(([$kava_key_1, $kava_value_1]) => typeof $kava_key_1 === \"string\" && (Array.isArray($kava_value_1) && $kava_value_1.every(($kava_item_2) => typeof $kava_item_2 === \"number\")))))) $kava_fail(\"kava: type m: Map<string, number[]> failed (type-map-entry-typed.kava, line 1)\");"}
+checked_edits	4	{start=87, end=92, text=""}
+checked_edits	5	{start=99, end=99, text=" if (!($kava_is_i64(n))) $kava_fail(\"kava: type n: i64 failed (type-map-entry-typed.kava, line 3)\");"}
 body_wraps	0
 uses	10
-uses	0	{name="m", index=2, line=2, column=11, role=Bound, code=Ordinary}
-uses	1	{name="Map", index=14, line=2, column=42, role=Read, code=Ordinary}
-uses	2	{name="key", index=22, line=3, column=13, role=Bound, code=Ordinary}
-uses	3	{name="row", index=24, line=3, column=18, role=Bound, code=Ordinary}
-uses	4	{name="m", index=27, line=3, column=26, role=Read, code=Ordinary}
-uses	5	{name="n", index=31, line=4, column=9, role=Bound, code=Ordinary}
-uses	6	{name="key", index=35, line=4, column=18, role=Read, code=Ordinary}
-uses	7	{name="print_line", index=38, line=6, column=1, role=Read, code=Ordinary}
-uses	8	{name="m", index=41, line=6, column=15, role=Read, code=Ordinary}
-uses	9	{name="size", index=43, line=6, column=17, role=Field, code=Ordinary}
+uses	0	{name="m", index=2, line=1, column=11, role=Bound, code=Ordinary}
+uses	1	{name="Map", index=14, line=1, column=42, role=Read, code=Ordinary}
+uses	2	{name="key", index=22, line=2, column=13, role=Bound, code=Ordinary}
+uses	3	{name="row", index=24, line=2, column=18, role=Bound, code=Ordinary}
+uses	4	{name="m", index=27, line=2, column=26, role=Read, code=Ordinary}
+uses	5	{name="n", index=31, line=3, column=9, role=Bound, code=Ordinary}
+uses	6	{name="key", index=35, line=3, column=18, role=Read, code=Ordinary}
+uses	7	{name="print_line", index=38, line=5, column=1, role=Read, code=Ordinary}
+uses	8	{name="m", index=41, line=5, column=15, role=Read, code=Ordinary}
+uses	9	{name="size", index=43, line=5, column=17, role=Field, code=Ordinary}
 constants	3
 constants	0	22
 constants	1	24
@@ -33,7 +33,7 @@ loops	1
 loops	0	{first=18, past=38}
 bodies	0
 loop_bodies	1
-loop_bodies	0	{line=3, first=29, past=38}
+loop_bodies	0	{line=2, first=29, past=38}
 sites	0
 cost_claims	0
 loop_claims	0

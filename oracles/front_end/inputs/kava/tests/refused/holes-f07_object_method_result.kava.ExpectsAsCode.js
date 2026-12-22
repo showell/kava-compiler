@@ -1,4 +1,3 @@
-// refused: type: `XS` is i64[], and `f` has no result type, so untyped code could change it: give it the result type `i64[]` (line 6, column 14)
 const XS        = [];
 function u() {
   const o = {

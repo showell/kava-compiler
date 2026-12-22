@@ -1,50 +1,50 @@
 kava-reader 1
 file	"rest-parameter-override.kava"
 strip_edits	7
-strip_edits	0	{start=335, end=342, text=""}
-strip_edits	1	{start=343, end=348, text=""}
-strip_edits	2	{start=408, end=415, text=""}
-strip_edits	3	{start=416, end=421, text=""}
-strip_edits	4	{start=464, end=467, text=""}
-strip_edits	5	{start=468, end=473, text=""}
-strip_edits	6	{start=486, end=493, text=""}
+strip_edits	0	{start=167, end=174, text=""}
+strip_edits	1	{start=175, end=180, text=""}
+strip_edits	2	{start=240, end=247, text=""}
+strip_edits	3	{start=248, end=253, text=""}
+strip_edits	4	{start=296, end=299, text=""}
+strip_edits	5	{start=300, end=305, text=""}
+strip_edits	6	{start=318, end=325, text=""}
 checked_edits	16
-checked_edits	0	{start=335, end=342, text=""}
-checked_edits	1	{start=343, end=348, text=""}
-checked_edits	2	{start=350, end=350, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail(\"kava: type xs: i32[] failed (rest-parameter-override.kava, line 5)\");"}
-checked_edits	3	{start=355, end=361, text="{ const result ="}
-checked_edits	4	{start=372, end=372, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (rest-parameter-override.kava, line 5)\"); return result; }"}
-checked_edits	5	{start=408, end=415, text=""}
-checked_edits	6	{start=416, end=421, text=""}
-checked_edits	7	{start=423, end=423, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail(\"kava: type xs: i32[] failed (rest-parameter-override.kava, line 10)\");"}
-checked_edits	8	{start=428, end=434, text="{ const result ="}
-checked_edits	9	{start=445, end=445, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (rest-parameter-override.kava, line 10)\"); return result; }"}
-checked_edits	10	{start=464, end=467, text=""}
-checked_edits	11	{start=468, end=473, text=""}
-checked_edits	12	{start=486, end=493, text=""}
-checked_edits	13	{start=500, end=500, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail(\"kava: type xs: i32[] failed (rest-parameter-override.kava, line 15)\");"}
-checked_edits	14	{start=503, end=509, text="{ const result ="}
-checked_edits	15	{start=518, end=518, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (rest-parameter-override.kava, line 14)\"); return result; }"}
+checked_edits	0	{start=167, end=174, text=""}
+checked_edits	1	{start=175, end=180, text=""}
+checked_edits	2	{start=182, end=182, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail(\"kava: type xs: i32[] failed (rest-parameter-override.kava, line 4)\");"}
+checked_edits	3	{start=187, end=193, text="{ const result ="}
+checked_edits	4	{start=204, end=204, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (rest-parameter-override.kava, line 4)\"); return result; }"}
+checked_edits	5	{start=240, end=247, text=""}
+checked_edits	6	{start=248, end=253, text=""}
+checked_edits	7	{start=255, end=255, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail(\"kava: type xs: i32[] failed (rest-parameter-override.kava, line 9)\");"}
+checked_edits	8	{start=260, end=266, text="{ const result ="}
+checked_edits	9	{start=277, end=277, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (rest-parameter-override.kava, line 9)\"); return result; }"}
+checked_edits	10	{start=296, end=299, text=""}
+checked_edits	11	{start=300, end=305, text=""}
+checked_edits	12	{start=318, end=325, text=""}
+checked_edits	13	{start=332, end=332, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail(\"kava: type xs: i32[] failed (rest-parameter-override.kava, line 14)\");"}
+checked_edits	14	{start=335, end=341, text="{ const result ="}
+checked_edits	15	{start=350, end=350, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (rest-parameter-override.kava, line 13)\"); return result; }"}
 body_wraps	0
 uses	18
-uses	0	{name="A", index=1, line=4, column=7, role=Bound, code=Ordinary}
-uses	1	{name="xs", index=5, line=5, column=5, role=Bound, code=Ordinary}
-uses	2	{name="xs", index=15, line=6, column=12, role=Read, code=Ordinary}
-uses	3	{name="B", index=25, line=9, column=7, role=Bound, code=Ordinary}
-uses	4	{name="A", index=27, line=9, column=17, role=Read, code=Ordinary}
-uses	5	{name="xs", index=32, line=10, column=8, role=Bound, code=Ordinary}
-uses	6	{name="xs", index=42, line=11, column=12, role=Read, code=Ordinary}
-uses	7	{name="k", index=52, line=14, column=10, role=Bound, code=Ordinary}
-uses	8	{name="a", index=54, line=14, column=12, role=Bound, code=Ordinary}
-uses	9	{name="xs", index=62, line=15, column=9, role=Bound, code=Ordinary}
-uses	10	{name="a", index=73, line=16, column=10, role=Read, code=Ordinary}
-uses	11	{name="f", index=75, line=16, column=12, role=Field, code=Ordinary}
-uses	12	{name="xs", index=77, line=16, column=14, role=Read, code=Ordinary}
-uses	13	{name="print_line", index=81, line=18, column=1, role=Read, code=Ordinary}
-uses	14	{name="k", index=84, line=18, column=15, role=Read, code=Ordinary}
-uses	15	{name="A", index=87, line=18, column=21, role=Read, code=Ordinary}
-uses	16	{name="k", index=92, line=18, column=29, role=Read, code=Ordinary}
-uses	17	{name="B", index=95, line=18, column=35, role=Read, code=Ordinary}
+uses	0	{name="A", index=1, line=3, column=7, role=Bound, code=Ordinary}
+uses	1	{name="xs", index=5, line=4, column=5, role=Bound, code=Ordinary}
+uses	2	{name="xs", index=15, line=5, column=12, role=Read, code=Ordinary}
+uses	3	{name="B", index=25, line=8, column=7, role=Bound, code=Ordinary}
+uses	4	{name="A", index=27, line=8, column=17, role=Read, code=Ordinary}
+uses	5	{name="xs", index=32, line=9, column=8, role=Bound, code=Ordinary}
+uses	6	{name="xs", index=42, line=10, column=12, role=Read, code=Ordinary}
+uses	7	{name="k", index=52, line=13, column=10, role=Bound, code=Ordinary}
+uses	8	{name="a", index=54, line=13, column=12, role=Bound, code=Ordinary}
+uses	9	{name="xs", index=62, line=14, column=9, role=Bound, code=Ordinary}
+uses	10	{name="a", index=73, line=15, column=10, role=Read, code=Ordinary}
+uses	11	{name="f", index=75, line=15, column=12, role=Field, code=Ordinary}
+uses	12	{name="xs", index=77, line=15, column=14, role=Read, code=Ordinary}
+uses	13	{name="print_line", index=81, line=17, column=1, role=Read, code=Ordinary}
+uses	14	{name="k", index=84, line=17, column=15, role=Read, code=Ordinary}
+uses	15	{name="A", index=87, line=17, column=21, role=Read, code=Ordinary}
+uses	16	{name="k", index=92, line=17, column=29, role=Read, code=Ordinary}
+uses	17	{name="B", index=95, line=17, column=35, role=Read, code=Ordinary}
 constants	1
 constants	0	62
 ghost_names	0
@@ -67,7 +67,7 @@ bodies_typed	0	{first=14, past=22, typed=true}
 bodies_typed	1	{first=41, past=49, typed=true}
 bodies_typed	2	{first=61, past=80, typed=true}
 edge_guards	1
-edge_guards	0	{name="k", guards=[{position=0, test="$kava_a[0] instanceof A", what="type a: A", line=14}]}
+edge_guards	0	{name="k", guards=[{position=0, test="$kava_a[0] instanceof A", what="type a: A", line=13}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

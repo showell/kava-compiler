@@ -1,4 +1,3 @@
-// refused: cost: the loop at line 4 runs n times and `seen.index_of` at line 6 costs linear(seen.length) each time, so the loop can be quadratic, not the declared linear(xs.length): claim `cost quadratic(xs.length)`, or take `seen.index_of` out of the loop (line 6, column 24)
 function consonants(xs) {
   const seen = [];
   for (const x of xs) {

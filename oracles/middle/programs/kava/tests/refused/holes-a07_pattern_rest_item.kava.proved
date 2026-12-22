@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	4	7	type: `grid[3]` is a place of a i64[][], and a pattern can't hold what it writes to a type: write it by `grid[3] = <a value>`
+refused	typing	3	7	type: `grid[3]` is a place of a i64[][], and a pattern can't hold what it writes to a type: write it by `grid[3] = <a value>`

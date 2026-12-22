@@ -1,27 +1,27 @@
 kava-reader 1
 file	"div-trunc-zero.kava"
 strip_edits	3
-strip_edits	0	{start=87, end=92, text=""}
-strip_edits	1	{start=95, end=100, text=""}
-strip_edits	2	{start=101, end=106, text=""}
+strip_edits	0	{start=38, end=43, text=""}
+strip_edits	1	{start=46, end=51, text=""}
+strip_edits	2	{start=52, end=57, text=""}
 checked_edits	5
-checked_edits	0	{start=87, end=92, text=""}
-checked_edits	1	{start=95, end=100, text=""}
-checked_edits	2	{start=101, end=106, text=""}
-checked_edits	3	{start=109, end=115, text="{ const result ="}
-checked_edits	4	{start=132, end=132, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (div-trunc-zero.kava, line 3)\"); return result; }"}
+checked_edits	0	{start=38, end=43, text=""}
+checked_edits	1	{start=46, end=51, text=""}
+checked_edits	2	{start=52, end=57, text=""}
+checked_edits	3	{start=60, end=66, text="{ const result ="}
+checked_edits	4	{start=83, end=83, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (div-trunc-zero.kava, line 2)\"); return result; }"}
 body_wraps	0
 uses	10
-uses	0	{name="d", index=1, line=3, column=10, role=Bound, code=Ordinary}
-uses	1	{name="a", index=3, line=3, column=12, role=Bound, code=Ordinary}
-uses	2	{name="b", index=7, line=3, column=20, role=Bound, code=Ordinary}
-uses	3	{name="div_trunc", index=15, line=3, column=42, role=Read, code=Ordinary}
-uses	4	{name="a", index=17, line=3, column=52, role=Read, code=Ordinary}
-uses	5	{name="b", index=19, line=3, column=55, role=Read, code=Ordinary}
-uses	6	{name="print_line", index=23, line=4, column=1, role=Read, code=Ordinary}
-uses	7	{name="d", index=26, line=4, column=15, role=Read, code=Ordinary}
-uses	8	{name="print_line", index=35, line=5, column=1, role=Read, code=Ordinary}
-uses	9	{name="d", index=38, line=5, column=15, role=Read, code=Ordinary}
+uses	0	{name="d", index=1, line=2, column=10, role=Bound, code=Ordinary}
+uses	1	{name="a", index=3, line=2, column=12, role=Bound, code=Ordinary}
+uses	2	{name="b", index=7, line=2, column=20, role=Bound, code=Ordinary}
+uses	3	{name="div_trunc", index=15, line=2, column=42, role=Read, code=Ordinary}
+uses	4	{name="a", index=17, line=2, column=52, role=Read, code=Ordinary}
+uses	5	{name="b", index=19, line=2, column=55, role=Read, code=Ordinary}
+uses	6	{name="print_line", index=23, line=3, column=1, role=Read, code=Ordinary}
+uses	7	{name="d", index=26, line=3, column=15, role=Read, code=Ordinary}
+uses	8	{name="print_line", index=35, line=4, column=1, role=Read, code=Ordinary}
+uses	9	{name="d", index=38, line=4, column=15, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -38,7 +38,7 @@ functions	0	{name="d", first=14, past=22}
 bodies_typed	1
 bodies_typed	0	{first=14, past=22, typed=true}
 edge_guards	1
-edge_guards	0	{name="d", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type a: i32", line=3}, {position=1, test="$kava_is_i32($kava_a[1])", what="type b: i32", line=3}]}
+edge_guards	0	{name="d", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type a: i32", line=2}, {position=1, test="$kava_is_i32($kava_a[1])", what="type b: i32", line=2}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

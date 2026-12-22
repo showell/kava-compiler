@@ -1,4 +1,3 @@
-// trap: kava: i32 overflow: `div_trunc`
 // An i32's divTrunc by a negated literal, -1: kava has no fact for it (a
 function f(a: i32): i32 { return div_trunc(a, -1); }
 // Range_facts literal is a whole number alone), so its overflow test stays.

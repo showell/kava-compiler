@@ -1,21 +1,21 @@
 kava-proved 1
 traps	3
-trap	0	6	31	Overflow	i64
-trap	1	7	35	Stepped(Increment)	i64
-trap	2	7	40	Stepped(Increment)	i64
+trap	0	5	31	Overflow	i64
+trap	1	6	35	Stepped(Increment)	i64
+trap	2	6	40	Stepped(Increment)	i64
 declared-fields	0
 bindings	5
-binding	0	4	15	i64
-binding	1	4	23	Record([("length", i64)])
-binding	2	5	7	i64
-binding	3	6	9	i64
-binding	4	7	12	i64
+binding	0	3	15	i64
+binding	1	3	23	Record([("length", i64)])
+binding	2	4	7	i64
+binding	3	5	9	i64
+binding	4	6	12	i64
 expressions	6
-expression	0	6	23	Member	i64
-expression	1	6	31	Binary	i64
-expression	2	7	30	Binary	boolean
-expression	3	7	35	Step	i64
-expression	4	7	40	Step	i64
-expression	5	15	19	Call	i64
+expression	0	5	23	Member	i64
+expression	1	5	31	Binary	i64
+expression	2	6	30	Binary	boolean
+expression	3	6	35	Step	i64
+expression	4	6	40	Step	i64
+expression	5	14	19	Call	i64
 signatures	1
-signature	0	4	1	"spin"	Proved(i64)	[("n", Proved(i64)), ("o", Proved(Record([("length", i64)])))]
+signature	0	3	1	"spin"	Proved(i64)	[("n", Proved(i64)), ("o", Proved(Record([("length", i64)])))]

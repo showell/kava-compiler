@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	3	15	type: `r` is { a: number }, which has no field `b`: add `b` to its type
+refused	typing	2	15	type: `r` is { a: number }, which has no field `b`: add `b` to its type

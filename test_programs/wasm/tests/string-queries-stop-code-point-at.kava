@@ -1,4 +1,3 @@
-// trap: kava: item read outside the string: `code_point_at`
 // codePointAt at the length stops (JavaScript answers undefined); at the
 // pair's first unit it answers the whole code point.
 const t: string = "a😀";

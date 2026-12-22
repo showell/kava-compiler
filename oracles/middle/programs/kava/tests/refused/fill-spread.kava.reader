@@ -1,17 +1,17 @@
 kava-reader 1
 file	"fill-spread.kava"
 strip_edits	1
-strip_edits	0	{start=320, end=327, text=""}
+strip_edits	0	{start=136, end=143, text=""}
 checked_edits	2
-checked_edits	0	{start=320, end=327, text=""}
-checked_edits	1	{start=337, end=337, text=" if (!((Array.isArray(ns) && ns.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type ns: i64[] failed (fill-spread.kava, line 4)\");"}
+checked_edits	0	{start=136, end=143, text=""}
+checked_edits	1	{start=153, end=153, text=" if (!((Array.isArray(ns) && ns.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type ns: i64[] failed (fill-spread.kava, line 3)\");"}
 body_wraps	0
 uses	5
-uses	0	{name="ns", index=1, line=4, column=7, role=Bound, code=Ordinary}
-uses	1	{name="ns", index=13, line=5, column=1, role=Read, code=Ordinary}
-uses	2	{name="fill", index=15, line=5, column=4, role=Field, code=Ordinary}
-uses	3	{name="print_line", index=22, line=6, column=1, role=Read, code=Ordinary}
-uses	4	{name="ns", index=25, line=6, column=15, role=Read, code=Ordinary}
+uses	0	{name="ns", index=1, line=3, column=7, role=Bound, code=Ordinary}
+uses	1	{name="ns", index=13, line=4, column=1, role=Read, code=Ordinary}
+uses	2	{name="fill", index=15, line=4, column=4, role=Field, code=Ordinary}
+uses	3	{name="print_line", index=22, line=5, column=1, role=Read, code=Ordinary}
+uses	4	{name="ns", index=25, line=5, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	1
 ghost_names	0

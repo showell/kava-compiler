@@ -1,4 +1,3 @@
-// refused: type: `shelf.sort(a function)` has no known type (`shelf` is an object written with no type), and `order` is i32: give `shelf` a record type where it is written: `const shelf: { <field>: <type>, ... } = { ... }` (line 7, column 20)
 // A `sort` with a comparator written at the call, on a value that is no
 // typed array: the comparator's rule is a typed array's, found by the
 // receiver's proved type, never by the method's name, so these parameters

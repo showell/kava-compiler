@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	3	20	type: `xs` is joined to a string by `+`, which converts it to text, but it is an array: write `.join(",")` of it, or the one item you mean
+refused	typing	2	20	type: `xs` is joined to a string by `+`, which converts it to text, but it is an array: write `.join(",")` of it, or the one item you mean

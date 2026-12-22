@@ -1,4 +1,3 @@
-// refused: cost: the field `length` of `rs`, a { length: i64 }, is written at line 7, and kava refuses every `length` written in a claimed function, so nothing bounds the size it sets by the claim: keep the count in a field of another name, `count` (line 7, column 35)
 function f(xs, rs) {
   const n0 = xs.length;
   let s = 0;

@@ -2,12 +2,12 @@ kava-proved 1
 traps	0
 declared-fields	0
 bindings	1
-binding	0	3	7	Items(Items(number))
+binding	0	2	7	Items(Items(number))
 expressions	5
-expression	0	3	26	ArrayLit	Items(Items(number))
-expression	1	3	27	ArrayLit	Items(number)
-expression	2	3	35	ArrayLit	Items(number)
-expression	3	3	43	ArrayLit	Items(number)
-expression	4	3	44	Unary	number
+expression	0	2	26	ArrayLit	Items(Items(number))
+expression	1	2	27	ArrayLit	Items(number)
+expression	2	2	35	ArrayLit	Items(number)
+expression	3	2	43	ArrayLit	Items(number)
+expression	4	2	44	Unary	number
 signatures	1
-signature	0	5	1	"print_untyped"	Unknown	[("values", Unknown)]
+signature	0	4	1	"print_untyped"	Unknown	[("values", Unknown)]

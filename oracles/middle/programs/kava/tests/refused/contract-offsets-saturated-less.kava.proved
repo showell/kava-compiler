@@ -2,11 +2,11 @@ kava-proved 1
 traps	0
 declared-fields	0
 bindings	2
-binding	0	6	12	i64
-binding	1	9	17	i64
+binding	0	5	12	i64
+binding	1	8	17	i64
 expressions	2
-expression	0	10	11	Call	i64
-expression	1	12	21	Call	i64
+expression	0	9	11	Call	i64
+expression	1	11	21	Call	i64
 signatures	2
-signature	0	6	1	"h"	Proved(i64)	[("w", Proved(i64))]
-signature	1	9	1	"caller"	Proved(i64)	[("v", Proved(i64))]
+signature	0	5	1	"h"	Proved(i64)	[("w", Proved(i64))]
+signature	1	8	1	"caller"	Proved(i64)	[("v", Proved(i64))]

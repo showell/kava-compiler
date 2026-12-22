@@ -3,6 +3,6 @@ traps	0
 declared-fields	0
 bindings	0
 expressions	1
-expression	0	3	9	Binary	boolean
+expression	0	2	9	Binary	boolean
 signatures	1
-signature	0	2	1	"settle"	Unknown	[("x", Unknown)]
+signature	0	1	1	"settle"	Unknown	[("x", Unknown)]

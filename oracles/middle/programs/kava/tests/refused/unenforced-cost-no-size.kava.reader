@@ -1,30 +1,30 @@
 kava-reader 1
 file	"unenforced-cost-no-size.kava"
 strip_edits	3
-strip_edits	0	{start=149, end=156, text=""}
-strip_edits	1	{start=157, end=162, text=""}
-strip_edits	2	{start=162, end=185, text=""}
+strip_edits	0	{start=15, end=22, text=""}
+strip_edits	1	{start=23, end=28, text=""}
+strip_edits	2	{start=28, end=51, text=""}
 checked_edits	6
-checked_edits	0	{start=149, end=156, text=""}
-checked_edits	1	{start=157, end=162, text=""}
-checked_edits	2	{start=163, end=163, text="/* "}
-checked_edits	3	{start=185, end=185, text=" */"}
-checked_edits	4	{start=233, end=239, text="{ const result ="}
-checked_edits	5	{start=242, end=242, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (unenforced-cost-no-size.kava, line 2)\"); return result; }"}
+checked_edits	0	{start=15, end=22, text=""}
+checked_edits	1	{start=23, end=28, text=""}
+checked_edits	2	{start=29, end=29, text="/* "}
+checked_edits	3	{start=51, end=51, text=" */"}
+checked_edits	4	{start=99, end=105, text="{ const result ="}
+checked_edits	5	{start=108, end=108, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (unenforced-cost-no-size.kava, line 1)\"); return result; }"}
 body_wraps	0
 uses	12
-uses	0	{name="sum", index=1, line=2, column=10, role=Bound, code=Ordinary}
-uses	1	{name="xs", index=3, line=2, column=14, role=Bound, code=Ordinary}
-uses	2	{name="xs", index=14, line=2, column=42, role=Read, code=Clausal}
-uses	3	{name="length", index=16, line=2, column=45, role=Field, code=Clausal}
-uses	4	{name="s", index=20, line=3, column=7, role=Bound, code=Ordinary}
-uses	5	{name="x", index=27, line=4, column=14, role=Bound, code=Ordinary}
-uses	6	{name="xs", index=29, line=4, column=19, role=Read, code=Ordinary}
-uses	7	{name="s", index=31, line=4, column=23, role=Updated, code=Ordinary}
-uses	8	{name="x", index=33, line=4, column=28, role=Read, code=Ordinary}
-uses	9	{name="s", index=36, line=5, column=10, role=Read, code=Ordinary}
-uses	10	{name="print_line", index=39, line=7, column=1, role=Read, code=Ordinary}
-uses	11	{name="sum", index=42, line=7, column=15, role=Read, code=Ordinary}
+uses	0	{name="sum", index=1, line=1, column=10, role=Bound, code=Ordinary}
+uses	1	{name="xs", index=3, line=1, column=14, role=Bound, code=Ordinary}
+uses	2	{name="xs", index=14, line=1, column=42, role=Read, code=Clausal}
+uses	3	{name="length", index=16, line=1, column=45, role=Field, code=Clausal}
+uses	4	{name="s", index=20, line=2, column=7, role=Bound, code=Ordinary}
+uses	5	{name="x", index=27, line=3, column=14, role=Bound, code=Ordinary}
+uses	6	{name="xs", index=29, line=3, column=19, role=Read, code=Ordinary}
+uses	7	{name="s", index=31, line=3, column=23, role=Updated, code=Ordinary}
+uses	8	{name="x", index=33, line=3, column=28, role=Read, code=Ordinary}
+uses	9	{name="s", index=36, line=4, column=10, role=Read, code=Ordinary}
+uses	10	{name="print_line", index=39, line=6, column=1, role=Read, code=Ordinary}
+uses	11	{name="sum", index=42, line=6, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	27
 ghost_names	0
@@ -34,11 +34,11 @@ loops	0	{first=24, past=35}
 bodies	1
 bodies	0	{first=19, past=38}
 loop_bodies	1
-loop_bodies	0	{line=4, first=31, past=35}
+loop_bodies	0	{line=3, first=31, past=35}
 sites	1
 sites	0	{index=31, kind=Grown("s")}
 cost_claims	1
-cost_claims	0	{name="sum", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=11, line=2, column=30}, body=Framed({open=187, close=243}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=2, index=3}], result_said=true, bound_to=""}
+cost_claims	0	{name="sum", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=11, line=1, column=30}, body=Framed({open=53, close=109}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=1, index=3}], result_said=true, bound_to=""}
 loop_claims	0
 sizes	0
 functions	1
@@ -46,7 +46,7 @@ functions	0	{name="sum", first=19, past=38}
 bodies_typed	1
 bodies_typed	0	{first=19, past=38, typed=true}
 edge_guards	1
-edge_guards	0	{name="sum", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type xs: i64[]", line=2}]}
+edge_guards	0	{name="sum", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type xs: i64[]", line=1}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

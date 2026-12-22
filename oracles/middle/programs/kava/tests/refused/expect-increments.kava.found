@@ -1,2 +1,2 @@
 kava-found 1
-refused	expects	3	9	an `expect` only reads, so it can't hold `++`
+refused	expects	2	9	an `expect` only reads, so it can't hold `++`

@@ -1,2 +1,2 @@
-js: SyntaxError: Lexical declaration cannot appear in a single-statement context (line 2, column 11)
+js: SyntaxError: Lexical declaration cannot appear in a single-statement context (line 1, column 11)
 [exit 1]

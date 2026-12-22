@@ -1,19 +1,19 @@
 kava-reader 1
 file	"slice-inside-pair.kava"
 strip_edits	1
-strip_edits	0	{start=376, end=384, text=""}
+strip_edits	0	{start=230, end=238, text=""}
 checked_edits	2
-checked_edits	0	{start=376, end=384, text=""}
-checked_edits	1	{start=396, end=396, text=" if (!(typeof t === \"string\")) $kava_fail(\"kava: type t: string failed (slice-inside-pair.kava, line 5)\");"}
+checked_edits	0	{start=230, end=238, text=""}
+checked_edits	1	{start=250, end=250, text=" if (!(typeof t === \"string\")) $kava_fail(\"kava: type t: string failed (slice-inside-pair.kava, line 4)\");"}
 body_wraps	0
 uses	7
-uses	0	{name="t", index=1, line=5, column=7, role=Bound, code=Ordinary}
-uses	1	{name="print_line", index=7, line=6, column=1, role=Read, code=Ordinary}
-uses	2	{name="t", index=9, line=6, column=12, role=Read, code=Ordinary}
-uses	3	{name="slice", index=11, line=6, column=14, role=Field, code=Ordinary}
-uses	4	{name="print_line", index=19, line=7, column=1, role=Read, code=Ordinary}
-uses	5	{name="t", index=21, line=7, column=12, role=Read, code=Ordinary}
-uses	6	{name="slice", index=23, line=7, column=14, role=Field, code=Ordinary}
+uses	0	{name="t", index=1, line=4, column=7, role=Bound, code=Ordinary}
+uses	1	{name="print_line", index=7, line=5, column=1, role=Read, code=Ordinary}
+uses	2	{name="t", index=9, line=5, column=12, role=Read, code=Ordinary}
+uses	3	{name="slice", index=11, line=5, column=14, role=Field, code=Ordinary}
+uses	4	{name="print_line", index=19, line=6, column=1, role=Read, code=Ordinary}
+uses	5	{name="t", index=21, line=6, column=12, role=Read, code=Ordinary}
+uses	6	{name="slice", index=23, line=6, column=14, role=Field, code=Ordinary}
 constants	1
 constants	0	1
 ghost_names	0

@@ -1,20 +1,20 @@
 kava-reader 1
 file	"type-mixed.kava"
 strip_edits	2
-strip_edits	0	{start=357, end=362, text=""}
-strip_edits	1	{start=375, end=383, text=""}
+strip_edits	0	{start=150, end=155, text=""}
+strip_edits	1	{start=168, end=176, text=""}
 checked_edits	4
-checked_edits	0	{start=357, end=362, text=""}
-checked_edits	1	{start=367, end=367, text=" if (!($kava_is_i64(a))) $kava_fail(\"kava: type a: i64 failed (type-mixed.kava, line 4)\");"}
-checked_edits	2	{start=375, end=383, text=""}
-checked_edits	3	{start=390, end=390, text=" if (!(typeof b === \"number\")) $kava_fail(\"kava: type b: number failed (type-mixed.kava, line 5)\");"}
+checked_edits	0	{start=150, end=155, text=""}
+checked_edits	1	{start=160, end=160, text=" if (!($kava_is_i64(a))) $kava_fail(\"kava: type a: i64 failed (type-mixed.kava, line 3)\");"}
+checked_edits	2	{start=168, end=176, text=""}
+checked_edits	3	{start=183, end=183, text=" if (!(typeof b === \"number\")) $kava_fail(\"kava: type b: number failed (type-mixed.kava, line 4)\");"}
 body_wraps	0
 uses	5
-uses	0	{name="a", index=1, line=4, column=7, role=Bound, code=Ordinary}
-uses	1	{name="b", index=8, line=5, column=7, role=Bound, code=Ordinary}
-uses	2	{name="print_line", index=14, line=6, column=1, role=Read, code=Ordinary}
-uses	3	{name="a", index=17, line=6, column=15, role=Read, code=Ordinary}
-uses	4	{name="b", index=19, line=6, column=19, role=Read, code=Ordinary}
+uses	0	{name="a", index=1, line=3, column=7, role=Bound, code=Ordinary}
+uses	1	{name="b", index=8, line=4, column=7, role=Bound, code=Ordinary}
+uses	2	{name="print_line", index=14, line=5, column=1, role=Read, code=Ordinary}
+uses	3	{name="a", index=17, line=5, column=15, role=Read, code=Ordinary}
+uses	4	{name="b", index=19, line=5, column=19, role=Read, code=Ordinary}
 constants	2
 constants	0	1
 constants	1	8

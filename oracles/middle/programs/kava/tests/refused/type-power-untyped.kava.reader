@@ -1,17 +1,17 @@
 kava-reader 1
 file	"type-power-untyped.kava"
 strip_edits	1
-strip_edits	0	{start=302, end=307, text=""}
+strip_edits	0	{start=64, end=69, text=""}
 checked_edits	2
-checked_edits	0	{start=302, end=307, text=""}
-checked_edits	1	{start=312, end=312, text=" if (!($kava_is_i32(k))) $kava_fail(\"kava: type k: i32 failed (type-power-untyped.kava, line 3)\");"}
+checked_edits	0	{start=64, end=69, text=""}
+checked_edits	1	{start=74, end=74, text=" if (!($kava_is_i32(k))) $kava_fail(\"kava: type k: i32 failed (type-power-untyped.kava, line 2)\");"}
 body_wraps	0
 uses	5
-uses	0	{name="k", index=1, line=3, column=7, role=Bound, code=Ordinary}
-uses	1	{name="xs", index=8, line=4, column=7, role=Bound, code=Ordinary}
-uses	2	{name="print_line", index=16, line=5, column=1, role=Read, code=Ordinary}
-uses	3	{name="k", index=19, line=5, column=15, role=Read, code=Ordinary}
-uses	4	{name="xs", index=21, line=5, column=20, role=Read, code=Ordinary}
+uses	0	{name="k", index=1, line=2, column=7, role=Bound, code=Ordinary}
+uses	1	{name="xs", index=8, line=3, column=7, role=Bound, code=Ordinary}
+uses	2	{name="print_line", index=16, line=4, column=1, role=Read, code=Ordinary}
+uses	3	{name="k", index=19, line=4, column=15, role=Read, code=Ordinary}
+uses	4	{name="xs", index=21, line=4, column=20, role=Read, code=Ordinary}
 constants	2
 constants	0	1
 constants	1	8

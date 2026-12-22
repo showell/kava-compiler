@@ -1,38 +1,38 @@
 kava-reader 1
 file	"inout-item.kava"
 strip_edits	6
-strip_edits	0	{start=410, end=439, text=""}
-strip_edits	1	{start=454, end=460, text=""}
-strip_edits	2	{start=468, end=478, text=""}
-strip_edits	3	{start=484, end=492, text=""}
-strip_edits	4	{start=493, end=499, text=""}
-strip_edits	5	{start=571, end=583, text=""}
+strip_edits	0	{start=214, end=243, text=""}
+strip_edits	1	{start=258, end=264, text=""}
+strip_edits	2	{start=272, end=282, text=""}
+strip_edits	3	{start=288, end=296, text=""}
+strip_edits	4	{start=297, end=303, text=""}
+strip_edits	5	{start=375, end=387, text=""}
 checked_edits	7
-checked_edits	0	{start=410, end=439, text=""}
-checked_edits	1	{start=454, end=460, text=""}
-checked_edits	2	{start=468, end=478, text=""}
-checked_edits	3	{start=484, end=492, text=""}
-checked_edits	4	{start=493, end=499, text=""}
-checked_edits	5	{start=571, end=583, text=""}
-checked_edits	6	{start=599, end=599, text=" if (!((Array.isArray(ledgers) && ledgers.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"sum\"]) && $kava_is_i32($kava_item_1.sum)))))) $kava_fail(\"kava: type ledgers: Checksum[] failed (inout-item.kava, line 11)\");"}
+checked_edits	0	{start=214, end=243, text=""}
+checked_edits	1	{start=258, end=264, text=""}
+checked_edits	2	{start=272, end=282, text=""}
+checked_edits	3	{start=288, end=296, text=""}
+checked_edits	4	{start=297, end=303, text=""}
+checked_edits	5	{start=375, end=387, text=""}
+checked_edits	6	{start=403, end=403, text=" if (!((Array.isArray(ledgers) && ledgers.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"sum\"]) && $kava_is_i32($kava_item_1.sum)))))) $kava_fail(\"kava: type ledgers: Checksum[] failed (inout-item.kava, line 10)\");"}
 body_wraps	0
 uses	16
-uses	0	{name="add", index=10, line=7, column=10, role=Bound, code=Ordinary}
-uses	1	{name="checksum", index=13, line=7, column=20, role=Bound, code=Ordinary}
-uses	2	{name="text", index=17, line=7, column=40, role=Bound, code=Ordinary}
-uses	3	{name="checksum", index=24, line=8, column=3, role=Read, code=Ordinary}
-uses	4	{name="sum", index=26, line=8, column=12, role=FieldWritten, code=Ordinary}
-uses	5	{name="checksum", index=28, line=8, column=18, role=Read, code=Ordinary}
-uses	6	{name="sum", index=30, line=8, column=27, role=Field, code=Ordinary}
-uses	7	{name="to_i32", index=32, line=8, column=33, role=Read, code=Ordinary}
-uses	8	{name="text", index=34, line=8, column=40, role=Read, code=Ordinary}
-uses	9	{name="length", index=36, line=8, column=45, role=Field, code=Ordinary}
-uses	10	{name="ledgers", index=41, line=11, column=7, role=Bound, code=Ordinary}
-uses	11	{name="add", index=55, line=12, column=1, role=Read, code=Ordinary}
-uses	12	{name="ledgers", index=57, line=12, column=5, role=Read, code=Ordinary}
-uses	13	{name="print_line", index=65, line=13, column=1, role=Read, code=Ordinary}
-uses	14	{name="ledgers", index=68, line=13, column=15, role=Read, code=Ordinary}
-uses	15	{name="sum", index=73, line=13, column=26, role=Field, code=Ordinary}
+uses	0	{name="add", index=10, line=6, column=10, role=Bound, code=Ordinary}
+uses	1	{name="checksum", index=13, line=6, column=20, role=Bound, code=Ordinary}
+uses	2	{name="text", index=17, line=6, column=40, role=Bound, code=Ordinary}
+uses	3	{name="checksum", index=24, line=7, column=3, role=Read, code=Ordinary}
+uses	4	{name="sum", index=26, line=7, column=12, role=FieldWritten, code=Ordinary}
+uses	5	{name="checksum", index=28, line=7, column=18, role=Read, code=Ordinary}
+uses	6	{name="sum", index=30, line=7, column=27, role=Field, code=Ordinary}
+uses	7	{name="to_i32", index=32, line=7, column=33, role=Read, code=Ordinary}
+uses	8	{name="text", index=34, line=7, column=40, role=Read, code=Ordinary}
+uses	9	{name="length", index=36, line=7, column=45, role=Field, code=Ordinary}
+uses	10	{name="ledgers", index=41, line=10, column=7, role=Bound, code=Ordinary}
+uses	11	{name="add", index=55, line=11, column=1, role=Read, code=Ordinary}
+uses	12	{name="ledgers", index=57, line=11, column=5, role=Read, code=Ordinary}
+uses	13	{name="print_line", index=65, line=12, column=1, role=Read, code=Ordinary}
+uses	14	{name="ledgers", index=68, line=12, column=15, role=Read, code=Ordinary}
+uses	15	{name="sum", index=73, line=12, column=26, role=Field, code=Ordinary}
 constants	1
 constants	0	41
 ghost_names	0
@@ -50,7 +50,7 @@ functions	0	{name="add", first=24, past=39}
 bodies_typed	1
 bodies_typed	0	{first=24, past=39, typed=true}
 edge_guards	1
-edge_guards	0	{name="add", guards=[{position=0, test="($kava_is_record($kava_a[0], [\"sum\"]) && $kava_is_i32($kava_a[0].sum))", what="type checksum: Checksum", line=7}, {position=1, test="typeof $kava_a[1] === \"string\"", what="type text: string", line=7}]}
+edge_guards	0	{name="add", guards=[{position=0, test="($kava_is_record($kava_a[0], [\"sum\"]) && $kava_is_i32($kava_a[0].sum))", what="type checksum: Checksum", line=6}, {position=1, test="typeof $kava_a[1] === \"string\"", what="type text: string", line=6}]}
 owned_declared	0
 parameter_holds	1
 parameter_holds	0	{site=9, holds=[{name="checksum", hold=InOut}, {name="text", hold=Shared}]}

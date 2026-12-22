@@ -14,12 +14,12 @@ n	6	pattern	Leaf
 n	7	1	ToName
 a	8	1	t
 a	8	2	Local	0	1
-a	8	3	6	7
+a	8	3	5	7
 n	6	init	Initialized
 n	9	1	Number
 a	10	1	0000000000000000
 a	10	2	Integer
-a	6	at	6	7
+a	6	at	5	7
 n	3	statements	ForOf
 n	11	1	ForOfLoop
 a	12	binding	Const
@@ -27,12 +27,12 @@ n	12	pattern	Leaf
 n	13	1	ToName
 a	14	1	w
 a	14	2	Local	0	0
-a	14	3	7	14
+a	14	3	6	14
 a	12	names	w
 n	12	iterable	Name
 a	15	1	words
 a	15	2	Local	0	0
-a	15	3	7	19
+a	15	3	6	19
 n	12	body	BlockStatement
 n	16	1	Block
 n	17	statements	Declare
@@ -46,7 +46,7 @@ n	23	1	Leaf
 n	24	1	ToName
 a	25	1	b
 a	25	2	Local	0	0
-a	25	3	8	13
+a	25	3	7	13
 n	23	2	NoDefault
 n	22	2	NoRest
 n	21	2	Defaulted
@@ -56,10 +56,10 @@ n	30	1	Member
 n	31	1	Name
 a	32	1	words
 a	32	2	Local	2	0
-a	32	3	8	19
+a	32	3	7	19
 a	31	2	length
-a	31	3	8	24
-a	29	2	8	18
+a	31	3	7	24
+a	29	2	7	18
 n	20	2	NoRest
 n	19	init	Initialized
 n	34	1	ArrayLit
@@ -67,37 +67,37 @@ n	35	1	Single
 n	36	1	Name
 a	37	1	w
 a	37	2	Local	1	0
-a	37	3	8	37
-a	35	2	8	36
-a	19	at	8	11
+a	37	3	7	37
+a	35	2	7	36
+a	19	at	7	11
 n	17	statements	Expression
 n	38	1	Update
 n	39	1	ToName
 a	40	1	t
 a	40	2	Local	2	1
-a	40	3	9	7
+a	40	3	8	7
 a	39	2	Increment
-a	39	3	9	5
+a	39	3	8	5
 n	17	scoping	Scoped
 a	41	1	b
 a	17	capture	CapturesNothing
 a	12	capture	CapturesNothing
-a	12	at	7	14
+a	12	at	6	14
 n	3	statements	Return
 n	42	1	Name
 a	43	1	t
 a	43	2	Local	0	1
-a	43	3	11	10
+a	43	3	10	10
 a	3	capture	CapturesNothing
 a	3	form	Ordinary
-a	3	at	5	1
+a	3	at	4	1
 a	2	2	Local	0	0
 n	1	statements	Expression
 n	44	1	Call
 n	45	1	Name
 a	46	1	print_line
 a	46	2	Global	19
-a	46	3	17	1
+a	46	3	16	1
 n	45	2	Single
 n	47	1	Template
 a	48	1	
@@ -106,7 +106,7 @@ n	48	2	Call
 n	49	1	Name
 a	50	1	heads
 a	50	2	Local	0	0
-a	50	3	17	15
+a	50	3	16	15
 n	49	2	Single
 n	51	1	ArrayLit
 n	52	1	Single
@@ -115,10 +115,10 @@ a	54	1
 n	52	1	Single
 n	55	1	Text
 a	56	1	
-a	52	2	17	21
-a	49	3	17	20
-a	48	3	17	13
-a	45	3	17	11
+a	52	2	16	21
+a	49	3	16	20
+a	48	3	16	13
+a	45	3	16	11
 n	1	scoping	Scoped
 a	57	1	heads
 a	1	capture	Captures

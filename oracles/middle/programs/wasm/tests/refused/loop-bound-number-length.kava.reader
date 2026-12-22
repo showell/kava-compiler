@@ -1,24 +1,24 @@
 kava-reader 1
 file	"loop-bound-number-length.kava"
 strip_edits	3
-strip_edits	0	{start=501, end=533, text=""}
-strip_edits	1	{start=541, end=548, text=""}
-strip_edits	2	{start=580, end=585, text=""}
+strip_edits	0	{start=277, end=309, text=""}
+strip_edits	1	{start=317, end=324, text=""}
+strip_edits	2	{start=356, end=361, text=""}
 checked_edits	4
-checked_edits	0	{start=501, end=533, text=""}
-checked_edits	1	{start=541, end=548, text=""}
-checked_edits	2	{start=569, end=569, text=" if (!(($kava_is_record(o, [\"length\"]) && typeof o.length === \"number\"))) $kava_fail(\"kava: type o: Sized failed (loop-bound-number-length.kava, line 7)\");"}
-checked_edits	3	{start=580, end=585, text=""}
+checked_edits	0	{start=277, end=309, text=""}
+checked_edits	1	{start=317, end=324, text=""}
+checked_edits	2	{start=345, end=345, text=" if (!(($kava_is_record(o, [\"length\"]) && typeof o.length === \"number\"))) $kava_fail(\"kava: type o: Sized failed (loop-bound-number-length.kava, line 6)\");"}
+checked_edits	3	{start=356, end=361, text=""}
 body_wraps	0
 uses	8
-uses	0	{name="o", index=10, line=7, column=7, role=Bound, code=Ordinary}
-uses	1	{name="i", index=23, line=8, column=10, role=Bound, code=Ordinary}
-uses	2	{name="i", index=29, line=8, column=37, role=Read, code=Ordinary}
-uses	3	{name="o", index=31, line=8, column=41, role=Read, code=Ordinary}
-uses	4	{name="length", index=33, line=8, column=43, role=Field, code=Ordinary}
-uses	5	{name="i", index=36, line=8, column=53, role=Updated, code=Ordinary}
-uses	6	{name="print_line", index=38, line=8, column=56, role=Read, code=Ordinary}
-uses	7	{name="i", index=41, line=8, column=70, role=Read, code=Ordinary}
+uses	0	{name="o", index=10, line=6, column=7, role=Bound, code=Ordinary}
+uses	1	{name="i", index=23, line=7, column=10, role=Bound, code=Ordinary}
+uses	2	{name="i", index=29, line=7, column=37, role=Read, code=Ordinary}
+uses	3	{name="o", index=31, line=7, column=41, role=Read, code=Ordinary}
+uses	4	{name="length", index=33, line=7, column=43, role=Field, code=Ordinary}
+uses	5	{name="i", index=36, line=7, column=53, role=Updated, code=Ordinary}
+uses	6	{name="print_line", index=38, line=7, column=56, role=Read, code=Ordinary}
+uses	7	{name="i", index=41, line=7, column=70, role=Read, code=Ordinary}
 constants	1
 constants	0	10
 ghost_names	0
@@ -27,7 +27,7 @@ loops	1
 loops	0	{first=20, past=45}
 bodies	0
 loop_bodies	1
-loop_bodies	0	{line=8, first=38, past=45}
+loop_bodies	0	{line=7, first=38, past=45}
 sites	0
 cost_claims	0
 loop_claims	0

@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	13	7	type: `h` is a method of class `A`, whose `this` is typed: taken out as a value it could be called with any other `this`: call it on its instance
+refused	typing	12	7	type: `h` is a method of class `A`, whose `this` is typed: taken out as a value it could be called with any other `this`: call it on its instance

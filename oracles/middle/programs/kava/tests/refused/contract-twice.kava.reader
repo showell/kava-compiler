@@ -1,33 +1,33 @@
 kava-reader 1
 file	"contract-twice.kava"
 strip_edits	5
-strip_edits	0	{start=360, end=365, text=""}
-strip_edits	1	{start=366, end=371, text=""}
-strip_edits	2	{start=371, end=399, text=""}
-strip_edits	3	{start=432, end=437, text=""}
-strip_edits	4	{start=438, end=443, text=""}
+strip_edits	0	{start=161, end=166, text=""}
+strip_edits	1	{start=167, end=172, text=""}
+strip_edits	2	{start=172, end=200, text=""}
+strip_edits	3	{start=233, end=238, text=""}
+strip_edits	4	{start=239, end=244, text=""}
 checked_edits	9
-checked_edits	0	{start=360, end=365, text=""}
-checked_edits	1	{start=366, end=371, text=""}
-checked_edits	2	{start=371, end=399, text=""}
-checked_edits	3	{start=404, end=410, text="{ const result ="}
-checked_edits	4	{start=413, end=413, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (contract-twice.kava, line 4)\"); return result; }"}
-checked_edits	5	{start=432, end=437, text=""}
-checked_edits	6	{start=438, end=443, text=""}
-checked_edits	7	{start=448, end=454, text="{ const result ="}
-checked_edits	8	{start=457, end=457, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (contract-twice.kava, line 8)\"); return result; }"}
+checked_edits	0	{start=161, end=166, text=""}
+checked_edits	1	{start=167, end=172, text=""}
+checked_edits	2	{start=172, end=200, text=""}
+checked_edits	3	{start=205, end=211, text="{ const result ="}
+checked_edits	4	{start=214, end=214, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (contract-twice.kava, line 3)\"); return result; }"}
+checked_edits	5	{start=233, end=238, text=""}
+checked_edits	6	{start=239, end=244, text=""}
+checked_edits	7	{start=249, end=255, text="{ const result ="}
+checked_edits	8	{start=258, end=258, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (contract-twice.kava, line 7)\"); return result; }"}
 body_wraps	0
 uses	10
-uses	0	{name="byte", index=1, line=4, column=10, role=Bound, code=Ordinary}
-uses	1	{name="b", index=3, line=4, column=15, role=Bound, code=Ordinary}
-uses	2	{name="b", index=12, line=4, column=42, role=Read, code=Clausal}
-uses	3	{name="b", index=14, line=4, column=47, role=Read, code=Clausal}
-uses	4	{name="b", index=19, line=5, column=10, role=Read, code=Ordinary}
-uses	5	{name="byte", index=23, line=8, column=10, role=Bound, code=Ordinary}
-uses	6	{name="b", index=25, line=8, column=15, role=Bound, code=Ordinary}
-uses	7	{name="b", index=33, line=9, column=10, role=Read, code=Ordinary}
-uses	8	{name="print_line", index=36, line=12, column=1, role=Read, code=Ordinary}
-uses	9	{name="byte", index=39, line=12, column=15, role=Read, code=Ordinary}
+uses	0	{name="byte", index=1, line=3, column=10, role=Bound, code=Ordinary}
+uses	1	{name="b", index=3, line=3, column=15, role=Bound, code=Ordinary}
+uses	2	{name="b", index=12, line=3, column=42, role=Read, code=Clausal}
+uses	3	{name="b", index=14, line=3, column=47, role=Read, code=Clausal}
+uses	4	{name="b", index=19, line=4, column=10, role=Read, code=Ordinary}
+uses	5	{name="byte", index=23, line=7, column=10, role=Bound, code=Ordinary}
+uses	6	{name="b", index=25, line=7, column=15, role=Bound, code=Ordinary}
+uses	7	{name="b", index=33, line=8, column=10, role=Read, code=Ordinary}
+uses	8	{name="print_line", index=36, line=11, column=1, role=Read, code=Ordinary}
+uses	9	{name="byte", index=39, line=11, column=15, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -47,8 +47,8 @@ bodies_typed	2
 bodies_typed	0	{first=18, past=21, typed=true}
 bodies_typed	1	{first=32, past=35, typed=true}
 edge_guards	2
-edge_guards	0	{name="byte", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type b: i32", line=4}]}
-edge_guards	1	{name="byte", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type b: i32", line=8}]}
+edge_guards	0	{name="byte", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type b: i32", line=3}]}
+edge_guards	1	{name="byte", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type b: i32", line=7}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

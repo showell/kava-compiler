@@ -1,4 +1,3 @@
-// refused: type: `ks` is a computed key, which converts it to a string, but it is number[]: key by a string or an integer (line 6, column 3)
 // The key's coercion on a written key, on an object: a typed array's
 // store at such a key is R2's refusal (refused/holes-p48_unknown_key_store.kava).
 function f(ks          )       {

@@ -1,41 +1,41 @@
 kava-reader 1
 file	"cost-param-pattern-callback.kava"
 strip_edits	5
-strip_edits	0	{start=468, end=478, text=""}
-strip_edits	1	{start=479, end=484, text=""}
-strip_edits	2	{start=484, end=510, text=""}
-strip_edits	3	{start=520, end=525, text=""}
-strip_edits	4	{start=592, end=654, text=""}
+strip_edits	0	{start=135, end=145, text=""}
+strip_edits	1	{start=146, end=151, text=""}
+strip_edits	2	{start=151, end=177, text=""}
+strip_edits	3	{start=187, end=192, text=""}
+strip_edits	4	{start=259, end=321, text=""}
 checked_edits	9
-checked_edits	0	{start=468, end=478, text=""}
-checked_edits	1	{start=479, end=484, text=""}
-checked_edits	2	{start=485, end=485, text="/* "}
-checked_edits	3	{start=510, end=510, text=" */"}
-checked_edits	4	{start=520, end=525, text=""}
-checked_edits	5	{start=530, end=530, text=" if (!($kava_is_i64(t))) $kava_fail(\"kava: type t: i64 failed (cost-param-pattern-callback.kava, line 5)\");"}
-checked_edits	6	{start=579, end=585, text="{ const result ="}
-checked_edits	7	{start=588, end=588, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-param-pattern-callback.kava, line 4)\"); return result; }"}
-checked_edits	8	{start=592, end=601, text="function $kava_size_main"}
+checked_edits	0	{start=135, end=145, text=""}
+checked_edits	1	{start=146, end=151, text=""}
+checked_edits	2	{start=152, end=152, text="/* "}
+checked_edits	3	{start=177, end=177, text=" */"}
+checked_edits	4	{start=187, end=192, text=""}
+checked_edits	5	{start=197, end=197, text=" if (!($kava_is_i64(t))) $kava_fail(\"kava: type t: i64 failed (cost-param-pattern-callback.kava, line 4)\");"}
+checked_edits	6	{start=246, end=252, text="{ const result ="}
+checked_edits	7	{start=255, end=255, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-param-pattern-callback.kava, line 3)\"); return result; }"}
+checked_edits	8	{start=259, end=268, text="function $kava_size_main"}
 body_wraps	0
 uses	18
-uses	0	{name="main", index=1, line=4, column=10, role=Bound, code=Ordinary}
-uses	1	{name="words", index=3, line=4, column=15, role=Bound, code=Ordinary}
-uses	2	{name="words", index=14, line=4, column=49, role=Read, code=Clausal}
-uses	3	{name="length", index=16, line=4, column=55, role=Field, code=Clausal}
-uses	4	{name="t", index=20, line=5, column=7, role=Bound, code=Ordinary}
-uses	5	{name="words", index=26, line=6, column=3, role=Read, code=Ordinary}
-uses	6	{name="for_each", index=28, line=6, column=9, role=Field, code=Ordinary}
-uses	7	{name="r", index=33, line=6, column=23, role=Bound, code=Ordinary}
-uses	8	{name="t", index=39, line=7, column=7, role=Updated, code=Ordinary}
-uses	9	{name="t", index=45, line=9, column=10, role=Read, code=Ordinary}
-uses	10	{name="n", index=51, line=12, column=11, role=Bound, code=Ordinary}
-uses	11	{name="range", index=56, line=13, column=11, role=Read, code=Ordinary}
-uses	12	{name="n", index=58, line=13, column=17, role=Read, code=Ordinary}
-uses	13	{name="map", index=61, line=13, column=20, role=Field, code=Ordinary}
-uses	14	{name="repeat", index=68, line=13, column=34, role=Field, code=Ordinary}
-uses	15	{name="n", index=70, line=13, column=41, role=Read, code=Ordinary}
-uses	16	{name="print_line", index=76, line=15, column=1, role=Read, code=Ordinary}
-uses	17	{name="main", index=79, line=15, column=15, role=Read, code=Ordinary}
+uses	0	{name="main", index=1, line=3, column=10, role=Bound, code=Ordinary}
+uses	1	{name="words", index=3, line=3, column=15, role=Bound, code=Ordinary}
+uses	2	{name="words", index=14, line=3, column=49, role=Read, code=Clausal}
+uses	3	{name="length", index=16, line=3, column=55, role=Field, code=Clausal}
+uses	4	{name="t", index=20, line=4, column=7, role=Bound, code=Ordinary}
+uses	5	{name="words", index=26, line=5, column=3, role=Read, code=Ordinary}
+uses	6	{name="for_each", index=28, line=5, column=9, role=Field, code=Ordinary}
+uses	7	{name="r", index=33, line=5, column=23, role=Bound, code=Ordinary}
+uses	8	{name="t", index=39, line=6, column=7, role=Updated, code=Ordinary}
+uses	9	{name="t", index=45, line=8, column=10, role=Read, code=Ordinary}
+uses	10	{name="n", index=51, line=11, column=11, role=Bound, code=Ordinary}
+uses	11	{name="range", index=56, line=12, column=11, role=Read, code=Ordinary}
+uses	12	{name="n", index=58, line=12, column=17, role=Read, code=Ordinary}
+uses	13	{name="map", index=61, line=12, column=20, role=Field, code=Ordinary}
+uses	14	{name="repeat", index=68, line=12, column=34, role=Field, code=Ordinary}
+uses	15	{name="n", index=70, line=12, column=41, role=Read, code=Ordinary}
+uses	16	{name="print_line", index=76, line=14, column=1, role=Read, code=Ordinary}
+uses	17	{name="main", index=79, line=14, column=15, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -51,7 +51,7 @@ sites	0	{index=28, kind=Called("for_each")}
 sites	1	{index=61, kind=Called("map")}
 sites	2	{index=68, kind=Called("repeat")}
 cost_claims	1
-cost_claims	0	{name="main", claim={over=Over({class=Linear, size={text="words.length", terms=[Plain({root="words", measure=Length})]}}), token=11, line=4, column=37}, body=Framed({open=512, close=589}), kind=Function, parameters=[{name=Named("words"), shape=Typed(Items(string), "string[]"), hold=Shared, rest=false, line=4, index=3}], result_said=true, bound_to=""}
+cost_claims	0	{name="main", claim={over=Over({class=Linear, size={text="words.length", terms=[Plain({root="words", measure=Length})]}}), token=11, line=3, column=37}, body=Framed({open=179, close=256}), kind=Function, parameters=[{name=Named("words"), shape=Typed(Items(string), "string[]"), hold=Shared, rest=false, line=3, index=3}], result_said=true, bound_to=""}
 loop_claims	0
 sizes	1
 sizes	0	"main"
@@ -63,7 +63,7 @@ bodies_typed	1	{first=19, past=47, typed=true}
 bodies_typed	2	{first=66, past=72, typed=false}
 bodies_typed	3	{first=54, past=75, typed=false}
 edge_guards	1
-edge_guards	0	{name="main", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => typeof $kava_item_1 === \"string\"))", what="type words: string[]", line=4}]}
+edge_guards	0	{name="main", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => typeof $kava_item_1 === \"string\"))", what="type words: string[]", line=3}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

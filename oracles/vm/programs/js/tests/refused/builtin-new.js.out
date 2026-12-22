@@ -1,2 +1,2 @@
-js: unsupported: `new` of the builtin `Array` (line 3)
+js: unsupported: `new` of the builtin `Array` (line 2)
 [exit 1]

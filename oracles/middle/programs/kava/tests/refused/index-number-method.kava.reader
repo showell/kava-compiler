@@ -1,18 +1,18 @@
 kava-reader 1
 file	"index-number-method.kava"
 strip_edits	1
-strip_edits	0	{start=189, end=197, text=""}
+strip_edits	0	{start=24, end=32, text=""}
 checked_edits	2
-checked_edits	0	{start=189, end=197, text=""}
-checked_edits	1	{start=204, end=204, text=" if (!(typeof c === \"number\")) $kava_fail(\"kava: type c: number failed (index-number-method.kava, line 3)\");"}
+checked_edits	0	{start=24, end=32, text=""}
+checked_edits	1	{start=39, end=39, text=" if (!(typeof c === \"number\")) $kava_fail(\"kava: type c: number failed (index-number-method.kava, line 2)\");"}
 body_wraps	0
 uses	6
-uses	0	{name="t", index=1, line=2, column=7, role=Bound, code=Ordinary}
-uses	1	{name="c", index=6, line=3, column=7, role=Bound, code=Ordinary}
-uses	2	{name="print_line", index=12, line=4, column=1, role=Read, code=Ordinary}
-uses	3	{name="t", index=15, line=4, column=15, role=Read, code=Ordinary}
-uses	4	{name="char_at", index=17, line=4, column=17, role=Field, code=Ordinary}
-uses	5	{name="c", index=19, line=4, column=25, role=Read, code=Ordinary}
+uses	0	{name="t", index=1, line=1, column=7, role=Bound, code=Ordinary}
+uses	1	{name="c", index=6, line=2, column=7, role=Bound, code=Ordinary}
+uses	2	{name="print_line", index=12, line=3, column=1, role=Read, code=Ordinary}
+uses	3	{name="t", index=15, line=3, column=15, role=Read, code=Ordinary}
+uses	4	{name="char_at", index=17, line=3, column=17, role=Field, code=Ordinary}
+uses	5	{name="c", index=19, line=3, column=25, role=Read, code=Ordinary}
 constants	2
 constants	0	1
 constants	1	6

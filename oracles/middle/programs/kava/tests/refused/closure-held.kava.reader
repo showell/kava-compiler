@@ -1,27 +1,27 @@
 kava-reader 1
 file	"closure-held.kava"
 strip_edits	1
-strip_edits	0	{start=634, end=639, text=""}
+strip_edits	0	{start=289, end=294, text=""}
 checked_edits	2
-checked_edits	0	{start=634, end=639, text=""}
-checked_edits	1	{start=653, end=653, text=" if (!($kava_is_i32(drawn))) $kava_fail(\"kava: type drawn: i32 failed (closure-held.kava, line 13)\");"}
+checked_edits	0	{start=289, end=294, text=""}
+checked_edits	1	{start=308, end=308, text=" if (!($kava_is_i32(drawn))) $kava_fail(\"kava: type drawn: i32 failed (closure-held.kava, line 12)\");"}
 body_wraps	0
 uses	15
-uses	0	{name="makeRandom", index=1, line=4, column=10, role=Bound, code=Ordinary}
-uses	1	{name="seed", index=3, line=4, column=21, role=Bound, code=Ordinary}
-uses	2	{name="state", index=7, line=5, column=7, role=Bound, code=Ordinary}
-uses	3	{name="seed", index=9, line=5, column=15, role=Read, code=Ordinary}
-uses	4	{name="n", index=13, line=6, column=11, role=Bound, code=Ordinary}
-uses	5	{name="state", index=17, line=7, column=5, role=Assigned, code=Ordinary}
-uses	6	{name="state", index=20, line=7, column=14, role=Read, code=Ordinary}
-uses	7	{name="state", index=30, line=8, column=12, role=Read, code=Ordinary}
-uses	8	{name="n", index=32, line=8, column=20, role=Read, code=Ordinary}
-uses	9	{name="random", index=38, line=12, column=7, role=Bound, code=Ordinary}
-uses	10	{name="makeRandom", index=40, line=12, column=16, role=Read, code=Ordinary}
-uses	11	{name="drawn", index=46, line=13, column=7, role=Bound, code=Ordinary}
-uses	12	{name="random", index=50, line=13, column=20, role=Read, code=Ordinary}
-uses	13	{name="print_line", index=55, line=14, column=1, role=Read, code=Ordinary}
-uses	14	{name="drawn", index=58, line=14, column=15, role=Read, code=Ordinary}
+uses	0	{name="makeRandom", index=1, line=3, column=10, role=Bound, code=Ordinary}
+uses	1	{name="seed", index=3, line=3, column=21, role=Bound, code=Ordinary}
+uses	2	{name="state", index=7, line=4, column=7, role=Bound, code=Ordinary}
+uses	3	{name="seed", index=9, line=4, column=15, role=Read, code=Ordinary}
+uses	4	{name="n", index=13, line=5, column=11, role=Bound, code=Ordinary}
+uses	5	{name="state", index=17, line=6, column=5, role=Assigned, code=Ordinary}
+uses	6	{name="state", index=20, line=6, column=14, role=Read, code=Ordinary}
+uses	7	{name="state", index=30, line=7, column=12, role=Read, code=Ordinary}
+uses	8	{name="n", index=32, line=7, column=20, role=Read, code=Ordinary}
+uses	9	{name="random", index=38, line=11, column=7, role=Bound, code=Ordinary}
+uses	10	{name="makeRandom", index=40, line=11, column=16, role=Read, code=Ordinary}
+uses	11	{name="drawn", index=46, line=12, column=7, role=Bound, code=Ordinary}
+uses	12	{name="random", index=50, line=12, column=20, role=Read, code=Ordinary}
+uses	13	{name="print_line", index=55, line=13, column=1, role=Read, code=Ordinary}
+uses	14	{name="drawn", index=58, line=13, column=15, role=Read, code=Ordinary}
 constants	2
 constants	0	38
 constants	1	46

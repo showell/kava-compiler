@@ -1,4 +1,3 @@
-// refused: cost: the loop at line 22 walks `zs.length`, and `zs` holds `ys` (line 20), which the claim's size `xs.length` doesn't name, so nothing bounds it by n: claim `cost linear(xs.length + ys.length)` (line 22, column 3)
 function total(vs) {
   let s = 0;
   for (const v of vs) s += v;

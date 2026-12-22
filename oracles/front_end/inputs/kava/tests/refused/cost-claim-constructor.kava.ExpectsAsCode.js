@@ -1,4 +1,3 @@
-// refused: a `cost` claim on a constructor isn't enforced yet, so a program can't use it (line 4, column 19)
 // A claim on a constructor isn't enforced yet, refused by name.
 class Bag {
   constructor(xs)                        {

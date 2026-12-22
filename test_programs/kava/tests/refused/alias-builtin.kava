@@ -1,3 +1,2 @@
-// refused: type: `number` is a builtin type, so an alias can't be named it: name the alias otherwise (line 2, column 6)
 type number = i32;
 print_line(`${1}`);

@@ -1,25 +1,25 @@
 kava-reader 1
 file	"holes-e07_tagged_template.kava"
 strip_edits	1
-strip_edits	0	{start=137, end=144, text=""}
+strip_edits	0	{start=8, end=15, text=""}
 checked_edits	2
-checked_edits	0	{start=137, end=144, text=""}
-checked_edits	1	{start=150, end=150, text=" if (!((Array.isArray(XS) && XS.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type XS: i64[] failed (holes-e07_tagged_template.kava, line 2)\");"}
+checked_edits	0	{start=8, end=15, text=""}
+checked_edits	1	{start=21, end=21, text=" if (!((Array.isArray(XS) && XS.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type XS: i64[] failed (holes-e07_tagged_template.kava, line 1)\");"}
 body_wraps	0
 uses	13
-uses	0	{name="XS", index=1, line=2, column=7, role=Bound, code=Ordinary}
-uses	1	{name="tag", index=11, line=3, column=10, role=Bound, code=Ordinary}
-uses	2	{name="strings", index=13, line=3, column=14, role=Bound, code=Ordinary}
-uses	3	{name="a", index=15, line=3, column=23, role=Bound, code=Ordinary}
-uses	4	{name="a", index=18, line=4, column=3, role=Read, code=Ordinary}
-uses	5	{name="length", index=20, line=4, column=5, role=FieldWritten, code=Ordinary}
-uses	6	{name="u", index=29, line=7, column=10, role=Bound, code=Ordinary}
-uses	7	{name="tag", index=34, line=8, column=10, role=Read, code=Ordinary}
-uses	8	{name="XS", index=36, line=8, column=16, role=Read, code=Ordinary}
-uses	9	{name="u", index=40, line=10, column=1, role=Read, code=Ordinary}
-uses	10	{name="print_line", index=44, line=11, column=1, role=Read, code=Ordinary}
-uses	11	{name="XS", index=47, line=11, column=15, role=Read, code=Ordinary}
-uses	12	{name="length", index=49, line=11, column=18, role=Field, code=Ordinary}
+uses	0	{name="XS", index=1, line=1, column=7, role=Bound, code=Ordinary}
+uses	1	{name="tag", index=11, line=2, column=10, role=Bound, code=Ordinary}
+uses	2	{name="strings", index=13, line=2, column=14, role=Bound, code=Ordinary}
+uses	3	{name="a", index=15, line=2, column=23, role=Bound, code=Ordinary}
+uses	4	{name="a", index=18, line=3, column=3, role=Read, code=Ordinary}
+uses	5	{name="length", index=20, line=3, column=5, role=FieldWritten, code=Ordinary}
+uses	6	{name="u", index=29, line=6, column=10, role=Bound, code=Ordinary}
+uses	7	{name="tag", index=34, line=7, column=10, role=Read, code=Ordinary}
+uses	8	{name="XS", index=36, line=7, column=16, role=Read, code=Ordinary}
+uses	9	{name="u", index=40, line=9, column=1, role=Read, code=Ordinary}
+uses	10	{name="print_line", index=44, line=10, column=1, role=Read, code=Ordinary}
+uses	11	{name="XS", index=47, line=10, column=15, role=Read, code=Ordinary}
+uses	12	{name="length", index=49, line=10, column=18, role=Field, code=Ordinary}
 constants	1
 constants	0	1
 ghost_names	0

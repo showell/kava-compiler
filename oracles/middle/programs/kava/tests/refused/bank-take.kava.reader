@@ -1,56 +1,56 @@
 kava-reader 1
 file	"bank-take.kava"
 strip_edits	10
-strip_edits	0	{start=511, end=516, text=""}
-strip_edits	1	{start=543, end=548, text=""}
-strip_edits	2	{start=587, end=591, text=""}
-strip_edits	3	{start=603, end=614, text=""}
-strip_edits	4	{start=651, end=655, text=""}
-strip_edits	5	{start=664, end=673, text=""}
-strip_edits	6	{start=694, end=698, text=""}
-strip_edits	7	{start=707, end=716, text=""}
-strip_edits	8	{start=791, end=795, text=""}
-strip_edits	9	{start=817, end=821, text=""}
+strip_edits	0	{start=323, end=328, text=""}
+strip_edits	1	{start=355, end=360, text=""}
+strip_edits	2	{start=399, end=403, text=""}
+strip_edits	3	{start=415, end=426, text=""}
+strip_edits	4	{start=463, end=467, text=""}
+strip_edits	5	{start=476, end=485, text=""}
+strip_edits	6	{start=506, end=510, text=""}
+strip_edits	7	{start=519, end=528, text=""}
+strip_edits	8	{start=603, end=607, text=""}
+strip_edits	9	{start=629, end=633, text=""}
 checked_edits	14
-checked_edits	0	{start=511, end=516, text=""}
-checked_edits	1	{start=543, end=548, text=""}
-checked_edits	2	{start=551, end=551, text=" if (!($kava_is_i64(balance))) $kava_fail(\"kava: type balance: i64 failed (bank-take.kava, line 9)\");"}
-checked_edits	3	{start=587, end=591, text=""}
-checked_edits	4	{start=603, end=614, text=""}
-checked_edits	5	{start=650, end=650, text=" if (!((Array.isArray(accounts) && accounts.every(($kava_item_1) => $kava_item_1 instanceof Account)))) $kava_fail(\"kava: type accounts: Account[] failed (bank-take.kava, line 14)\");"}
-checked_edits	6	{start=651, end=655, text=""}
-checked_edits	7	{start=664, end=673, text=""}
-checked_edits	8	{start=693, end=693, text=" if (!(payee instanceof Account)) $kava_fail(\"kava: type payee: Account failed (bank-take.kava, line 15)\");"}
-checked_edits	9	{start=694, end=698, text=""}
-checked_edits	10	{start=707, end=716, text=""}
-checked_edits	11	{start=736, end=736, text=" if (!(payer instanceof Account)) $kava_fail(\"kava: type payer: Account failed (bank-take.kava, line 16)\");"}
-checked_edits	12	{start=791, end=800, text="((v) => (payer = $kava_poison(\"kava: payer is spent: it was handed over (bank-take.kava, line 19)\"), v))($kava_live(payer))"}
-checked_edits	13	{start=817, end=826, text="((v) => (payee = $kava_poison(\"kava: payee is spent: it was handed over (bank-take.kava, line 20)\"), v))($kava_live(payee))"}
+checked_edits	0	{start=323, end=328, text=""}
+checked_edits	1	{start=355, end=360, text=""}
+checked_edits	2	{start=363, end=363, text=" if (!($kava_is_i64(balance))) $kava_fail(\"kava: type balance: i64 failed (bank-take.kava, line 8)\");"}
+checked_edits	3	{start=399, end=403, text=""}
+checked_edits	4	{start=415, end=426, text=""}
+checked_edits	5	{start=462, end=462, text=" if (!((Array.isArray(accounts) && accounts.every(($kava_item_1) => $kava_item_1 instanceof Account)))) $kava_fail(\"kava: type accounts: Account[] failed (bank-take.kava, line 13)\");"}
+checked_edits	6	{start=463, end=467, text=""}
+checked_edits	7	{start=476, end=485, text=""}
+checked_edits	8	{start=505, end=505, text=" if (!(payee instanceof Account)) $kava_fail(\"kava: type payee: Account failed (bank-take.kava, line 14)\");"}
+checked_edits	9	{start=506, end=510, text=""}
+checked_edits	10	{start=519, end=528, text=""}
+checked_edits	11	{start=548, end=548, text=" if (!(payer instanceof Account)) $kava_fail(\"kava: type payer: Account failed (bank-take.kava, line 15)\");"}
+checked_edits	12	{start=603, end=612, text="((v) => (payer = $kava_poison(\"kava: payer is spent: it was handed over (bank-take.kava, line 18)\"), v))($kava_live(payer))"}
+checked_edits	13	{start=629, end=638, text="((v) => (payee = $kava_poison(\"kava: payee is spent: it was handed over (bank-take.kava, line 19)\"), v))($kava_live(payee))"}
 body_wraps	0
 uses	23
-uses	0	{name="Account", index=1, line=7, column=7, role=Bound, code=Ordinary}
-uses	1	{name="balance", index=11, line=9, column=15, role=Bound, code=Ordinary}
-uses	2	{name="balance", index=18, line=10, column=10, role=FieldWritten, code=Ordinary}
-uses	3	{name="balance", index=20, line=10, column=20, role=Read, code=Ordinary}
-uses	4	{name="accounts", index=26, line=14, column=9, role=Bound, code=Ordinary}
-uses	5	{name="Account", index=34, line=14, column=36, role=Read, code=Ordinary}
-uses	6	{name="Account", index=40, line=14, column=52, role=Read, code=Ordinary}
-uses	7	{name="payee", index=48, line=15, column=9, role=Bound, code=Ordinary}
-uses	8	{name="accounts", index=52, line=15, column=26, role=Read, code=Ordinary}
-uses	9	{name="take", index=54, line=15, column=35, role=Field, code=Ordinary}
-uses	10	{name="payer", index=61, line=16, column=9, role=Bound, code=Ordinary}
-uses	11	{name="accounts", index=65, line=16, column=26, role=Read, code=Ordinary}
-uses	12	{name="take", index=67, line=16, column=35, role=Field, code=Ordinary}
-uses	13	{name="payer", index=72, line=17, column=1, role=Read, code=Ordinary}
-uses	14	{name="balance", index=74, line=17, column=7, role=FieldWritten, code=Ordinary}
-uses	15	{name="payee", index=78, line=18, column=1, role=Read, code=Ordinary}
-uses	16	{name="balance", index=80, line=18, column=7, role=FieldWritten, code=Ordinary}
-uses	17	{name="accounts", index=84, line=19, column=1, role=Read, code=Ordinary}
-uses	18	{name="push", index=86, line=19, column=10, role=Field, code=Ordinary}
-uses	19	{name="payer", index=89, line=19, column=19, role=Handed, code=Ordinary}
-uses	20	{name="accounts", index=92, line=20, column=1, role=Read, code=Ordinary}
-uses	21	{name="push", index=94, line=20, column=10, role=Field, code=Ordinary}
-uses	22	{name="payee", index=97, line=20, column=19, role=Handed, code=Ordinary}
+uses	0	{name="Account", index=1, line=6, column=7, role=Bound, code=Ordinary}
+uses	1	{name="balance", index=11, line=8, column=15, role=Bound, code=Ordinary}
+uses	2	{name="balance", index=18, line=9, column=10, role=FieldWritten, code=Ordinary}
+uses	3	{name="balance", index=20, line=9, column=20, role=Read, code=Ordinary}
+uses	4	{name="accounts", index=26, line=13, column=9, role=Bound, code=Ordinary}
+uses	5	{name="Account", index=34, line=13, column=36, role=Read, code=Ordinary}
+uses	6	{name="Account", index=40, line=13, column=52, role=Read, code=Ordinary}
+uses	7	{name="payee", index=48, line=14, column=9, role=Bound, code=Ordinary}
+uses	8	{name="accounts", index=52, line=14, column=26, role=Read, code=Ordinary}
+uses	9	{name="take", index=54, line=14, column=35, role=Field, code=Ordinary}
+uses	10	{name="payer", index=61, line=15, column=9, role=Bound, code=Ordinary}
+uses	11	{name="accounts", index=65, line=15, column=26, role=Read, code=Ordinary}
+uses	12	{name="take", index=67, line=15, column=35, role=Field, code=Ordinary}
+uses	13	{name="payer", index=72, line=16, column=1, role=Read, code=Ordinary}
+uses	14	{name="balance", index=74, line=16, column=7, role=FieldWritten, code=Ordinary}
+uses	15	{name="payee", index=78, line=17, column=1, role=Read, code=Ordinary}
+uses	16	{name="balance", index=80, line=17, column=7, role=FieldWritten, code=Ordinary}
+uses	17	{name="accounts", index=84, line=18, column=1, role=Read, code=Ordinary}
+uses	18	{name="push", index=86, line=18, column=10, role=Field, code=Ordinary}
+uses	19	{name="payer", index=89, line=18, column=19, role=Handed, code=Ordinary}
+uses	20	{name="accounts", index=92, line=19, column=1, role=Read, code=Ordinary}
+uses	21	{name="push", index=94, line=19, column=10, role=Field, code=Ordinary}
+uses	22	{name="payee", index=97, line=19, column=19, role=Handed, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -92,6 +92,6 @@ typed_parameters	0	{index=11, shape=i64}
 typed_fields	1
 typed_fields	0	{class_name="Account", index=3, shape=i64, initializer={first=7, past=8}}
 tree_cuts	2
-tree_cuts	0	{start=504, end=511, text=""}
-tree_cuts	1	{start=517, end=521, text=""}
+tree_cuts	0	{start=316, end=323, text=""}
+tree_cuts	1	{start=329, end=333, text=""}
 expects	0

@@ -15,26 +15,26 @@ n	6	pattern	Leaf
 n	7	1	ToName
 a	8	1	out
 a	8	2	Local	0	1
-a	8	3	4	9
+a	8	3	3	9
 n	6	init	Initialized
 n	9	1	ArrayLit
 n	10	1	Spread
 n	11	1	Name
 a	12	1	xs
 a	12	2	Local	0	0
-a	12	3	4	26
-a	11	2	4	23
-a	10	2	4	22
-a	6	at	4	9
+a	12	3	3	26
+a	11	2	3	23
+a	10	2	3	22
+a	6	at	3	9
 n	3	statements	Expression
 n	13	1	Call
 n	14	1	Member
 n	15	1	Name
 a	16	1	out
 a	16	2	Local	0	1
-a	16	3	5	3
+a	16	3	4	3
 a	15	2	sort
-a	15	3	5	6
+a	15	3	4	6
 n	14	2	Single
 n	17	1	Function
 n	18	1	FunctionDefinition
@@ -50,16 +50,16 @@ a	22	1	Subtract
 n	22	2	Name
 a	23	1	a
 a	23	2	Local	0	0
-a	23	3	5	22
+a	23	3	4	22
 n	22	3	Name
 a	24	1	b
 a	24	2	Local	0	1
-a	24	3	5	26
-a	22	4	5	24
+a	24	3	4	26
+a	22	4	4	24
 a	19	capture	CapturesNothing
 a	19	form	Ordinary
-a	19	at	5	12
-a	14	3	5	11
+a	19	at	4	12
+a	14	3	4	11
 n	3	statements	Declare
 a	25	1	Let
 n	25	2	Declarator
@@ -67,12 +67,12 @@ n	26	pattern	Leaf
 n	27	1	ToName
 a	28	1	total
 a	28	2	Local	0	2
-a	28	3	6	7
+a	28	3	5	7
 n	26	init	Initialized
 n	29	1	Number
 a	30	1	0000000000000000
 a	30	2	Integer
-a	26	at	6	7
+a	26	at	5	7
 n	3	statements	ForOf
 n	31	1	ForOfLoop
 a	32	binding	Const
@@ -80,41 +80,41 @@ n	32	pattern	Leaf
 n	33	1	ToName
 a	34	1	x
 a	34	2	Local	0	0
-a	34	3	7	14
+a	34	3	6	14
 a	32	names	x
 n	32	iterable	Name
 a	35	1	out
 a	35	2	Local	0	1
-a	35	3	7	19
+a	35	3	6	19
 n	32	body	Expression
 n	36	1	Assign
 n	37	1	ToName
 a	38	1	total
 a	38	2	Local	1	2
-a	38	3	7	24
+a	38	3	6	24
 a	37	2	Combine	Add
 n	37	3	Name
 a	39	1	x
 a	39	2	Local	0	0
-a	39	3	7	33
-a	37	4	7	24
+a	39	3	6	33
+a	37	4	6	24
 a	32	capture	CapturesNothing
-a	32	at	7	14
+a	32	at	6	14
 n	3	statements	Return
 n	40	1	Name
 a	41	1	total
 a	41	2	Local	0	2
-a	41	3	8	10
+a	41	3	7	10
 a	3	capture	Captures
 a	3	form	Ordinary
-a	3	at	3	1
+a	3	at	2	1
 a	2	2	Local	0	0
 n	1	statements	Expression
 n	42	1	Call
 n	43	1	Name
 a	44	1	print_line
 a	44	2	Global	19
-a	44	3	18	1
+a	44	3	17	1
 n	43	2	Single
 n	45	1	Template
 a	46	1	
@@ -123,7 +123,7 @@ n	46	2	Call
 n	47	1	Name
 a	48	1	ranked
 a	48	2	Local	0	0
-a	48	3	18	15
+a	48	3	17	15
 n	47	2	Single
 n	49	1	ArrayLit
 n	50	1	Single
@@ -138,10 +138,10 @@ n	50	1	Single
 n	55	1	Number
 a	56	1	4000000000000000
 a	56	2	Integer
-a	50	2	18	22
-a	47	3	18	21
-a	46	3	18	13
-a	43	3	18	11
+a	50	2	17	22
+a	47	3	17	21
+a	46	3	17	13
+a	43	3	17	11
 n	1	scoping	Scoped
 a	57	1	ranked
 a	1	capture	Captures

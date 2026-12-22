@@ -1,14 +1,14 @@
 kava-proved 1
 traps	1
-trap	0	8	12	Overflow	i64
+trap	0	7	12	Overflow	i64
 declared-fields	0
 bindings	2
-binding	0	5	16	i64
-binding	1	6	7	i64
+binding	0	4	16	i64
+binding	1	5	7	i64
 expressions	4
-expression	0	7	9	Binary	boolean
-expression	1	8	12	Binary	i64
-expression	2	10	20	Call	i64
-expression	3	11	20	Call	i64
+expression	0	6	9	Binary	boolean
+expression	1	7	12	Binary	i64
+expression	2	9	20	Call	i64
+expression	3	10	20	Call	i64
 signatures	1
-signature	0	5	1	"grown"	Proved(i64)	[("k", Proved(i64))]
+signature	0	4	1	"grown"	Proved(i64)	[("k", Proved(i64))]

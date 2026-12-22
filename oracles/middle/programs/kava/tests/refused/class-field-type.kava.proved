@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	5	5	type: `"x"` is string, and `this.n` is number: type `this.n` as `string`
+refused	typing	4	5	type: `"x"` is string, and `this.n` is number: type `this.n` as `string`

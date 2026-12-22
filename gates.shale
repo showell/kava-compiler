@@ -503,7 +503,6 @@ function wasm_programs(misses)
   end
   local t = re_find(r.out, "TRAPS: [^\n]*")
   local all = held(misses, "WASM_TRAPS", derived_wasm_traps(), t == nil and "missing" or t.text)
-  if all_pass_in(misses, "WASM_REFUSALS", r.out, "REFUSALS: ") == nil then all = false end
   for line in {{name = "WASM_EXPORTS", label = "EXPORTS: "}, {name = "WASM_FRAMES", label = "FRAMES: "}, {name = "WASM_COUNTED_HAND", text = WASM_COUNTED_HAND}, {name = "WASM_POISONED", text = derived_wasm_poisoned()}, {name = "WASM_HELD_PAGES", label = "HELD PAGES: "}, {name = "WASM_POISONED_FRAMES", label = "POISONED FRAMES: "}} do
     if has_key(line, "label") then
       if all_pass_in(misses, line.name, r.out, line.label) == nil then all = false end

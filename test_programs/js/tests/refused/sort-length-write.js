@@ -1,4 +1,3 @@
-// refused: unsupported: writing an array's `length` or a named property (line 6)
 // A comparator that writes the array's length, a near miss of
 // 71-sort-write-back.js: node writes the sorted items back ("3 1,2,3").
 console.log("before");

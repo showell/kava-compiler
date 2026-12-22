@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	7	6	type: `"s"` is string, and `put`'s parameter `k` is i64: type `put`'s parameter `k` as `string`
+refused	typing	6	6	type: `"s"` is string, and `put`'s parameter `k` is i64: type `put`'s parameter `k` as `string`

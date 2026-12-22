@@ -1,28 +1,28 @@
 kava-reader 1
 file	"holes-f23_untyped_class_new_field.kava"
 strip_edits	1
-strip_edits	0	{start=261, end=268, text=""}
+strip_edits	0	{start=61, end=68, text=""}
 checked_edits	2
-checked_edits	0	{start=261, end=268, text=""}
-checked_edits	1	{start=274, end=274, text=" if (!((Array.isArray(XS) && XS.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type XS: i64[] failed (holes-f23_untyped_class_new_field.kava, line 7)\");"}
+checked_edits	0	{start=61, end=68, text=""}
+checked_edits	1	{start=74, end=74, text=" if (!((Array.isArray(XS) && XS.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type XS: i64[] failed (holes-f23_untyped_class_new_field.kava, line 6)\");"}
 body_wraps	0
 uses	16
-uses	0	{name="U", index=1, line=2, column=7, role=Bound, code=Ordinary}
-uses	1	{name="a", index=9, line=4, column=10, role=FieldWritten, code=Ordinary}
-uses	2	{name="XS", index=16, line=7, column=7, role=Bound, code=Ordinary}
-uses	3	{name="u", index=26, line=8, column=10, role=Bound, code=Ordinary}
-uses	4	{name="w", index=31, line=9, column=9, role=Bound, code=Ordinary}
-uses	5	{name="U", index=34, line=9, column=17, role=Read, code=Ordinary}
-uses	6	{name="w", index=38, line=10, column=3, role=Read, code=Ordinary}
-uses	7	{name="a", index=40, line=10, column=5, role=FieldWritten, code=Ordinary}
-uses	8	{name="XS", index=42, line=10, column=9, role=Read, code=Ordinary}
-uses	9	{name="w", index=44, line=11, column=3, role=Read, code=Ordinary}
-uses	10	{name="a", index=46, line=11, column=5, role=Field, code=Ordinary}
-uses	11	{name="length", index=48, line=11, column=7, role=FieldWritten, code=Ordinary}
-uses	12	{name="u", index=53, line=13, column=1, role=Read, code=Ordinary}
-uses	13	{name="print_line", index=57, line=14, column=1, role=Read, code=Ordinary}
-uses	14	{name="XS", index=60, line=14, column=15, role=Read, code=Ordinary}
-uses	15	{name="length", index=62, line=14, column=18, role=Field, code=Ordinary}
+uses	0	{name="U", index=1, line=1, column=7, role=Bound, code=Ordinary}
+uses	1	{name="a", index=9, line=3, column=10, role=FieldWritten, code=Ordinary}
+uses	2	{name="XS", index=16, line=6, column=7, role=Bound, code=Ordinary}
+uses	3	{name="u", index=26, line=7, column=10, role=Bound, code=Ordinary}
+uses	4	{name="w", index=31, line=8, column=9, role=Bound, code=Ordinary}
+uses	5	{name="U", index=34, line=8, column=17, role=Read, code=Ordinary}
+uses	6	{name="w", index=38, line=9, column=3, role=Read, code=Ordinary}
+uses	7	{name="a", index=40, line=9, column=5, role=FieldWritten, code=Ordinary}
+uses	8	{name="XS", index=42, line=9, column=9, role=Read, code=Ordinary}
+uses	9	{name="w", index=44, line=10, column=3, role=Read, code=Ordinary}
+uses	10	{name="a", index=46, line=10, column=5, role=Field, code=Ordinary}
+uses	11	{name="length", index=48, line=10, column=7, role=FieldWritten, code=Ordinary}
+uses	12	{name="u", index=53, line=12, column=1, role=Read, code=Ordinary}
+uses	13	{name="print_line", index=57, line=13, column=1, role=Read, code=Ordinary}
+uses	14	{name="XS", index=60, line=13, column=15, role=Read, code=Ordinary}
+uses	15	{name="length", index=62, line=13, column=18, role=Field, code=Ordinary}
 constants	2
 constants	0	16
 constants	1	31

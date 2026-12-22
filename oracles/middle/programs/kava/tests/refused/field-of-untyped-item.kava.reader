@@ -1,22 +1,22 @@
 kava-reader 1
 file	"field-of-untyped-item.kava"
 strip_edits	2
-strip_edits	0	{start=503, end=532, text=""}
-strip_edits	1	{start=593, end=603, text=""}
+strip_edits	0	{start=213, end=242, text=""}
+strip_edits	1	{start=303, end=313, text=""}
 checked_edits	3
-checked_edits	0	{start=503, end=532, text=""}
-checked_edits	1	{start=593, end=603, text=""}
-checked_edits	2	{start=630, end=630, text=" if (!(($kava_is_record(first, [\"sum\"]) && $kava_is_i32(first.sum)))) $kava_fail(\"kava: type first: Checksum failed (field-of-untyped-item.kava, line 8)\");"}
+checked_edits	0	{start=213, end=242, text=""}
+checked_edits	1	{start=303, end=313, text=""}
+checked_edits	2	{start=340, end=340, text=" if (!(($kava_is_record(first, [\"sum\"]) && $kava_is_i32(first.sum)))) $kava_fail(\"kava: type first: Checksum failed (field-of-untyped-item.kava, line 7)\");"}
 body_wraps	0
 uses	8
-uses	0	{name="ledgers", index=10, line=7, column=7, role=Bound, code=Ordinary}
-uses	1	{name="map", index=18, line=7, column=24, role=Field, code=Ordinary}
-uses	2	{name="first", index=33, line=8, column=7, role=Bound, code=Ordinary}
-uses	3	{name="ledgers", index=40, line=8, column=32, role=Read, code=Ordinary}
-uses	4	{name="sum", index=45, line=8, column=43, role=Field, code=Ordinary}
-uses	5	{name="print_line", index=48, line=9, column=1, role=Read, code=Ordinary}
-uses	6	{name="first", index=51, line=9, column=15, role=Read, code=Ordinary}
-uses	7	{name="sum", index=53, line=9, column=21, role=Field, code=Ordinary}
+uses	0	{name="ledgers", index=10, line=6, column=7, role=Bound, code=Ordinary}
+uses	1	{name="map", index=18, line=6, column=24, role=Field, code=Ordinary}
+uses	2	{name="first", index=33, line=7, column=7, role=Bound, code=Ordinary}
+uses	3	{name="ledgers", index=40, line=7, column=32, role=Read, code=Ordinary}
+uses	4	{name="sum", index=45, line=7, column=43, role=Field, code=Ordinary}
+uses	5	{name="print_line", index=48, line=8, column=1, role=Read, code=Ordinary}
+uses	6	{name="first", index=51, line=8, column=15, role=Read, code=Ordinary}
+uses	7	{name="sum", index=53, line=8, column=21, role=Field, code=Ordinary}
 constants	2
 constants	0	10
 constants	1	33

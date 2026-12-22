@@ -7,11 +7,11 @@ n	3	pattern	Leaf
 n	4	1	ToName
 a	5	1	xs
 a	5	2	Local	0	0
-a	5	3	2	7
+a	5	3	1	7
 n	3	init	Initialized
 n	6	1	ArrayLit
-a	7	2	2	19
-a	3	at	2	7
+a	7	2	1	19
+a	3	at	1	7
 n	1	statements	Declare
 a	8	1	Const
 n	8	2	Declarator
@@ -19,7 +19,7 @@ n	9	pattern	Leaf
 n	10	1	ToName
 a	11	1	ys
 a	11	2	Local	0	1
-a	11	3	3	7
+a	11	3	2	7
 n	9	init	Initialized
 n	12	1	ArrayLit
 n	13	1	Single
@@ -30,30 +30,30 @@ n	13	1	Single
 n	16	1	Number
 a	17	1	4000000000000000
 a	17	2	Integer
-a	13	2	3	19
-a	9	at	3	7
+a	13	2	2	19
+a	9	at	2	7
 n	1	statements	Expression
 n	18	1	Call
 n	19	1	Member
 n	20	1	Name
 a	21	1	xs
 a	21	2	Local	0	0
-a	21	3	4	1
+a	21	3	3	1
 a	20	2	push
-a	20	3	4	3
+a	20	3	3	3
 n	19	2	Spread
 n	22	1	Name
 a	23	1	ys
 a	23	2	Local	0	1
-a	23	3	4	12
-a	22	2	4	9
-a	19	3	4	8
+a	23	3	3	12
+a	22	2	3	9
+a	19	3	3	8
 n	1	statements	Expression
 n	24	1	Call
 n	25	1	Name
 a	26	1	print_line
 a	26	2	Global	19
-a	26	3	5	1
+a	26	3	4	1
 n	25	2	Single
 n	27	1	Template
 a	28	1	
@@ -61,9 +61,9 @@ a	28	1
 n	28	2	Name
 a	29	1	xs
 a	29	2	Local	0	0
-a	29	3	5	15
-a	28	3	5	13
-a	25	3	5	11
+a	29	3	4	15
+a	28	3	4	13
+a	25	3	4	11
 n	1	scoping	Scoped
 a	30	1	xs
 a	30	1	ys

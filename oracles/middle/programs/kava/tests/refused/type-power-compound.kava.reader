@@ -1,16 +1,16 @@
 kava-reader 1
 file	"type-power-compound.kava"
 strip_edits	1
-strip_edits	0	{start=120, end=125, text=""}
+strip_edits	0	{start=45, end=50, text=""}
 checked_edits	2
-checked_edits	0	{start=120, end=125, text=""}
-checked_edits	1	{start=130, end=130, text=" if (!($kava_is_i32(x))) $kava_fail(\"kava: type x: i32 failed (type-power-compound.kava, line 3)\");"}
+checked_edits	0	{start=45, end=50, text=""}
+checked_edits	1	{start=55, end=55, text=" if (!($kava_is_i32(x))) $kava_fail(\"kava: type x: i32 failed (type-power-compound.kava, line 2)\");"}
 body_wraps	0
 uses	4
-uses	0	{name="x", index=1, line=3, column=5, role=Bound, code=Ordinary}
-uses	1	{name="x", index=7, line=4, column=1, role=Updated, code=Ordinary}
-uses	2	{name="print_line", index=11, line=5, column=1, role=Read, code=Ordinary}
-uses	3	{name="x", index=14, line=5, column=15, role=Read, code=Ordinary}
+uses	0	{name="x", index=1, line=2, column=5, role=Bound, code=Ordinary}
+uses	1	{name="x", index=7, line=3, column=1, role=Updated, code=Ordinary}
+uses	2	{name="print_line", index=11, line=4, column=1, role=Read, code=Ordinary}
+uses	3	{name="x", index=14, line=4, column=15, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0

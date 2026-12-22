@@ -1,2 +1,1 @@
-// refused: kava: arity: `a string's slice` takes exactly 2 arguments, and is given 1: pass both ends, `slice(start, "hello".length)` (line 2, column 28)
 print_line(`${"hello".slice("1")}`);

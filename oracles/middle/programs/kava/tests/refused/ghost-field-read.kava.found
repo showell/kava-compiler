@@ -1,2 +1,2 @@
 kava-found 1
-refused	ghosts	10	22	ordinary code may not read the ghost field `total`
+refused	ghosts	9	22	ordinary code may not read the ghost field `total`

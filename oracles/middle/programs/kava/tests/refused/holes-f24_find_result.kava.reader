@@ -1,22 +1,22 @@
 kava-reader 1
 file	"holes-f24_find_result.kava"
 strip_edits	1
-strip_edits	0	{start=211, end=220, text=""}
+strip_edits	0	{start=10, end=19, text=""}
 checked_edits	2
-checked_edits	0	{start=211, end=220, text=""}
-checked_edits	1	{start=229, end=229, text=" if (!((Array.isArray(GRID) && GRID.every(($kava_item_1) => (Array.isArray($kava_item_1) && $kava_item_1.every(($kava_item_2) => $kava_is_i64($kava_item_2))))))) $kava_fail(\"kava: type GRID: i64[][] failed (holes-f24_find_result.kava, line 2)\");"}
+checked_edits	0	{start=10, end=19, text=""}
+checked_edits	1	{start=28, end=28, text=" if (!((Array.isArray(GRID) && GRID.every(($kava_item_1) => (Array.isArray($kava_item_1) && $kava_item_1.every(($kava_item_2) => $kava_is_i64($kava_item_2))))))) $kava_fail(\"kava: type GRID: i64[][] failed (holes-f24_find_result.kava, line 1)\");"}
 body_wraps	0
 uses	10
-uses	0	{name="GRID", index=1, line=2, column=7, role=Bound, code=Ordinary}
-uses	1	{name="u", index=16, line=3, column=10, role=Bound, code=Ordinary}
-uses	2	{name="r", index=21, line=4, column=9, role=Bound, code=Ordinary}
-uses	3	{name="GRID", index=23, line=4, column=13, role=Read, code=Ordinary}
-uses	4	{name="find", index=25, line=4, column=18, role=Field, code=Ordinary}
-uses	5	{name="row", index=28, line=4, column=24, role=Bound, code=Ordinary}
-uses	6	{name="u", index=35, line=6, column=1, role=Read, code=Ordinary}
-uses	7	{name="print_line", index=39, line=7, column=1, role=Read, code=Ordinary}
-uses	8	{name="GRID", index=42, line=7, column=15, role=Read, code=Ordinary}
-uses	9	{name="length", index=44, line=7, column=20, role=Field, code=Ordinary}
+uses	0	{name="GRID", index=1, line=1, column=7, role=Bound, code=Ordinary}
+uses	1	{name="u", index=16, line=2, column=10, role=Bound, code=Ordinary}
+uses	2	{name="r", index=21, line=3, column=9, role=Bound, code=Ordinary}
+uses	3	{name="GRID", index=23, line=3, column=13, role=Read, code=Ordinary}
+uses	4	{name="find", index=25, line=3, column=18, role=Field, code=Ordinary}
+uses	5	{name="row", index=28, line=3, column=24, role=Bound, code=Ordinary}
+uses	6	{name="u", index=35, line=5, column=1, role=Read, code=Ordinary}
+uses	7	{name="print_line", index=39, line=6, column=1, role=Read, code=Ordinary}
+uses	8	{name="GRID", index=42, line=6, column=15, role=Read, code=Ordinary}
+uses	9	{name="length", index=44, line=6, column=20, role=Field, code=Ordinary}
 constants	2
 constants	0	1
 constants	1	21

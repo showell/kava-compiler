@@ -1,4 +1,3 @@
-// trap: kava: item read outside the array: `[]`
 // A boolean's item read at the length traps; at length - 1 it reads.
 const flags: boolean[] = [true, false];
 flags.push(true);

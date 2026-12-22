@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	3	13	type: `s` takes a sign, which converts it to a number, but it is a string: write `Number(s)` of it
+refused	typing	2	13	type: `s` takes a sign, which converts it to a number, but it is a string: write `Number(s)` of it

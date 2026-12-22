@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	3	7	type: a pattern takes a { a: number }[] apart, and its untyped names could change the parts: read its parts by their typed name instead
+refused	typing	2	7	type: a pattern takes a { a: number }[] apart, and its untyped names could change the parts: read its parts by their typed name instead

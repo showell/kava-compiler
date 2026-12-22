@@ -1,23 +1,23 @@
 kava-reader 1
 file	"item-captured.kava"
 strip_edits	1
-strip_edits	0	{start=97, end=101, text=""}
+strip_edits	0	{start=0, end=4, text=""}
 checked_edits	2
-checked_edits	0	{start=97, end=101, text=""}
-checked_edits	1	{start=101, end=106, text="let"}
+checked_edits	0	{start=0, end=4, text=""}
+checked_edits	1	{start=4, end=9, text="let"}
 body_wraps	0
 uses	11
-uses	0	{name="rows", index=2, line=2, column=11, role=Bound, code=Ordinary}
-uses	1	{name="later", index=15, line=3, column=7, role=Bound, code=Ordinary}
-uses	2	{name="row", index=23, line=4, column=12, role=Bound, code=Ordinary}
-uses	3	{name="rows", index=25, line=4, column=19, role=Read, code=Ordinary}
-uses	4	{name="later", index=27, line=4, column=25, role=Read, code=Ordinary}
-uses	5	{name="push", index=29, line=4, column=31, role=Field, code=Ordinary}
-uses	6	{name="row", index=34, line=4, column=42, role=Read, code=Ordinary}
-uses	7	{name="length", index=36, line=4, column=46, role=Field, code=Ordinary}
-uses	8	{name="print_line", index=39, line=5, column=1, role=Read, code=Ordinary}
-uses	9	{name="later", index=42, line=5, column=15, role=Read, code=Ordinary}
-uses	10	{name="length", index=44, line=5, column=21, role=Field, code=Ordinary}
+uses	0	{name="rows", index=2, line=1, column=11, role=Bound, code=Ordinary}
+uses	1	{name="later", index=15, line=2, column=7, role=Bound, code=Ordinary}
+uses	2	{name="row", index=23, line=3, column=12, role=Bound, code=Ordinary}
+uses	3	{name="rows", index=25, line=3, column=19, role=Read, code=Ordinary}
+uses	4	{name="later", index=27, line=3, column=25, role=Read, code=Ordinary}
+uses	5	{name="push", index=29, line=3, column=31, role=Field, code=Ordinary}
+uses	6	{name="row", index=34, line=3, column=42, role=Read, code=Ordinary}
+uses	7	{name="length", index=36, line=3, column=46, role=Field, code=Ordinary}
+uses	8	{name="print_line", index=39, line=4, column=1, role=Read, code=Ordinary}
+uses	9	{name="later", index=42, line=4, column=15, role=Read, code=Ordinary}
+uses	10	{name="length", index=44, line=4, column=21, role=Field, code=Ordinary}
 constants	2
 constants	0	15
 constants	1	23
@@ -28,7 +28,7 @@ loops	0	{first=20, past=39}
 bodies	1
 bodies	0	{first=34, past=37}
 loop_bodies	1
-loop_bodies	0	{line=4, first=27, past=39}
+loop_bodies	0	{line=3, first=27, past=39}
 sites	1
 sites	0	{index=29, kind=Called("push")}
 cost_claims	0

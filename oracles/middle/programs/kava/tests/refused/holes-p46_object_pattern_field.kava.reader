@@ -1,24 +1,24 @@
 kava-reader 1
 file	"holes-p46_object_pattern_field.kava"
 strip_edits	2
-strip_edits	0	{start=164, end=169, text=""}
-strip_edits	1	{start=181, end=193, text=""}
+strip_edits	0	{start=12, end=17, text=""}
+strip_edits	1	{start=29, end=41, text=""}
 checked_edits	5
-checked_edits	0	{start=164, end=169, text=""}
-checked_edits	1	{start=181, end=193, text=""}
-checked_edits	2	{start=205, end=205, text=" if (!(($kava_is_record(r, [\"a\"]) && $kava_is_i64(r.a)))) $kava_fail(\"kava: type r: { a: i64 } failed (holes-p46_object_pattern_field.kava, line 3)\");"}
-checked_edits	3	{start=237, end=243, text="{ const result ="}
-checked_edits	4	{start=248, end=248, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (holes-p46_object_pattern_field.kava, line 2)\"); return result; }"}
+checked_edits	0	{start=12, end=17, text=""}
+checked_edits	1	{start=29, end=41, text=""}
+checked_edits	2	{start=53, end=53, text=" if (!(($kava_is_record(r, [\"a\"]) && $kava_is_i64(r.a)))) $kava_fail(\"kava: type r: { a: i64 } failed (holes-p46_object_pattern_field.kava, line 2)\");"}
+checked_edits	3	{start=85, end=91, text="{ const result ="}
+checked_edits	4	{start=96, end=96, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (holes-p46_object_pattern_field.kava, line 1)\"); return result; }"}
 body_wraps	0
 uses	8
-uses	0	{name="g", index=1, line=2, column=10, role=Bound, code=Ordinary}
-uses	1	{name="r", index=8, line=3, column=9, role=Bound, code=Ordinary}
-uses	2	{name="r", index=26, line=4, column=9, role=Read, code=Ordinary}
-uses	3	{name="a", index=28, line=4, column=11, role=Field, code=Ordinary}
-uses	4	{name="r", index=39, line=5, column=10, role=Read, code=Ordinary}
-uses	5	{name="a", index=41, line=5, column=12, role=Field, code=Ordinary}
-uses	6	{name="print_line", index=44, line=7, column=1, role=Read, code=Ordinary}
-uses	7	{name="g", index=47, line=7, column=15, role=Read, code=Ordinary}
+uses	0	{name="g", index=1, line=1, column=10, role=Bound, code=Ordinary}
+uses	1	{name="r", index=8, line=2, column=9, role=Bound, code=Ordinary}
+uses	2	{name="r", index=26, line=3, column=9, role=Read, code=Ordinary}
+uses	3	{name="a", index=28, line=3, column=11, role=Field, code=Ordinary}
+uses	4	{name="r", index=39, line=4, column=10, role=Read, code=Ordinary}
+uses	5	{name="a", index=41, line=4, column=12, role=Field, code=Ordinary}
+uses	6	{name="print_line", index=44, line=6, column=1, role=Read, code=Ordinary}
+uses	7	{name="g", index=47, line=6, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	8
 ghost_names	0

@@ -14,45 +14,45 @@ n	6	pattern	Leaf
 n	7	1	ToName
 a	8	1	xs
 a	8	2	Local	0	1
-a	8	3	3	9
+a	8	3	2	9
 n	6	init	Initialized
 n	9	1	ArrayLit
-a	10	2	3	21
-a	6	at	3	9
+a	10	2	2	21
+a	6	at	2	9
 n	3	statements	Expression
 n	11	1	Assign
 n	12	1	ToIndex
 n	13	1	Name
 a	14	1	xs
 a	14	2	Local	0	1
-a	14	3	4	3
+a	14	3	3	3
 n	13	2	Name
 a	15	1	k
 a	15	2	Local	0	0
-a	15	3	4	6
+a	15	3	3	6
 a	12	2	Set
 n	12	3	Number
 a	16	1	3ff0000000000000
 a	16	2	Integer
-a	12	4	4	3
+a	12	4	3	3
 n	3	statements	Return
 n	17	1	Member
 n	18	1	Name
 a	19	1	xs
 a	19	2	Local	0	1
-a	19	3	5	10
+a	19	3	4	10
 a	18	2	length
-a	18	3	5	12
+a	18	3	4	12
 a	3	capture	CapturesNothing
 a	3	form	Ordinary
-a	3	at	2	1
+a	3	at	1	1
 a	2	2	Local	0	0
 n	1	statements	Expression
 n	20	1	Call
 n	21	1	Name
 a	22	1	print_line
 a	22	2	Global	19
-a	22	3	7	1
+a	22	3	6	1
 n	21	2	Single
 n	23	1	Template
 a	24	1	
@@ -61,13 +61,13 @@ n	24	2	Call
 n	25	1	Name
 a	26	1	g
 a	26	2	Local	0	0
-a	26	3	7	15
+a	26	3	6	15
 n	25	2	Single
 n	27	1	Text
 a	28	1	length
-a	25	3	7	16
-a	24	3	7	13
-a	21	3	7	11
+a	25	3	6	16
+a	24	3	6	13
+a	21	3	6	11
 n	1	scoping	Scoped
 a	29	1	g
 a	1	capture	Captures

@@ -1,13 +1,13 @@
 kava-proved 1
 traps	1
-trap	0	5	24	Stepped(Increment)	i64
+trap	0	4	24	Stepped(Increment)	i64
 declared-fields	0
 bindings	2
-binding	0	2	16	Items(string)
-binding	1	3	7	i64
+binding	0	1	16	Items(string)
+binding	1	2	7	i64
 expressions	3
-expression	0	5	24	Step	i64
-expression	1	12	20	Call	i64
-expression	2	12	21	ArrayLit	Items(string)
+expression	0	4	24	Step	i64
+expression	1	11	20	Call	i64
+expression	2	11	21	ArrayLit	Items(string)
 signatures	1
-signature	0	2	1	"spans"	Proved(i64)	[("ps", Proved(Items(string)))]
+signature	0	1	1	"spans"	Proved(i64)	[("ps", Proved(Items(string)))]

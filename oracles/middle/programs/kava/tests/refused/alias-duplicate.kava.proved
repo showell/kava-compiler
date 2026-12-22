@@ -1,2 +1,2 @@
 kava-proved 1
-refused	reader	3	6	type: a second alias `Point`: an alias is declared once: rename this one, or delete it
+refused	reader	2	6	type: a second alias `Point`: an alias is declared once: rename this one, or delete it

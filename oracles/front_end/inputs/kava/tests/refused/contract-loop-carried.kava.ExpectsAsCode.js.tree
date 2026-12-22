@@ -10,10 +10,10 @@ n	3	statements	Return
 n	5	1	Name
 a	6	1	n
 a	6	2	Local	0	0
-a	6	3	3	10
+a	6	3	2	10
 a	3	capture	CapturesNothing
 a	3	form	Ordinary
-a	3	at	2	1
+a	3	at	1	1
 a	2	2	Local	0	0
 n	1	statements	FunctionDeclaration
 n	7	1	FunctionDefinition
@@ -29,12 +29,12 @@ n	11	pattern	Leaf
 n	12	1	ToName
 a	13	1	i
 a	13	2	Local	0	1
-a	13	3	6	7
+a	13	3	5	7
 n	11	init	Initialized
 n	14	1	Number
 a	15	1	0000000000000000
 a	15	2	Integer
-a	11	at	6	7
+a	11	at	5	7
 n	8	statements	While
 n	16	1	WhileLoop
 n	17	test	Binary
@@ -42,12 +42,12 @@ a	18	1	Less
 n	18	2	Name
 a	19	1	i
 a	19	2	Local	0	1
-a	19	3	7	10
+a	19	3	6	10
 n	18	3	Name
 a	20	1	k
 a	20	2	Local	0	0
-a	20	3	7	14
-a	18	4	7	12
+a	20	3	6	14
+a	18	4	6	12
 n	17	body	BlockStatement
 n	21	1	Block
 n	22	statements	Expression
@@ -55,21 +55,21 @@ n	23	1	Call
 n	24	1	Name
 a	25	1	digit
 a	25	2	Local	1	0
-a	25	3	8	5
+a	25	3	7	5
 n	24	2	Single
 n	26	1	Name
 a	27	1	i
 a	27	2	Local	0	1
-a	27	3	8	11
-a	24	3	8	10
+a	27	3	7	11
+a	24	3	7	10
 n	22	statements	Expression
 n	28	1	Update
 n	29	1	ToName
 a	30	1	i
 a	30	2	Local	0	1
-a	30	3	9	7
+a	30	3	8	7
 a	29	2	Increment
-a	29	3	9	5
+a	29	3	8	5
 n	22	scoping	Unscoped
 a	22	capture	CapturesNothing
 a	17	order	TestFirst
@@ -77,17 +77,17 @@ n	8	statements	Return
 n	32	1	Name
 a	33	1	i
 a	33	2	Local	0	1
-a	33	3	11	10
+a	33	3	10	10
 a	8	capture	CapturesNothing
 a	8	form	Ordinary
-a	8	at	5	1
+a	8	at	4	1
 a	7	2	Local	0	1
 n	1	statements	Expression
 n	34	1	Call
 n	35	1	Name
 a	36	1	print_line
 a	36	2	Global	19
-a	36	3	13	1
+a	36	3	12	1
 n	35	2	Single
 n	37	1	Template
 a	38	1	
@@ -96,14 +96,14 @@ n	38	2	Call
 n	39	1	Name
 a	40	1	digits
 a	40	2	Local	0	1
-a	40	3	13	15
+a	40	3	12	15
 n	39	2	Single
 n	41	1	Number
 a	42	1	4014000000000000
 a	42	2	Integer
-a	39	3	13	21
-a	38	3	13	13
-a	35	3	13	11
+a	39	3	12	21
+a	38	3	12	13
+a	35	3	12	11
 n	1	scoping	Scoped
 a	43	1	digit
 a	43	1	digits

@@ -1,21 +1,21 @@
 kava-reader 1
 file	"named-function-expression.kava"
 strip_edits	2
-strip_edits	0	{start=183, end=191, text=""}
-strip_edits	1	{start=192, end=200, text=""}
+strip_edits	0	{start=26, end=34, text=""}
+strip_edits	1	{start=35, end=43, text=""}
 checked_edits	4
-checked_edits	0	{start=183, end=191, text=""}
-checked_edits	1	{start=192, end=200, text=""}
-checked_edits	2	{start=203, end=209, text="{ const result ="}
-checked_edits	3	{start=216, end=216, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (named-function-expression.kava, line 2)\"); return result; }"}
+checked_edits	0	{start=26, end=34, text=""}
+checked_edits	1	{start=35, end=43, text=""}
+checked_edits	2	{start=46, end=52, text="{ const result ="}
+checked_edits	3	{start=59, end=59, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (named-function-expression.kava, line 1)\"); return result; }"}
 body_wraps	0
 uses	6
-uses	0	{name="g", index=1, line=2, column=7, role=Bound, code=Ordinary}
-uses	1	{name="inner", index=4, line=2, column=20, role=Bound, code=Ordinary}
-uses	2	{name="n", index=6, line=2, column=26, role=Bound, code=Ordinary}
-uses	3	{name="n", index=14, line=2, column=54, role=Read, code=Ordinary}
-uses	4	{name="print_line", index=20, line=3, column=1, role=Read, code=Ordinary}
-uses	5	{name="g", index=23, line=3, column=15, role=Read, code=Ordinary}
+uses	0	{name="g", index=1, line=1, column=7, role=Bound, code=Ordinary}
+uses	1	{name="inner", index=4, line=1, column=20, role=Bound, code=Ordinary}
+uses	2	{name="n", index=6, line=1, column=26, role=Bound, code=Ordinary}
+uses	3	{name="n", index=14, line=1, column=54, role=Read, code=Ordinary}
+uses	4	{name="print_line", index=20, line=2, column=1, role=Read, code=Ordinary}
+uses	5	{name="g", index=23, line=2, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	1
 ghost_names	0
@@ -33,7 +33,7 @@ functions	0	{name="inner", first=13, past=18}
 bodies_typed	1
 bodies_typed	0	{first=13, past=18, typed=true}
 edge_guards	1
-edge_guards	0	{name="inner", guards=[{position=0, test="typeof $kava_a[0] === \"number\"", what="type n: number", line=2}]}
+edge_guards	0	{name="inner", guards=[{position=0, test="typeof $kava_a[0] === \"number\"", what="type n: number", line=1}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

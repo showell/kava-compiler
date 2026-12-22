@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	4	25	type: `take` on a i64[] isn't among the methods the type rules know: use `push`, `pop`, `includes`, `index_of`, `join`, `slice` or `filter`, or a loop
+refused	typing	3	25	type: `take` on a i64[] isn't among the methods the type rules know: use `push`, `pop`, `includes`, `index_of`, `join`, `slice` or `filter`, or a loop

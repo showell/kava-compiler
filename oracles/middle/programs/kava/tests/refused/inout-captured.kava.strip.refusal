@@ -1,1 +1,1 @@
-kava: `xs` is lent for change (`inout`), and a closure can't take a loan (line 3, column 16)
+kava: `xs` is lent for change (`inout`), and a closure can't take a loan (line 2, column 16)

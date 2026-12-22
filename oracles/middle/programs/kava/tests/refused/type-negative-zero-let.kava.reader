@@ -1,15 +1,15 @@
 kava-reader 1
 file	"type-negative-zero-let.kava"
 strip_edits	1
-strip_edits	0	{start=143, end=148, text=""}
+strip_edits	0	{start=77, end=82, text=""}
 checked_edits	2
-checked_edits	0	{start=143, end=148, text=""}
-checked_edits	1	{start=154, end=154, text=" if (!($kava_is_i64(x))) $kava_fail(\"kava: type x: i64 failed (type-negative-zero-let.kava, line 3)\");"}
+checked_edits	0	{start=77, end=82, text=""}
+checked_edits	1	{start=88, end=88, text=" if (!($kava_is_i64(x))) $kava_fail(\"kava: type x: i64 failed (type-negative-zero-let.kava, line 2)\");"}
 body_wraps	0
 uses	3
-uses	0	{name="x", index=1, line=3, column=5, role=Bound, code=Ordinary}
-uses	1	{name="print_line", index=8, line=4, column=1, role=Read, code=Ordinary}
-uses	2	{name="x", index=11, line=4, column=15, role=Read, code=Ordinary}
+uses	0	{name="x", index=1, line=2, column=5, role=Bound, code=Ordinary}
+uses	1	{name="print_line", index=8, line=3, column=1, role=Read, code=Ordinary}
+uses	2	{name="x", index=11, line=3, column=15, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0

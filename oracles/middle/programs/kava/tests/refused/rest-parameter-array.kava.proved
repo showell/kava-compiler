@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	10	17	type: `a` is i32[], and an item of `g`'s rest parameter `xs` is i32: each argument there is one item: pass its items one by one
+refused	typing	9	17	type: `a` is i32[], and an item of `g`'s rest parameter `xs` is i32: each argument there is one item: pass its items one by one

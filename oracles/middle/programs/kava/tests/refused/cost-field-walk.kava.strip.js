@@ -1,4 +1,3 @@
-// refused: cost: the loop at line 21 walks the length of `o.a`, so kava can't trace it to a size the claim `xs.length` names: walk a parameter or a local by name (line 21, column 3)
 function total(vs) {
   let s = 0;
   for (const v of vs) s += v;

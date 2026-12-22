@@ -1,4 +1,3 @@
-// refused: cost: the loop at line 13 walks `xs`, which the function passes to `stash`, which lets it escape at line 11, where anything may grow it, so kava can't bound its trips by the claim `xs.length`: grow a fresh array instead, and walk it after the loop (line 13, column 3)
 let G        = [];
 function stash(a       )       {
   G = a;

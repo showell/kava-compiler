@@ -1,4 +1,3 @@
-// refused: `a` is spent: it was handed over at line 8 (line 9, column 15)
 function push(    xs          , x        )               {
   xs.push(x);
   return xs;

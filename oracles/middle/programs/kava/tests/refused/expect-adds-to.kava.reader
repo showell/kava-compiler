@@ -1,16 +1,16 @@
 kava-reader 1
 file	"expect-adds-to.kava"
 strip_edits	1
-strip_edits	0	{start=87, end=92, text=""}
+strip_edits	0	{start=9, end=14, text=""}
 checked_edits	2
-checked_edits	0	{start=87, end=92, text=""}
-checked_edits	1	{start=97, end=97, text=" if (!($kava_is_i32(total))) $kava_fail(\"kava: type total: i32 failed (expect-adds-to.kava, line 2)\");"}
+checked_edits	0	{start=9, end=14, text=""}
+checked_edits	1	{start=19, end=19, text=" if (!($kava_is_i32(total))) $kava_fail(\"kava: type total: i32 failed (expect-adds-to.kava, line 1)\");"}
 body_wraps	0
 uses	4
-uses	0	{name="total", index=1, line=2, column=5, role=Bound, code=Ordinary}
-uses	1	{name="total", index=8, line=3, column=8, role=Updated, code=Ordinary}
-uses	2	{name="print_line", index=12, line=4, column=1, role=Read, code=Ordinary}
-uses	3	{name="total", index=15, line=4, column=15, role=Read, code=Ordinary}
+uses	0	{name="total", index=1, line=1, column=5, role=Bound, code=Ordinary}
+uses	1	{name="total", index=8, line=2, column=8, role=Updated, code=Ordinary}
+uses	2	{name="print_line", index=12, line=3, column=1, role=Read, code=Ordinary}
+uses	3	{name="total", index=15, line=3, column=15, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -37,4 +37,4 @@ typed_parameters	0
 typed_fields	0
 tree_cuts	0
 expects	1
-expects	0	{keyword=7, past=12, span={start=98, end=116, first={line=3, column=1}, past={line=3, column=19}}}
+expects	0	{keyword=7, past=12, span={start=20, end=38, first={line=2, column=1}, past={line=2, column=19}}}

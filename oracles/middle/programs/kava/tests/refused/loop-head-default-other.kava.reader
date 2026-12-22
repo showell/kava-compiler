@@ -1,28 +1,28 @@
 kava-reader 1
 file	"loop-head-default-other.kava"
 strip_edits	3
-strip_edits	0	{start=384, end=393, text=""}
-strip_edits	1	{start=394, end=399, text=""}
-strip_edits	2	{start=409, end=414, text=""}
+strip_edits	0	{start=137, end=146, text=""}
+strip_edits	1	{start=147, end=152, text=""}
+strip_edits	2	{start=162, end=167, text=""}
 checked_edits	6
-checked_edits	0	{start=384, end=393, text=""}
-checked_edits	1	{start=394, end=399, text=""}
-checked_edits	2	{start=409, end=414, text=""}
-checked_edits	3	{start=419, end=419, text=" if (!($kava_is_i64(t))) $kava_fail(\"kava: type t: i64 failed (loop-head-default-other.kava, line 5)\");"}
-checked_edits	4	{start=462, end=468, text="{ const result ="}
-checked_edits	5	{start=471, end=471, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (loop-head-default-other.kava, line 4)\"); return result; }"}
+checked_edits	0	{start=137, end=146, text=""}
+checked_edits	1	{start=147, end=152, text=""}
+checked_edits	2	{start=162, end=167, text=""}
+checked_edits	3	{start=172, end=172, text=" if (!($kava_is_i64(t))) $kava_fail(\"kava: type t: i64 failed (loop-head-default-other.kava, line 4)\");"}
+checked_edits	4	{start=215, end=221, text="{ const result ="}
+checked_edits	5	{start=224, end=224, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (loop-head-default-other.kava, line 3)\"); return result; }"}
 body_wraps	0
 uses	10
-uses	0	{name="firsts", index=1, line=4, column=10, role=Bound, code=Ordinary}
-uses	1	{name="grid", index=3, line=4, column=17, role=Bound, code=Ordinary}
-uses	2	{name="t", index=15, line=5, column=7, role=Bound, code=Ordinary}
-uses	3	{name="a", index=25, line=6, column=15, role=Bound, code=Ordinary}
-uses	4	{name="grid", index=30, line=6, column=27, role=Read, code=Ordinary}
-uses	5	{name="t", index=32, line=6, column=33, role=Updated, code=Ordinary}
-uses	6	{name="a", index=34, line=6, column=38, role=Read, code=Ordinary}
-uses	7	{name="t", index=37, line=7, column=10, role=Read, code=Ordinary}
-uses	8	{name="print_line", index=40, line=9, column=1, role=Read, code=Ordinary}
-uses	9	{name="firsts", index=43, line=9, column=15, role=Read, code=Ordinary}
+uses	0	{name="firsts", index=1, line=3, column=10, role=Bound, code=Ordinary}
+uses	1	{name="grid", index=3, line=3, column=17, role=Bound, code=Ordinary}
+uses	2	{name="t", index=15, line=4, column=7, role=Bound, code=Ordinary}
+uses	3	{name="a", index=25, line=5, column=15, role=Bound, code=Ordinary}
+uses	4	{name="grid", index=30, line=5, column=27, role=Read, code=Ordinary}
+uses	5	{name="t", index=32, line=5, column=33, role=Updated, code=Ordinary}
+uses	6	{name="a", index=34, line=5, column=38, role=Read, code=Ordinary}
+uses	7	{name="t", index=37, line=6, column=10, role=Read, code=Ordinary}
+uses	8	{name="print_line", index=40, line=8, column=1, role=Read, code=Ordinary}
+uses	9	{name="firsts", index=43, line=8, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	25
 ghost_names	0
@@ -32,7 +32,7 @@ loops	0	{first=21, past=36}
 bodies	1
 bodies	0	{first=14, past=39}
 loop_bodies	1
-loop_bodies	0	{line=6, first=32, past=36}
+loop_bodies	0	{line=5, first=32, past=36}
 sites	1
 sites	0	{index=32, kind=Grown("t")}
 cost_claims	0
@@ -43,7 +43,7 @@ functions	0	{name="firsts", first=14, past=39}
 bodies_typed	1
 bodies_typed	0	{first=14, past=39, typed=true}
 edge_guards	1
-edge_guards	0	{name="firsts", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => (Array.isArray($kava_item_1) && $kava_item_1.every(($kava_item_2) => $kava_is_i64($kava_item_2)))))", what="type grid: i64[][]", line=4}]}
+edge_guards	0	{name="firsts", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => (Array.isArray($kava_item_1) && $kava_item_1.every(($kava_item_2) => $kava_is_i64($kava_item_2)))))", what="type grid: i64[][]", line=3}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

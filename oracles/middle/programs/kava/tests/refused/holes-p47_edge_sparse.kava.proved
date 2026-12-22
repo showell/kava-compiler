@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	10	16	type: `a` has no known type (it is an array written with no type), and `first`'s parameter `xs` is i64[]: annotate where `a` comes from as `i64[]`
+refused	typing	9	16	type: `a` has no known type (it is an array written with no type), and `first`'s parameter `xs` is i64[]: annotate where `a` comes from as `i64[]`

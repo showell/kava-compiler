@@ -1,27 +1,27 @@
 kava-proved 1
 traps	4
-trap	0	7	34	Stepped(Increment)	i64
-trap	1	8	25	Overflow	i64
-trap	2	8	20	Indexed	-
-trap	3	10	13	Overflow	i32
+trap	0	6	34	Stepped(Increment)	i64
+trap	1	7	25	Overflow	i64
+trap	2	7	20	Indexed	-
+trap	3	9	13	Overflow	i32
 declared-fields	0
 bindings	8
-binding	0	5	19	Items(i32)
-binding	1	5	30	i64
-binding	2	5	40	i64
-binding	3	5	51	i64
-binding	4	6	6	i32
-binding	5	7	11	i64
-binding	6	8	9	i32
-binding	7	14	7	Items(i32)
+binding	0	4	19	Items(i32)
+binding	1	4	30	i64
+binding	2	4	40	i64
+binding	3	4	51	i64
+binding	4	5	6	i32
+binding	5	6	11	i64
+binding	6	7	9	i32
+binding	7	13	7	Items(i32)
 expressions	8
-expression	0	7	28	Binary	boolean
-expression	1	7	34	Step	i64
-expression	2	8	20	Index	i32
-expression	3	8	25	Binary	i64
-expression	4	10	13	Binary	i32
-expression	5	14	19	ArrayLit	Items(i32)
-expression	6	15	23	Call	i32
-expression	7	16	23	Call	i32
+expression	0	6	28	Binary	boolean
+expression	1	6	34	Step	i64
+expression	2	7	20	Index	i32
+expression	3	7	25	Binary	i64
+expression	4	9	13	Binary	i32
+expression	5	13	19	ArrayLit	Items(i32)
+expression	6	14	23	Call	i32
+expression	7	15	23	Call	i32
 signatures	1
-signature	0	5	1	"span_sum"	Proved(i32)	[("px", Proved(Items(i32))), ("row", Proved(i64)), ("from", Proved(i64)), ("to", Proved(i64))]
+signature	0	4	1	"span_sum"	Proved(i32)	[("px", Proved(Items(i32))), ("row", Proved(i64)), ("from", Proved(i64)), ("to", Proved(i64))]

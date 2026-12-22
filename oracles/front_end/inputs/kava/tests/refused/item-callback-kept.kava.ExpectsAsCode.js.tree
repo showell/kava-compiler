@@ -7,7 +7,7 @@ n	3	pattern	Leaf
 n	4	1	ToName
 a	5	1	rows
 a	5	2	Local	0	0
-a	5	3	2	11
+a	5	3	1	11
 n	3	init	Initialized
 n	6	1	ArrayLit
 n	7	1	Single
@@ -16,16 +16,16 @@ n	9	1	Single
 n	10	1	Number
 a	11	1	3ff0000000000000
 a	11	2	Integer
-a	9	2	2	19
+a	9	2	1	19
 n	7	1	Single
 n	12	1	ArrayLit
 n	13	1	Single
 n	14	1	Number
 a	15	1	4000000000000000
 a	15	2	Integer
-a	13	2	2	24
-a	7	2	2	18
-a	3	at	2	11
+a	13	2	1	24
+a	7	2	1	18
+a	3	at	1	11
 n	1	statements	Declare
 a	16	1	Const
 n	16	2	Declarator
@@ -33,20 +33,20 @@ n	17	pattern	Leaf
 n	18	1	ToName
 a	19	1	out
 a	19	2	Local	0	1
-a	19	3	3	7
+a	19	3	2	7
 n	17	init	Initialized
 n	20	1	ArrayLit
-a	21	2	3	13
-a	17	at	3	7
+a	21	2	2	13
+a	17	at	2	7
 n	1	statements	Expression
 n	22	1	Call
 n	23	1	Member
 n	24	1	Name
 a	25	1	rows
 a	25	2	Local	0	0
-a	25	3	4	1
+a	25	3	3	1
 a	24	2	for_each
-a	24	3	4	5
+a	24	3	3	5
 n	23	2	Single
 n	26	1	Function
 n	27	1	FunctionDefinition
@@ -60,25 +60,25 @@ n	31	1	Member
 n	32	1	Name
 a	33	1	out
 a	33	2	Local	1	1
-a	33	3	4	24
+a	33	3	3	24
 a	32	2	push
-a	32	3	4	27
+a	32	3	3	27
 n	31	2	Single
 n	34	1	Name
 a	35	1	row
 a	35	2	Local	0	0
-a	35	3	4	33
-a	31	3	4	32
+a	35	3	3	33
+a	31	3	3	32
 a	28	capture	CapturesNothing
 a	28	form	Ordinary
-a	28	at	4	15
-a	23	3	4	14
+a	28	at	3	15
+a	23	3	3	14
 n	1	statements	Expression
 n	36	1	Call
 n	37	1	Name
 a	38	1	print_line
 a	38	2	Global	19
-a	38	3	5	1
+a	38	3	4	1
 n	37	2	Single
 n	39	1	Template
 a	40	1	
@@ -86,9 +86,9 @@ a	40	1
 n	40	2	Name
 a	41	1	out
 a	41	2	Local	0	1
-a	41	3	5	15
-a	40	3	5	13
-a	37	3	5	11
+a	41	3	4	15
+a	40	3	4	13
+a	37	3	4	11
 n	1	scoping	Scoped
 a	42	1	rows
 a	42	1	out

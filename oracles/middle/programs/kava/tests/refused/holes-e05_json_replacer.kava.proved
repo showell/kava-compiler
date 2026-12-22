@@ -1,2 +1,2 @@
 kava-proved 1
-refused	builtins	4	3	builtins: `JSON` isn't in kava: its builtins are listed in LANGUAGE.md, section 2.19
+refused	builtins	3	3	builtins: `JSON` isn't in kava: its builtins are listed in LANGUAGE.md, section 2.19

@@ -1,2 +1,2 @@
 kava-proved 1
-refused	found	7	13	fact left out: `made`'s result is `own`, and the plain name `p` doesn't hold it, so nothing would free it: hold it, `own const p = ...`
+refused	found	6	13	fact left out: `made`'s result is `own`, and the plain name `p` doesn't hold it, so nothing would free it: hold it, `own const p = ...`

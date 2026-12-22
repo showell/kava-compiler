@@ -1,4 +1,3 @@
-// refused: `xs` is lent for change (`inout`), and a closure can't take a loan (line 3, column 16)
 function later(inout xs) {
   return () => xs.length;
 }

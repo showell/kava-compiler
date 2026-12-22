@@ -1,14 +1,14 @@
 kava-proved 1
 traps	2
-trap	0	4	26	Overflow	i64
-trap	1	4	12	Overflow	i64
+trap	0	3	26	Overflow	i64
+trap	1	3	12	Overflow	i64
 declared-fields	0
 bindings	1
-binding	0	2	20	i64
+binding	0	1	20	i64
 expressions	4
-expression	0	3	9	Binary	boolean
-expression	1	4	12	Binary	i64
-expression	2	4	23	Call	i64
-expression	3	4	26	Binary	i64
+expression	0	2	9	Binary	boolean
+expression	1	3	12	Binary	i64
+expression	2	3	23	Call	i64
+expression	3	3	26	Binary	i64
 signatures	1
-signature	0	2	1	"countDown"	Proved(i64)	[("n", Proved(i64))]
+signature	0	1	1	"countDown"	Proved(i64)	[("n", Proved(i64))]

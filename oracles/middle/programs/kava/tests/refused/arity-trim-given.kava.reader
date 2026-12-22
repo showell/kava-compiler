@@ -1,16 +1,16 @@
 kava-reader 1
 file	"arity-trim-given.kava"
 strip_edits	1
-strip_edits	0	{start=183, end=191, text=""}
+strip_edits	0	{start=72, end=80, text=""}
 checked_edits	2
-checked_edits	0	{start=183, end=191, text=""}
-checked_edits	1	{start=200, end=200, text=" if (!(typeof s === \"string\")) $kava_fail(\"kava: type s: string failed (arity-trim-given.kava, line 3)\");"}
+checked_edits	0	{start=72, end=80, text=""}
+checked_edits	1	{start=89, end=89, text=" if (!(typeof s === \"string\")) $kava_fail(\"kava: type s: string failed (arity-trim-given.kava, line 2)\");"}
 body_wraps	0
 uses	4
-uses	0	{name="s", index=1, line=3, column=7, role=Bound, code=Ordinary}
-uses	1	{name="print_line", index=7, line=4, column=1, role=Read, code=Ordinary}
-uses	2	{name="s", index=10, line=4, column=15, role=Read, code=Ordinary}
-uses	3	{name="trim", index=12, line=4, column=17, role=Field, code=Ordinary}
+uses	0	{name="s", index=1, line=2, column=7, role=Bound, code=Ordinary}
+uses	1	{name="print_line", index=7, line=3, column=1, role=Read, code=Ordinary}
+uses	2	{name="s", index=10, line=3, column=15, role=Read, code=Ordinary}
+uses	3	{name="trim", index=12, line=3, column=17, role=Field, code=Ordinary}
 constants	1
 constants	0	1
 ghost_names	0

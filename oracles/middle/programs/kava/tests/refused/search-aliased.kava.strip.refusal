@@ -1,1 +1,1 @@
-kava: search: `index_of_starting_at` is kava's own search from a position, written only as a call, `index_of_starting_at(s, t, start)`: call it where the search is made (line 4, column 11)
+kava: search: `index_of_starting_at` is kava's own search from a position, written only as a call, `index_of_starting_at(s, t, start)`: call it where the search is made (line 3, column 11)

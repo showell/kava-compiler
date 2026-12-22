@@ -1,25 +1,25 @@
 kava-reader 1
 file	"expect-lends-for-change.kava"
 strip_edits	2
-strip_edits	0	{start=95, end=101, text=""}
-strip_edits	1	{start=168, end=174, text=""}
+strip_edits	0	{start=14, end=20, text=""}
+strip_edits	1	{start=87, end=93, text=""}
 checked_edits	2
-checked_edits	0	{start=95, end=101, text=""}
-checked_edits	1	{start=168, end=174, text=""}
+checked_edits	0	{start=14, end=20, text=""}
+checked_edits	1	{start=87, end=93, text=""}
 body_wraps	0
 uses	12
-uses	0	{name="grow", index=1, line=2, column=10, role=Bound, code=Ordinary}
-uses	1	{name="xs", index=4, line=2, column=21, role=Bound, code=Ordinary}
-uses	2	{name="xs", index=7, line=3, column=3, role=Read, code=Ordinary}
-uses	3	{name="push", index=9, line=3, column=6, role=Field, code=Ordinary}
-uses	4	{name="xs", index=15, line=4, column=10, role=Read, code=Ordinary}
-uses	5	{name="length", index=17, line=4, column=13, role=Field, code=Ordinary}
-uses	6	{name="ys", index=21, line=6, column=5, role=Bound, code=Ordinary}
-uses	7	{name="grow", index=27, line=7, column=8, role=Read, code=Ordinary}
-uses	8	{name="ys", index=30, line=7, column=19, role=Read, code=Ordinary}
-uses	9	{name="print_line", index=35, line=8, column=1, role=Read, code=Ordinary}
-uses	10	{name="ys", index=38, line=8, column=15, role=Read, code=Ordinary}
-uses	11	{name="length", index=40, line=8, column=18, role=Field, code=Ordinary}
+uses	0	{name="grow", index=1, line=1, column=10, role=Bound, code=Ordinary}
+uses	1	{name="xs", index=4, line=1, column=21, role=Bound, code=Ordinary}
+uses	2	{name="xs", index=7, line=2, column=3, role=Read, code=Ordinary}
+uses	3	{name="push", index=9, line=2, column=6, role=Field, code=Ordinary}
+uses	4	{name="xs", index=15, line=3, column=10, role=Read, code=Ordinary}
+uses	5	{name="length", index=17, line=3, column=13, role=Field, code=Ordinary}
+uses	6	{name="ys", index=21, line=5, column=5, role=Bound, code=Ordinary}
+uses	7	{name="grow", index=27, line=6, column=8, role=Read, code=Ordinary}
+uses	8	{name="ys", index=30, line=6, column=19, role=Read, code=Ordinary}
+uses	9	{name="print_line", index=35, line=7, column=1, role=Read, code=Ordinary}
+uses	10	{name="ys", index=38, line=7, column=15, role=Read, code=Ordinary}
+uses	11	{name="length", index=40, line=7, column=18, role=Field, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -51,4 +51,4 @@ typed_parameters	0
 typed_fields	0
 tree_cuts	0
 expects	1
-expects	0	{keyword=26, past=35, span={start=156, end=184, first={line=7, column=1}, past={line=7, column=29}}}
+expects	0	{keyword=26, past=35, span={start=75, end=103, first={line=6, column=1}, past={line=6, column=29}}}

@@ -1,2 +1,2 @@
 kava-proved 1
-refused	claims	3	29	cost: the claim measures `n.length`, but `n` is i64, a number, which has no length: claim the number itself, `n`
+refused	claims	2	29	cost: the claim measures `n.length`, but `n` is i64, a number, which has no length: claim the number itself, `n`

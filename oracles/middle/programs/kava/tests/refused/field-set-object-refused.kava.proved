@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	11	10	type: `s` is string, and `at`'s parameter `k` is i32: type `at`'s parameter `k` as `string`
+refused	typing	10	10	type: `s` is string, and `at`'s parameter `k` is i32: type `at`'s parameter `k` as `string`

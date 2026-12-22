@@ -1,2 +1,2 @@
 kava-found 1
-refused	builtins	3	17	builtins: `Math` isn't in kava: its builtins are listed in LANGUAGE.md, section 2.19
+refused	builtins	2	17	builtins: `Math` isn't in kava: its builtins are listed in LANGUAGE.md, section 2.19

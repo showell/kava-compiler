@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	3	25	type: `xs` is a built-in's text, a string, but it is number[]: pass a string
+refused	typing	2	25	type: `xs` is a built-in's text, a string, but it is number[]: pass a string

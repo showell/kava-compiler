@@ -1,25 +1,25 @@
 kava-reader 1
 file	"holes-f12_static_untyped_method.kava"
 strip_edits	2
-strip_edits	0	{start=190, end=195, text=""}
-strip_edits	1	{start=251, end=258, text=""}
+strip_edits	0	{start=15, end=20, text=""}
+strip_edits	1	{start=76, end=83, text=""}
 checked_edits	3
-checked_edits	0	{start=190, end=195, text=""}
-checked_edits	1	{start=251, end=258, text=""}
-checked_edits	2	{start=264, end=264, text=" if (!((Array.isArray(XS) && XS.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type XS: i64[] failed (holes-f12_static_untyped_method.kava, line 8)\");"}
+checked_edits	0	{start=15, end=20, text=""}
+checked_edits	1	{start=76, end=83, text=""}
+checked_edits	2	{start=89, end=89, text=" if (!((Array.isArray(XS) && XS.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type XS: i64[] failed (holes-f12_static_untyped_method.kava, line 7)\");"}
 body_wraps	0
 uses	11
-uses	0	{name="Box", index=1, line=2, column=7, role=Bound, code=Ordinary}
-uses	1	{name="a", index=12, line=4, column=14, role=Bound, code=Ordinary}
-uses	2	{name="a", index=15, line=5, column=5, role=Read, code=Ordinary}
-uses	3	{name="length", index=17, line=5, column=7, role=FieldWritten, code=Ordinary}
-uses	4	{name="XS", index=24, line=8, column=7, role=Bound, code=Ordinary}
-uses	5	{name="Box", index=33, line=9, column=1, role=Read, code=Ordinary}
-uses	6	{name="put", index=35, line=9, column=5, role=Field, code=Ordinary}
-uses	7	{name="XS", index=37, line=9, column=9, role=Read, code=Ordinary}
-uses	8	{name="print_line", index=40, line=10, column=1, role=Read, code=Ordinary}
-uses	9	{name="XS", index=43, line=10, column=15, role=Read, code=Ordinary}
-uses	10	{name="length", index=45, line=10, column=18, role=Field, code=Ordinary}
+uses	0	{name="Box", index=1, line=1, column=7, role=Bound, code=Ordinary}
+uses	1	{name="a", index=12, line=3, column=14, role=Bound, code=Ordinary}
+uses	2	{name="a", index=15, line=4, column=5, role=Read, code=Ordinary}
+uses	3	{name="length", index=17, line=4, column=7, role=FieldWritten, code=Ordinary}
+uses	4	{name="XS", index=24, line=7, column=7, role=Bound, code=Ordinary}
+uses	5	{name="Box", index=33, line=8, column=1, role=Read, code=Ordinary}
+uses	6	{name="put", index=35, line=8, column=5, role=Field, code=Ordinary}
+uses	7	{name="XS", index=37, line=8, column=9, role=Read, code=Ordinary}
+uses	8	{name="print_line", index=40, line=9, column=1, role=Read, code=Ordinary}
+uses	9	{name="XS", index=43, line=9, column=15, role=Read, code=Ordinary}
+uses	10	{name="length", index=45, line=9, column=18, role=Field, code=Ordinary}
 constants	1
 constants	0	24
 ghost_names	0
@@ -50,6 +50,6 @@ typed_parameters	0
 typed_fields	1
 typed_fields	0	{class_name="Box", index=3, shape=i64, initializer={first=7, past=8}}
 tree_cuts	2
-tree_cuts	0	{start=189, end=190, text=""}
-tree_cuts	1	{start=196, end=200, text=""}
+tree_cuts	0	{start=14, end=15, text=""}
+tree_cuts	1	{start=21, end=25, text=""}
 expects	0

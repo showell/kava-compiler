@@ -1,4 +1,3 @@
-// trap: kava: i32 overflow: `*` (i32-product.kava, line 6, column 56)
 // An i32's `*` past 2^31 - 1 traps where wasm keeps its product an i64's
 // (wasm/roc/LowerOperators.roc, `integer_product`), after a product that fits.
 function f(s, d, k) { return s + d * k; }

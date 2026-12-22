@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	3	12	arity: `an array's push` takes exactly 1 argument, and is given 2: push one value a call, a loop for many
+refused	typing	2	12	arity: `an array's push` takes exactly 1 argument, and is given 2: push one value a call, a loop for many

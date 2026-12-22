@@ -1,2 +1,2 @@
 kava-proved 1
-refused	found	4	42	`row` is an item lent by `rows`, and a closure can't take a loan
+refused	found	3	42	`row` is an item lent by `rows`, and a closure can't take a loan

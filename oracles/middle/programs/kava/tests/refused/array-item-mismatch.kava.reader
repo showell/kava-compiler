@@ -1,15 +1,15 @@
 kava-reader 1
 file	"array-item-mismatch.kava"
 strip_edits	1
-strip_edits	0	{start=136, end=146, text=""}
+strip_edits	0	{start=8, end=18, text=""}
 checked_edits	2
-checked_edits	0	{start=136, end=146, text=""}
-checked_edits	1	{start=158, end=158, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type xs: number[] failed (array-item-mismatch.kava, line 2)\");"}
+checked_edits	0	{start=8, end=18, text=""}
+checked_edits	1	{start=30, end=30, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type xs: number[] failed (array-item-mismatch.kava, line 1)\");"}
 body_wraps	0
 uses	3
-uses	0	{name="xs", index=1, line=2, column=7, role=Bound, code=Ordinary}
-uses	1	{name="print_line", index=13, line=3, column=1, role=Read, code=Ordinary}
-uses	2	{name="xs", index=16, line=3, column=15, role=Read, code=Ordinary}
+uses	0	{name="xs", index=1, line=1, column=7, role=Bound, code=Ordinary}
+uses	1	{name="print_line", index=13, line=2, column=1, role=Read, code=Ordinary}
+uses	2	{name="xs", index=16, line=2, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	1
 ghost_names	0

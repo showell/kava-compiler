@@ -1,4 +1,3 @@
-// trap: kava: i64 overflow: `+`
 // A sum read at once as an item tests its range only past the array's
 // length (wasm/roc/LowerTraps.roc, `index_sum_trap`), and still traps with the
 // sum's message when it passes 2^53 - 1, before the read's.

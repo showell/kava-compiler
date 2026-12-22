@@ -1,4 +1,3 @@
-// Refused at `expects`: an `expect` holding a take (expect-takes-near-miss is its near miss).
 own const m = new Map([["a", [1]]]);
 own let s = "x";
 expect m.take("a").length === 1;

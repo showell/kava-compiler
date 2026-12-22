@@ -1,20 +1,20 @@
 kava-reader 1
 file	"unenforced-loop-cost.kava"
 strip_edits	1
-strip_edits	0	{start=146, end=160, text=""}
+strip_edits	0	{start=52, end=66, text=""}
 checked_edits	2
-checked_edits	0	{start=147, end=147, text="/* "}
-checked_edits	1	{start=160, end=160, text=" */"}
+checked_edits	0	{start=53, end=53, text="/* "}
+checked_edits	1	{start=66, end=66, text=" */"}
 body_wraps	0
 uses	8
-uses	0	{name="xs", index=1, line=2, column=7, role=Bound, code=Ordinary}
-uses	1	{name="s", index=12, line=3, column=5, role=Bound, code=Ordinary}
-uses	2	{name="x", index=19, line=4, column=12, role=Bound, code=Ordinary}
-uses	3	{name="xs", index=21, line=4, column=17, role=Read, code=Ordinary}
-uses	4	{name="s", index=26, line=5, column=3, role=Updated, code=Ordinary}
-uses	5	{name="x", index=28, line=5, column=8, role=Read, code=Ordinary}
-uses	6	{name="print_line", index=31, line=7, column=1, role=Read, code=Ordinary}
-uses	7	{name="s", index=34, line=7, column=15, role=Read, code=Ordinary}
+uses	0	{name="xs", index=1, line=1, column=7, role=Bound, code=Ordinary}
+uses	1	{name="s", index=12, line=2, column=5, role=Bound, code=Ordinary}
+uses	2	{name="x", index=19, line=3, column=12, role=Bound, code=Ordinary}
+uses	3	{name="xs", index=21, line=3, column=17, role=Read, code=Ordinary}
+uses	4	{name="s", index=26, line=4, column=3, role=Updated, code=Ordinary}
+uses	5	{name="x", index=28, line=4, column=8, role=Read, code=Ordinary}
+uses	6	{name="print_line", index=31, line=6, column=1, role=Read, code=Ordinary}
+uses	7	{name="s", index=34, line=6, column=15, role=Read, code=Ordinary}
 constants	2
 constants	0	1
 constants	1	19
@@ -24,12 +24,12 @@ loops	1
 loops	0	{first=16, past=31}
 bodies	0
 loop_bodies	1
-loop_bodies	0	{line=4, first=25, past=31}
+loop_bodies	0	{line=3, first=25, past=31}
 sites	1
 sites	0	{index=26, kind=Grown("s")}
 cost_claims	0
 loop_claims	1
-loop_claims	0	4
+loop_claims	0	3
 sizes	0
 functions	0
 bodies_typed	0

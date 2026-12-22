@@ -1,27 +1,27 @@
 kava-reader 1
 file	"early-call-hidden.kava"
 strip_edits	3
-strip_edits	0	{start=284, end=292, text=""}
-strip_edits	1	{start=310, end=318, text=""}
-strip_edits	2	{start=396, end=404, text=""}
+strip_edits	0	{start=125, end=133, text=""}
+strip_edits	1	{start=151, end=159, text=""}
+strip_edits	2	{start=237, end=245, text=""}
 checked_edits	7
-checked_edits	0	{start=284, end=292, text=""}
-checked_edits	1	{start=310, end=318, text=""}
-checked_edits	2	{start=323, end=323, text=" if (!(typeof K === \"number\")) $kava_fail(\"kava: type K: number failed (early-call-hidden.kava, line 5)\");"}
-checked_edits	3	{start=354, end=360, text="{ const result ="}
-checked_edits	4	{start=363, end=363, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (early-call-hidden.kava, line 3)\"); return result; }"}
-checked_edits	5	{start=396, end=404, text=""}
-checked_edits	6	{start=409, end=409, text=" if (!(typeof K === \"number\")) $kava_fail(\"kava: type K: number failed (early-call-hidden.kava, line 12)\");"}
+checked_edits	0	{start=125, end=133, text=""}
+checked_edits	1	{start=151, end=159, text=""}
+checked_edits	2	{start=164, end=164, text=" if (!(typeof K === \"number\")) $kava_fail(\"kava: type K: number failed (early-call-hidden.kava, line 4)\");"}
+checked_edits	3	{start=195, end=201, text="{ const result ="}
+checked_edits	4	{start=204, end=204, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (early-call-hidden.kava, line 2)\"); return result; }"}
+checked_edits	5	{start=237, end=245, text=""}
+checked_edits	6	{start=250, end=250, text=" if (!(typeof K === \"number\")) $kava_fail(\"kava: type K: number failed (early-call-hidden.kava, line 11)\");"}
 body_wraps	0
 uses	8
-uses	0	{name="f", index=1, line=3, column=10, role=Bound, code=Ordinary}
-uses	1	{name="K", index=9, line=5, column=11, role=Bound, code=Ordinary}
-uses	2	{name="print_line", index=15, line=6, column=5, role=Read, code=Ordinary}
-uses	3	{name="K", index=18, line=6, column=19, role=Read, code=Ordinary}
-uses	4	{name="K", index=24, line=8, column=10, role=Read, code=Ordinary}
-uses	5	{name="print_line", index=27, line=11, column=1, role=Read, code=Ordinary}
-uses	6	{name="f", index=30, line=11, column=15, role=Read, code=Ordinary}
-uses	7	{name="K", index=37, line=12, column=7, role=Bound, code=Ordinary}
+uses	0	{name="f", index=1, line=2, column=10, role=Bound, code=Ordinary}
+uses	1	{name="K", index=9, line=4, column=11, role=Bound, code=Ordinary}
+uses	2	{name="print_line", index=15, line=5, column=5, role=Read, code=Ordinary}
+uses	3	{name="K", index=18, line=5, column=19, role=Read, code=Ordinary}
+uses	4	{name="K", index=24, line=7, column=10, role=Read, code=Ordinary}
+uses	5	{name="print_line", index=27, line=10, column=1, role=Read, code=Ordinary}
+uses	6	{name="f", index=30, line=10, column=15, role=Read, code=Ordinary}
+uses	7	{name="K", index=37, line=11, column=7, role=Bound, code=Ordinary}
 constants	2
 constants	0	9
 constants	1	37

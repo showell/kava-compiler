@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	3	24	arity: `an array's reduce` takes exactly 2 arguments, and is given 1: pass the function and the initial value, `reduce(f, initial)`
+refused	typing	2	24	arity: `an array's reduce` takes exactly 2 arguments, and is given 1: pass the function and the initial value, `reduce(f, initial)`

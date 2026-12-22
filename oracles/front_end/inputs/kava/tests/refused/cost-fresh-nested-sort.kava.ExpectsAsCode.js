@@ -1,4 +1,3 @@
-// refused: cost: `ys.sort` at line 7 walks `ys.length`, and `ys` is grown by `push` inside nested loops at line 5, whose trips multiply, so its size may pass n, past what the claim `xs.length` bounds: grow it at most once a trip of one loop (`push`, `++`), or walk what it is built from instead (line 7, column 6)
 function f(xs       )                                {
   const ys        = [];
   for (const a of xs) {

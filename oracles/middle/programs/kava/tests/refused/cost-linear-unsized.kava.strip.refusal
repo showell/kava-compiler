@@ -1,1 +1,1 @@
-kava: `linear` takes its size: `cost linear(xs.length)` (line 2, column 30)
+kava: `linear` takes its size: `cost linear(xs.length)` (line 1, column 30)

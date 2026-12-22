@@ -1,50 +1,50 @@
 kava-reader 1
 file	"cost-constant-receivers.kava"
 strip_edits	5
-strip_edits	0	{start=300, end=310, text=""}
-strip_edits	1	{start=311, end=316, text=""}
-strip_edits	2	{start=316, end=339, text=""}
-strip_edits	3	{start=354, end=364, text=""}
-strip_edits	4	{start=548, end=611, text=""}
+strip_edits	0	{start=22, end=32, text=""}
+strip_edits	1	{start=33, end=38, text=""}
+strip_edits	2	{start=38, end=61, text=""}
+strip_edits	3	{start=76, end=86, text=""}
+strip_edits	4	{start=270, end=333, text=""}
 checked_edits	9
-checked_edits	0	{start=300, end=310, text=""}
-checked_edits	1	{start=311, end=316, text=""}
-checked_edits	2	{start=317, end=317, text="/* "}
-checked_edits	3	{start=339, end=339, text=" */"}
-checked_edits	4	{start=354, end=364, text=""}
-checked_edits	5	{start=370, end=370, text=" if (!((Array.isArray(seen) && seen.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type seen: string[] failed (cost-constant-receivers.kava, line 3)\");"}
-checked_edits	6	{start=525, end=531, text="{ const result ="}
-checked_edits	7	{start=544, end=544, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-constant-receivers.kava, line 2)\"); return result; }"}
-checked_edits	8	{start=548, end=563, text="function $kava_size_consonants"}
+checked_edits	0	{start=22, end=32, text=""}
+checked_edits	1	{start=33, end=38, text=""}
+checked_edits	2	{start=39, end=39, text="/* "}
+checked_edits	3	{start=61, end=61, text=" */"}
+checked_edits	4	{start=76, end=86, text=""}
+checked_edits	5	{start=92, end=92, text=" if (!((Array.isArray(seen) && seen.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type seen: string[] failed (cost-constant-receivers.kava, line 2)\");"}
+checked_edits	6	{start=247, end=253, text="{ const result ="}
+checked_edits	7	{start=266, end=266, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-constant-receivers.kava, line 1)\"); return result; }"}
+checked_edits	8	{start=270, end=285, text="function $kava_size_consonants"}
 body_wraps	0
 uses	27
-uses	0	{name="consonants", index=1, line=2, column=10, role=Bound, code=Ordinary}
-uses	1	{name="xs", index=3, line=2, column=21, role=Bound, code=Ordinary}
-uses	2	{name="xs", index=14, line=2, column=52, role=Read, code=Clausal}
-uses	3	{name="length", index=16, line=2, column=55, role=Field, code=Clausal}
-uses	4	{name="seen", index=20, line=3, column=9, role=Bound, code=Ordinary}
-uses	5	{name="x", index=32, line=4, column=14, role=Bound, code=Ordinary}
-uses	6	{name="xs", index=34, line=4, column=19, role=Read, code=Ordinary}
-uses	7	{name="vowel", index=38, line=5, column=11, role=Bound, code=Ordinary}
-uses	8	{name="index_of", index=42, line=5, column=27, role=Field, code=Ordinary}
-uses	9	{name="x", index=44, line=5, column=36, role=Read, code=Ordinary}
-uses	10	{name="includes", index=55, line=5, column=58, role=Field, code=Ordinary}
-uses	11	{name="x", index=57, line=5, column=67, role=Read, code=Ordinary}
-uses	12	{name="vowel", index=63, line=6, column=10, role=Read, code=Ordinary}
-uses	13	{name="seen", index=65, line=6, column=19, role=Read, code=Ordinary}
-uses	14	{name="index_of", index=67, line=6, column=24, role=Field, code=Ordinary}
-uses	15	{name="x", index=69, line=6, column=33, role=Read, code=Ordinary}
-uses	16	{name="seen", index=74, line=6, column=41, role=Read, code=Ordinary}
-uses	17	{name="push", index=76, line=6, column=46, role=Field, code=Ordinary}
-uses	18	{name="x", index=78, line=6, column=51, role=Read, code=Ordinary}
-uses	19	{name="seen", index=83, line=8, column=10, role=Read, code=Ordinary}
-uses	20	{name="length", index=85, line=8, column=15, role=Field, code=Ordinary}
-uses	21	{name="n", index=91, line=11, column=17, role=Bound, code=Ordinary}
-uses	22	{name="range", index=96, line=12, column=11, role=Read, code=Ordinary}
-uses	23	{name="n", index=98, line=12, column=17, role=Read, code=Ordinary}
-uses	24	{name="map", index=101, line=12, column=20, role=Field, code=Ordinary}
-uses	25	{name="i", index=104, line=12, column=25, role=Bound, code=Ordinary}
-uses	26	{name="i", index=109, line=12, column=37, role=Read, code=Ordinary}
+uses	0	{name="consonants", index=1, line=1, column=10, role=Bound, code=Ordinary}
+uses	1	{name="xs", index=3, line=1, column=21, role=Bound, code=Ordinary}
+uses	2	{name="xs", index=14, line=1, column=52, role=Read, code=Clausal}
+uses	3	{name="length", index=16, line=1, column=55, role=Field, code=Clausal}
+uses	4	{name="seen", index=20, line=2, column=9, role=Bound, code=Ordinary}
+uses	5	{name="x", index=32, line=3, column=14, role=Bound, code=Ordinary}
+uses	6	{name="xs", index=34, line=3, column=19, role=Read, code=Ordinary}
+uses	7	{name="vowel", index=38, line=4, column=11, role=Bound, code=Ordinary}
+uses	8	{name="index_of", index=42, line=4, column=27, role=Field, code=Ordinary}
+uses	9	{name="x", index=44, line=4, column=36, role=Read, code=Ordinary}
+uses	10	{name="includes", index=55, line=4, column=58, role=Field, code=Ordinary}
+uses	11	{name="x", index=57, line=4, column=67, role=Read, code=Ordinary}
+uses	12	{name="vowel", index=63, line=5, column=10, role=Read, code=Ordinary}
+uses	13	{name="seen", index=65, line=5, column=19, role=Read, code=Ordinary}
+uses	14	{name="index_of", index=67, line=5, column=24, role=Field, code=Ordinary}
+uses	15	{name="x", index=69, line=5, column=33, role=Read, code=Ordinary}
+uses	16	{name="seen", index=74, line=5, column=41, role=Read, code=Ordinary}
+uses	17	{name="push", index=76, line=5, column=46, role=Field, code=Ordinary}
+uses	18	{name="x", index=78, line=5, column=51, role=Read, code=Ordinary}
+uses	19	{name="seen", index=83, line=7, column=10, role=Read, code=Ordinary}
+uses	20	{name="length", index=85, line=7, column=15, role=Field, code=Ordinary}
+uses	21	{name="n", index=91, line=10, column=17, role=Bound, code=Ordinary}
+uses	22	{name="range", index=96, line=11, column=11, role=Read, code=Ordinary}
+uses	23	{name="n", index=98, line=11, column=17, role=Read, code=Ordinary}
+uses	24	{name="map", index=101, line=11, column=20, role=Field, code=Ordinary}
+uses	25	{name="i", index=104, line=11, column=25, role=Bound, code=Ordinary}
+uses	26	{name="i", index=109, line=11, column=37, role=Read, code=Ordinary}
 constants	3
 constants	0	20
 constants	1	32
@@ -58,7 +58,7 @@ bodies	0	{first=19, past=87}
 bodies	1	{first=107, past=110}
 bodies	2	{first=94, past=113}
 loop_bodies	1
-loop_bodies	0	{line=4, first=36, past=82}
+loop_bodies	0	{line=3, first=36, past=82}
 sites	5
 sites	0	{index=42, kind=Called("index_of")}
 sites	1	{index=55, kind=Called("includes")}
@@ -66,7 +66,7 @@ sites	2	{index=67, kind=Called("index_of")}
 sites	3	{index=76, kind=Called("push")}
 sites	4	{index=101, kind=Called("map")}
 cost_claims	1
-cost_claims	0	{name="consonants", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=11, line=2, column=40}, body=Framed({open=341, close=545}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(string), "string[]"), hold=Shared, rest=false, line=2, index=3}], result_said=true, bound_to=""}
+cost_claims	0	{name="consonants", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=11, line=1, column=40}, body=Framed({open=63, close=267}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(string), "string[]"), hold=Shared, rest=false, line=1, index=3}], result_said=true, bound_to=""}
 loop_claims	0
 sizes	1
 sizes	0	"consonants"
@@ -77,7 +77,7 @@ bodies_typed	0	{first=19, past=87, typed=true}
 bodies_typed	1	{first=107, past=110, typed=false}
 bodies_typed	2	{first=94, past=113, typed=false}
 edge_guards	1
-edge_guards	0	{name="consonants", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => typeof $kava_item_1 === \"string\"))", what="type xs: string[]", line=2}]}
+edge_guards	0	{name="consonants", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => typeof $kava_item_1 === \"string\"))", what="type xs: string[]", line=1}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

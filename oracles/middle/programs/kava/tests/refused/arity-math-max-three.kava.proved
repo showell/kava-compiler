@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	7	23	arity: `math_max` takes exactly 2 arguments, and is given 3: compare two at a time, `math_max(a, math_max(b, c))`
+refused	typing	6	23	arity: `math_max` takes exactly 2 arguments, and is given 3: compare two at a time, `math_max(a, math_max(b, c))`

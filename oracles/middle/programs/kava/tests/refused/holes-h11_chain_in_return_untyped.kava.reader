@@ -1,22 +1,22 @@
 kava-reader 1
 file	"holes-h11_chain_in_return_untyped.kava"
 strip_edits	1
-strip_edits	0	{start=155, end=170, text=""}
+strip_edits	0	{start=7, end=22, text=""}
 checked_edits	2
-checked_edits	0	{start=155, end=170, text=""}
-checked_edits	1	{start=184, end=184, text=" if (!(($kava_is_record(R, [\"xs\"]) && (Array.isArray(R.xs) && R.xs.every(($kava_item_1) => $kava_is_i64($kava_item_1)))))) $kava_fail(\"kava: type R: { xs: i64[] } failed (holes-h11_chain_in_return_untyped.kava, line 2)\");"}
+checked_edits	0	{start=7, end=22, text=""}
+checked_edits	1	{start=36, end=36, text=" if (!(($kava_is_record(R, [\"xs\"]) && (Array.isArray(R.xs) && R.xs.every(($kava_item_1) => $kava_is_i64($kava_item_1)))))) $kava_fail(\"kava: type R: { xs: i64[] } failed (holes-h11_chain_in_return_untyped.kava, line 1)\");"}
 body_wraps	0
 uses	10
-uses	0	{name="R", index=1, line=2, column=7, role=Bound, code=Ordinary}
-uses	1	{name="u", index=19, line=3, column=10, role=Bound, code=Ordinary}
-uses	2	{name="R", index=24, line=4, column=10, role=Read, code=Ordinary}
-uses	3	{name="xs", index=26, line=4, column=13, role=Field, code=Ordinary}
-uses	4	{name="u", index=29, line=6, column=1, role=Read, code=Ordinary}
-uses	5	{name="length", index=33, line=6, column=5, role=FieldWritten, code=Ordinary}
-uses	6	{name="print_line", index=37, line=7, column=1, role=Read, code=Ordinary}
-uses	7	{name="R", index=40, line=7, column=15, role=Read, code=Ordinary}
-uses	8	{name="xs", index=42, line=7, column=17, role=Field, code=Ordinary}
-uses	9	{name="length", index=44, line=7, column=20, role=Field, code=Ordinary}
+uses	0	{name="R", index=1, line=1, column=7, role=Bound, code=Ordinary}
+uses	1	{name="u", index=19, line=2, column=10, role=Bound, code=Ordinary}
+uses	2	{name="R", index=24, line=3, column=10, role=Read, code=Ordinary}
+uses	3	{name="xs", index=26, line=3, column=13, role=Field, code=Ordinary}
+uses	4	{name="u", index=29, line=5, column=1, role=Read, code=Ordinary}
+uses	5	{name="length", index=33, line=5, column=5, role=FieldWritten, code=Ordinary}
+uses	6	{name="print_line", index=37, line=6, column=1, role=Read, code=Ordinary}
+uses	7	{name="R", index=40, line=6, column=15, role=Read, code=Ordinary}
+uses	8	{name="xs", index=42, line=6, column=17, role=Field, code=Ordinary}
+uses	9	{name="length", index=44, line=6, column=20, role=Field, code=Ordinary}
 constants	1
 constants	0	1
 ghost_names	0

@@ -4,18 +4,18 @@ strip_edits	0
 checked_edits	0
 body_wraps	0
 uses	12
-uses	0	{name="P", index=1, line=2, column=7, role=Bound, code=Ordinary}
-uses	1	{name="x", index=5, line=3, column=15, role=Bound, code=Ordinary}
-uses	2	{name="x", index=10, line=4, column=10, role=FieldWritten, code=Ordinary}
-uses	3	{name="x", index=12, line=4, column=14, role=Read, code=Ordinary}
-uses	4	{name="Q", index=17, line=7, column=7, role=Bound, code=Ordinary}
-uses	5	{name="P", index=19, line=7, column=17, role=Read, code=Ordinary}
-uses	6	{name="x", index=23, line=8, column=15, role=Bound, code=Ordinary}
-uses	7	{name="x", index=28, line=9, column=11, role=Read, code=Ordinary}
-uses	8	{name="y", index=33, line=10, column=10, role=FieldWritten, code=Ordinary}
-uses	9	{name="print_line", index=39, line=13, column=1, role=Read, code=Ordinary}
-uses	10	{name="Q", index=43, line=13, column=19, role=Read, code=Ordinary}
-uses	11	{name="y", index=48, line=13, column=24, role=Field, code=Ordinary}
+uses	0	{name="P", index=1, line=1, column=7, role=Bound, code=Ordinary}
+uses	1	{name="x", index=5, line=2, column=15, role=Bound, code=Ordinary}
+uses	2	{name="x", index=10, line=3, column=10, role=FieldWritten, code=Ordinary}
+uses	3	{name="x", index=12, line=3, column=14, role=Read, code=Ordinary}
+uses	4	{name="Q", index=17, line=6, column=7, role=Bound, code=Ordinary}
+uses	5	{name="P", index=19, line=6, column=17, role=Read, code=Ordinary}
+uses	6	{name="x", index=23, line=7, column=15, role=Bound, code=Ordinary}
+uses	7	{name="x", index=28, line=8, column=11, role=Read, code=Ordinary}
+uses	8	{name="y", index=33, line=9, column=10, role=FieldWritten, code=Ordinary}
+uses	9	{name="print_line", index=39, line=12, column=1, role=Read, code=Ordinary}
+uses	10	{name="Q", index=43, line=12, column=19, role=Read, code=Ordinary}
+uses	11	{name="y", index=48, line=12, column=24, role=Field, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0

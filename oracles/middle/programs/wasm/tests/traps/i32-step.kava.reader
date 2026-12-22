@@ -1,19 +1,19 @@
 kava-reader 1
 file	"i32-step.kava"
 strip_edits	1
-strip_edits	0	{start=77, end=82, text=""}
+strip_edits	0	{start=43, end=48, text=""}
 checked_edits	2
-checked_edits	0	{start=77, end=82, text=""}
-checked_edits	1	{start=96, end=96, text=" if (!($kava_is_i32(i))) $kava_fail(\"kava: type i: i32 failed (i32-step.kava, line 3)\");"}
+checked_edits	0	{start=43, end=48, text=""}
+checked_edits	1	{start=62, end=62, text=" if (!($kava_is_i32(i))) $kava_fail(\"kava: type i: i32 failed (i32-step.kava, line 2)\");"}
 body_wraps	0
 uses	7
-uses	0	{name="i", index=1, line=3, column=5, role=Bound, code=Ordinary}
-uses	1	{name="i", index=8, line=4, column=3, role=Updated, code=Ordinary}
-uses	2	{name="print_line", index=10, line=5, column=1, role=Read, code=Ordinary}
-uses	3	{name="i", index=13, line=5, column=15, role=Read, code=Ordinary}
-uses	4	{name="i", index=18, line=6, column=3, role=Updated, code=Ordinary}
-uses	5	{name="print_line", index=20, line=7, column=1, role=Read, code=Ordinary}
-uses	6	{name="i", index=23, line=7, column=15, role=Read, code=Ordinary}
+uses	0	{name="i", index=1, line=2, column=5, role=Bound, code=Ordinary}
+uses	1	{name="i", index=8, line=3, column=3, role=Updated, code=Ordinary}
+uses	2	{name="print_line", index=10, line=4, column=1, role=Read, code=Ordinary}
+uses	3	{name="i", index=13, line=4, column=15, role=Read, code=Ordinary}
+uses	4	{name="i", index=18, line=5, column=3, role=Updated, code=Ordinary}
+uses	5	{name="print_line", index=20, line=6, column=1, role=Read, code=Ordinary}
+uses	6	{name="i", index=23, line=6, column=15, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0

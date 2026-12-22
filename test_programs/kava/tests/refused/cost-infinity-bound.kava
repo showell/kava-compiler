@@ -1,4 +1,3 @@
-// refused: cost: the loop at line 12 walks `Infinity`, and `Infinity` is no array's size, so kava can't trace it to a size the claim `xs.length` names: walk a parameter or a local by name (line 12, column 3)
 function total(vs: i64[]): i64 cost linear(vs.length) {
   let s: i64 = 0;
   for (const v of vs) s += v;

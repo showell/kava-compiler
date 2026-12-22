@@ -1,4 +1,3 @@
-// refused: contracts: `digit16`'s `requires 0 <= d && d < 16` isn't proved at this call (it passes `v % 16` for `d`): here `d` is known only as -15..15: add an `if` before the call, a `requires` to `digit_sum`, or an `ensures` to what the value comes from (line 9, column 19)
 function digit16(d: i32): i32 requires 0 <= d && d < 16 {
   return d;
 }

@@ -1,4 +1,3 @@
-// refused: type: `s` is string, and `at`'s parameter `k` is i32: type `at`'s parameter `k` as `string` (line 11, column 10)
 // A refusal inside the object of a plain `=` to a typed field: `s` is a
 // string where `at` takes an i32. kava once dropped the object's walk on a
 // plain `=` and accepted this. The near miss, `at(pair, 0).x = 9`, is

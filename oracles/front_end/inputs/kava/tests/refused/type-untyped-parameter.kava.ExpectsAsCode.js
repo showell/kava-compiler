@@ -1,4 +1,3 @@
-// refused: type: `n` has no known type (it is a parameter with no type), and `post`'s parameter `amount` is i32: type the parameter `n` as `i32` (line 6, column 8)
 function post(amount     )       {
   print_line(`${amount}`);
 }

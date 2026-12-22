@@ -4,5 +4,5 @@
 15
 5
 6
-kava: item read outside the array: `[]` (span-past-end.kava, line 8, column 20)
+kava: item read outside the array: `[]` (span-past-end.kava, line 7, column 20)
 [exit 1]

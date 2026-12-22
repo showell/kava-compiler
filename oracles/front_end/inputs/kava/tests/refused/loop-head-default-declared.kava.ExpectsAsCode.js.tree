@@ -16,7 +16,7 @@ n	8	1	Leaf
 n	9	1	ToName
 a	10	1	a
 a	10	2	Local	0	1
-a	10	3	5	10
+a	10	3	4	10
 n	8	2	Defaulted
 n	11	1	Number
 a	12	1	0000000000000000
@@ -26,23 +26,23 @@ n	6	init	Initialized
 n	14	1	Name
 a	15	1	xs
 a	15	2	Local	0	0
-a	15	3	5	19
-a	6	at	5	9
+a	15	3	4	19
+a	6	at	4	9
 n	3	statements	Return
 n	16	1	Name
 a	17	1	a
 a	17	2	Local	0	1
-a	17	3	6	10
+a	17	3	5	10
 a	3	capture	CapturesNothing
 a	3	form	Ordinary
-a	3	at	4	1
+a	3	at	3	1
 a	2	2	Local	0	0
 n	1	statements	Expression
 n	18	1	Call
 n	19	1	Name
 a	20	1	print_line
 a	20	2	Global	19
-a	20	3	8	1
+a	20	3	7	1
 n	19	2	Single
 n	21	1	Template
 a	22	1	
@@ -51,17 +51,17 @@ n	22	2	Call
 n	23	1	Name
 a	24	1	first
 a	24	2	Local	0	0
-a	24	3	8	15
+a	24	3	7	15
 n	23	2	Single
 n	25	1	ArrayLit
 n	26	1	Single
 n	27	1	Number
 a	28	1	3ff0000000000000
 a	28	2	Integer
-a	26	2	8	21
-a	23	3	8	20
-a	22	3	8	13
-a	19	3	8	11
+a	26	2	7	21
+a	23	3	7	20
+a	22	3	7	13
+a	19	3	7	11
 n	1	scoping	Scoped
 a	29	1	first
 a	1	capture	Captures

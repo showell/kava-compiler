@@ -1,24 +1,24 @@
 kava-reader 1
 file	"index-not-integer.kava"
 strip_edits	3
-strip_edits	0	{start=321, end=331, text=""}
-strip_edits	1	{start=334, end=342, text=""}
-strip_edits	2	{start=343, end=351, text=""}
+strip_edits	0	{start=86, end=96, text=""}
+strip_edits	1	{start=99, end=107, text=""}
+strip_edits	2	{start=108, end=116, text=""}
 checked_edits	5
-checked_edits	0	{start=321, end=331, text=""}
-checked_edits	1	{start=334, end=342, text=""}
-checked_edits	2	{start=343, end=351, text=""}
-checked_edits	3	{start=356, end=362, text="{ const result ="}
-checked_edits	4	{start=369, end=369, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (index-not-integer.kava, line 3)\"); return result; }"}
+checked_edits	0	{start=86, end=96, text=""}
+checked_edits	1	{start=99, end=107, text=""}
+checked_edits	2	{start=108, end=116, text=""}
+checked_edits	3	{start=121, end=127, text="{ const result ="}
+checked_edits	4	{start=134, end=134, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (index-not-integer.kava, line 2)\"); return result; }"}
 body_wraps	0
 uses	7
-uses	0	{name="pick", index=1, line=3, column=10, role=Bound, code=Ordinary}
-uses	1	{name="xs", index=3, line=3, column=15, role=Bound, code=Ordinary}
-uses	2	{name="k", index=9, line=3, column=29, role=Bound, code=Ordinary}
-uses	3	{name="xs", index=17, line=4, column=10, role=Read, code=Ordinary}
-uses	4	{name="k", index=19, line=4, column=13, role=Read, code=Ordinary}
-uses	5	{name="print_line", index=23, line=6, column=1, role=Read, code=Ordinary}
-uses	6	{name="pick", index=26, line=6, column=15, role=Read, code=Ordinary}
+uses	0	{name="pick", index=1, line=2, column=10, role=Bound, code=Ordinary}
+uses	1	{name="xs", index=3, line=2, column=15, role=Bound, code=Ordinary}
+uses	2	{name="k", index=9, line=2, column=29, role=Bound, code=Ordinary}
+uses	3	{name="xs", index=17, line=3, column=10, role=Read, code=Ordinary}
+uses	4	{name="k", index=19, line=3, column=13, role=Read, code=Ordinary}
+uses	5	{name="print_line", index=23, line=5, column=1, role=Read, code=Ordinary}
+uses	6	{name="pick", index=26, line=5, column=15, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -35,7 +35,7 @@ functions	0	{name="pick", first=16, past=22}
 bodies_typed	1
 bodies_typed	0	{first=16, past=22, typed=true}
 edge_guards	1
-edge_guards	0	{name="pick", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => typeof $kava_item_1 === \"number\"))", what="type xs: number[]", line=3}, {position=1, test="typeof $kava_a[1] === \"number\"", what="type k: number", line=3}]}
+edge_guards	0	{name="pick", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => typeof $kava_item_1 === \"number\"))", what="type xs: number[]", line=2}, {position=1, test="typeof $kava_a[1] === \"number\"", what="type k: number", line=2}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

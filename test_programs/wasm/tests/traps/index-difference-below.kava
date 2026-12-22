@@ -1,4 +1,3 @@
-// trap: kava: item read outside the array: `[]`
 // A difference read at once as an item, below 0, is past the length
 // unsigned and traps with the read's message (wasm/roc/LowerTraps.roc,
 // `index_sum_trap`), after the reads inside.

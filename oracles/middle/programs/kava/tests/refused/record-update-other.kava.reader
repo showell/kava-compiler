@@ -1,24 +1,24 @@
 kava-reader 1
 file	"record-update-other.kava"
 strip_edits	4
-strip_edits	0	{start=247, end=275, text=""}
-strip_edits	1	{start=276, end=296, text=""}
-strip_edits	2	{start=304, end=307, text=""}
-strip_edits	3	{start=327, end=330, text=""}
+strip_edits	0	{start=58, end=86, text=""}
+strip_edits	1	{start=87, end=107, text=""}
+strip_edits	2	{start=115, end=118, text=""}
+strip_edits	3	{start=138, end=141, text=""}
 checked_edits	6
-checked_edits	0	{start=247, end=275, text=""}
-checked_edits	1	{start=276, end=296, text=""}
-checked_edits	2	{start=304, end=307, text=""}
-checked_edits	3	{start=319, end=319, text=" if (!(($kava_is_record(b, [\"x\"]) && $kava_is_i64(b.x)))) $kava_fail(\"kava: type b: B failed (record-update-other.kava, line 5)\");"}
-checked_edits	4	{start=327, end=330, text=""}
-checked_edits	5	{start=348, end=348, text=" if (!(($kava_is_record(a, [\"x\", \"y\"]) && $kava_is_i64(a.x) && $kava_is_i64(a.y)))) $kava_fail(\"kava: type a: A failed (record-update-other.kava, line 6)\");"}
+checked_edits	0	{start=58, end=86, text=""}
+checked_edits	1	{start=87, end=107, text=""}
+checked_edits	2	{start=115, end=118, text=""}
+checked_edits	3	{start=130, end=130, text=" if (!(($kava_is_record(b, [\"x\"]) && $kava_is_i64(b.x)))) $kava_fail(\"kava: type b: B failed (record-update-other.kava, line 4)\");"}
+checked_edits	4	{start=138, end=141, text=""}
+checked_edits	5	{start=159, end=159, text=" if (!(($kava_is_record(a, [\"x\", \"y\"]) && $kava_is_i64(a.x) && $kava_is_i64(a.y)))) $kava_fail(\"kava: type a: A failed (record-update-other.kava, line 5)\");"}
 body_wraps	0
 uses	5
-uses	0	{name="b", index=23, line=5, column=7, role=Bound, code=Ordinary}
-uses	1	{name="a", index=34, line=6, column=7, role=Bound, code=Ordinary}
-uses	2	{name="b", index=40, line=6, column=19, role=Read, code=Ordinary}
-uses	3	{name="print_line", index=47, line=7, column=1, role=Read, code=Ordinary}
-uses	4	{name="a", index=50, line=7, column=15, role=Read, code=Ordinary}
+uses	0	{name="b", index=23, line=4, column=7, role=Bound, code=Ordinary}
+uses	1	{name="a", index=34, line=5, column=7, role=Bound, code=Ordinary}
+uses	2	{name="b", index=40, line=5, column=19, role=Read, code=Ordinary}
+uses	3	{name="print_line", index=47, line=6, column=1, role=Read, code=Ordinary}
+uses	4	{name="a", index=50, line=6, column=15, role=Read, code=Ordinary}
 constants	2
 constants	0	23
 constants	1	34

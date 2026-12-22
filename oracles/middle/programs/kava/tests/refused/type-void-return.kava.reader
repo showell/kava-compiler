@@ -1,18 +1,18 @@
 kava-reader 1
 file	"type-void-return.kava"
 strip_edits	2
-strip_edits	0	{start=277, end=282, text=""}
-strip_edits	1	{start=283, end=289, text=""}
+strip_edits	0	{start=132, end=137, text=""}
+strip_edits	1	{start=138, end=144, text=""}
 checked_edits	2
-checked_edits	0	{start=277, end=282, text=""}
-checked_edits	1	{start=283, end=289, text=""}
+checked_edits	0	{start=132, end=137, text=""}
+checked_edits	1	{start=138, end=144, text=""}
 body_wraps	0
 uses	5
-uses	0	{name="show", index=1, line=3, column=10, role=Bound, code=Ordinary}
-uses	1	{name="n", index=3, line=3, column=15, role=Bound, code=Ordinary}
-uses	2	{name="n", index=12, line=4, column=7, role=Read, code=Ordinary}
-uses	3	{name="n", index=19, line=5, column=10, role=Read, code=Ordinary}
-uses	4	{name="show", index=22, line=7, column=1, role=Read, code=Ordinary}
+uses	0	{name="show", index=1, line=2, column=10, role=Bound, code=Ordinary}
+uses	1	{name="n", index=3, line=2, column=15, role=Bound, code=Ordinary}
+uses	2	{name="n", index=12, line=3, column=7, role=Read, code=Ordinary}
+uses	3	{name="n", index=19, line=4, column=10, role=Read, code=Ordinary}
+uses	4	{name="show", index=22, line=6, column=1, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -29,7 +29,7 @@ functions	0	{name="show", first=10, past=21}
 bodies_typed	1
 bodies_typed	0	{first=10, past=21, typed=true}
 edge_guards	1
-edge_guards	0	{name="show", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type n: i32", line=3}]}
+edge_guards	0	{name="show", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type n: i32", line=2}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

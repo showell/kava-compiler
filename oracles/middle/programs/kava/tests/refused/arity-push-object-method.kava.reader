@@ -4,17 +4,17 @@ strip_edits	0
 checked_edits	0
 body_wraps	0
 uses	11
-uses	0	{name="box", index=1, line=4, column=7, role=Bound, code=Ordinary}
-uses	1	{name="x", index=7, line=4, column=22, role=Bound, code=Ordinary}
-uses	2	{name="x", index=10, line=4, column=28, role=Read, code=Ordinary}
-uses	3	{name="print_line", index=13, line=5, column=1, role=Read, code=Ordinary}
-uses	4	{name="box", index=16, line=5, column=15, role=Read, code=Ordinary}
-uses	5	{name="push", index=18, line=5, column=19, role=Field, code=Ordinary}
-uses	6	{name="xs", index=26, line=6, column=7, role=Bound, code=Ordinary}
-uses	7	{name="xs", index=32, line=7, column=1, role=Read, code=Ordinary}
-uses	8	{name="push", index=34, line=7, column=4, role=Field, code=Ordinary}
-uses	9	{name="print_line", index=41, line=8, column=1, role=Read, code=Ordinary}
-uses	10	{name="xs", index=44, line=8, column=15, role=Read, code=Ordinary}
+uses	0	{name="box", index=1, line=3, column=7, role=Bound, code=Ordinary}
+uses	1	{name="x", index=7, line=3, column=22, role=Bound, code=Ordinary}
+uses	2	{name="x", index=10, line=3, column=28, role=Read, code=Ordinary}
+uses	3	{name="print_line", index=13, line=4, column=1, role=Read, code=Ordinary}
+uses	4	{name="box", index=16, line=4, column=15, role=Read, code=Ordinary}
+uses	5	{name="push", index=18, line=4, column=19, role=Field, code=Ordinary}
+uses	6	{name="xs", index=26, line=5, column=7, role=Bound, code=Ordinary}
+uses	7	{name="xs", index=32, line=6, column=1, role=Read, code=Ordinary}
+uses	8	{name="push", index=34, line=6, column=4, role=Field, code=Ordinary}
+uses	9	{name="print_line", index=41, line=7, column=1, role=Read, code=Ordinary}
+uses	10	{name="xs", index=44, line=7, column=15, role=Read, code=Ordinary}
 constants	2
 constants	0	1
 constants	1	26

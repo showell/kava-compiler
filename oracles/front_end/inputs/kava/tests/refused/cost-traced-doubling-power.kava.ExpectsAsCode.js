@@ -1,4 +1,3 @@
-// refused: cost: the loop at line 5 walks `big`, and `big` is given a value at line 3 whose size kava can't trace, so kava can't trace it to a size the claim `xs.length` names: walk a parameter or a local by name (line 5, column 3)
 function f(xs       , ys       )                                   {
   const big      = 2 ** xs.length;
   let c      = 0;

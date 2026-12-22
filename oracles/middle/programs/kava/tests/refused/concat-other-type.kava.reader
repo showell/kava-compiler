@@ -1,25 +1,25 @@
 kava-reader 1
 file	"concat-other-type.kava"
 strip_edits	3
-strip_edits	0	{start=319, end=326, text=""}
-strip_edits	1	{start=330, end=337, text=""}
-strip_edits	2	{start=338, end=345, text=""}
+strip_edits	0	{start=128, end=135, text=""}
+strip_edits	1	{start=139, end=146, text=""}
+strip_edits	2	{start=147, end=154, text=""}
 checked_edits	5
-checked_edits	0	{start=319, end=326, text=""}
-checked_edits	1	{start=330, end=337, text=""}
-checked_edits	2	{start=338, end=345, text=""}
-checked_edits	3	{start=350, end=356, text="{ const result ="}
-checked_edits	4	{start=371, end=371, text=" if (!((Array.isArray(result) && result.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type result: i64[] failed (concat-other-type.kava, line 4)\"); return result; }"}
+checked_edits	0	{start=128, end=135, text=""}
+checked_edits	1	{start=139, end=146, text=""}
+checked_edits	2	{start=147, end=154, text=""}
+checked_edits	3	{start=159, end=165, text="{ const result ="}
+checked_edits	4	{start=180, end=180, text=" if (!((Array.isArray(result) && result.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type result: i64[] failed (concat-other-type.kava, line 3)\"); return result; }"}
 body_wraps	0
 uses	8
-uses	0	{name="joined", index=1, line=4, column=10, role=Bound, code=Ordinary}
-uses	1	{name="xs", index=3, line=4, column=17, role=Bound, code=Ordinary}
-uses	2	{name="ys", index=9, line=4, column=28, role=Bound, code=Ordinary}
-uses	3	{name="xs", index=21, line=5, column=10, role=Read, code=Ordinary}
-uses	4	{name="concat", index=23, line=5, column=13, role=Field, code=Ordinary}
-uses	5	{name="ys", index=25, line=5, column=20, role=Read, code=Ordinary}
-uses	6	{name="print_line", index=29, line=7, column=1, role=Read, code=Ordinary}
-uses	7	{name="joined", index=32, line=7, column=15, role=Read, code=Ordinary}
+uses	0	{name="joined", index=1, line=3, column=10, role=Bound, code=Ordinary}
+uses	1	{name="xs", index=3, line=3, column=17, role=Bound, code=Ordinary}
+uses	2	{name="ys", index=9, line=3, column=28, role=Bound, code=Ordinary}
+uses	3	{name="xs", index=21, line=4, column=10, role=Read, code=Ordinary}
+uses	4	{name="concat", index=23, line=4, column=13, role=Field, code=Ordinary}
+uses	5	{name="ys", index=25, line=4, column=20, role=Read, code=Ordinary}
+uses	6	{name="print_line", index=29, line=6, column=1, role=Read, code=Ordinary}
+uses	7	{name="joined", index=32, line=6, column=15, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -37,7 +37,7 @@ functions	0	{name="joined", first=20, past=28}
 bodies_typed	1
 bodies_typed	0	{first=20, past=28, typed=true}
 edge_guards	1
-edge_guards	0	{name="joined", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type xs: i64[]", line=4}, {position=1, test="(Array.isArray($kava_a[1]) && $kava_a[1].every(($kava_item_1) => $kava_is_i32($kava_item_1)))", what="type ys: i32[]", line=4}]}
+edge_guards	0	{name="joined", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type xs: i64[]", line=3}, {position=1, test="(Array.isArray($kava_a[1]) && $kava_a[1].every(($kava_item_1) => $kava_is_i32($kava_item_1)))", what="type ys: i32[]", line=3}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

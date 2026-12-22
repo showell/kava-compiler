@@ -7,24 +7,24 @@ n	3	pattern	Leaf
 n	4	1	ToName
 a	5	1	byDistrict
 a	5	2	Local	0	0
-a	5	3	7	7
+a	5	3	6	7
 n	3	init	Initialized
 n	6	1	New
 n	7	1	Name
 a	8	1	Map
 a	8	2	Global	17
-a	8	3	7	44
-a	7	3	7	40
-a	3	at	7	7
+a	8	3	6	44
+a	7	3	6	40
+a	3	at	6	7
 n	1	statements	Expression
 n	9	1	Call
 n	10	1	Member
 n	11	1	Name
 a	12	1	byDistrict
 a	12	2	Local	0	0
-a	12	3	8	1
+a	12	3	7	1
 a	11	2	set
-a	11	3	8	11
+a	11	3	7	11
 n	10	2	Single
 n	13	1	Text
 a	14	1	harbor
@@ -42,7 +42,7 @@ a	21	key	totalAge
 n	21	value	Number
 a	22	1	4054000000000000
 a	22	2	Integer
-a	10	3	8	15
+a	10	3	7	15
 n	1	statements	Declare
 a	23	1	Let
 n	23	2	Declarator
@@ -50,12 +50,12 @@ n	24	pattern	Leaf
 n	25	1	ToName
 a	26	1	total
 a	26	2	Local	0	1
-a	26	3	9	5
+a	26	3	8	5
 n	24	init	Initialized
 n	27	1	Number
 a	28	1	0000000000000000
 a	28	2	Integer
-a	24	at	9	5
+a	24	at	8	5
 n	1	statements	ForOf
 n	29	1	ForOfLoop
 a	30	binding	Const
@@ -65,14 +65,14 @@ n	32	1	Leaf
 n	33	1	ToName
 a	34	1	district
 a	34	2	Local	0	0
-a	34	3	10	13
+a	34	3	9	13
 n	32	2	NoDefault
 n	31	1	Item
 n	36	1	Leaf
 n	37	1	ToName
 a	38	1	count
 a	38	2	Local	0	1
-a	38	3	10	23
+a	38	3	9	23
 n	36	2	NoDefault
 n	31	2	NoRest
 a	30	names	district
@@ -80,24 +80,24 @@ a	30	names	count
 n	30	iterable	Name
 a	41	1	byDistrict
 a	41	2	Local	0	0
-a	41	3	10	33
+a	41	3	9	33
 n	30	body	Expression
 n	42	1	Assign
 n	43	1	ToName
 a	44	1	total
 a	44	2	Local	1	1
-a	44	3	10	45
+a	44	3	9	45
 a	43	2	Combine	Add
 n	43	3	Member
 n	45	1	Name
 a	46	1	count
 a	46	2	Local	0	1
-a	46	3	10	54
+a	46	3	9	54
 a	45	2	people
-a	45	3	10	59
-a	43	4	10	45
+a	45	3	9	59
+a	43	4	9	45
 a	30	capture	CapturesNothing
-a	30	at	10	12
+a	30	at	9	12
 n	1	statements	ForOf
 n	47	1	ForOfLoop
 a	48	binding	Const
@@ -107,7 +107,7 @@ n	50	1	Leaf
 n	51	1	ToName
 a	52	1	district
 a	52	2	Local	0	0
-a	52	3	11	13
+a	52	3	10	13
 n	50	2	NoDefault
 n	49	1	Item
 n	54	1	ObjectPattern
@@ -117,7 +117,7 @@ n	56	pattern	Leaf
 n	57	1	ToName
 a	58	1	people
 a	58	2	Local	0	1
-a	58	3	11	25
+a	58	3	10	25
 n	56	default	NoDefault
 n	55	1	PropertyPattern
 a	60	key	totalAge
@@ -125,7 +125,7 @@ n	60	pattern	Leaf
 n	61	1	ToName
 a	62	1	totalAge
 a	62	2	Local	0	2
-a	62	3	11	33
+a	62	3	10	33
 n	60	default	NoDefault
 n	55	2	NoRest
 n	54	2	NoDefault
@@ -136,27 +136,27 @@ a	48	names	totalAge
 n	48	iterable	Name
 a	67	1	byDistrict
 a	67	2	Local	0	0
-a	67	3	11	48
+a	67	3	10	48
 n	48	body	Expression
 n	68	1	Assign
 n	69	1	ToName
 a	70	1	total
 a	70	2	Local	1	1
-a	70	3	11	60
+a	70	3	10	60
 a	69	2	Combine	Add
 n	69	3	Name
 a	71	1	people
 a	71	2	Local	0	1
-a	71	3	11	69
-a	69	4	11	60
+a	71	3	10	69
+a	69	4	10	60
 a	48	capture	CapturesNothing
-a	48	at	11	12
+a	48	at	10	12
 n	1	statements	Expression
 n	72	1	Call
 n	73	1	Name
 a	74	1	print_line
 a	74	2	Global	19
-a	74	3	12	1
+a	74	3	11	1
 n	73	2	Single
 n	75	1	Template
 a	76	1	
@@ -164,9 +164,9 @@ a	76	1
 n	76	2	Name
 a	77	1	total
 a	77	2	Local	0	1
-a	77	3	12	15
-a	76	3	12	13
-a	73	3	12	11
+a	77	3	11	15
+a	76	3	11	13
+a	73	3	11	11
 n	1	scoping	Scoped
 a	78	1	byDistrict
 a	78	1	total

@@ -12,9 +12,9 @@ n	6	1	Member
 n	7	1	Name
 a	8	1	xs
 a	8	2	Local	0	0
-a	8	3	3	3
+a	8	3	2	3
 a	7	2	flat_map
-a	7	3	3	5
+a	7	3	2	5
 n	6	2	Single
 n	9	1	Function
 n	10	1	FunctionDefinition
@@ -28,25 +28,25 @@ n	14	1	Single
 n	15	1	Name
 a	16	1	x
 a	16	2	Local	0	0
-a	16	3	3	23
+a	16	3	2	23
 n	14	1	Single
 n	17	1	Name
 a	18	1	x
 a	18	2	Local	0	0
-a	18	3	3	26
-a	14	2	3	22
+a	18	3	2	26
+a	14	2	2	22
 a	11	capture	CapturesNothing
 a	11	form	Ordinary
-a	11	at	3	15
-a	6	3	3	14
+a	11	at	2	15
+a	6	3	2	14
 n	3	statements	Return
 n	19	1	Name
 a	20	1	xs
 a	20	2	Local	0	0
-a	20	3	4	10
+a	20	3	3	10
 a	3	capture	Captures
 a	3	form	Ordinary
-a	3	at	2	1
+a	3	at	1	1
 a	2	2	Local	0	0
 n	1	scoping	Scoped
 a	21	1	pairs

@@ -1,4 +1,3 @@
-// refused: cost: the loop at line 5 walks `a.length`, and `a` is an item of the array its loop at line 4 walks, and no claim names an item's size, so kava can't trace it to a size the claim `ps.length` names: walk a parameter or a local by name (line 5, column 5)
 function spans(ps          )                                {
   let t      = 0;
   for (const [a, b] of ps) {

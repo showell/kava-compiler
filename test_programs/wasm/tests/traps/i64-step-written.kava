@@ -1,4 +1,3 @@
-// trap: kava: i64 overflow: `++`
 // A loop's `i64` counter that its body writes keeps its step's range trap
 // (wasm/roc/LowerLoops.roc, `bounded_step`), though its test is `<`.
 for (let i: i64 = 0; i < 10; ++i) {

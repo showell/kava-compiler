@@ -1,40 +1,40 @@
 kava-reader 1
 file	"lent-changed.kava"
 strip_edits	7
-strip_edits	0	{start=132, end=137, text=""}
-strip_edits	1	{start=141, end=151, text=""}
-strip_edits	2	{start=157, end=165, text=""}
-strip_edits	3	{start=166, end=171, text=""}
-strip_edits	4	{start=217, end=221, text=""}
-strip_edits	5	{start=229, end=239, text=""}
-strip_edits	6	{start=266, end=271, text=""}
+strip_edits	0	{start=15, end=20, text=""}
+strip_edits	1	{start=24, end=34, text=""}
+strip_edits	2	{start=40, end=48, text=""}
+strip_edits	3	{start=49, end=54, text=""}
+strip_edits	4	{start=100, end=104, text=""}
+strip_edits	5	{start=112, end=122, text=""}
+strip_edits	6	{start=149, end=154, text=""}
 checked_edits	12
-checked_edits	0	{start=132, end=137, text=""}
-checked_edits	1	{start=141, end=151, text=""}
-checked_edits	2	{start=157, end=165, text=""}
-checked_edits	3	{start=166, end=171, text=""}
-checked_edits	4	{start=173, end=173, text=" cart = $kava_lend(cart, \"kava: lent cart failed: it was written (lent-changed.kava, line 2)\");"}
-checked_edits	5	{start=195, end=201, text="{ const result ="}
-checked_edits	6	{start=214, end=214, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (lent-changed.kava, line 2)\"); return result; }"}
-checked_edits	7	{start=217, end=221, text=""}
-checked_edits	8	{start=229, end=239, text=""}
-checked_edits	9	{start=245, end=245, text=" if (!((Array.isArray(cart) && cart.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type cart: string[] failed (lent-changed.kava, line 6)\");"}
-checked_edits	10	{start=266, end=271, text="$kava_lend("}
-checked_edits	11	{start=275, end=275, text=", \"kava: lent cart failed: it was written (lent-changed.kava, line 7)\")"}
+checked_edits	0	{start=15, end=20, text=""}
+checked_edits	1	{start=24, end=34, text=""}
+checked_edits	2	{start=40, end=48, text=""}
+checked_edits	3	{start=49, end=54, text=""}
+checked_edits	4	{start=56, end=56, text=" cart = $kava_lend(cart, \"kava: lent cart failed: it was written (lent-changed.kava, line 1)\");"}
+checked_edits	5	{start=78, end=84, text="{ const result ="}
+checked_edits	6	{start=97, end=97, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (lent-changed.kava, line 1)\"); return result; }"}
+checked_edits	7	{start=100, end=104, text=""}
+checked_edits	8	{start=112, end=122, text=""}
+checked_edits	9	{start=128, end=128, text=" if (!((Array.isArray(cart) && cart.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type cart: string[] failed (lent-changed.kava, line 5)\");"}
+checked_edits	10	{start=149, end=154, text="$kava_lend("}
+checked_edits	11	{start=158, end=158, text=", \"kava: lent cart failed: it was written (lent-changed.kava, line 6)\")"}
 body_wraps	0
 uses	12
-uses	0	{name="count", index=1, line=2, column=10, role=Bound, code=Ordinary}
-uses	1	{name="cart", index=4, line=2, column=21, role=Bound, code=Ordinary}
-uses	2	{name="item", index=10, line=2, column=37, role=Bound, code=Ordinary}
-uses	3	{name="cart", index=17, line=3, column=3, role=Read, code=Ordinary}
-uses	4	{name="push", index=19, line=3, column=8, role=Field, code=Ordinary}
-uses	5	{name="item", index=21, line=3, column=13, role=Read, code=Ordinary}
-uses	6	{name="cart", index=25, line=4, column=10, role=Read, code=Ordinary}
-uses	7	{name="length", index=27, line=4, column=15, role=Field, code=Ordinary}
-uses	8	{name="cart", index=32, line=6, column=9, role=Bound, code=Ordinary}
-uses	9	{name="print_line", index=41, line=7, column=1, role=Read, code=Ordinary}
-uses	10	{name="count", index=44, line=7, column=15, role=Read, code=Ordinary}
-uses	11	{name="cart", index=47, line=7, column=26, role=Read, code=Ordinary}
+uses	0	{name="count", index=1, line=1, column=10, role=Bound, code=Ordinary}
+uses	1	{name="cart", index=4, line=1, column=21, role=Bound, code=Ordinary}
+uses	2	{name="item", index=10, line=1, column=37, role=Bound, code=Ordinary}
+uses	3	{name="cart", index=17, line=2, column=3, role=Read, code=Ordinary}
+uses	4	{name="push", index=19, line=2, column=8, role=Field, code=Ordinary}
+uses	5	{name="item", index=21, line=2, column=13, role=Read, code=Ordinary}
+uses	6	{name="cart", index=25, line=3, column=10, role=Read, code=Ordinary}
+uses	7	{name="length", index=27, line=3, column=15, role=Field, code=Ordinary}
+uses	8	{name="cart", index=32, line=5, column=9, role=Bound, code=Ordinary}
+uses	9	{name="print_line", index=41, line=6, column=1, role=Read, code=Ordinary}
+uses	10	{name="count", index=44, line=6, column=15, role=Read, code=Ordinary}
+uses	11	{name="cart", index=47, line=6, column=26, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -52,7 +52,7 @@ functions	0	{name="count", first=17, past=29}
 bodies_typed	1
 bodies_typed	0	{first=17, past=29, typed=true}
 edge_guards	1
-edge_guards	0	{name="count", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => typeof $kava_item_1 === \"string\"))", what="type cart: string[]", line=2}, {position=1, test="typeof $kava_a[1] === \"string\"", what="type item: string", line=2}]}
+edge_guards	0	{name="count", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => typeof $kava_item_1 === \"string\"))", what="type cart: string[]", line=1}, {position=1, test="typeof $kava_a[1] === \"string\"", what="type item: string", line=1}]}
 owned_declared	1
 owned_declared	0	{index=32, fixed=false}
 parameter_holds	1

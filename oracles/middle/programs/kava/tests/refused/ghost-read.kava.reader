@@ -1,28 +1,28 @@
 kava-reader 1
 file	"ghost-read.kava"
 strip_edits	2
-strip_edits	0	{start=130, end=152, text=""}
-strip_edits	1	{start=196, end=214, text=""}
+strip_edits	0	{start=44, end=66, text=""}
+strip_edits	1	{start=110, end=128, text=""}
 checked_edits	2
-checked_edits	0	{start=132, end=138, text=""}
-checked_edits	1	{start=196, end=202, text=""}
+checked_edits	0	{start=46, end=52, text=""}
+checked_edits	1	{start=110, end=116, text=""}
 body_wraps	0
 uses	15
-uses	0	{name="post", index=1, line=2, column=10, role=Bound, code=Ordinary}
-uses	1	{name="amounts", index=3, line=2, column=15, role=Bound, code=Ordinary}
-uses	2	{name="balance", index=7, line=3, column=7, role=Bound, code=Ordinary}
-uses	3	{name="total", index=13, line=4, column=13, role=Bound, code=Ghostly}
-uses	4	{name="a", index=20, line=5, column=14, role=Bound, code=Ordinary}
-uses	5	{name="amounts", index=22, line=5, column=19, role=Read, code=Ordinary}
-uses	6	{name="balance", index=25, line=5, column=30, role=Updated, code=Ordinary}
-uses	7	{name="a", index=27, line=5, column=41, role=Read, code=Ordinary}
-uses	8	{name="total", index=30, line=5, column=50, role=Updated, code=Ghostly}
-uses	9	{name="a", index=32, line=5, column=59, role=Read, code=Ghostly}
-uses	10	{name="print_line", index=35, line=7, column=3, role=Read, code=Ordinary}
-uses	11	{name="total", index=38, line=7, column=17, role=Read, code=Ordinary}
-uses	12	{name="balance", index=43, line=8, column=10, role=Read, code=Ordinary}
-uses	13	{name="print_line", index=46, line=10, column=1, role=Read, code=Ordinary}
-uses	14	{name="post", index=49, line=10, column=15, role=Read, code=Ordinary}
+uses	0	{name="post", index=1, line=1, column=10, role=Bound, code=Ordinary}
+uses	1	{name="amounts", index=3, line=1, column=15, role=Bound, code=Ordinary}
+uses	2	{name="balance", index=7, line=2, column=7, role=Bound, code=Ordinary}
+uses	3	{name="total", index=13, line=3, column=13, role=Bound, code=Ghostly}
+uses	4	{name="a", index=20, line=4, column=14, role=Bound, code=Ordinary}
+uses	5	{name="amounts", index=22, line=4, column=19, role=Read, code=Ordinary}
+uses	6	{name="balance", index=25, line=4, column=30, role=Updated, code=Ordinary}
+uses	7	{name="a", index=27, line=4, column=41, role=Read, code=Ordinary}
+uses	8	{name="total", index=30, line=4, column=50, role=Updated, code=Ghostly}
+uses	9	{name="a", index=32, line=4, column=59, role=Read, code=Ghostly}
+uses	10	{name="print_line", index=35, line=6, column=3, role=Read, code=Ordinary}
+uses	11	{name="total", index=38, line=6, column=17, role=Read, code=Ordinary}
+uses	12	{name="balance", index=43, line=7, column=10, role=Read, code=Ordinary}
+uses	13	{name="print_line", index=46, line=9, column=1, role=Read, code=Ordinary}
+uses	14	{name="post", index=49, line=9, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	20
 ghost_names	1
@@ -33,7 +33,7 @@ loops	0	{first=17, past=35}
 bodies	1
 bodies	0	{first=6, past=45}
 loop_bodies	1
-loop_bodies	0	{line=5, first=24, past=35}
+loop_bodies	0	{line=4, first=24, past=35}
 sites	1
 sites	0	{index=25, kind=Grown("balance")}
 cost_claims	0

@@ -1,20 +1,20 @@
 kava-reader 1
 file	"type-integer-divide.kava"
 strip_edits	2
-strip_edits	0	{start=244, end=249, text=""}
-strip_edits	1	{start=250, end=255, text=""}
+strip_edits	0	{start=15, end=20, text=""}
+strip_edits	1	{start=21, end=26, text=""}
 checked_edits	4
-checked_edits	0	{start=244, end=249, text=""}
-checked_edits	1	{start=250, end=255, text=""}
-checked_edits	2	{start=260, end=266, text="{ const result ="}
-checked_edits	3	{start=273, end=273, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (type-integer-divide.kava, line 2)\"); return result; }"}
+checked_edits	0	{start=15, end=20, text=""}
+checked_edits	1	{start=21, end=26, text=""}
+checked_edits	2	{start=31, end=37, text="{ const result ="}
+checked_edits	3	{start=44, end=44, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (type-integer-divide.kava, line 1)\"); return result; }"}
 body_wraps	0
 uses	5
-uses	0	{name="half", index=1, line=2, column=10, role=Bound, code=Ordinary}
-uses	1	{name="n", index=3, line=2, column=15, role=Bound, code=Ordinary}
-uses	2	{name="n", index=11, line=3, column=10, role=Read, code=Ordinary}
-uses	3	{name="print_line", index=16, line=5, column=1, role=Read, code=Ordinary}
-uses	4	{name="half", index=19, line=5, column=15, role=Read, code=Ordinary}
+uses	0	{name="half", index=1, line=1, column=10, role=Bound, code=Ordinary}
+uses	1	{name="n", index=3, line=1, column=15, role=Bound, code=Ordinary}
+uses	2	{name="n", index=11, line=2, column=10, role=Read, code=Ordinary}
+uses	3	{name="print_line", index=16, line=4, column=1, role=Read, code=Ordinary}
+uses	4	{name="half", index=19, line=4, column=15, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -31,7 +31,7 @@ functions	0	{name="half", first=10, past=15}
 bodies_typed	1
 bodies_typed	0	{first=10, past=15, typed=true}
 edge_guards	1
-edge_guards	0	{name="half", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type n: i32", line=2}]}
+edge_guards	0	{name="half", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type n: i32", line=1}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

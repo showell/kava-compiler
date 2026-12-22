@@ -1,3 +1,2 @@
-// refused: `own` hands over a variable: a literal has no owner to hand it over; name it first (`const o = {...}`) or pass it bare (line 3, column 20)
 function keep(own o) { return o.a; }
 print_line(`${keep(own { a: 1 })}`);

@@ -1,4 +1,3 @@
-// refused: cost: the loop at line 5 counts in a form kava can't judge, so kava can't trace its trips to a size the claim `xs.length` names: write `for (let i = 0; i < e; ++i)` or `for (const x of e)` (line 5, column 3)
 function f(xs, ys) {
   let s = 0;
   let i = 0;

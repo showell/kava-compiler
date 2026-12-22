@@ -1,4 +1,3 @@
-// refused: defaults: `f`'s parameter `a` has a default value, but a function takes exactly the parameters it declares: drop the default and pass the value at the call (line 3, column 12)
 const XS        = [];
 const f = (a = XS) => {
   a.length = 9;

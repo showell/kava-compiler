@@ -15,20 +15,20 @@ n	6	2	Member
 n	7	1	Name
 a	8	1	a
 a	8	2	Local	0	0
-a	8	3	8	10
+a	8	3	7	10
 a	7	2	age
-a	7	3	8	11
+a	7	3	7	11
 n	6	3	Member
 n	9	1	Name
 a	10	1	b
 a	10	2	Local	0	1
-a	10	3	8	18
+a	10	3	7	18
 a	9	2	age
-a	9	3	8	19
-a	6	4	8	16
+a	9	3	7	19
+a	6	4	7	16
 a	3	capture	CapturesNothing
 a	3	form	Ordinary
-a	3	at	7	1
+a	3	at	6	1
 a	2	2	Local	0	0
 n	1	statements	FunctionDeclaration
 n	11	1	FunctionDefinition
@@ -45,45 +45,45 @@ n	15	2	Call
 n	16	1	Name
 a	17	1	compare
 a	17	2	Local	0	1
-a	17	3	12	7
+a	17	3	11	7
 n	16	2	Single
 n	18	1	Index
 n	19	1	Name
 a	20	1	people
 a	20	2	Local	0	0
-a	20	3	12	15
+a	20	3	11	15
 n	19	2	Number
 a	21	1	0000000000000000
 a	21	2	Integer
-a	19	3	12	21
+a	19	3	11	21
 n	16	2	Single
 n	22	1	Index
 n	23	1	Name
 a	24	1	people
 a	24	2	Local	0	0
-a	24	3	12	26
+a	24	3	11	26
 n	23	2	Number
 a	25	1	3ff0000000000000
 a	25	2	Integer
-a	23	3	12	32
-a	16	3	12	14
+a	23	3	11	32
+a	16	3	11	14
 n	15	3	Number
 a	26	1	0000000000000000
 a	26	2	Integer
-a	15	4	12	37
+a	15	4	11	37
 n	14	2	Return
 n	27	1	Member
 n	28	1	Index
 n	29	1	Name
 a	30	1	people
 a	30	2	Local	0	0
-a	30	3	12	50
+a	30	3	11	50
 n	29	2	Number
 a	31	1	0000000000000000
 a	31	2	Integer
-a	29	3	12	56
+a	29	3	11	56
 a	28	2	name
-a	28	3	12	59
+a	28	3	11	59
 n	14	3	Empty
 n	12	statements	Return
 n	33	1	Member
@@ -91,16 +91,16 @@ n	34	1	Index
 n	35	1	Name
 a	36	1	people
 a	36	2	Local	0	0
-a	36	3	13	10
+a	36	3	12	10
 n	35	2	Number
 a	37	1	3ff0000000000000
 a	37	2	Integer
-a	35	3	13	16
+a	35	3	12	16
 a	34	2	name
-a	34	3	13	19
+a	34	3	12	19
 a	12	capture	CapturesNothing
 a	12	form	Ordinary
-a	12	at	11	1
+a	12	at	10	1
 a	11	2	Local	0	1
 n	1	statements	Declare
 a	38	1	Const
@@ -109,7 +109,7 @@ n	39	pattern	Leaf
 n	40	1	ToName
 a	41	1	people
 a	41	2	Local	0	2
-a	41	3	16	7
+a	41	3	15	7
 n	39	init	Initialized
 n	42	1	ArrayLit
 n	43	1	Single
@@ -138,14 +138,14 @@ a	58	key	age
 n	58	value	Number
 a	59	1	403e000000000000
 a	59	2	Integer
-a	43	2	16	26
-a	39	at	16	7
+a	43	2	15	26
+a	39	at	15	7
 n	1	statements	Expression
 n	60	1	Call
 n	61	1	Name
 a	62	1	print_line
 a	62	2	Global	19
-a	62	3	17	1
+a	62	3	16	1
 n	61	2	Single
 n	63	1	Template
 a	64	1	
@@ -154,20 +154,20 @@ n	64	2	Call
 n	65	1	Name
 a	66	1	first
 a	66	2	Local	0	1
-a	66	3	17	15
+a	66	3	16	15
 n	65	2	Single
 n	67	1	Name
 a	68	1	people
 a	68	2	Local	0	2
-a	68	3	17	21
+a	68	3	16	21
 n	65	2	Single
 n	69	1	Name
 a	70	1	byAge
 a	70	2	Local	0	0
-a	70	3	17	29
-a	65	3	17	20
-a	64	3	17	13
-a	61	3	17	11
+a	70	3	16	29
+a	65	3	16	20
+a	64	3	16	13
+a	61	3	16	11
 n	1	scoping	Scoped
 a	71	1	byAge
 a	71	1	first

@@ -1,2 +1,2 @@
-js: SyntaxError: Missing initializer in destructuring declaration (line 2, column 11)
+js: SyntaxError: Missing initializer in destructuring declaration (line 1, column 11)
 [exit 1]

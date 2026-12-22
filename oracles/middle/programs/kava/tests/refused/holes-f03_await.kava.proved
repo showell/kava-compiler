@@ -1,2 +1,2 @@
 kava-proved 1
-refused	tree	3	1	the program without its additions is not in the JavaScript subset: unsupported: async functions
+refused	tree	2	1	the program without its additions is not in the JavaScript subset: unsupported: async functions

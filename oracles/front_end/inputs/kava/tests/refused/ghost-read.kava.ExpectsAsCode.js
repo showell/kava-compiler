@@ -1,4 +1,3 @@
-// refused: ordinary code may not read or write the ghost `total` (line 7, column 17)
 function post(amounts) {
   let balance = 0;
                       

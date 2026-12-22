@@ -1,17 +1,17 @@
 kava-reader 1
 file	"words-read-outside.kava"
 strip_edits	1
-strip_edits	0	{start=153, end=160, text=""}
+strip_edits	0	{start=104, end=111, text=""}
 checked_edits	2
-checked_edits	0	{start=153, end=160, text=""}
-checked_edits	1	{start=173, end=173, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type xs: i64[] failed (words-read-outside.kava, line 4)\");"}
+checked_edits	0	{start=104, end=111, text=""}
+checked_edits	1	{start=124, end=124, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type xs: i64[] failed (words-read-outside.kava, line 3)\");"}
 body_wraps	0
 uses	5
-uses	0	{name="xs", index=1, line=4, column=7, role=Bound, code=Ordinary}
-uses	1	{name="print_line", index=15, line=5, column=1, role=Read, code=Ordinary}
-uses	2	{name="xs", index=18, line=5, column=15, role=Read, code=Ordinary}
-uses	3	{name="print_line", index=25, line=6, column=1, role=Read, code=Ordinary}
-uses	4	{name="xs", index=28, line=6, column=15, role=Read, code=Ordinary}
+uses	0	{name="xs", index=1, line=3, column=7, role=Bound, code=Ordinary}
+uses	1	{name="print_line", index=15, line=4, column=1, role=Read, code=Ordinary}
+uses	2	{name="xs", index=18, line=4, column=15, role=Read, code=Ordinary}
+uses	3	{name="print_line", index=25, line=5, column=1, role=Read, code=Ordinary}
+uses	4	{name="xs", index=28, line=5, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	1
 ghost_names	0

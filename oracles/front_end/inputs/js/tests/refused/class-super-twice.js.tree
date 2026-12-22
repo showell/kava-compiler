@@ -1,2 +1,2 @@
 kava-tree 1
-fault	6	5	unsupported: `super(...)` called twice
+fault	5	5	unsupported: `super(...)` called twice

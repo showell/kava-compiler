@@ -1,4 +1,3 @@
-// stop: RangeError: Invalid string length
 // replaceAll whose answer passes node's longest string stops with node's
 // RangeError: 70000 matches of 70000 units each, past 2^32 units, worked
 // out in 64 bits.

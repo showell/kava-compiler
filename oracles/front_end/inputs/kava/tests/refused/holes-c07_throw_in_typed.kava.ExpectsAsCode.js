@@ -1,4 +1,3 @@
-// refused: type: `try` is refused in typed Kava, since a trap can't be caught: return a value that says what went wrong, and test it where it is called (line 6, column 5)
 function g()      {
   const xs        = [];
   try {

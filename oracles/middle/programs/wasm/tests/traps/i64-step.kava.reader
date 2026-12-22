@@ -1,21 +1,21 @@
 kava-reader 1
 file	"i64-step.kava"
 strip_edits	2
-strip_edits	0	{start=158, end=163, text=""}
-strip_edits	1	{start=194, end=199, text=""}
+strip_edits	0	{start=124, end=129, text=""}
+strip_edits	1	{start=160, end=165, text=""}
 checked_edits	3
-checked_edits	0	{start=158, end=163, text=""}
-checked_edits	1	{start=183, end=183, text=" if (!($kava_is_i64(n))) $kava_fail(\"kava: type n: i64 failed (i64-step.kava, line 4)\");"}
-checked_edits	2	{start=194, end=199, text=""}
+checked_edits	0	{start=124, end=129, text=""}
+checked_edits	1	{start=149, end=149, text=" if (!($kava_is_i64(n))) $kava_fail(\"kava: type n: i64 failed (i64-step.kava, line 3)\");"}
+checked_edits	2	{start=160, end=165, text=""}
 body_wraps	0
 uses	7
-uses	0	{name="n", index=1, line=4, column=5, role=Bound, code=Ordinary}
-uses	1	{name="i", index=10, line=5, column=10, role=Bound, code=Ordinary}
-uses	2	{name="i", index=16, line=5, column=22, role=Read, code=Ordinary}
-uses	3	{name="i", index=21, line=5, column=31, role=Updated, code=Ordinary}
-uses	4	{name="n", index=25, line=6, column=5, role=Updated, code=Ordinary}
-uses	5	{name="print_line", index=27, line=7, column=3, role=Read, code=Ordinary}
-uses	6	{name="n", index=30, line=7, column=17, role=Read, code=Ordinary}
+uses	0	{name="n", index=1, line=3, column=5, role=Bound, code=Ordinary}
+uses	1	{name="i", index=10, line=4, column=10, role=Bound, code=Ordinary}
+uses	2	{name="i", index=16, line=4, column=22, role=Read, code=Ordinary}
+uses	3	{name="i", index=21, line=4, column=31, role=Updated, code=Ordinary}
+uses	4	{name="n", index=25, line=5, column=5, role=Updated, code=Ordinary}
+uses	5	{name="print_line", index=27, line=6, column=3, role=Read, code=Ordinary}
+uses	6	{name="n", index=30, line=6, column=17, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -23,7 +23,7 @@ loops	1
 loops	0	{first=7, past=35}
 bodies	0
 loop_bodies	1
-loop_bodies	0	{line=5, first=23, past=35}
+loop_bodies	0	{line=4, first=23, past=35}
 sites	0
 cost_claims	0
 loop_claims	0

@@ -1,4 +1,3 @@
-// refused: cost: `grow` at line 2 takes a rest parameter `...`, but a function the cost check reads (a claimed one, one its calls reach, or one written inside either) takes each parameter as a plain name, with its type, and nothing else: take an array by name (line 2, column 21)
 function grow(p, ...rest) {
   return p;
 }

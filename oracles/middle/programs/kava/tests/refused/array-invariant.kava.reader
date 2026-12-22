@@ -1,20 +1,20 @@
 kava-reader 1
 file	"array-invariant.kava"
 strip_edits	2
-strip_edits	0	{start=154, end=161, text=""}
-strip_edits	1	{start=176, end=186, text=""}
+strip_edits	0	{start=7, end=14, text=""}
+strip_edits	1	{start=29, end=39, text=""}
 checked_edits	4
-checked_edits	0	{start=154, end=161, text=""}
-checked_edits	1	{start=168, end=168, text=" if (!((Array.isArray(a) && a.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail(\"kava: type a: i32[] failed (array-invariant.kava, line 2)\");"}
-checked_edits	2	{start=176, end=186, text=""}
-checked_edits	3	{start=191, end=191, text=" if (!((Array.isArray(b) && b.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type b: number[] failed (array-invariant.kava, line 3)\");"}
+checked_edits	0	{start=7, end=14, text=""}
+checked_edits	1	{start=21, end=21, text=" if (!((Array.isArray(a) && a.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail(\"kava: type a: i32[] failed (array-invariant.kava, line 1)\");"}
+checked_edits	2	{start=29, end=39, text=""}
+checked_edits	3	{start=44, end=44, text=" if (!((Array.isArray(b) && b.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type b: number[] failed (array-invariant.kava, line 2)\");"}
 body_wraps	0
 uses	5
-uses	0	{name="a", index=1, line=2, column=7, role=Bound, code=Ordinary}
-uses	1	{name="b", index=12, line=3, column=7, role=Bound, code=Ordinary}
-uses	2	{name="a", index=18, line=3, column=21, role=Read, code=Ordinary}
-uses	3	{name="print_line", index=20, line=4, column=1, role=Read, code=Ordinary}
-uses	4	{name="b", index=23, line=4, column=15, role=Read, code=Ordinary}
+uses	0	{name="a", index=1, line=1, column=7, role=Bound, code=Ordinary}
+uses	1	{name="b", index=12, line=2, column=7, role=Bound, code=Ordinary}
+uses	2	{name="a", index=18, line=2, column=21, role=Read, code=Ordinary}
+uses	3	{name="print_line", index=20, line=3, column=1, role=Read, code=Ordinary}
+uses	4	{name="b", index=23, line=3, column=15, role=Read, code=Ordinary}
 constants	2
 constants	0	1
 constants	1	12

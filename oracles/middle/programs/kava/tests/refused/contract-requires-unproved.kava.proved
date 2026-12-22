@@ -1,15 +1,15 @@
 kava-proved 1
 traps	1
-trap	0	6	18	Overflow	i32
+trap	0	5	18	Overflow	i32
 declared-fields	0
 bindings	2
-binding	0	2	15	i32
-binding	1	5	16	i32
+binding	0	1	15	i32
+binding	1	4	16	i32
 expressions	4
-expression	0	6	14	Call	i32
-expression	1	6	18	Binary	i32
-expression	2	6	24	Call	i32
-expression	3	8	20	Call	i32
+expression	0	5	14	Call	i32
+expression	1	5	18	Binary	i32
+expression	2	5	24	Call	i32
+expression	3	7	20	Call	i32
 signatures	2
-signature	0	2	1	"half"	Proved(i32)	[("n", Proved(i32))]
-signature	1	5	1	"twice"	Proved(i32)	[("n", Proved(i32))]
+signature	0	1	1	"half"	Proved(i32)	[("n", Proved(i32))]
+signature	1	4	1	"twice"	Proved(i32)	[("n", Proved(i32))]

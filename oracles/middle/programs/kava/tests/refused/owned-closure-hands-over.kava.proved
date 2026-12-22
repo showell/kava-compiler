@@ -1,2 +1,2 @@
 kava-proved 1
-refused	found	4	28	`s` belongs to the closure that took it, which may run again: it can't be handed over there
+refused	found	3	28	`s` belongs to the closure that took it, which may run again: it can't be handed over there

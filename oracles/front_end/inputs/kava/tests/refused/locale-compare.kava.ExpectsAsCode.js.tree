@@ -7,7 +7,7 @@ n	3	pattern	Leaf
 n	4	1	ToName
 a	5	1	words
 a	5	2	Local	0	0
-a	5	3	5	7
+a	5	3	4	7
 n	3	init	Initialized
 n	6	1	ArrayLit
 n	7	1	Single
@@ -19,17 +19,17 @@ a	11	1	a
 n	7	1	Single
 n	12	1	Text
 a	13	1	b
-a	7	2	5	25
-a	3	at	5	7
+a	7	2	4	25
+a	3	at	4	7
 n	1	statements	Expression
 n	14	1	Call
 n	15	1	Member
 n	16	1	Name
 a	17	1	words
 a	17	2	Local	0	0
-a	17	3	6	1
+a	17	3	5	1
 a	16	2	sort
-a	16	3	6	6
+a	16	3	5	6
 n	15	2	Single
 n	18	1	Function
 n	19	1	FunctionDefinition
@@ -45,25 +45,25 @@ n	23	1	Member
 n	24	1	Name
 a	25	1	a
 a	25	2	Local	0	0
-a	25	3	6	22
+a	25	3	5	22
 a	24	2	localeCompare
-a	24	3	6	23
+a	24	3	5	23
 n	23	2	Single
 n	26	1	Name
 a	27	1	b
 a	27	2	Local	0	1
-a	27	3	6	38
-a	23	3	6	37
+a	27	3	5	38
+a	23	3	5	37
 a	20	capture	CapturesNothing
 a	20	form	Ordinary
-a	20	at	6	12
-a	15	3	6	11
+a	20	at	5	12
+a	15	3	5	11
 n	1	statements	Expression
 n	28	1	Call
 n	29	1	Name
 a	30	1	print_line
 a	30	2	Global	19
-a	30	3	7	1
+a	30	3	6	1
 n	29	2	Single
 n	31	1	Template
 a	32	1	
@@ -73,15 +73,15 @@ n	33	1	Member
 n	34	1	Name
 a	35	1	words
 a	35	2	Local	0	0
-a	35	3	7	15
+a	35	3	6	15
 a	34	2	join
-a	34	3	7	20
+a	34	3	6	20
 n	33	2	Single
 n	36	1	Text
 a	37	1	,
-a	33	3	7	25
-a	32	3	7	13
-a	29	3	7	11
+a	33	3	6	25
+a	32	3	6	13
+a	29	3	6	11
 n	1	scoping	Scoped
 a	38	1	words
 a	1	capture	Captures

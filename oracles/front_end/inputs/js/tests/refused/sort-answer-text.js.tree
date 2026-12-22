@@ -6,9 +6,9 @@ n	3	1	Member
 n	4	1	Name
 a	5	1	console
 a	5	2	Global	0
-a	5	3	3	1
+a	5	3	2	1
 a	4	2	log
-a	4	3	3	8
+a	4	3	2	8
 n	3	2	Single
 n	6	1	Call
 n	7	1	Member
@@ -21,9 +21,9 @@ n	9	1	Single
 n	12	1	Number
 a	13	1	3ff0000000000000
 a	13	2	Integer
-a	9	2	3	13
+a	9	2	2	13
 a	8	2	sort
-a	8	3	3	19
+a	8	3	2	19
 n	7	2	Single
 n	14	1	Function
 n	15	1	FunctionDefinition
@@ -38,24 +38,24 @@ n	18	1	Call
 n	19	1	Name
 a	20	1	String
 a	20	2	Global	3
-a	20	3	3	35
+a	20	3	2	35
 n	19	2	Single
 n	21	1	Binary
 a	22	1	Subtract
 n	22	2	Name
 a	23	1	a
 a	23	2	Local	0	0
-a	23	3	3	42
+a	23	3	2	42
 n	22	3	Name
 a	24	1	b
 a	24	2	Local	0	1
-a	24	3	3	46
-a	22	4	3	44
-a	19	3	3	41
+a	24	3	2	46
+a	22	4	2	44
+a	19	3	2	41
 a	16	capture	CapturesNothing
 a	16	form	Ordinary
-a	16	at	3	25
-a	7	3	3	24
-a	3	3	3	12
+a	16	at	2	25
+a	7	3	2	24
+a	3	3	2	12
 n	1	scoping	Scoped
 a	1	capture	Captures

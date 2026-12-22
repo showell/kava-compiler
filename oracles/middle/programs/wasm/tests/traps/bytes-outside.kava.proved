@@ -1,15 +1,15 @@
 kava-proved 1
 traps	1
-trap	0	4	62	Indexed	-
+trap	0	3	62	Indexed	-
 declared-fields	0
 bindings	3
-binding	0	4	13	Items(boolean)
-binding	1	4	31	i64
-binding	2	5	7	Items(boolean)
+binding	0	3	13	Items(boolean)
+binding	1	3	31	i64
+binding	2	4	7	Items(boolean)
 expressions	4
-expression	0	4	62	Index	boolean
-expression	1	5	26	ArrayLit	Items(boolean)
-expression	2	6	17	Call	boolean
-expression	3	7	17	Call	boolean
+expression	0	3	62	Index	boolean
+expression	1	4	26	ArrayLit	Items(boolean)
+expression	2	5	17	Call	boolean
+expression	3	6	17	Call	boolean
 signatures	1
-signature	0	4	1	"at"	Proved(boolean)	[("flags", Proved(Items(boolean))), ("i", Proved(i64))]
+signature	0	3	1	"at"	Proved(boolean)	[("flags", Proved(Items(boolean))), ("i", Proved(i64))]

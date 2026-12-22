@@ -1,2 +1,2 @@
 kava-proved 1
-refused	reader	3	1	`expect { ... }` blocks aren't supported: write `expect e;`, one boolean expression, at the program's top level
+refused	reader	2	1	`expect { ... }` blocks aren't supported: write `expect e;`, one boolean expression, at the program's top level

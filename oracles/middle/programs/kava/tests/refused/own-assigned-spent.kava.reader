@@ -1,18 +1,18 @@
 kava-reader 1
 file	"own-assigned-spent.kava"
 strip_edits	1
-strip_edits	0	{start=108, end=112, text=""}
+strip_edits	0	{start=33, end=37, text=""}
 checked_edits	1
-checked_edits	0	{start=108, end=113, text="((v) => (v = $kava_poison(\"kava: v is spent: it was handed over (own-assigned-spent.kava, line 4)\"), v))($kava_live(v))"}
+checked_edits	0	{start=33, end=38, text="((v) => (v = $kava_poison(\"kava: v is spent: it was handed over (own-assigned-spent.kava, line 3)\"), v))($kava_live(v))"}
 body_wraps	0
 uses	7
-uses	0	{name="o", index=1, line=2, column=7, role=Bound, code=Ordinary}
-uses	1	{name="v", index=7, line=3, column=5, role=Bound, code=Ordinary}
-uses	2	{name="o", index=13, line=4, column=1, role=Read, code=Ordinary}
-uses	3	{name="k", index=15, line=4, column=3, role=FieldWritten, code=Ordinary}
-uses	4	{name="v", index=18, line=4, column=11, role=Handed, code=Ordinary}
-uses	5	{name="print_line", index=20, line=5, column=1, role=Read, code=Ordinary}
-uses	6	{name="v", index=23, line=5, column=15, role=Read, code=Ordinary}
+uses	0	{name="o", index=1, line=1, column=7, role=Bound, code=Ordinary}
+uses	1	{name="v", index=7, line=2, column=5, role=Bound, code=Ordinary}
+uses	2	{name="o", index=13, line=3, column=1, role=Read, code=Ordinary}
+uses	3	{name="k", index=15, line=3, column=3, role=FieldWritten, code=Ordinary}
+uses	4	{name="v", index=18, line=3, column=11, role=Handed, code=Ordinary}
+uses	5	{name="print_line", index=20, line=4, column=1, role=Read, code=Ordinary}
+uses	6	{name="v", index=23, line=4, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	1
 ghost_names	0

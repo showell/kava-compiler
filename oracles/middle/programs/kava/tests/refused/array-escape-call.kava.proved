@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	6	6	type: `xs` is number[], and `show`'s parameters have no type, so untyped code could change it: type that parameter as `number[]`
+refused	typing	5	6	type: `xs` is number[], and `show`'s parameters have no type, so untyped code could change it: type that parameter as `number[]`

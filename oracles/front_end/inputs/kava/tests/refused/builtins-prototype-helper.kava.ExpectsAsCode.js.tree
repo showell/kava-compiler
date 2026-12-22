@@ -7,9 +7,9 @@ n	4	1	Member
 n	5	1	Name
 a	6	1	Array
 a	6	2	Global	4
-a	6	3	4	1
+a	6	3	3	1
 a	5	2	prototype
-a	5	3	4	6
+a	5	3	3	6
 a	4	2	myHelper
 a	3	2	Set
 n	3	3	Function
@@ -22,14 +22,14 @@ a	11	1	3ff0000000000000
 a	11	2	Integer
 a	8	capture	CapturesNothing
 a	8	form	Ordinary
-a	8	at	4	28
-a	3	4	4	1
+a	8	at	3	28
+a	3	4	3	1
 n	1	statements	Expression
 n	12	1	Call
 n	13	1	Name
 a	14	1	print_line
 a	14	2	Global	19
-a	14	3	7	1
+a	14	3	6	1
 n	13	2	Single
 n	15	1	Template
 a	16	1	
@@ -40,10 +40,10 @@ n	18	1	Single
 n	19	1	Number
 a	20	1	3ff0000000000000
 a	20	2	Integer
-a	18	2	7	15
+a	18	2	6	15
 a	17	2	length
-a	17	3	7	18
-a	16	3	7	13
-a	13	3	7	11
+a	17	3	6	18
+a	16	3	6	13
+a	13	3	6	11
 n	1	scoping	Scoped
 a	1	capture	Captures

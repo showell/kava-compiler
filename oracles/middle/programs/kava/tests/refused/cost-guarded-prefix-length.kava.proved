@@ -1,31 +1,31 @@
 kava-proved 1
 traps	4
-trap	0	5	38	Stepped(Increment)	i64
-trap	1	6	5	Compound("+=")	i64
-trap	2	7	23	Overflow	i64
-trap	3	7	29	Stepped(Increment)	i64
+trap	0	4	38	Stepped(Increment)	i64
+trap	1	5	5	Compound("+=")	i64
+trap	2	6	23	Overflow	i64
+trap	3	6	29	Stepped(Increment)	i64
 declared-fields	0
 bindings	6
-binding	0	2	12	Items(i64)
-binding	1	2	22	Record([("length", i64)])
-binding	2	3	9	i64
-binding	3	4	7	i64
-binding	4	5	12	i64
-binding	5	14	12	Items(i64)
+binding	0	1	12	Items(i64)
+binding	1	1	22	Record([("length", i64)])
+binding	2	2	9	i64
+binding	3	3	7	i64
+binding	4	4	12	i64
+binding	5	13	12	Items(i64)
 expressions	13
-expression	0	3	15	Member	i64
-expression	1	5	26	Binary	boolean
-expression	2	5	29	Member	i64
-expression	3	5	38	Step	i64
-expression	4	6	5	Binary	i64
-expression	5	7	10	Member	i64
-expression	6	7	18	Binary	boolean
-expression	7	7	23	Binary	i64
-expression	8	7	29	Member	i64
-expression	9	7	29	Step	i64
-expression	10	15	11	Call	i64
-expression	11	20	16	Call	i64
-expression	12	20	17	ArrayLit	Items(i64)
+expression	0	2	15	Member	i64
+expression	1	4	26	Binary	boolean
+expression	2	4	29	Member	i64
+expression	3	4	38	Step	i64
+expression	4	5	5	Binary	i64
+expression	5	6	10	Member	i64
+expression	6	6	18	Binary	boolean
+expression	7	6	23	Binary	i64
+expression	8	6	29	Member	i64
+expression	9	6	29	Step	i64
+expression	10	14	11	Call	i64
+expression	11	19	16	Call	i64
+expression	12	19	17	ArrayLit	Items(i64)
 signatures	2
-signature	0	2	1	"g"	Proved(i64)	[("a", Proved(Items(i64))), ("b", Proved(Record([("length", i64)])))]
-signature	1	14	1	"f"	Proved(i64)	[("xs", Proved(Items(i64)))]
+signature	0	1	1	"g"	Proved(i64)	[("a", Proved(Items(i64))), ("b", Proved(Record([("length", i64)])))]
+signature	1	13	1	"f"	Proved(i64)	[("xs", Proved(Items(i64)))]

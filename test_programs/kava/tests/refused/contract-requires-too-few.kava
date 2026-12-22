@@ -1,4 +1,3 @@
-// refused: type: `q` takes 2 parameters, and this call passes 1 argument: pass exactly one for each parameter (JavaScript would pass `undefined`) (line 5, column 15)
 function q(x: i64, y: i64): i64 requires 0 <= x {
   return x % 4;
 }

@@ -1,4 +1,3 @@
-// refused: cost: `depth` at line 8, which calls itself, has no cost the check can bound: a recursive function's cost isn't enforced yet, so write `depth` with a loop (line 8, column 10)
 function depth(n) {
   return n === 0 ? 0 : 1 + depth(n - 1);
 }

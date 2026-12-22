@@ -1,35 +1,35 @@
 kava-reader 1
 file	"contract-requires-unproved.kava"
 strip_edits	5
-strip_edits	0	{start=262, end=267, text=""}
-strip_edits	1	{start=268, end=273, text=""}
-strip_edits	2	{start=273, end=289, text=""}
-strip_edits	3	{start=322, end=327, text=""}
-strip_edits	4	{start=328, end=333, text=""}
+strip_edits	0	{start=15, end=20, text=""}
+strip_edits	1	{start=21, end=26, text=""}
+strip_edits	2	{start=26, end=42, text=""}
+strip_edits	3	{start=75, end=80, text=""}
+strip_edits	4	{start=81, end=86, text=""}
 checked_edits	9
-checked_edits	0	{start=262, end=267, text=""}
-checked_edits	1	{start=268, end=273, text=""}
-checked_edits	2	{start=273, end=289, text=""}
-checked_edits	3	{start=294, end=300, text="{ const result ="}
-checked_edits	4	{start=303, end=303, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (contract-requires-unproved.kava, line 2)\"); return result; }"}
-checked_edits	5	{start=322, end=327, text=""}
-checked_edits	6	{start=328, end=333, text=""}
-checked_edits	7	{start=338, end=344, text="{ const result ="}
-checked_edits	8	{start=363, end=363, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (contract-requires-unproved.kava, line 5)\"); return result; }"}
+checked_edits	0	{start=15, end=20, text=""}
+checked_edits	1	{start=21, end=26, text=""}
+checked_edits	2	{start=26, end=42, text=""}
+checked_edits	3	{start=47, end=53, text="{ const result ="}
+checked_edits	4	{start=56, end=56, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (contract-requires-unproved.kava, line 1)\"); return result; }"}
+checked_edits	5	{start=75, end=80, text=""}
+checked_edits	6	{start=81, end=86, text=""}
+checked_edits	7	{start=91, end=97, text="{ const result ="}
+checked_edits	8	{start=116, end=116, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (contract-requires-unproved.kava, line 4)\"); return result; }"}
 body_wraps	0
 uses	12
-uses	0	{name="half", index=1, line=2, column=10, role=Bound, code=Ordinary}
-uses	1	{name="n", index=3, line=2, column=15, role=Bound, code=Ordinary}
-uses	2	{name="n", index=12, line=2, column=42, role=Read, code=Clausal}
-uses	3	{name="n", index=15, line=3, column=10, role=Read, code=Ordinary}
-uses	4	{name="twice", index=19, line=5, column=10, role=Bound, code=Ordinary}
-uses	5	{name="n", index=21, line=5, column=16, role=Bound, code=Ordinary}
-uses	6	{name="half", index=29, line=6, column=10, role=Read, code=Ordinary}
-uses	7	{name="n", index=31, line=6, column=15, role=Read, code=Ordinary}
-uses	8	{name="half", index=34, line=6, column=20, role=Read, code=Ordinary}
-uses	9	{name="n", index=36, line=6, column=25, role=Read, code=Ordinary}
-uses	10	{name="print_line", index=40, line=8, column=1, role=Read, code=Ordinary}
-uses	11	{name="twice", index=43, line=8, column=15, role=Read, code=Ordinary}
+uses	0	{name="half", index=1, line=1, column=10, role=Bound, code=Ordinary}
+uses	1	{name="n", index=3, line=1, column=15, role=Bound, code=Ordinary}
+uses	2	{name="n", index=12, line=1, column=42, role=Read, code=Clausal}
+uses	3	{name="n", index=15, line=2, column=10, role=Read, code=Ordinary}
+uses	4	{name="twice", index=19, line=4, column=10, role=Bound, code=Ordinary}
+uses	5	{name="n", index=21, line=4, column=16, role=Bound, code=Ordinary}
+uses	6	{name="half", index=29, line=5, column=10, role=Read, code=Ordinary}
+uses	7	{name="n", index=31, line=5, column=15, role=Read, code=Ordinary}
+uses	8	{name="half", index=34, line=5, column=20, role=Read, code=Ordinary}
+uses	9	{name="n", index=36, line=5, column=25, role=Read, code=Ordinary}
+uses	10	{name="print_line", index=40, line=7, column=1, role=Read, code=Ordinary}
+uses	11	{name="twice", index=43, line=7, column=15, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -49,8 +49,8 @@ bodies_typed	2
 bodies_typed	0	{first=14, past=17, typed=true}
 bodies_typed	1	{first=28, past=39, typed=true}
 edge_guards	2
-edge_guards	0	{name="half", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type n: i32", line=2}]}
-edge_guards	1	{name="twice", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type n: i32", line=5}]}
+edge_guards	0	{name="half", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type n: i32", line=1}]}
+edge_guards	1	{name="twice", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type n: i32", line=4}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

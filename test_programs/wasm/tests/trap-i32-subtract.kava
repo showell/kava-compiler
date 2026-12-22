@@ -1,4 +1,3 @@
-// trap: kava: i32 overflow: `-`
 // An i32's `-` at -2^31 passes; one past it traps.
 function f(a: i32, b: i32): i32 { return a - b; }
 print_line(`${f(-2147483647, 1)}`);

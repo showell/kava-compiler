@@ -1,4 +1,3 @@
-// Refused at `found`: an owned `const` string appended with `+=` (append-owned-const-near-miss, an owned `let`, is its near miss).
 own const s = "";
 s += "a";
 print_line(`${s}`);

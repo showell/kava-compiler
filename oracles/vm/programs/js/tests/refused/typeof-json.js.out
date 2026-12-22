@@ -1,2 +1,2 @@
-js: unsupported: the builtin `JSON` (line 2)
+js: unsupported: the builtin `JSON` (line 1)
 [exit 1]

@@ -1,31 +1,31 @@
 kava-reader 1
 file	"holes-p29_with.kava"
 strip_edits	4
-strip_edits	0	{start=195, end=200, text=""}
-strip_edits	1	{start=213, end=220, text=""}
-strip_edits	2	{start=238, end=245, text=""}
-strip_edits	3	{start=272, end=277, text=""}
+strip_edits	0	{start=12, end=17, text=""}
+strip_edits	1	{start=30, end=37, text=""}
+strip_edits	2	{start=55, end=62, text=""}
+strip_edits	3	{start=89, end=94, text=""}
 checked_edits	9
-checked_edits	0	{start=195, end=200, text=""}
-checked_edits	1	{start=213, end=220, text=""}
-checked_edits	2	{start=227, end=227, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type xs: i64[] failed (holes-p29_with.kava, line 3)\");"}
-checked_edits	3	{start=238, end=245, text=""}
-checked_edits	4	{start=262, end=262, text=" if (!((Array.isArray(ys) && ys.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type ys: i64[] failed (holes-p29_with.kava, line 4)\");"}
-checked_edits	5	{start=272, end=277, text=""}
-checked_edits	6	{start=286, end=286, text=" if (!($kava_is_i64(v))) $kava_fail(\"kava: type v: i64 failed (holes-p29_with.kava, line 5)\");"}
-checked_edits	7	{start=289, end=295, text="{ const result ="}
-checked_edits	8	{start=298, end=298, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (holes-p29_with.kava, line 2)\"); return result; }"}
+checked_edits	0	{start=12, end=17, text=""}
+checked_edits	1	{start=30, end=37, text=""}
+checked_edits	2	{start=44, end=44, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type xs: i64[] failed (holes-p29_with.kava, line 2)\");"}
+checked_edits	3	{start=55, end=62, text=""}
+checked_edits	4	{start=79, end=79, text=" if (!((Array.isArray(ys) && ys.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type ys: i64[] failed (holes-p29_with.kava, line 3)\");"}
+checked_edits	5	{start=89, end=94, text=""}
+checked_edits	6	{start=103, end=103, text=" if (!($kava_is_i64(v))) $kava_fail(\"kava: type v: i64 failed (holes-p29_with.kava, line 4)\");"}
+checked_edits	7	{start=106, end=112, text="{ const result ="}
+checked_edits	8	{start=115, end=115, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (holes-p29_with.kava, line 1)\"); return result; }"}
 body_wraps	0
 uses	9
-uses	0	{name="g", index=1, line=2, column=10, role=Bound, code=Ordinary}
-uses	1	{name="xs", index=8, line=3, column=9, role=Bound, code=Ordinary}
-uses	2	{name="ys", index=19, line=4, column=9, role=Bound, code=Ordinary}
-uses	3	{name="xs", index=25, line=4, column=21, role=Read, code=Ordinary}
-uses	4	{name="v", index=35, line=5, column=9, role=Bound, code=Ordinary}
-uses	5	{name="ys", index=39, line=5, column=18, role=Read, code=Ordinary}
-uses	6	{name="v", index=45, line=6, column=10, role=Read, code=Ordinary}
-uses	7	{name="print_line", index=48, line=8, column=1, role=Read, code=Ordinary}
-uses	8	{name="g", index=51, line=8, column=15, role=Read, code=Ordinary}
+uses	0	{name="g", index=1, line=1, column=10, role=Bound, code=Ordinary}
+uses	1	{name="xs", index=8, line=2, column=9, role=Bound, code=Ordinary}
+uses	2	{name="ys", index=19, line=3, column=9, role=Bound, code=Ordinary}
+uses	3	{name="xs", index=25, line=3, column=21, role=Read, code=Ordinary}
+uses	4	{name="v", index=35, line=4, column=9, role=Bound, code=Ordinary}
+uses	5	{name="ys", index=39, line=4, column=18, role=Read, code=Ordinary}
+uses	6	{name="v", index=45, line=5, column=10, role=Read, code=Ordinary}
+uses	7	{name="print_line", index=48, line=7, column=1, role=Read, code=Ordinary}
+uses	8	{name="g", index=51, line=7, column=15, role=Read, code=Ordinary}
 constants	3
 constants	0	8
 constants	1	19

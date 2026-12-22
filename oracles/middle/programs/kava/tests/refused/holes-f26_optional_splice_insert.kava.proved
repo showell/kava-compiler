@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	4	13	arity: `an array's splice` takes exactly 2 arguments, and is given 3: pass the start and the count to remove; insert into a new array
+refused	typing	3	13	arity: `an array's splice` takes exactly 2 arguments, and is given 3: pass the start and the count to remove; insert into a new array

@@ -1,4 +1,3 @@
-// refused: type: `R?.xs` is i64[], and a `throw` hands it to an untyped `catch`, so untyped code could change it: type that value as the type it holds, or keep `R?.xs` from it (line 5, column 5)
 const R                = { xs: [] };
 function w() {
   try {

@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	4	23	arity: `an array's sort` takes exactly 1 argument, and is given 0: kava's sort wants a comparator, written at the call
+refused	typing	3	23	arity: `an array's sort` takes exactly 1 argument, and is given 0: kava's sort wants a comparator, written at the call

@@ -1,4 +1,3 @@
-// trap: kava: i64 overflow: `*`
 // An i64's `*` past 2^53 traps even where i64.mul would wrap to a small
 // number: 2^32 · 2^32 is 2^64, 0 in i64 (wasm/roc/LowerOperators.roc,
 // `checked_product_instructions`), after a product of 2^31's that fits.

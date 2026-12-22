@@ -1,18 +1,18 @@
 kava-reader 1
 file	"inout-not-a-parameter.kava"
 strip_edits	1
-strip_edits	0	{start=133, end=139, text=""}
+strip_edits	0	{start=62, end=68, text=""}
 checked_edits	1
-checked_edits	0	{start=133, end=139, text=""}
+checked_edits	0	{start=62, end=68, text=""}
 body_wraps	0
 uses	7
-uses	0	{name="size", index=1, line=2, column=10, role=Bound, code=Ordinary}
-uses	1	{name="xs", index=3, line=2, column=15, role=Bound, code=Ordinary}
-uses	2	{name="xs", index=7, line=2, column=28, role=Read, code=Ordinary}
-uses	3	{name="length", index=9, line=2, column=31, role=Field, code=Ordinary}
-uses	4	{name="items", index=13, line=3, column=5, role=Bound, code=Ordinary}
-uses	5	{name="size", index=19, line=4, column=1, role=Read, code=Ordinary}
-uses	6	{name="items", index=22, line=4, column=12, role=Read, code=Ordinary}
+uses	0	{name="size", index=1, line=1, column=10, role=Bound, code=Ordinary}
+uses	1	{name="xs", index=3, line=1, column=15, role=Bound, code=Ordinary}
+uses	2	{name="xs", index=7, line=1, column=28, role=Read, code=Ordinary}
+uses	3	{name="length", index=9, line=1, column=31, role=Field, code=Ordinary}
+uses	4	{name="items", index=13, line=2, column=5, role=Bound, code=Ordinary}
+uses	5	{name="size", index=19, line=3, column=1, role=Read, code=Ordinary}
+uses	6	{name="items", index=22, line=3, column=12, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0

@@ -7,7 +7,7 @@ n	3	pattern	Leaf
 n	4	1	ToName
 a	5	1	half
 a	5	2	Local	0	0
-a	5	3	2	7
+a	5	3	1	7
 n	3	init	Initialized
 n	6	1	Function
 n	7	1	FunctionDefinition
@@ -19,17 +19,17 @@ n	8	statements	Return
 n	10	1	Name
 a	11	1	x
 a	11	2	Local	0	0
-a	11	3	2	47
+a	11	3	1	47
 a	8	capture	CapturesNothing
 a	8	form	Ordinary
-a	8	at	2	14
-a	3	at	2	7
+a	8	at	1	14
+a	3	at	1	7
 n	1	statements	Expression
 n	12	1	Call
 n	13	1	Name
 a	14	1	print_line
 a	14	2	Global	19
-a	14	3	3	1
+a	14	3	2	1
 n	13	2	Single
 n	15	1	Template
 a	16	1	
@@ -38,14 +38,14 @@ n	16	2	Call
 n	17	1	Name
 a	18	1	half
 a	18	2	Local	0	0
-a	18	3	3	15
+a	18	3	2	15
 n	17	2	Single
 n	19	1	Number
 a	20	1	4010000000000000
 a	20	2	Integer
-a	17	3	3	19
-a	16	3	3	13
-a	13	3	3	11
+a	17	3	2	19
+a	16	3	2	13
+a	13	3	2	11
 n	1	scoping	Scoped
 a	21	1	half
 a	1	capture	Captures

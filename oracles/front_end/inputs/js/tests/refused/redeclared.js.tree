@@ -1,2 +1,2 @@
 kava-tree 1
-fault	4	7	SyntaxError: Identifier 'x' has already been declared
+fault	3	7	SyntaxError: Identifier 'x' has already been declared

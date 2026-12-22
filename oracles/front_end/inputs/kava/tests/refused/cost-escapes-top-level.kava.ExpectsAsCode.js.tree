@@ -7,11 +7,11 @@ n	3	pattern	Leaf
 n	4	1	ToName
 a	5	1	G
 a	5	2	Local	0	0
-a	5	3	2	5
+a	5	3	1	5
 n	3	init	Initialized
 n	6	1	ArrayLit
-a	7	2	2	16
-a	3	at	2	5
+a	7	2	1	16
+a	3	at	1	5
 n	1	statements	FunctionDeclaration
 n	8	1	FunctionDefinition
 a	9	name	stash
@@ -23,16 +23,16 @@ n	11	1	Assign
 n	12	1	ToName
 a	13	1	G
 a	13	2	Local	1	0
-a	13	3	4	3
+a	13	3	3	3
 a	12	2	Set
 n	12	3	Name
 a	14	1	a
 a	14	2	Local	0	0
-a	14	3	4	7
-a	12	4	4	3
+a	14	3	3	7
+a	12	4	3	3
 a	9	capture	CapturesNothing
 a	9	form	Ordinary
-a	9	at	3	1
+a	9	at	2	1
 a	8	2	Local	0	1
 n	1	statements	FunctionDeclaration
 n	15	1	FunctionDefinition
@@ -44,17 +44,17 @@ n	19	1	Member
 n	20	1	Name
 a	21	1	G
 a	21	2	Local	1	0
-a	21	3	7	3
+a	21	3	6	3
 a	20	2	push
-a	20	3	7	4
+a	20	3	6	4
 n	19	2	Single
 n	22	1	Number
 a	23	1	0000000000000000
 a	23	2	Integer
-a	19	3	7	9
+a	19	3	6	9
 a	16	capture	CapturesNothing
 a	16	form	Ordinary
-a	16	at	6	1
+a	16	at	5	1
 a	15	2	Local	0	2
 n	1	statements	FunctionDeclaration
 n	24	1	FunctionDefinition
@@ -71,28 +71,28 @@ n	28	pattern	Leaf
 n	29	1	ToName
 a	30	1	n0
 a	30	2	Local	0	1
-a	30	3	10	9
+a	30	3	9	9
 n	28	init	Initialized
 n	31	1	Member
 n	32	1	Name
 a	33	1	xs
 a	33	2	Local	0	0
-a	33	3	10	14
+a	33	3	9	14
 a	32	2	length
-a	32	3	10	16
-a	28	at	10	9
+a	32	3	9	16
+a	28	at	9	9
 n	25	statements	Expression
 n	34	1	Call
 n	35	1	Name
 a	36	1	stash
 a	36	2	Local	1	1
-a	36	3	11	3
+a	36	3	10	3
 n	35	2	Single
 n	37	1	Name
 a	38	1	xs
 a	38	2	Local	0	0
-a	38	3	11	9
-a	35	3	11	8
+a	38	3	10	9
+a	35	3	10	8
 n	25	statements	Declare
 a	39	1	Let
 n	39	2	Declarator
@@ -100,12 +100,12 @@ n	40	pattern	Leaf
 n	41	1	ToName
 a	42	1	s
 a	42	2	Local	0	2
-a	42	3	12	7
+a	42	3	11	7
 n	40	init	Initialized
 n	43	1	Number
 a	44	1	0000000000000000
 a	44	2	Integer
-a	40	at	12	7
+a	40	at	11	7
 n	25	statements	For
 n	45	1	ForLoop
 a	46	names	i
@@ -116,35 +116,35 @@ n	48	pattern	Leaf
 n	49	1	ToName
 a	50	1	i
 a	50	2	Local	0	0
-a	50	3	13	12
+a	50	3	12	12
 n	48	init	Initialized
 n	51	1	Number
 a	52	1	0000000000000000
 a	52	2	Integer
-a	48	at	13	12
+a	48	at	12	12
 n	46	test	Tested
 n	53	1	Binary
 a	54	1	Less
 n	54	2	Name
 a	55	1	i
 a	55	2	Local	0	0
-a	55	3	13	24
+a	55	3	12	24
 n	54	3	Member
 n	56	1	Name
 a	57	1	xs
 a	57	2	Local	1	0
-a	57	3	13	28
+a	57	3	12	28
 a	56	2	length
-a	56	3	13	30
-a	54	4	13	26
+a	56	3	12	30
+a	54	4	12	26
 n	46	update	Updated
 n	58	1	Update
 n	59	1	ToName
 a	60	1	i
 a	60	2	Local	0	0
-a	60	3	13	41
+a	60	3	12	41
 a	59	2	Increment
-a	59	3	13	39
+a	59	3	12	39
 n	46	body	BlockStatement
 n	61	1	Block
 n	62	statements	Expression
@@ -152,12 +152,12 @@ n	63	1	Assign
 n	64	1	ToName
 a	65	1	s
 a	65	2	Local	1	2
-a	65	3	14	5
+a	65	3	13	5
 a	64	2	Combine	Add
 n	64	3	Number
 a	66	1	3ff0000000000000
 a	66	2	Integer
-a	64	4	14	5
+a	64	4	13	5
 n	62	statements	If
 n	67	1	Binary
 a	68	1	Less
@@ -165,28 +165,28 @@ n	68	2	Member
 n	69	1	Name
 a	70	1	xs
 a	70	2	Local	1	0
-a	70	3	15	9
+a	70	3	14	9
 a	69	2	length
-a	69	3	15	11
+a	69	3	14	11
 n	68	3	Binary
 a	71	1	Multiply
 n	71	2	Name
 a	72	1	n0
 a	72	2	Local	1	1
-a	72	3	15	21
+a	72	3	14	21
 n	71	3	Name
 a	73	1	n0
 a	73	2	Local	1	1
-a	73	3	15	26
-a	71	4	15	24
-a	68	4	15	19
+a	73	3	14	26
+a	71	4	14	24
+a	68	4	14	19
 n	67	2	Expression
 n	74	1	Call
 n	75	1	Name
 a	76	1	growG
 a	76	2	Local	2	2
-a	76	3	15	30
-a	75	3	15	35
+a	76	3	14	30
+a	75	3	14	35
 n	67	3	Empty
 n	62	scoping	Unscoped
 a	62	capture	CapturesNothing
@@ -195,17 +195,17 @@ n	25	statements	Return
 n	79	1	Name
 a	80	1	s
 a	80	2	Local	0	2
-a	80	3	17	10
+a	80	3	16	10
 a	25	capture	CapturesNothing
 a	25	form	Ordinary
-a	25	at	9	1
+a	25	at	8	1
 a	24	2	Local	0	3
 n	1	statements	Expression
 n	81	1	Call
 n	82	1	Name
 a	83	1	print_line
 a	83	2	Global	19
-a	83	3	22	1
+a	83	3	21	1
 n	82	2	Single
 n	84	1	Template
 a	85	1	
@@ -214,7 +214,7 @@ n	85	2	Call
 n	86	1	Name
 a	87	1	f
 a	87	2	Local	0	3
-a	87	3	22	15
+a	87	3	21	15
 n	86	2	Single
 n	88	1	ArrayLit
 n	89	1	Single
@@ -229,10 +229,10 @@ n	89	1	Single
 n	94	1	Number
 a	95	1	4008000000000000
 a	95	2	Integer
-a	89	2	22	17
-a	86	3	22	16
-a	85	3	22	13
-a	82	3	22	11
+a	89	2	21	17
+a	86	3	21	16
+a	85	3	21	13
+a	82	3	21	11
 n	1	scoping	Scoped
 a	96	1	G
 a	96	1	stash

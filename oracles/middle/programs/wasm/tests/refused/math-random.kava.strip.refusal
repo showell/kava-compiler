@@ -1,1 +1,1 @@
-kava: builtins: `Math` isn't in kava: its builtins are listed in LANGUAGE.md, section 2.19 (line 2, column 15)
+kava: builtins: `Math` isn't in kava: its builtins are listed in LANGUAGE.md, section 2.19 (line 1, column 15)

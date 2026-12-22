@@ -1,19 +1,19 @@
 kava-proved 1
 traps	1
-trap	0	8	25	Compound("+=")	i64
+trap	0	7	25	Compound("+=")	i64
 declared-fields	0
 bindings	5
-binding	0	2	12	Items(i64)
-binding	1	4	9	Items(i64)
-binding	2	6	7	i64
-binding	3	7	14	i64
-binding	4	8	16	i64
+binding	0	1	12	Items(i64)
+binding	1	3	9	Items(i64)
+binding	2	5	7	i64
+binding	3	6	14	i64
+binding	4	7	16	i64
 expressions	5
-expression	0	4	21	ArrayLit	Items(i64)
-expression	1	5	29	Call	i64
-expression	2	8	25	Binary	i64
-expression	3	15	16	Call	i64
-expression	4	15	17	ArrayLit	Items(i64)
+expression	0	3	21	ArrayLit	Items(i64)
+expression	1	4	29	Call	i64
+expression	2	7	25	Binary	i64
+expression	3	14	16	Call	i64
+expression	4	14	17	ArrayLit	Items(i64)
 signatures	2
-signature	0	2	1	"f"	Proved(i64)	[("xs", Proved(Items(i64)))]
-signature	1	5	15	""	Unknown	[("a", Unknown)]
+signature	0	1	1	"f"	Proved(i64)	[("xs", Proved(Items(i64)))]
+signature	1	4	15	""	Unknown	[("a", Unknown)]

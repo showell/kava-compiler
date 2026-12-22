@@ -1,4 +1,3 @@
-// refused: cost: the loop at line 9 walks `out.length`, and `out` is overwritten by index at line 10 with a value kava can't prove a number or a boolean, so an item may grow, so its size may pass n, past what the claim `xs.length` bounds: overwrite by index only an array of numbers or booleans; build a new array of the grown items instead (line 9, column 5)
 function f(xs       )                                {
   const m = xs.length * xs.length;
   // Strings doubled under a counter write: fresh.kava's `overwritten`

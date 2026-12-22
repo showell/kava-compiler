@@ -1,19 +1,19 @@
 kava-reader 1
 file	"set-item-mismatch.kava"
 strip_edits	1
-strip_edits	0	{start=182, end=192, text=""}
+strip_edits	0	{start=59, end=69, text=""}
 checked_edits	2
-checked_edits	0	{start=182, end=192, text=""}
-checked_edits	1	{start=205, end=205, text=" if (!((s instanceof Set && Array.from(s).every(($kava_member_1) => $kava_is_i64($kava_member_1))))) $kava_fail(\"kava: type s: Set<i64> failed (set-item-mismatch.kava, line 3)\");"}
+checked_edits	0	{start=59, end=69, text=""}
+checked_edits	1	{start=82, end=82, text=" if (!((s instanceof Set && Array.from(s).every(($kava_member_1) => $kava_is_i64($kava_member_1))))) $kava_fail(\"kava: type s: Set<i64> failed (set-item-mismatch.kava, line 2)\");"}
 body_wraps	0
 uses	7
-uses	0	{name="s", index=1, line=3, column=7, role=Bound, code=Ordinary}
-uses	1	{name="Set", index=9, line=3, column=25, role=Read, code=Ordinary}
-uses	2	{name="s", index=13, line=4, column=1, role=Read, code=Ordinary}
-uses	3	{name="add", index=15, line=4, column=3, role=Field, code=Ordinary}
-uses	4	{name="print_line", index=20, line=5, column=1, role=Read, code=Ordinary}
-uses	5	{name="s", index=23, line=5, column=15, role=Read, code=Ordinary}
-uses	6	{name="size", index=25, line=5, column=17, role=Field, code=Ordinary}
+uses	0	{name="s", index=1, line=2, column=7, role=Bound, code=Ordinary}
+uses	1	{name="Set", index=9, line=2, column=25, role=Read, code=Ordinary}
+uses	2	{name="s", index=13, line=3, column=1, role=Read, code=Ordinary}
+uses	3	{name="add", index=15, line=3, column=3, role=Field, code=Ordinary}
+uses	4	{name="print_line", index=20, line=4, column=1, role=Read, code=Ordinary}
+uses	5	{name="s", index=23, line=4, column=15, role=Read, code=Ordinary}
+uses	6	{name="size", index=25, line=4, column=17, role=Field, code=Ordinary}
 constants	1
 constants	0	1
 ghost_names	0

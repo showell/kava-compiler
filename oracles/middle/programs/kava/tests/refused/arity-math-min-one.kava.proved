@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	3	23	arity: `math_min` takes exactly 2 arguments, and is given 1: compare two at a time, `math_min(a, math_min(b, c))`
+refused	typing	2	23	arity: `math_min` takes exactly 2 arguments, and is given 1: compare two at a time, `math_min(a, math_min(b, c))`

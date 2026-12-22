@@ -1,49 +1,49 @@
 kava-reader 1
 file	"cost-fresh-self-concat.kava"
 strip_edits	6
-strip_edits	0	{start=327, end=334, text=""}
-strip_edits	1	{start=335, end=340, text=""}
-strip_edits	2	{start=340, end=366, text=""}
-strip_edits	3	{start=424, end=431, text=""}
-strip_edits	4	{start=480, end=487, text=""}
-strip_edits	5	{start=558, end=592, text=""}
+strip_edits	0	{start=13, end=20, text=""}
+strip_edits	1	{start=21, end=26, text=""}
+strip_edits	2	{start=26, end=52, text=""}
+strip_edits	3	{start=110, end=117, text=""}
+strip_edits	4	{start=166, end=173, text=""}
+strip_edits	5	{start=244, end=278, text=""}
 checked_edits	11
-checked_edits	0	{start=327, end=334, text=""}
-checked_edits	1	{start=335, end=340, text=""}
-checked_edits	2	{start=341, end=341, text="/* "}
-checked_edits	3	{start=366, end=366, text=" */"}
-checked_edits	4	{start=424, end=431, text=""}
-checked_edits	5	{start=437, end=437, text=" if (!((Array.isArray(zs) && zs.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type zs: i64[] failed (cost-fresh-self-concat.kava, line 4)\");"}
-checked_edits	6	{start=480, end=487, text=""}
-checked_edits	7	{start=493, end=493, text=" if (!((Array.isArray(ys) && ys.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type ys: i64[] failed (cost-fresh-self-concat.kava, line 6)\");"}
-checked_edits	8	{start=538, end=544, text="{ const result ="}
-checked_edits	9	{start=555, end=555, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-fresh-self-concat.kava, line 2)\"); return result; }"}
-checked_edits	10	{start=558, end=564, text="function $kava_size_f"}
+checked_edits	0	{start=13, end=20, text=""}
+checked_edits	1	{start=21, end=26, text=""}
+checked_edits	2	{start=27, end=27, text="/* "}
+checked_edits	3	{start=52, end=52, text=" */"}
+checked_edits	4	{start=110, end=117, text=""}
+checked_edits	5	{start=123, end=123, text=" if (!((Array.isArray(zs) && zs.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type zs: i64[] failed (cost-fresh-self-concat.kava, line 3)\");"}
+checked_edits	6	{start=166, end=173, text=""}
+checked_edits	7	{start=179, end=179, text=" if (!((Array.isArray(ys) && ys.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type ys: i64[] failed (cost-fresh-self-concat.kava, line 5)\");"}
+checked_edits	8	{start=224, end=230, text="{ const result ="}
+checked_edits	9	{start=241, end=241, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-fresh-self-concat.kava, line 1)\"); return result; }"}
+checked_edits	10	{start=244, end=250, text="function $kava_size_f"}
 body_wraps	0
 uses	23
-uses	0	{name="f", index=1, line=2, column=10, role=Bound, code=Ordinary}
-uses	1	{name="xs", index=3, line=2, column=12, role=Bound, code=Ordinary}
-uses	2	{name="xs", index=14, line=2, column=43, role=Read, code=Clausal}
-uses	3	{name="length", index=16, line=2, column=46, role=Field, code=Clausal}
-uses	4	{name="zs", index=20, line=4, column=9, role=Bound, code=Ordinary}
-uses	5	{name="a", index=32, line=5, column=14, role=Bound, code=Ordinary}
-uses	6	{name="xs", index=34, line=5, column=19, role=Read, code=Ordinary}
-uses	7	{name="zs", index=36, line=5, column=23, role=Read, code=Ordinary}
-uses	8	{name="push", index=38, line=5, column=26, role=Field, code=Ordinary}
-uses	9	{name="ys", index=44, line=6, column=7, role=Bound, code=Ordinary}
-uses	10	{name="a", index=56, line=7, column=14, role=Bound, code=Ordinary}
-uses	11	{name="xs", index=58, line=7, column=19, role=Read, code=Ordinary}
-uses	12	{name="ys", index=60, line=7, column=23, role=Assigned, code=Ordinary}
-uses	13	{name="ys", index=62, line=7, column=28, role=Read, code=Ordinary}
-uses	14	{name="concat", index=64, line=7, column=31, role=Field, code=Ordinary}
-uses	15	{name="zs", index=66, line=7, column=38, role=Read, code=Ordinary}
-uses	16	{name="ys", index=70, line=8, column=10, role=Read, code=Ordinary}
-uses	17	{name="length", index=72, line=8, column=13, role=Field, code=Ordinary}
-uses	18	{name="n", index=78, line=10, column=8, role=Bound, code=Ordinary}
-uses	19	{name="range", index=83, line=11, column=11, role=Read, code=Ordinary}
-uses	20	{name="n", index=85, line=11, column=17, role=Read, code=Ordinary}
-uses	21	{name="print_line", index=90, line=13, column=1, role=Read, code=Ordinary}
-uses	22	{name="f", index=93, line=13, column=15, role=Read, code=Ordinary}
+uses	0	{name="f", index=1, line=1, column=10, role=Bound, code=Ordinary}
+uses	1	{name="xs", index=3, line=1, column=12, role=Bound, code=Ordinary}
+uses	2	{name="xs", index=14, line=1, column=43, role=Read, code=Clausal}
+uses	3	{name="length", index=16, line=1, column=46, role=Field, code=Clausal}
+uses	4	{name="zs", index=20, line=3, column=9, role=Bound, code=Ordinary}
+uses	5	{name="a", index=32, line=4, column=14, role=Bound, code=Ordinary}
+uses	6	{name="xs", index=34, line=4, column=19, role=Read, code=Ordinary}
+uses	7	{name="zs", index=36, line=4, column=23, role=Read, code=Ordinary}
+uses	8	{name="push", index=38, line=4, column=26, role=Field, code=Ordinary}
+uses	9	{name="ys", index=44, line=5, column=7, role=Bound, code=Ordinary}
+uses	10	{name="a", index=56, line=6, column=14, role=Bound, code=Ordinary}
+uses	11	{name="xs", index=58, line=6, column=19, role=Read, code=Ordinary}
+uses	12	{name="ys", index=60, line=6, column=23, role=Assigned, code=Ordinary}
+uses	13	{name="ys", index=62, line=6, column=28, role=Read, code=Ordinary}
+uses	14	{name="concat", index=64, line=6, column=31, role=Field, code=Ordinary}
+uses	15	{name="zs", index=66, line=6, column=38, role=Read, code=Ordinary}
+uses	16	{name="ys", index=70, line=7, column=10, role=Read, code=Ordinary}
+uses	17	{name="length", index=72, line=7, column=13, role=Field, code=Ordinary}
+uses	18	{name="n", index=78, line=9, column=8, role=Bound, code=Ordinary}
+uses	19	{name="range", index=83, line=10, column=11, role=Read, code=Ordinary}
+uses	20	{name="n", index=85, line=10, column=17, role=Read, code=Ordinary}
+uses	21	{name="print_line", index=90, line=12, column=1, role=Read, code=Ordinary}
+uses	22	{name="f", index=93, line=12, column=15, role=Read, code=Ordinary}
 constants	3
 constants	0	20
 constants	1	32
@@ -57,13 +57,13 @@ bodies	2
 bodies	0	{first=19, past=74}
 bodies	1	{first=81, past=89}
 loop_bodies	2
-loop_bodies	0	{line=5, first=36, past=43}
-loop_bodies	1	{line=7, first=60, past=69}
+loop_bodies	0	{line=4, first=36, past=43}
+loop_bodies	1	{line=6, first=60, past=69}
 sites	2
 sites	0	{index=38, kind=Called("push")}
 sites	1	{index=64, kind=Called("concat")}
 cost_claims	1
-cost_claims	0	{name="f", claim={over=Over({class=Quadratic, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=11, line=2, column=28}, body=Framed({open=368, close=556}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=2, index=3}], result_said=true, bound_to=""}
+cost_claims	0	{name="f", claim={over=Over({class=Quadratic, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=11, line=1, column=28}, body=Framed({open=54, close=242}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=1, index=3}], result_said=true, bound_to=""}
 loop_claims	0
 sizes	1
 sizes	0	"f"
@@ -73,7 +73,7 @@ bodies_typed	2
 bodies_typed	0	{first=19, past=74, typed=true}
 bodies_typed	1	{first=81, past=89, typed=false}
 edge_guards	1
-edge_guards	0	{name="f", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type xs: i64[]", line=2}]}
+edge_guards	0	{name="f", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type xs: i64[]", line=1}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

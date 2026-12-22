@@ -1,4 +1,3 @@
-// refused: cost: the loop at line 5 writes its counter `i` in its body, so kava can't bound its trips by the claim `cells.length + width`: write the counter in the loop's update alone (line 5, column 3)
 function pairs(cells, width) {
   let count = 0;
   const cell_count = cells.length;

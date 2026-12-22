@@ -1,4 +1,3 @@
-// trap: kava: i64 overflow: `*`
 // A product of a variable only selects write keeps its range trap when the
 // arms' range times the other operand can pass 2^53 (wasm/roc/LowerSelects.roc,
 // `small_products`): 1 times 2^52 prints, 3 times 2^52 traps at the `*`.

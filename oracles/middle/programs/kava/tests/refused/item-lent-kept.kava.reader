@@ -1,17 +1,17 @@
 kava-reader 1
 file	"item-lent-kept.kava"
 strip_edits	1
-strip_edits	0	{start=133, end=138, text=""}
+strip_edits	0	{start=15, end=20, text=""}
 checked_edits	2
-checked_edits	0	{start=133, end=138, text=""}
-checked_edits	1	{start=143, end=143, text=" xs = $kava_lend(xs, \"kava: lent xs failed: it was written (item-lent-kept.kava, line 2)\");"}
+checked_edits	0	{start=15, end=20, text=""}
+checked_edits	1	{start=25, end=25, text=" xs = $kava_lend(xs, \"kava: lent xs failed: it was written (item-lent-kept.kava, line 1)\");"}
 body_wraps	0
 uses	5
-uses	0	{name="first", index=1, line=2, column=10, role=Bound, code=Ordinary}
-uses	1	{name="xs", index=4, line=2, column=21, role=Bound, code=Ordinary}
-uses	2	{name="xs", index=8, line=3, column=10, role=Read, code=Ordinary}
-uses	3	{name="print_line", index=14, line=5, column=1, role=Read, code=Ordinary}
-uses	4	{name="first", index=17, line=5, column=15, role=Read, code=Ordinary}
+uses	0	{name="first", index=1, line=1, column=10, role=Bound, code=Ordinary}
+uses	1	{name="xs", index=4, line=1, column=21, role=Bound, code=Ordinary}
+uses	2	{name="xs", index=8, line=2, column=10, role=Read, code=Ordinary}
+uses	3	{name="print_line", index=14, line=4, column=1, role=Read, code=Ordinary}
+uses	4	{name="first", index=17, line=4, column=15, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0

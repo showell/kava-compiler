@@ -1,18 +1,18 @@
 kava-reader 1
 file	"i64-step-written.kava"
 strip_edits	1
-strip_edits	0	{start=189, end=194, text=""}
+strip_edits	0	{start=155, end=160, text=""}
 checked_edits	1
-checked_edits	0	{start=189, end=194, text=""}
+checked_edits	0	{start=155, end=160, text=""}
 body_wraps	0
 uses	7
-uses	0	{name="i", index=3, line=4, column=10, role=Bound, code=Ordinary}
-uses	1	{name="i", index=9, line=4, column=22, role=Read, code=Ordinary}
-uses	2	{name="i", index=14, line=4, column=32, role=Updated, code=Ordinary}
-uses	3	{name="print_line", index=17, line=5, column=3, role=Read, code=Ordinary}
-uses	4	{name="i", index=20, line=5, column=17, role=Read, code=Ordinary}
-uses	5	{name="i", index=26, line=6, column=7, role=Read, code=Ordinary}
-uses	6	{name="i", index=30, line=6, column=16, role=Assigned, code=Ordinary}
+uses	0	{name="i", index=3, line=3, column=10, role=Bound, code=Ordinary}
+uses	1	{name="i", index=9, line=3, column=22, role=Read, code=Ordinary}
+uses	2	{name="i", index=14, line=3, column=32, role=Updated, code=Ordinary}
+uses	3	{name="print_line", index=17, line=4, column=3, role=Read, code=Ordinary}
+uses	4	{name="i", index=20, line=4, column=17, role=Read, code=Ordinary}
+uses	5	{name="i", index=26, line=5, column=7, role=Read, code=Ordinary}
+uses	6	{name="i", index=30, line=5, column=16, role=Assigned, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -20,7 +20,7 @@ loops	1
 loops	0	{first=0, past=35}
 bodies	0
 loop_bodies	1
-loop_bodies	0	{line=4, first=16, past=35}
+loop_bodies	0	{line=3, first=16, past=35}
 sites	0
 cost_claims	0
 loop_claims	0

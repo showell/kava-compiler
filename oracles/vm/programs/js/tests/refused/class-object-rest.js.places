@@ -1,22 +1,22 @@
 code 0: form Ordinary
-2  SetProperty 4:5
+2  SetProperty 3:5
 code 1: form MakesInstances
-declaration 0 2:1
-0  LoadBoxed 2:1
-3  LoadBoxed 2:1
-5  Call 2:1
+declaration 0 1:1
+0  LoadBoxed 1:1
+3  LoadBoxed 1:1
+5  Call 1:1
 code 2 (main): form Ordinary
-declaration 0 2:1
-declaration 1 2:1
-declaration 2 2:1
-declaration 3 7:9
-declaration 4 7:15
-2  MakeClosure 3:3
-4  MakeClosure 2:1
-6  LoadBoxed 7:30
-7  Call 7:26
-8  CheckDestructurable 7:7
-11  GetProperty 7:7
-14  PropertiesLeft 7:7
+declaration 0 1:1
+declaration 1 1:1
+declaration 2 1:1
+declaration 3 6:9
+declaration 4 6:15
+2  MakeClosure 2:3
+4  MakeClosure 1:1
+6  LoadBoxed 6:30
+7  Call 6:26
+8  CheckDestructurable 6:7
+11  GetProperty 6:7
+14  PropertiesLeft 6:7
 frame none
 [exit 0]

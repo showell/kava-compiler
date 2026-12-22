@@ -1,23 +1,23 @@
 kava-reader 1
 file	"locale-compare.kava"
 strip_edits	1
-strip_edits	0	{start=383, end=393, text=""}
+strip_edits	0	{start=193, end=203, text=""}
 checked_edits	2
-checked_edits	0	{start=383, end=393, text=""}
-checked_edits	1	{start=412, end=412, text=" if (!((Array.isArray(words) && words.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type words: string[] failed (locale-compare.kava, line 5)\");"}
+checked_edits	0	{start=193, end=203, text=""}
+checked_edits	1	{start=222, end=222, text=" if (!((Array.isArray(words) && words.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type words: string[] failed (locale-compare.kava, line 4)\");"}
 body_wraps	0
 uses	11
-uses	0	{name="words", index=1, line=5, column=7, role=Bound, code=Ordinary}
-uses	1	{name="words", index=15, line=6, column=1, role=Read, code=Ordinary}
-uses	2	{name="sort", index=17, line=6, column=7, role=Field, code=Ordinary}
-uses	3	{name="a", index=20, line=6, column=13, role=Bound, code=Ordinary}
-uses	4	{name="b", index=22, line=6, column=16, role=Bound, code=Ordinary}
-uses	5	{name="a", index=25, line=6, column=22, role=Read, code=Ordinary}
-uses	6	{name="localeCompare", index=27, line=6, column=24, role=Field, code=Ordinary}
-uses	7	{name="b", index=29, line=6, column=38, role=Read, code=Ordinary}
-uses	8	{name="print_line", index=33, line=7, column=1, role=Read, code=Ordinary}
-uses	9	{name="words", index=36, line=7, column=15, role=Read, code=Ordinary}
-uses	10	{name="join", index=38, line=7, column=21, role=Field, code=Ordinary}
+uses	0	{name="words", index=1, line=4, column=7, role=Bound, code=Ordinary}
+uses	1	{name="words", index=15, line=5, column=1, role=Read, code=Ordinary}
+uses	2	{name="sort", index=17, line=5, column=7, role=Field, code=Ordinary}
+uses	3	{name="a", index=20, line=5, column=13, role=Bound, code=Ordinary}
+uses	4	{name="b", index=22, line=5, column=16, role=Bound, code=Ordinary}
+uses	5	{name="a", index=25, line=5, column=22, role=Read, code=Ordinary}
+uses	6	{name="localeCompare", index=27, line=5, column=24, role=Field, code=Ordinary}
+uses	7	{name="b", index=29, line=5, column=38, role=Read, code=Ordinary}
+uses	8	{name="print_line", index=33, line=6, column=1, role=Read, code=Ordinary}
+uses	9	{name="words", index=36, line=6, column=15, role=Read, code=Ordinary}
+uses	10	{name="join", index=38, line=6, column=21, role=Field, code=Ordinary}
 constants	1
 constants	0	1
 ghost_names	0

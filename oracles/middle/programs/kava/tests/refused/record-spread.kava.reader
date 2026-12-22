@@ -1,17 +1,17 @@
 kava-reader 1
 file	"record-spread.kava"
 strip_edits	1
-strip_edits	0	{start=307, end=322, text=""}
+strip_edits	0	{start=27, end=42, text=""}
 checked_edits	2
-checked_edits	0	{start=307, end=322, text=""}
-checked_edits	1	{start=334, end=334, text=" if (!(($kava_is_record(r, [\"a\"]) && typeof r.a === \"number\"))) $kava_fail(\"kava: type r: { a: number } failed (record-spread.kava, line 3)\");"}
+checked_edits	0	{start=27, end=42, text=""}
+checked_edits	1	{start=54, end=54, text=" if (!(($kava_is_record(r, [\"a\"]) && typeof r.a === \"number\"))) $kava_fail(\"kava: type r: { a: number } failed (record-spread.kava, line 2)\");"}
 body_wraps	0
 uses	5
-uses	0	{name="s", index=1, line=2, column=7, role=Bound, code=Ordinary}
-uses	1	{name="r", index=10, line=3, column=7, role=Bound, code=Ordinary}
-uses	2	{name="s", index=20, line=3, column=31, role=Read, code=Ordinary}
-uses	3	{name="print_line", index=23, line=4, column=1, role=Read, code=Ordinary}
-uses	4	{name="r", index=26, line=4, column=15, role=Read, code=Ordinary}
+uses	0	{name="s", index=1, line=1, column=7, role=Bound, code=Ordinary}
+uses	1	{name="r", index=10, line=2, column=7, role=Bound, code=Ordinary}
+uses	2	{name="s", index=20, line=2, column=31, role=Read, code=Ordinary}
+uses	3	{name="print_line", index=23, line=3, column=1, role=Read, code=Ordinary}
+uses	4	{name="r", index=26, line=3, column=15, role=Read, code=Ordinary}
 constants	2
 constants	0	1
 constants	1	10

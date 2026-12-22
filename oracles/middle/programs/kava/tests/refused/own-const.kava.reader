@@ -1,20 +1,20 @@
 kava-reader 1
 file	"own-const.kava"
 strip_edits	2
-strip_edits	0	{start=167, end=171, text=""}
-strip_edits	1	{start=225, end=229, text=""}
+strip_edits	0	{start=14, end=18, text=""}
+strip_edits	1	{start=72, end=76, text=""}
 checked_edits	2
-checked_edits	0	{start=167, end=171, text=""}
-checked_edits	1	{start=225, end=231, text="((v) => (xs = $kava_poison(\"kava: xs is spent: it was handed over (own-const.kava, line 4)\"), v))($kava_live(xs))"}
+checked_edits	0	{start=14, end=18, text=""}
+checked_edits	1	{start=72, end=78, text="((v) => (xs = $kava_poison(\"kava: xs is spent: it was handed over (own-const.kava, line 3)\"), v))($kava_live(xs))"}
 body_wraps	0
 uses	7
-uses	0	{name="keep", index=1, line=2, column=10, role=Bound, code=Ordinary}
-uses	1	{name="list", index=4, line=2, column=19, role=Bound, code=Ordinary}
-uses	2	{name="list", index=8, line=2, column=34, role=Read, code=Ordinary}
-uses	3	{name="length", index=10, line=2, column=39, role=Field, code=Ordinary}
-uses	4	{name="xs", index=14, line=3, column=7, role=Bound, code=Ordinary}
-uses	5	{name="keep", index=22, line=4, column=1, role=Read, code=Ordinary}
-uses	6	{name="xs", index=25, line=4, column=10, role=Handed, code=Ordinary}
+uses	0	{name="keep", index=1, line=1, column=10, role=Bound, code=Ordinary}
+uses	1	{name="list", index=4, line=1, column=19, role=Bound, code=Ordinary}
+uses	2	{name="list", index=8, line=1, column=34, role=Read, code=Ordinary}
+uses	3	{name="length", index=10, line=1, column=39, role=Field, code=Ordinary}
+uses	4	{name="xs", index=14, line=2, column=7, role=Bound, code=Ordinary}
+uses	5	{name="keep", index=22, line=3, column=1, role=Read, code=Ordinary}
+uses	6	{name="xs", index=25, line=3, column=10, role=Handed, code=Ordinary}
 constants	1
 constants	0	14
 ghost_names	0

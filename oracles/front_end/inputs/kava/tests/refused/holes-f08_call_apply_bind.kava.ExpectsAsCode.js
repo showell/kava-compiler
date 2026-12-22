@@ -1,4 +1,3 @@
-// refused: type: `XS` is i64[], and `call` is a method of a value with no known type, so untyped code could change it: type that value as the type it holds, or keep `XS` from it (line 7, column 16)
 const XS        = [];
 function u(a) {
   a.length = 9;

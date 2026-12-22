@@ -1,21 +1,21 @@
 kava-reader 1
 file	"item-callback-named.kava"
 strip_edits	1
-strip_edits	0	{start=193, end=197, text=""}
+strip_edits	0	{start=44, end=48, text=""}
 checked_edits	2
-checked_edits	0	{start=193, end=197, text=""}
-checked_edits	1	{start=197, end=202, text="let"}
+checked_edits	0	{start=44, end=48, text=""}
+checked_edits	1	{start=48, end=53, text="let"}
 body_wraps	0
 uses	9
-uses	0	{name="keep", index=1, line=2, column=10, role=Bound, code=Ordinary}
-uses	1	{name="row", index=3, line=2, column=15, role=Bound, code=Ordinary}
-uses	2	{name="row", index=7, line=3, column=10, role=Read, code=Ordinary}
-uses	3	{name="length", index=9, line=3, column=14, role=Field, code=Ordinary}
-uses	4	{name="rows", index=14, line=5, column=11, role=Bound, code=Ordinary}
-uses	5	{name="print_line", index=26, line=6, column=1, role=Read, code=Ordinary}
-uses	6	{name="rows", index=29, line=6, column=15, role=Read, code=Ordinary}
-uses	7	{name="map", index=31, line=6, column=20, role=Field, code=Ordinary}
-uses	8	{name="keep", index=33, line=6, column=24, role=Read, code=Ordinary}
+uses	0	{name="keep", index=1, line=1, column=10, role=Bound, code=Ordinary}
+uses	1	{name="row", index=3, line=1, column=15, role=Bound, code=Ordinary}
+uses	2	{name="row", index=7, line=2, column=10, role=Read, code=Ordinary}
+uses	3	{name="length", index=9, line=2, column=14, role=Field, code=Ordinary}
+uses	4	{name="rows", index=14, line=4, column=11, role=Bound, code=Ordinary}
+uses	5	{name="print_line", index=26, line=5, column=1, role=Read, code=Ordinary}
+uses	6	{name="rows", index=29, line=5, column=15, role=Read, code=Ordinary}
+uses	7	{name="map", index=31, line=5, column=20, role=Field, code=Ordinary}
+uses	8	{name="keep", index=33, line=5, column=24, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0

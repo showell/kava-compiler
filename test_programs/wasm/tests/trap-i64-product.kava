@@ -1,4 +1,3 @@
-// trap: kava: i64 overflow: `*`
 // An i64's `*` at 2^53 - 1 passes; one past it traps, tested on the double product.
 function f(a: i64, b: i64): i64 { return a * b; }
 print_line(`${f(3, 3002399751580330)}`);

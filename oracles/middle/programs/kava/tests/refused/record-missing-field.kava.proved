@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	2	7	type: this object lacks the field `b` of `{ a: number, b: number }`: write `b: ...`
+refused	typing	1	7	type: this object lacks the field `b` of `{ a: number, b: number }`: write `b: ...`

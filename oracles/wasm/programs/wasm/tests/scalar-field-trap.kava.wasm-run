@@ -1,5 +1,5 @@
 2147483642
 2147483644
 2147483646
-kava: i32 overflow: `+=` (scalar-field-trap.kava, line 6, column 9)
+kava: i32 overflow: `+=` (scalar-field-trap.kava, line 5, column 9)
 [exit 1]

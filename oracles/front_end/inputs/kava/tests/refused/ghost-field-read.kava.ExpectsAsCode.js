@@ -1,4 +1,3 @@
-// refused: ordinary code may not read the ghost field `total` (line 10, column 22)
 class Ledger {
                   
   constructor() { this.balance = 0; }

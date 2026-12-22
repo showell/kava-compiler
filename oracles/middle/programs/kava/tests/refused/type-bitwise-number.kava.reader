@@ -1,15 +1,15 @@
 kava-reader 1
 file	"type-bitwise-number.kava"
 strip_edits	1
-strip_edits	0	{start=161, end=169, text=""}
+strip_edits	0	{start=7, end=15, text=""}
 checked_edits	2
-checked_edits	0	{start=161, end=169, text=""}
-checked_edits	1	{start=176, end=176, text=" if (!(typeof a === \"number\")) $kava_fail(\"kava: type a: number failed (type-bitwise-number.kava, line 2)\");"}
+checked_edits	0	{start=7, end=15, text=""}
+checked_edits	1	{start=22, end=22, text=" if (!(typeof a === \"number\")) $kava_fail(\"kava: type a: number failed (type-bitwise-number.kava, line 1)\");"}
 body_wraps	0
 uses	3
-uses	0	{name="a", index=1, line=2, column=7, role=Bound, code=Ordinary}
-uses	1	{name="print_line", index=7, line=3, column=1, role=Read, code=Ordinary}
-uses	2	{name="a", index=10, line=3, column=15, role=Read, code=Ordinary}
+uses	0	{name="a", index=1, line=1, column=7, role=Bound, code=Ordinary}
+uses	1	{name="print_line", index=7, line=2, column=1, role=Read, code=Ordinary}
+uses	2	{name="a", index=10, line=2, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	1
 ghost_names	0

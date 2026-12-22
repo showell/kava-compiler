@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	6	37	type: `localeCompare` orders by the locale's collation, which the compiled backends don't have: compare the strings' code units, `a < b ? -1 : a > b ? 1 : 0`
+refused	typing	5	37	type: `localeCompare` orders by the locale's collation, which the compiled backends don't have: compare the strings' code units, `a < b ? -1 : a > b ? 1 : 0`

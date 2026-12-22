@@ -1,2 +1,2 @@
-js: unsupported: `extends` of anything but a class declared above (line 5, column 17)
+js: unsupported: `extends` of anything but a class declared above (line 4, column 17)
 [exit 1]

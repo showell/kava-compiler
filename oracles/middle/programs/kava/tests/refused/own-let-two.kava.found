@@ -1,2 +1,2 @@
 kava-found 1
-refused	found	2	9	`own let` and `own const` declare one name
+refused	found	1	9	`own let` and `own const` declare one name

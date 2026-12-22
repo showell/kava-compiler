@@ -15,27 +15,27 @@ n	7	1	Member
 n	8	1	Name
 a	9	1	xs
 a	9	2	Local	0	0
-a	9	3	3	10
+a	9	3	2	10
 a	8	2	join
-a	8	3	3	12
+a	8	3	2	12
 n	7	2	Single
 n	10	1	Name
 a	11	1	s
 a	11	2	Local	0	1
-a	11	3	3	18
-a	7	3	3	17
+a	11	3	2	18
+a	7	3	2	17
 a	6	2	length
-a	6	3	3	20
+a	6	3	2	20
 a	3	capture	CapturesNothing
 a	3	form	Ordinary
-a	3	at	2	1
+a	3	at	1	1
 a	2	2	Local	0	0
 n	1	statements	Expression
 n	12	1	Call
 n	13	1	Name
 a	14	1	print_line
 a	14	2	Global	19
-a	14	3	9	1
+a	14	3	8	1
 n	13	2	Single
 n	15	1	Template
 a	16	1	
@@ -44,7 +44,7 @@ n	16	2	Call
 n	17	1	Name
 a	18	1	main
 a	18	2	Local	0	0
-a	18	3	9	15
+a	18	3	8	15
 n	17	2	Single
 n	19	1	ArrayLit
 n	20	1	Single
@@ -59,13 +59,13 @@ n	20	1	Single
 n	25	1	Number
 a	26	1	4008000000000000
 a	26	2	Integer
-a	20	2	9	20
+a	20	2	8	20
 n	17	2	Single
 n	27	1	Text
 a	28	1	-
-a	17	3	9	19
-a	16	3	9	13
-a	13	3	9	11
+a	17	3	8	19
+a	16	3	8	13
+a	13	3	8	11
 n	1	scoping	Scoped
 a	29	1	main
 a	1	capture	Captures

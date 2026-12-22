@@ -1,16 +1,16 @@
 kava-reader 1
 file	"type-no-value.kava"
 strip_edits	1
-strip_edits	0	{start=95, end=100, text=""}
+strip_edits	0	{start=5, end=10, text=""}
 checked_edits	2
-checked_edits	0	{start=95, end=100, text=""}
-checked_edits	1	{start=101, end=101, text=" if (!($kava_is_i32(n))) $kava_fail(\"kava: type n: i32 failed (type-no-value.kava, line 2)\");"}
+checked_edits	0	{start=5, end=10, text=""}
+checked_edits	1	{start=11, end=11, text=" if (!($kava_is_i32(n))) $kava_fail(\"kava: type n: i32 failed (type-no-value.kava, line 1)\");"}
 body_wraps	0
 uses	4
-uses	0	{name="n", index=1, line=2, column=5, role=Bound, code=Ordinary}
-uses	1	{name="n", index=5, line=3, column=1, role=Assigned, code=Ordinary}
-uses	2	{name="print_line", index=9, line=4, column=1, role=Read, code=Ordinary}
-uses	3	{name="n", index=12, line=4, column=15, role=Read, code=Ordinary}
+uses	0	{name="n", index=1, line=1, column=5, role=Bound, code=Ordinary}
+uses	1	{name="n", index=5, line=2, column=1, role=Assigned, code=Ordinary}
+uses	2	{name="print_line", index=9, line=3, column=1, role=Read, code=Ordinary}
+uses	3	{name="n", index=12, line=3, column=15, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0

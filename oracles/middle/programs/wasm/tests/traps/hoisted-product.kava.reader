@@ -1,45 +1,45 @@
 kava-reader 1
 file	"hoisted-product.kava"
 strip_edits	6
-strip_edits	0	{start=265, end=270, text=""}
-strip_edits	1	{start=273, end=278, text=""}
-strip_edits	2	{start=281, end=286, text=""}
-strip_edits	3	{start=287, end=292, text=""}
-strip_edits	4	{start=304, end=309, text=""}
-strip_edits	5	{start=327, end=332, text=""}
+strip_edits	0	{start=232, end=237, text=""}
+strip_edits	1	{start=240, end=245, text=""}
+strip_edits	2	{start=248, end=253, text=""}
+strip_edits	3	{start=254, end=259, text=""}
+strip_edits	4	{start=271, end=276, text=""}
+strip_edits	5	{start=294, end=299, text=""}
 checked_edits	9
-checked_edits	0	{start=265, end=270, text=""}
-checked_edits	1	{start=273, end=278, text=""}
-checked_edits	2	{start=281, end=286, text=""}
-checked_edits	3	{start=287, end=292, text=""}
-checked_edits	4	{start=304, end=309, text=""}
-checked_edits	5	{start=314, end=314, text=" if (!($kava_is_i64(sum))) $kava_fail(\"kava: type sum: i64 failed (hoisted-product.kava, line 6)\");"}
-checked_edits	6	{start=327, end=332, text=""}
-checked_edits	7	{start=375, end=381, text="{ const result ="}
-checked_edits	8	{start=386, end=386, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (hoisted-product.kava, line 5)\"); return result; }"}
+checked_edits	0	{start=232, end=237, text=""}
+checked_edits	1	{start=240, end=245, text=""}
+checked_edits	2	{start=248, end=253, text=""}
+checked_edits	3	{start=254, end=259, text=""}
+checked_edits	4	{start=271, end=276, text=""}
+checked_edits	5	{start=281, end=281, text=" if (!($kava_is_i64(sum))) $kava_fail(\"kava: type sum: i64 failed (hoisted-product.kava, line 5)\");"}
+checked_edits	6	{start=294, end=299, text=""}
+checked_edits	7	{start=342, end=348, text="{ const result ="}
+checked_edits	8	{start=353, end=353, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (hoisted-product.kava, line 4)\"); return result; }"}
 body_wraps	0
 uses	21
-uses	0	{name="at", index=1, line=5, column=10, role=Bound, code=Ordinary}
-uses	1	{name="a", index=3, line=5, column=13, role=Bound, code=Ordinary}
-uses	2	{name="b", index=7, line=5, column=21, role=Bound, code=Ordinary}
-uses	3	{name="n", index=11, line=5, column=29, role=Bound, code=Ordinary}
-uses	4	{name="sum", index=19, line=6, column=7, role=Bound, code=Ordinary}
-uses	5	{name="i", index=28, line=7, column=12, role=Bound, code=Ordinary}
-uses	6	{name="i", index=34, line=7, column=24, role=Read, code=Ordinary}
-uses	7	{name="n", index=36, line=7, column=28, role=Read, code=Ordinary}
-uses	8	{name="i", index=39, line=7, column=33, role=Updated, code=Ordinary}
-uses	9	{name="sum", index=41, line=7, column=36, role=Assigned, code=Ordinary}
-uses	10	{name="sum", index=43, line=7, column=42, role=Read, code=Ordinary}
-uses	11	{name="a", index=45, line=7, column=48, role=Read, code=Ordinary}
-uses	12	{name="b", index=47, line=7, column=52, role=Read, code=Ordinary}
-uses	13	{name="i", index=49, line=7, column=56, role=Read, code=Ordinary}
-uses	14	{name="sum", index=52, line=8, column=10, role=Read, code=Ordinary}
-uses	15	{name="print_line", index=55, line=10, column=1, role=Read, code=Ordinary}
-uses	16	{name="at", index=58, line=10, column=15, role=Read, code=Ordinary}
-uses	17	{name="print_line", index=69, line=11, column=1, role=Read, code=Ordinary}
-uses	18	{name="at", index=72, line=11, column=15, role=Read, code=Ordinary}
-uses	19	{name="print_line", index=83, line=12, column=1, role=Read, code=Ordinary}
-uses	20	{name="at", index=86, line=12, column=15, role=Read, code=Ordinary}
+uses	0	{name="at", index=1, line=4, column=10, role=Bound, code=Ordinary}
+uses	1	{name="a", index=3, line=4, column=13, role=Bound, code=Ordinary}
+uses	2	{name="b", index=7, line=4, column=21, role=Bound, code=Ordinary}
+uses	3	{name="n", index=11, line=4, column=29, role=Bound, code=Ordinary}
+uses	4	{name="sum", index=19, line=5, column=7, role=Bound, code=Ordinary}
+uses	5	{name="i", index=28, line=6, column=12, role=Bound, code=Ordinary}
+uses	6	{name="i", index=34, line=6, column=24, role=Read, code=Ordinary}
+uses	7	{name="n", index=36, line=6, column=28, role=Read, code=Ordinary}
+uses	8	{name="i", index=39, line=6, column=33, role=Updated, code=Ordinary}
+uses	9	{name="sum", index=41, line=6, column=36, role=Assigned, code=Ordinary}
+uses	10	{name="sum", index=43, line=6, column=42, role=Read, code=Ordinary}
+uses	11	{name="a", index=45, line=6, column=48, role=Read, code=Ordinary}
+uses	12	{name="b", index=47, line=6, column=52, role=Read, code=Ordinary}
+uses	13	{name="i", index=49, line=6, column=56, role=Read, code=Ordinary}
+uses	14	{name="sum", index=52, line=7, column=10, role=Read, code=Ordinary}
+uses	15	{name="print_line", index=55, line=9, column=1, role=Read, code=Ordinary}
+uses	16	{name="at", index=58, line=9, column=15, role=Read, code=Ordinary}
+uses	17	{name="print_line", index=69, line=10, column=1, role=Read, code=Ordinary}
+uses	18	{name="at", index=72, line=10, column=15, role=Read, code=Ordinary}
+uses	19	{name="print_line", index=83, line=11, column=1, role=Read, code=Ordinary}
+uses	20	{name="at", index=86, line=11, column=15, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -48,7 +48,7 @@ loops	0	{first=25, past=51}
 bodies	1
 bodies	0	{first=18, past=54}
 loop_bodies	1
-loop_bodies	0	{line=7, first=41, past=51}
+loop_bodies	0	{line=6, first=41, past=51}
 sites	1
 sites	0	{index=43, kind=GrownBy("sum")}
 cost_claims	0
@@ -59,7 +59,7 @@ functions	0	{name="at", first=18, past=54}
 bodies_typed	1
 bodies_typed	0	{first=18, past=54, typed=true}
 edge_guards	1
-edge_guards	0	{name="at", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type a: i64", line=5}, {position=1, test="$kava_is_i64($kava_a[1])", what="type b: i64", line=5}, {position=2, test="$kava_is_i64($kava_a[2])", what="type n: i64", line=5}]}
+edge_guards	0	{name="at", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type a: i64", line=4}, {position=1, test="$kava_is_i64($kava_a[1])", what="type b: i64", line=4}, {position=2, test="$kava_is_i64($kava_a[2])", what="type n: i64", line=4}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

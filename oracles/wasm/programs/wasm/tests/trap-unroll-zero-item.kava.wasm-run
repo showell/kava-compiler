@@ -1,3 +1,3 @@
 20
-kava: i64 division by zero: `div_trunc` (trap-unroll-zero-item.kava, line 6, column 37)
+kava: i64 division by zero: `div_trunc` (trap-unroll-zero-item.kava, line 5, column 37)
 [exit 1]

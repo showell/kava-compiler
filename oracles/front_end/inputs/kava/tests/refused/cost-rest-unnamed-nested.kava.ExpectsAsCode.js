@@ -1,4 +1,3 @@
-// refused: cost: a rest `...` in the function at line 5 stands where the cost check prices no copy: in a function the cost check reads (a claimed one, one its calls reach, or one written inside either), a rest stands only at the top of `const [a, ...r] = name` or `for (const [a, ...r] of name)`: take the rest there, or read the items by index (line 5, column 1)
 // A nested rest that binds no name, `[[...[]]]`, has no name to place its
 // fault at, so the fault stands at its function and says so, never at line
 // 0. Its near miss, a top-level rest with no name, is shapes.kava's unnamed_rest.

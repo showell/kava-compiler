@@ -4,4 +4,4 @@ declared-fields	0
 bindings	0
 expressions	0
 signatures	1
-signature	0	2	1	"main"	Unknown	[("xs", Unknown)]
+signature	0	1	1	"main"	Unknown	[("xs", Unknown)]

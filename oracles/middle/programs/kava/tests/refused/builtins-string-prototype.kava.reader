@@ -4,13 +4,13 @@ strip_edits	0
 checked_edits	0
 body_wraps	0
 uses	7
-uses	0	{name="String", index=0, line=3, column=1, role=Read, code=Ordinary}
-uses	1	{name="prototype", index=2, line=3, column=8, role=Field, code=Ordinary}
-uses	2	{name="slice", index=4, line=3, column=18, role=FieldWritten, code=Ordinary}
-uses	3	{name="a", index=8, line=3, column=36, role=Bound, code=Ordinary}
-uses	4	{name="a", index=12, line=4, column=10, role=Read, code=Ordinary}
-uses	5	{name="print_line", index=16, line=6, column=1, role=Read, code=Ordinary}
-uses	6	{name="slice", index=21, line=6, column=20, role=Field, code=Ordinary}
+uses	0	{name="String", index=0, line=2, column=1, role=Read, code=Ordinary}
+uses	1	{name="prototype", index=2, line=2, column=8, role=Field, code=Ordinary}
+uses	2	{name="slice", index=4, line=2, column=18, role=FieldWritten, code=Ordinary}
+uses	3	{name="a", index=8, line=2, column=36, role=Bound, code=Ordinary}
+uses	4	{name="a", index=12, line=3, column=10, role=Read, code=Ordinary}
+uses	5	{name="print_line", index=16, line=5, column=1, role=Read, code=Ordinary}
+uses	6	{name="slice", index=21, line=5, column=20, role=Field, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0

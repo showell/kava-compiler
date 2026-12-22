@@ -1,19 +1,19 @@
 kava-reader 1
 file	"map-value-mismatch.kava"
 strip_edits	1
-strip_edits	0	{start=203, end=221, text=""}
+strip_edits	0	{start=60, end=78, text=""}
 checked_edits	2
-checked_edits	0	{start=203, end=221, text=""}
-checked_edits	1	{start=234, end=234, text=" if (!((m instanceof Map && Array.from(m).every(([$kava_key_1, $kava_value_1]) => typeof $kava_key_1 === \"string\" && $kava_is_i32($kava_value_1))))) $kava_fail(\"kava: type m: Map<string, i32> failed (map-value-mismatch.kava, line 3)\");"}
+checked_edits	0	{start=60, end=78, text=""}
+checked_edits	1	{start=91, end=91, text=" if (!((m instanceof Map && Array.from(m).every(([$kava_key_1, $kava_value_1]) => typeof $kava_key_1 === \"string\" && $kava_is_i32($kava_value_1))))) $kava_fail(\"kava: type m: Map<string, i32> failed (map-value-mismatch.kava, line 2)\");"}
 body_wraps	0
 uses	7
-uses	0	{name="m", index=1, line=3, column=7, role=Bound, code=Ordinary}
-uses	1	{name="Map", index=11, line=3, column=33, role=Read, code=Ordinary}
-uses	2	{name="m", index=15, line=4, column=1, role=Read, code=Ordinary}
-uses	3	{name="set", index=17, line=4, column=3, role=Field, code=Ordinary}
-uses	4	{name="print_line", index=24, line=5, column=1, role=Read, code=Ordinary}
-uses	5	{name="m", index=27, line=5, column=15, role=Read, code=Ordinary}
-uses	6	{name="size", index=29, line=5, column=17, role=Field, code=Ordinary}
+uses	0	{name="m", index=1, line=2, column=7, role=Bound, code=Ordinary}
+uses	1	{name="Map", index=11, line=2, column=33, role=Read, code=Ordinary}
+uses	2	{name="m", index=15, line=3, column=1, role=Read, code=Ordinary}
+uses	3	{name="set", index=17, line=3, column=3, role=Field, code=Ordinary}
+uses	4	{name="print_line", index=24, line=4, column=1, role=Read, code=Ordinary}
+uses	5	{name="m", index=27, line=4, column=15, role=Read, code=Ordinary}
+uses	6	{name="size", index=29, line=4, column=17, role=Field, code=Ordinary}
 constants	1
 constants	0	1
 ghost_names	0

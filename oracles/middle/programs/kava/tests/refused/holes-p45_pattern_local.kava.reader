@@ -1,22 +1,22 @@
 kava-reader 1
 file	"holes-p45_pattern_local.kava"
 strip_edits	2
-strip_edits	0	{start=223, end=228, text=""}
-strip_edits	1	{start=238, end=243, text=""}
+strip_edits	0	{start=12, end=17, text=""}
+strip_edits	1	{start=27, end=32, text=""}
 checked_edits	5
-checked_edits	0	{start=223, end=228, text=""}
-checked_edits	1	{start=238, end=243, text=""}
-checked_edits	2	{start=248, end=248, text=" if (!($kava_is_i64(a))) $kava_fail(\"kava: type a: i64 failed (holes-p45_pattern_local.kava, line 3)\");"}
-checked_edits	3	{start=266, end=272, text="{ const result ="}
-checked_edits	4	{start=275, end=275, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (holes-p45_pattern_local.kava, line 2)\"); return result; }"}
+checked_edits	0	{start=12, end=17, text=""}
+checked_edits	1	{start=27, end=32, text=""}
+checked_edits	2	{start=37, end=37, text=" if (!($kava_is_i64(a))) $kava_fail(\"kava: type a: i64 failed (holes-p45_pattern_local.kava, line 2)\");"}
+checked_edits	3	{start=55, end=61, text="{ const result ="}
+checked_edits	4	{start=64, end=64, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (holes-p45_pattern_local.kava, line 1)\"); return result; }"}
 body_wraps	0
 uses	6
-uses	0	{name="g", index=1, line=2, column=10, role=Bound, code=Ordinary}
-uses	1	{name="a", index=8, line=3, column=7, role=Bound, code=Ordinary}
-uses	2	{name="a", index=15, line=4, column=4, role=Read, code=Ordinary}
-uses	3	{name="a", index=23, line=5, column=10, role=Read, code=Ordinary}
-uses	4	{name="print_line", index=26, line=7, column=1, role=Read, code=Ordinary}
-uses	5	{name="g", index=29, line=7, column=15, role=Read, code=Ordinary}
+uses	0	{name="g", index=1, line=1, column=10, role=Bound, code=Ordinary}
+uses	1	{name="a", index=8, line=2, column=7, role=Bound, code=Ordinary}
+uses	2	{name="a", index=15, line=3, column=4, role=Read, code=Ordinary}
+uses	3	{name="a", index=23, line=4, column=10, role=Read, code=Ordinary}
+uses	4	{name="print_line", index=26, line=6, column=1, role=Read, code=Ordinary}
+uses	5	{name="g", index=29, line=6, column=15, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0

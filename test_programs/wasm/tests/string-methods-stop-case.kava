@@ -1,4 +1,3 @@
-// stop: unsupported: `to_upper_case` on a string with non-ASCII text
 // toUpperCase of text that isn't ASCII stops, as the VM stops: JavaScript's
 // case mapping is Unicode's (ß to SS), which kava doesn't compile.
 print_line("abc".to_upper_case());

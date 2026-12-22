@@ -1,15 +1,15 @@
 kava-reader 1
 file	"unenforced-type.kava"
 strip_edits	1
-strip_edits	0	{start=108, end=130, text=""}
+strip_edits	0	{start=10, end=32, text=""}
 checked_edits	2
-checked_edits	0	{start=117, end=125, text=""}
-checked_edits	1	{start=110, end=116, text=""}
+checked_edits	0	{start=19, end=27, text=""}
+checked_edits	1	{start=12, end=18, text=""}
 body_wraps	0
 uses	3
-uses	0	{name="C", index=1, line=2, column=7, role=Bound, code=Ordinary}
-uses	1	{name="print_line", index=11, line=5, column=1, role=Read, code=Ordinary}
-uses	2	{name="C", index=15, line=5, column=19, role=Read, code=Ordinary}
+uses	0	{name="C", index=1, line=1, column=7, role=Bound, code=Ordinary}
+uses	1	{name="print_line", index=11, line=4, column=1, role=Read, code=Ordinary}
+uses	2	{name="C", index=15, line=4, column=19, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	1

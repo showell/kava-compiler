@@ -1,22 +1,22 @@
 kava-reader 1
 file	"type-coerce-key-optional.kava"
 strip_edits	3
-strip_edits	0	{start=155, end=165, text=""}
-strip_edits	1	{start=169, end=179, text=""}
-strip_edits	2	{start=180, end=186, text=""}
+strip_edits	0	{start=12, end=22, text=""}
+strip_edits	1	{start=26, end=36, text=""}
+strip_edits	2	{start=37, end=43, text=""}
 checked_edits	3
-checked_edits	0	{start=155, end=165, text=""}
-checked_edits	1	{start=169, end=179, text=""}
-checked_edits	2	{start=180, end=186, text=""}
+checked_edits	0	{start=12, end=22, text=""}
+checked_edits	1	{start=26, end=36, text=""}
+checked_edits	2	{start=37, end=43, text=""}
 body_wraps	0
 uses	7
-uses	0	{name="f", index=1, line=2, column=10, role=Bound, code=Ordinary}
-uses	1	{name="r", index=3, line=2, column=12, role=Bound, code=Ordinary}
-uses	2	{name="ks", index=9, line=2, column=25, role=Bound, code=Ordinary}
-uses	3	{name="print_line", index=18, line=3, column=3, role=Read, code=Ordinary}
-uses	4	{name="r", index=21, line=3, column=17, role=Read, code=Ordinary}
-uses	5	{name="ks", index=24, line=3, column=21, role=Read, code=Ordinary}
-uses	6	{name="f", index=30, line=5, column=1, role=Read, code=Ordinary}
+uses	0	{name="f", index=1, line=1, column=10, role=Bound, code=Ordinary}
+uses	1	{name="r", index=3, line=1, column=12, role=Bound, code=Ordinary}
+uses	2	{name="ks", index=9, line=1, column=25, role=Bound, code=Ordinary}
+uses	3	{name="print_line", index=18, line=2, column=3, role=Read, code=Ordinary}
+uses	4	{name="r", index=21, line=2, column=17, role=Read, code=Ordinary}
+uses	5	{name="ks", index=24, line=2, column=21, role=Read, code=Ordinary}
+uses	6	{name="f", index=30, line=4, column=1, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -33,7 +33,7 @@ functions	0	{name="f", first=18, past=29}
 bodies_typed	1
 bodies_typed	0	{first=18, past=29, typed=true}
 edge_guards	1
-edge_guards	0	{name="f", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => typeof $kava_item_1 === \"number\"))", what="type r: number[]", line=2}, {position=1, test="(Array.isArray($kava_a[1]) && $kava_a[1].every(($kava_item_1) => typeof $kava_item_1 === \"number\"))", what="type ks: number[]", line=2}]}
+edge_guards	0	{name="f", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => typeof $kava_item_1 === \"number\"))", what="type r: number[]", line=1}, {position=1, test="(Array.isArray($kava_a[1]) && $kava_a[1].every(($kava_item_1) => typeof $kava_item_1 === \"number\"))", what="type ks: number[]", line=1}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

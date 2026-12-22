@@ -11,25 +11,25 @@ n	5	1	Call
 n	6	1	Name
 a	7	1	main
 a	7	2	Local	1	1
-a	7	3	2	29
+a	7	3	1	29
 n	6	2	Single
 n	8	1	ArrayLit
 n	9	1	Single
 n	10	1	Number
 a	11	1	3ff0000000000000
 a	11	2	Integer
-a	9	2	2	34
+a	9	2	1	34
 n	6	2	Single
 n	12	1	ArrayLit
 n	13	1	Single
 n	14	1	Number
 a	15	1	4000000000000000
 a	15	2	Integer
-a	13	2	2	39
-a	6	3	2	33
+a	13	2	1	39
+a	6	3	1	33
 a	3	capture	CapturesNothing
 a	3	form	Ordinary
-a	3	at	2	1
+a	3	at	1	1
 a	2	2	Local	0	0
 n	1	statements	FunctionDeclaration
 n	16	1	FunctionDefinition
@@ -48,12 +48,12 @@ n	20	pattern	Leaf
 n	21	1	ToName
 a	22	1	c
 a	22	2	Local	0	2
-a	22	3	4	7
+a	22	3	3	7
 n	20	init	Initialized
 n	23	1	Number
 a	24	1	0000000000000000
 a	24	2	Integer
-a	20	at	4	7
+a	20	at	3	7
 n	17	statements	For
 n	25	1	ForLoop
 a	26	names	i
@@ -64,43 +64,43 @@ n	28	pattern	Leaf
 n	29	1	ToName
 a	30	1	i
 a	30	2	Local	0	0
-a	30	3	5	12
+a	30	3	4	12
 n	28	init	Initialized
 n	31	1	Number
 a	32	1	0000000000000000
 a	32	2	Integer
-a	28	at	5	12
+a	28	at	4	12
 n	26	test	Tested
 n	33	1	Binary
 a	34	1	Less
 n	34	2	Name
 a	35	1	i
 a	35	2	Local	0	0
-a	35	3	5	24
+a	35	3	4	24
 n	34	3	Member
 n	36	1	Name
 a	37	1	xs
 a	37	2	Local	1	0
-a	37	3	5	28
+a	37	3	4	28
 a	36	2	length
-a	36	3	5	30
-a	34	4	5	26
+a	36	3	4	30
+a	34	4	4	26
 n	26	update	Updated
 n	38	1	Update
 n	39	1	ToName
 a	40	1	i
 a	40	2	Local	0	0
-a	40	3	5	41
+a	40	3	4	41
 a	39	2	Increment
-a	39	3	5	39
+a	39	3	4	39
 n	26	body	Expression
 n	41	1	Update
 n	42	1	ToName
 a	43	1	c
 a	43	2	Local	1	2
-a	43	3	5	46
+a	43	3	4	46
 a	42	2	Increment
-a	42	3	5	44
+a	42	3	4	44
 a	26	capture	CapturesNothing
 n	17	statements	Declare
 a	44	1	Const
@@ -109,15 +109,15 @@ n	45	pattern	Leaf
 n	46	1	ToName
 a	47	1	one
 a	47	2	Local	0	3
-a	47	3	6	9
+a	47	3	5	9
 n	45	init	Initialized
 n	48	1	ArrayLit
 n	49	1	Single
 n	50	1	Number
 a	51	1	0000000000000000
 a	51	2	Integer
-a	49	2	6	15
-a	45	at	6	9
+a	49	2	5	15
+a	45	at	5	9
 n	17	statements	If
 n	52	1	Binary
 a	53	1	Greater
@@ -125,44 +125,44 @@ n	53	2	Member
 n	54	1	Name
 a	55	1	ys
 a	55	2	Local	0	1
-a	55	3	7	7
+a	55	3	6	7
 a	54	2	length
-a	54	3	7	9
+a	54	3	6	9
 n	53	3	Number
 a	56	1	0000000000000000
 a	56	2	Integer
-a	53	4	7	17
+a	53	4	6	17
 n	52	2	Expression
 n	57	1	Call
 n	58	1	Member
 n	59	1	Name
 a	60	1	one
 a	60	2	Local	0	3
-a	60	3	7	22
+a	60	3	6	22
 a	59	2	for_each
-a	59	3	7	25
+a	59	3	6	25
 n	58	2	Single
 n	61	1	Name
 a	62	1	helper
 a	62	2	Local	1	0
-a	62	3	7	35
-a	58	3	7	34
+a	62	3	6	35
+a	58	3	6	34
 n	52	3	Empty
 n	17	statements	Return
 n	64	1	Name
 a	65	1	c
 a	65	2	Local	0	2
-a	65	3	8	10
+a	65	3	7	10
 a	17	capture	CapturesNothing
 a	17	form	Ordinary
-a	17	at	3	1
+a	17	at	2	1
 a	16	2	Local	0	1
 n	1	statements	Expression
 n	66	1	Call
 n	67	1	Name
 a	68	1	print_line
 a	68	2	Global	19
-a	68	3	14	1
+a	68	3	13	1
 n	67	2	Single
 n	69	1	Template
 a	70	1	
@@ -171,7 +171,7 @@ n	70	2	Call
 n	71	1	Name
 a	72	1	main
 a	72	2	Local	0	1
-a	72	3	14	15
+a	72	3	13	15
 n	71	2	Single
 n	73	1	ArrayLit
 n	74	1	Single
@@ -186,13 +186,13 @@ n	74	1	Single
 n	79	1	Number
 a	80	1	4008000000000000
 a	80	2	Integer
-a	74	2	14	20
+a	74	2	13	20
 n	71	2	Single
 n	81	1	ArrayLit
-a	82	2	14	31
-a	71	3	14	19
-a	70	3	14	13
-a	67	3	14	11
+a	82	2	13	31
+a	71	3	13	19
+a	70	3	13	13
+a	67	3	13	11
 n	1	scoping	Scoped
 a	83	1	helper
 a	83	1	main

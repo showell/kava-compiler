@@ -1,23 +1,23 @@
 kava-reader 1
 file	"inferred-array-place.kava"
 strip_edits	2
-strip_edits	0	{start=351, end=361, text=""}
-strip_edits	1	{start=362, end=370, text=""}
+strip_edits	0	{start=130, end=140, text=""}
+strip_edits	1	{start=141, end=149, text=""}
 checked_edits	4
-checked_edits	0	{start=351, end=361, text=""}
-checked_edits	1	{start=362, end=370, text=""}
-checked_edits	2	{start=375, end=381, text="{ const result ="}
-checked_edits	3	{start=394, end=394, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (inferred-array-place.kava, line 4)\"); return result; }"}
+checked_edits	0	{start=130, end=140, text=""}
+checked_edits	1	{start=141, end=149, text=""}
+checked_edits	2	{start=154, end=160, text="{ const result ="}
+checked_edits	3	{start=173, end=173, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (inferred-array-place.kava, line 3)\"); return result; }"}
 body_wraps	0
 uses	8
-uses	0	{name="first", index=1, line=4, column=10, role=Bound, code=Ordinary}
-uses	1	{name="xs", index=3, line=4, column=16, role=Bound, code=Ordinary}
-uses	2	{name="xs", index=13, line=5, column=10, role=Read, code=Ordinary}
-uses	3	{name="join", index=15, line=5, column=13, role=Field, code=Ordinary}
-uses	4	{name="words", index=22, line=7, column=7, role=Bound, code=Ordinary}
-uses	5	{name="print_line", index=30, line=8, column=1, role=Read, code=Ordinary}
-uses	6	{name="first", index=33, line=8, column=15, role=Read, code=Ordinary}
-uses	7	{name="words", index=35, line=8, column=21, role=Read, code=Ordinary}
+uses	0	{name="first", index=1, line=3, column=10, role=Bound, code=Ordinary}
+uses	1	{name="xs", index=3, line=3, column=16, role=Bound, code=Ordinary}
+uses	2	{name="xs", index=13, line=4, column=10, role=Read, code=Ordinary}
+uses	3	{name="join", index=15, line=4, column=13, role=Field, code=Ordinary}
+uses	4	{name="words", index=22, line=6, column=7, role=Bound, code=Ordinary}
+uses	5	{name="print_line", index=30, line=7, column=1, role=Read, code=Ordinary}
+uses	6	{name="first", index=33, line=7, column=15, role=Read, code=Ordinary}
+uses	7	{name="words", index=35, line=7, column=21, role=Read, code=Ordinary}
 constants	1
 constants	0	22
 ghost_names	0
@@ -36,7 +36,7 @@ functions	0	{name="first", first=12, past=20}
 bodies_typed	1
 bodies_typed	0	{first=12, past=20, typed=true}
 edge_guards	1
-edge_guards	0	{name="first", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => typeof $kava_item_1 === \"string\"))", what="type xs: string[]", line=4}]}
+edge_guards	0	{name="first", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => typeof $kava_item_1 === \"string\"))", what="type xs: string[]", line=3}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

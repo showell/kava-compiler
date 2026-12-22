@@ -1,28 +1,28 @@
 kava-reader 1
 file	"select-product.kava"
 strip_edits	3
-strip_edits	0	{start=280, end=285, text=""}
-strip_edits	1	{start=286, end=291, text=""}
-strip_edits	2	{start=301, end=306, text=""}
+strip_edits	0	{start=247, end=252, text=""}
+strip_edits	1	{start=253, end=258, text=""}
+strip_edits	2	{start=268, end=273, text=""}
 checked_edits	6
-checked_edits	0	{start=280, end=285, text=""}
-checked_edits	1	{start=286, end=291, text=""}
-checked_edits	2	{start=301, end=306, text=""}
-checked_edits	3	{start=311, end=311, text=" if (!($kava_is_i64(c))) $kava_fail(\"kava: type c: i64 failed (select-product.kava, line 6)\");"}
-checked_edits	4	{start=335, end=341, text="{ const result ="}
-checked_edits	5	{start=363, end=363, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (select-product.kava, line 5)\"); return result; }"}
+checked_edits	0	{start=247, end=252, text=""}
+checked_edits	1	{start=253, end=258, text=""}
+checked_edits	2	{start=268, end=273, text=""}
+checked_edits	3	{start=278, end=278, text=" if (!($kava_is_i64(c))) $kava_fail(\"kava: type c: i64 failed (select-product.kava, line 5)\");"}
+checked_edits	4	{start=302, end=308, text="{ const result ="}
+checked_edits	5	{start=330, end=330, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (select-product.kava, line 4)\"); return result; }"}
 body_wraps	0
 uses	10
-uses	0	{name="grown", index=1, line=5, column=10, role=Bound, code=Ordinary}
-uses	1	{name="k", index=3, line=5, column=16, role=Bound, code=Ordinary}
-uses	2	{name="c", index=11, line=6, column=7, role=Bound, code=Ordinary}
-uses	3	{name="c", index=17, line=7, column=3, role=Assigned, code=Ordinary}
-uses	4	{name="k", index=19, line=7, column=7, role=Read, code=Ordinary}
-uses	5	{name="c", index=28, line=8, column=10, role=Read, code=Ordinary}
-uses	6	{name="print_line", index=33, line=10, column=1, role=Read, code=Ordinary}
-uses	7	{name="grown", index=36, line=10, column=15, role=Read, code=Ordinary}
-uses	8	{name="print_line", index=43, line=11, column=1, role=Read, code=Ordinary}
-uses	9	{name="grown", index=46, line=11, column=15, role=Read, code=Ordinary}
+uses	0	{name="grown", index=1, line=4, column=10, role=Bound, code=Ordinary}
+uses	1	{name="k", index=3, line=4, column=16, role=Bound, code=Ordinary}
+uses	2	{name="c", index=11, line=5, column=7, role=Bound, code=Ordinary}
+uses	3	{name="c", index=17, line=6, column=3, role=Assigned, code=Ordinary}
+uses	4	{name="k", index=19, line=6, column=7, role=Read, code=Ordinary}
+uses	5	{name="c", index=28, line=7, column=10, role=Read, code=Ordinary}
+uses	6	{name="print_line", index=33, line=9, column=1, role=Read, code=Ordinary}
+uses	7	{name="grown", index=36, line=9, column=15, role=Read, code=Ordinary}
+uses	8	{name="print_line", index=43, line=10, column=1, role=Read, code=Ordinary}
+uses	9	{name="grown", index=46, line=10, column=15, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -39,7 +39,7 @@ functions	0	{name="grown", first=10, past=32}
 bodies_typed	1
 bodies_typed	0	{first=10, past=32, typed=true}
 edge_guards	1
-edge_guards	0	{name="grown", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type k: i64", line=5}]}
+edge_guards	0	{name="grown", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type k: i64", line=4}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

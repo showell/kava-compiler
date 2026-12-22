@@ -1,4 +1,3 @@
-// refused: type: `g` is given one array twice: `xs` (its parameter `b`) is, holds or is part of `xs` (its parameter `a`): give the call two arrays, copying one (`[...xs]`), or give it one (line 16, column 16)
 function g(a: i64[], b: i64[]): i64 cost linear(a.length) {
   const n0 = a.length;
   const c = b;

@@ -1,33 +1,33 @@
 kava-reader 1
 file	"holes-g02_bound_callback.kava"
 strip_edits	2
-strip_edits	0	{start=220, end=225, text=""}
-strip_edits	1	{start=238, end=245, text=""}
+strip_edits	0	{start=59, end=64, text=""}
+strip_edits	1	{start=77, end=84, text=""}
 checked_edits	5
-checked_edits	0	{start=220, end=225, text=""}
-checked_edits	1	{start=238, end=245, text=""}
-checked_edits	2	{start=252, end=252, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type xs: i64[] failed (holes-g02_bound_callback.kava, line 6)\");"}
-checked_edits	3	{start=287, end=293, text="{ const result ="}
-checked_edits	4	{start=304, end=304, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (holes-g02_bound_callback.kava, line 5)\"); return result; }"}
+checked_edits	0	{start=59, end=64, text=""}
+checked_edits	1	{start=77, end=84, text=""}
+checked_edits	2	{start=91, end=91, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type xs: i64[] failed (holes-g02_bound_callback.kava, line 5)\");"}
+checked_edits	3	{start=126, end=132, text="{ const result ="}
+checked_edits	4	{start=143, end=143, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (holes-g02_bound_callback.kava, line 4)\"); return result; }"}
 body_wraps	0
 uses	17
-uses	0	{name="u", index=1, line=2, column=10, role=Bound, code=Ordinary}
-uses	1	{name="t", index=3, line=2, column=12, role=Bound, code=Ordinary}
-uses	2	{name="v", index=5, line=2, column=15, role=Bound, code=Ordinary}
-uses	3	{name="i", index=7, line=2, column=18, role=Bound, code=Ordinary}
-uses	4	{name="arr", index=9, line=2, column=21, role=Bound, code=Ordinary}
-uses	5	{name="arr", index=12, line=3, column=3, role=Read, code=Ordinary}
-uses	6	{name="length", index=14, line=3, column=7, role=FieldWritten, code=Ordinary}
-uses	7	{name="g", index=20, line=5, column=10, role=Bound, code=Ordinary}
-uses	8	{name="xs", index=27, line=6, column=9, role=Bound, code=Ordinary}
-uses	9	{name="xs", index=37, line=7, column=3, role=Read, code=Ordinary}
-uses	10	{name="for_each", index=39, line=7, column=6, role=Field, code=Ordinary}
-uses	11	{name="u", index=41, line=7, column=15, role=Read, code=Ordinary}
-uses	12	{name="bind", index=43, line=7, column=17, role=Field, code=Ordinary}
-uses	13	{name="xs", index=52, line=8, column=10, role=Read, code=Ordinary}
-uses	14	{name="length", index=54, line=8, column=13, role=Field, code=Ordinary}
-uses	15	{name="print_line", index=57, line=10, column=1, role=Read, code=Ordinary}
-uses	16	{name="g", index=60, line=10, column=15, role=Read, code=Ordinary}
+uses	0	{name="u", index=1, line=1, column=10, role=Bound, code=Ordinary}
+uses	1	{name="t", index=3, line=1, column=12, role=Bound, code=Ordinary}
+uses	2	{name="v", index=5, line=1, column=15, role=Bound, code=Ordinary}
+uses	3	{name="i", index=7, line=1, column=18, role=Bound, code=Ordinary}
+uses	4	{name="arr", index=9, line=1, column=21, role=Bound, code=Ordinary}
+uses	5	{name="arr", index=12, line=2, column=3, role=Read, code=Ordinary}
+uses	6	{name="length", index=14, line=2, column=7, role=FieldWritten, code=Ordinary}
+uses	7	{name="g", index=20, line=4, column=10, role=Bound, code=Ordinary}
+uses	8	{name="xs", index=27, line=5, column=9, role=Bound, code=Ordinary}
+uses	9	{name="xs", index=37, line=6, column=3, role=Read, code=Ordinary}
+uses	10	{name="for_each", index=39, line=6, column=6, role=Field, code=Ordinary}
+uses	11	{name="u", index=41, line=6, column=15, role=Read, code=Ordinary}
+uses	12	{name="bind", index=43, line=6, column=17, role=Field, code=Ordinary}
+uses	13	{name="xs", index=52, line=7, column=10, role=Read, code=Ordinary}
+uses	14	{name="length", index=54, line=7, column=13, role=Field, code=Ordinary}
+uses	15	{name="print_line", index=57, line=9, column=1, role=Read, code=Ordinary}
+uses	16	{name="g", index=60, line=9, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	27
 ghost_names	0

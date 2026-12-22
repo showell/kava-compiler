@@ -1,2 +1,2 @@
 kava-proved 1
-refused	reader	2	6	type: `Point` names both a class and an alias: rename one
+refused	reader	1	6	type: `Point` names both a class and an alias: rename one

@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	8	18	type: `u` and `v` are compared, but `u` and `v` have no proved type: annotate where each comes from with its type
+refused	typing	7	18	type: `u` and `v` are compared, but `u` and `v` have no proved type: annotate where each comes from with its type

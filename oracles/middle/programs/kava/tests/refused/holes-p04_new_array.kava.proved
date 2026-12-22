@@ -1,2 +1,2 @@
 kava-proved 1
-refused	builtins	3	25	builtins: `Array` isn't in kava: its builtins are listed in LANGUAGE.md, section 2.19
+refused	builtins	2	25	builtins: `Array` isn't in kava: its builtins are listed in LANGUAGE.md, section 2.19

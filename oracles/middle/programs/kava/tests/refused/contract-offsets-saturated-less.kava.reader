@@ -1,34 +1,34 @@
 kava-reader 1
 file	"contract-offsets-saturated-less.kava"
 strip_edits	5
-strip_edits	0	{start=728, end=733, text=""}
-strip_edits	1	{start=734, end=739, text=""}
-strip_edits	2	{start=739, end=806, text=""}
-strip_edits	3	{start=840, end=845, text=""}
-strip_edits	4	{start=846, end=851, text=""}
+strip_edits	0	{start=311, end=316, text=""}
+strip_edits	1	{start=317, end=322, text=""}
+strip_edits	2	{start=322, end=389, text=""}
+strip_edits	3	{start=423, end=428, text=""}
+strip_edits	4	{start=429, end=434, text=""}
 checked_edits	9
-checked_edits	0	{start=728, end=733, text=""}
-checked_edits	1	{start=734, end=739, text=""}
-checked_edits	2	{start=739, end=806, text=""}
-checked_edits	3	{start=811, end=817, text="{ const result ="}
-checked_edits	4	{start=820, end=820, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (contract-offsets-saturated-less.kava, line 6)\"); return result; }"}
-checked_edits	5	{start=840, end=845, text=""}
-checked_edits	6	{start=846, end=851, text=""}
-checked_edits	7	{start=856, end=862, text="{ const result ="}
-checked_edits	8	{start=868, end=868, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (contract-offsets-saturated-less.kava, line 9)\"); return result; }"}
+checked_edits	0	{start=311, end=316, text=""}
+checked_edits	1	{start=317, end=322, text=""}
+checked_edits	2	{start=322, end=389, text=""}
+checked_edits	3	{start=394, end=400, text="{ const result ="}
+checked_edits	4	{start=403, end=403, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (contract-offsets-saturated-less.kava, line 5)\"); return result; }"}
+checked_edits	5	{start=423, end=428, text=""}
+checked_edits	6	{start=429, end=434, text=""}
+checked_edits	7	{start=439, end=445, text="{ const result ="}
+checked_edits	8	{start=451, end=451, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (contract-offsets-saturated-less.kava, line 8)\"); return result; }"}
 body_wraps	0
 uses	11
-uses	0	{name="h", index=1, line=6, column=10, role=Bound, code=Ordinary}
-uses	1	{name="w", index=3, line=6, column=12, role=Bound, code=Ordinary}
-uses	2	{name="w", index=10, line=6, column=34, role=Read, code=Clausal}
-uses	3	{name="w", index=16, line=6, column=64, role=Read, code=Clausal}
-uses	4	{name="w", index=23, line=7, column=10, role=Read, code=Ordinary}
-uses	5	{name="caller", index=27, line=9, column=10, role=Bound, code=Ordinary}
-uses	6	{name="v", index=29, line=9, column=17, role=Bound, code=Ordinary}
-uses	7	{name="h", index=37, line=10, column=10, role=Read, code=Ordinary}
-uses	8	{name="v", index=39, line=10, column=12, role=Read, code=Ordinary}
-uses	9	{name="print_line", index=43, line=12, column=1, role=Read, code=Ordinary}
-uses	10	{name="caller", index=46, line=12, column=15, role=Read, code=Ordinary}
+uses	0	{name="h", index=1, line=5, column=10, role=Bound, code=Ordinary}
+uses	1	{name="w", index=3, line=5, column=12, role=Bound, code=Ordinary}
+uses	2	{name="w", index=10, line=5, column=34, role=Read, code=Clausal}
+uses	3	{name="w", index=16, line=5, column=64, role=Read, code=Clausal}
+uses	4	{name="w", index=23, line=6, column=10, role=Read, code=Ordinary}
+uses	5	{name="caller", index=27, line=8, column=10, role=Bound, code=Ordinary}
+uses	6	{name="v", index=29, line=8, column=17, role=Bound, code=Ordinary}
+uses	7	{name="h", index=37, line=9, column=10, role=Read, code=Ordinary}
+uses	8	{name="v", index=39, line=9, column=12, role=Read, code=Ordinary}
+uses	9	{name="print_line", index=43, line=11, column=1, role=Read, code=Ordinary}
+uses	10	{name="caller", index=46, line=11, column=15, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -48,8 +48,8 @@ bodies_typed	2
 bodies_typed	0	{first=22, past=25, typed=true}
 bodies_typed	1	{first=36, past=42, typed=true}
 edge_guards	2
-edge_guards	0	{name="h", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type w: i64", line=6}]}
-edge_guards	1	{name="caller", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type v: i64", line=9}]}
+edge_guards	0	{name="h", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type w: i64", line=5}]}
+edge_guards	1	{name="caller", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type v: i64", line=8}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

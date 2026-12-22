@@ -1,4 +1,3 @@
-// refused: cost: the rest `...` at line 10 stands where the cost check prices no copy: in a function the cost check reads (a claimed one, one its calls reach, or one written inside either), a rest stands only at the top of `const [a, ...r] = name` or `for (const [a, ...r] of name)`: take the rest there, or read the items by index (line 10, column 58)
 function f(xs) {
   const n0 = xs.length;
   const big = [];

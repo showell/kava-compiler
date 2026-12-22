@@ -25,10 +25,9 @@
 --   `none`) has its `.places` and a refused one none; every canvas input
 --   has its `.canvas-places`; each ends `[exit 0]` (checks/compare_places.ml
 --   holds the port to them);
--- - refusals: each js/tests/refused program's `.out` is `js: ` and what its
---   first line states (`// refused: <text>`) as its last line, exit 1; each
---   canvas_rails program's `.log` ends `js: ` and its `// stops: <text>`,
---   exit 1;
+-- - refusals: each js/tests/refused program's `.out`, and each canvas_rails
+--   program's `.log`, ends with a `js: ` line and exit 1 (the frozen file is
+--   the refusal or stop itself);
 -- - playground: each program the MANIFEST's `playground <kind> <file>` lines
 --   name has its oracle (`.out`, a kava program's strip's `.out`, a canvas
 --   program's `.log`);
@@ -139,41 +138,23 @@ function check_counts()
   return nil
 end
 
--- What a program's first line states after [mark], or nil.
-function stated(path, mark)
-  local first = lines(read(path))[1]
-  if first == nil or not starts_with(first, mark) then return nil end
-  return sub(first, #mark + 1)
-end
-
 function check_refusals()
   local wrong = {}
-  local refused = {}
-  for o in sort(glob(PROGRAMS .. "/js/tests/refused/*.js.out")) do push(refused, sub(o, 1, #o - #".out")) end
-  for p in refused do
-    local why = stated(corpus_source(SOURCES, p), "// refused: ")
-    if why == nil then
-      push(wrong, p .. ": its first line states no refusal")
-    elseif exit_of(p .. ".out") ~= "1" or last_said(p .. ".out") ~= "js: " .. why then
-      push(wrong, p .. ".out: `" .. last_said(p .. ".out") .. "`, not `js: " .. why .. "` and exit 1")
-    end
-  end
-  local rails = {}
-  for o in sort(glob(PROGRAMS .. "/js/tests/canvas_rails/*.js.log")) do push(rails, sub(o, 1, #o - #".log")) end
-  for p in rails do
-    local why = stated(corpus_source(SOURCES, p), "// stops: ")
-    if why == nil then
-      push(wrong, p .. ": its first line states no stop")
-    elseif exit_of(p .. ".log") ~= "1" or last_said(p .. ".log") ~= "js: " .. why then
-      push(wrong, p .. ".log: `" .. last_said(p .. ".log") .. "`, not `js: " .. why .. "` and exit 1")
+  local refused = sort(glob(PROGRAMS .. "/js/tests/refused/*.js.out"))
+  local rails = sort(glob(PROGRAMS .. "/js/tests/canvas_rails/*.js.log"))
+  for group in {refused, rails} do
+    for o in group do
+      if exit_of(o) ~= "1" or not starts_with(last_said(o), "js: ") then
+        push(wrong, o .. ": `" .. last_said(o) .. "`, not a `js: ` refusal or stop and exit 1")
+      end
     end
   end
   if #refused == 0 or #rails == 0 then fail(WHO .. ": 3 vm refusals: no refused program or no rails program under " .. PROGRAMS) end
   if #wrong > 0 then
     for w in take(wrong, 10) do print(w) end
-    fail(WHO .. ": 3 vm refusals: " .. #wrong .. " oracles are not their program's stated refusal or stop")
+    fail(WHO .. ": 3 vm refusals: " .. #wrong .. " oracles end in no refusal or stop")
   end
-  print("ok   3 vm refusals: " .. #refused .. " refused programs and " .. #rails .. " rails, each oracle its own first line's refusal or stop")
+  print("ok   3 vm refusals: " .. #refused .. " refused programs and " .. #rails .. " rails, each oracle ending in its refusal or stop")
   return nil
 end
 

@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	3	12	type: `rs.for_each(a function)` hands the items of a { a: number }[] to untyped code, which could change them: loop with `for (const item of ...)`, where each item keeps its type
+refused	typing	2	12	type: `rs.for_each(a function)` hands the items of a { a: number }[] to untyped code, which could change them: loop with `for (const item of ...)`, where each item keeps its type

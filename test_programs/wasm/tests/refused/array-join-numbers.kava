@@ -1,3 +1,2 @@
-// refused: not compiled yet: the method `join` of an array (W6 lowers push, length and a string[]'s join; Array_methods slice of both ends, unshift and a boolean[]'s last_index_of of one value) (line 3, column 13)
 const a: i64[] = [1, 2, 3];
 print_line(a.join("-"));

@@ -14,12 +14,12 @@ n	6	pattern	Leaf
 n	7	1	ToName
 a	8	1	count
 a	8	2	Local	0	1
-a	8	3	3	7
+a	8	3	2	7
 n	6	init	Initialized
 n	9	1	Number
 a	10	1	0000000000000000
 a	10	2	Integer
-a	6	at	3	7
+a	6	at	2	7
 n	3	statements	For
 n	11	1	ForLoop
 a	12	names	j
@@ -30,59 +30,59 @@ n	14	pattern	Leaf
 n	15	1	ToName
 a	16	1	j
 a	16	2	Local	0	0
-a	16	3	4	12
+a	16	3	3	12
 n	14	init	Initialized
 n	17	1	Unary
 a	18	1	Negate
 n	18	2	Number
 a	19	1	3ff0000000000000
 a	19	2	Integer
-a	18	3	4	21
-a	14	at	4	12
+a	18	3	3	21
+a	14	at	3	12
 n	12	test	Tested
 n	20	1	Binary
 a	21	1	Less
 n	21	2	Name
 a	22	1	j
 a	22	2	Local	0	0
-a	22	3	4	25
+a	22	3	3	25
 n	21	3	Name
 a	23	1	n
 a	23	2	Local	1	0
-a	23	3	4	29
-a	21	4	4	27
+a	23	3	3	29
+a	21	4	3	27
 n	12	update	Updated
 n	24	1	Update
 n	25	1	ToName
 a	26	1	j
 a	26	2	Local	0	0
-a	26	3	4	34
+a	26	3	3	34
 a	25	2	Increment
-a	25	3	4	32
+a	25	3	3	32
 n	12	body	Expression
 n	27	1	Update
 n	28	1	ToName
 a	29	1	count
 a	29	2	Local	1	1
-a	29	3	4	39
+a	29	3	3	39
 a	28	2	Increment
-a	28	3	4	37
+a	28	3	3	37
 a	12	capture	CapturesNothing
 n	3	statements	Return
 n	30	1	Name
 a	31	1	count
 a	31	2	Local	0	1
-a	31	3	5	10
+a	31	3	4	10
 a	3	capture	CapturesNothing
 a	3	form	Ordinary
-a	3	at	2	1
+a	3	at	1	1
 a	2	2	Local	0	0
 n	1	statements	Expression
 n	32	1	Call
 n	33	1	Name
 a	34	1	print_line
 a	34	2	Global	19
-a	34	3	12	1
+a	34	3	11	1
 n	33	2	Single
 n	35	1	Template
 a	36	1	
@@ -91,14 +91,14 @@ n	36	2	Call
 n	37	1	Name
 a	38	1	scan
 a	38	2	Local	0	0
-a	38	3	12	15
+a	38	3	11	15
 n	37	2	Single
 n	39	1	Number
 a	40	1	4008000000000000
 a	40	2	Integer
-a	37	3	12	19
-a	36	3	12	13
-a	33	3	12	11
+a	37	3	11	19
+a	36	3	11	13
+a	33	3	11	11
 n	1	scoping	Scoped
 a	41	1	scan
 a	1	capture	Captures

@@ -1,28 +1,28 @@
 kava-proved 1
 traps	4
-trap	0	7	31	Stepped(Increment)	i64
-trap	1	8	30	Indexed	-
-trap	2	9	17	Indexed	-
-trap	3	9	22	Stepped(Increment)	i64
+trap	0	6	31	Stepped(Increment)	i64
+trap	1	7	30	Indexed	-
+trap	2	8	17	Indexed	-
+trap	3	8	22	Stepped(Increment)	i64
 declared-fields	0
 bindings	6
-binding	0	5	18	Items(boolean)
-binding	1	5	33	Items(boolean)
-binding	2	5	51	i64
-binding	3	6	7	i64
-binding	4	7	12	i64
-binding	5	8	11	boolean
+binding	0	4	18	Items(boolean)
+binding	1	4	33	Items(boolean)
+binding	2	4	51	i64
+binding	3	5	7	i64
+binding	4	6	12	i64
+binding	5	7	11	boolean
 expressions	11
-expression	0	7	26	Binary	boolean
-expression	1	7	31	Step	i64
-expression	2	8	30	Index	boolean
-expression	3	9	17	Index	boolean
-expression	4	9	22	Step	i64
-expression	5	13	22	Call	i64
-expression	6	13	23	ArrayLit	Items(boolean)
-expression	7	13	37	ArrayLit	Items(boolean)
-expression	8	14	22	Call	i64
-expression	9	14	23	ArrayLit	Items(boolean)
-expression	10	14	37	ArrayLit	Items(boolean)
+expression	0	6	26	Binary	boolean
+expression	1	6	31	Step	i64
+expression	2	7	30	Index	boolean
+expression	3	8	17	Index	boolean
+expression	4	8	22	Step	i64
+expression	5	12	22	Call	i64
+expression	6	12	23	ArrayLit	Items(boolean)
+expression	7	12	37	ArrayLit	Items(boolean)
+expression	8	13	22	Call	i64
+expression	9	13	23	ArrayLit	Items(boolean)
+expression	10	13	37	ArrayLit	Items(boolean)
 signatures	1
-signature	0	5	1	"counted"	Proved(i64)	[("xs", Proved(Items(boolean))), ("flags", Proved(Items(boolean))), ("n", Proved(i64))]
+signature	0	4	1	"counted"	Proved(i64)	[("xs", Proved(Items(boolean))), ("flags", Proved(Items(boolean))), ("n", Proved(i64))]

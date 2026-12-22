@@ -1,23 +1,23 @@
 kava-reader 1
 file	"contract-number.kava"
 strip_edits	3
-strip_edits	0	{start=237, end=245, text=""}
-strip_edits	1	{start=246, end=254, text=""}
-strip_edits	2	{start=254, end=269, text=""}
+strip_edits	0	{start=16, end=24, text=""}
+strip_edits	1	{start=25, end=33, text=""}
+strip_edits	2	{start=33, end=48, text=""}
 checked_edits	5
-checked_edits	0	{start=237, end=245, text=""}
-checked_edits	1	{start=246, end=254, text=""}
-checked_edits	2	{start=254, end=269, text=""}
-checked_edits	3	{start=274, end=280, text="{ const result ="}
-checked_edits	4	{start=283, end=283, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (contract-number.kava, line 2)\"); return result; }"}
+checked_edits	0	{start=16, end=24, text=""}
+checked_edits	1	{start=25, end=33, text=""}
+checked_edits	2	{start=33, end=48, text=""}
+checked_edits	3	{start=53, end=59, text="{ const result ="}
+checked_edits	4	{start=62, end=62, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (contract-number.kava, line 1)\"); return result; }"}
 body_wraps	0
 uses	6
-uses	0	{name="scale", index=1, line=2, column=10, role=Bound, code=Ordinary}
-uses	1	{name="x", index=3, line=2, column=16, role=Bound, code=Ordinary}
-uses	2	{name="x", index=10, line=2, column=44, role=Read, code=Clausal}
-uses	3	{name="x", index=15, line=3, column=10, role=Read, code=Ordinary}
-uses	4	{name="print_line", index=18, line=5, column=1, role=Read, code=Ordinary}
-uses	5	{name="scale", index=21, line=5, column=15, role=Read, code=Ordinary}
+uses	0	{name="scale", index=1, line=1, column=10, role=Bound, code=Ordinary}
+uses	1	{name="x", index=3, line=1, column=16, role=Bound, code=Ordinary}
+uses	2	{name="x", index=10, line=1, column=44, role=Read, code=Clausal}
+uses	3	{name="x", index=15, line=2, column=10, role=Read, code=Ordinary}
+uses	4	{name="print_line", index=18, line=4, column=1, role=Read, code=Ordinary}
+uses	5	{name="scale", index=21, line=4, column=15, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -34,7 +34,7 @@ functions	0	{name="scale", first=14, past=17}
 bodies_typed	1
 bodies_typed	0	{first=14, past=17, typed=true}
 edge_guards	1
-edge_guards	0	{name="scale", guards=[{position=0, test="typeof $kava_a[0] === \"number\"", what="type x: number", line=2}]}
+edge_guards	0	{name="scale", guards=[{position=0, test="typeof $kava_a[0] === \"number\"", what="type x: number", line=1}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

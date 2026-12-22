@@ -1,2 +1,2 @@
 kava-proved 1
-refused	early-calls	8	15	`f` reads `K`, which is declared at line 9; JavaScript throws if it's read before then: move the declaration above this call
+refused	early-calls	7	15	`f` reads `K`, which is declared at line 8; JavaScript throws if it's read before then: move the declaration above this call

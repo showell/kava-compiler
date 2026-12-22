@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	5	23	arity: `an array's or a string's slice` takes exactly 2 arguments, and is given 1: pass both ends, `slice(start, xs.length)`, or copy an array with `[...xs]`
+refused	typing	4	23	arity: `an array's or a string's slice` takes exactly 2 arguments, and is given 1: pass both ends, `slice(start, xs.length)`, or copy an array with `[...xs]`
