@@ -7,7 +7,6 @@ type form =
   | Sliced
   | Joined
   | Grown
-  | Stringified
   | Remade
   | Split
   | Array_sliced

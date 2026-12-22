@@ -17,7 +17,7 @@ function typedPad(i: i64): string {
 }
 
 function lengthOf(x) {
-  return String(x).length;
+  return `${x}`.length;
 }
 
 function made(pad, i) {

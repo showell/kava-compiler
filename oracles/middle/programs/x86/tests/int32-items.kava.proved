@@ -5,22 +5,21 @@ bindings	3
 binding	0	16	10	number
 binding	1	21	10	number
 binding	2	78	10	number
-expressions	15
+expressions	14
 expression	0	16	19	Binary	boolean
 expression	1	16	31	Step	number
 expression	2	21	19	Binary	boolean
 expression	3	21	31	Step	number
-expression	4	38	36	Call	string
-expression	5	56	56	Binary	boolean
-expression	6	57	31	Binary	boolean
-expression	7	57	61	Binary	boolean
-expression	8	57	85	Binary	boolean
-expression	9	57	110	Binary	boolean
-expression	10	78	19	Binary	boolean
-expression	11	78	25	Step	number
-expression	12	78	44	Binary	number
-expression	13	78	48	Binary	boolean
-expression	14	78	56	Unary	number
+expression	4	56	56	Binary	boolean
+expression	5	57	31	Binary	boolean
+expression	6	57	61	Binary	boolean
+expression	7	57	85	Binary	boolean
+expression	8	57	110	Binary	boolean
+expression	9	78	19	Binary	boolean
+expression	10	78	25	Step	number
+expression	11	78	44	Binary	number
+expression	12	78	48	Binary	boolean
+expression	13	78	56	Unary	number
 signatures	12
 signature	0	34	37	""	Unknown	[("x", Unknown), ("y", Unknown)]
 signature	1	34	72	""	Unknown	[("x", Unknown), ("y", Unknown)]

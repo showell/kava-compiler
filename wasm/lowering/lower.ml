@@ -940,7 +940,7 @@ let slot_released ctx slot n (form : Escapes.form) =
   | None ->
   numeric ctx Numeric_op.I32_wrap_i64;
   match form with
-  | Text_joined | Text_appended | Templated | Sliced | Joined | Stringified | Remade -> frees_call ctx Frees_runtime.text_dropped_routine
+  | Text_joined | Text_appended | Templated | Sliced | Joined | Remade -> frees_call ctx Frees_runtime.text_dropped_routine
   | Array_literal | Split | Array_sliced -> i32_const ctx Memory_layout.inline_room; frees_call ctx Frees_runtime.release_record_routine
   | Object_literal | Boxed -> i32_const ctx Memory_layout.object_record_bytes; frees_call ctx Frees_runtime.release_record_routine
   | Collection -> maps_call ctx Maps_runtime.release_routine
@@ -1103,18 +1103,12 @@ and plain_lowered ctx (e : expression) : Value_kind.t option =
       arguments_call ctx Arguments_runtime.array_routine;
       Some (Value_kind.Array Kava_types.Text)
   | New _ when Map_forms.is_made e -> invalid_arg "Lower: a Map or a Set made with no typed place (known makes one)"
-  | Call _ when Option.is_some (Global_conversions.called e) -> (
-      match Global_conversions.called e with
-      | Some (Number_of s) ->
-          known ctx ~kind:Value_kind.Text s;
-          ctx.shared.number_text_at <- Some (string_constant_address ctx.shared Arguments_runtime.number_text);
-          Hashtbl.replace ctx.shared.runtime_calls (ctx.shared.runtime_first + own_routine Runtime.trap_routine) ();
-          arguments_call ctx Arguments_runtime.number_routine;
-          Some Value_kind.Number
-      | Some (String_of n) ->
-          templated ctx [ ""; "" ] [ n ];
-          Some Value_kind.Text
-      | None -> invalid_arg "Lower: a conversion recognised, then not")
+  | Call _ when Option.is_some (Global_conversions.number_argument e) ->
+      known ctx ~kind:Value_kind.Text (Option.get (Global_conversions.number_argument e));
+      ctx.shared.number_text_at <- Some (string_constant_address ctx.shared Arguments_runtime.number_text);
+      Hashtbl.replace ctx.shared.runtime_calls (ctx.shared.runtime_first + own_routine Runtime.trap_routine) ();
+      arguments_call ctx Arguments_runtime.number_routine;
+      Some Value_kind.Number
   | Unary { operator = Bit_not; operand; _ } ->
       known ctx ~kind:Value_kind.Integer operand;
       numeric ctx Numeric_op.I32_wrap_i64;

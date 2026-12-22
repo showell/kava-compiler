@@ -3,15 +3,11 @@ traps	0
 declared-fields	0
 bindings	1
 binding	0	7	5	string
-expressions	8
-expression	0	6	45	Call	string
-expression	1	6	69	Binary	string
-expression	2	6	86	Binary	string
-expression	3	8	1	Binary	string
-expression	4	12	21	Call	string
-expression	5	16	21	Call	string
-expression	6	16	60	Binary	string
-expression	7	20	21	Call	string
+expressions	4
+expression	0	6	61	Binary	string
+expression	1	6	78	Binary	string
+expression	2	8	1	Binary	string
+expression	3	16	52	Binary	string
 signatures	4
 signature	0	11	18	"valueOf"	Unknown	[]
 signature	1	14	15	""	Unknown	[("this", Unknown), ("x", Unknown)]

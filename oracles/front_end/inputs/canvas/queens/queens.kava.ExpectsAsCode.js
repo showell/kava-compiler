@@ -177,7 +177,7 @@ function numbers_joined(values          , between        )         {
 	return said;
 }
 
-// A number as `String(v)` writes it, which wasm doesn't call: a string
+// A number as a template, `${v}`, writes it, which wasm doesn't call: a string
 // joined to it writes it the same.
 function spelled(v        )         {
 	return "" + v;

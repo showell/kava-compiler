@@ -49,13 +49,13 @@ let is_slotted ~in_reset_pass ~scalar_replaced ~owned n (site : Escapes.site) : 
 
 let is_text_form (form : Escapes.form) : bool =
   match form with
-  | Text_joined | Text_appended | Templated | Sliced | Joined | Stringified | Remade -> true
+  | Text_joined | Text_appended | Templated | Sliced | Joined | Remade -> true
   | Array_literal | Object_literal | Grown | Split | Array_sliced | Collection | Boxed | Collection_grown -> false
 
 let is_block_form (form : Escapes.form) : bool =
   match form with
   | Array_literal | Object_literal | Split | Array_sliced | Collection -> true
-  | Text_joined | Text_appended | Templated | Sliced | Joined | Stringified | Remade | Grown | Boxed | Collection_grown -> false
+  | Text_joined | Text_appended | Templated | Sliced | Joined | Remade | Grown | Boxed | Collection_grown -> false
 
 let holds_texts (kind : Value_kind.t) =
   match kind with
@@ -99,7 +99,7 @@ let kind w (e : expression) =
   | Call { callee = Name (_, Local { binding; _ }, _); _ } when B.mem w.facts.functions binding -> Program_facts.result_kind w.facts binding
   | Call { position; _ }
     when not (Typing_facts.Site_map.mem { operation = Call; position } w.facts.typing.operation_shapes)
-         && Global_conversions.called e = None -> None
+         && Global_conversions.number_argument e = None -> None
   | _ -> Node_kinds.natural w.facts e
 let is_text w e : bool = kind w e = Some Value_kind.Text
 let stored_kind w (wr : write) =

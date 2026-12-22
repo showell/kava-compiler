@@ -16,7 +16,7 @@ let owned_declared ~name ~slot ~(at : Lexer.source_position) ~count ~(init : Ast
       | None, Some (Text _ | Template _ | Unary { operator = Type_of; _ }) -> Some Text
       | None, Some (Number _) -> Some Number
       | None, Some made -> (
-        match Global_conversions.called made with Some (String_of _) -> Some Text | Some (Number_of _) -> Some Number | None -> None)
+        match Global_conversions.number_argument made with Some _ -> Some Number | None -> None)
       | None, None -> None
     in
     Ownership_names.declared ~name ~slot ~mode ~shape flow

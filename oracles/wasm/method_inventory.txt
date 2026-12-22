@@ -38,7 +38,6 @@ array	splice()	no site	-	in the table
 array	take()	no site	-	in the table
 array	unshift()	5 sites in 3 programs	first benchmark_kava_programs/city.kava:387:9	in the table
 global	Number()	29 sites in 17 programs	first benchmark_kava_programs/bank.kava:121:53	in the table
-global	String()	41 sites in 9 programs	first benchmark_kava_programs/city.kava:239:47	in the table
 global	back()	no site	-	in the table
 global	background()	no site	-	in the table
 global	circle()	no site	-	in the table
@@ -59,7 +58,7 @@ global	math_fround()	13 sites in 1 program	first kava/tests/wasm/math-edges.kava
 global	math_imul()	5 sites in 1 program	first wasm/tests/math-integers.kava:13:15	in the table
 global	math_max()	54 sites in 6 programs	first canvas/campfire_digest.kava:288:46	in the table
 global	math_min()	61 sites in 8 programs	first benchmark_kava_programs/city.kava:442:28	in the table
-global	math_round()	32 sites in 8 programs	first benchmark_kava_programs/city.kava:398:129	in the table
+global	math_round()	32 sites in 8 programs	first benchmark_kava_programs/city.kava:398:126	in the table
 global	math_sign()	no site	-	in the table
 global	math_sqrt()	31 sites in 9 programs	first benchmark_kava_programs/city.kava:393:20	in the table
 global	math_trunc()	5 sites in 5 programs	first benchmark_kava_programs/rocco.kava:279:32	in the table

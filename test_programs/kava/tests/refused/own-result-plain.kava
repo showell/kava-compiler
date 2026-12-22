@@ -1,7 +1,7 @@
 // refused: fact left out: `made`'s result is `own`, and the plain name `p` doesn't hold it, so nothing would free it: hold it, `own const p = ...` (line 7, column 13)
 type P = { tags: string[] };
 function made(n: number): own P {
-  return { tags: [String(n)] };
+  return { tags: [`${n}`] };
 }
 function main(): void {
   const p = made(1);

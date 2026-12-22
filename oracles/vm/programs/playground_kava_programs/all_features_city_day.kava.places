@@ -15,15 +15,15 @@ declaration 0 32:12
 declaration 4 34:18
 declaration 7 36:20
 4  IterStart 34:18
-12  Call 36:32
+12  TemplatePart 36:27
 13  IterStart 36:20
-19  LoadBoxed 36:48
-21  Binary 36:52
-23  MethodLookup 36:74
-25  CallMethod 36:74
-26  Binary 36:57
-28  Binary 36:79
-29  StoreBoxed 36:41
+19  LoadBoxed 36:45
+21  Binary 36:49
+23  MethodLookup 36:71
+25  CallMethod 36:71
+26  Binary 36:54
+28  Binary 36:76
+29  StoreBoxed 36:38
 code 3: form Ordinary
 0  LoadBoxed 39:18
 code 4: form Ordinary

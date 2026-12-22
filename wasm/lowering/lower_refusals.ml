@@ -237,15 +237,10 @@ and plain_expression facts own ~at (e : expression) =
       arguments_checked facts own ~at:(Some position) arguments;
       List.iter (fun side -> operand_wanted facts side ~wanted:Text ~what:"`index_of_from` of a value that is not a string" (Some position)) [ s; sought ];
       numeric_operand facts from ~what:"`index_of_from` from a place that is not a number or an integer" (Some position)
-  | Call { position; _ } when Option.is_some (Global_conversions.called e) -> (
-      match Global_conversions.called e with
-      | Some (Number_of s) ->
-          expression facts own ~at:(Some position) s;
-          if Node_kinds.natural facts s <> Some Value_kind.Text then refuse "`Number` of anything but a string" (Some position)
-      | Some (String_of n) ->
-          expression facts own ~at:(Some position) n;
-          numeric_operand facts n ~what:"`String` of a value that is not a number or an integer" (Some position)
-      | None -> invalid_arg "Lower_refusals: a conversion recognised, then not")
+  | Call { position; _ } when Option.is_some (Global_conversions.number_argument e) ->
+      let s = Option.get (Global_conversions.number_argument e) in
+      expression facts own ~at:(Some position) s;
+      if Node_kinds.natural facts s <> Some Value_kind.Text then refuse "`Number` of anything but a string" (Some position)
   | Member { receiver = Name ("process", (Global _ | Undeclared), _); key = "argv"; position; _ } ->
       if Program_facts.is_exported facts then refuse "process.argv in a module with exports (a page passes no arguments)" (Some position)
   | Call { callee = Member { receiver; key; position = member_at; _ }; arguments; position; _ }

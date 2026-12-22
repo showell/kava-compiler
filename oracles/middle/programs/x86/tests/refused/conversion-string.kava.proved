@@ -2,8 +2,7 @@ kava-proved 1
 traps	0
 declared-fields	0
 bindings	0
-expressions	1
-expression	0	5	18	Call	string
+expressions	0
 signatures	2
 signature	0	3	11	""	Unknown	[("this", Unknown), ("x", Unknown)]
 signature	1	3	42	"to_string"	Unknown	[("this", Unknown)]

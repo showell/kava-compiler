@@ -13,7 +13,7 @@ for (let i = -3; i < 4; ++i) {
 }
 console.log(`${halves}`);
 console.log(`${[0.5, 1e21]} ${{ x: 1.25, y: -1e-9 }}`);
-console.log("" + 0.25 + " " + 1e25 + " " + -0 + " " + String(1 / 3));
+console.log("" + 0.25 + " " + 1e25 + " " + -0 + " " + `${1 / 3}`);
 console.log(`${1 / 1048576} and ${1180591620717411303424} and ${12345678.9}`);
 let sum = 0;
 for (let i = 0; i < 10; ++i) {

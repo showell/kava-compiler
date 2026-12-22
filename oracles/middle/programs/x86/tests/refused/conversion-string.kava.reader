@@ -3,7 +3,7 @@ file	"conversion-string.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	9
+uses	8
 uses	0	{name="P", index=1, line=3, column=7, role=Bound, code=Ordinary}
 uses	1	{name="x", index=5, line=3, column=23, role=Bound, code=Ordinary}
 uses	2	{name="x", index=10, line=3, column=33, role=FieldWritten, code=Ordinary}
@@ -11,8 +11,7 @@ uses	3	{name="x", index=12, line=3, column=37, role=Read, code=Ordinary}
 uses	4	{name="x", index=23, line=3, column=73, role=Field, code=Ordinary}
 uses	5	{name="print_line", index=28, line=4, column=1, role=Read, code=Ordinary}
 uses	6	{name="print_line", index=33, line=5, column=1, role=Read, code=Ordinary}
-uses	7	{name="String", index=35, line=5, column=12, role=Read, code=Ordinary}
-uses	8	{name="P", index=38, line=5, column=23, role=Read, code=Ordinary}
+uses	7	{name="P", index=37, line=5, column=19, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0

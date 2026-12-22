@@ -37,7 +37,7 @@ for (let day = 0; day < 40; ++day) {
     letters.add(key[1]);
   }
   for (let i = 0; i < 500; ++i) if (seen.get(today[i * 7].label) !== i) ++wrong;
-  if (letters.size < 1 || !letters.has(String(day)[0])) ++wrong;
+  if (letters.size < 1 || !letters.has(`${day}`[0])) ++wrong;
   // The long-lived records replaced in turn: the old one dies, the new one
   // must read as new.
   for (let i = 0; i < 30; ++i) {

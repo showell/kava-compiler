@@ -10,7 +10,7 @@ binding	2	3	31	string
 binding	3	3	42	Items(number)
 binding	4	3	56	Items(string)
 binding	5	3	73	Record([("a", number)])
-expressions	33
+expressions	32
 expression	0	4	22	Binary	string
 expression	1	4	26	Binary	string
 expression	2	4	34	Binary	string
@@ -23,27 +23,26 @@ expression	8	7	30	Call	number
 expression	9	7	34	Binary	number
 expression	10	7	41	Unary	number
 expression	11	7	47	Unary	number
-expression	12	8	23	Call	string
-expression	13	8	36	Call	number
-expression	14	9	27	Call	number
-expression	15	9	30	Binary	number
-expression	16	10	27	Call	boolean
-expression	17	10	46	Call	i32
-expression	18	11	19	Index	number
-expression	19	12	24	Call	string
-expression	20	12	44	Call	Items(string)
-expression	21	12	53	Member	i64
-expression	22	12	66	Call	Items(string)
-expression	23	12	80	Binary	boolean
-expression	24	12	93	Binary	boolean
-expression	25	12	111	Call	string
-expression	26	13	22	Call	Items(number)
-expression	27	13	28	Member	i64
-expression	28	13	41	Call	Items(number)
-expression	29	13	54	Binary	number
-expression	30	13	63	Call	string
-expression	31	15	16	ArrayLit	Items(number)
-expression	32	15	28	ArrayLit	Items(string)
+expression	12	8	28	Call	number
+expression	13	9	27	Call	number
+expression	14	9	30	Binary	number
+expression	15	10	27	Call	boolean
+expression	16	10	46	Call	i32
+expression	17	11	19	Index	number
+expression	18	12	24	Call	string
+expression	19	12	44	Call	Items(string)
+expression	20	12	53	Member	i64
+expression	21	12	66	Call	Items(string)
+expression	22	12	80	Binary	boolean
+expression	23	12	93	Binary	boolean
+expression	24	12	111	Call	string
+expression	25	13	22	Call	Items(number)
+expression	26	13	28	Member	i64
+expression	27	13	41	Call	Items(number)
+expression	28	13	54	Binary	number
+expression	29	13	63	Call	string
+expression	30	15	16	ArrayLit	Items(number)
+expression	31	15	28	ArrayLit	Items(string)
 signatures	4
 signature	0	3	1	"f"	Unknown	[("a", Proved(number)), ("b", Proved(i64)), ("s", Proved(string)), ("xs", Proved(Items(number))), ("words", Proved(Items(string))), ("r", Proved(Record([("a", number)])))]
 signature	1	12	67	""	Proved(number)	[("p", Proved(string)), ("q", Proved(string))]

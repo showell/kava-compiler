@@ -150,7 +150,6 @@ let rows =
     row a "at" one None;
     row a "flat_map" None (Some [ Passed ]);
     row a "take" None (Some [ Index ]);
-    row g "String" None (Some [ Convertible ]);
     row g "Number" None (Some [ Convertible ]);
     row ~answer:Number g "parse_int" None (Some [ Text; Index ]);
     row ~answer:Number g "parse_float" None (Some [ Text ]);

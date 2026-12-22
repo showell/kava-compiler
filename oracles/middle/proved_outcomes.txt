@@ -1368,7 +1368,7 @@ oracles/middle/programs/x86/tests/bitwise-integers.kava	refused alike
 oracles/middle/programs/x86/tests/bitwise-try.kava	refused alike
 oracles/middle/programs/x86/tests/bitwise-value-words.kava	reads
 oracles/middle/programs/x86/tests/bitwise-values.kava	reads
-oracles/middle/programs/x86/tests/builtins.kava	reads
+oracles/middle/programs/x86/tests/builtins.kava	refused alike
 oracles/middle/programs/x86/tests/carried-registers.kava	reads
 oracles/middle/programs/x86/tests/class-fields.kava	reads
 oracles/middle/programs/x86/tests/class-methods.kava	reads
@@ -1462,7 +1462,7 @@ oracles/middle/programs/x86/tests/object-literals.kava	reads
 oracles/middle/programs/x86/tests/object-table.kava	reads
 oracles/middle/programs/x86/tests/odd-places.kava	reads
 oracles/middle/programs/x86/tests/one-byte-concat.kava	refused alike
-oracles/middle/programs/x86/tests/one-byte-strings.kava	reads
+oracles/middle/programs/x86/tests/one-byte-strings.kava	refused alike
 oracles/middle/programs/x86/tests/operators.kava	reads
 oracles/middle/programs/x86/tests/parameters.kava	reads
 oracles/middle/programs/x86/tests/places-made-numbers.kava	reads
@@ -1485,8 +1485,8 @@ oracles/middle/programs/x86/tests/refused/bitwise-value-boolean.kava	reads
 oracles/middle/programs/x86/tests/refused/bitwise-value-string.kava	reads
 oracles/middle/programs/x86/tests/refused/bitwise-value-undefined.kava	reads
 oracles/middle/programs/x86/tests/refused/call-not-function.kava	reads
-oracles/middle/programs/x86/tests/refused/char-code-past-2-63.kava	reads
-oracles/middle/programs/x86/tests/refused/char-codes-past-2-63.kava	reads
+oracles/middle/programs/x86/tests/refused/char-code-past-2-63.kava	refused alike
+oracles/middle/programs/x86/tests/refused/char-codes-past-2-63.kava	refused alike
 oracles/middle/programs/x86/tests/refused/class-instance-listed.kava	reads
 oracles/middle/programs/x86/tests/refused/conversion-join.kava	reads
 oracles/middle/programs/x86/tests/refused/conversion-not-function.kava	reads

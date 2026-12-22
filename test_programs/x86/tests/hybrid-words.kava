@@ -21,7 +21,7 @@ function digitSum(n: i64): i64 {
 }
 function shout(word, count) {
   let text = "";
-  text = repeated(String(word), to_i64(Number(count)));
+  text = repeated(`${word}`, to_i64(Number(count)));
   text = text + (count > 2 ? "!" : ".");
   const total = digitSum(to_i64(Number(count)) * 1234);
   let name = "anonymous";

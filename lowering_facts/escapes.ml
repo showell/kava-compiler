@@ -1,6 +1,6 @@
 open Ast
 
-type form = Array_literal | Object_literal | Text_joined | Text_appended | Templated | Sliced | Joined | Grown | Stringified | Remade | Split | Array_sliced | Collection | Boxed | Collection_grown
+type form = Array_literal | Object_literal | Text_joined | Text_appended | Templated | Sliced | Joined | Grown | Remade | Split | Array_sliced | Collection | Boxed | Collection_grown
 
 type reason =
   | Returned
@@ -29,7 +29,6 @@ let form_text = function
   | Sliced -> "slice"
   | Joined -> "join"
   | Grown -> "push growth"
-  | Stringified -> "String(n)"
   | Remade -> "string method"
   | Split -> "split"
   | Array_sliced -> "array slice"
@@ -76,7 +75,7 @@ end)
 
 let form_number = function
   | Array_literal -> 0 | Object_literal -> 1 | Text_joined -> 2 | Text_appended -> 3
-  | Templated -> 4 | Sliced -> 5 | Joined -> 6 | Grown -> 7 | Stringified -> 8 | Remade -> 9 | Split -> 10 | Array_sliced -> 11 | Collection -> 12 | Boxed -> 13 | Collection_grown -> 14
+  | Templated -> 4 | Sliced -> 5 | Joined -> 6 | Grown -> 7 | Remade -> 9 | Split -> 10 | Array_sliced -> 11 | Collection -> 12 | Boxed -> 13 | Collection_grown -> 14
 
 type made = {
   made_form : form;
@@ -497,16 +496,11 @@ and plain_value st u (e : expression) : int option =
       ignore (value st u receiver);
       elements_walked arguments ~each:(fun _ a -> ignore (value st u a));
       Some (site st u (if key = "split" then Split else Remade) ~position:(Some position) e ~keys:[])
-  | Call { position; _ } when Option.is_some (Global_conversions.called e) -> (
-      match Global_conversions.called e with
-      | Some (String_of a) ->
-          ignore (value st u a);
-          Some (site st u Stringified ~position:(Some position) e ~keys:[])
-      | Some (Number_of a) ->
-          ignore (value st u a);
-          direct st a Use_argument ~is_known:false ~is_top_target:false;
-          None
-      | None -> invalid_arg "Escapes: a conversion recognised, then not")
+  | Call _ when Option.is_some (Global_conversions.number_argument e) ->
+      let a = Option.get (Global_conversions.number_argument e) in
+      ignore (value st u a);
+      direct st a Use_argument ~is_known:false ~is_top_target:false;
+      None
   | Call { callee = Name (name, (Global _ | Undeclared), _); arguments; _ }
     when (match name with "to_number" | "to_i32" | "to_i64" | "wrap_i32" | "div_trunc" | "div_floor" | "index_of_from" -> true | _ -> Builtin_table.is_math_function name) && not (is_heap_value facts e) ->
       elements_walked arguments ~each:(fun _ a -> ignore (value st u a); direct st a Use_argument ~is_known:false ~is_top_target:false);
@@ -984,7 +978,6 @@ let site_number t (e : expression) =
   | Template (_, _ :: _, p :: _) -> at Templated p
   | Template (_, _, _) -> Physical.find_opt t.at_object e
   | Binary { position; _ } -> at Text_joined position
-  | Call { position; _ } when (match Global_conversions.called e with Some (String_of _) -> true | _ -> false) -> at Stringified position
   | Call { callee = Member { key; _ }; position; _ }
     when (match Receiver_writes.of_method key with Some { grows = Always; _ } -> true | _ -> false) -> (
       match at Grown position with Some n -> Some n | None -> at Collection_grown position)

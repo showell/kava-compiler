@@ -6,11 +6,10 @@ binding	0	2	16	i64
 binding	1	6	17	Items(i64)
 binding	2	7	9	Items(string)
 binding	3	7	40	i64
-expressions	4
-expression	0	3	16	Call	string
-expression	1	7	25	ArrayLit	Items(string)
-expression	2	7	57	Call	i64
-expression	3	7	63	Call	string
+expressions	3
+expression	0	7	25	ArrayLit	Items(string)
+expression	1	7	57	Call	i64
+expression	2	7	63	Call	string
 signatures	2
 signature	0	2	1	"label"	Proved(string)	[("x", Proved(i64))]
 signature	1	6	1	"labels"	Proved(Items(string))	[("xs", Proved(Items(i64)))]

@@ -15,6 +15,6 @@ function fixed(): string {
   // same: classes.kava writes them).
   const r: { a: i64 } = { a: 0 };
   r.a = 5;
-  return xs.join(",") + " " + ys.join(",") + " " + String(r.a);
+  return xs.join(",") + " " + ys.join(",") + " " + `${r.a}`;
 }
 print_line(fixed());

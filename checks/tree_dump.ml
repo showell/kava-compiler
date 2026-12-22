@@ -217,7 +217,6 @@ and text facts (t : text) : doc =
   | Counted ({ shares; kept = k }, inner) -> Node ("counted " ^ (if shares then "shares " else "no-share ") ^ kept k, [ text facts inner ])
   | Joined_text (a, b) -> Node ("joined", [ piece facts a; piece facts b ])
   | Template (head, rest) -> Node ("template " ^ Printf.sprintf "%S" head, List.concat_map (fun (p, s) -> [ piece facts p; Leaf (Printf.sprintf "%S" s) ]) rest)
-  | Text_of m -> Node ("text-of", [ made facts m ])
   | Text_slice { text = s; from; upto } -> Node ("slice", [ text facts s; slice_end facts from; slice_end facts upto ])
   | Joined_items { array = a; separator } -> Node ("join", [ array facts a; text facts separator ])
   | Type_text d -> Node ("typeof", [ dynamic facts d ])

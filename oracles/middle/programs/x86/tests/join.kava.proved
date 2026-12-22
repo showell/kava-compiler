@@ -4,7 +4,7 @@ declared-fields	0
 bindings	2
 binding	0	16	10	number
 binding	1	25	10	number
-expressions	13
+expressions	12
 expression	0	6	15	ArrayLit	Items(string)
 expression	1	6	28	Call	string
 expression	2	6	99	ArrayLit	Items(string)
@@ -12,10 +12,9 @@ expression	3	6	108	Call	string
 expression	4	8	40	Unary	number
 expression	5	16	19	Binary	boolean
 expression	6	16	28	Step	number
-expression	7	17	20	Call	string
-expression	8	17	29	Binary	number
-expression	9	22	93	Binary	boolean
-expression	10	25	19	Binary	boolean
-expression	11	25	29	Step	number
-expression	12	26	15	Binary	number
+expression	7	17	25	Binary	number
+expression	8	22	93	Binary	boolean
+expression	9	25	19	Binary	boolean
+expression	10	25	29	Step	number
+expression	11	26	15	Binary	number
 signatures	0

@@ -3,7 +3,7 @@ file	"cycles.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	34
+uses	32
 uses	0	{name="print_line", index=0, line=3, column=1, role=Read, code=Ordinary}
 uses	1	{name="b", index=6, line=6, column=7, role=Bound, code=Ordinary}
 uses	2	{name="b", index=12, line=7, column=1, role=Read, code=Ordinary}
@@ -13,35 +13,33 @@ uses	5	{name="print_line", index=19, line=8, column=1, role=Read, code=Ordinary}
 uses	6	{name="b", index=22, line=8, column=15, role=Read, code=Ordinary}
 uses	7	{name="join", index=24, line=8, column=17, role=Field, code=Ordinary}
 uses	8	{name="print_line", index=31, line=9, column=1, role=Read, code=Ordinary}
-uses	9	{name="String", index=33, line=9, column=12, role=Read, code=Ordinary}
-uses	10	{name="b", index=35, line=9, column=19, role=Read, code=Ordinary}
-uses	11	{name="print_line", index=39, line=10, column=1, role=Read, code=Ordinary}
-uses	12	{name="b", index=42, line=10, column=15, role=Read, code=Ordinary}
-uses	13	{name="b", index=44, line=10, column=20, role=Read, code=Ordinary}
-uses	14	{name="outer", index=51, line=11, column=7, role=Bound, code=Ordinary}
-uses	15	{name="outer", index=61, line=12, column=1, role=Read, code=Ordinary}
-uses	16	{name="push", index=66, line=12, column=10, role=Field, code=Ordinary}
-uses	17	{name="outer", index=68, line=12, column=15, role=Read, code=Ordinary}
-uses	18	{name="print_line", index=71, line=13, column=1, role=Read, code=Ordinary}
-uses	19	{name="outer", index=74, line=13, column=15, role=Read, code=Ordinary}
-uses	20	{name="join", index=76, line=13, column=21, role=Field, code=Ordinary}
-uses	21	{name="String", index=81, line=13, column=34, role=Read, code=Ordinary}
-uses	22	{name="outer", index=83, line=13, column=41, role=Read, code=Ordinary}
-uses	23	{name="twice", index=89, line=15, column=7, role=Bound, code=Ordinary}
-uses	24	{name="print_line", index=97, line=16, column=1, role=Read, code=Ordinary}
-uses	25	{name="twice", index=101, line=16, column=16, role=Read, code=Ordinary}
-uses	26	{name="twice", index=103, line=16, column=23, role=Read, code=Ordinary}
-uses	27	{name="join", index=106, line=16, column=30, role=Field, code=Ordinary}
-uses	28	{name="twice", index=113, line=16, column=45, role=Read, code=Ordinary}
-uses	29	{name="twice", index=116, line=16, column=53, role=Read, code=Ordinary}
-uses	30	{name="join", index=119, line=16, column=60, role=Field, code=Ordinary}
-uses	31	{name="print_line", index=126, line=17, column=1, role=Read, code=Ordinary}
-uses	32	{name="join", index=145, line=17, column=34, role=Field, code=Ordinary}
-uses	33	{name="print_line", index=152, line=19, column=1, role=Read, code=Ordinary}
+uses	9	{name="b", index=34, line=9, column=15, role=Read, code=Ordinary}
+uses	10	{name="print_line", index=38, line=10, column=1, role=Read, code=Ordinary}
+uses	11	{name="b", index=41, line=10, column=15, role=Read, code=Ordinary}
+uses	12	{name="b", index=43, line=10, column=20, role=Read, code=Ordinary}
+uses	13	{name="outer", index=50, line=11, column=7, role=Bound, code=Ordinary}
+uses	14	{name="outer", index=60, line=12, column=1, role=Read, code=Ordinary}
+uses	15	{name="push", index=65, line=12, column=10, role=Field, code=Ordinary}
+uses	16	{name="outer", index=67, line=12, column=15, role=Read, code=Ordinary}
+uses	17	{name="print_line", index=70, line=13, column=1, role=Read, code=Ordinary}
+uses	18	{name="outer", index=73, line=13, column=15, role=Read, code=Ordinary}
+uses	19	{name="join", index=75, line=13, column=21, role=Field, code=Ordinary}
+uses	20	{name="outer", index=80, line=13, column=34, role=Read, code=Ordinary}
+uses	21	{name="twice", index=85, line=15, column=7, role=Bound, code=Ordinary}
+uses	22	{name="print_line", index=93, line=16, column=1, role=Read, code=Ordinary}
+uses	23	{name="twice", index=97, line=16, column=16, role=Read, code=Ordinary}
+uses	24	{name="twice", index=99, line=16, column=23, role=Read, code=Ordinary}
+uses	25	{name="join", index=102, line=16, column=30, role=Field, code=Ordinary}
+uses	26	{name="twice", index=109, line=16, column=45, role=Read, code=Ordinary}
+uses	27	{name="twice", index=112, line=16, column=53, role=Read, code=Ordinary}
+uses	28	{name="join", index=115, line=16, column=60, role=Field, code=Ordinary}
+uses	29	{name="print_line", index=122, line=17, column=1, role=Read, code=Ordinary}
+uses	30	{name="join", index=141, line=17, column=34, role=Field, code=Ordinary}
+uses	31	{name="print_line", index=148, line=19, column=1, role=Read, code=Ordinary}
 constants	3
 constants	0	6
-constants	1	51
-constants	2	89
+constants	1	50
+constants	2	85
 ghost_names	0
 ghost_fields	0
 loops	0
@@ -50,11 +48,11 @@ loop_bodies	0
 sites	7
 sites	0	{index=14, kind=Called("push")}
 sites	1	{index=24, kind=Called("join")}
-sites	2	{index=66, kind=Called("push")}
-sites	3	{index=76, kind=Called("join")}
-sites	4	{index=106, kind=Called("join")}
-sites	5	{index=119, kind=Called("join")}
-sites	6	{index=145, kind=Called("join")}
+sites	2	{index=65, kind=Called("push")}
+sites	3	{index=75, kind=Called("join")}
+sites	4	{index=102, kind=Called("join")}
+sites	5	{index=115, kind=Called("join")}
+sites	6	{index=141, kind=Called("join")}
 cost_claims	0
 loop_claims	0
 sizes	0

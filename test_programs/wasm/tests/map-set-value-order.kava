@@ -2,7 +2,7 @@
 // value that reads the Map sees it before the key is in it, and a value
 // that grows the Map never writes into the entries block the growth left.
 function fill(m: Map<string, i64>): i64 {
-  for (let i: i64 = 0; i < 40; ++i) m.set("f" + String(i), i);
+  for (let i: i64 = 0; i < 40; ++i) m.set("f" + `${i}`, i);
   return 99;
 }
 function main(): void {

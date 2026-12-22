@@ -212,24 +212,24 @@ let () =
 let () =
   let set_of item added = "const s: Set<" ^ item ^ "> = new Set();\ns.add(" ^ added ^ ");\nprint_line(`${s.has(" ^ added ^ ")}`);\n" in
   same "a number literal in a Set<string> is refused: convert it" (outcome (set_of "string" "3.5"))
-    "kava: type: `3.5` is number, and the Set<string>'s item is string: a Map's key or a Set's item can't be a number: convert it: `String(3.5)` (line 2, column 6)";
-  same "near miss: the fix, converted, is read" (outcome (set_of "string" "String(3.5)")) "ok";
+    "kava: type: `3.5` is number, and the Set<string>'s item is string: a Map's key or a Set's item can't be a number: write its text as a template: `${3.5}` (line 2, column 6)";
+  same "near miss: the fix, converted, is read" (outcome (set_of "string" "`${3.5}`")) "ok";
   same "a boolean in a Set<string> is refused: convert it" (outcome (set_of "string" "true"))
-    "kava: type: `true` is boolean, and the Set<string>'s item is string: a Map's key or a Set's item can't be a boolean: convert it: `String(true)` (line 2, column 6)";
+    "kava: type: `true` is boolean, and the Set<string>'s item is string: a Map's key or a Set's item can't be a boolean: write its text as a template: `${true}` (line 2, column 6)";
   same "a number local in a Set<string> is refused: convert it"
     (outcome "const x: number = 3.5;\nconst s: Set<string> = new Set();\ns.add(x);\nprint_line(`${s.size}`);\n")
-    "kava: type: `x` is number, and the Set<string>'s item is string: a Map's key or a Set's item can't be a number: convert it: `String(x)` (line 3, column 7)";
+    "kava: type: `x` is number, and the Set<string>'s item is string: a Map's key or a Set's item can't be a number: write its text as a template: `${x}` (line 3, column 7)";
   same "a fraction in a Set<i64> is refused: name the rounding" (outcome (set_of "i64" "3.5"))
     "kava: type: `3.5` is number, and the Set<i64>'s item is i64: a number may hold a fraction or NaN, so name the rounding: `to_i64(math_floor(3.5))` (line 2, column 6)";
   same "near miss: the fix, rounded, is read" (outcome (set_of "i64" "to_i64(math_floor(3.5))")) "ok";
   let set_made source = "const s: Set<string> = new Set([" ^ source ^ "]);\nprint_line(`${s.size}`);\n" in
   same "a number in a Set<string>'s source is refused as the Set's item: convert it" (outcome (set_made "1, 2"))
-    "kava: type: `1` is a number, and the Set<string>'s item is string: a Map's key or a Set's item can't be a number: convert it: `String(1)` (line 1, column 7)";
-  same "near miss: the source's items converted are read" (outcome (set_made "String(1)")) "ok";
+    "kava: type: `1` is a number, and the Set<string>'s item is string: a Map's key or a Set's item can't be a number: write its text as a template: `${1}` (line 1, column 7)";
+  same "near miss: the source's items converted are read" (outcome (set_made "`${1}`")) "ok";
   let map_keyed key = "const m: Map<string, i64> = new Map();\nm.set(" ^ key ^ ", 2);\nprint_line(`${m.has(" ^ key ^ ")}`);\n" in
   same "a number as a Map<string, i64>'s key is refused: convert it" (outcome (map_keyed "1"))
-    "kava: type: `1` is a number, and the Map<string, i64>'s key is string: a Map's key or a Set's item can't be a number: convert it: `String(1)` (line 2, column 6)";
-  same "near miss: the fix, converted, is read" (outcome (map_keyed "String(1)")) "ok";
+    "kava: type: `1` is a number, and the Map<string, i64>'s key is string: a Map's key or a Set's item can't be a number: write its text as a template: `${1}` (line 2, column 6)";
+  same "near miss: the fix, converted, is read" (outcome (map_keyed "`${1}`")) "ok";
   same "near miss: an array's item may be retyped as a number"
     (outcome "const xs: string[] = [];\nxs.push(1);\nprint_line(`${xs.length}`);\n")
     "kava: type: `1` is a number, and the string[]'s item is string: type the string[]'s item as `number` (line 2, column 8)"
@@ -239,8 +239,8 @@ let () =
   same "a Map<string, i64> made from its pairs is read" (outcome (map_made "Map<string, i64>" "[\"a\", 1], [\"b\", 2]")) "ok";
   same "a Map<string, i64> made from no pairs is read" (outcome (map_made "Map<string, i64>" "")) "ok";
   same "a number as a Map<string, i64>'s source key is refused: convert it" (outcome (map_made "Map<string, i64>" "[1, 2]"))
-    "kava: type: `1` is a number, and the Map<string, i64>'s key is string: a Map's key or a Set's item can't be a number: convert it: `String(1)` (line 1, column 7)";
-  same "near miss: the source's key converted is read" (outcome (map_made "Map<string, i64>" "[String(1), 2]")) "ok";
+    "kava: type: `1` is a number, and the Map<string, i64>'s key is string: a Map's key or a Set's item can't be a number: write its text as a template: `${1}` (line 1, column 7)";
+  same "near miss: the source's key converted is read" (outcome (map_made "Map<string, i64>" "[`${1}`, 2]")) "ok";
   same "a fraction as a Map<i64, string>'s source key is refused: name the rounding" (outcome (map_made "Map<i64, string>" "[1.5, \"a\"]"))
     "kava: type: `1.5` is number, and the Map<i64, string>'s key is i64: a number may hold a fraction or NaN, so name the rounding: `to_i64(math_floor(1.5))` (line 1, column 7)";
   same "near miss: the source's key rounded is read" (outcome (map_made "Map<i64, string>" "[to_i64(math_floor(1.5)), \"a\"]")) "ok";
@@ -270,7 +270,7 @@ let () =
     (outcome "const m: Map<string, string> = new Map();\nm.set(\"a\", \"b\");\nprint_line(`${m.size}`);\n") "ok";
   same "a typed parameter's Map source holds its keys too"
     (outcome "function f(m: Map<string, i64>): i64 {\n  return m.size;\n}\nprint_line(`${f(new Map([[1, 2]]))}`);\n")
-    "kava: type: `1` is a number, and the Map<string, i64>'s key is string: a Map's key or a Set's item can't be a number: convert it: `String(1)` (line 4, column 16)";
+    "kava: type: `1` is a number, and the Map<string, i64>'s key is string: a Map's key or a Set's item can't be a number: write its text as a template: `${1}` (line 4, column 16)";
   same "near miss: an untyped Map's source is untouched" (outcome "const m = new Map([[1, 2]]);\nprint_line(`${m.size}`);\n") "ok";
   let suggested_declaration refusal =
     let marker = "where it is declared: `" in
@@ -327,7 +327,7 @@ let () =
     (outcome (set_from "const m: Map<i64, i64> = new Map();\n" "m.values()")) (named_refusal "m.values()" "32");
   same "near miss: the items written in place are read" (outcome "const s: Set<string> = new Set([\"a\"]);\nprint_line(`${s.size}`);\n") "ok";
   same "near miss: the Set made empty, each item added, is read"
-    (outcome "const xs: i64[] = [1];\nconst s: Set<string> = new Set();\nfor (const x of xs) {\n  s.add(String(x));\n}\nprint_line(`${s.size}`);\n") "ok";
+    (outcome "const xs: i64[] = [1];\nconst s: Set<string> = new Set();\nfor (const x of xs) {\n  s.add(`${x}`);\n}\nprint_line(`${s.size}`);\n") "ok";
   same "near miss: an untyped Set's source is untouched" (outcome "const m = new Map();\nconst s = new Set(m.keys());\nprint_line(`${s.size}`);\n") "ok"
 
 let () =
@@ -406,15 +406,15 @@ let () =
   same "a local a template literal starts infers string" (outcome (typed "  let t = `a${n}`;\n  t = 1;\n"))
     "kava: type: `1` is an integer literal, and `t` is string, the type its declaration at line 2 gave it: write the value to a local of its own (line 3, column 3)";
   same "a string literal compared with a number is refused" (outcome (typed "  print_line(`${\"1\" === 1}`);\n"))
-    "kava: type: `\"1\" === 1` compares string and number: convert one (`String(1)`) (line 2, column 21)";
-  same "near miss: the fix, one side converted, compiles" (outcome (typed "  print_line(`${\"1\" === String(1)}`);\n")) "ok";
+    "kava: type: `\"1\" === 1` compares string and number: write one as text, a template: `${1}` (line 2, column 21)";
+  same "near miss: the fix, one side converted, compiles" (outcome (typed "  print_line(`${\"1\" === `${1}`}`);\n")) "ok";
   same "near miss: the number on the left is the one converted" (outcome (typed "  print_line(`${n !== \"1\"}`);\n"))
-    "kava: type: `n !== \"1\"` compares i64 and string: convert one (`String(n)`) (line 2, column 17)";
-  same "near miss: that fix compiles" (outcome (typed "  print_line(`${String(n) !== \"1\"}`);\n")) "ok";
+    "kava: type: `n !== \"1\"` compares i64 and string: write one as text, a template: `${n}` (line 2, column 17)";
+  same "near miss: that fix compiles" (outcome (typed "  print_line(`${`${n}` !== \"1\"}`);\n")) "ok";
   same "near miss: in arithmetic a string and a number name no conversion" (outcome (typed "  print_line(`${\"1\" * n}`);\n"))
     "kava: type: `\"1\" * n` multiplies string and i64, two types, and an operator takes two values of one type: give both values one type (line 2, column 21)";
   same "a template literal compared with a number is refused" (outcome (typed "  print_line(`${`${n}` !== 1}`);\n"))
-    "kava: type: `a template !== 1` compares string and number: convert one (`String(1)`) (line 2, column 24)";
+    "kava: type: `a template !== 1` compares string and number: write one as text, a template: `${1}` (line 2, column 24)";
   same "near miss: in untyped code, the comparison is JavaScript's" (outcome "print_line(`${\"1\" === 1}`);\n") "ok";
   same "a literal local written only by bitwise answers is an i32" (outcome "let flags = 0;\nflags |= 4;\nflags &= ~1;\nprint_line(`${flags}`);\n") "ok";
   same "near miss: a bitwise read alone gives no i32" (outcome "let y = 1;\ny = y * 2;\nprint_line(`${y | 0}`);\n")
@@ -438,18 +438,13 @@ let () =
     "kava: `x = 1` is an assignment inside an expression: write it as a statement of its own, then use what it sets (line 2, column 17)";
   same "near miss: converted, loose code adds it" (outcome "print_line(`${to_number(\"abc\".length) + 0.5}`);\n") "ok";
   same "a string literal ordered against a number is refused" (outcome (typed "  print_line(`${\"a\" < n}`);\n"))
-    "kava: type: `\"a\" < n` compares string and i64: convert one (`String(n)`) (line 2, column 21)";
-  same "near miss: the fix, the number converted, compiles" (outcome (typed "  print_line(`${\"a\" < String(n)}`);\n")) "ok";
+    "kava: type: `\"a\" < n` compares string and i64: write one as text, a template: `${n}` (line 2, column 21)";
+  same "near miss: the fix, the number converted, compiles" (outcome (typed "  print_line(`${\"a\" < `${n}`}`);\n")) "ok";
   same "a string literal subtracted is refused, naming no conversion" (outcome (typed "  print_line(`${\"a\" - 1}`);\n"))
     "kava: type: `\"a\" - 1` subtracts string and number, two types, and an operator takes two values of one type: give both values one type (line 2, column 21)";
   same "near miss: a string literal plus a number concatenates" (outcome (typed "  print_line(`${\"a\" + n}`);\n")) "ok";
-  same "String(n) compared with a number is refused" (outcome (typed "  print_line(`${String(n) === 1}`);\n"))
-    "kava: type: `String(n) === 1` compares string and number: convert one (`String(1)`) (line 2, column 17)";
-  same "near miss: String(n) compared with a string compiles" (outcome (typed "  print_line(`${String(n) === \"1\"}`);\n")) "ok";
-  same "a local String(n) starts infers string" (outcome (typed "  let t = String(n);\n  t = 1;\n"))
-    "kava: type: `1` is an integer literal, and `t` is string, the type its declaration at line 2 gave it: write the value to a local of its own (line 3, column 3)";
   same "typeof's answer compared with a number is refused" (outcome (typed "  print_line(`${typeof n === 1}`);\n"))
-    "kava: type: `typeof n === 1` compares string and number: convert one (`String(1)`) (line 2, column 17)";
+    "kava: type: `typeof n === 1` compares string and number: write one as text, a template: `${1}` (line 2, column 17)";
   same "near miss: typeof's answer compared with a string compiles" (outcome (typed "  print_line(`${typeof n === \"number\"}`);\n")) "ok";
   same "typeof's answer compared with a string it never answers is refused" (outcome (typed "  print_line(`${typeof n === \"numbr\"}`);\n"))
     "kava: type: `typeof n === \"numbr\"` is always false: `typeof` never answers \"numbr\"; its answers are \"bigint\", \"boolean\", \"function\", \"number\", \"object\", \"string\", \"undefined\" (line 2, column 17)";
@@ -460,7 +455,7 @@ let () =
     "kava: type: `typeof n === a template` is always false: `typeof` never answers \"symbol\"; its answers are \"bigint\", \"boolean\", \"function\", \"number\", \"object\", \"string\", \"undefined\" (line 2, column 17)";
   same "near miss: a string held in a local is not read" (outcome (typed "  const s = \"numbr\";\n  print_line(`${typeof n === s}`);\n")) "ok";
   same "near miss: in untyped code, typeof compares with any string as JavaScript's" (outcome "let n = 1;\nprint_line(`${typeof n === \"numbr\"} ${\"numbr\" !== typeof n}`);\n") "ok";
-  same "near miss: in untyped code, String(n) and typeof compare as JavaScript's" (outcome "let n = 1;\nprint_line(`${String(n) === 1} ${typeof n === 1}`);\n") "ok";
+  same "near miss: in untyped code, `${n}` and typeof compare as JavaScript's" (outcome "let n = 1;\nprint_line(`${`${n}` === 1} ${typeof n === 1}`);\n") "ok";
   same "a string literal passed to an i64 parameter is refused"
     (outcome "function h(a: i64): i64 {\n  return a;\n}\nprint_line(`${h(\"a\")}`);\n")
     "kava: type: `\"a\"` is string, and `h`'s parameter `a` is i64: type `h`'s parameter `a` as `string` (line 4, column 16)";

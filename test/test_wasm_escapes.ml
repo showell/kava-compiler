@@ -304,8 +304,8 @@ open Growth_shapes
 let () =
   pin "an array used only here is local" "function f(): number { const a: number[] = [1, 2]; return a[0]; }\nprint_line(`${f()}`);" ~owner:"f" Array_literal "local";
   pin "near miss: returned" "function f(): number[] { const a: number[] = [1, 2]; return a; }\nprint_line(`${f().length}`);" ~owner:"f" Array_literal "returned";
-  pin "String(n)'s text used only here is local" "function f(n: number): i64 { const t: string = String(n); return t.length; }\nprint_line(`${f(1)}`);" ~owner:"f" Stringified "local";
-  pin "near miss: String(n)'s text returned" "function f(n: number): string { const t: string = String(n); return t; }\nprint_line(`${f(1)}`);" ~owner:"f" Stringified "returned";
+  pin "a template's text used only here is local" "function f(n: number): i64 { const t: string = `${n}`; return t.length; }\nprint_line(`${f(1)}`);" ~owner:"f" Templated "local";
+  pin "near miss: a template's text returned" "function f(n: number): string { const t: string = `${n}`; return t; }\nprint_line(`${f(1)}`);" ~owner:"f" Templated "returned";
   pin "a string method's new text used only here is local" "function f(s: string): i64 { const t: string = s.trim(); return t.length; }\nprint_line(`${f(\" a \")}`);" ~owner:"f" Remade "local";
   pin "near miss: a string method's new text returned" "function f(s: string): string { const t: string = s.to_upper_case(); return t; }\nprint_line(`${f(\"a\")}`);" ~owner:"f" Remade "returned";
   pin "a split's array used only here is local" "function f(s: string): i64 { const t: string[] = s.split(\",\"); return t.length; }\nprint_line(`${f(\"a,b\")}`);" ~owner:"f" Split "local";
@@ -572,8 +572,6 @@ let () =
     "hold";
   pin "s/d: a conditional's arm returned" "function f(n: number): string { const s: string = \"a\" + n; const t: string = n > 0 ? s : \"z\"; return t; }\nprint_line(`${f(1)}`);" ~owner:"f" Text_joined "returned";
   same "s/a: `s || \"z\"` is refused before escapes runs" (outcome "function f(n: number): string { const s: string = \"a\" + n; return s || \"z\"; }\nprint_line(`${f(1)}`);") "`&&` or `||` of values that are not booleans";
-  same "s/b: String(s) of a string is refused before escapes runs" (outcome "function f(n: number): string { const s: string = \"a\" + n; const t: string = String(s); return t; }\nprint_line(`${f(1)}`);")
-    "`String` of a value that is not a number or an integer";
   same "s/c: `t ||= s` is refused before escapes runs" (outcome "function f(n: number): string { const s: string = \"a\" + n; let t: string = \"\"; t ||= s; return t; }\nprint_line(`${f(1)}`);") "this compound assignment";
   same "s/e: to_string is refused before escapes runs" (outcome "function f(n: number): string { const s: string = \"a\" + n; const t: string = s.to_string(); return t; }\nprint_line(`${f(1)}`);")
     "the string method `to_string` of 0 arguments (W5 lowers length, slice, char_code_at, index_of, includes and index_of_from; String_methods trim, to_upper_case, to_lower_case, repeat, pad_end, replace_all and split)";

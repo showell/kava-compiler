@@ -61,11 +61,11 @@ print_line(`${o} ${o.b} ${o["n"]} ${o.a}`);
 
 // Digits.
 let digits = "";
-for (let i = 0; i < 10; ++i) digits += String(i);
-print_line(`${digits} ${String(7) === "7"} ${`${3}` === "3"} ${String(-4)} ${String(10)}`);
+for (let i = 0; i < 10; ++i) digits += `${i}`;
+print_line(`${digits} ${`${7}` === "7"} ${`${3}` === "3"} ${-4} ${10}`);
 const counts = new Map();
 for (let i = 0; i < 300; ++i) {
-  const key = String(i % 10);
+  const key = `${i % 10}`;
   counts.set(key, (counts.get(key) ?? 0) + 1);
 }
 print_line(`${counts.get("3")} ${counts.get(all[57])} ${counts.size}`);

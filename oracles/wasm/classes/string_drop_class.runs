@@ -73,7 +73,7 @@ local_set_own 200 L1n2!
 declare_multi 120 n2!
 push_one 120 n2!
 cond_test 120 n2?
-string_of 160 2n2!
+templated 160 2n2!
 deep_arg 120 n2!
 deep_plus 120 n2!
 combine_for_update 1800 01ab!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
@@ -155,7 +155,7 @@ local_set_own 200 L1n2!
 declare_multi 120 n2!
 push_one 120 n2!
 cond_test 120 n2?
-string_of 160 2n2!
+templated 160 2n2!
 deep_arg 120 n2!
 deep_plus 120 n2!
 combine_for_update 1800 01ab!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
@@ -237,7 +237,7 @@ local_set_own 200 L1n2!
 declare_multi 120 n2!
 push_one 120 n2!
 cond_test 120 n2?
-string_of 160 2n2!
+templated 160 2n2!
 deep_arg 120 n2!
 deep_plus 120 n2!
 [exit 0]
@@ -316,7 +316,7 @@ local_set_own 200 L1n2!
 declare_multi 120 n2!
 push_one 120 n2!
 cond_test 120 n2?
-string_of 160 2n2!
+templated 160 2n2!
 deep_arg 120 n2!
 deep_plus 120 n2!
 [exit 0]
@@ -395,7 +395,7 @@ local_set_own 200 L1n2!
 declare_multi 120 n2!
 push_one 120 n2!
 cond_test 120 n2?
-string_of 160 2n2!
+templated 160 2n2!
 deep_arg 120 n2!
 deep_plus 120 n2!
 combine_for_update 1800 01ab!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
@@ -477,7 +477,7 @@ local_set_own 200 L1n2!
 declare_multi 120 n2!
 push_one 120 n2!
 cond_test 120 n2?
-string_of 160 2n2!
+templated 160 2n2!
 deep_arg 120 n2!
 deep_plus 120 n2!
 combine_for_update 1800 01ab!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!

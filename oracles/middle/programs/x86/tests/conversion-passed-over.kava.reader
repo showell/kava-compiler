@@ -3,29 +3,28 @@ file	"conversion-passed-over.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	12
+uses	11
 uses	0	{name="q", index=1, line=5, column=7, role=Bound, code=Ordinary}
 uses	1	{name="print_line", index=9, line=6, column=1, role=Read, code=Ordinary}
 uses	2	{name="q", index=14, line=6, column=20, role=Read, code=Ordinary}
 uses	3	{name="q", index=16, line=6, column=25, role=Read, code=Ordinary}
-uses	4	{name="String", index=18, line=6, column=30, role=Read, code=Ordinary}
-uses	5	{name="q", index=20, line=6, column=37, role=Read, code=Ordinary}
-uses	6	{name="r", index=26, line=7, column=7, role=Bound, code=Ordinary}
-uses	7	{name="print_line", index=38, line=8, column=1, role=Read, code=Ordinary}
-uses	8	{name="r", index=41, line=8, column=15, role=Read, code=Ordinary}
-uses	9	{name="r", index=46, line=8, column=27, role=Read, code=Ordinary}
-uses	10	{name="q", index=48, line=8, column=30, role=Read, code=Ordinary}
-uses	11	{name="join", index=51, line=8, column=33, role=Field, code=Ordinary}
+uses	4	{name="q", index=18, line=6, column=30, role=Read, code=Ordinary}
+uses	5	{name="r", index=23, line=7, column=7, role=Bound, code=Ordinary}
+uses	6	{name="print_line", index=35, line=8, column=1, role=Read, code=Ordinary}
+uses	7	{name="r", index=38, line=8, column=15, role=Read, code=Ordinary}
+uses	8	{name="r", index=43, line=8, column=27, role=Read, code=Ordinary}
+uses	9	{name="q", index=45, line=8, column=30, role=Read, code=Ordinary}
+uses	10	{name="join", index=48, line=8, column=33, role=Field, code=Ordinary}
 constants	2
 constants	0	1
-constants	1	26
+constants	1	23
 ghost_names	0
 ghost_fields	0
 loops	0
 bodies	0
 loop_bodies	0
 sites	1
-sites	0	{index=51, kind=Called("join")}
+sites	0	{index=48, kind=Called("join")}
 cost_claims	0
 loop_claims	0
 sizes	0

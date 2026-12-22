@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	76	46	type: `1 + n` is a built-in's index or count, an i32 or an i64, but it is a number, which may hold a fraction: convert it, `to_i64(...)`
+refused	builtins	72	11	builtins: `String` isn't in kava: its builtins are listed in LANGUAGE.md, section 2.19

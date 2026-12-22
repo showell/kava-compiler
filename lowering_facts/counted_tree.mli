@@ -133,7 +133,6 @@ and text_form =
   | Counted of counted * text
   | Joined_text of piece * piece
   | Template of string * (piece * string) list
-  | Text_of of made
   | Text_slice of { text : text; from : slice_end; upto : slice_end }
   | Joined_items of { array : array; separator : text }
   | Type_text of dynamic

@@ -236,7 +236,7 @@ function day(seed, talk) {
     const district = DISTRICTS[draw(random, DISTRICTS.length)];
     const job = JOBS[draw(random, JOBS.length)];
     // A resident with no job leaves the last field out.
-    const fields = [name, district, String(18 + draw(random, 70)), String(1 + draw(random, size * 300))];
+    const fields = [name, district, `${18 + draw(random, 70)}`, `${1 + draw(random, size * 300)}`];
     if (job !== "none") fields.push(job);
     censusText += `  ${fields.join(" ; ")}\n`;
   }
@@ -280,8 +280,8 @@ function day(seed, talk) {
     perks += perksOf(sectorOf(person.job));
   }
 
-  for (const [district, count] of byDistrict) add(checksum, [district, String(count.people), String(count.totalAge)]);
-  for (const [sector, count] of sectors.entries()) add(checksum, [sector, String(count)]);
+  for (const [district, count] of byDistrict) add(checksum, [district, `${count.people}`, `${count.totalAge}`]);
+  for (const [sector, count] of sectors.entries()) add(checksum, [sector, `${count}`]);
   sums.push(checksum.sum);
   if (talk) {
     console.log(`census: ${residents.length} residents in ${byDistrict.size} districts, checksum ${checksum.sum}`);
@@ -308,7 +308,7 @@ function day(seed, talk) {
     else ++missing;
   }
   const refused = ageRefusal(residents[oldest].age + 100);
-  add(checksum, [String(lookups), String(missing), refused]);
+  add(checksum, [`${lookups}`, `${missing}`, refused]);
   sums.push(checksum.sum);
   if (talk) console.log(`clerk: ${lookups} lookups, ${missing} missing, ${refused}, checksum ${checksum.sum}`);
 
@@ -326,7 +326,7 @@ function day(seed, talk) {
   // The keys are unique, so the same keys in the same places are the same order.
   let agrees = true;
   for (let k = 0; k < ordered.length; ++k) if (keys[ordered[k]] !== expected[k]) agrees = false;
-  for (let k = 0; k < ordered.length; k += 25) add(checksum, [String(residents[ordered[k]].id)]);
+  for (let k = 0; k < ordered.length; k += 25) add(checksum, [`${residents[ordered[k]].id}`]);
   const eldest = [];
   for (const d of DISTRICTS) {
     let name = "nobody";
@@ -391,11 +391,11 @@ function day(seed, talk) {
   let totalDistance = 0;
   for (const d of walks.distance.values()) totalDistance += d;
   const straight = Math.sqrt((WIDTH - 1) * (WIDTH - 1) * 2);
-  add(checksum, [String(walks.distance.size), String(totalDistance), String(walk.length), firstClosed]);
+  add(checksum, [`${walks.distance.size}`, `${totalDistance}`, `${walk.length}`, firstClosed]);
   sums.push(checksum.sum);
   if (talk) {
     console.log(`streets: ${WIDTH}x${WIDTH} corners, ${closed.size} closed (first ${firstClosed}), ${walks.distance.size} reachable`);
-    console.log(`  the far corner is ${walks.distance.has(far) ? String(walks.distance.get(far)) : "unreachable"} blocks away, ${Math.round(straight * 100)} hundredths as the crow flies, ${walk.length} corners on the way`);
+    console.log(`  the far corner is ${walks.distance.has(far) ? `${walks.distance.get(far)}` : "unreachable"} blocks away, ${Math.round(straight * 100)} hundredths as the crow flies, ${walk.length} corners on the way`);
     console.log(`  checksum ${checksum.sum}`);
   }
 
@@ -414,7 +414,7 @@ function day(seed, talk) {
   let lucky = 0;
   for (const resident of residents) if (isPrime[resident.house]) ++lucky;
   const largest = isPrime.lastIndexOf(true);
-  add(checksum, [String(primeCount), String(lucky), String(largest)]);
+  add(checksum, [`${primeCount}`, `${lucky}`, `${largest}`]);
   sums.push(checksum.sum);
   if (talk) console.log(`sieve: ${primeCount} primes up to ${LIMIT}, the largest ${largest}; ${lucky} residents live at a prime, checksum ${checksum.sum}`);
 
@@ -439,7 +439,7 @@ function day(seed, talk) {
   ranked.sort((a, b) => (a.count !== b.count ? b.count - a.count : a.word < b.word ? -1 : 1));
   let longest = "";
   for (const word of counts.keys()) if (word.length > longest.length) longest = word;
-  for (let k = 0; k < Math.min(10, ranked.length); ++k) add(checksum, [ranked[k].word, String(ranked[k].count)]);
+  for (let k = 0; k < Math.min(10, ranked.length); ++k) add(checksum, [ranked[k].word, `${ranked[k].count}`]);
   add(checksum, [longest]);
   sums.push(checksum.sum);
   if (talk) {
@@ -452,7 +452,7 @@ function day(seed, talk) {
 
   // ── The evening's count: the lights on at each hour, 19:00 to 22:00 ──
 
-  for (let hour = 19; hour <= 22; ++hour) add(checksum, [String(hour), String(litIn(residents, hour))]);
+  for (let hour = 19; hour <= 22; ++hour) add(checksum, [`${hour}`, `${litIn(residents, hour)}`]);
   sums.push(checksum.sum);
 
   return { sums, residents };
@@ -469,7 +469,7 @@ for (let round = 0; round < rounds; ++round) {
   const today = day(2026 + round, round === 0);
   for (let k = 0; k < today.sums.length; ++k) {
     const ledger = { sum: ledgers[k].sum };
-    add(ledger, [String(today.sums[k])]);
+    add(ledger, [`${today.sums[k]}`]);
     ledgers[k] = ledger;
   }
   lastCity = today;
@@ -482,7 +482,7 @@ for (let round = 0; round < rounds; ++round) {
 console.log(`${rounds} days in the city; the last waits for evening`);
 for (let hour = 19; hour <= 22; ++hour) console.log(`${hour}:00, lights on in ${litIn(lastCity.residents, hour)} homes`);
 const combined = { sum: 7 };
-for (const ledger of ledgers) add(combined, [String(ledger.sum)]);
+for (const ledger of ledgers) add(combined, [`${ledger.sum}`]);
 const stageSums = [];
 for (let k = 0; k < STAGES.length; ++k) stageSums.push(`${STAGES[k]} ${ledgers[k].sum}`);
 console.log(`ledgers: ${stageSums.join(", ")}`);

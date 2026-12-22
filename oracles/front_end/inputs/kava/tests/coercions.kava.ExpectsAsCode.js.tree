@@ -179,391 +179,384 @@ n	59	1	Template
 a	60	1	
 a	60	1	 
 a	60	1	
+n	60	2	Name
+a	61	1	a
+a	61	2	Local	0	0
+a	61	3	8	17
 n	60	2	Call
-n	61	1	Name
-a	62	1	String
-a	62	2	Global	3
-a	62	3	8	17
-n	61	2	Single
-n	63	1	Name
-a	64	1	a
-a	64	2	Local	0	0
-a	64	3	8	24
-a	61	3	8	23
-n	60	2	Call
-n	65	1	Name
-a	66	1	Number
-a	66	2	Global	5
-a	66	3	8	30
-n	65	2	Single
-n	67	1	Name
-a	68	1	s
-a	68	2	Local	0	2
-a	68	3	8	37
-a	65	3	8	36
+n	62	1	Name
+a	63	1	Number
+a	63	2	Global	5
+a	63	3	8	22
+n	62	2	Single
+n	64	1	Name
+a	65	1	s
+a	65	2	Local	0	2
+a	65	3	8	29
+a	62	3	8	28
 a	60	3	8	15
-a	60	3	8	28
+a	60	3	8	20
 a	57	3	8	13
 n	3	statements	Expression
-n	69	1	Call
-n	70	1	Name
-a	71	1	print_line
-a	71	2	Global	19
-a	71	3	9	3
-n	70	2	Single
-n	72	1	Template
-a	73	1	
-a	73	1	
-n	73	2	Call
-n	74	1	Name
-a	75	1	math_floor
-a	75	2	Global	20
-a	75	3	9	17
-n	74	2	Single
-n	76	1	Binary
-a	77	1	Add
-n	77	2	Name
-a	78	1	a
-a	78	2	Local	0	0
-a	78	3	9	28
-n	77	3	Number
-a	79	1	3fe0000000000000
-a	79	2	Decimal
-a	77	4	9	30
-a	74	3	9	27
-a	73	3	9	15
-a	70	3	9	13
+n	66	1	Call
+n	67	1	Name
+a	68	1	print_line
+a	68	2	Global	19
+a	68	3	9	3
+n	67	2	Single
+n	69	1	Template
+a	70	1	
+a	70	1	
+n	70	2	Call
+n	71	1	Name
+a	72	1	math_floor
+a	72	2	Global	20
+a	72	3	9	17
+n	71	2	Single
+n	73	1	Binary
+a	74	1	Add
+n	74	2	Name
+a	75	1	a
+a	75	2	Local	0	0
+a	75	3	9	28
+n	74	3	Number
+a	76	1	3fe0000000000000
+a	76	2	Decimal
+a	74	4	9	30
+a	71	3	9	27
+a	70	3	9	15
+a	67	3	9	13
 n	3	statements	Expression
-n	80	1	Call
-n	81	1	Name
-a	82	1	print_line
-a	82	2	Global	19
-a	82	3	10	3
-n	81	2	Single
-n	83	1	Template
-a	84	1	
-a	84	1	 
-a	84	1	
-n	84	2	Call
-n	85	1	Member
-n	86	1	Name
-a	87	1	s
-a	87	2	Local	0	2
-a	87	3	10	17
-a	86	2	includes
-a	86	3	10	18
-n	85	2	Single
-n	88	1	Text
-a	89	1	b
-a	85	3	10	27
-n	84	2	Call
-n	90	1	Member
-n	91	1	Name
-a	92	1	s
-a	92	2	Local	0	2
-a	92	3	10	36
-a	91	2	index_of
-a	91	3	10	37
-n	90	2	Single
-n	93	1	Text
-a	94	1	c
-a	90	3	10	46
-a	84	3	10	15
-a	84	3	10	34
-a	81	3	10	13
+n	77	1	Call
+n	78	1	Name
+a	79	1	print_line
+a	79	2	Global	19
+a	79	3	10	3
+n	78	2	Single
+n	80	1	Template
+a	81	1	
+a	81	1	 
+a	81	1	
+n	81	2	Call
+n	82	1	Member
+n	83	1	Name
+a	84	1	s
+a	84	2	Local	0	2
+a	84	3	10	17
+a	83	2	includes
+a	83	3	10	18
+n	82	2	Single
+n	85	1	Text
+a	86	1	b
+a	82	3	10	27
+n	81	2	Call
+n	87	1	Member
+n	88	1	Name
+a	89	1	s
+a	89	2	Local	0	2
+a	89	3	10	36
+a	88	2	index_of
+a	88	3	10	37
+n	87	2	Single
+n	90	1	Text
+a	91	1	c
+a	87	3	10	46
+a	81	3	10	15
+a	81	3	10	34
+a	78	3	10	13
 n	3	statements	Expression
-n	95	1	Call
+n	92	1	Call
+n	93	1	Name
+a	94	1	print_untyped
+a	94	2	Local	1	1
+a	94	3	11	3
+n	93	2	Single
+n	95	1	Index
 n	96	1	Name
-a	97	1	print_untyped
-a	97	2	Local	1	1
-a	97	3	11	3
-n	96	2	Single
-n	98	1	Index
-n	99	1	Name
-a	100	1	xs
-a	100	2	Local	0	3
-a	100	3	11	17
-n	99	2	Name
-a	101	1	b
-a	101	2	Local	0	1
-a	101	3	11	20
-a	99	3	11	19
-n	96	2	Single
-n	102	1	Index
-n	103	1	Name
-a	104	1	r
-a	104	2	Local	0	5
-a	104	3	11	24
-n	103	2	Text
-a	105	1	a
-a	103	3	11	25
-a	96	3	11	16
+a	97	1	xs
+a	97	2	Local	0	3
+a	97	3	11	17
+n	96	2	Name
+a	98	1	b
+a	98	2	Local	0	1
+a	98	3	11	20
+a	96	3	11	19
+n	93	2	Single
+n	99	1	Index
+n	100	1	Name
+a	101	1	r
+a	101	2	Local	0	5
+a	101	3	11	24
+n	100	2	Text
+a	102	1	a
+a	100	3	11	25
+a	93	3	11	16
 n	3	statements	Expression
-n	106	1	Call
-n	107	1	Name
-a	108	1	print_line
-a	108	2	Global	19
-a	108	3	12	3
-n	107	2	Single
-n	109	1	Template
-a	110	1	
-a	110	1	 
-a	110	1	
-n	110	2	Call
-n	111	1	Member
-n	112	1	Name
-a	113	1	xs
-a	113	2	Local	0	3
-a	113	3	12	17
-a	112	2	join
-a	112	3	12	19
-n	111	2	Single
-n	114	1	Text
-a	115	1	,
-a	111	3	12	24
-n	110	2	Call
-n	116	1	Member
-n	117	1	Call
-n	118	1	Member
-n	119	1	Call
-n	120	1	Member
-n	121	1	Name
-a	122	1	words
-a	122	2	Local	0	4
-a	122	3	12	33
-a	121	2	slice
-a	121	3	12	38
-n	120	2	Single
-n	123	1	Number
-a	124	1	0000000000000000
-a	124	2	Integer
-n	120	2	Single
-n	125	1	Member
-n	126	1	Name
-a	127	1	words
-a	127	2	Local	0	4
-a	127	3	12	48
-a	126	2	length
-a	126	3	12	53
-a	120	3	12	44
-a	119	2	sort
-a	119	3	12	61
-n	118	2	Single
-n	128	1	Function
-n	129	1	FunctionDefinition
-a	130	name	
-a	130	parameters	p
-a	130	parameters	q
-n	130	binding	Plain
-a	130	names	p
-a	130	names	q
-n	130	statements	Return
-n	132	1	Conditional
-n	133	1	Binary
-a	134	1	Less
-n	134	2	Name
-a	135	1	p
-a	135	2	Local	0	0
-a	135	3	12	78
-n	134	3	Name
-a	136	1	q
-a	136	2	Local	0	1
-a	136	3	12	82
-a	134	4	12	80
-n	133	2	Unary
-a	137	1	Negate
-n	137	2	Number
-a	138	1	3ff0000000000000
-a	138	2	Integer
-a	137	3	12	86
-n	133	3	Conditional
-n	139	1	Binary
-a	140	1	Greater
-n	140	2	Name
-a	141	1	p
-a	141	2	Local	0	0
-a	141	3	12	91
-n	140	3	Name
-a	142	1	q
-a	142	2	Local	0	1
-a	142	3	12	95
-a	140	4	12	93
-n	139	2	Number
-a	143	1	3ff0000000000000
-a	143	2	Integer
-n	139	3	Number
-a	144	1	0000000000000000
-a	144	2	Integer
-a	130	capture	CapturesNothing
-a	130	form	Ordinary
-a	130	at	12	67
-a	118	3	12	66
-a	117	2	join
-a	117	3	12	106
-n	116	2	Single
-n	145	1	Text
-a	146	1	,
-a	116	3	12	111
-a	110	3	12	15
-a	110	3	12	31
-a	107	3	12	13
+n	103	1	Call
+n	104	1	Name
+a	105	1	print_line
+a	105	2	Global	19
+a	105	3	12	3
+n	104	2	Single
+n	106	1	Template
+a	107	1	
+a	107	1	 
+a	107	1	
+n	107	2	Call
+n	108	1	Member
+n	109	1	Name
+a	110	1	xs
+a	110	2	Local	0	3
+a	110	3	12	17
+a	109	2	join
+a	109	3	12	19
+n	108	2	Single
+n	111	1	Text
+a	112	1	,
+a	108	3	12	24
+n	107	2	Call
+n	113	1	Member
+n	114	1	Call
+n	115	1	Member
+n	116	1	Call
+n	117	1	Member
+n	118	1	Name
+a	119	1	words
+a	119	2	Local	0	4
+a	119	3	12	33
+a	118	2	slice
+a	118	3	12	38
+n	117	2	Single
+n	120	1	Number
+a	121	1	0000000000000000
+a	121	2	Integer
+n	117	2	Single
+n	122	1	Member
+n	123	1	Name
+a	124	1	words
+a	124	2	Local	0	4
+a	124	3	12	48
+a	123	2	length
+a	123	3	12	53
+a	117	3	12	44
+a	116	2	sort
+a	116	3	12	61
+n	115	2	Single
+n	125	1	Function
+n	126	1	FunctionDefinition
+a	127	name	
+a	127	parameters	p
+a	127	parameters	q
+n	127	binding	Plain
+a	127	names	p
+a	127	names	q
+n	127	statements	Return
+n	129	1	Conditional
+n	130	1	Binary
+a	131	1	Less
+n	131	2	Name
+a	132	1	p
+a	132	2	Local	0	0
+a	132	3	12	78
+n	131	3	Name
+a	133	1	q
+a	133	2	Local	0	1
+a	133	3	12	82
+a	131	4	12	80
+n	130	2	Unary
+a	134	1	Negate
+n	134	2	Number
+a	135	1	3ff0000000000000
+a	135	2	Integer
+a	134	3	12	86
+n	130	3	Conditional
+n	136	1	Binary
+a	137	1	Greater
+n	137	2	Name
+a	138	1	p
+a	138	2	Local	0	0
+a	138	3	12	91
+n	137	3	Name
+a	139	1	q
+a	139	2	Local	0	1
+a	139	3	12	95
+a	137	4	12	93
+n	136	2	Number
+a	140	1	3ff0000000000000
+a	140	2	Integer
+n	136	3	Number
+a	141	1	0000000000000000
+a	141	2	Integer
+a	127	capture	CapturesNothing
+a	127	form	Ordinary
+a	127	at	12	67
+a	115	3	12	66
+a	114	2	join
+a	114	3	12	106
+n	113	2	Single
+n	142	1	Text
+a	143	1	,
+a	113	3	12	111
+a	107	3	12	15
+a	107	3	12	31
+a	104	3	12	13
 n	3	statements	Expression
+n	144	1	Call
+n	145	1	Name
+a	146	1	print_line
+a	146	2	Global	19
+a	146	3	13	3
+n	145	2	Single
 n	147	1	Call
-n	148	1	Name
-a	149	1	print_line
-a	149	2	Global	19
-a	149	3	13	3
+n	148	1	Member
+n	149	1	Call
+n	150	1	Member
+n	151	1	Call
+n	152	1	Member
+n	153	1	Name
+a	154	1	xs
+a	154	2	Local	0	3
+a	154	3	13	14
+a	153	2	slice
+a	153	3	13	16
+n	152	2	Single
+n	155	1	Number
+a	156	1	0000000000000000
+a	156	2	Integer
+n	152	2	Single
+n	157	1	Member
+n	158	1	Name
+a	159	1	xs
+a	159	2	Local	0	3
+a	159	3	13	26
+a	158	2	length
+a	158	3	13	28
+a	152	3	13	22
+a	151	2	sort
+a	151	3	13	36
+n	150	2	Single
+n	160	1	Function
+n	161	1	FunctionDefinition
+a	162	name	
+a	162	parameters	p
+a	162	parameters	q
+n	162	binding	Plain
+a	162	names	p
+a	162	names	q
+n	162	statements	Return
+n	164	1	Binary
+a	165	1	Subtract
+n	165	2	Name
+a	166	1	p
+a	166	2	Local	0	0
+a	166	3	13	52
+n	165	3	Name
+a	167	1	q
+a	167	2	Local	0	1
+a	167	3	13	56
+a	165	4	13	54
+a	162	capture	CapturesNothing
+a	162	form	Ordinary
+a	162	at	13	42
+a	150	3	13	41
+a	149	2	join
+a	149	3	13	58
 n	148	2	Single
-n	150	1	Call
-n	151	1	Member
-n	152	1	Call
-n	153	1	Member
-n	154	1	Call
-n	155	1	Member
-n	156	1	Name
-a	157	1	xs
-a	157	2	Local	0	3
-a	157	3	13	14
-a	156	2	slice
-a	156	3	13	16
-n	155	2	Single
-n	158	1	Number
-a	159	1	0000000000000000
-a	159	2	Integer
-n	155	2	Single
-n	160	1	Member
-n	161	1	Name
-a	162	1	xs
-a	162	2	Local	0	3
-a	162	3	13	26
-a	161	2	length
-a	161	3	13	28
-a	155	3	13	22
-a	154	2	sort
-a	154	3	13	36
-n	153	2	Single
-n	163	1	Function
-n	164	1	FunctionDefinition
-a	165	name	
-a	165	parameters	p
-a	165	parameters	q
-n	165	binding	Plain
-a	165	names	p
-a	165	names	q
-n	165	statements	Return
-n	167	1	Binary
-a	168	1	Subtract
-n	168	2	Name
-a	169	1	p
-a	169	2	Local	0	0
-a	169	3	13	52
-n	168	3	Name
-a	170	1	q
-a	170	2	Local	0	1
-a	170	3	13	56
-a	168	4	13	54
-a	165	capture	CapturesNothing
-a	165	form	Ordinary
-a	165	at	13	42
-a	153	3	13	41
-a	152	2	join
-a	152	3	13	58
-n	151	2	Single
-n	171	1	Text
-a	172	1	,
-a	151	3	13	63
-a	148	3	13	13
+n	168	1	Text
+a	169	1	,
+a	148	3	13	63
+a	145	3	13	13
 a	3	capture	Captures
 a	3	form	Ordinary
 a	3	at	3	1
 a	2	2	Local	0	0
 n	1	statements	Expression
-n	173	1	Call
-n	174	1	Name
-a	175	1	f
-a	175	2	Local	0	0
-a	175	3	15	1
-n	174	2	Single
-n	176	1	Number
-a	177	1	3ff0000000000000
-a	177	2	Integer
-n	174	2	Single
-n	178	1	Number
-a	179	1	3ff0000000000000
-a	179	2	Integer
-n	174	2	Single
-n	180	1	Text
-a	181	1	abc
-n	174	2	Single
-n	182	1	ArrayLit
-n	183	1	Single
-n	184	1	Number
-a	185	1	4024000000000000
-a	185	2	Integer
-n	183	1	Single
-n	186	1	Number
-a	187	1	4022000000000000
-a	187	2	Integer
-n	183	1	Single
-n	188	1	Number
-a	189	1	3ff0000000000000
-a	189	2	Integer
-a	183	2	15	16
-n	174	2	Single
-n	190	1	ArrayLit
-n	191	1	Single
-n	192	1	Text
-a	193	1	b
-n	191	1	Single
-n	194	1	Text
-a	195	1	a
-a	191	2	15	28
-n	174	2	Single
-n	196	1	ObjectLit
-n	197	1	Field
-n	198	1	Property
-a	199	key	a
-n	199	value	Number
-a	200	1	4010000000000000
-a	200	2	Integer
-a	174	3	15	2
+n	170	1	Call
+n	171	1	Name
+a	172	1	f
+a	172	2	Local	0	0
+a	172	3	15	1
+n	171	2	Single
+n	173	1	Number
+a	174	1	3ff0000000000000
+a	174	2	Integer
+n	171	2	Single
+n	175	1	Number
+a	176	1	3ff0000000000000
+a	176	2	Integer
+n	171	2	Single
+n	177	1	Text
+a	178	1	abc
+n	171	2	Single
+n	179	1	ArrayLit
+n	180	1	Single
+n	181	1	Number
+a	182	1	4024000000000000
+a	182	2	Integer
+n	180	1	Single
+n	183	1	Number
+a	184	1	4022000000000000
+a	184	2	Integer
+n	180	1	Single
+n	185	1	Number
+a	186	1	3ff0000000000000
+a	186	2	Integer
+a	180	2	15	16
+n	171	2	Single
+n	187	1	ArrayLit
+n	188	1	Single
+n	189	1	Text
+a	190	1	b
+n	188	1	Single
+n	191	1	Text
+a	192	1	a
+a	188	2	15	28
+n	171	2	Single
+n	193	1	ObjectLit
+n	194	1	Field
+n	195	1	Property
+a	196	key	a
+n	196	value	Number
+a	197	1	4010000000000000
+a	197	2	Integer
+a	171	3	15	2
 n	1	statements	FunctionDeclaration
-n	201	1	FunctionDefinition
-a	202	name	print_untyped
-a	202	parameters	values
-n	202	binding	Patterned
-n	203	rest	RestOf
-n	204	1	Leaf
-n	205	1	ToName
-a	206	1	values
-a	206	2	Local	0	0
-a	206	3	16	27
-a	202	names	values
-n	202	statements	Expression
+n	198	1	FunctionDefinition
+a	199	name	print_untyped
+a	199	parameters	values
+n	199	binding	Patterned
+n	200	rest	RestOf
+n	201	1	Leaf
+n	202	1	ToName
+a	203	1	values
+a	203	2	Local	0	0
+a	203	3	16	27
+a	199	names	values
+n	199	statements	Expression
+n	204	1	Call
+n	205	1	Name
+a	206	1	print_line
+a	206	2	Global	19
+a	206	3	17	3
+n	205	2	Single
 n	207	1	Call
-n	208	1	Name
-a	209	1	print_line
-a	209	2	Global	19
-a	209	3	17	3
+n	208	1	Member
+n	209	1	Name
+a	210	1	values
+a	210	2	Local	0	0
+a	210	3	17	14
+a	209	2	join
+a	209	3	17	20
 n	208	2	Single
-n	210	1	Call
-n	211	1	Member
-n	212	1	Name
-a	213	1	values
-a	213	2	Local	0	0
-a	213	3	17	14
-a	212	2	join
-a	212	3	17	20
-n	211	2	Single
-n	214	1	Text
-a	215	1	 
-a	211	3	17	25
-a	208	3	17	13
-a	202	capture	CapturesNothing
-a	202	form	Ordinary
-a	202	at	16	1
-a	201	2	Local	0	1
+n	211	1	Text
+a	212	1	 
+a	208	3	17	25
+a	205	3	17	13
+a	199	capture	CapturesNothing
+a	199	form	Ordinary
+a	199	at	16	1
+a	198	2	Local	0	1
 n	1	scoping	Scoped
-a	216	1	f
-a	216	1	print_untyped
+a	213	1	f
+a	213	1	print_untyped
 a	1	capture	Captures

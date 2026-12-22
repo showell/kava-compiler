@@ -123,7 +123,7 @@ let conversion_fix ~(found : Kava_types.shape) fitting ~convert =
 
 let key_fix ~(found : Kava_types.shape) fitting ~convert =
   match (fitting.shape, found) with
-  | Text, (Number | Boolean | Big) -> "a Map's key or a Set's item can't be a " ^ name found ^ ": convert it: `String(" ^ fitting.text ^ ")`"
+  | Text, (Number | Boolean | Big) -> "a Map's key or a Set's item can't be a " ^ name found ^ ": write its text as a template: `${" ^ fitting.text ^ "}`"
   | Whole _, Number -> rounding_fix ~text:fitting.text ~is_division:fitting.is_division ~convert
   | _ -> "a Map's key or a Set's item is a string, an i32 or an i64, not " ^ name found ^ ": key by a string or an integer id"
 
@@ -476,7 +476,7 @@ let mixed_refusal ~text ~operator ~(narrow : string) one other =
   else if one = Kava_types.Boolean || other = Kava_types.Boolean then
     "`" ^ text ^ "` " ^ operator_verb operator ^ " " ^ name one ^ " and " ^ name other ^ ", and a boolean is no number: write `(" ^ narrow ^ " ? 1 : 0)`"
   else if is_text then
-    "`" ^ text ^ "` " ^ operator_verb operator ^ " " ^ name one ^ " and " ^ name other ^ ": convert one (`String(" ^ narrow ^ ")`)"
+    "`" ^ text ^ "` " ^ operator_verb operator ^ " " ^ name one ^ " and " ^ name other ^ ": write one as text, a template: `${" ^ narrow ^ "}`"
   else
   let convert = if one = Kava_types.Number || other = Kava_types.Number then "to_number" else "to_i64" in
   let is_rounded : bool = (one = Whole I64 || other = Whole I64) && (one = Number || other = Number) in

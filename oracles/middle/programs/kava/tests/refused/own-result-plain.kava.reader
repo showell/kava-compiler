@@ -4,47 +4,46 @@ strip_edits	4
 strip_edits	0	{start=168, end=196, text=""}
 strip_edits	1	{start=212, end=220, text=""}
 strip_edits	2	{start=221, end=228, text=""}
-strip_edits	3	{start=280, end=286, text=""}
+strip_edits	3	{start=277, end=283, text=""}
 checked_edits	6
 checked_edits	0	{start=168, end=196, text=""}
 checked_edits	1	{start=212, end=220, text=""}
 checked_edits	2	{start=221, end=228, text=""}
 checked_edits	3	{start=233, end=239, text="{ const result ="}
-checked_edits	4	{start=262, end=262, text=" if (!(($kava_is_record(result, [\"tags\"]) && (Array.isArray(result.tags) && result.tags.every(($kava_item_1) => typeof $kava_item_1 === \"string\"))))) $kava_fail(\"kava: type result: own P failed (own-result-plain.kava, line 3)\"); return result; }"}
-checked_edits	5	{start=280, end=286, text=""}
+checked_edits	4	{start=259, end=259, text=" if (!(($kava_is_record(result, [\"tags\"]) && (Array.isArray(result.tags) && result.tags.every(($kava_item_1) => typeof $kava_item_1 === \"string\"))))) $kava_fail(\"kava: type result: own P failed (own-result-plain.kava, line 3)\"); return result; }"}
+checked_edits	5	{start=277, end=283, text=""}
 body_wraps	0
-uses	12
+uses	11
 uses	0	{name="made", index=12, line=3, column=10, role=Bound, code=Ordinary}
 uses	1	{name="n", index=14, line=3, column=15, role=Bound, code=Ordinary}
-uses	2	{name="String", index=27, line=4, column=19, role=Read, code=Ordinary}
-uses	3	{name="n", index=29, line=4, column=26, role=Read, code=Ordinary}
-uses	4	{name="main", index=36, line=6, column=10, role=Bound, code=Ordinary}
-uses	5	{name="p", index=43, line=7, column=9, role=Bound, code=Ordinary}
-uses	6	{name="made", index=45, line=7, column=13, role=Read, code=Ordinary}
-uses	7	{name="print_line", index=50, line=8, column=3, role=Read, code=Ordinary}
-uses	8	{name="p", index=53, line=8, column=17, role=Read, code=Ordinary}
-uses	9	{name="tags", index=55, line=8, column=19, role=Field, code=Ordinary}
-uses	10	{name="length", index=57, line=8, column=24, role=Field, code=Ordinary}
-uses	11	{name="main", index=62, line=10, column=1, role=Read, code=Ordinary}
+uses	2	{name="n", index=28, line=4, column=22, role=Read, code=Ordinary}
+uses	3	{name="main", index=35, line=6, column=10, role=Bound, code=Ordinary}
+uses	4	{name="p", index=42, line=7, column=9, role=Bound, code=Ordinary}
+uses	5	{name="made", index=44, line=7, column=13, role=Read, code=Ordinary}
+uses	6	{name="print_line", index=49, line=8, column=3, role=Read, code=Ordinary}
+uses	7	{name="p", index=52, line=8, column=17, role=Read, code=Ordinary}
+uses	8	{name="tags", index=54, line=8, column=19, role=Field, code=Ordinary}
+uses	9	{name="length", index=56, line=8, column=24, role=Field, code=Ordinary}
+uses	10	{name="main", index=61, line=10, column=1, role=Read, code=Ordinary}
 constants	1
-constants	0	43
+constants	0	42
 ghost_names	0
 ghost_fields	0
 loops	0
 bodies	2
-bodies	0	{first=22, past=34}
-bodies	1	{first=42, past=61}
+bodies	0	{first=22, past=33}
+bodies	1	{first=41, past=60}
 loop_bodies	0
 sites	0
 cost_claims	0
 loop_claims	0
 sizes	0
 functions	2
-functions	0	{name="made", first=22, past=34}
-functions	1	{name="main", first=42, past=61}
+functions	0	{name="made", first=22, past=33}
+functions	1	{name="main", first=41, past=60}
 bodies_typed	2
-bodies_typed	0	{first=22, past=34, typed=true}
-bodies_typed	1	{first=42, past=61, typed=true}
+bodies_typed	0	{first=22, past=33, typed=true}
+bodies_typed	1	{first=41, past=60, typed=true}
 edge_guards	1
 edge_guards	0	{name="made", guards=[{position=0, test="typeof $kava_a[0] === \"number\"", what="type n: number", line=3}]}
 owned_declared	0
@@ -56,7 +55,7 @@ contracted_functions	0
 typed_names	0
 signatures	2
 signatures	0	{site=11, parameters=[{name="n", shape=Typed(number, "number"), rest=false}], result=Typed(Record([("tags", Items(string))]), "own P")}
-signatures	1	{site=35, parameters=[], result=Void}
+signatures	1	{site=34, parameters=[], result=Void}
 typed_parameters	1
 typed_parameters	0	{index=14, shape=number}
 typed_fields	0

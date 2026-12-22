@@ -3,10 +3,10 @@
 // sees insertion order with the deleted keys gone.
 function main(): void {
   const m: Map<string, i64> = new Map();
-  for (let i: i64 = 0; i < 6; ++i) m.set("k" + String(i), i);
+  for (let i: i64 = 0; i < 6; ++i) m.set("k" + `${i}`, i);
   m.delete("k1");
   m.delete("k4");
-  for (let i: i64 = 6; i < 30; ++i) m.set("k" + String(i), i);
+  for (let i: i64 = 6; i < 30; ++i) m.set("k" + `${i}`, i);
   m.set("k1", 100);
   let order = "";
   let t: i64 = 0;

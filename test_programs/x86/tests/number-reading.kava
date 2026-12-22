@@ -35,4 +35,4 @@ for (let i = 0; i < 3; ++i) {
   print_line(`${parse_int("101", radix)} ${Number("" + i)} ${is_nan(parse_int("q", radix))}`);
   radix = radix - 4;
 }
-print_line(`${String(1.5)} ${String(true)} ${String("s")} ${String(null)} ${String(-0)} ${String(12)}`);
+print_line(`${1.5} ${true} ${"s"} ${null} ${-0} ${12}`);

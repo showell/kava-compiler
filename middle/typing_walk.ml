@@ -262,7 +262,7 @@ type field_read = { place : Lexer.source_position; walk_end : Lexer.source_posit
 let is_method_callee (receiver : Ast.expression) key : bool =
   match receiver with
   | Name ("Array", Global _, _) when key = "isArray" -> false
-  | Name (("String" | "Number"), Global _, _) -> false
+  | Name ("Number", Global _, _) -> false
   | _ -> true
 
 let site_kept state operation position known = State.add_operation_shape state operation position known
@@ -1475,9 +1475,8 @@ and call_type (state : State.t) ~code ~callee ~(arguments : Ast.element list) ~a
       (match slot with
        | Global _ | Undeclared -> ignore (builtin_read state ~builtin:(Of_global name) ~arguments ~at ~receiver:Unspelled)
        | _ -> untyped_reached state ~values:arguments ~place:(Untyped_code name));
-      match (Global_conversions.called code, slot) with
-      | Some (String_of _), _ -> made_text state
-      | Some (Number_of _), _ -> Plain Number
+      match (Global_conversions.number_argument code, slot) with
+      | Some _, _ -> Plain Number
       | None, (Global _ | Undeclared) -> (
         match Builtin_table.answer (Of_global name) with Some shape -> Plain shape | None -> unknown (Written code) (Unanswered name))
       | None, _ -> unknown (Written code) (Unanswered name)
@@ -1485,7 +1484,7 @@ and call_type (state : State.t) ~code ~callee ~(arguments : Ast.element list) ~a
   | Member { receiver = Name ("Array", Global _, _); key = "isArray"; _ } ->
     elements_walked state arguments;
     Plain Boolean
-  | Member { receiver = Name (("String" | "Number"), Global _, _); _ } ->
+  | Member { receiver = Name ("Number", Global _, _); _ } ->
     elements_walked state arguments;
     unknown (Written code) Builtin_answer
   | Member { receiver; key = method_name; _ } -> method_call state ~code ~receiver ~method_name ~arguments ~at ~span

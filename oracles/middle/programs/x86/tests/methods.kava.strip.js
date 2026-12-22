@@ -9,7 +9,7 @@ console.log(`${xs.includes(10)} ${[NaN].includes(NaN)} ${[NaN].indexOf(NaN)} ${[
 const nested = [1, [2, 3]];
 console.log(`${[1, 2].concat([3, 4]).concat([5]).concat([[6]])} ${[].concat([])} ${nested.concat(nested).length} ${xs.concat([]).length}`);
 const nums = [10, 9, 1, 100, 25, 3];
-const byText = (a, b) => (String(a) < String(b) ? -1 : String(a) > String(b) ? 1 : 0);
+const byText = (a, b) => (`${a}` < `${b}` ? -1 : `${a}` > `${b}` ? 1 : 0);
 console.log(`${[...nums].sort(byText)} ${[...nums].sort((a, b) => a - b)} ${[...nums].sort((a, b) => b - a)} ${nums}`);
 console.log(`${["b", "a", "c"].sort(byText)} ${[3, 1, 2].reverse()} ${[].sort(byText)} ${[1].reverse()} ${[undefined, 3, undefined, 1].sort(byText)}`);
 const people = [

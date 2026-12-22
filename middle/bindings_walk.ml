@@ -95,7 +95,7 @@ let facts (resolved : Resolve.resolved_program) =
   let globals_met name (slot : Ast.slot) position =
     match (name, slot) with
     | "console", Global _ -> reflective position Console_object
-    | ("Math" | "Object" | "JSON"), (Global _ | Undeclared) -> reflective position (Javascript_global name)
+    | ("Math" | "Object" | "JSON" | "String"), (Global _ | Undeclared) -> reflective position (Javascript_global name)
     | ("index_of_from" | "print_line"), (Global _ | Undeclared) -> st.called_only <- (name, position) :: st.called_only
     | _ -> ()
   in

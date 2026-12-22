@@ -6,11 +6,11 @@ print_line("first line, written before any cycle");
 const b = [1];
 b.push(b);
 print_line(`${b.join("-")}`);
-print_line(String(b));
+print_line(`${b}`);
 print_line(`${b} ${b + "!"}`);
 const outer = [1, [2]];
 outer[1].push(outer);
-print_line(`${outer.join(";")} ${String(outer)}`);
+print_line(`${outer.join(";")} ${outer}`);
 // the same array twice, not a cycle
 const twice = [7, 8];
 print_line(`${[twice, twice].join("|")} ${[[twice], twice].join(",")}`);

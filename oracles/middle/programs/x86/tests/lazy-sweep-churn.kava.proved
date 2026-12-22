@@ -1,7 +1,7 @@
 kava-proved 1
 traps	2
 trap	0	29	5	Compound("+=")	i32
-trap	1	40	51	Text_read	-
+trap	1	40	48	Text_read	-
 declared-fields	0
 bindings	12
 binding	0	10	10	number
@@ -16,7 +16,7 @@ binding	8	34	12	number
 binding	9	39	12	number
 binding	10	43	12	number
 binding	11	44	11	number
-expressions	54
+expressions	53
 expression	0	10	19	Binary	boolean
 expression	1	10	26	Step	number
 expression	2	10	63	Binary	string
@@ -48,27 +48,26 @@ expression	27	39	66	Binary	boolean
 expression	28	39	73	Step	number
 expression	29	40	20	Binary	boolean
 expression	30	40	27	Unary	boolean
-expression	31	40	46	Call	string
-expression	32	40	51	Index	string
-expression	33	40	57	Step	number
-expression	34	43	21	Binary	boolean
-expression	35	43	27	Step	number
-expression	36	44	20	Binary	number
-expression	37	44	25	Binary	number
-expression	38	44	29	Binary	number
-expression	39	44	35	Binary	number
-expression	40	46	29	Binary	boolean
-expression	41	46	52	Binary	boolean
-expression	42	46	68	Step	number
-expression	43	49	36	Binary	string
-expression	44	54	36	Binary	boolean
-expression	45	56	17	Binary	boolean
-expression	46	56	25	Binary	string
-expression	47	56	31	Binary	string
-expression	48	56	37	Binary	string
-expression	49	56	54	Binary	boolean
-expression	50	56	73	Binary	boolean
-expression	51	56	82	Step	number
-expression	52	61	25	Binary	boolean
-expression	53	61	32	Step	number
+expression	31	40	48	Index	string
+expression	32	40	54	Step	number
+expression	33	43	21	Binary	boolean
+expression	34	43	27	Step	number
+expression	35	44	20	Binary	number
+expression	36	44	25	Binary	number
+expression	37	44	29	Binary	number
+expression	38	44	35	Binary	number
+expression	39	46	29	Binary	boolean
+expression	40	46	52	Binary	boolean
+expression	41	46	68	Step	number
+expression	42	49	36	Binary	string
+expression	43	54	36	Binary	boolean
+expression	44	56	17	Binary	boolean
+expression	45	56	25	Binary	string
+expression	46	56	31	Binary	string
+expression	47	56	37	Binary	string
+expression	48	56	54	Binary	boolean
+expression	49	56	73	Binary	boolean
+expression	50	56	82	Step	number
+expression	51	61	25	Binary	boolean
+expression	52	61	32	Step	number
 signatures	0

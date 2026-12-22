@@ -1,5 +1,5 @@
 oracles/wasm/programs/benchmark_kava_programs/bank.kava	32140 bytes, md5 5855b52f2fd3af77ba07cf8e6a3885ee
-oracles/wasm/programs/benchmark_kava_programs/city.kava	82984 bytes, md5 5ebff8243785cccc3a2229b1815137aa
+oracles/wasm/programs/benchmark_kava_programs/city.kava	82984 bytes, md5 bb8ce39e66e8a65f120734bc4e4b81c3
 oracles/wasm/programs/benchmark_kava_programs/fibonacci_bignum.kava	25272 bytes, md5 05eeeb491cc85b16685e3c8c59e91e90
 oracles/wasm/programs/benchmark_kava_programs/nibble_machine.kava	23682 bytes, md5 bbf65751e934693a9823533fde5a4f80
 oracles/wasm/programs/benchmark_kava_programs/rocco.kava	35155 bytes, md5 2d7fd185f7c721ff6291e52c159808b2
@@ -151,7 +151,7 @@ oracles/wasm/programs/wasm/tests/literal-fold.kava	17904 bytes, md5 ceea131bb61f
 oracles/wasm/programs/wasm/tests/loop-spans-alias.kava	19629 bytes, md5 800502f438e494995815d016ef15b7f8
 oracles/wasm/programs/wasm/tests/loop-spans-exits.kava	22639 bytes, md5 3957283573aa957e5cf1282203ec9a5d
 oracles/wasm/programs/wasm/tests/loops-labelled.kava	19492 bytes, md5 10538e93cab7d1588b294058c2dc16e6
-oracles/wasm/programs/wasm/tests/map-basics.kava	33946 bytes, md5 fd84943da6b2d1c39c44bbe7f16d753f
+oracles/wasm/programs/wasm/tests/map-basics.kava	33946 bytes, md5 b7572e15448c68a0afdbed5b71aa84c2
 oracles/wasm/programs/wasm/tests/map-churn.kava	20392 bytes, md5 56acede5851e0b601c7e43d5d9549200
 oracles/wasm/programs/wasm/tests/map-delete-growth.kava	24547 bytes, md5 d71303ab5dca59f0c39af3a04326b2a5
 oracles/wasm/programs/wasm/tests/map-get-missing-chained.kava	21280 bytes, md5 5e546e21e422bfeb2dd345497074f53c
@@ -224,7 +224,7 @@ oracles/wasm/programs/wasm/tests/string-methods-stop-replace-all-over.kava	21984
 oracles/wasm/programs/wasm/tests/string-methods-stop-replace-all.kava	21802 bytes, md5 152275bc184393daeb7f273f85e103a4
 oracles/wasm/programs/wasm/tests/string-methods-stop-split.kava	22530 bytes, md5 3754ea1f8f1e36b4789ce0a0c5c325df
 oracles/wasm/programs/wasm/tests/string-methods.kava	29410 bytes, md5 937bffb944526d153114a20d0e6c1a32
-oracles/wasm/programs/wasm/tests/string-of-number.kava	18694 bytes, md5 d02065d83539d1f1504e46eaa9016720
+oracles/wasm/programs/wasm/tests/string-of-number.kava	18615 bytes, md5 66009c4fb40be73c09324ddc62400ca0
 oracles/wasm/programs/wasm/tests/string-order-equal.kava	6840 bytes, md5 955299d18a82064af056b17a60a3b06d
 oracles/wasm/programs/wasm/tests/string-queries-stop-at.kava	18488 bytes, md5 45cb36b822eadf8726f3df3877efa29b
 oracles/wasm/programs/wasm/tests/string-queries-stop-char-at-pair.kava	18468 bytes, md5 353ccc9cb19de3f53b3e6fedacba20f5

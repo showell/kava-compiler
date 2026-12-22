@@ -3,7 +3,7 @@ file	"join.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	109
+uses	108
 uses	0	{name="xs", index=1, line=4, column=7, role=Bound, code=Ordinary}
 uses	1	{name="print_line", index=11, line=5, column=1, role=Read, code=Ordinary}
 uses	2	{name="xs", index=14, line=5, column=15, role=Read, code=Ordinary}
@@ -59,77 +59,76 @@ uses	51	{name="i", index=354, line=16, column=17, role=Read, code=Ordinary}
 uses	52	{name="i", index=359, line=16, column=30, role=Updated, code=Ordinary}
 uses	53	{name="parts", index=362, line=17, column=3, role=Read, code=Ordinary}
 uses	54	{name="push", index=364, line=17, column=9, role=Field, code=Ordinary}
-uses	55	{name="String", index=366, line=17, column=14, role=Read, code=Ordinary}
-uses	56	{name="i", index=370, line=17, column=31, role=Read, code=Ordinary}
-uses	57	{name="long", index=376, line=19, column=7, role=Bound, code=Ordinary}
-uses	58	{name="parts", index=378, line=19, column=14, role=Read, code=Ordinary}
-uses	59	{name="join", index=380, line=19, column=20, role=Field, code=Ordinary}
-uses	60	{name="print_line", index=385, line=20, column=1, role=Read, code=Ordinary}
-uses	61	{name="long", index=388, line=20, column=15, role=Read, code=Ordinary}
-uses	62	{name="length", index=390, line=20, column=20, role=Field, code=Ordinary}
-uses	63	{name="long", index=392, line=20, column=30, role=Read, code=Ordinary}
-uses	64	{name="slice", index=394, line=20, column=35, role=Field, code=Ordinary}
-uses	65	{name="long", index=401, line=20, column=51, role=Read, code=Ordinary}
-uses	66	{name="slice", index=403, line=20, column=56, role=Field, code=Ordinary}
-uses	67	{name="long", index=408, line=20, column=67, role=Read, code=Ordinary}
-uses	68	{name="length", index=410, line=20, column=72, role=Field, code=Ordinary}
-uses	69	{name="long", index=413, line=20, column=83, role=Read, code=Ordinary}
-uses	70	{name="slice", index=415, line=20, column=88, role=Field, code=Ordinary}
-uses	71	{name="glued", index=425, line=21, column=7, role=Bound, code=Ordinary}
-uses	72	{name="parts", index=427, line=21, column=15, role=Read, code=Ordinary}
-uses	73	{name="join", index=429, line=21, column=21, role=Field, code=Ordinary}
-uses	74	{name="print_line", index=434, line=22, column=1, role=Read, code=Ordinary}
-uses	75	{name="glued", index=437, line=22, column=15, role=Read, code=Ordinary}
-uses	76	{name="length", index=439, line=22, column=21, role=Field, code=Ordinary}
-uses	77	{name="glued", index=441, line=22, column=31, role=Read, code=Ordinary}
-uses	78	{name="slice", index=443, line=22, column=37, role=Field, code=Ordinary}
-uses	79	{name="glued", index=450, line=22, column=53, role=Read, code=Ordinary}
-uses	80	{name="slice", index=452, line=22, column=59, role=Field, code=Ordinary}
-uses	81	{name="glued", index=457, line=22, column=70, role=Read, code=Ordinary}
-uses	82	{name="length", index=459, line=22, column=76, role=Field, code=Ordinary}
-uses	83	{name="glued", index=462, line=22, column=87, role=Read, code=Ordinary}
-uses	84	{name="parts", index=464, line=22, column=97, role=Read, code=Ordinary}
-uses	85	{name="join", index=466, line=22, column=103, role=Field, code=Ordinary}
-uses	86	{name="many", index=474, line=24, column=7, role=Bound, code=Ordinary}
-uses	87	{name="i", index=482, line=25, column=10, role=Bound, code=Ordinary}
-uses	88	{name="i", index=486, line=25, column=17, role=Read, code=Ordinary}
-uses	89	{name="i", index=491, line=25, column=31, role=Updated, code=Ordinary}
-uses	90	{name="many", index=494, line=26, column=3, role=Read, code=Ordinary}
-uses	91	{name="push", index=496, line=26, column=8, role=Field, code=Ordinary}
-uses	92	{name="i", index=498, line=26, column=13, role=Read, code=Ordinary}
-uses	93	{name="joined", index=505, line=28, column=7, role=Bound, code=Ordinary}
-uses	94	{name="many", index=507, line=28, column=16, role=Read, code=Ordinary}
-uses	95	{name="join", index=509, line=28, column=21, role=Field, code=Ordinary}
-uses	96	{name="print_line", index=514, line=29, column=1, role=Read, code=Ordinary}
-uses	97	{name="joined", index=517, line=29, column=15, role=Read, code=Ordinary}
-uses	98	{name="length", index=519, line=29, column=22, role=Field, code=Ordinary}
-uses	99	{name="joined", index=521, line=29, column=32, role=Read, code=Ordinary}
-uses	100	{name="slice", index=523, line=29, column=39, role=Field, code=Ordinary}
-uses	101	{name="joined", index=530, line=29, column=55, role=Read, code=Ordinary}
-uses	102	{name="slice", index=532, line=29, column=62, role=Field, code=Ordinary}
-uses	103	{name="joined", index=537, line=29, column=73, role=Read, code=Ordinary}
-uses	104	{name="length", index=539, line=29, column=80, role=Field, code=Ordinary}
-uses	105	{name="many", index=543, line=29, column=92, role=Read, code=Ordinary}
-uses	106	{name="many", index=545, line=29, column=98, role=Read, code=Ordinary}
-uses	107	{name="join", index=548, line=29, column=104, role=Field, code=Ordinary}
-uses	108	{name="length", index=553, line=29, column=114, role=Field, code=Ordinary}
+uses	55	{name="i", index=369, line=17, column=27, role=Read, code=Ordinary}
+uses	56	{name="long", index=375, line=19, column=7, role=Bound, code=Ordinary}
+uses	57	{name="parts", index=377, line=19, column=14, role=Read, code=Ordinary}
+uses	58	{name="join", index=379, line=19, column=20, role=Field, code=Ordinary}
+uses	59	{name="print_line", index=384, line=20, column=1, role=Read, code=Ordinary}
+uses	60	{name="long", index=387, line=20, column=15, role=Read, code=Ordinary}
+uses	61	{name="length", index=389, line=20, column=20, role=Field, code=Ordinary}
+uses	62	{name="long", index=391, line=20, column=30, role=Read, code=Ordinary}
+uses	63	{name="slice", index=393, line=20, column=35, role=Field, code=Ordinary}
+uses	64	{name="long", index=400, line=20, column=51, role=Read, code=Ordinary}
+uses	65	{name="slice", index=402, line=20, column=56, role=Field, code=Ordinary}
+uses	66	{name="long", index=407, line=20, column=67, role=Read, code=Ordinary}
+uses	67	{name="length", index=409, line=20, column=72, role=Field, code=Ordinary}
+uses	68	{name="long", index=412, line=20, column=83, role=Read, code=Ordinary}
+uses	69	{name="slice", index=414, line=20, column=88, role=Field, code=Ordinary}
+uses	70	{name="glued", index=424, line=21, column=7, role=Bound, code=Ordinary}
+uses	71	{name="parts", index=426, line=21, column=15, role=Read, code=Ordinary}
+uses	72	{name="join", index=428, line=21, column=21, role=Field, code=Ordinary}
+uses	73	{name="print_line", index=433, line=22, column=1, role=Read, code=Ordinary}
+uses	74	{name="glued", index=436, line=22, column=15, role=Read, code=Ordinary}
+uses	75	{name="length", index=438, line=22, column=21, role=Field, code=Ordinary}
+uses	76	{name="glued", index=440, line=22, column=31, role=Read, code=Ordinary}
+uses	77	{name="slice", index=442, line=22, column=37, role=Field, code=Ordinary}
+uses	78	{name="glued", index=449, line=22, column=53, role=Read, code=Ordinary}
+uses	79	{name="slice", index=451, line=22, column=59, role=Field, code=Ordinary}
+uses	80	{name="glued", index=456, line=22, column=70, role=Read, code=Ordinary}
+uses	81	{name="length", index=458, line=22, column=76, role=Field, code=Ordinary}
+uses	82	{name="glued", index=461, line=22, column=87, role=Read, code=Ordinary}
+uses	83	{name="parts", index=463, line=22, column=97, role=Read, code=Ordinary}
+uses	84	{name="join", index=465, line=22, column=103, role=Field, code=Ordinary}
+uses	85	{name="many", index=473, line=24, column=7, role=Bound, code=Ordinary}
+uses	86	{name="i", index=481, line=25, column=10, role=Bound, code=Ordinary}
+uses	87	{name="i", index=485, line=25, column=17, role=Read, code=Ordinary}
+uses	88	{name="i", index=490, line=25, column=31, role=Updated, code=Ordinary}
+uses	89	{name="many", index=493, line=26, column=3, role=Read, code=Ordinary}
+uses	90	{name="push", index=495, line=26, column=8, role=Field, code=Ordinary}
+uses	91	{name="i", index=497, line=26, column=13, role=Read, code=Ordinary}
+uses	92	{name="joined", index=504, line=28, column=7, role=Bound, code=Ordinary}
+uses	93	{name="many", index=506, line=28, column=16, role=Read, code=Ordinary}
+uses	94	{name="join", index=508, line=28, column=21, role=Field, code=Ordinary}
+uses	95	{name="print_line", index=513, line=29, column=1, role=Read, code=Ordinary}
+uses	96	{name="joined", index=516, line=29, column=15, role=Read, code=Ordinary}
+uses	97	{name="length", index=518, line=29, column=22, role=Field, code=Ordinary}
+uses	98	{name="joined", index=520, line=29, column=32, role=Read, code=Ordinary}
+uses	99	{name="slice", index=522, line=29, column=39, role=Field, code=Ordinary}
+uses	100	{name="joined", index=529, line=29, column=55, role=Read, code=Ordinary}
+uses	101	{name="slice", index=531, line=29, column=62, role=Field, code=Ordinary}
+uses	102	{name="joined", index=536, line=29, column=73, role=Read, code=Ordinary}
+uses	103	{name="length", index=538, line=29, column=80, role=Field, code=Ordinary}
+uses	104	{name="many", index=542, line=29, column=92, role=Read, code=Ordinary}
+uses	105	{name="many", index=544, line=29, column=98, role=Read, code=Ordinary}
+uses	106	{name="join", index=547, line=29, column=104, role=Field, code=Ordinary}
+uses	107	{name="length", index=552, line=29, column=114, role=Field, code=Ordinary}
 constants	7
 constants	0	1
 constants	1	294
 constants	2	342
-constants	3	376
-constants	4	425
-constants	5	474
-constants	6	505
+constants	3	375
+constants	4	424
+constants	5	473
+constants	6	504
 ghost_names	0
 ghost_fields	0
 loops	2
-loops	0	{first=347, past=375}
-loops	1	{first=479, past=504}
+loops	0	{first=347, past=374}
+loops	1	{first=478, past=503}
 bodies	0
 loop_bodies	2
-loop_bodies	0	{line=16, first=361, past=375}
-loop_bodies	1	{line=25, first=493, past=504}
+loop_bodies	0	{line=16, first=361, past=374}
+loop_bodies	1	{line=25, first=492, past=503}
 sites	37
 sites	0	{index=16, kind=Called("join")}
 sites	1	{index=23, kind=Called("join")}
@@ -155,19 +154,19 @@ sites	20	{index=318, kind=Called("join")}
 sites	21	{index=325, kind=Called("join")}
 sites	22	{index=332, kind=Called("join")}
 sites	23	{index=364, kind=Called("push")}
-sites	24	{index=380, kind=Called("join")}
-sites	25	{index=394, kind=Called("slice")}
-sites	26	{index=403, kind=Called("slice")}
-sites	27	{index=415, kind=Called("slice")}
-sites	28	{index=429, kind=Called("join")}
-sites	29	{index=443, kind=Called("slice")}
-sites	30	{index=452, kind=Called("slice")}
-sites	31	{index=466, kind=Called("join")}
-sites	32	{index=496, kind=Called("push")}
-sites	33	{index=509, kind=Called("join")}
-sites	34	{index=523, kind=Called("slice")}
-sites	35	{index=532, kind=Called("slice")}
-sites	36	{index=548, kind=Called("join")}
+sites	24	{index=379, kind=Called("join")}
+sites	25	{index=393, kind=Called("slice")}
+sites	26	{index=402, kind=Called("slice")}
+sites	27	{index=414, kind=Called("slice")}
+sites	28	{index=428, kind=Called("join")}
+sites	29	{index=442, kind=Called("slice")}
+sites	30	{index=451, kind=Called("slice")}
+sites	31	{index=465, kind=Called("join")}
+sites	32	{index=495, kind=Called("push")}
+sites	33	{index=508, kind=Called("join")}
+sites	34	{index=522, kind=Called("slice")}
+sites	35	{index=531, kind=Called("slice")}
+sites	36	{index=547, kind=Called("join")}
 cost_claims	0
 loop_claims	0
 sizes	0

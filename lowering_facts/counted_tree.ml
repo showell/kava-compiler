@@ -133,7 +133,6 @@ and text_form =
   | Counted of counted * text
   | Joined_text of piece * piece
   | Template of string * (piece * string) list
-  | Text_of of made
   | Text_slice of { text : text; from : slice_end; upto : slice_end }
   | Joined_items of { array : array; separator : text }
   | Type_text of dynamic
@@ -343,7 +342,7 @@ let of_kind (k : Value_kind.t option) : class_ option =
   | Some (Value_kind.Array items) -> Option.map (fun c -> Array_class c) (Classes.of_shape items)
   | Some _ | None -> None
 
-let global_functions = [ "String"; "Number"; "to_number"; "to_i32"; "to_i64"; "div_trunc"; "div_floor"; "wrap_i32" ]
+let global_functions = [ "Number"; "to_number"; "to_i32"; "to_i64"; "div_trunc"; "div_floor"; "wrap_i32" ]
 
 let builtin_built (e : Ast.expression) =
   match e with
@@ -717,10 +716,6 @@ and text_node b (e : Ast.expression) : text =
             | Binary { operator = Add; left; right; _ } ->
                 let l = piece b left in
                 node e (Joined_text (l, piece b right))
-            | Call { callee = Name ("String", (Global _ | Undeclared), _); arguments = [ Single a ]; position; _ } -> (
-                match piece b a with
-                | Made m -> node e (Text_of m)
-                | Text_piece _ -> refuse "`String` of a string (its text is itself)" (Some position))
             | Call { callee = Member { receiver; key = "slice"; position = at; _ }; arguments = [ Single a; Single z ]; _ }
               when Node_kinds.natural facts receiver = Some Value_kind.Text ->
                 let t = text b receiver in
@@ -1204,7 +1199,6 @@ let counted_nodes (p : program) : (counted * key * key) list =
         piece l;
         piece r
     | Template (_, pieces) -> List.iter (fun (p, _) -> piece p) pieces
-    | Text_of m -> made m
     | Text_slice { text = t; from; upto } ->
         text t;
         slice_end from;

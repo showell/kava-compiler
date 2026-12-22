@@ -152,10 +152,8 @@ let () =
   compiled "const xs: i64[] = [1];\nconst ys: i64[] = xs;\nprint_line(`${xs === ys} ${xs !== ys}`);";
   compiled "print_line(`${Number(\"1\")}`);";
   compiled "const args: string[] = process.argv;\nprint_line(`${args.length} ${Number(args[0])}`);";
-  compiled "print_line(`${String(1)}`);";
-  compiled "const n: number = 0.5;\nconst k: i64 = 3;\nprint_line(`${String(n)} ${String(k) === \"3\"}`);";
-  refused "print_line(`${String(\"a\")}`);" "`String` of a value that is not a number or an integer";
-  refused "print_line(`${String(true)}`);" "`String` of a value that is not a number or an integer";
+  compiled "print_line(`${1}`);";
+  compiled "const n: number = 0.5;\nconst k: i64 = 3;\nprint_line(`${n} ${`${k}` === \"3\"}`);";
   refused "print_line(`${Symbol(1)}`);" "a call of anything but a top-level function, Math's methods, to_number, to_i32, to_i64, wrap_i32, div_trunc, div_floor, index_of_from, Number or String of one value, or a string's methods";
   refused "print_line(`${Array}`);" "the global `Array`";
   refused "throw new Error(\"x\");" "throw";

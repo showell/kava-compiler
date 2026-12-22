@@ -32,8 +32,8 @@ function makeChecksum(seed) {
     add(...values) {
       // SUPPORTS for ... of, over an array
       for (const value of values) {
-        // SUPPORTS String(x), and for ... of over a string
-        for (const ch of String(value)) sum = (sum * 31 + ch.char_code_at(0)) % 1000003;
+        // SUPPORTS a template's text, and for ... of over a string
+        for (const ch of `${value}`) sum = (sum * 31 + ch.char_code_at(0)) % 1000003;
       }
     },
     value: () => sum,

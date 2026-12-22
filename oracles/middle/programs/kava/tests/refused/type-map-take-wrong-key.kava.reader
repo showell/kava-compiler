@@ -1,16 +1,16 @@
 kava-reader 1
 file	"type-map-take-wrong-key.kava"
 strip_edits	3
-strip_edits	0	{start=173, end=177, text=""}
-strip_edits	1	{start=184, end=207, text=""}
-strip_edits	2	{start=230, end=240, text=""}
+strip_edits	0	{start=186, end=190, text=""}
+strip_edits	1	{start=197, end=220, text=""}
+strip_edits	2	{start=243, end=253, text=""}
 checked_edits	6
-checked_edits	0	{start=173, end=177, text=""}
-checked_edits	1	{start=177, end=182, text="let"}
-checked_edits	2	{start=184, end=207, text=""}
-checked_edits	3	{start=220, end=220, text=" if (!((m instanceof Map && Array.from(m).every(([$kava_key_1, $kava_value_1]) => typeof $kava_key_1 === \"string\" && (Array.isArray($kava_value_1) && $kava_value_1.every(($kava_item_2) => typeof $kava_item_2 === \"number\")))))) $kava_fail(\"kava: type m: Map<string, number[]> failed (type-map-take-wrong-key.kava, line 2)\");"}
-checked_edits	4	{start=230, end=240, text=""}
-checked_edits	5	{start=253, end=253, text=" if (!((Array.isArray(row) && row.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type row: number[] failed (type-map-take-wrong-key.kava, line 3)\");"}
+checked_edits	0	{start=186, end=190, text=""}
+checked_edits	1	{start=190, end=195, text="let"}
+checked_edits	2	{start=197, end=220, text=""}
+checked_edits	3	{start=233, end=233, text=" if (!((m instanceof Map && Array.from(m).every(([$kava_key_1, $kava_value_1]) => typeof $kava_key_1 === \"string\" && (Array.isArray($kava_value_1) && $kava_value_1.every(($kava_item_2) => typeof $kava_item_2 === \"number\")))))) $kava_fail(\"kava: type m: Map<string, number[]> failed (type-map-take-wrong-key.kava, line 2)\");"}
+checked_edits	4	{start=243, end=253, text=""}
+checked_edits	5	{start=266, end=266, text=" if (!((Array.isArray(row) && row.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type row: number[] failed (type-map-take-wrong-key.kava, line 3)\");"}
 body_wraps	0
 uses	8
 uses	0	{name="m", index=2, line=2, column=11, role=Bound, code=Ordinary}

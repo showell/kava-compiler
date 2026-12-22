@@ -200,39 +200,36 @@ a	74	4	18	29
 n	73	3	Text
 a	87	1	 
 a	73	4	18	44
-n	72	3	Call
-n	88	1	Name
-a	89	1	String
-a	89	2	Global	3
-a	89	3	18	52
-n	88	2	Single
-n	90	1	Member
-n	91	1	Name
-a	92	1	r
-a	92	2	Local	0	3
-a	92	3	18	59
-a	91	2	a
-a	91	3	18	60
-a	88	3	18	58
+n	72	3	Template
+a	88	1	
+a	88	1	
+n	88	2	Member
+n	89	1	Name
+a	90	1	r
+a	90	2	Local	0	3
+a	90	3	18	55
+a	89	2	a
+a	89	3	18	56
+a	88	3	18	53
 a	72	4	18	50
 a	3	capture	CapturesNothing
 a	3	form	Ordinary
 a	3	at	4	1
 a	2	2	Local	0	0
 n	1	statements	Expression
-n	93	1	Call
-n	94	1	Name
-a	95	1	print_line
-a	95	2	Global	19
-a	95	3	20	1
-n	94	2	Single
-n	96	1	Call
-n	97	1	Name
-a	98	1	fixed
-a	98	2	Local	0	0
-a	98	3	20	12
-a	97	3	20	17
-a	94	3	20	11
+n	91	1	Call
+n	92	1	Name
+a	93	1	print_line
+a	93	2	Global	19
+a	93	3	20	1
+n	92	2	Single
+n	94	1	Call
+n	95	1	Name
+a	96	1	fixed
+a	96	2	Local	0	0
+a	96	3	20	12
+a	95	3	20	17
+a	92	3	20	11
 n	1	scoping	Scoped
-a	99	1	fixed
+a	97	1	fixed
 a	1	capture	Captures

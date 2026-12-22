@@ -2,8 +2,6 @@ kava-proved 1
 traps	0
 declared-fields	0
 bindings	0
-expressions	3
-expression	0	9	18	Call	string
-expression	1	10	22	Binary	string
-expression	2	13	40	Call	string
+expressions	1
+expression	0	10	22	Binary	string
 signatures	0

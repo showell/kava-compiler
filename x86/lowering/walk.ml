@@ -734,7 +734,6 @@ and text ctx (e : Counted_tree.text) : Ir.reference =
         if after = "" then (joined, true) else (pieces_joined ctx (joined, true) (Ir.text_constant ctx.ir after, false), true)
       in
       fst (List.fold_left step (Ir.text_constant ctx.ir first, false) pieces)
-  | Text_of made -> fst (piece ctx (Made made))
   | Text_slice { text = t; from; upto } ->
       let end_writes (s : Counted_tree.slice_end) : bool = match s with Literal_end _ -> false | Integer_end x -> Counted_tree.writes x in
       let slice_end (s : Counted_tree.slice_end) : whole = match s with Literal_end n -> Known n | Integer_end x -> integer ctx x in

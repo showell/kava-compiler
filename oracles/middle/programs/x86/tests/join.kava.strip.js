@@ -14,7 +14,7 @@ console.log(`${strings.join(",")} ${strings.join("")} ${strings.join("...")} ${s
 // A long join, its length and a few slices.
 const parts = [];
 for (let i = 0; i < 20000; ++i) {
-  parts.push(String(1000000 + i));
+  parts.push(`${1000000 + i}`);
 }
 const long = parts.join(",");
 console.log(`${long.length} ${long.slice(0, 23)} ${long.slice(-23, long.length)} ${long.slice(70000, 70015)}`);

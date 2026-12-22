@@ -13,11 +13,11 @@ function ways(i) {
   const n = "acct-" + i;
   return [
     n,
-    "acct-" + String(i),
+    "acct-" + `${i}`,
     "ac" + "ct-" + i,
     ("xxacct-" + i + "yy").slice(2, 2 + n.length),
     ("acct-" + i + "zz").substring(0, n.length),
-    ["acct", String(i)].join("-"),
+    ["acct", `${i}`].join("-"),
     ("ACCT-" + i).to_lower_case(),
     ("acct-" + i).to_upper_case().to_lower_case(),
     ("bcct-" + i).replace("b", "a"),
@@ -86,18 +86,18 @@ print_line(`${letters.get("o")} ${letters.get("ox".slice(0, 1))} ${letters.get(S
 // Numbers made strings, as keys.
 const counts = {};
 for (let i = 0; i < 500; ++i) {
-  const k = String(i % 37);
+  const k = `${i % 37}`;
   counts[k] = (counts[k] || 0) + 1;
 }
 let total = 0;
-for (let j = 0; j < 37; ++j) total += counts["" + j] + counts[String(j)];
-print_line(`${total} ${counts["36"]} ${counts[String(3 * 12)]}`);
+for (let j = 0; j < 37; ++j) total += counts["" + j] + counts[`${j}`];
+print_line(`${total} ${counts["36"]} ${counts[`${3 * 12}`]}`);
 
 // Repeats and pads of the same bytes.
 const pads = new Set();
 pads.add("ab".repeat(5));
 pads.add("7".pad_start(12, "0"));
-print_line(`${pads.has("ababababab")} ${pads.has("abab" + "abab" + "ab")} ${pads.has("000000000007")} ${pads.has(String(7).pad_start(12, "0"))} ${pads.size}`);
+print_line(`${pads.has("ababababab")} ${pads.has("abab" + "abab" + "ab")} ${pads.has("000000000007")} ${pads.has(`${7}`.pad_start(12, "0"))} ${pads.size}`);
 
 // Keys built as the program runs against keys the program writes, whose
 // hashes are worked out before it runs (ObjectTable's `key_hash`): each

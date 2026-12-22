@@ -3,7 +3,7 @@ file	"number-reading.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	91
+uses	85
 uses	0	{name="texts", index=1, line=6, column=7, role=Bound, code=Ordinary}
 uses	1	{name="t", index=79, line=13, column=12, role=Bound, code=Ordinary}
 uses	2	{name="texts", index=81, line=13, column=17, role=Read, code=Ordinary}
@@ -89,12 +89,6 @@ uses	81	{name="radix", index=497, line=35, column=84, role=Read, code=Ordinary}
 uses	82	{name="radix", index=503, line=36, column=3, role=Assigned, code=Ordinary}
 uses	83	{name="radix", index=505, line=36, column=11, role=Read, code=Ordinary}
 uses	84	{name="print_line", index=510, line=38, column=1, role=Read, code=Ordinary}
-uses	85	{name="String", index=513, line=38, column=15, role=Read, code=Ordinary}
-uses	86	{name="String", index=518, line=38, column=30, role=Read, code=Ordinary}
-uses	87	{name="String", index=523, line=38, column=46, role=Read, code=Ordinary}
-uses	88	{name="String", index=528, line=38, column=61, role=Read, code=Ordinary}
-uses	89	{name="String", index=533, line=38, column=77, role=Read, code=Ordinary}
-uses	90	{name="String", index=539, line=38, column=91, role=Read, code=Ordinary}
 constants	4
 constants	0	1
 constants	1	79

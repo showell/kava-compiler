@@ -122,9 +122,8 @@ and computed_kind (facts : Program_facts.t) (e : expression) : Value_kind.t opti
       let is_text : bool = receiver_kind = Some Value_kind.Text in
       let is_array : bool = match receiver_kind with Some (Value_kind.Array _) -> true | _ -> false in
       let expected =
-        match Global_conversions.called e, callee with
-        | Some (String_of _), _ -> Some Value_kind.Text
-        | Some (Number_of _), _ -> Some Value_kind.Number
+        match Global_conversions.number_argument e, callee with
+        | Some _, _ -> Some Value_kind.Number
         | None, callee ->
         match callee with
         | Name (math_name, Global _, _) when Builtin_table.is_math_function math_name -> None

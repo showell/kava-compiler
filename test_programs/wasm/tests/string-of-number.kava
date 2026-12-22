@@ -1,14 +1,13 @@
-// String(n) of a number or an integer, lowered as the template `${n}`
-// is (wasm/lowering/lower.ml's String arm): node's text for each, -0,
+// The template `${n}` of a number or an integer: node's text for each, -0,
 // NaN, the infinities, fractions that round, exponents both ways, 1e21 and
 // past, and integers at the i32's and the safe range's edges; held to node.
 const numbers: number[] = [0, -0, 1, -1, 0.5, -0.5, 0.30000000000000004, 0.3333333333333333, 123456789.125, 1e20, 1e21, 1.5e21, -1e21, 1e-6, 1e-7, 1.25e-7, 5e-324, 1.7976931348623157e308, 9007199254740992, NaN, Infinity, -Infinity];
-for (const n of numbers) print_line(`${String(n)} ${String(n).length}`);
+for (const n of numbers) print_line(`${n} ${`${n}`.length}`);
 const wholes: i64[] = [0, 7, -7, 9007199254740991, -9007199254740991];
-for (const k of wholes) print_line(String(k));
+for (const k of wholes) print_line(`${k}`);
 const least: i32 = -2147483648;
-print_line(`${String(least)} ${String(least) === "-2147483648" ? 1 : 0}`);
+print_line(`${least} ${`${least}` === "-2147483648" ? 1 : 0}`);
 let joined: string = "";
-for (let i: i32 = 0; i < 5; ++i) joined = joined + String(to_number(i) * 0.25) + ",";
+for (let i: i32 = 0; i < 5; ++i) joined = joined + `${to_number(i) * 0.25}` + ",";
 print_line(joined);
-print_line(`${"1" === String(1) ? 1 : 0} ${String(1) !== "1" ? 1 : 0}`);
+print_line(`${"1" === `${1}` ? 1 : 0} ${`${1}` !== "1" ? 1 : 0}`);

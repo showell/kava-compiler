@@ -121,7 +121,7 @@ let () =
     (ran "// print_line writes its string as it is: a `%` is no format directive.\nprint_line(\"%s %d 100%\");\nprint_line(`100% ${3}`);\nprint_line(`50% off today`);\nprint_line(`%x %y % ${1}`);\nprint_line(`${5} %s ${6}`);\nconst p: string = \"%\";\nprint_line(`${p + \"z\"} ${p}`);\n")
     "%s %d 100%\n100% 3\n50% off today\n%x %y % 1\n5 %s 6\n%z %\n[exit 0]";
   same "an untyped number literal as a piece, String's argument and a truth"
-    (ran "print_line(`${\"a\" + 1.5} ${String(-0)} ${\"\" + 2 / 4}`);\nif (-0) print_line(\"yes\"); else print_line(\"no\");")
+    (ran "print_line(`${\"a\" + 1.5} ${-0} ${\"\" + 2 / 4}`);\nif (-0) print_line(\"yes\"); else print_line(\"no\");")
     "a1.5 0 0.5\nno\n[exit 0]"
 
 let () =
@@ -161,7 +161,7 @@ let counted_strings =
           keep(label(i + 1));\n\
           total += shortened(i);\n\
           const w: string = i % 2 === 0 ? label(i) : \"odd\";\n\
-          total += w.length + String(to_number(i) * 0.5).length + label(i).slice(1, 3).length + names.join(\",\").length;\n\
+          total += w.length + `${to_number(i) * 0.5}`.length + label(i).slice(1, 3).length + names.join(\",\").length;\n\
           switch (label(i % 3)) {\n\
             case \"L0\":\n\
               total += 1;\n\
@@ -186,14 +186,14 @@ let () =
 
 let () =
   same "a string assignment, a statement of its own"
-    (ran ~poison:true "function f(): void {\n  let s: string = \"a\" + String(1);\n  print_line(`${s}`);\n  s = \"q\";\n  print_line(`${s}`);\n}\nf();")
+    (ran ~poison:true "function f(): void {\n  let s: string = \"a\" + `${1}`;\n  print_line(`${s}`);\n  s = \"q\";\n  print_line(`${s}`);\n}\nf();")
     "a1\nq\n[exit 0]";
   same "a for's init in its own scope, under a brace-less if"
     (ran ~poison:true "function f(n: i64): void {\n  if (n > 0) for (let s: string = \"a\"; s.length < 3; s += \"b\") print_line(`${s}`);\n}\nf(1);\nf(0);\nf(2);")
     "a\nab\na\nab\n[exit 0]";
   same "a for's init in its own scope: a brace-less for in a loop, 100,000 trips in a 1 MB heap"
     (ran ~heap_cap:1_000_000L
-       "function g(): i64 {\n  let n: i64 = 0;\n  for (let k: i64 = 0; k < 100000; ++k) for (let s: string = \"a\" + String(k); s.length < 8; s += \"b\") n += 1;\n  return n;\n}\nprint_line(`${g()}`);")
+       "function g(): i64 {\n  let n: i64 = 0;\n  for (let k: i64 = 0; k < 100000; ++k) for (let s: string = \"a\" + `${k}`; s.length < 8; s += \"b\") n += 1;\n  return n;\n}\nprint_line(`${g()}`);")
     "211110\n[exit 0]"
 
 let () =
@@ -310,7 +310,7 @@ let () =
     (ran "function square(x: i64): i64 {\n  return x * x;\n}\nprint_line(`${square(3)}`);\nprint_line(`${square(4294967296)}`);")
     "9\nkava: i64 overflow: `*` (pin.kava, line 2, column 12)\n[exit 1]";
   same "a number's text (X3 step 8): a piece's 0, String's and a concatenation's"
-    (ran "let z: number = 1.5;\nconst m: number = -0;\nprint_line(`${z} ${-z} ${0.1 + 0.2} ${z * 1e21} ${m} ${String(m) + \"|\"} ${\"n\" + m} ${1 / m} ${z / 0 - z / 0}`);")
+    (ran "let z: number = 1.5;\nconst m: number = -0;\nprint_line(`${z} ${-z} ${0.1 + 0.2} ${z * 1e21} ${m} ${`${m}` + \"|\"} ${\"n\" + m} ${1 / m} ${z / 0 - z / 0}`);")
     "1.5 -1.5 0.30000000000000004 1.5e+21 0 0| n0 -Infinity NaN\n[exit 0]";
   same "near miss: an integer binding" (ran "let z: i64 = 1;\nprint_line(`${z}`);") "1\n[exit 0]";
   same "div_trunc and div_floor: the quotient cut toward 0, or floored by a remainder of the divisor's other sign"
@@ -349,7 +349,7 @@ let () =
     "not compiled yet: a member `.foo` (line 1, column 47)|not compiled yet: an integer of a dynamic value (a conversion to an integer comes with the first site that needs one) (line 1, column 50)";
   same "a local that starts as an integer literal, settled an i32 by its uses, keeps the i32 overflow trap"
     (ran "function sumTo(n: i32): i32 {\n  let total = 0;\n  for (let i: i32 = 1; i <= n; ++i) total += i;\n  return total;\n}\nprint_line(`${sumTo(65536)}`);") "kava: i32 overflow: `+=` (pin.kava, line 3, column 43)\n[exit 1]";
-  same "near miss: String of an integer, a number and a boolean" (ran "let a: i64 = 7;\nconst z: number = -0;\nprint_line(`${String(a) + String(z) + String(a > 1)}`);") "70true\n[exit 0]";
+  same "near miss: String of an integer, a number and a boolean" (ran "let a: i64 = 7;\nconst z: number = -0;\nprint_line(`${`${a}` + `${z}` + `${a > 1}`}`);") "70true\n[exit 0]";
   same "near miss: div_trunc" (ran "let a: i64 = 7;\nprint_line(`${div_trunc(a, 2)}`);") "3\n[exit 0]";
   same "a Math method x86 doesn't compile is refused by name, before any kind is asked"
     (refused_with "let a: i64 = 7;\nmath_sign(to_number(a));" "a call of math_sign") "not compiled yet: a call of math_sign";

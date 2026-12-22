@@ -1,1 +1,1 @@
-kava: type: `s[i]` reads at `i`, which is number, no integer: an index is a whole number, and a read outside the string or array traps: type the index `i32` where it is declared, or convert it: `to_i32(...)` (line 25, column 47)
+kava: builtins: `String` isn't in kava: its builtins are listed in LANGUAGE.md, section 2.19 (line 21, column 13)

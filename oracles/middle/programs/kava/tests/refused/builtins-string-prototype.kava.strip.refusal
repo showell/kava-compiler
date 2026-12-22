@@ -1,1 +1,1 @@
-kava: builtins: this writes into `String.prototype`, and kava's builtins are fixed: name your own function instead (line 3, column 1)
+kava: builtins: `String` isn't in kava: its builtins are listed in LANGUAGE.md, section 2.19 (line 3, column 1)

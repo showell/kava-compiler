@@ -16,7 +16,7 @@ for (let round: i32 = 0; round < 40; ++round) {
   for (let k: i32 = 0; k < names.length; ++k) {
     const score: i32 = scores[k] + round % 5;
     const name: string = names[k].slice(0, 1).to_upper_case() + names[k].slice(1, names[k].length);
-    report += name.pad_end(8, ".") + String(score).pad_end(4, " ") + "#".repeat(score % 12) + "\n";
+    report += name.pad_end(8, ".") + `${score}`.pad_end(4, " ") + "#".repeat(score % 12) + "\n";
   }
   report += "-".repeat(24) + "\n";
 }

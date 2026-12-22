@@ -14,7 +14,7 @@
 -- switch's subject and case test, a for's test and update, a string
 -- method's receiver and argument, a printed template, a nested call, an item and
 -- a field store, a global's = and +=, a Holding local's += and s = s + x,
--- two declarators, push, a conditional's test, String(n); a drop two calls
+-- two declarators, push, a conditional's test, a template; a drop two calls
 -- deep; the place's own compound assignment (READ += DROP, whose read of
 -- its target is implicit), as a statement and as a for's update, for each
 -- place that can be assigned; read from
@@ -71,7 +71,7 @@ const POSITIONS = {
   {"declare_multi", "const a: string = READ, b: string = DROP;\n    const s: string = a + b;"},
   {"push_one", "const xs: string[] = [];\n    xs.push(two(READ, DROP));\n    const s: string = xs[0];"},
   {"cond_test", "const s: string = READ === \"ab\" ? two(READ, DROP) : READ + \"?\";"},
-  {"string_of", "const s: string = String(READ.length) + two(READ, DROP);"},
+  {"templated", "const s: string = `${READ.length}` + two(READ, DROP);"},
   {"deep_arg", "const s: string = two(READ, DROP2);"},
   {"deep_plus", "const s: string = READ + DROP2;"},
 }

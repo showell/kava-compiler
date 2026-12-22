@@ -17,9 +17,9 @@ checked_edits	6	{start=464, end=464, text=" if (!($kava_is_i64(t))) $kava_fail(\
 checked_edits	7	{start=616, end=628, text=""}
 checked_edits	8	{start=640, end=640, text=" if (!(($kava_is_record(r, [\"a\"]) && $kava_is_i64(r.a)))) $kava_fail(\"kava: type r: { a: i64 } failed (pattern-places.kava, line 16)\");"}
 checked_edits	9	{start=654, end=660, text="{ const result ="}
-checked_edits	10	{start=715, end=715, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (pattern-places.kava, line 4)\"); return result; }"}
+checked_edits	10	{start=712, end=712, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (pattern-places.kava, line 4)\"); return result; }"}
 body_wraps	0
-uses	24
+uses	23
 uses	0	{name="fixed", index=1, line=4, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=8, line=5, column=9, role=Bound, code=Ordinary}
 uses	2	{name="xs", index=22, line=7, column=3, role=Read, code=Ordinary}
@@ -39,11 +39,10 @@ uses	15	{name="xs", index=94, line=18, column=10, role=Read, code=Ordinary}
 uses	16	{name="join", index=96, line=18, column=13, role=Field, code=Ordinary}
 uses	17	{name="ys", index=103, line=18, column=31, role=Read, code=Ordinary}
 uses	18	{name="join", index=105, line=18, column=34, role=Field, code=Ordinary}
-uses	19	{name="String", index=112, line=18, column=52, role=Read, code=Ordinary}
-uses	20	{name="r", index=114, line=18, column=59, role=Read, code=Ordinary}
-uses	21	{name="a", index=116, line=18, column=61, role=Field, code=Ordinary}
-uses	22	{name="print_line", index=120, line=20, column=1, role=Read, code=Ordinary}
-uses	23	{name="fixed", index=122, line=20, column=12, role=Read, code=Ordinary}
+uses	19	{name="r", index=113, line=18, column=55, role=Read, code=Ordinary}
+uses	20	{name="a", index=115, line=18, column=57, role=Field, code=Ordinary}
+uses	21	{name="print_line", index=119, line=20, column=1, role=Read, code=Ordinary}
+uses	22	{name="fixed", index=121, line=20, column=12, role=Read, code=Ordinary}
 constants	4
 constants	0	8
 constants	1	30
@@ -53,7 +52,7 @@ ghost_names	0
 ghost_fields	0
 loops	0
 bodies	1
-bodies	0	{first=7, past=119}
+bodies	0	{first=7, past=118}
 loop_bodies	0
 sites	3
 sites	0	{index=38, kind=Called("slice")}
@@ -63,9 +62,9 @@ cost_claims	0
 loop_claims	0
 sizes	0
 functions	1
-functions	0	{name="fixed", first=7, past=119}
+functions	0	{name="fixed", first=7, past=118}
 bodies_typed	1
-bodies_typed	0	{first=7, past=119, typed=true}
+bodies_typed	0	{first=7, past=118, typed=true}
 edge_guards	0
 owned_declared	0
 parameter_holds	0

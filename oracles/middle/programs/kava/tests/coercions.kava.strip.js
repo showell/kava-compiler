@@ -5,7 +5,7 @@ function f(a, b, s, xs, words, r) {
   console.log(`slot ${a} ${s}`);
   console.log(`${a < 2} ${s < "z"}`);
   console.log(`${a + (b) - 1} ${-a} ${+a}`);
-  console.log(`${String(a)} ${Number(s)}`);
+  console.log(`${a} ${Number(s)}`);
   console.log(`${Math.floor(a + 0.5)}`);
   console.log(`${s.includes("b")} ${s.indexOf("c")}`);
   print_untyped(xs[b], r["a"]);

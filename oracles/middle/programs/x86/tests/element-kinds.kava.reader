@@ -3,7 +3,7 @@ file	"element-kinds.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	240
+uses	236
 uses	0	{name="whole", index=1, line=7, column=7, role=Bound, code=Ordinary}
 uses	1	{name="whole", index=11, line=8, column=1, role=Read, code=Ordinary}
 uses	2	{name="print_line", index=18, line=9, column=1, role=Read, code=Ordinary}
@@ -204,46 +204,42 @@ uses	196	{name="texts_sorted", index=838, line=101, column=1, role=Read, code=Or
 uses	197	{name="sort", index=840, line=101, column=14, role=Field, code=Ordinary}
 uses	198	{name="a", index=843, line=101, column=20, role=Bound, code=Ordinary}
 uses	199	{name="b", index=845, line=101, column=23, role=Bound, code=Ordinary}
-uses	200	{name="String", index=849, line=101, column=30, role=Read, code=Ordinary}
-uses	201	{name="a", index=851, line=101, column=37, role=Read, code=Ordinary}
-uses	202	{name="String", index=854, line=101, column=42, role=Read, code=Ordinary}
-uses	203	{name="b", index=856, line=101, column=49, role=Read, code=Ordinary}
-uses	204	{name="String", index=862, line=101, column=59, role=Read, code=Ordinary}
-uses	205	{name="a", index=864, line=101, column=66, role=Read, code=Ordinary}
-uses	206	{name="String", index=867, line=101, column=71, role=Read, code=Ordinary}
-uses	207	{name="b", index=869, line=101, column=78, role=Read, code=Ordinary}
-uses	208	{name="print_line", index=878, line=102, column=1, role=Read, code=Ordinary}
-uses	209	{name="texts_sorted", index=881, line=102, column=15, role=Read, code=Ordinary}
-uses	210	{name="spread", index=886, line=105, column=7, role=Bound, code=Ordinary}
-uses	211	{name="whole", index=890, line=105, column=20, role=Read, code=Ordinary}
-uses	212	{name="joined", index=903, line=106, column=7, role=Bound, code=Ordinary}
-uses	213	{name="concat", index=911, line=106, column=23, role=Field, code=Ordinary}
-uses	214	{name="concat", index=920, line=106, column=43, role=Field, code=Ordinary}
-uses	215	{name="print_line", index=927, line=107, column=1, role=Read, code=Ordinary}
-uses	216	{name="spread", index=930, line=107, column=15, role=Read, code=Ordinary}
-uses	217	{name="spread", index=937, line=107, column=32, role=Read, code=Ordinary}
-uses	218	{name="length", index=939, line=107, column=39, role=Field, code=Ordinary}
-uses	219	{name="joined", index=941, line=107, column=49, role=Read, code=Ordinary}
-uses	220	{name="mapped", index=946, line=110, column=7, role=Bound, code=Ordinary}
-uses	221	{name="map", index=956, line=110, column=26, role=Field, code=Ordinary}
-uses	222	{name="x", index=959, line=110, column=31, role=Bound, code=Ordinary}
-uses	223	{name="x", index=962, line=110, column=37, role=Read, code=Ordinary}
-uses	224	{name="mapped", index=967, line=111, column=1, role=Read, code=Ordinary}
-uses	225	{name="kept", index=975, line=112, column=7, role=Bound, code=Ordinary}
-uses	226	{name="filter", index=987, line=112, column=27, role=Field, code=Ordinary}
-uses	227	{name="x", index=990, line=112, column=35, role=Bound, code=Ordinary}
-uses	228	{name="x", index=993, line=112, column=41, role=Read, code=Ordinary}
-uses	229	{name="kept", index=1000, line=113, column=1, role=Read, code=Ordinary}
-uses	230	{name="push", index=1002, line=113, column=6, role=Field, code=Ordinary}
-uses	231	{name="print_line", index=1008, line=114, column=1, role=Read, code=Ordinary}
-uses	232	{name="mapped", index=1011, line=114, column=15, role=Read, code=Ordinary}
-uses	233	{name="mapped", index=1018, line=114, column=32, role=Read, code=Ordinary}
-uses	234	{name="kept", index=1023, line=114, column=45, role=Read, code=Ordinary}
-uses	235	{name="letters", index=1028, line=115, column=7, role=Bound, code=Ordinary}
-uses	236	{name="split", index=1032, line=115, column=23, role=Field, code=Ordinary}
-uses	237	{name="letters", index=1037, line=116, column=1, role=Read, code=Ordinary}
-uses	238	{name="print_line", index=1044, line=117, column=1, role=Read, code=Ordinary}
-uses	239	{name="letters", index=1047, line=117, column=15, role=Read, code=Ordinary}
+uses	200	{name="a", index=850, line=101, column=33, role=Read, code=Ordinary}
+uses	201	{name="b", index=854, line=101, column=42, role=Read, code=Ordinary}
+uses	202	{name="a", index=861, line=101, column=56, role=Read, code=Ordinary}
+uses	203	{name="b", index=865, line=101, column=65, role=Read, code=Ordinary}
+uses	204	{name="print_line", index=874, line=102, column=1, role=Read, code=Ordinary}
+uses	205	{name="texts_sorted", index=877, line=102, column=15, role=Read, code=Ordinary}
+uses	206	{name="spread", index=882, line=105, column=7, role=Bound, code=Ordinary}
+uses	207	{name="whole", index=886, line=105, column=20, role=Read, code=Ordinary}
+uses	208	{name="joined", index=899, line=106, column=7, role=Bound, code=Ordinary}
+uses	209	{name="concat", index=907, line=106, column=23, role=Field, code=Ordinary}
+uses	210	{name="concat", index=916, line=106, column=43, role=Field, code=Ordinary}
+uses	211	{name="print_line", index=923, line=107, column=1, role=Read, code=Ordinary}
+uses	212	{name="spread", index=926, line=107, column=15, role=Read, code=Ordinary}
+uses	213	{name="spread", index=933, line=107, column=32, role=Read, code=Ordinary}
+uses	214	{name="length", index=935, line=107, column=39, role=Field, code=Ordinary}
+uses	215	{name="joined", index=937, line=107, column=49, role=Read, code=Ordinary}
+uses	216	{name="mapped", index=942, line=110, column=7, role=Bound, code=Ordinary}
+uses	217	{name="map", index=952, line=110, column=26, role=Field, code=Ordinary}
+uses	218	{name="x", index=955, line=110, column=31, role=Bound, code=Ordinary}
+uses	219	{name="x", index=958, line=110, column=37, role=Read, code=Ordinary}
+uses	220	{name="mapped", index=963, line=111, column=1, role=Read, code=Ordinary}
+uses	221	{name="kept", index=971, line=112, column=7, role=Bound, code=Ordinary}
+uses	222	{name="filter", index=983, line=112, column=27, role=Field, code=Ordinary}
+uses	223	{name="x", index=986, line=112, column=35, role=Bound, code=Ordinary}
+uses	224	{name="x", index=989, line=112, column=41, role=Read, code=Ordinary}
+uses	225	{name="kept", index=996, line=113, column=1, role=Read, code=Ordinary}
+uses	226	{name="push", index=998, line=113, column=6, role=Field, code=Ordinary}
+uses	227	{name="print_line", index=1004, line=114, column=1, role=Read, code=Ordinary}
+uses	228	{name="mapped", index=1007, line=114, column=15, role=Read, code=Ordinary}
+uses	229	{name="mapped", index=1014, line=114, column=32, role=Read, code=Ordinary}
+uses	230	{name="kept", index=1019, line=114, column=45, role=Read, code=Ordinary}
+uses	231	{name="letters", index=1024, line=115, column=7, role=Bound, code=Ordinary}
+uses	232	{name="split", index=1028, line=115, column=23, role=Field, code=Ordinary}
+uses	233	{name="letters", index=1033, line=116, column=1, role=Read, code=Ordinary}
+uses	234	{name="print_line", index=1040, line=117, column=1, role=Read, code=Ordinary}
+uses	235	{name="letters", index=1043, line=117, column=15, role=Read, code=Ordinary}
 constants	29
 constants	0	1
 constants	1	56
@@ -269,11 +265,11 @@ constants	20	676
 constants	21	736
 constants	22	777
 constants	23	828
-constants	24	886
-constants	25	903
-constants	26	946
-constants	27	975
-constants	28	1028
+constants	24	882
+constants	25	899
+constants	26	942
+constants	27	971
+constants	28	1024
 ghost_names	0
 ghost_fields	0
 loops	6
@@ -285,9 +281,9 @@ loops	4	{first=545, past=571}
 loops	5	{first=576, past=601}
 bodies	4
 bodies	0	{first=799, past=802}
-bodies	1	{first=848, past=876}
-bodies	2	{first=962, past=965}
-bodies	3	{first=993, past=998}
+bodies	1	{first=848, past=872}
+bodies	2	{first=958, past=961}
+bodies	3	{first=989, past=994}
 loop_bodies	6
 loop_bodies	0	{line=50, first=337, past=355}
 loop_bodies	1	{line=57, first=455, past=477}
@@ -320,23 +316,23 @@ sites	20	{index=764, kind=Called("unshift")}
 sites	21	{index=791, kind=Called("sort")}
 sites	22	{index=806, kind=Called("reverse")}
 sites	23	{index=840, kind=Called("sort")}
-sites	24	{index=889, kind=Spread}
-sites	25	{index=892, kind=Spread}
-sites	26	{index=911, kind=Called("concat")}
-sites	27	{index=920, kind=Called("concat")}
-sites	28	{index=956, kind=Called("map")}
-sites	29	{index=987, kind=Called("filter")}
-sites	30	{index=1002, kind=Called("push")}
-sites	31	{index=1032, kind=Called("split")}
+sites	24	{index=885, kind=Spread}
+sites	25	{index=888, kind=Spread}
+sites	26	{index=907, kind=Called("concat")}
+sites	27	{index=916, kind=Called("concat")}
+sites	28	{index=952, kind=Called("map")}
+sites	29	{index=983, kind=Called("filter")}
+sites	30	{index=998, kind=Called("push")}
+sites	31	{index=1028, kind=Called("split")}
 cost_claims	0
 loop_claims	0
 sizes	0
 functions	0
 bodies_typed	4
 bodies_typed	0	{first=799, past=802, typed=false}
-bodies_typed	1	{first=848, past=876, typed=false}
-bodies_typed	2	{first=962, past=965, typed=false}
-bodies_typed	3	{first=993, past=998, typed=false}
+bodies_typed	1	{first=848, past=872, typed=false}
+bodies_typed	2	{first=958, past=961, typed=false}
+bodies_typed	3	{first=989, past=994, typed=false}
 edge_guards	0
 owned_declared	0
 parameter_holds	0

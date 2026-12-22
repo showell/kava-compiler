@@ -5,7 +5,7 @@ bindings	3
 binding	0	11	10	number
 binding	1	18	5	number
 binding	2	19	10	number
-expressions	39
+expressions	38
 expression	0	4	26	Binary	number
 expression	1	4	48	Binary	number
 expression	2	4	57	Binary	number
@@ -35,14 +35,13 @@ expression	25	16	35	Binary	string
 expression	26	16	41	Binary	string
 expression	27	16	46	Binary	string
 expression	28	16	52	Binary	string
-expression	29	16	60	Call	string
-expression	30	16	63	Binary	number
-expression	31	17	17	Binary	number
-expression	32	19	19	Binary	boolean
-expression	33	19	25	Step	number
-expression	34	20	13	Binary	number
-expression	35	22	26	Binary	number
-expression	36	22	40	Binary	number
-expression	37	22	54	Binary	number
-expression	38	22	67	Binary	number
+expression	29	16	59	Binary	number
+expression	30	17	17	Binary	number
+expression	31	19	19	Binary	boolean
+expression	32	19	25	Step	number
+expression	33	20	13	Binary	number
+expression	34	22	26	Binary	number
+expression	35	22	40	Binary	number
+expression	36	22	54	Binary	number
+expression	37	22	67	Binary	number
 signatures	0

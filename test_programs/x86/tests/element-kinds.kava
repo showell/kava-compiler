@@ -98,7 +98,7 @@ sorted.sort((a, b) => a - b);
 sorted.reverse();
 print_line(`${sorted[0]} ${sorted[3] * 4}`);
 const texts_sorted = [3, 1, "2"];
-texts_sorted.sort((a, b) => (String(a) < String(b) ? -1 : String(a) > String(b) ? 1 : 0));
+texts_sorted.sort((a, b) => (`${a}` < `${b}` ? -1 : `${a}` > `${b}` ? 1 : 0));
 print_line(`${texts_sorted}`);
 
 // Spreads append each item, and a concat its items or itself.

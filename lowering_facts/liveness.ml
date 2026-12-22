@@ -295,7 +295,7 @@ let fresh_parts t (whole : expression) : expression list =
       when List.for_all (function Field _ -> true | Object_spread _ -> false) parts -> all_made e
     | Some { form = Array_literal; _ }, Array_lit (items, _)
       when List.for_all (function Single _ -> true | Spread _ -> false) items -> all_made e
-    | Some { form = Text_joined | Templated | Sliced | Joined | Stringified | Remade | Boxed; _ }, _ -> Some [ e ]
+    | Some { form = Text_joined | Templated | Sliced | Joined | Remade | Boxed; _ }, _ -> Some [ e ]
     | Some _, _ -> None
     | None, (Number _ | Boolean _ | Text _ | Null | Undefined) -> Some []
     | None, _ -> (

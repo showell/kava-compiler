@@ -816,7 +816,7 @@ let () =
   same "`own let` of two names is refused" (ownership_outcome "own let a = \"x\", b = \"y\";\nprint_line(`${a} ${b}`);\n")
     "found 1:9 `own let` and `own const` declare one name";
   same "near miss: one name each" (ownership_outcome "own let a = \"x\";\nown let b = \"y\";\nprint_line(`${a} ${b}`);\n") "moves [] appends [] takes []";
-  same "an owned String(n)'s character is a value" (ownership_outcome "own let s = String(1);\nconst c = s[0];\ns = \"b\";\nprint_line(`${c}`);\n") "moves [] appends [] takes []";
+  same "an owned `${n}`'s character is a value" (ownership_outcome "own let s = `${1}`;\nconst c = s[0];\ns = \"b\";\nprint_line(`${c}`);\n") "moves [] appends [] takes []";
   same "an owned typeof answer's character is a value" (ownership_outcome "own let s = typeof 1;\nconst c = s[0];\ns = \"b\";\nprint_line(`${c}`);\n") "moves [] appends [] takes []";
   same "near miss: an owned name nothing types lends its item" (ownership_outcome "const n = 1;\nown let s = \"\" + n;\nconst c = s[0];\ns = \"b\";\nprint_line(`${c}`);\n") 
     "found 3:11 `s[...]` is lent by `s`, and this use would keep it: use it in place, or take it out (`s.take(i)`)";
@@ -1366,7 +1366,7 @@ let () =
     (fun (said, text, expected) -> same said (found_of_outcome text) expected)
     [ ("`Object.keys` written", "Object.keys = 1;\n", "builtins 1:1 " ^ obj);
       ("`Array.isArray` written", "Array.isArray = 1;\n", "builtins 1:1 " ^ over "over `Array.isArray`");
-      ("`String.fromCharCode` written by a compound assignment", "String.fromCharCode += 1;\n", "builtins 1:1 " ^ over "over `String.fromCharCode`");
+      ("`Array.isArray` written by a compound assignment", "Array.isArray += 1;\n", "builtins 1:1 " ^ over "over `Array.isArray`");
       ("`Number.x` stepped", "++Number.x;\n", "builtins 1:1 " ^ over "over `Number.x`");
       ("`Object.keys` written by a string key", "Object[\"keys\"] = 1;\n", "builtins 1:1 " ^ obj);
       ("`Object.keys` written by a template key", "Object[`keys`] = 1;\n", "builtins 1:1 " ^ obj);
@@ -1875,7 +1875,7 @@ let () =
     same name (outcome refused) expected;
     same ("near miss: " ^ name) (outcome fixed) "accepted"
   in
-  let made = "type P = { tags: string[] };\nfunction made(n: i64): own P {\n  return { tags: [String(n)] };\n}\n" in
+  let made = "type P = { tags: string[] };\nfunction made(n: i64): own P {\n  return { tags: [`${n}`] };\n}\n" in
   let in_main body = made ^ "function main(): void {\n" ^ body ^ "}\nmain();\n" in
   pair "Q8: an own result bound to a plain const"
     (in_main "  const p = made(1);\n  print_line(`${p.tags.length}`);\n")
@@ -1894,20 +1894,20 @@ let () =
     (made ^ "function keep(own ps: P[]): own P[] {\n  return ps;\n}\nfunction main(): void {\n  own const a: P[] = [];\n  own const b = keep(own a);\n  print_line(`${b.length}`);\n}\nmain();\n")
     "found 11:17 `a` is spent: it was handed over at line 10";
   pair "Q8: of two plain names given own results, the first in written order is refused"
-    "type P = { tags: string[] };\nfunction made(n: i64): own P {\n  return { tags: [String(n)] };\n}\nfunction main(): void {\n  let q: P = { tags: [] };\n  const p = made(1);\n  q = made(2);\n  print_line(`${p.tags.length} ${q.tags.length}`);\n}\nmain();\n"
-    "type P = { tags: string[] };\nfunction made(n: i64): own P {\n  return { tags: [String(n)] };\n}\nfunction main(): void {\n  own let q: P = { tags: [] };\n  own const p = made(1);\n  q = made(2);\n  print_line(`${p.tags.length} ${q.tags.length}`);\n}\nmain();\n"
+    "type P = { tags: string[] };\nfunction made(n: i64): own P {\n  return { tags: [`${n}`] };\n}\nfunction main(): void {\n  let q: P = { tags: [] };\n  const p = made(1);\n  q = made(2);\n  print_line(`${p.tags.length} ${q.tags.length}`);\n}\nmain();\n"
+    "type P = { tags: string[] };\nfunction made(n: i64): own P {\n  return { tags: [`${n}`] };\n}\nfunction main(): void {\n  own let q: P = { tags: [] };\n  own const p = made(1);\n  q = made(2);\n  print_line(`${p.tags.length} ${q.tags.length}`);\n}\nmain();\n"
     "found 7:13 fact left out: `made`'s result is `own`, and the plain name `p` doesn't hold it, so nothing would free it: hold it, `own const p = ...`";
   pair "Q8: a closure giving a captured plain let an own result"
-    "type P = { tags: string[] };\nfunction made(n: i64): own P {\n  return { tags: [String(n)] };\n}\nfunction main(): void {\n  let p: P = { tags: [] };\n  const g = (): void => { p = made(3); };\n  g();\n  print_line(`${p.tags.length}`);\n}\nmain();\n"
-    "type P = { tags: string[] };\nfunction made(n: i64): own P {\n  return { tags: [String(n)] };\n}\nfunction main(): void {\n  const g = (): void => {\n    own const p = made(3);\n    print_line(`${p.tags.length}`);\n  };\n  g();\n}\nmain();\n"
+    "type P = { tags: string[] };\nfunction made(n: i64): own P {\n  return { tags: [`${n}`] };\n}\nfunction main(): void {\n  let p: P = { tags: [] };\n  const g = (): void => { p = made(3); };\n  g();\n  print_line(`${p.tags.length}`);\n}\nmain();\n"
+    "type P = { tags: string[] };\nfunction made(n: i64): own P {\n  return { tags: [`${n}`] };\n}\nfunction main(): void {\n  const g = (): void => {\n    own const p = made(3);\n    print_line(`${p.tags.length}`);\n  };\n  g();\n}\nmain();\n"
     "found 7:31 fact left out: `made`'s result is `own`, and the plain name `p` doesn't hold it, so nothing would free it: hold it, declare it `own let p`";
   pair "Q8: a top-level name is exempt where it is declared, not where it is given a new value"
-    "type P = { tags: string[] };\nfunction made(n: i64): own P {\n  return { tags: [String(n)] };\n}\nlet p = made(1);\np = made(2);\nprint_line(`${p.tags.length}`);\n"
-    "type P = { tags: string[] };\nfunction made(n: i64): own P {\n  return { tags: [String(n)] };\n}\nown let p = made(1);\np = made(2);\nprint_line(`${p.tags.length}`);\n"
+    "type P = { tags: string[] };\nfunction made(n: i64): own P {\n  return { tags: [`${n}`] };\n}\nlet p = made(1);\np = made(2);\nprint_line(`${p.tags.length}`);\n"
+    "type P = { tags: string[] };\nfunction made(n: i64): own P {\n  return { tags: [`${n}`] };\n}\nown let p = made(1);\np = made(2);\nprint_line(`${p.tags.length}`);\n"
     "found 6:5 fact left out: `made`'s result is `own`, and the plain name `p` doesn't hold it, so nothing would free it: hold it, declare it `own let p`";
   pair "Q8: an arrow function's own result, as a declared function's"
-    "type P = { tags: string[] };\nconst made = (n: i64): own P => {\n  return { tags: [String(n)] };\n};\nfunction main(): void {\n  const p = made(1);\n  print_line(`${p.tags.length}`);\n}\nmain();\n"
-    "type P = { tags: string[] };\nconst made = (n: i64): own P => {\n  return { tags: [String(n)] };\n};\nfunction main(): void {\n  own const p = made(1);\n  print_line(`${p.tags.length}`);\n}\nmain();\n"
+    "type P = { tags: string[] };\nconst made = (n: i64): own P => {\n  return { tags: [`${n}`] };\n};\nfunction main(): void {\n  const p = made(1);\n  print_line(`${p.tags.length}`);\n}\nmain();\n"
+    "type P = { tags: string[] };\nconst made = (n: i64): own P => {\n  return { tags: [`${n}`] };\n};\nfunction main(): void {\n  own const p = made(1);\n  print_line(`${p.tags.length}`);\n}\nmain();\n"
     "found 6:13 fact left out: `made`'s result is `own`, and the plain name `p` doesn't hold it, so nothing would free it: hold it, `own const p = ...`";
   pair "Q8: a top-level declaration is made once, but one in a top-level loop is made each pass"
     (made ^ "for (let i: i64 = 0; i < 2; ++i) {\n  const p = made(i);\n  print_line(`${p.tags.length}`);\n}\n")
@@ -2032,7 +2032,7 @@ let () =
     | Error (refusal : Refusal.t) -> Printf.sprintf "%s %s %s" (Refusal.step_word refusal.rule) (place refusal.position) refusal.why
   in
   let made =
-    "type P = { tags: string[] };\ntype W = { p: P, n: number };\ntype H = { ps: P[] };\nfunction made(n: i64): own P {\n  return { tags: [String(n)] };\n}\n"
+    "type P = { tags: string[] };\ntype W = { p: P, n: number };\ntype H = { ps: P[] };\nfunction made(n: i64): own P {\n  return { tags: [`${n}`] };\n}\n"
   in
   let in_main body = made ^ "function main(): void {\n" ^ body ^ "}\nmain();\n" in
   let contains text part =

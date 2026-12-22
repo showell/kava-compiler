@@ -3,7 +3,7 @@ file	"number-text.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	37
+uses	36
 uses	0	{name="print_line", index=0, line=4, column=1, role=Read, code=Ordinary}
 uses	1	{name="print_line", index=32, line=5, column=1, role=Read, code=Ordinary}
 uses	2	{name="print_line", index=55, line=6, column=1, role=Read, code=Ordinary}
@@ -27,34 +27,33 @@ uses	19	{name="print_line", index=182, line=14, column=1, role=Read, code=Ordina
 uses	20	{name="halves", index=185, line=14, column=15, role=Read, code=Ordinary}
 uses	21	{name="print_line", index=189, line=15, column=1, role=Read, code=Ordinary}
 uses	22	{name="print_line", index=211, line=16, column=1, role=Read, code=Ordinary}
-uses	23	{name="String", index=228, line=16, column=54, role=Read, code=Ordinary}
-uses	24	{name="print_line", index=236, line=17, column=1, role=Read, code=Ordinary}
-uses	25	{name="sum", index=250, line=18, column=5, role=Bound, code=Ordinary}
-uses	26	{name="i", index=257, line=19, column=10, role=Bound, code=Ordinary}
-uses	27	{name="i", index=261, line=19, column=17, role=Read, code=Ordinary}
-uses	28	{name="i", index=266, line=19, column=27, role=Updated, code=Ordinary}
-uses	29	{name="sum", index=269, line=20, column=3, role=Assigned, code=Ordinary}
-uses	30	{name="sum", index=271, line=20, column=9, role=Read, code=Ordinary}
-uses	31	{name="print_line", index=276, line=22, column=1, role=Read, code=Ordinary}
-uses	32	{name="sum", index=279, line=22, column=15, role=Read, code=Ordinary}
-uses	33	{name="sum", index=281, line=22, column=22, role=Read, code=Ordinary}
-uses	34	{name="sum", index=285, line=22, column=36, role=Read, code=Ordinary}
-uses	35	{name="sum", index=289, line=22, column=50, role=Read, code=Ordinary}
-uses	36	{name="sum", index=293, line=22, column=63, role=Read, code=Ordinary}
+uses	23	{name="print_line", index=235, line=17, column=1, role=Read, code=Ordinary}
+uses	24	{name="sum", index=249, line=18, column=5, role=Bound, code=Ordinary}
+uses	25	{name="i", index=256, line=19, column=10, role=Bound, code=Ordinary}
+uses	26	{name="i", index=260, line=19, column=17, role=Read, code=Ordinary}
+uses	27	{name="i", index=265, line=19, column=27, role=Updated, code=Ordinary}
+uses	28	{name="sum", index=268, line=20, column=3, role=Assigned, code=Ordinary}
+uses	29	{name="sum", index=270, line=20, column=9, role=Read, code=Ordinary}
+uses	30	{name="print_line", index=275, line=22, column=1, role=Read, code=Ordinary}
+uses	31	{name="sum", index=278, line=22, column=15, role=Read, code=Ordinary}
+uses	32	{name="sum", index=280, line=22, column=22, role=Read, code=Ordinary}
+uses	33	{name="sum", index=284, line=22, column=36, role=Read, code=Ordinary}
+uses	34	{name="sum", index=288, line=22, column=50, role=Read, code=Ordinary}
+uses	35	{name="sum", index=292, line=22, column=63, role=Read, code=Ordinary}
 constants	1
 constants	0	151
 ghost_names	0
 ghost_fields	0
 loops	2
 loops	0	{first=156, past=182}
-loops	1	{first=254, past=276}
+loops	1	{first=253, past=275}
 bodies	0
 loop_bodies	2
 loop_bodies	0	{line=11, first=171, past=182}
-loop_bodies	1	{line=19, first=268, past=276}
+loop_bodies	1	{line=19, first=267, past=275}
 sites	2
 sites	0	{index=174, kind=Called("push")}
-sites	1	{index=271, kind=GrownBy("sum")}
+sites	1	{index=270, kind=GrownBy("sum")}
 cost_claims	0
 loop_claims	0
 sizes	0
