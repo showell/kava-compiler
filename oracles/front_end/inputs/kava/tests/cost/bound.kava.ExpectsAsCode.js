@@ -16,7 +16,7 @@ function shadowed(xs       )                             {
 }
 
                   
-                                                  
+                    
  
 
 function declarators(xs       )                             {
@@ -26,7 +26,7 @@ function declarators(xs       )                             {
 }
 
                      
-                                                  
+                    
  
 
 function countdown(xs       )                             {
@@ -37,7 +37,7 @@ function countdown(xs       )                             {
 }
 
                    
-                                                  
+                    
  
 
 function chained(xs       )                             {
@@ -53,7 +53,7 @@ function chained(xs       )                             {
 }
 
                  
-                                                  
+                    
  
 
 function joined(xs       )                             {
@@ -66,7 +66,7 @@ function joined(xs       )                             {
 }
 
                 
-                                                  
+                    
  
 
 function stepped(n     , step     )                                                  {

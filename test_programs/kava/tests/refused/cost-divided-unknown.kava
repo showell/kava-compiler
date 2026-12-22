@@ -9,7 +9,7 @@ function halved(xs: i64[], k: i64): i64 cost linear(xs.length) {
 }
 
 size halved(n) {
-  return [Array.from({ length: n }, (_, i) => i), 1];
+  return [range(n), 1];
 }
 
 print_line(`${halved([4, 5, 6], 2)}`);

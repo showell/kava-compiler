@@ -8,7 +8,7 @@ function total(xs) cost linear(xs.length) {
 }
 
 size total(n) {
-  return [Array.from({ length: n }, (_, i) => i)];
+  return [range(n)];
 }
 
 print_line(`${total([1, 2])}`);

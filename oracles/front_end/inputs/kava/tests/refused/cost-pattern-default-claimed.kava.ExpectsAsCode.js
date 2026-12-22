@@ -8,7 +8,7 @@ function total(g         )                            {
 }
 
                
-                                               
+                                  
  
 
 function heads(grid         )                               {
@@ -18,6 +18,6 @@ function heads(grid         )                               {
 }
 
                
-                                               
+                                  
  
 print_line(`${heads([[], []])}`);

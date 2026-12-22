@@ -5,6 +5,6 @@ function main(grid         )                               {
   return t;
 }
               
-                                                   
+                                      
  
 print_line(`${main([[1, 2], [3]])}`);

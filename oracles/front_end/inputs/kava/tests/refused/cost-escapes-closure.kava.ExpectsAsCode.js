@@ -17,6 +17,6 @@ function f(xs       )                             {
   }
 }
            
-                                                  
+                    
  
 print_line(`${f([1, 2, 3])}`);

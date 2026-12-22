@@ -7,6 +7,6 @@ function widest(grid         )                               {
   return t;
 }
                 
-                                                   
+                                      
  
 print_line(`${widest([[1, 2], [3]])}`);

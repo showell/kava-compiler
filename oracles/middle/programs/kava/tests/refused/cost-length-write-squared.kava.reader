@@ -7,7 +7,7 @@ strip_edits	2	{start=304, end=321, text=""}
 strip_edits	3	{start=322, end=327, text=""}
 strip_edits	4	{start=327, end=350, text=""}
 strip_edits	5	{start=360, end=365, text=""}
-strip_edits	6	{start=450, end=535, text=""}
+strip_edits	6	{start=450, end=505, text=""}
 checked_edits	11
 checked_edits	0	{start=285, end=292, text=""}
 checked_edits	1	{start=295, end=300, text=""}
@@ -21,7 +21,7 @@ checked_edits	8	{start=437, end=443, text="{ const result ="}
 checked_edits	9	{start=446, end=446, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-length-write-squared.kava, line 2)\"); return result; }"}
 checked_edits	10	{start=450, end=459, text="function $kava_size_main"}
 body_wraps	0
-uses	27
+uses	23
 uses	0	{name="main", index=1, line=2, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=2, column=15, role=Bound, code=Ordinary}
 uses	2	{name="k", index=9, line=2, column=26, role=Bound, code=Ordinary}
@@ -40,29 +40,23 @@ uses	14	{name="xs", index=55, line=5, column=19, role=Read, code=Ordinary}
 uses	15	{name="c", index=58, line=5, column=25, role=Updated, code=Ordinary}
 uses	16	{name="c", index=61, line=6, column=10, role=Read, code=Ordinary}
 uses	17	{name="n", index=67, line=9, column=11, role=Bound, code=Ordinary}
-uses	18	{name="Array", index=72, line=10, column=11, role=Read, code=Ordinary}
-uses	19	{name="from", index=74, line=10, column=17, role=Field, code=Ordinary}
-uses	20	{name="n", index=79, line=10, column=32, role=Read, code=Ordinary}
-uses	21	{name="_", index=83, line=10, column=38, role=Bound, code=Ordinary}
-uses	22	{name="i", index=85, line=10, column=41, role=Bound, code=Ordinary}
-uses	23	{name="i", index=88, line=10, column=47, role=Read, code=Ordinary}
-uses	24	{name="n", index=91, line=10, column=51, role=Read, code=Ordinary}
-uses	25	{name="print_line", index=101, line=12, column=1, role=Read, code=Ordinary}
-uses	26	{name="main", index=104, line=12, column=15, role=Read, code=Ordinary}
+uses	18	{name="range", index=72, line=10, column=11, role=Read, code=Ordinary}
+uses	19	{name="n", index=74, line=10, column=17, role=Read, code=Ordinary}
+uses	20	{name="n", index=77, line=10, column=21, role=Read, code=Ordinary}
+uses	21	{name="print_line", index=87, line=12, column=1, role=Read, code=Ordinary}
+uses	22	{name="main", index=90, line=12, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	53
 ghost_names	0
 ghost_fields	0
 loops	1
 loops	0	{first=50, past=60}
-bodies	3
+bodies	2
 bodies	0	{first=31, past=63}
-bodies	1	{first=88, past=89}
-bodies	2	{first=70, past=100}
+bodies	1	{first=70, past=86}
 loop_bodies	1
 loop_bodies	0	{line=5, first=57, past=60}
-sites	1
-sites	0	{index=74, kind=Called("from")}
+sites	0
 cost_claims	1
 cost_claims	0	{name="main", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=23, line=2, column=60}, body=Framed({open=352, close=447}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=2, index=3}, {name=Named("k"), shape=Typed(i64, "i64"), hold=Shared, rest=false, line=2, index=9}, {name=Named("rs"), shape=Typed(Record([("length", i64)]), "{ length: i64 }"), hold=Shared, rest=false, line=2, index=13}], result_said=true, bound_to=""}
 loop_claims	0
@@ -70,10 +64,9 @@ sizes	1
 sizes	0	"main"
 functions	1
 functions	0	{name="main", first=31, past=63}
-bodies_typed	3
+bodies_typed	2
 bodies_typed	0	{first=31, past=63, typed=true}
-bodies_typed	1	{first=88, past=89, typed=false}
-bodies_typed	2	{first=70, past=100, typed=false}
+bodies_typed	1	{first=70, past=86, typed=false}
 edge_guards	1
 edge_guards	0	{name="main", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type xs: i64[]", line=2}, {position=1, test="$kava_is_i64($kava_a[1])", what="type k: i64", line=2}, {position=2, test="($kava_is_record($kava_a[2], [\"length\"]) && $kava_is_i64($kava_a[2].length))", what="type rs: { length: i64 }", line=2}]}
 owned_declared	0

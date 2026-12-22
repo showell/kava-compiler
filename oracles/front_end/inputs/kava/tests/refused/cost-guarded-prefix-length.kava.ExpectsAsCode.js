@@ -9,12 +9,12 @@ function g(a       , b                 )                            {
   return s;
 }
            
-                                                                 
+                                   
  
 function f(xs       )                             {
   return g(xs, { length: 0 });
 }
            
-                                                  
+                    
  
 print_line(`${f([1, 2, 3])}`);

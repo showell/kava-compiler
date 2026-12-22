@@ -156,6 +156,7 @@ let rows =
     row ~answer:Boolean g "is_nan" None (Some [ Number ]);
     row g "index_of_starting_at" None (Some [ Text; Text; Index ]);
     row ~answer:Text g "string_from_char_code" None (Some [ Index ]);
+    row ~answer:(Array_of (Whole I64)) g "range" None (Some [ Index ]);
     row g "print_line" None (Some [ Text ]);
     canvas "background" [ Text ];
     canvas "fill" [ Text ];

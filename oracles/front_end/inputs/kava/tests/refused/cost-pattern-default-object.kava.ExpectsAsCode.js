@@ -8,6 +8,6 @@ function keyed(objs              )                               {
 }
 
                
-                                                       
+                                          
  
 print_line(`${keyed([{ j: 1 }])}`);

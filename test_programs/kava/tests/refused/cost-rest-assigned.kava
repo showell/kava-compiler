@@ -12,6 +12,6 @@ function main(words: string[]): i64 cost linear(words.length) {
 }
 
 size main(n) {
-  return [Array.from({ length: n }, () => "w".repeat(n))];
+  return [range(n).map(() => "w".repeat(n))];
 }
 print_line(`${main(["ab", "c"])}`);

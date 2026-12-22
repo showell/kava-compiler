@@ -12,6 +12,6 @@ function f(xs: i64[]): i64 cost quadratic(xs.length) {
   return t;
 }
 size f(n) {
-  return [Array.from({ length: n }, (_, i) => i)];
+  return [range(n)];
 }
 print_line(`${f([1, 2, 3])}`);

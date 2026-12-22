@@ -12,9 +12,9 @@ function total(rows: i64[]): i64 cost linear(rows.length) {
 }
 
 size sum(n) {
-  return [Array.from({ length: n }, (_, i) => i)];
+  return [range(n)];
 }
 
 size total(n) {
-  return [Array.from({ length: n }, (_, i) => i)];
+  return [range(n)];
 }

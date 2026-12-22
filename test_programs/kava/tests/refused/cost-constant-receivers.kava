@@ -9,5 +9,5 @@ function consonants(xs: string[]): i64 cost linear(xs.length) {
 }
 
 size consonants(n) {
-  return [Array.from({ length: n }, (_, i) => "b" + i)];
+  return [range(n).map((i) => "b" + i)];
 }

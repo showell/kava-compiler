@@ -29,7 +29,7 @@ function firstThree(xs       )                    {
 }
 
                     
-                                                  
+                    
  
 
 function sum(xs       )                             {
@@ -39,7 +39,7 @@ function sum(xs       )                             {
 }
 
              
-                                                  
+                    
  
 
 function weighted(xs       )                                {
@@ -49,7 +49,7 @@ function weighted(xs       )                                {
 }
 
                   
-                                                      
+                                      
  
 
 print_line(`${vowels("javascript")} ${firstThree([4, 5, 6, 7])} ${sum([1, 2])} ${weighted([1, 2, 3])}`);

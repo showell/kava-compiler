@@ -5,7 +5,7 @@ function total(vs: i64[]): i64 cost linear(vs.length) {
   return s;
 }
 size total(n) {
-  return [Array.from({ length: n }, (_, i) => i)];
+  return [range(n)];
 }
 function scan(k: i64): i64 cost linear(k) {
   let t: i64 = 0;
@@ -24,5 +24,5 @@ function work(xs: i64[], ys: i64[]): i64 cost linear(xs.length) {
 }
 
 size work(n) {
-  return [Array.from({ length: n }, (_, i) => i), Array.from({ length: n }, (_, i) => i)];
+  return [range(n), range(n)];
 }

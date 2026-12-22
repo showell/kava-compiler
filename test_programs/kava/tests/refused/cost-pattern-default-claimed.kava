@@ -8,7 +8,7 @@ function total(g: i64[][]): i64 cost linear(g.length) {
 }
 
 size total(n) {
-  return [Array.from({ length: n }, () => [])];
+  return [range(n).map(() => [])];
 }
 
 function heads(grid: i64[][]): i64 cost linear(grid.length) {
@@ -18,6 +18,6 @@ function heads(grid: i64[][]): i64 cost linear(grid.length) {
 }
 
 size heads(n) {
-  return [Array.from({ length: n }, () => [])];
+  return [range(n).map(() => [])];
 }
 print_line(`${heads([[], []])}`);

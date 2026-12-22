@@ -8,7 +8,7 @@ function difference(ys       )                             {
 }
 
                     
-                                                  
+                    
  
 
 function sum(ys       )                             {
@@ -19,7 +19,7 @@ function sum(ys       )                             {
 }
 
              
-                                                  
+                    
  
 
 function bound(ys       )                             {
@@ -29,7 +29,7 @@ function bound(ys       )                             {
 }
 
                
-                                                  
+                    
  
 
 function scan(k     )                     {
@@ -47,7 +47,7 @@ function passed(ys       )                             {
 }
 
                 
-                                                  
+                    
  
 
 print_line(`${difference([5])} ${sum([5])} ${bound([5])} ${passed([5])}`);

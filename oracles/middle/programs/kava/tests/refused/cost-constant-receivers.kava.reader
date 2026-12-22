@@ -5,7 +5,7 @@ strip_edits	0	{start=300, end=310, text=""}
 strip_edits	1	{start=311, end=316, text=""}
 strip_edits	2	{start=316, end=339, text=""}
 strip_edits	3	{start=354, end=364, text=""}
-strip_edits	4	{start=548, end=627, text=""}
+strip_edits	4	{start=548, end=611, text=""}
 checked_edits	9
 checked_edits	0	{start=300, end=310, text=""}
 checked_edits	1	{start=311, end=316, text=""}
@@ -17,7 +17,7 @@ checked_edits	6	{start=525, end=531, text="{ const result ="}
 checked_edits	7	{start=544, end=544, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-constant-receivers.kava, line 2)\"); return result; }"}
 checked_edits	8	{start=548, end=563, text="function $kava_size_consonants"}
 body_wraps	0
-uses	28
+uses	27
 uses	0	{name="consonants", index=1, line=2, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=2, column=21, role=Bound, code=Ordinary}
 uses	2	{name="xs", index=14, line=2, column=52, role=Read, code=Clausal}
@@ -40,12 +40,11 @@ uses	18	{name="x", index=78, line=6, column=51, role=Read, code=Ordinary}
 uses	19	{name="seen", index=83, line=8, column=10, role=Read, code=Ordinary}
 uses	20	{name="length", index=85, line=8, column=15, role=Field, code=Ordinary}
 uses	21	{name="n", index=91, line=11, column=17, role=Bound, code=Ordinary}
-uses	22	{name="Array", index=96, line=12, column=11, role=Read, code=Ordinary}
-uses	23	{name="from", index=98, line=12, column=17, role=Field, code=Ordinary}
-uses	24	{name="n", index=103, line=12, column=32, role=Read, code=Ordinary}
-uses	25	{name="_", index=107, line=12, column=38, role=Bound, code=Ordinary}
-uses	26	{name="i", index=109, line=12, column=41, role=Bound, code=Ordinary}
-uses	27	{name="i", index=114, line=12, column=53, role=Read, code=Ordinary}
+uses	22	{name="range", index=96, line=12, column=11, role=Read, code=Ordinary}
+uses	23	{name="n", index=98, line=12, column=17, role=Read, code=Ordinary}
+uses	24	{name="map", index=101, line=12, column=20, role=Field, code=Ordinary}
+uses	25	{name="i", index=104, line=12, column=25, role=Bound, code=Ordinary}
+uses	26	{name="i", index=109, line=12, column=37, role=Read, code=Ordinary}
 constants	3
 constants	0	20
 constants	1	32
@@ -56,8 +55,8 @@ loops	1
 loops	0	{first=29, past=82}
 bodies	3
 bodies	0	{first=19, past=87}
-bodies	1	{first=112, past=115}
-bodies	2	{first=94, past=118}
+bodies	1	{first=107, past=110}
+bodies	2	{first=94, past=113}
 loop_bodies	1
 loop_bodies	0	{line=4, first=36, past=82}
 sites	5
@@ -65,7 +64,7 @@ sites	0	{index=42, kind=Called("index_of")}
 sites	1	{index=55, kind=Called("includes")}
 sites	2	{index=67, kind=Called("index_of")}
 sites	3	{index=76, kind=Called("push")}
-sites	4	{index=98, kind=Called("from")}
+sites	4	{index=101, kind=Called("map")}
 cost_claims	1
 cost_claims	0	{name="consonants", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=11, line=2, column=40}, body=Framed({open=341, close=545}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(string), "string[]"), hold=Shared, rest=false, line=2, index=3}], result_said=true, bound_to=""}
 loop_claims	0
@@ -75,8 +74,8 @@ functions	1
 functions	0	{name="consonants", first=19, past=87}
 bodies_typed	3
 bodies_typed	0	{first=19, past=87, typed=true}
-bodies_typed	1	{first=112, past=115, typed=false}
-bodies_typed	2	{first=94, past=118, typed=false}
+bodies_typed	1	{first=107, past=110, typed=false}
+bodies_typed	2	{first=94, past=113, typed=false}
 edge_guards	1
 edge_guards	0	{name="consonants", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => typeof $kava_item_1 === \"string\"))", what="type xs: string[]", line=2}]}
 owned_declared	0

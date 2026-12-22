@@ -6,6 +6,6 @@ function f(xs       )                             {
   return s;
 }
            
-                                                  
+                    
  
 print_line(`${f([1, 2, 3])}`);

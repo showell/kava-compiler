@@ -15,7 +15,7 @@ function pairs(xs       )                             {
   return t;
 }
                
-                                                  
+                    
  
 
 // A row made fresh on each pass, so only the inner loop grows it, and
@@ -31,7 +31,7 @@ function rows(xs       )                                {
   return t;
 }
               
-                                                  
+                    
  
 
 // A counter stepped by `++` in one loop is sized by that loop (near
@@ -44,7 +44,7 @@ function counted(xs       )                             {
   return t;
 }
                  
-                                                  
+                    
  
 
 // Written from itself once, outside any loop (near cost-fresh-self-concat),
@@ -59,7 +59,7 @@ function joined(xs       )                             {
   return t;
 }
                 
-                                                  
+                    
  
 
 // A buffer declared once and reset to `[]` as its loop body's first
@@ -77,7 +77,7 @@ function reset(xs       )                                {
   return t;
 }
                
-                                                  
+                    
  
 
 // Overwritten by index below its length, in nested loops (near
@@ -93,7 +93,7 @@ function overwritten(xs       )                             {
   return t;
 }
                      
-                                                  
+                    
  
 
 // Grown once a trip of one loop, one value a push, and read through an
@@ -107,7 +107,7 @@ function spread(xs       )                             {
   return t;
 }
                 
-                                                  
+                    
  
 
 // Read in a callback as a receiver alone (near cost-fresh-captured).
@@ -120,7 +120,7 @@ function looked_up(xs       )                             {
   return t;
 }
                    
-                                                  
+                    
  
 
 print_line(`${pairs([1, 2, 3])}`);

@@ -9,6 +9,6 @@ function heads(grid: i64[][]): i64 cost linear(grid.length) {
 }
 
 size heads(n) {
-  return [Array.from({ length: n }, () => [])];
+  return [range(n).map(() => [])];
 }
 print_line(`${heads([[], []])}`);

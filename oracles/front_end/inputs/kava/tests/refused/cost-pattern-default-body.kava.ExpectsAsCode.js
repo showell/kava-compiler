@@ -12,6 +12,6 @@ function heads(words          )                                {
 }
 
                
-                                               
+                                  
  
 print_line(`${heads(["", ""])}`);

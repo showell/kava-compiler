@@ -4,6 +4,6 @@ function main(xs: i64[], s: string): i64 cost linear(xs.length) {
 }
 
 size main(n) {
-  return [Array.from({ length: n }, (_, i) => i), "ab".repeat(n)];
+  return [range(n), "ab".repeat(n)];
 }
 print_line(`${main([1, 2, 3], "-")}`);

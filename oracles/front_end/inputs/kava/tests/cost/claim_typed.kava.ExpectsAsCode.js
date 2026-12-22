@@ -7,7 +7,7 @@ function total(xs       , label)                             {
 }
 
                
-                                                       
+                         
  
 
 print_line(`${total([1, 2], "w")}`);

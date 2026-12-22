@@ -7,5 +7,5 @@ function firstOf(xs: number[], ys: number[]): number cost constant {
 }
 
 size firstOf(n) {
-  return [Array.from({ length: n }, (_, i) => i), Array.from({ length: n }, (_, i) => i)];
+  return [range(n), range(n)];
 }

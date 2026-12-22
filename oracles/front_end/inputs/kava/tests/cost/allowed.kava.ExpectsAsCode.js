@@ -23,7 +23,7 @@ function reads(xs       )                                {
 }
 
                
-                                                  
+                    
  
 
 function pair(a       , b       )                            {
@@ -33,7 +33,7 @@ function pair(a       , b       )                            {
 }
 
               
-                                                       
+                         
  
 
 function collected(xs       )                             {
@@ -47,7 +47,7 @@ function collected(xs       )                             {
 }
 
                    
-                                                  
+                    
  
 
 print_line(`${reads([1, 2, 3])} ${pair([4, 5], [6])} ${collected([7, 8])}`);

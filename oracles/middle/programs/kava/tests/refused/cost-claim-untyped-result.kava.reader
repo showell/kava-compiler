@@ -2,13 +2,13 @@ kava-reader 1
 file	"cost-claim-untyped-result.kava"
 strip_edits	2
 strip_edits	0	{start=413, end=436, text=""}
-strip_edits	1	{start=497, end=565, text=""}
+strip_edits	1	{start=497, end=535, text=""}
 checked_edits	3
 checked_edits	0	{start=414, end=414, text="/* "}
 checked_edits	1	{start=436, end=436, text=" */"}
 checked_edits	2	{start=497, end=507, text="function $kava_size_total"}
 body_wraps	0
-uses	19
+uses	15
 uses	0	{name="total", index=1, line=4, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=4, column=16, role=Bound, code=Ordinary}
 uses	2	{name="xs", index=8, line=4, column=32, role=Read, code=Clausal}
@@ -20,29 +20,23 @@ uses	7	{name="s", index=25, line=6, column=23, role=Updated, code=Ordinary}
 uses	8	{name="x", index=27, line=6, column=28, role=Read, code=Ordinary}
 uses	9	{name="s", index=30, line=7, column=10, role=Read, code=Ordinary}
 uses	10	{name="n", index=36, line=10, column=12, role=Bound, code=Ordinary}
-uses	11	{name="Array", index=41, line=11, column=11, role=Read, code=Ordinary}
-uses	12	{name="from", index=43, line=11, column=17, role=Field, code=Ordinary}
-uses	13	{name="n", index=48, line=11, column=32, role=Read, code=Ordinary}
-uses	14	{name="_", index=52, line=11, column=38, role=Bound, code=Ordinary}
-uses	15	{name="i", index=54, line=11, column=41, role=Bound, code=Ordinary}
-uses	16	{name="i", index=57, line=11, column=47, role=Read, code=Ordinary}
-uses	17	{name="print_line", index=62, line=14, column=1, role=Read, code=Ordinary}
-uses	18	{name="total", index=65, line=14, column=15, role=Read, code=Ordinary}
+uses	11	{name="range", index=41, line=11, column=11, role=Read, code=Ordinary}
+uses	12	{name="n", index=43, line=11, column=17, role=Read, code=Ordinary}
+uses	13	{name="print_line", index=48, line=14, column=1, role=Read, code=Ordinary}
+uses	14	{name="total", index=51, line=14, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	21
 ghost_names	0
 ghost_fields	0
 loops	1
 loops	0	{first=18, past=29}
-bodies	3
+bodies	2
 bodies	0	{first=13, past=32}
-bodies	1	{first=57, past=58}
-bodies	2	{first=39, past=61}
+bodies	1	{first=39, past=47}
 loop_bodies	1
 loop_bodies	0	{line=6, first=25, past=29}
-sites	2
+sites	1
 sites	0	{index=25, kind=Grown("s")}
-sites	1	{index=43, kind=Called("from")}
 cost_claims	1
 cost_claims	0	{name="total", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=5, line=4, column=20}, body=Framed({open=438, close=494}), kind=Function, parameters=[{name=Named("xs"), shape=Untyped, hold=Shared, rest=false, line=4, index=3}], result_said=false, bound_to=""}
 loop_claims	0
@@ -50,10 +44,9 @@ sizes	1
 sizes	0	"total"
 functions	1
 functions	0	{name="total", first=13, past=32}
-bodies_typed	3
+bodies_typed	2
 bodies_typed	0	{first=13, past=32, typed=false}
-bodies_typed	1	{first=57, past=58, typed=false}
-bodies_typed	2	{first=39, past=61, typed=false}
+bodies_typed	1	{first=39, past=47, typed=false}
 edge_guards	0
 owned_declared	0
 parameter_holds	0

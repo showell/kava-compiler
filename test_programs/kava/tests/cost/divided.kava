@@ -10,7 +10,7 @@ function halved(xs: i64[]): i64 cost linear(xs.length) {
 }
 
 size halved(n) {
-  return [Array.from({ length: n }, (_, i) => i)];
+  return [range(n)];
 }
 
 function thirds(xs: i64[]): i64 cost linear(xs.length) {
@@ -21,7 +21,7 @@ function thirds(xs: i64[]): i64 cost linear(xs.length) {
 }
 
 size thirds(n) {
-  return [Array.from({ length: n }, (_, i) => i)];
+  return [range(n)];
 }
 
 print_line(`${halved([4, 5, 6])} ${thirds([7, 8, 9])}`);

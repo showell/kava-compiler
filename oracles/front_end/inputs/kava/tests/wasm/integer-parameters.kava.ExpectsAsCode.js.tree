@@ -150,7 +150,7 @@ n	49	statements	Return
 n	51	1	Call
 n	52	1	Name
 a	53	1	math_floor
-a	53	2	Global	21
+a	53	2	Global	22
 a	53	3	27	10
 n	52	2	Single
 n	54	1	Binary
@@ -197,7 +197,7 @@ a	68	1	Remainder
 n	68	2	Call
 n	69	1	Name
 a	70	1	math_floor
-a	70	2	Global	21
+a	70	2	Global	22
 a	70	3	30	10
 n	69	2	Single
 n	71	1	Binary

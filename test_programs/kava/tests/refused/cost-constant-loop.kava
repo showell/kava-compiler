@@ -6,5 +6,5 @@ function last(xs: i64[]): i64 cost constant {
 }
 
 size last(n) {
-  return [Array.from({ length: n }, (_, i) => i)];
+  return [range(n)];
 }

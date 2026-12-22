@@ -5,7 +5,7 @@ function total(vs       )                             {
   return s;
 }
                
-                                                  
+                    
  
 function scan(k     )                     {
   let t      = 0;
@@ -23,5 +23,5 @@ function work(xs       , ys       )                             {
 }
 
               
-                                                                                          
+                              
  

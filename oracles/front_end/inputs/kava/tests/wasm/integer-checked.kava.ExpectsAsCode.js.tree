@@ -1755,7 +1755,7 @@ a	686	1
 n	686	2	Call
 n	687	1	Name
 a	688	1	math_min
-a	688	2	Global	28
+a	688	2	Global	29
 a	688	3	69	15
 n	687	2	Single
 n	689	1	Number
@@ -1783,7 +1783,7 @@ a	687	3	69	23
 n	686	2	Call
 n	699	1	Name
 a	700	1	math_max
-a	700	2	Global	29
+a	700	2	Global	30
 a	700	3	69	42
 n	699	2	Single
 n	701	1	Call

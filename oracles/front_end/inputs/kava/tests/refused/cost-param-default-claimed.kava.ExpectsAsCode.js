@@ -6,6 +6,6 @@ function main(xs, c = [...xs])               {
 }
 
               
-                                              
+                                 
  
 print_line(`${main([1, 2])}`);

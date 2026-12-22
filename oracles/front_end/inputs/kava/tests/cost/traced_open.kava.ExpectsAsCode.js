@@ -15,7 +15,7 @@ function copied(xs       )                             {
 }
 
                 
-                                                  
+                    
  
 
 function chosen(xs       , ys       )                                         {
@@ -26,7 +26,7 @@ function chosen(xs       , ys       )                                         {
 }
 
                 
-                                                                                                  
+                                      
  
 
 function halved(xs       )                             {
@@ -37,7 +37,7 @@ function halved(xs       )                             {
 }
 
                 
-                                                  
+                    
  
 
 function counted(xs       )                             {
@@ -49,7 +49,7 @@ function counted(xs       )                             {
 }
 
                  
-                                                  
+                    
  
 
 function span(from     , to     )                                                              {
@@ -68,7 +68,7 @@ function sliced(xs       , from     , to     )                                  
 }
 
                 
-                                                        
+                          
  
 
 function boxed(xs       )                             {
@@ -79,7 +79,7 @@ function boxed(xs       )                             {
 }
 
                
-                                                  
+                    
  
 
 function listed(xs       )                             {
@@ -91,7 +91,7 @@ function listed(xs       )                             {
 }
 
                 
-                                                  
+                    
  
 
 function searched(xs       )                                  {
@@ -105,7 +105,7 @@ function searched(xs       )                                  {
 }
 
                   
-                                                  
+                    
  
 
 print_line(`${searched([1, 2])} ${listed([1, 2])} ${boxed([1, 2])} ${copied([1, 2])} ${chosen([1], [2, 3])} ${halved([4, 5, 6])} ${counted([7, 8])} ${span(1, 4)} ${sliced([1, 2, 3], 1, 2)}`);

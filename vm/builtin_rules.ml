@@ -326,6 +326,9 @@ let ({ machine = walked; listed = listed; _ } : array_from_values_result) = (arr
 | Error (Run_status.Unsupported (why)) -> ((Value_rules.fault_got (walked) (((why) ^ ((Value_rules.line_note (site))))))))
 end)
 | Heap.Array_of -> ((Value_rules.alloc (machine) (Heap.array_of ((Builtin_arguments.to_values arguments)))))
+| Heap.Range -> ((match (Builtin_arguments.number_at arguments 0) with
+| Some (n) when (((F64.is_gte (n) (0.0))) && ((((F64.is_lte (n) (10000000.0))) && ((F64.is_eq ((F64.div_trunc_by (n) (1.0))) (n)))))) -> ((Value_rules.alloc (machine) (Heap.array_of ((Rlist.of_list (List.init (int_of_float n) (fun i -> Heap.Number (float_of_int i))))))))
+| _ -> ((Value_rules.fault_got (machine) (("unsupported: `range` of anything but a whole number from 0 to 10,000,000" ^ ((Value_rules.line_note (site)))))))))
 | (Heap.Make_map | Heap.Make_set) -> ((Value_rules.error_got (machine) (Heap.Type_error) (("Constructor " ^ ((Heap.native_name (native))) ^ " requires 'new'")) (site)))
 | (Heap.Array_from | Heap.Log | Heap.Paint (_) | Heap.Move (_) | Heap.Sense (_) | Heap.Timing (_) | Heap.On_click | Heap.On_collect) -> ((Crash.crash "BuiltinRules.native_called: the VM runs a builtin that makes an effect or calls back itself")))
 
@@ -366,6 +369,9 @@ s := (object_ : Value_rules.got).machine;
 let from_char_code = (Value_rules.alloc (!s) (Heap.Builtin (Heap.From_char_code, Heap.Properties.created ()))) in
 s := (from_char_code : Value_rules.got).machine;
 let char_code_builtin = (from_char_code : Value_rules.got).value in
+let range_made = (Value_rules.alloc (!s) (Heap.Builtin (Heap.Range, Heap.Properties.created ()))) in
+s := (range_made : Value_rules.got).machine;
+let range_builtin = (range_made : Value_rules.got).value in
 let string = (Value_rules.alloc (!s) (Heap.Builtin (Heap.String_of, Heap.Properties.of_list (Rlist.of_list [ ({ key = "fromCharCode"; value = char_code_builtin } : Heap.property) ])))) in
 s := (string : Value_rules.got).machine;
 let array_properties = ref (Rlist.empty) in
@@ -385,7 +391,7 @@ let number = (Value_rules.alloc (!s) (Heap.Builtin (Heap.Number_of, Heap.Propert
 s := (number : Value_rules.got).machine;
 let made' = ref ((let evaluated_7 = ({ name = "NaN"; value = Heap.Number ((F64.div_by (0.0) (0.0))) } : globals_name_value) in
 let evaluated_8 = ({ name = "Infinity"; value = Heap.Number ((F64.div_by (1.0) (0.0))) } : globals_name_value) in
-(Rlist.of_list [ ({ name = "console"; value = (console : Value_rules.got).value } : globals_name_value); ({ name = "print_line"; value = log_value } : globals_name_value); ({ name = "string_from_char_code"; value = char_code_builtin } : globals_name_value); ({ name = "Math"; value = (math_object : Value_rules.got).value } : globals_name_value); ({ name = "Object"; value = (object_ : Value_rules.got).value } : globals_name_value); ({ name = "String"; value = (string : Value_rules.got).value } : globals_name_value); ({ name = "Array"; value = (array : Value_rules.got).value } : globals_name_value); ({ name = "Number"; value = (number : Value_rules.got).value } : globals_name_value); evaluated_7; evaluated_8 ]))) in
+(Rlist.of_list [ ({ name = "console"; value = (console : Value_rules.got).value } : globals_name_value); ({ name = "print_line"; value = log_value } : globals_name_value); ({ name = "string_from_char_code"; value = char_code_builtin } : globals_name_value); ({ name = "range"; value = range_builtin } : globals_name_value); ({ name = "Math"; value = (math_object : Value_rules.got).value } : globals_name_value); ({ name = "Object"; value = (object_ : Value_rules.got).value } : globals_name_value); ({ name = "String"; value = (string : Value_rules.got).value } : globals_name_value); ({ name = "Array"; value = (array : Value_rules.got).value } : globals_name_value); ({ name = "Number"; value = (number : Value_rules.got).value } : globals_name_value); evaluated_7; evaluated_8 ]))) in
 made' := (Rlist.concat (!made') (math_globals));
 Rlist.iter ((Rlist.of_list [ Heap.Timing (Heap.Set_timeout); Heap.Timing (Heap.Set_interval); Heap.Timing (Heap.Clear_timeout); Heap.Timing (Heap.Clear_interval) ])) (fun native ->
 begin

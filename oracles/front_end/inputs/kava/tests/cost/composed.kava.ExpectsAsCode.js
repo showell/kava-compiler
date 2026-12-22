@@ -32,7 +32,7 @@ function sum(xs       )                             {
 }
 
              
-                                                  
+                    
  
 
 function total(rows         )                                  {
@@ -42,7 +42,7 @@ function total(rows         )                                  {
 }
 
                
-                                                      
+                                         
  
 
 function joined(words          )                                      {
@@ -52,7 +52,7 @@ function joined(words          )                                      {
 }
 
                 
-                                                 
+                                    
  
 
 print_line(`${uniqueCount([1, 2, 1, 3])} ${total([[1, 2], [3]])} ${joined(["ka", "va"])}`);

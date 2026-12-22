@@ -179,7 +179,7 @@ n	66	init	Initialized
 n	69	1	Call
 n	70	1	Name
 a	71	1	math_min
-a	71	2	Global	28
+a	71	2	Global	29
 a	71	3	13	22
 n	70	2	Single
 n	72	1	Unary

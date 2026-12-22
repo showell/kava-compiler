@@ -8,7 +8,7 @@ strip_edits	3	{start=371, end=378, text=""}
 strip_edits	4	{start=382, end=389, text=""}
 strip_edits	5	{start=390, end=395, text=""}
 strip_edits	6	{start=395, end=418, text=""}
-strip_edits	7	{start=455, end=554, text=""}
+strip_edits	7	{start=455, end=528, text=""}
 checked_edits	14
 checked_edits	0	{start=280, end=287, text=""}
 checked_edits	1	{start=288, end=293, text=""}
@@ -43,14 +43,14 @@ uses	13	{name="xs", index=61, line=12, column=15, role=Read, code=Ordinary}
 uses	14	{name="ys", index=64, line=12, column=21, role=Read, code=Ordinary}
 uses	15	{name="length", index=66, line=12, column=24, role=Field, code=Ordinary}
 uses	16	{name="n", index=72, line=15, column=11, role=Bound, code=Ordinary}
-uses	17	{name="Array", index=77, line=16, column=11, role=Read, code=Ordinary}
-uses	18	{name="from", index=79, line=16, column=17, role=Field, code=Ordinary}
-uses	19	{name="n", index=84, line=16, column=32, role=Read, code=Ordinary}
-uses	20	{name="Array", index=93, line=16, column=47, role=Read, code=Ordinary}
-uses	21	{name="from", index=95, line=16, column=53, role=Field, code=Ordinary}
-uses	22	{name="n", index=100, line=16, column=68, role=Read, code=Ordinary}
-uses	23	{name="print_line", index=111, line=19, column=1, role=Read, code=Ordinary}
-uses	24	{name="main", index=114, line=19, column=15, role=Read, code=Ordinary}
+uses	17	{name="range", index=77, line=16, column=11, role=Read, code=Ordinary}
+uses	18	{name="n", index=79, line=16, column=17, role=Read, code=Ordinary}
+uses	19	{name="map", index=82, line=16, column=20, role=Field, code=Ordinary}
+uses	20	{name="range", index=90, line=16, column=34, role=Read, code=Ordinary}
+uses	21	{name="n", index=92, line=16, column=40, role=Read, code=Ordinary}
+uses	22	{name="map", index=95, line=16, column=43, role=Field, code=Ordinary}
+uses	23	{name="print_line", index=105, line=19, column=1, role=Read, code=Ordinary}
+uses	24	{name="main", index=108, line=19, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	22
 ghost_names	0
@@ -60,14 +60,14 @@ loops	0	{first=19, past=29}
 bodies	5
 bodies	0	{first=12, past=32}
 bodies	1	{first=58, past=68}
-bodies	2	{first=90, past=91}
-bodies	3	{first=106, past=107}
-bodies	4	{first=75, past=110}
+bodies	2	{first=87, past=88}
+bodies	3	{first=100, past=101}
+bodies	4	{first=75, past=104}
 loop_bodies	1
 loop_bodies	0	{line=7, first=26, past=29}
 sites	2
-sites	0	{index=79, kind=Called("from")}
-sites	1	{index=95, kind=Called("from")}
+sites	0	{index=82, kind=Called("map")}
+sites	1	{index=95, kind=Called("map")}
 cost_claims	1
 cost_claims	0	{name="main", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=50, line=11, column=42}, body=Framed({open=420, close=452}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=11, index=36}, {name=Named("ys"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=11, index=42}], result_said=true, bound_to=""}
 loop_claims	0
@@ -79,9 +79,9 @@ functions	1	{name="main", first=58, past=68}
 bodies_typed	5
 bodies_typed	0	{first=12, past=32, typed=true}
 bodies_typed	1	{first=58, past=68, typed=true}
-bodies_typed	2	{first=90, past=91, typed=false}
-bodies_typed	3	{first=106, past=107, typed=false}
-bodies_typed	4	{first=75, past=110, typed=false}
+bodies_typed	2	{first=87, past=88, typed=false}
+bodies_typed	3	{first=100, past=101, typed=false}
+bodies_typed	4	{first=75, past=104, typed=false}
 edge_guards	2
 edge_guards	0	{name="walk", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type g: i64[]", line=5}]}
 edge_guards	1	{name="main", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type xs: i64[]", line=11}, {position=1, test="(Array.isArray($kava_a[1]) && $kava_a[1].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type ys: i64[]", line=11}]}

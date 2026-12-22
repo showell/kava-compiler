@@ -391,7 +391,7 @@ a	151	2	Set
 n	151	3	Call
 n	153	1	Name
 a	154	1	math_max
-a	154	2	Global	29
+a	154	2	Global	30
 a	154	3	44	9
 n	153	2	Single
 n	155	1	Name

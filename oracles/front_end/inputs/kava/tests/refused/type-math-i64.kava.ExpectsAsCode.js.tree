@@ -25,7 +25,7 @@ n	9	init	Initialized
 n	12	1	Call
 n	13	1	Name
 a	14	1	math_sqrt
-a	14	2	Global	27
+a	14	2	Global	28
 a	14	3	6	19
 n	13	2	Single
 n	15	1	Name

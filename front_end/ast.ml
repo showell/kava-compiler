@@ -177,7 +177,7 @@ let math_name key = "math_" ^ String.lowercase_ascii key
 let global_names (library : library) : string list =
   let core =
     [ "console"; "Math"; "Object"; "String"; "Array"; "Number"; "NaN"; "Infinity"; "setTimeout"; "setInterval"; "clearTimeout"; "clearInterval";
-      "Error"; "TypeError"; "RangeError"; "ReferenceError"; "SyntaxError"; "Map"; "Set"; "print_line"; "string_from_char_code" ]
+      "Error"; "TypeError"; "RangeError"; "ReferenceError"; "SyntaxError"; "Map"; "Set"; "print_line"; "string_from_char_code"; "range" ]
   in
   let canvas =
     [ "background"; "fill"; "noFill"; "stroke"; "noStroke"; "line"; "rect"; "circle"; "ellipse"; "polygon"; "text"; "forward"; "back"; "turn";

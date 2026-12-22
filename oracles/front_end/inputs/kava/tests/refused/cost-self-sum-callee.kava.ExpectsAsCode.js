@@ -13,6 +13,6 @@ function f(xs       )                             {
   return scan(n);
 }
            
-                                                  
+                    
  
 print_line(`${f([1, 2, 3])}`);

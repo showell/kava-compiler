@@ -119,6 +119,7 @@ let rec shared_refusal ?given_back ?lending (code : Ast.expression) (shape : Kav
     | Logical (_, left, right) -> ( match shared_refusal left shape ~into flow with Some refused -> Some refused | None -> shared_refusal right shape ~into flow)
     | Call { callee = Member { receiver; key = "take"; _ }; _ } -> (
       match Ownership_holds.held receiver flow with Some _ -> None | None -> part_of_plain ())
+    | Call { callee = Name ("range", (Global _ | Undeclared), _); _ } -> None
     | Call { callee = Member { receiver = Name ("Array", Global _, _); key = "from"; _ }; arguments; _ } -> (
       match (callback_answer (List.filteri (fun i _ -> i > 0) arguments), item_shape) with
       | Some made, _ -> shared_refusal made item_shape ~into flow

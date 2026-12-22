@@ -298,7 +298,7 @@ a	101	4	19	55
 n	100	3	Call
 n	111	1	Name
 a	112	1	math_round
-a	112	2	Global	23
+a	112	2	Global	24
 a	112	3	19	70
 n	111	2	Single
 n	113	1	Binary
@@ -319,7 +319,7 @@ a	99	4	19	96
 n	98	3	Call
 n	118	1	Name
 a	119	1	math_round
-a	119	2	Global	23
+a	119	2	Global	24
 a	119	3	19	112
 n	118	2	Single
 n	120	1	Binary
@@ -340,7 +340,7 @@ a	97	4	19	139
 n	96	3	Call
 n	125	1	Name
 a	126	1	math_round
-a	126	2	Global	23
+a	126	2	Global	24
 a	126	3	19	153
 n	125	2	Single
 n	127	1	Name

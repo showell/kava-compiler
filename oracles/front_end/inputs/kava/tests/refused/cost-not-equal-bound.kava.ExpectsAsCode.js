@@ -5,7 +5,7 @@ function total(vs       )                             {
   return s;
 }
                
-                                                  
+                    
  
 function work(xs       , ys       )                             {
   let s      = 0;
@@ -14,6 +14,6 @@ function work(xs       , ys       )                             {
 }
 
               
-                                                                                          
+                              
  
 print_line(`${work([1, 2], [3, 4])}`);

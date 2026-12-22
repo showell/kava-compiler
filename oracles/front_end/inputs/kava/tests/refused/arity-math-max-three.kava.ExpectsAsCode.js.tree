@@ -52,7 +52,7 @@ a	24	1
 n	24	2	Call
 n	25	1	Name
 a	26	1	math_max
-a	26	2	Global	29
+a	26	2	Global	30
 a	26	3	7	15
 n	25	2	Single
 n	27	1	Name

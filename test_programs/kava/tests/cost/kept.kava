@@ -15,7 +15,7 @@ function counted(xs: i64[]): i64 cost linear(xs.length) {
 }
 
 size counted(n) {
-  return [Array.from({ length: n }, (_, i) => i)];
+  return [range(n)];
 }
 
 function first(vs: i64[]): i64 {
@@ -31,7 +31,7 @@ function copied(xs: i64[]): i64 cost linear(xs.length) {
 }
 
 size copied(n) {
-  return [Array.from({ length: n }, (_, i) => i)];
+  return [range(n)];
 }
 
 function tallied(xs: i64[]): i64 cost linear(xs.length) {
@@ -43,7 +43,7 @@ function tallied(xs: i64[]): i64 cost linear(xs.length) {
 }
 
 size tallied(n) {
-  return [Array.from({ length: n }, (_, i) => i)];
+  return [range(n)];
 }
 
 print_line(`${counted([1, 2, 3])} ${copied([4, 5])} ${tallied([6, 7, 8])}`);

@@ -5,7 +5,7 @@ function total(vs: i32[]): i32 cost linear(vs.length) {
   return s;
 }
 size total(n) {
-  return [Array.from({ length: n }, () => 1)];
+  return [range(n).map(() => 1)];
 }
 function cells(grid: i32[][]): i32 cost quadratic(grid.length) {
   let t: i32 = 0;
@@ -13,6 +13,6 @@ function cells(grid: i32[][]): i32 cost quadratic(grid.length) {
   return t;
 }
 size cells(n) {
-  return [Array.from({ length: n }, () => [1, 2])];
+  return [range(n).map(() => [1, 2])];
 }
 print_line(`${cells([[1, 2], [3]])}`);

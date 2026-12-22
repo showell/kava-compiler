@@ -2,7 +2,7 @@ kava-reader 1
 file	"cost-param-default-claimed.kava"
 strip_edits	2
 strip_edits	0	{start=346, end=360, text=""}
-strip_edits	1	{start=385, end=448, text=""}
+strip_edits	1	{start=385, end=435, text=""}
 checked_edits	3
 checked_edits	0	{start=347, end=347, text="/* "}
 checked_edits	1	{start=360, end=360, text=" */"}
@@ -16,23 +16,23 @@ uses	3	{name="xs", index=9, line=4, column=27, role=Read, code=Ordinary}
 uses	4	{name="c", index=16, line=5, column=10, role=Read, code=Ordinary}
 uses	5	{name="length", index=18, line=5, column=12, role=Field, code=Ordinary}
 uses	6	{name="n", index=24, line=8, column=11, role=Bound, code=Ordinary}
-uses	7	{name="Array", index=29, line=9, column=11, role=Read, code=Ordinary}
-uses	8	{name="from", index=31, line=9, column=17, role=Field, code=Ordinary}
-uses	9	{name="n", index=36, line=9, column=32, role=Read, code=Ordinary}
-uses	10	{name="print_line", index=47, line=11, column=1, role=Read, code=Ordinary}
-uses	11	{name="main", index=50, line=11, column=15, role=Read, code=Ordinary}
+uses	7	{name="range", index=29, line=9, column=11, role=Read, code=Ordinary}
+uses	8	{name="n", index=31, line=9, column=17, role=Read, code=Ordinary}
+uses	9	{name="map", index=34, line=9, column=20, role=Field, code=Ordinary}
+uses	10	{name="print_line", index=44, line=11, column=1, role=Read, code=Ordinary}
+uses	11	{name="main", index=47, line=11, column=15, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
 loops	0
 bodies	3
 bodies	0	{first=15, past=20}
-bodies	1	{first=42, past=43}
-bodies	2	{first=27, past=46}
+bodies	1	{first=39, past=40}
+bodies	2	{first=27, past=43}
 loop_bodies	0
 sites	2
 sites	0	{index=8, kind=Spread}
-sites	1	{index=31, kind=Called("from")}
+sites	1	{index=34, kind=Called("map")}
 cost_claims	1
 cost_claims	0	{name="main", claim={over=Constant, token=12, line=4, column=32}, body=Framed({open=362, close=382}), kind=Function, parameters=[{name=Named("xs"), shape=Untyped, hold=Shared, rest=false, line=4, index=3}, {name=Named("c"), shape=Untyped, hold=Shared, rest=false, line=4, index=5}], result_said=false, bound_to=""}
 loop_claims	0
@@ -42,8 +42,8 @@ functions	1
 functions	0	{name="main", first=15, past=20}
 bodies_typed	3
 bodies_typed	0	{first=15, past=20, typed=false}
-bodies_typed	1	{first=42, past=43, typed=false}
-bodies_typed	2	{first=27, past=46, typed=false}
+bodies_typed	1	{first=39, past=40, typed=false}
+bodies_typed	2	{first=27, past=43, typed=false}
 edge_guards	0
 owned_declared	0
 parameter_holds	0

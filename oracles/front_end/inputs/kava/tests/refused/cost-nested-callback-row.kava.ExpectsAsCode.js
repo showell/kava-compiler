@@ -7,6 +7,6 @@ function main(grid          )                                  {
   return t;
 }
               
-                                                 
+                                    
  
 print_line(`${main(["ab", "c"])}`);

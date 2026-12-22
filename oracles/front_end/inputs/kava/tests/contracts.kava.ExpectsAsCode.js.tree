@@ -367,7 +367,7 @@ n	132	init	Initialized
 n	135	1	Call
 n	136	1	Name
 a	137	1	math_max
-a	137	2	Global	29
+a	137	2	Global	30
 a	137	3	41	21
 n	136	2	Single
 n	138	1	Number
@@ -377,7 +377,7 @@ n	136	2	Single
 n	140	1	Call
 n	141	1	Name
 a	142	1	math_min
-a	142	2	Global	28
+a	142	2	Global	29
 a	142	3	41	33
 n	141	2	Single
 n	143	1	Name
@@ -404,7 +404,7 @@ n	148	init	Initialized
 n	151	1	Call
 n	152	1	Name
 a	153	1	math_min
-a	153	2	Global	28
+a	153	2	Global	29
 a	153	3	42	19
 n	152	2	Single
 n	154	1	Name
@@ -415,7 +415,7 @@ n	152	2	Single
 n	156	1	Call
 n	157	1	Name
 a	158	1	math_max
-a	158	2	Global	29
+a	158	2	Global	30
 a	158	3	42	35
 n	157	2	Single
 n	159	1	Name

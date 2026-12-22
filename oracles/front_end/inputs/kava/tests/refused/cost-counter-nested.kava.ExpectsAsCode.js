@@ -11,6 +11,6 @@ function f(xs       , ys       )                                {
   return s;
 }
            
-                                                                                          
+                              
  
 print_line(`${f([1], [2])}`);

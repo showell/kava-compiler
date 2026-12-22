@@ -10,7 +10,7 @@ function total(vs: i64[]): i64 cost linear(vs.length) {
 }
 
 size total(n) {
-  return [Array.from({ length: n }, (_, i) => i)];
+  return [range(n)];
 }
 
 function wrapped(xs: i64[]): i64 cost linear(xs.length) {
@@ -20,7 +20,7 @@ function wrapped(xs: i64[]): i64 cost linear(xs.length) {
 }
 
 size wrapped(n) {
-  return [Array.from({ length: n }, (_, i) => i)];
+  return [range(n)];
 }
 
 function reassigned(xs: i64[]): i64 cost linear(xs.length) {
@@ -32,7 +32,7 @@ function reassigned(xs: i64[]): i64 cost linear(xs.length) {
 }
 
 size reassigned(n) {
-  return [Array.from({ length: n }, (_, i) => i)];
+  return [range(n)];
 }
 
 function counted(xs: i64[]): i64 cost linear(xs.length) {
@@ -44,7 +44,7 @@ function counted(xs: i64[]): i64 cost linear(xs.length) {
 }
 
 size counted(n) {
-  return [Array.from({ length: n }, (_, i) => i)];
+  return [range(n)];
 }
 
 function scan(k: i32): i32 requires 0 <= k cost linear(k) {

@@ -9,7 +9,7 @@ strip_edits	4	{start=650, end=655, text=""}
 strip_edits	5	{start=756, end=761, text=""}
 strip_edits	6	{start=779, end=784, text=""}
 strip_edits	7	{start=824, end=832, text=""}
-strip_edits	8	{start=894, end=958, text=""}
+strip_edits	8	{start=894, end=928, text=""}
 checked_edits	15
 checked_edits	0	{start=374, end=381, text=""}
 checked_edits	1	{start=382, end=387, text=""}
@@ -27,7 +27,7 @@ checked_edits	12	{start=882, end=888, text="{ const result ="}
 checked_edits	13	{start=891, end=891, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-fresh-overwrite-strings.kava, line 2)\"); return result; }"}
 checked_edits	14	{start=894, end=900, text="function $kava_size_f"}
 body_wraps	0
-uses	53
+uses	49
 uses	0	{name="f", index=1, line=2, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=2, column=12, role=Bound, code=Ordinary}
 uses	2	{name="xs", index=14, line=2, column=43, role=Read, code=Clausal}
@@ -73,14 +73,10 @@ uses	41	{name="includes", index=149, line=16, column=11, role=Field, code=Ordina
 uses	42	{name="t", index=154, line=16, column=26, role=Updated, code=Ordinary}
 uses	43	{name="t", index=160, line=18, column=10, role=Read, code=Ordinary}
 uses	44	{name="n", index=166, line=20, column=8, role=Bound, code=Ordinary}
-uses	45	{name="Array", index=171, line=21, column=11, role=Read, code=Ordinary}
-uses	46	{name="from", index=173, line=21, column=17, role=Field, code=Ordinary}
-uses	47	{name="n", index=178, line=21, column=32, role=Read, code=Ordinary}
-uses	48	{name="_", index=182, line=21, column=38, role=Bound, code=Ordinary}
-uses	49	{name="i", index=184, line=21, column=41, role=Bound, code=Ordinary}
-uses	50	{name="i", index=187, line=21, column=47, role=Read, code=Ordinary}
-uses	51	{name="print_line", index=192, line=23, column=1, role=Read, code=Ordinary}
-uses	52	{name="f", index=195, line=23, column=15, role=Read, code=Ordinary}
+uses	45	{name="range", index=171, line=21, column=11, role=Read, code=Ordinary}
+uses	46	{name="n", index=173, line=21, column=17, role=Read, code=Ordinary}
+uses	47	{name="print_line", index=178, line=23, column=1, role=Read, code=Ordinary}
+uses	48	{name="f", index=181, line=23, column=15, role=Read, code=Ordinary}
 constants	5
 constants	0	20
 constants	1	31
@@ -94,20 +90,18 @@ loops	0	{first=40, past=54}
 loops	1	{first=62, past=108}
 loops	2	{first=54, past=109}
 loops	3	{first=116, past=159}
-bodies	3
+bodies	2
 bodies	0	{first=19, past=162}
-bodies	1	{first=187, past=188}
-bodies	2	{first=169, past=191}
+bodies	1	{first=169, past=177}
 loop_bodies	4
 loop_bodies	0	{line=7, first=47, past=54}
 loop_bodies	1	{line=9, first=80, past=108}
 loop_bodies	2	{line=8, first=61, past=109}
 loop_bodies	3	{line=14, first=134, past=159}
-sites	4
+sites	3
 sites	0	{index=49, kind=Called("push")}
 sites	1	{index=149, kind=Called("includes")}
 sites	2	{index=154, kind=Grown("t")}
-sites	3	{index=173, kind=Called("from")}
 cost_claims	1
 cost_claims	0	{name="f", claim={over=Over({class=Quadratic, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=11, line=2, column=28}, body=Framed({open=415, close=892}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=2, index=3}], result_said=true, bound_to=""}
 loop_claims	0
@@ -115,10 +109,9 @@ sizes	1
 sizes	0	"f"
 functions	1
 functions	0	{name="f", first=19, past=162}
-bodies_typed	3
+bodies_typed	2
 bodies_typed	0	{first=19, past=162, typed=true}
-bodies_typed	1	{first=187, past=188, typed=false}
-bodies_typed	2	{first=169, past=191, typed=false}
+bodies_typed	1	{first=169, past=177, typed=false}
 edge_guards	1
 edge_guards	0	{name="f", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type xs: i64[]", line=2}]}
 owned_declared	0

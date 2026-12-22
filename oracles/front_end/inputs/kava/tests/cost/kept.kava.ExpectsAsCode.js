@@ -15,7 +15,7 @@ function counted(xs       )                             {
 }
 
                  
-                                                  
+                    
  
 
 function first(vs       )      {
@@ -31,7 +31,7 @@ function copied(xs       )                             {
 }
 
                 
-                                                  
+                    
  
 
 function tallied(xs       )                             {
@@ -43,7 +43,7 @@ function tallied(xs       )                             {
 }
 
                  
-                                                  
+                    
  
 
 print_line(`${counted([1, 2, 3])} ${copied([4, 5])} ${tallied([6, 7, 8])}`);

@@ -5,7 +5,7 @@ strip_edits	0	{start=485, end=494, text=""}
 strip_edits	1	{start=495, end=500, text=""}
 strip_edits	2	{start=500, end=525, text=""}
 strip_edits	3	{start=535, end=540, text=""}
-strip_edits	4	{start=618, end=683, text=""}
+strip_edits	4	{start=618, end=670, text=""}
 checked_edits	9
 checked_edits	0	{start=485, end=494, text=""}
 checked_edits	1	{start=495, end=500, text=""}
@@ -29,11 +29,11 @@ uses	7	{name="grid", index=43, line=7, column=44, role=Read, code=Ordinary}
 uses	8	{name="t", index=45, line=7, column=50, role=Updated, code=Ordinary}
 uses	9	{name="t", index=50, line=8, column=10, role=Read, code=Ordinary}
 uses	10	{name="n", index=56, line=11, column=12, role=Bound, code=Ordinary}
-uses	11	{name="Array", index=61, line=12, column=11, role=Read, code=Ordinary}
-uses	12	{name="from", index=63, line=12, column=17, role=Field, code=Ordinary}
-uses	13	{name="n", index=68, line=12, column=32, role=Read, code=Ordinary}
-uses	14	{name="print_line", index=80, line=14, column=1, role=Read, code=Ordinary}
-uses	15	{name="heads", index=83, line=14, column=15, role=Read, code=Ordinary}
+uses	11	{name="range", index=61, line=12, column=11, role=Read, code=Ordinary}
+uses	12	{name="n", index=63, line=12, column=17, role=Read, code=Ordinary}
+uses	13	{name="map", index=66, line=12, column=20, role=Field, code=Ordinary}
+uses	14	{name="print_line", index=77, line=14, column=1, role=Read, code=Ordinary}
+uses	15	{name="heads", index=80, line=14, column=15, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -41,14 +41,14 @@ loops	1
 loops	0	{first=28, past=49}
 bodies	3
 bodies	0	{first=21, past=52}
-bodies	1	{first=74, past=76}
-bodies	2	{first=59, past=79}
+bodies	1	{first=71, past=73}
+bodies	2	{first=59, past=76}
 loop_bodies	1
 loop_bodies	0	{line=7, first=45, past=49}
 sites	3
 sites	0	{index=37, kind=Called("index_of")}
 sites	1	{index=45, kind=Grown("t")}
-sites	2	{index=63, kind=Called("from")}
+sites	2	{index=66, kind=Called("map")}
 cost_claims	1
 cost_claims	0	{name="heads", claim={over=Over({class=Linear, size={text="grid.length", terms=[Plain({root="grid", measure=Length})]}}), token=13, line=5, column=36}, body=Framed({open=527, close=615}), kind=Function, parameters=[{name=Named("grid"), shape=Typed(Items(Items(i64)), "i64[][]"), hold=Shared, rest=false, line=5, index=3}], result_said=true, bound_to=""}
 loop_claims	0
@@ -58,8 +58,8 @@ functions	1
 functions	0	{name="heads", first=21, past=52}
 bodies_typed	3
 bodies_typed	0	{first=21, past=52, typed=true}
-bodies_typed	1	{first=74, past=76, typed=false}
-bodies_typed	2	{first=59, past=79, typed=false}
+bodies_typed	1	{first=71, past=73, typed=false}
+bodies_typed	2	{first=59, past=76, typed=false}
 edge_guards	1
 edge_guards	0	{name="heads", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => (Array.isArray($kava_item_1) && $kava_item_1.every(($kava_item_2) => $kava_is_i64($kava_item_2)))))", what="type grid: i64[][]", line=5}]}
 owned_declared	0

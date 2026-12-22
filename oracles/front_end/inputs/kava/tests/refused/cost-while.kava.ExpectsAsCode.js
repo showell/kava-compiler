@@ -6,6 +6,6 @@ function f(xs       , ys       )                             {
   return s + xs.length;
 }
            
-                                                                                          
+                              
  
 print_line(`${f([1], [2])}`);

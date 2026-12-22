@@ -16,7 +16,7 @@ function shadowed(xs: i64[]): i64 cost linear(xs.length) {
 }
 
 size shadowed(n) {
-  return [Array.from({ length: n }, (_, i) => i)];
+  return [range(n)];
 }
 
 function declarators(xs: i64[]): i64 cost linear(xs.length) {
@@ -26,7 +26,7 @@ function declarators(xs: i64[]): i64 cost linear(xs.length) {
 }
 
 size declarators(n) {
-  return [Array.from({ length: n }, (_, i) => i)];
+  return [range(n)];
 }
 
 function countdown(xs: i64[]): i64 cost linear(xs.length) {
@@ -37,7 +37,7 @@ function countdown(xs: i64[]): i64 cost linear(xs.length) {
 }
 
 size countdown(n) {
-  return [Array.from({ length: n }, (_, i) => i)];
+  return [range(n)];
 }
 
 function chained(xs: i64[]): i64 cost linear(xs.length) {
@@ -53,7 +53,7 @@ function chained(xs: i64[]): i64 cost linear(xs.length) {
 }
 
 size chained(n) {
-  return [Array.from({ length: n }, (_, i) => i)];
+  return [range(n)];
 }
 
 function joined(xs: i64[]): i64 cost linear(xs.length) {
@@ -66,7 +66,7 @@ function joined(xs: i64[]): i64 cost linear(xs.length) {
 }
 
 size joined(n) {
-  return [Array.from({ length: n }, (_, i) => i)];
+  return [range(n)];
 }
 
 function stepped(n: i32, step: i32): i32 requires 0 <= n && step >= 1 cost linear(n) {

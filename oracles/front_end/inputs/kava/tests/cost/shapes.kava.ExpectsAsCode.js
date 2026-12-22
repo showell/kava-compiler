@@ -12,7 +12,7 @@ function rest_of(xs       )                             {
 }
 
                  
-                                              
+                                 
  
 
 function rows_by_name(xs       )                             {
@@ -24,7 +24,7 @@ function rows_by_name(xs       )                             {
 }
 
                       
-                                              
+                                 
  
 
 function copied(g       )      {
@@ -37,7 +37,7 @@ function copies(xs       )                             {
 }
 
                 
-                                              
+                                 
  
 
 function nested_first(grid         )                               {
@@ -50,7 +50,7 @@ function nested_first(grid         )                               {
 }
 
                       
-                                                   
+                                      
  
 
 function object_named(xs       )                             {
@@ -60,7 +60,7 @@ function object_named(xs       )                             {
 }
 
                       
-                                              
+                                 
  
 
 function head(xs) {
@@ -73,7 +73,7 @@ function first_item(xs)               {
 }
 
                     
-                                              
+                                 
  
 
 function passed(a       , c     )      {
@@ -87,7 +87,7 @@ function passes(xs       )                             {
 }
 
                 
-                                              
+                                 
  
 
 function given(xs, c)               {
@@ -95,7 +95,7 @@ function given(xs, c)               {
 }
 
                
-                                                 
+                                    
  
 
 function literal_default(grid         )                               {
@@ -105,7 +105,7 @@ function literal_default(grid         )                               {
 }
 
                          
-                                               
+                                  
  
 
 function tested_default(grid         )                               {
@@ -116,7 +116,7 @@ function tested_default(grid         )                               {
 }
 
                         
-                                               
+                                  
  
 
 // A literal default on a pattern that binds no name: the near miss of
@@ -128,7 +128,7 @@ function unnamed_default(grid         )                               {
 }
 
                          
-                                               
+                                  
  
 
 // A rest at the top of `const [...] = name` that binds no name: the near
@@ -139,7 +139,7 @@ function unnamed_rest(xs       )                             {
 }
 
                       
-                                              
+                                 
  
 
 print_untyped(

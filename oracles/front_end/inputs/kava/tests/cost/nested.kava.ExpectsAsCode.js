@@ -11,7 +11,7 @@ function firsts(grid         )                               {
 }
 
                 
-                                                   
+                                      
  
 
 function pairs(grid         )                               {
@@ -24,7 +24,7 @@ function pairs(grid         )                               {
 }
 
                
-                                                   
+                                      
  
 
 function stacked(grid         )                               {
@@ -40,7 +40,7 @@ function stacked(grid         )                               {
 }
 
                  
-                                                   
+                                      
  
 
 function count(g         )      {
@@ -54,7 +54,7 @@ function counted(grid         )                               {
 }
 
                  
-                                                   
+                                      
  
 
 print_line(`${firsts([[1, 2], [3, 4]])} ${pairs([[1, 2], [3, 4]])} ${stacked([[1, 2]])} ${counted([[1, 2]])}`);

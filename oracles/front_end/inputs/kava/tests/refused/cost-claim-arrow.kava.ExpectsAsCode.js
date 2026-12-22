@@ -7,7 +7,7 @@ const total = (xs)                             => {
 };
 
                
-                                                  
+                    
  
 
 print_line(`${total([1, 2])}`);

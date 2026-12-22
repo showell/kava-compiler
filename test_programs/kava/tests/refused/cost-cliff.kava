@@ -8,5 +8,5 @@ function dedupe(xs: string[]): string[] cost linear(xs.length) {
 }
 
 size dedupe(n) {
-  return [Array.from({ length: n }, (_, i) => "w" + i)];
+  return [range(n).map((i) => "w" + i)];
 }

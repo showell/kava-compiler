@@ -5,7 +5,7 @@ strip_edits	0	{start=282, end=292, text=""}
 strip_edits	1	{start=293, end=298, text=""}
 strip_edits	2	{start=298, end=324, text=""}
 strip_edits	3	{start=334, end=339, text=""}
-strip_edits	4	{start=420, end=487, text=""}
+strip_edits	4	{start=420, end=474, text=""}
 checked_edits	9
 checked_edits	0	{start=282, end=292, text=""}
 checked_edits	1	{start=293, end=298, text=""}
@@ -31,11 +31,11 @@ uses	9	{name="a", index=43, line=5, column=21, role=Read, code=Ordinary}
 uses	10	{name="t", index=46, line=5, column=26, role=Updated, code=Ordinary}
 uses	11	{name="t", index=50, line=7, column=10, role=Read, code=Ordinary}
 uses	12	{name="n", index=56, line=9, column=12, role=Bound, code=Ordinary}
-uses	13	{name="Array", index=61, line=10, column=11, role=Read, code=Ordinary}
-uses	14	{name="from", index=63, line=10, column=17, role=Field, code=Ordinary}
-uses	15	{name="n", index=68, line=10, column=32, role=Read, code=Ordinary}
-uses	16	{name="print_line", index=79, line=12, column=1, role=Read, code=Ordinary}
-uses	17	{name="spans", index=82, line=12, column=15, role=Read, code=Ordinary}
+uses	13	{name="range", index=61, line=10, column=11, role=Read, code=Ordinary}
+uses	14	{name="n", index=63, line=10, column=17, role=Read, code=Ordinary}
+uses	15	{name="map", index=66, line=10, column=20, role=Field, code=Ordinary}
+uses	16	{name="print_line", index=76, line=12, column=1, role=Read, code=Ordinary}
+uses	17	{name="spans", index=79, line=12, column=15, role=Read, code=Ordinary}
 constants	3
 constants	0	30
 constants	1	32
@@ -47,13 +47,13 @@ loops	0	{first=38, past=48}
 loops	1	{first=26, past=49}
 bodies	3
 bodies	0	{first=19, past=52}
-bodies	1	{first=74, past=75}
-bodies	2	{first=59, past=78}
+bodies	1	{first=71, past=72}
+bodies	2	{first=59, past=75}
 loop_bodies	2
 loop_bodies	0	{line=5, first=45, past=48}
 loop_bodies	1	{line=4, first=37, past=49}
 sites	1
-sites	0	{index=63, kind=Called("from")}
+sites	0	{index=66, kind=Called("map")}
 cost_claims	1
 cost_claims	0	{name="spans", claim={over=Over({class=Quadratic, size={text="ps.length", terms=[Plain({root="ps", measure=Length})]}}), token=11, line=2, column=35}, body=Framed({open=326, close=418}), kind=Function, parameters=[{name=Named("ps"), shape=Typed(Items(string), "string[]"), hold=Shared, rest=false, line=2, index=3}], result_said=true, bound_to=""}
 loop_claims	0
@@ -63,8 +63,8 @@ functions	1
 functions	0	{name="spans", first=19, past=52}
 bodies_typed	3
 bodies_typed	0	{first=19, past=52, typed=true}
-bodies_typed	1	{first=74, past=75, typed=false}
-bodies_typed	2	{first=59, past=78, typed=false}
+bodies_typed	1	{first=71, past=72, typed=false}
+bodies_typed	2	{first=59, past=75, typed=false}
 edge_guards	1
 edge_guards	0	{name="spans", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => typeof $kava_item_1 === \"string\"))", what="type ps: string[]", line=2}]}
 owned_declared	0

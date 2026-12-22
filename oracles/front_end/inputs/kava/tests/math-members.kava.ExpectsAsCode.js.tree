@@ -28,7 +28,7 @@ a	12	1
 n	12	2	Call
 n	13	1	Name
 a	14	1	math_sqrt
-a	14	2	Global	27
+a	14	2	Global	28
 a	14	3	5	15
 n	13	2	Single
 n	15	1	Name
@@ -39,18 +39,18 @@ a	13	3	5	24
 n	12	2	Call
 n	17	1	Name
 a	18	1	math_floor
-a	18	2	Global	21
+a	18	2	Global	22
 a	18	3	5	31
 n	17	2	Single
 n	19	1	Name
 a	20	1	math_pi
-a	20	2	Global	32
+a	20	2	Global	33
 a	20	3	5	42
 a	17	3	5	41
 n	12	2	Call
 n	21	1	Name
 a	22	1	math_max
-a	22	2	Global	29
+a	22	2	Global	30
 a	22	3	5	54
 n	21	2	Single
 n	23	1	Number

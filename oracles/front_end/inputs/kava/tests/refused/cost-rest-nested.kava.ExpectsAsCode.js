@@ -7,6 +7,6 @@ function main(words          )                                {
 }
 
               
-                                                              
+                                                 
  
 print_line(`${main(["ab", "c"])}`);

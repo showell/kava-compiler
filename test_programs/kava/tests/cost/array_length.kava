@@ -8,7 +8,7 @@ function difference(ys: i64[]): i64 cost linear(ys.length) {
 }
 
 size difference(n) {
-  return [Array.from({ length: n }, (_, i) => i)];
+  return [range(n)];
 }
 
 function sum(ys: i64[]): i64 cost linear(ys.length) {
@@ -19,7 +19,7 @@ function sum(ys: i64[]): i64 cost linear(ys.length) {
 }
 
 size sum(n) {
-  return [Array.from({ length: n }, (_, i) => i)];
+  return [range(n)];
 }
 
 function bound(ys: i64[]): i64 cost linear(ys.length) {
@@ -29,7 +29,7 @@ function bound(ys: i64[]): i64 cost linear(ys.length) {
 }
 
 size bound(n) {
-  return [Array.from({ length: n }, (_, i) => i)];
+  return [range(n)];
 }
 
 function scan(k: i64): i64 cost linear(k) {
@@ -47,7 +47,7 @@ function passed(ys: i64[]): i64 cost linear(ys.length) {
 }
 
 size passed(n) {
-  return [Array.from({ length: n }, (_, i) => i)];
+  return [range(n)];
 }
 
 print_line(`${difference([5])} ${sum([5])} ${bound([5])} ${passed([5])}`);

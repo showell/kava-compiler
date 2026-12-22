@@ -5,7 +5,7 @@ function total(vs       )                             {
   return s;
 }
                
-                                              
+                                 
  
 function cells(grid         )                                  {
   let t      = 0;
@@ -13,6 +13,6 @@ function cells(grid         )                                  {
   return t;
 }
                
-                                                   
+                                      
  
 print_line(`${cells([[1, 2], [3]])}`);

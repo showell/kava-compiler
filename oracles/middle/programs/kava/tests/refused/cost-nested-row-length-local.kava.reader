@@ -7,7 +7,7 @@ strip_edits	2	{start=297, end=322, text=""}
 strip_edits	3	{start=332, end=337, text=""}
 strip_edits	4	{start=392, end=397, text=""}
 strip_edits	5	{start=415, end=420, text=""}
-strip_edits	6	{start=457, end=527, text=""}
+strip_edits	6	{start=457, end=514, text=""}
 checked_edits	12
 checked_edits	0	{start=282, end=291, text=""}
 checked_edits	1	{start=292, end=297, text=""}
@@ -41,11 +41,11 @@ uses	14	{name="i", index=62, line=6, column=33, role=Updated, code=Ordinary}
 uses	15	{name="t", index=65, line=6, column=38, role=Updated, code=Ordinary}
 uses	16	{name="t", index=68, line=7, column=10, role=Read, code=Ordinary}
 uses	17	{name="n", index=74, line=9, column=13, role=Bound, code=Ordinary}
-uses	18	{name="Array", index=79, line=10, column=11, role=Read, code=Ordinary}
-uses	19	{name="from", index=81, line=10, column=17, role=Field, code=Ordinary}
-uses	20	{name="n", index=86, line=10, column=32, role=Read, code=Ordinary}
-uses	21	{name="print_line", index=101, line=12, column=1, role=Read, code=Ordinary}
-uses	22	{name="widest", index=104, line=12, column=15, role=Read, code=Ordinary}
+uses	18	{name="range", index=79, line=10, column=11, role=Read, code=Ordinary}
+uses	19	{name="n", index=81, line=10, column=17, role=Read, code=Ordinary}
+uses	20	{name="map", index=84, line=10, column=20, role=Field, code=Ordinary}
+uses	21	{name="print_line", index=98, line=12, column=1, role=Read, code=Ordinary}
+uses	22	{name="widest", index=101, line=12, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	31
 ghost_names	0
@@ -55,13 +55,13 @@ loops	0	{first=28, past=41}
 loops	1	{first=48, past=67}
 bodies	3
 bodies	0	{first=21, past=70}
-bodies	1	{first=92, past=97}
-bodies	2	{first=77, past=100}
+bodies	1	{first=89, past=94}
+bodies	2	{first=77, past=97}
 loop_bodies	2
 loop_bodies	0	{line=4, first=35, past=41}
 loop_bodies	1	{line=6, first=64, past=67}
 sites	1
-sites	0	{index=81, kind=Called("from")}
+sites	0	{index=84, kind=Called("map")}
 cost_claims	1
 cost_claims	0	{name="widest", claim={over=Over({class=Linear, size={text="grid.length", terms=[Plain({root="grid", measure=Length})]}}), token=13, line=2, column=37}, body=Framed({open=324, close=455}), kind=Function, parameters=[{name=Named("grid"), shape=Typed(Items(Items(i64)), "i64[][]"), hold=Shared, rest=false, line=2, index=3}], result_said=true, bound_to=""}
 loop_claims	0
@@ -71,8 +71,8 @@ functions	1
 functions	0	{name="widest", first=21, past=70}
 bodies_typed	3
 bodies_typed	0	{first=21, past=70, typed=true}
-bodies_typed	1	{first=92, past=97, typed=false}
-bodies_typed	2	{first=77, past=100, typed=false}
+bodies_typed	1	{first=89, past=94, typed=false}
+bodies_typed	2	{first=77, past=97, typed=false}
 edge_guards	1
 edge_guards	0	{name="widest", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => (Array.isArray($kava_item_1) && $kava_item_1.every(($kava_item_2) => $kava_is_i64($kava_item_2)))))", what="type grid: i64[][]", line=2}]}
 owned_declared	0

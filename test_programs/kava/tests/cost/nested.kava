@@ -11,7 +11,7 @@ function firsts(grid: i64[][]): i64 cost linear(grid.length) {
 }
 
 size firsts(n) {
-  return [Array.from({ length: n }, () => [1, 2])];
+  return [range(n).map(() => [1, 2])];
 }
 
 function pairs(grid: i64[][]): i64 cost linear(grid.length) {
@@ -24,7 +24,7 @@ function pairs(grid: i64[][]): i64 cost linear(grid.length) {
 }
 
 size pairs(n) {
-  return [Array.from({ length: n }, () => [1, 2])];
+  return [range(n).map(() => [1, 2])];
 }
 
 function stacked(grid: i64[][]): i64 cost linear(grid.length) {
@@ -40,7 +40,7 @@ function stacked(grid: i64[][]): i64 cost linear(grid.length) {
 }
 
 size stacked(n) {
-  return [Array.from({ length: n }, () => [1, 2])];
+  return [range(n).map(() => [1, 2])];
 }
 
 function count(g: i64[][]): i64 {
@@ -54,7 +54,7 @@ function counted(grid: i64[][]): i64 cost linear(grid.length) {
 }
 
 size counted(n) {
-  return [Array.from({ length: n }, () => [1, 2])];
+  return [range(n).map(() => [1, 2])];
 }
 
 print_line(`${firsts([[1, 2], [3, 4]])} ${pairs([[1, 2], [3, 4]])} ${stacked([[1, 2]])} ${counted([[1, 2]])}`);

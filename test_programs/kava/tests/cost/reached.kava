@@ -20,7 +20,7 @@ function f(xs: i64[]): i64 cost linear(xs.length) {
 }
 
 size f(n) {
-  return [Array.from({ length: n }, (_, i) => i)];
+  return [range(n)];
 }
 
 function peek(p: i64[]): i64 {
@@ -35,7 +35,7 @@ function g(a: i64[], b: i64[]): i64 cost linear(a.length) {
 }
 
 size g(n) {
-  return [Array.from({ length: n }, (_, i) => i), [1]];
+  return [range(n), [1]];
 }
 
 function note(p: i64, rest: i64[]): i64 {
@@ -55,7 +55,7 @@ function h(xs: i64[]): i64 cost linear(xs.length) {
 }
 
 size h(n) {
-  return [Array.from({ length: n }, (_, i) => i)];
+  return [range(n)];
 }
 
 print_line(`${f([1, 2])} ${g([3, 4], [5])} ${h([6, 7])}`);

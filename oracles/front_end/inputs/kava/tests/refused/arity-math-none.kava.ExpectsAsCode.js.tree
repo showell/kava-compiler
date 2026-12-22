@@ -14,13 +14,13 @@ a	6	1
 n	6	2	Call
 n	7	1	Name
 a	8	1	math_floor
-a	8	2	Global	21
+a	8	2	Global	22
 a	8	3	5	15
 a	7	3	5	25
 n	6	2	Call
 n	9	1	Name
 a	10	1	math_fround
-a	10	2	Global	30
+a	10	2	Global	31
 a	10	3	5	31
 a	9	3	5	42
 a	6	3	5	13

@@ -7,6 +7,6 @@ function main(grid: string[]): i64 cost quadratic(grid.length) {
   return t;
 }
 size main(n) {
-  return [Array.from({ length: n }, () => "ab")];
+  return [range(n).map(() => "ab")];
 }
 print_line(`${main(["ab", "c"])}`);

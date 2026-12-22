@@ -9,7 +9,7 @@ function total(xs, n     )                                 {
 }
 
                
-                                                     
+                       
  
 
 print_line(`${total([1, 2], 2)}`);

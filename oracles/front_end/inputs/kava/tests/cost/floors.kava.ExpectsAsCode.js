@@ -27,7 +27,7 @@ function required(xs       , k     )                                            
 }
 
                   
-                                                     
+                       
  
 
 function held(xs       )                                {
@@ -41,7 +41,7 @@ function held(xs       )                                {
 }
 
               
-                                                  
+                    
  
 
 function divisor(cells           , width     )                                           {

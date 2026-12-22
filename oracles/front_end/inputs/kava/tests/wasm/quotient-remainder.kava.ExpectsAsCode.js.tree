@@ -484,7 +484,7 @@ a	188	1	Remainder
 n	188	2	Call
 n	189	1	Name
 a	190	1	math_trunc
-a	190	2	Global	24
+a	190	2	Global	25
 a	190	3	25	17
 n	189	2	Single
 n	191	1	Binary

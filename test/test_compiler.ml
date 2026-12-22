@@ -327,7 +327,7 @@ let () =
         printed;
       !found
   in
-  check "a canvas name in a canvas program is global, after the core's" (slot_of Ast.Canvas "fill;" "fill" = "Global 22");
+  check "a canvas name in a canvas program is global, after the core's" (slot_of Ast.Canvas "fill;" "fill" = "Global 23");
   check "a canvas name in a core program is undeclared" (slot_of Ast.Core "fill;" "fill" = "Undeclared");
   check "a core name is global" (slot_of Ast.Core "console;" "console" = "Global 0");
   check "a name one function out is one hop away" (slot_of Ast.Core "let a = 1; function f(p) { return a; }" "a" = "Local 1 0");

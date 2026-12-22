@@ -7,6 +7,6 @@ function widest(grid: i64[][]): i64 cost linear(grid.length) {
   return t;
 }
 size widest(n) {
-  return [Array.from({ length: n }, () => [1, 2])];
+  return [range(n).map(() => [1, 2])];
 }
 print_line(`${widest([[1, 2], [3]])}`);

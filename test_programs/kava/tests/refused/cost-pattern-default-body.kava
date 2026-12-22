@@ -12,6 +12,6 @@ function heads(words: string[]): i64 cost linear(words.length) {
 }
 
 size heads(n) {
-  return [Array.from({ length: n }, () => "")];
+  return [range(n).map(() => "")];
 }
 print_line(`${heads(["", ""])}`);

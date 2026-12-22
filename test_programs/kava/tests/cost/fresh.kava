@@ -15,7 +15,7 @@ function pairs(xs: i64[]): i64 cost linear(xs.length) {
   return t;
 }
 size pairs(n) {
-  return [Array.from({ length: n }, (_, i) => i)];
+  return [range(n)];
 }
 
 // A row made fresh on each pass, so only the inner loop grows it, and
@@ -31,7 +31,7 @@ function rows(xs: i64[]): i64 cost quadratic(xs.length) {
   return t;
 }
 size rows(n) {
-  return [Array.from({ length: n }, (_, i) => i)];
+  return [range(n)];
 }
 
 // A counter stepped by `++` in one loop is sized by that loop (near
@@ -44,7 +44,7 @@ function counted(xs: i64[]): i64 cost linear(xs.length) {
   return t;
 }
 size counted(n) {
-  return [Array.from({ length: n }, (_, i) => i)];
+  return [range(n)];
 }
 
 // Written from itself once, outside any loop (near cost-fresh-self-concat),
@@ -59,7 +59,7 @@ function joined(xs: i64[]): i64 cost linear(xs.length) {
   return t;
 }
 size joined(n) {
-  return [Array.from({ length: n }, (_, i) => i)];
+  return [range(n)];
 }
 
 // A buffer declared once and reset to `[]` as its loop body's first
@@ -77,7 +77,7 @@ function reset(xs: i64[]): i64 cost quadratic(xs.length) {
   return t;
 }
 size reset(n) {
-  return [Array.from({ length: n }, (_, i) => i)];
+  return [range(n)];
 }
 
 // Overwritten by index below its length, in nested loops (near
@@ -93,7 +93,7 @@ function overwritten(xs: i64[]): i64 cost linear(xs.length) {
   return t;
 }
 size overwritten(n) {
-  return [Array.from({ length: n }, (_, i) => i)];
+  return [range(n)];
 }
 
 // Grown once a trip of one loop, one value a push, and read through an
@@ -107,7 +107,7 @@ function spread(xs: i64[]): i64 cost linear(xs.length) {
   return t;
 }
 size spread(n) {
-  return [Array.from({ length: n }, (_, i) => i)];
+  return [range(n)];
 }
 
 // Read in a callback as a receiver alone (near cost-fresh-captured).
@@ -120,7 +120,7 @@ function looked_up(xs: i64[]): i64 cost linear(xs.length) {
   return t;
 }
 size looked_up(n) {
-  return [Array.from({ length: n }, (_, i) => i)];
+  return [range(n)];
 }
 
 print_line(`${pairs([1, 2, 3])}`);

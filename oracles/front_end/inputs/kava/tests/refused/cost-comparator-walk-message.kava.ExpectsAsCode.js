@@ -8,6 +8,6 @@ function ranked(xs       )                                   {
 }
 
                 
-                                                             
+                                             
  
 print_line(`${ranked([3, 1, 2])}`);

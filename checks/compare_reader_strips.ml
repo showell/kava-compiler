@@ -41,7 +41,7 @@ let middle_refusal ~file text =
   with e -> Error (Printexc.to_string e)
 
 let later_edit_calls =
-  Long_lists.append (Long_lists.map (fun name -> name ^ "(") Middle.Typing_shapes.reserved_names) (".take(" :: Middle.Builtin_spellings.spelled_by_strip)
+  Long_lists.append (Long_lists.map (fun name -> name ^ "(") Middle.Typing_shapes.reserved_names) (".take(" :: "range(" :: Middle.Builtin_spellings.spelled_by_strip)
 
 let conversions_erased text =
   let names = [ "to_i32("; "to_i64("; "to_number(" ] in

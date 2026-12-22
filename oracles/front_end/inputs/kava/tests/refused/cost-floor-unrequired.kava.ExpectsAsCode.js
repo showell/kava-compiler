@@ -7,7 +7,7 @@ function tail(xs       , k     , width     )                             {
 }
 
               
-                                                        
+                          
  
 
 print_line(`${tail([1, 2, 3], 0, 3)}`);

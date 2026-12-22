@@ -7,6 +7,6 @@ function f(xs       , k       )                                                 
   return s;
 }
            
-                                                      
+                        
  
 print_line(`${f([1, 2, 3], [1])}`);

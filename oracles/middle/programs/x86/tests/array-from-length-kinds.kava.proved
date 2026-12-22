@@ -2,6 +2,6 @@ kava-proved 1
 traps	0
 declared-fields	0
 bindings	0
-expressions	0
-signatures	1
-signature	0	5	44	""	Unknown	[("_", Unknown), ("i", Unknown)]
+expressions	1
+expression	0	5	20	Call	Items(i64)
+signatures	0

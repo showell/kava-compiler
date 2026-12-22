@@ -15,7 +15,7 @@ function copied(xs: i64[]): i64 cost linear(xs.length) {
 }
 
 size copied(n) {
-  return [Array.from({ length: n }, (_, i) => i)];
+  return [range(n)];
 }
 
 function chosen(xs: i64[], ys: i64[]): i64 cost linear(xs.length + ys.length) {
@@ -26,7 +26,7 @@ function chosen(xs: i64[], ys: i64[]): i64 cost linear(xs.length + ys.length) {
 }
 
 size chosen(n) {
-  return [Array.from({ length: n / 2 }, (_, i) => i), Array.from({ length: n / 2 }, (_, i) => i)];
+  return [range(n / 2), range(n / 2)];
 }
 
 function halved(xs: i64[]): i64 cost linear(xs.length) {
@@ -37,7 +37,7 @@ function halved(xs: i64[]): i64 cost linear(xs.length) {
 }
 
 size halved(n) {
-  return [Array.from({ length: n }, (_, i) => i)];
+  return [range(n)];
 }
 
 function counted(xs: i64[]): i64 cost linear(xs.length) {
@@ -49,7 +49,7 @@ function counted(xs: i64[]): i64 cost linear(xs.length) {
 }
 
 size counted(n) {
-  return [Array.from({ length: n }, (_, i) => i)];
+  return [range(n)];
 }
 
 function span(from: i32, to: i32): i32 requires 0 <= from && from <= to cost linear(to - from) {
@@ -68,7 +68,7 @@ function sliced(xs: i32[], from: i32, to: i32): i32 requires 0 <= from && from <
 }
 
 size sliced(n) {
-  return [Array.from({ length: n }, (_, i) => i), 0, n];
+  return [range(n), 0, n];
 }
 
 function boxed(xs: i64[]): i64 cost linear(xs.length) {
@@ -79,7 +79,7 @@ function boxed(xs: i64[]): i64 cost linear(xs.length) {
 }
 
 size boxed(n) {
-  return [Array.from({ length: n }, (_, i) => i)];
+  return [range(n)];
 }
 
 function listed(xs: i64[]): i64 cost linear(xs.length) {
@@ -91,7 +91,7 @@ function listed(xs: i64[]): i64 cost linear(xs.length) {
 }
 
 size listed(n) {
-  return [Array.from({ length: n }, (_, i) => i)];
+  return [range(n)];
 }
 
 function searched(xs: i64[]): i64 cost logarithmic(xs.length) {
@@ -105,7 +105,7 @@ function searched(xs: i64[]): i64 cost logarithmic(xs.length) {
 }
 
 size searched(n) {
-  return [Array.from({ length: n }, (_, i) => i)];
+  return [range(n)];
 }
 
 print_line(`${searched([1, 2])} ${listed([1, 2])} ${boxed([1, 2])} ${copied([1, 2])} ${chosen([1], [2, 3])} ${halved([4, 5, 6])} ${counted([7, 8])} ${span(1, 4)} ${sliced([1, 2, 3], 1, 2)}`);

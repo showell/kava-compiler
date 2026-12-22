@@ -63,6 +63,9 @@ let own_call_edits tokens calls =
     (fun (callee, position) ->
       let name = token_index tokens position in
       if callee = "print_line" then [ Edits.replacement (token_span tokens name) "console.log" ]
+      else if callee = "range" then
+        let call = call_tokens tokens name in
+        [ Edits.replacement (tokens_span tokens ~first:name ~last:call.opened) "Array.from({ length: "; Edits.replacement call.ending " }, (_, i) => i)" ]
       else
         let call = call_tokens tokens name in
         [ Edits.replacement (tokens_span tokens ~first:name ~last:call.opened) "("; Edits.replacement (comma_span tokens name call) ").indexOf(" ])

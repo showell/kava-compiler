@@ -9,6 +9,6 @@ function heads(grid         )                               {
 }
 
                
-                                               
+                                  
  
 print_line(`${heads([[], []])}`);

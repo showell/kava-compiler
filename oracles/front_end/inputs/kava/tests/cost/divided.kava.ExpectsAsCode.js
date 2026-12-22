@@ -10,7 +10,7 @@ function halved(xs       )                             {
 }
 
                 
-                                                  
+                    
  
 
 function thirds(xs       )                             {
@@ -21,7 +21,7 @@ function thirds(xs       )                             {
 }
 
                 
-                                                  
+                    
  
 
 print_line(`${halved([4, 5, 6])} ${thirds([7, 8, 9])}`);

@@ -16,6 +16,6 @@ function main(xs: string[]): i64 cost linear(xs.length) {
 }
 
 size main(n) {
-  return [Array.from({ length: n }, () => "w")];
+  return [range(n).map(() => "w")];
 }
 print_line(`${main(["a", "b"])}`);

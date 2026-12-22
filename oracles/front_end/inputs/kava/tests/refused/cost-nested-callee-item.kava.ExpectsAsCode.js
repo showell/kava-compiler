@@ -10,6 +10,6 @@ function main(grid         )                                  {
   return walk(grid);
 }
               
-                                                   
+                                      
  
 print_line(`${main([[1, 2], [3]])}`);

@@ -2,34 +2,34 @@ background #faf8f4
 noStroke
 log checksum 44844; the collections are heard once the program ends
 frame 0 0
-log collected: 1088 cells, 130 live
+log collected: 1089 cells, 131 live
 fill seagreen
-rect 12 336.9852941176471 16 43.01470588235294
-log collected: 1088 cells, 179 live
+rect 12 336.6942148760331 16 43.30578512396694
+log collected: 1089 cells, 180 live
 fill seagreen
-rect 34 320.7720588235294 16 59.22794117647059
-log collected: 1089 cells, 229 live
+rect 34 320.495867768595 16 59.50413223140496
+log collected: 1090 cells, 230 live
 fill seagreen
-rect 56 304.297520661157 16 75.70247933884298
-log collected: 1090 cells, 279 live
+rect 56 304.0366972477064 16 75.96330275229359
+log collected: 1091 cells, 280 live
 fill seagreen
-rect 78 287.8532110091743 16 92.14678899082568
-log collected: 1091 cells, 329 live
+rect 78 287.6076993583868 16 92.3923006416132
+log collected: 1092 cells, 330 live
 fill seagreen
-rect 100 271.4390467461045 16 108.5609532538955
-log collected: 1092 cells, 374 live
+rect 100 271.20879120879124 16 108.79120879120879
+log collected: 1093 cells, 375 live
 fill seagreen
-rect 122 256.7032967032967 16 123.2967032967033
-log collected: 1092 cells, 383 live
+rect 122 256.4867337602928 16 123.51326623970722
+log collected: 1093 cells, 384 live
 fill seagreen
-rect 144 253.73626373626377 16 126.26373626373625
-log collected: 1093 cells, 429 live
+rect 144 253.52241537053982 16 126.4775846294602
+log collected: 1094 cells, 430 live
 fill seagreen
-rect 166 238.70082342177494 16 141.29917657822506
-log collected: 1094 cells, 469 live
+rect 166 238.50091407678244 16 141.49908592321756
+log collected: 1095 cells, 470 live
 fill seagreen
-rect 188 225.66727605118828 16 154.33272394881172
-log collected: 1094 cells, 481 live
+rect 188 225.47945205479454 16 154.52054794520546
+log collected: 1095 cells, 482 live
 fill seagreen
-rect 210 221.71846435100548 16 158.28153564899452
+rect 210 221.53424657534248 16 158.46575342465752
 [exit 0]

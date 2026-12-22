@@ -39,13 +39,13 @@ n	16	2	Single
 n	18	1	Call
 n	19	1	Name
 a	20	1	math_floor
-a	20	2	Global	21
+a	20	2	Global	22
 a	20	3	4	24
 n	19	2	Single
 n	21	1	Call
 n	22	1	Name
 a	23	1	math_sqrt
-a	23	2	Global	27
+a	23	2	Global	28
 a	23	3	4	35
 n	22	2	Single
 n	24	1	Call

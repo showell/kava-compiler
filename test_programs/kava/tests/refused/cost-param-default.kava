@@ -10,6 +10,6 @@ function main(xs) cost constant {
 }
 
 size main(n) {
-  return [Array.from({ length: n }, () => 1)];
+  return [range(n).map(() => 1)];
 }
 print_line(`${main([1, 2])}`);

@@ -11,6 +11,6 @@ function f(rs                 , xs       )                             {
   return c;
 }
            
-                                                                 
+                                   
  
 print_line(`${f({ length: 3 }, [1, 2])}`);

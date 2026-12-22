@@ -9,5 +9,5 @@ function labels(xs: i64[]): string[] cost linear(xs.length) {
 }
 
 size labels(n) {
-  return [Array.from({ length: n }, (_, i) => i)];
+  return [range(n)];
 }

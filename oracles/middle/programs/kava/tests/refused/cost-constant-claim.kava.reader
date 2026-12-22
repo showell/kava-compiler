@@ -6,7 +6,7 @@ strip_edits	1	{start=233, end=243, text=""}
 strip_edits	2	{start=244, end=252, text=""}
 strip_edits	3	{start=252, end=266, text=""}
 strip_edits	4	{start=281, end=286, text=""}
-strip_edits	5	{start=364, end=474, text=""}
+strip_edits	5	{start=364, end=414, text=""}
 checked_edits	11
 checked_edits	0	{start=219, end=229, text=""}
 checked_edits	1	{start=233, end=243, text=""}
@@ -20,7 +20,7 @@ checked_edits	8	{start=350, end=356, text="{ const result ="}
 checked_edits	9	{start=360, end=360, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (cost-constant-claim.kava, line 2)\"); return result; }"}
 checked_edits	10	{start=364, end=376, text="function $kava_size_firstOf"}
 body_wraps	0
-uses	24
+uses	16
 uses	0	{name="firstOf", index=1, line=2, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=2, column=18, role=Bound, code=Ordinary}
 uses	2	{name="ys", index=9, line=2, column=32, role=Bound, code=Ordinary}
@@ -33,34 +33,22 @@ uses	8	{name="xs", index=43, line=4, column=21, role=Read, code=Ordinary}
 uses	9	{name="i", index=45, line=4, column=24, role=Read, code=Ordinary}
 uses	10	{name="i", index=50, line=4, column=36, role=Read, code=Ordinary}
 uses	11	{name="n", index=61, line=9, column=14, role=Bound, code=Ordinary}
-uses	12	{name="Array", index=66, line=10, column=11, role=Read, code=Ordinary}
-uses	13	{name="from", index=68, line=10, column=17, role=Field, code=Ordinary}
-uses	14	{name="n", index=73, line=10, column=32, role=Read, code=Ordinary}
-uses	15	{name="_", index=77, line=10, column=38, role=Bound, code=Ordinary}
-uses	16	{name="i", index=79, line=10, column=41, role=Bound, code=Ordinary}
-uses	17	{name="i", index=82, line=10, column=47, role=Read, code=Ordinary}
-uses	18	{name="Array", index=85, line=10, column=51, role=Read, code=Ordinary}
-uses	19	{name="from", index=87, line=10, column=57, role=Field, code=Ordinary}
-uses	20	{name="n", index=92, line=10, column=72, role=Read, code=Ordinary}
-uses	21	{name="_", index=96, line=10, column=78, role=Bound, code=Ordinary}
-uses	22	{name="i", index=98, line=10, column=81, role=Bound, code=Ordinary}
-uses	23	{name="i", index=101, line=10, column=87, role=Read, code=Ordinary}
+uses	12	{name="range", index=66, line=10, column=11, role=Read, code=Ordinary}
+uses	13	{name="n", index=68, line=10, column=17, role=Read, code=Ordinary}
+uses	14	{name="range", index=71, line=10, column=21, role=Read, code=Ordinary}
+uses	15	{name="n", index=73, line=10, column=27, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
 loops	1
 loops	0	{first=20, past=53}
-bodies	4
+bodies	2
 bodies	0	{first=20, past=57}
-bodies	1	{first=82, past=83}
-bodies	2	{first=101, past=102}
-bodies	3	{first=64, past=105}
+bodies	1	{first=64, past=77}
 loop_bodies	1
 loop_bodies	0	{line=3, first=36, past=53}
-sites	3
+sites	1
 sites	0	{index=41, kind=Called("includes")}
-sites	1	{index=68, kind=Called("from")}
-sites	2	{index=87, kind=Called("from")}
 cost_claims	1
 cost_claims	0	{name="firstOf", claim={over=Constant, token=17, line=2, column=54}, body=Framed({open=268, close=361}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(number), "number[]"), hold=Shared, rest=false, line=2, index=3}, {name=Named("ys"), shape=Typed(Items(number), "number[]"), hold=Shared, rest=false, line=2, index=9}], result_said=true, bound_to=""}
 loop_claims	0
@@ -68,11 +56,9 @@ sizes	1
 sizes	0	"firstOf"
 functions	1
 functions	0	{name="firstOf", first=20, past=57}
-bodies_typed	4
+bodies_typed	2
 bodies_typed	0	{first=20, past=57, typed=true}
-bodies_typed	1	{first=82, past=83, typed=false}
-bodies_typed	2	{first=101, past=102, typed=false}
-bodies_typed	3	{first=64, past=105, typed=false}
+bodies_typed	1	{first=64, past=77, typed=false}
 edge_guards	1
 edge_guards	0	{name="firstOf", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => typeof $kava_item_1 === \"number\"))", what="type xs: number[]", line=2}, {position=1, test="(Array.isArray($kava_a[1]) && $kava_a[1].every(($kava_item_1) => typeof $kava_item_1 === \"number\"))", what="type ys: number[]", line=2}]}
 owned_declared	0

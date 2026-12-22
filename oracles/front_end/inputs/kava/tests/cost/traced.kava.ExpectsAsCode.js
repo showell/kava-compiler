@@ -10,7 +10,7 @@ function total(vs       )                             {
 }
 
                
-                                                  
+                    
  
 
 function wrapped(xs       )                             {
@@ -20,7 +20,7 @@ function wrapped(xs       )                             {
 }
 
                  
-                                                  
+                    
  
 
 function reassigned(xs       )                             {
@@ -32,7 +32,7 @@ function reassigned(xs       )                             {
 }
 
                     
-                                                  
+                    
  
 
 function counted(xs       )                             {
@@ -44,7 +44,7 @@ function counted(xs       )                             {
 }
 
                  
-                                                  
+                    
  
 
 function scan(k     )                                     {

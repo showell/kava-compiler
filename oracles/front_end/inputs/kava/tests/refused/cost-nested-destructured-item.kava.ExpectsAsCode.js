@@ -7,6 +7,6 @@ function spans(ps          )                                {
   return t;
 }
                
-                                                 
+                                    
  
 print_line(`${spans(["ab"])}`);

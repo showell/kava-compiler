@@ -9,7 +9,7 @@ function halved(xs       , k     )                             {
 }
 
                 
-                                                     
+                       
  
 
 print_line(`${halved([4, 5, 6], 2)}`);

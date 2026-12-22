@@ -8,6 +8,6 @@ function f(xs       , ys       )                                   {
   return c;
 }
            
-                                                                                          
+                              
  
 print_line(`${f([1], [2])}`);

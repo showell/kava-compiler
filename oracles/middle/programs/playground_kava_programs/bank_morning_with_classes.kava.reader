@@ -3,7 +3,7 @@ file	"bank_morning_with_classes.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	125
+uses	124
 uses	0	{name="opened", index=1, line=7, column=7, role=Bound, code=Ordinary}
 uses	1	{name="Account", index=7, line=10, column=7, role=Bound, code=Ordinary}
 uses	2	{name="owner", index=11, line=11, column=15, role=Bound, code=Ordinary}
@@ -108,27 +108,26 @@ uses	100	{name="Account", index=392, line=79, column=45, role=Read, code=Ordinar
 uses	101	{name="who", index=394, line=79, column=56, role=Read, code=Ordinary}
 uses	102	{name="Savings", index=396, line=79, column=71, role=Read, code=Ordinary}
 uses	103	{name="town", index=402, line=83, column=7, role=Bound, code=Ordinary}
-uses	104	{name="Array", index=404, line=83, column=14, role=Read, code=Ordinary}
-uses	105	{name="from", index=406, line=83, column=20, role=Field, code=Ordinary}
-uses	106	{name="_", index=415, line=83, column=41, role=Bound, code=Ordinary}
-uses	107	{name="i", index=417, line=83, column=44, role=Bound, code=Ordinary}
-uses	108	{name="Savings", index=421, line=83, column=54, role=Read, code=Ordinary}
-uses	109	{name="i", index=424, line=83, column=70, role=Read, code=Ordinary}
-uses	110	{name="i", index=430, line=83, column=82, role=Read, code=Ordinary}
-uses	111	{name="town", index=439, line=84, column=1, role=Read, code=Ordinary}
-uses	112	{name="for_each", index=441, line=84, column=6, role=Field, code=Ordinary}
-uses	113	{name="s", index=444, line=84, column=16, role=Bound, code=Ordinary}
-uses	114	{name="s", index=447, line=84, column=22, role=Read, code=Ordinary}
-uses	115	{name="addInterest", index=449, line=84, column=24, role=Field, code=Ordinary}
-uses	116	{name="print_line", index=454, line=85, column=1, role=Read, code=Ordinary}
-uses	117	{name="town", index=457, line=85, column=15, role=Read, code=Ordinary}
-uses	118	{name="map", index=459, line=85, column=20, role=Field, code=Ordinary}
-uses	119	{name="s", index=462, line=85, column=25, role=Bound, code=Ordinary}
-uses	120	{name="s", index=465, line=85, column=31, role=Read, code=Ordinary}
-uses	121	{name="balance", index=467, line=85, column=33, role=Field, code=Ordinary}
-uses	122	{name="join", index=470, line=85, column=42, role=Field, code=Ordinary}
-uses	123	{name="opened", index=475, line=85, column=55, role=Read, code=Ordinary}
-uses	124	{name="length", index=477, line=85, column=62, role=Field, code=Ordinary}
+uses	104	{name="range", index=404, line=83, column=14, role=Read, code=Ordinary}
+uses	105	{name="map", index=409, line=83, column=23, role=Field, code=Ordinary}
+uses	106	{name="i", index=412, line=83, column=28, role=Bound, code=Ordinary}
+uses	107	{name="Savings", index=416, line=83, column=38, role=Read, code=Ordinary}
+uses	108	{name="i", index=419, line=83, column=54, role=Read, code=Ordinary}
+uses	109	{name="i", index=425, line=83, column=66, role=Read, code=Ordinary}
+uses	110	{name="town", index=434, line=84, column=1, role=Read, code=Ordinary}
+uses	111	{name="for_each", index=436, line=84, column=6, role=Field, code=Ordinary}
+uses	112	{name="s", index=439, line=84, column=16, role=Bound, code=Ordinary}
+uses	113	{name="s", index=442, line=84, column=22, role=Read, code=Ordinary}
+uses	114	{name="addInterest", index=444, line=84, column=24, role=Field, code=Ordinary}
+uses	115	{name="print_line", index=449, line=85, column=1, role=Read, code=Ordinary}
+uses	116	{name="town", index=452, line=85, column=15, role=Read, code=Ordinary}
+uses	117	{name="map", index=454, line=85, column=20, role=Field, code=Ordinary}
+uses	118	{name="s", index=457, line=85, column=25, role=Bound, code=Ordinary}
+uses	119	{name="s", index=460, line=85, column=31, role=Read, code=Ordinary}
+uses	120	{name="balance", index=462, line=85, column=33, role=Field, code=Ordinary}
+uses	121	{name="join", index=465, line=85, column=42, role=Field, code=Ordinary}
+uses	122	{name="opened", index=470, line=85, column=55, role=Read, code=Ordinary}
+uses	123	{name="length", index=472, line=85, column=62, role=Field, code=Ordinary}
 constants	6
 constants	0	1
 constants	1	127
@@ -150,9 +149,9 @@ bodies	5	{first=167, past=181}
 bodies	6	{first=197, past=210}
 bodies	7	{first=215, past=232}
 bodies	8	{first=237, past=252}
-bodies	9	{first=420, past=437}
-bodies	10	{first=447, past=452}
-bodies	11	{first=465, past=468}
+bodies	9	{first=415, past=432}
+bodies	10	{first=442, past=447}
+bodies	11	{first=460, past=463}
 loop_bodies	1
 loop_bodies	0	{line=78, first=382, past=401}
 sites	20
@@ -171,11 +170,11 @@ sites	11	{index=298, kind=Called("between")}
 sites	12	{index=311, kind=Called("withdraw")}
 sites	13	{index=341, kind=Called("statement")}
 sites	14	{index=352, kind=Called("statement")}
-sites	15	{index=406, kind=Called("from")}
-sites	16	{index=441, kind=Called("for_each")}
-sites	17	{index=449, kind=Called("addInterest")}
-sites	18	{index=459, kind=Called("map")}
-sites	19	{index=470, kind=Called("join")}
+sites	15	{index=409, kind=Called("map")}
+sites	16	{index=436, kind=Called("for_each")}
+sites	17	{index=444, kind=Called("addInterest")}
+sites	18	{index=454, kind=Called("map")}
+sites	19	{index=465, kind=Called("join")}
 cost_claims	0
 loop_claims	0
 sizes	0
@@ -190,9 +189,9 @@ bodies_typed	5	{first=167, past=181, typed=false}
 bodies_typed	6	{first=197, past=210, typed=false}
 bodies_typed	7	{first=215, past=232, typed=false}
 bodies_typed	8	{first=237, past=252, typed=false}
-bodies_typed	9	{first=420, past=437, typed=false}
-bodies_typed	10	{first=447, past=452, typed=false}
-bodies_typed	11	{first=465, past=468, typed=false}
+bodies_typed	9	{first=415, past=432, typed=false}
+bodies_typed	10	{first=442, past=447, typed=false}
+bodies_typed	11	{first=460, past=463, typed=false}
 edge_guards	0
 owned_declared	0
 parameter_holds	0

@@ -9,7 +9,7 @@ function show(label, o, keys) {
 }
 
 function named(n) {
-  return Array.from({ length: n }, (_, i) => "k" + i);
+  return range(n).map((i) => "k" + i);
 }
 
 const letters = ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j"];

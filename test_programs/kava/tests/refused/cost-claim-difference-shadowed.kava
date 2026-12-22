@@ -9,5 +9,5 @@ function main(from: i32, to: i32, ys: i32[]): i32 requires 0 <= from && from <= 
 }
 
 size main(n) {
-  return [0, 0, Array.from({ length: n }, (_, i) => i)];
+  return [0, 0, range(n)];
 }

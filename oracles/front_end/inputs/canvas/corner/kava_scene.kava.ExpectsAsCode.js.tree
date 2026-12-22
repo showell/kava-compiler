@@ -652,7 +652,7 @@ n	257	init	Initialized
 n	260	1	Call
 n	261	1	Name
 a	262	1	math_ceil
-a	262	2	Global	22
+a	262	2	Global	23
 a	262	3	64	23
 n	261	2	Single
 n	263	1	Binary
@@ -700,7 +700,7 @@ a	278	3	65	36
 n	274	3	Call
 n	279	1	Name
 a	280	1	math_ceil
-a	280	2	Global	22
+a	280	2	Global	23
 a	280	3	65	44
 n	279	2	Single
 n	281	1	Binary
@@ -1103,7 +1103,7 @@ n	430	init	Initialized
 n	433	1	Call
 n	434	1	Name
 a	435	1	math_floor
-a	435	2	Global	21
+a	435	2	Global	22
 a	435	3	92	27
 n	434	2	Single
 n	436	1	Binary

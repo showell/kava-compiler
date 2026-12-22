@@ -26,7 +26,7 @@ function stashed(xs: i64[]): i64 cost linear(xs.length) {
 }
 
 size stashed(n) {
-  return [Array.from({ length: n }, (_, i) => i)];
+  return [range(n)];
 }
 
 print_line(`${stashed([1, 2, 3])}`);

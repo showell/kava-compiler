@@ -10,5 +10,5 @@ function triples(xs: i64[]): i64 cost quadratic(xs.length) {
 }
 
 size triples(n) {
-  return [Array.from({ length: n }, (_, i) => i)];
+  return [range(n)];
 }

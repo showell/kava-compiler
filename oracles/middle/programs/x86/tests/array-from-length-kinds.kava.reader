@@ -3,51 +3,44 @@ file	"array-from-length-kinds.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	24
+uses	20
 uses	0	{name="print_line", index=0, line=5, column=1, role=Read, code=Ordinary}
-uses	1	{name="Array", index=3, line=5, column=15, role=Read, code=Ordinary}
-uses	2	{name="from", index=5, line=5, column=21, role=Field, code=Ordinary}
-uses	3	{name="_", index=14, line=5, column=45, role=Bound, code=Ordinary}
-uses	4	{name="i", index=16, line=5, column=48, role=Bound, code=Ordinary}
-uses	5	{name="i", index=19, line=5, column=54, role=Read, code=Ordinary}
-uses	6	{name="print_line", index=24, line=6, column=1, role=Read, code=Ordinary}
-uses	7	{name="Array", index=27, line=6, column=15, role=Read, code=Ordinary}
-uses	8	{name="from", index=29, line=6, column=21, role=Field, code=Ordinary}
-uses	9	{name="length", index=38, line=6, column=45, role=Field, code=Ordinary}
-uses	10	{name="Array", index=40, line=6, column=55, role=Read, code=Ordinary}
-uses	11	{name="from", index=42, line=6, column=61, role=Field, code=Ordinary}
-uses	12	{name="length", index=51, line=6, column=84, role=Field, code=Ordinary}
-uses	13	{name="print_line", index=55, line=7, column=1, role=Read, code=Ordinary}
-uses	14	{name="Array", index=58, line=7, column=15, role=Read, code=Ordinary}
-uses	15	{name="from", index=60, line=7, column=21, role=Field, code=Ordinary}
-uses	16	{name="undefined", index=65, line=7, column=36, role=Read, code=Ordinary}
-uses	17	{name="length", index=69, line=7, column=49, role=Field, code=Ordinary}
-uses	18	{name="Array", index=71, line=7, column=59, role=Read, code=Ordinary}
-uses	19	{name="from", index=73, line=7, column=65, role=Field, code=Ordinary}
-uses	20	{name="length", index=79, line=7, column=74, role=Field, code=Ordinary}
-uses	21	{name="print_line", index=83, line=8, column=1, role=Read, code=Ordinary}
-uses	22	{name="Array", index=86, line=8, column=15, role=Read, code=Ordinary}
-uses	23	{name="from", index=88, line=8, column=21, role=Field, code=Ordinary}
+uses	1	{name="range", index=3, line=5, column=15, role=Read, code=Ordinary}
+uses	2	{name="print_line", index=10, line=6, column=1, role=Read, code=Ordinary}
+uses	3	{name="Array", index=13, line=6, column=15, role=Read, code=Ordinary}
+uses	4	{name="from", index=15, line=6, column=21, role=Field, code=Ordinary}
+uses	5	{name="length", index=24, line=6, column=45, role=Field, code=Ordinary}
+uses	6	{name="Array", index=26, line=6, column=55, role=Read, code=Ordinary}
+uses	7	{name="from", index=28, line=6, column=61, role=Field, code=Ordinary}
+uses	8	{name="length", index=37, line=6, column=84, role=Field, code=Ordinary}
+uses	9	{name="print_line", index=41, line=7, column=1, role=Read, code=Ordinary}
+uses	10	{name="Array", index=44, line=7, column=15, role=Read, code=Ordinary}
+uses	11	{name="from", index=46, line=7, column=21, role=Field, code=Ordinary}
+uses	12	{name="undefined", index=51, line=7, column=36, role=Read, code=Ordinary}
+uses	13	{name="length", index=55, line=7, column=49, role=Field, code=Ordinary}
+uses	14	{name="Array", index=57, line=7, column=59, role=Read, code=Ordinary}
+uses	15	{name="from", index=59, line=7, column=65, role=Field, code=Ordinary}
+uses	16	{name="length", index=65, line=7, column=74, role=Field, code=Ordinary}
+uses	17	{name="print_line", index=69, line=8, column=1, role=Read, code=Ordinary}
+uses	18	{name="Array", index=72, line=8, column=15, role=Read, code=Ordinary}
+uses	19	{name="from", index=74, line=8, column=21, role=Field, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
 loops	0
-bodies	1
-bodies	0	{first=19, past=20}
+bodies	0
 loop_bodies	0
-sites	6
-sites	0	{index=5, kind=Called("from")}
-sites	1	{index=29, kind=Called("from")}
-sites	2	{index=42, kind=Called("from")}
-sites	3	{index=60, kind=Called("from")}
-sites	4	{index=73, kind=Called("from")}
-sites	5	{index=88, kind=Called("from")}
+sites	5
+sites	0	{index=15, kind=Called("from")}
+sites	1	{index=28, kind=Called("from")}
+sites	2	{index=46, kind=Called("from")}
+sites	3	{index=59, kind=Called("from")}
+sites	4	{index=74, kind=Called("from")}
 cost_claims	0
 loop_claims	0
 sizes	0
 functions	0
-bodies_typed	1
-bodies_typed	0	{first=19, past=20, typed=false}
+bodies_typed	0
 edge_guards	0
 owned_declared	0
 parameter_holds	0

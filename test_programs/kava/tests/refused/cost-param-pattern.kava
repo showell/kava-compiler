@@ -10,6 +10,6 @@ function main(xs: string, ys: i64[]): i64 cost linear(ys.length) {
 }
 
 size main(n) {
-  return ["a".repeat(n), Array.from({ length: n }, () => 1)];
+  return ["a".repeat(n), range(n).map(() => 1)];
 }
 print_line(`${main("ab", [3])}`);

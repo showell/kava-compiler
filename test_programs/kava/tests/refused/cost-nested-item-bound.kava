@@ -7,6 +7,6 @@ function spans(xs: i32[]): i32 cost quadratic(xs.length) {
   return t;
 }
 size spans(n) {
-  return [Array.from({ length: n }, () => 2)];
+  return [range(n).map(() => 2)];
 }
 print_line(`${spans([1, 2])}`);

@@ -6,29 +6,30 @@ binding	0	87	9	string
 binding	1	97	10	number
 binding	2	112	10	number
 binding	3	124	10	number
-expressions	17
+expressions	18
 expression	0	8	44	Binary	string
 expression	1	8	50	Binary	string
-expression	2	12	50	Binary	string
-expression	3	87	17	Binary	string
-expression	4	89	13	Binary	string
-expression	5	91	40	Binary	string
-expression	6	93	12	Member	i32
-expression	7	97	19	Binary	boolean
-expression	8	97	25	Step	number
-expression	9	112	19	Binary	boolean
-expression	10	112	27	Step	number
-expression	11	113	33	Unary	number
-expression	12	121	9	Binary	boolean
-expression	13	121	38	Binary	string
-expression	14	124	19	Binary	boolean
-expression	15	124	24	Step	number
-expression	16	127	19	Binary	string
+expression	2	12	15	Call	Items(i64)
+expression	3	12	34	Binary	string
+expression	4	87	17	Binary	string
+expression	5	89	13	Binary	string
+expression	6	91	40	Binary	string
+expression	7	93	12	Member	i32
+expression	8	97	19	Binary	boolean
+expression	9	97	25	Step	number
+expression	10	112	19	Binary	boolean
+expression	11	112	27	Step	number
+expression	12	113	33	Unary	number
+expression	13	121	9	Binary	boolean
+expression	14	121	38	Binary	string
+expression	15	124	19	Binary	boolean
+expression	16	124	24	Step	number
+expression	17	127	19	Binary	string
 signatures	9
 signature	0	7	1	"show"	Unknown	[("label", Unknown), ("o", Unknown), ("keys", Unknown)]
 signature	1	8	35	""	Unknown	[("k", Unknown)]
 signature	2	11	1	"named"	Unknown	[("n", Unknown)]
-signature	3	12	36	""	Unknown	[("_", Unknown), ("i", Unknown)]
+signature	3	12	23	""	Unknown	[("i", Unknown)]
 signature	4	86	1	"made"	Unknown	[("n", Unknown)]
 signature	5	105	1	"add"	Unknown	[("a", Unknown), ("b", Unknown)]
 signature	6	108	1	"scale"	Unknown	[("v", Unknown), ("s", Unknown)]

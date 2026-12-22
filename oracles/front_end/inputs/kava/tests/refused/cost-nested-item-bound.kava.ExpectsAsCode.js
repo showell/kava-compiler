@@ -7,6 +7,6 @@ function spans(xs       )                                {
   return t;
 }
                
-                                              
+                                 
  
 print_line(`${spans([1, 2])}`);

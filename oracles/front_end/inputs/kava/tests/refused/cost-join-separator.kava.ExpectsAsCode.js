@@ -4,6 +4,6 @@ function main(xs       , s        )                             {
 }
 
               
-                                                                  
+                                    
  
 print_line(`${main([1, 2, 3], "-")}`);

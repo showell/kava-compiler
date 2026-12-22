@@ -93,7 +93,7 @@ const tally = { add: (a, b) => a + b, get: () => "own" };
 const either = (n) => (n > 0 ? tally : new Map([["k", "map"]]));
 print_line(`${either(1).add(2, 3)} ${either(1).get("k")} ${either(0).get("k")}`);
 print_line(`${[...new Set([3, 3, 4])]} ${Array.isArray([...s])} ${Array.isArray(s)} ${Array.isArray()} ${Array.of(7, 8)} ${Array.of()}`);
-print_line(`${Array.from("abc")} ${Array.from([1, 2], (x, i) => x * 10 + i)} ${Array.from({ length: 3 }, (_, i) => i * i)}`);
+print_line(`${Array.from("abc")} ${Array.from([1, 2], (x, i) => x * 10 + i)} ${range(3).map((i) => i * i)}`);
 print_line(`${Array.from(new Set([3, 3, 4]))} ${Array.from(new Map([["k", 1]]))} ${Array.from({ length: 2 })} ${Array.from({ 0: "x", 1: "y", length: 2 })}`);
 const q = [1, 2, 3];
 print_line(`${q.shift()} ${q} ${q.unshift(0)} ${q.unshift(-1)} ${q} ${[].shift()} ${q.length} ${q}`);

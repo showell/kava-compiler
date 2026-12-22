@@ -5,7 +5,7 @@ strip_edits	0	{start=517, end=525, text=""}
 strip_edits	1	{start=529, end=536, text=""}
 strip_edits	2	{start=537, end=542, text=""}
 strip_edits	3	{start=542, end=565, text=""}
-strip_edits	4	{start=598, end=676, text=""}
+strip_edits	4	{start=598, end=663, text=""}
 checked_edits	8
 checked_edits	0	{start=517, end=525, text=""}
 checked_edits	1	{start=529, end=536, text=""}
@@ -33,11 +33,11 @@ uses	12	{name="length", index=46, line=9, column=20, role=Field, code=Ordinary}
 uses	13	{name="n", index=52, line=12, column=11, role=Bound, code=Ordinary}
 uses	14	{name="repeat", index=59, line=13, column=15, role=Field, code=Ordinary}
 uses	15	{name="n", index=61, line=13, column=22, role=Read, code=Ordinary}
-uses	16	{name="Array", index=64, line=13, column=26, role=Read, code=Ordinary}
-uses	17	{name="from", index=66, line=13, column=32, role=Field, code=Ordinary}
-uses	18	{name="n", index=71, line=13, column=47, role=Read, code=Ordinary}
-uses	19	{name="print_line", index=82, line=15, column=1, role=Read, code=Ordinary}
-uses	20	{name="main", index=85, line=15, column=15, role=Read, code=Ordinary}
+uses	16	{name="range", index=64, line=13, column=26, role=Read, code=Ordinary}
+uses	17	{name="n", index=66, line=13, column=32, role=Read, code=Ordinary}
+uses	18	{name="map", index=69, line=13, column=35, role=Field, code=Ordinary}
+uses	19	{name="print_line", index=79, line=15, column=1, role=Read, code=Ordinary}
+uses	20	{name="main", index=82, line=15, column=15, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -45,12 +45,12 @@ loops	0
 bodies	4
 bodies	0	{first=9, past=14}
 bodies	1	{first=38, past=48}
-bodies	2	{first=77, past=78}
-bodies	3	{first=55, past=81}
+bodies	2	{first=74, past=75}
+bodies	3	{first=55, past=78}
 loop_bodies	0
 sites	2
 sites	0	{index=59, kind=Called("repeat")}
-sites	1	{index=66, kind=Called("from")}
+sites	1	{index=69, kind=Called("map")}
 cost_claims	1
 cost_claims	0	{name="main", claim={over=Over({class=Linear, size={text="ys.length", terms=[Plain({root="ys", measure=Length})]}}), token=30, line=8, column=43}, body=Framed({open=567, close=595}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(string, "string"), hold=Shared, rest=false, line=8, index=18}, {name=Named("ys"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=8, index=22}], result_said=true, bound_to=""}
 loop_claims	0
@@ -62,8 +62,8 @@ functions	1	{name="main", first=38, past=48}
 bodies_typed	4
 bodies_typed	0	{first=9, past=14, typed=false}
 bodies_typed	1	{first=38, past=48, typed=true}
-bodies_typed	2	{first=77, past=78, typed=false}
-bodies_typed	3	{first=55, past=81, typed=false}
+bodies_typed	2	{first=74, past=75, typed=false}
+bodies_typed	3	{first=55, past=78, typed=false}
 edge_guards	1
 edge_guards	0	{name="main", guards=[{position=0, test="typeof $kava_a[0] === \"string\"", what="type xs: string", line=8}, {position=1, test="(Array.isArray($kava_a[1]) && $kava_a[1].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type ys: i64[]", line=8}]}
 owned_declared	0

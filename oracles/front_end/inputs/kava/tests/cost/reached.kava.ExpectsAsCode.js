@@ -20,7 +20,7 @@ function f(xs       )                             {
 }
 
            
-                                                  
+                    
  
 
 function peek(p       )      {
@@ -35,7 +35,7 @@ function g(a       , b       )                            {
 }
 
            
-                                                       
+                         
  
 
 function note(p     , rest       )      {
@@ -55,7 +55,7 @@ function h(xs       )                             {
 }
 
            
-                                                  
+                    
  
 
 print_line(`${f([1, 2])} ${g([3, 4], [5])} ${h([6, 7])}`);
