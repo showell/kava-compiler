@@ -37,7 +37,6 @@ use("./reader_format.shale")
 use("./proved_format.shale")
 
 const WHO = "scripts/middle_oracles_gate.shale"
-const SOURCES = corpus_sources()
 const PROGRAMS = oracles_middle_programs()
 -- The middle's programs, by their outputs' stem: each has a `.proved`.
 function program_stems(folder)
@@ -67,13 +66,17 @@ function check_refusals()
   for l in lines(read(HELD_REFUSALS)) do
     local f = split(l, "\t")
     if #f ~= 2 or not starts_with(f[2], "kava: ") then fail(WHO .. ": 3 middle refusals: " .. HELD_REFUSALS .. ": `" .. l .. "` is not a program, a tab and `kava: <why>`") end
-    held[f[1]] = true
+    held[f[1]] = f[2]
   end
   local wrong = {}
   for key in keys(held) do
     if not exists(PROGRAMS .. "/" .. key .. ".proved") then push(wrong, HELD_REFUSALS .. ": " .. key .. " is no program of the middle's") end
     for mode in MODES do
-      if exists(PROGRAMS .. "/" .. key .. "." .. mode .. ".refusal") then push(wrong, HELD_REFUSALS .. ": kava " .. mode .. " now refuses " .. key .. " itself: drop its line") end
+      local made = PROGRAMS .. "/" .. key .. "." .. mode .. ".refusal"
+      if exists(made) then
+        local same = trim(read(made)) == held[key] and "the held text" or ("`" .. trim(read(made)) .. "`, not the held `" .. held[key] .. "`")
+        push(wrong, HELD_REFUSALS .. ": kava " .. mode .. " now refuses " .. key .. " itself, with " .. same .. ": drop its line")
+      end
     end
   end
   for p in programs do
@@ -328,7 +331,7 @@ function check_found_agrees(steps)
   local wrong = {}
   local refused = 0
   local u3 = 0
-  local stated_u3 = 0
+  local u3_refused = 0
   local stripped = 0
   for f in sort(keys(steps)) do
     local program = sub(f, 1, #f - #".found")
@@ -344,7 +347,7 @@ function check_found_agrees(steps)
       end
       if has_key(U3_STEPS, parts[2]) then
         u3 = u3 + 1
-        if contains(program, "/" .. REFUSED .. "/") then stated_u3 = stated_u3 + 1 end
+        if contains(program, "/" .. REFUSED .. "/") then u3_refused = u3_refused + 1 end
       end
     elseif exists(program .. ".strip.js") then
       stripped = stripped + 1
@@ -354,7 +357,7 @@ function check_found_agrees(steps)
     for w in take(wrong, 10) do print(w) end
     fail(WHO .. ": 3 middle found agrees with kava strip: " .. #wrong .. " .found oracles disagree with kava strip")
   end
-  print("ok   3 middle found agrees with kava strip: " .. refused .. " refusals each kava strip's, byte for byte (" .. u3 .. " U3's, " .. stated_u3 .. " of them stated in " .. REFUSED .. "); " .. stripped .. " programs kava strips, each a Found")
+  print("ok   3 middle found agrees with kava strip: " .. refused .. " refusals each kava strip's, byte for byte (" .. u3 .. " U3's, " .. u3_refused .. " of them in " .. REFUSED .. "); " .. stripped .. " programs kava strips, each a Found")
   return nil
 end
 

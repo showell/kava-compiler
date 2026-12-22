@@ -92,9 +92,9 @@ race drive changes at the correct layer of the compiler."
 
 **Reviews:** non-trivial design and code gets a review against a careful
 brief (Steve 12-20), written before the code, revised after; the brief names
-the known unknowns. A session whose context was just cleared is the fresh
-pair of eyes and reviews itself (Steve 12-21: "There's no need for you to
-delegate review. Your context is already cleared."). Each finding is written
+the known unknowns. Without a review lane, a session whose context was just
+cleared is the fresh pair of eyes and reviews itself (Steve 12-21: "There's
+no need for you to delegate review. Your context is already cleared."). Each finding is written
 as three things before any code moves: the symptom, the fact that was wrong,
 and where that fact lives. A fix that would add a copy of the fact goes to
 Steve as a question, not into a commit (Steve 12-21, after q325's review
@@ -130,9 +130,8 @@ Gates and commits stay with the session. Each brief fills these slots:
    change made for symmetry; a special case beside a list instead of in it;
    docs describing mechanism (LANGUAGE.md holds rules, never mechanism).
 7. **Out of scope:** what not to report, and why.
-8. **How to report:** most severe first; each finding as the symptom, the
-   fact that was wrong, and where that fact lives; a fix that would add a
-   copy is a question for Steve.
+8. **How to report:** most severe first, each finding as the paragraph
+   above says.
 
 ## Day to day
 

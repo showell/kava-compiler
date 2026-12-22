@@ -601,7 +601,7 @@ function gate_three(misses)
   end
   print(texts_line.text .. " (" .. texts.ms .. " ms)")
   -- The middle layers' oracles (scripts/middle_oracles_gate.shale): the
-  -- stated refusals, each program's outputs, each `.found` refusal held to
+  -- refused programs, each program's outputs, each `.found` refusal held to
   -- kava's strip refusal, and oracles/found-extra's programs, their Founds'
   -- items and their near-miss pairs. The reader strips below compare
   -- the OCaml with the strip outputs, and the found compare
@@ -615,7 +615,7 @@ function gate_three(misses)
   for h in re_lines(middle.out, "^ok ") do push(said, h.text) end
   print(join(said, "\n") .. " (" .. middle.ms .. " ms in all)")
   -- The VM's oracles (scripts/vm_oracles_gate.shale): each
-  -- input's outputs and stated refusals and stops; the compares below read them.
+  -- input's outputs, refusals and stops; the compares below read them.
   local vm = run({"shale", "scripts/vm_oracles_gate.shale"}, {timeout_ms = 120000, tail = 40})
   if vm.ended ~= "exit" or vm.code ~= 0 then
     print(vm.out)

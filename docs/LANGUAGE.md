@@ -2,7 +2,7 @@
 
 This is the reference for Kava as a language. Its main readers are agents porting code into it, so it says what a program may write, what the compiler proves, and what each refusal asks for. It describes Kava as kava-compiler implements it, or as decided. How the compiler is built is in [ARCHITECTURE.md](ARCHITECTURE.md), and [oracles/README.md](../oracles/README.md) for the oracles.
 
-Where a rule names a test, the test is one of the middle oracles' programs. `refused/x.kava` means the program `kava/tests/refused/x.kava` under `test_programs/`, its exact refusal held as its `.strip.refusal` under `oracles/middle/programs/`. Every other program path (`kava/tests/...`, `kava/lib/...`, `canvas/...`, `wasm/tests/...`) is under `test_programs/`, its outputs under `oracles/middle/programs/`. A path under `test/` is one of kava-compiler's own OCaml tests.
+Where a rule names a test, the test is one of the middle oracles' programs. `refused/x.kava` means the program `kava/tests/refused/x.kava` under `test_programs/`, its exact refusal held as its `.strip.refusal` under `oracles/middle/programs/` (a Held rule's, as its line of `oracles/middle/held_refusals.txt`). Every other program path (`kava/tests/...`, `kava/lib/...`, `canvas/...`, `wasm/tests/...`) is under `test_programs/`, its outputs under `oracles/middle/programs/`. A path under `test/` is one of kava-compiler's own OCaml tests.
 
 ## How to read this document
 
@@ -31,7 +31,7 @@ Kava is a strict, typed language whose syntax is JavaScript's: a JavaScript subs
 | Reader | What it does with a program | What it requires of the program |
 |---|---|---|
 | the x86 and wasm backends | compile it to x86-64 and wasm | nothing: written types make code fast, and code that leaves them out runs correctly, more slowly (**[Status: Decided]**, section 3, "Targets") |
-| the VM (`vm/`) | interprets it, with a garbage collector: correctly, not necessarily fast, and simple enough to keep evolving | nothing kava adds: it runs the plain JavaScript a program is once kava's checks pass it (**[Status: Decided]**, Steve 12-22: "The x86 and wasm backends should use all the power of kava to run both correctly and fast. The VM needs to run programs correctly but not necessarily fast." The playground enforces every rule kava can check statically, erring toward refusal, then hands the program to the VM; no playground program may regress. **[Status: Built]** in part: today the playground runs a program through the front end alone, and refuses one marked `// Kava:`) |
+| the VM (`vm/`) | interprets it, with a garbage collector: correctly, not necessarily fast, and simple enough to keep evolving | nothing kava adds: it runs, as plain JavaScript, a program that passed every rule kava checks statically (**[Status: Decided]**, Steve 12-22: "The x86 and wasm backends should use all the power of kava to run both correctly and fast. The VM needs to run programs correctly but not necessarily fast." No playground program may regress. **[Status: Built]** in part: the playground doesn't run kava's static checks yet, q339) |
 | strip mode | writes plain JavaScript for node's one look at a new program (section 2.19), never a speed check | a program that writes an annotation must pass every rule for it |
 | checked mode | the same, with the run-time traps written in | the same |
 
@@ -430,7 +430,7 @@ A Map's values are lent as an array's items are (section 2.10): `m.get(k).balanc
 
 ### 2.15 Contracts: `requires` and `ensures`
 
-**[Status: Held]** The contracts' prover isn't written; every claim of this section but the reserved word is held by its tests' stated refusals, each `contracts: ` and its why. A declared function's `requires e` and `ensures e`, between its result's type and its body, are proved statically, and a program whose contracts aren't all proved is refused, naming the clause, why and the fix. Neither mode writes a check of a contract: strip mode deletes it as it deletes every annotation, and checked mode adds no guard, since the proof is the enforcement. Motivated by the rasterizer's span fill, whose `0 <= from <= to <= width` lets compiled code drop a bounds check per pixel.
+**[Status: Held]** The contracts' prover isn't written; every claim of this section but the reserved word is held by its tests' held refusals, each `contracts: ` and its why. A declared function's `requires e` and `ensures e`, between its result's type and its body, are proved statically, and a program whose contracts aren't all proved is refused, naming the clause, why and the fix. Neither mode writes a check of a contract: strip mode deletes it as it deletes every annotation, and checked mode adds no guard, since the proof is the enforcement. Motivated by the rasterizer's span fill, whose `0 <= from <= to <= width` lets compiled code drop a bounds check per pixel.
 
 **[Status: Held]** **What is proved.** Each `requires` at every call of the function, the call's arguments standing for its parameters, from what the caller knows there; each `ensures` at every `return`, `result` standing for the value returned and `old(p)` for the parameter `p` as the function was entered (a parameter of an integer type). A function with an `ensures` ends each way out with a `return`. A caller takes a callee's `ensures` as a fact about the call's value.
 

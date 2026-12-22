@@ -48,11 +48,7 @@ compare with `take=1` (scripts/wasm_programs_compare.shale, which
 oracle_regen runs): a `.wasm-run`, kava's own run, frozen, and a
 `.wasm-counted`, from its DIFFER line. Node is in no gate (Steve 12-21):
 it looks at a new program's run once, by hand
-(scripts/node_sanity.shale). A refused test whose stated refusal is the cost check's or
-the contracts' (U6, U7, steps the compiler hasn't written; the refusal's
-first word, `cost` or `contracts`) is held by that statement: the
-compiler reads past it, and its files print what it does
-(scripts/middle_oracles_gate.shale).
+(scripts/node_sanity.shale).
 
 ## The front end's (`front_end/`)
 
