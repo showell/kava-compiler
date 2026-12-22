@@ -58,7 +58,9 @@ val text_answer_range : text_answer -> (int * int) option
 
 val text_method_named : string -> text_method option
 
-type row_owner = Method_of of owner | Global | Canvas_host
+type family = Unprefixed | Math
+
+type row_owner = Method_of of owner | Global of family | Canvas_host
 
 val owner_name : owner -> string
 

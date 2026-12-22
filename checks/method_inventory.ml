@@ -45,7 +45,7 @@ let owner_word (owner : Builtin_table.row_owner) : string =
   | Method_of String -> "string"
   | Method_of Array -> "array"
   | Method_of owner -> Builtin_table.owner_name owner
-  | Global | Canvas_host -> "global"
+  | Global _ | Canvas_host -> "global"
 
 let is_in_table receiver name : bool = List.exists (fun (owner, listed) -> owner_word owner = receiver && listed = name) Builtin_table.called_rows
 

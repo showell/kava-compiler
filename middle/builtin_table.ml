@@ -6,11 +6,13 @@ type argument_rule = Index | Text | Number | Scalar | Convertible | Passed
 
 type builtin = Of_array of string | Of_text of string | Of_global of string | Of_object of string
 
-type row_owner = Method_of of owner | Global | Canvas_host
+type family = Unprefixed | Math
+
+type row_owner = Method_of of owner | Global of family | Canvas_host
 
 type usage = Called of argument_rule list | Constant | Unlisted
 
-type row = { row_owner : row_owner; name : string; measure : measure option; usage : usage; optional : int; answer : Kava_types.shape option }
+type row = { row_owner : row_owner; key : string; name : string; measure : measure option; usage : usage; optional : int; answer : Kava_types.shape option }
 
 type text_method =
   | Char_at
@@ -97,17 +99,20 @@ let text_method_named name : text_method option = List.find_opt (fun m -> (text_
 
 let text_row (m : text_method) : row =
   let f = text_facts m in
-  { row_owner = Method_of String; name = f.name; measure = f.measure; usage = Called f.parameters; optional = 0; answer = None }
+  { row_owner = Method_of String; key = f.name; name = f.name; measure = f.measure; usage = Called f.parameters; optional = 0; answer = None }
 
-let row ?answer row_owner name measure parameters =
-  { row_owner; name; measure; usage = (match parameters with Some listed -> Called listed | None -> Unlisted); optional = 0; answer }
+let family_name (family : family) key = match family with Unprefixed -> key | Math -> "math_" ^ String.lowercase_ascii key
 
-let canvas ?(optional = 0) ?answer name parameters = { row_owner = Canvas_host; name; measure = None; usage = Called parameters; optional; answer }
+let row ?answer row_owner key measure parameters =
+  let name = match row_owner with Global family -> family_name family key | Method_of _ | Canvas_host -> key in
+  { row_owner; key; name; measure; usage = (match parameters with Some listed -> Called listed | None -> Unlisted); optional = 0; answer }
 
-let constant name = { row_owner = Global; name; measure = Some One; usage = Constant; optional = 0; answer = None }
+let canvas ?(optional = 0) ?answer name parameters = { row_owner = Canvas_host; key = name; name; measure = None; usage = Called parameters; optional; answer }
+
+let constant family key = { row_owner = Global family; key; name = family_name family key; measure = Some One; usage = Constant; optional = 0; answer = None }
 
 let rows =
-  let a = Method_of Array and m = Global in
+  let a = Method_of Array and m = Global Math and g = Global Unprefixed in
   let one = Some One and receiver = Some Receiver_length in
   [ row a "includes" receiver (Some [ Passed ]);
     row a "sort" (Some Receiver_sorted) (Some [ Passed ]);
@@ -137,29 +142,29 @@ let rows =
     row a "push" one (Some [ Passed ]);
     row a "pop" one (Some []);
     row a "at" one None;
-    row m "math_floor" one (Some [ Number ]);
-    row m "math_ceil" one (Some [ Number ]);
-    row m "math_round" one (Some [ Number ]);
-    row m "math_trunc" one (Some [ Number ]);
-    row m "math_abs" one (Some [ Number ]);
-    row m "math_sign" one (Some [ Number ]);
-    row m "math_sqrt" one (Some [ Number ]);
-    row m "math_min" one (Some [ Number; Number ]);
-    row m "math_max" one (Some [ Number; Number ]);
-    row m "math_fround" one (Some [ Number ]);
-    row m "math_imul" one (Some [ Number; Number ]);
-    constant "math_pi";
-    constant "math_e";
+    row m "floor" one (Some [ Number ]);
+    row m "ceil" one (Some [ Number ]);
+    row m "round" one (Some [ Number ]);
+    row m "trunc" one (Some [ Number ]);
+    row m "abs" one (Some [ Number ]);
+    row m "sign" one (Some [ Number ]);
+    row m "sqrt" one (Some [ Number ]);
+    row m "min" one (Some [ Number; Number ]);
+    row m "max" one (Some [ Number; Number ]);
+    row m "fround" one (Some [ Number ]);
+    row m "imul" one (Some [ Number; Number ]);
+    constant Math "PI";
+    constant Math "E";
     row a "flat_map" None (Some [ Passed ]);
     row a "take" None (Some [ Index ]);
-    row Global "String" None (Some [ Convertible ]);
-    row Global "Number" None (Some [ Convertible ]);
-    row ~answer:Number Global "parse_int" None (Some [ Text; Index ]);
-    row ~answer:Number Global "parse_float" None (Some [ Text ]);
-    row ~answer:Boolean Global "is_nan" None (Some [ Number ]);
-    row ~answer:Boolean Global "is_finite" None (Some [ Number ]);
-    row Global "index_of_from" None (Some [ Text; Text; Index ]);
-    row Global "print_line" None (Some [ Text ]);
+    row g "String" None (Some [ Convertible ]);
+    row g "Number" None (Some [ Convertible ]);
+    row ~answer:Number g "parse_int" None (Some [ Text; Index ]);
+    row ~answer:Number g "parse_float" None (Some [ Text ]);
+    row ~answer:Boolean g "is_nan" None (Some [ Number ]);
+    row ~answer:Boolean g "is_finite" None (Some [ Number ]);
+    row g "index_of_from" None (Some [ Text; Text; Index ]);
+    row g "print_line" None (Some [ Text ]);
     row (Method_of Object) "keys" None (Some [ Passed ]);
     row (Method_of Object) "values" None (Some [ Passed ]);
     row (Method_of Object) "entries" None (Some [ Passed ]);
@@ -198,29 +203,27 @@ let called_rows = List.filter_map (fun r -> if r.usage = Constant then None else
 
 let cost_measure owner method_name : measure option = match Hashtbl.find_opt by_key (Method_of owner, method_name) with Some r -> r.measure | None -> None
 
-let math_names = List.filter_map (fun r -> if r.row_owner = Global && String.starts_with ~prefix:"math_" r.name then Some r.name else None) rows
+let math_rows = List.filter (fun (r : row) -> r.row_owner = Global Math) rows
 
-let math_spelling key = "math_" ^ String.lowercase_ascii key
+let math_names = Long_lists.map (fun (r : row) -> r.name) math_rows
+
+let math_spelling key = family_name Math key
 
 let math_table =
   let table = Hashtbl.create 16 in
-  List.iter (fun name -> Hashtbl.replace table name ()) math_names;
+  List.iter (fun (r : row) -> Hashtbl.replace table r.name r) math_rows;
   table
 
-let math_key name =
-  if not (Hashtbl.mem math_table name) then None
-  else
-    let key = String.sub name 5 (String.length name - 5) in
-    Some (match key with "pi" | "e" -> String.uppercase_ascii key | _ -> key)
+let math_key name = match Hashtbl.find_opt math_table name with Some (r : row) -> Some r.key | None -> None
 
-let is_math_function name : bool = Hashtbl.mem math_table name && name <> "math_pi" && name <> "math_e"
+let is_math_function name : bool = match Hashtbl.find_opt math_table name with Some { usage = Called _; _ } -> true | Some { usage = Constant | Unlisted; _ } | None -> false
 
 let owner_name (owner : owner) = match owner with Array -> "Array" | String -> "String" | Map -> "Map" | Set -> "Set" | Object -> "Object"
 
 let builtin_globals =
   let table = Hashtbl.create 32 in
   List.iter
-    (fun r -> match r.row_owner with Method_of owner -> Hashtbl.replace table (owner_name owner) () | Global -> Hashtbl.replace table r.name () | Canvas_host -> ())
+    (fun r -> match r.row_owner with Method_of owner -> Hashtbl.replace table (owner_name owner) () | Global _ -> Hashtbl.replace table r.name () | Canvas_host -> ())
     rows;
   table
 
@@ -228,12 +231,17 @@ let is_builtin_global name : bool = Hashtbl.mem builtin_globals name
 
 let object_members = List.filter_map (fun r -> if r.row_owner = Method_of Object then Some r.name else None) rows
 
+let free_rows =
+  let table = Hashtbl.create 64 in
+  List.iter (fun r -> match r.row_owner with Global _ | Canvas_host -> Hashtbl.replace table r.name r | Method_of _ -> ()) rows;
+  table
+
 let row_found builtin =
-  let key = match builtin with Of_array name -> (Method_of Array, name) | Of_text name -> (Method_of String, name) | Of_global name -> (Global, name) | Of_object name -> (Method_of Object, name) in
-  match (Hashtbl.find_opt by_key key, builtin) with
-  | Some found, _ -> Some found
-  | None, Of_global name -> Hashtbl.find_opt by_key (Canvas_host, name)
-  | None, _ -> None
+  match builtin with
+  | Of_array name -> Hashtbl.find_opt by_key (Method_of Array, name)
+  | Of_text name -> Hashtbl.find_opt by_key (Method_of String, name)
+  | Of_object name -> Hashtbl.find_opt by_key (Method_of Object, name)
+  | Of_global name -> Hashtbl.find_opt free_rows name
 
 let signature builtin =
   match (row_found builtin, builtin) with
@@ -250,7 +258,7 @@ let method_names =
 
 let is_method_name name : bool = List.mem name method_names
 
-let global_names = List.filter_map (fun r -> match r.row_owner with Global -> Some r.name | Method_of _ | Canvas_host -> None) rows
+let global_names = List.filter_map (fun r -> match r.row_owner with Global _ -> Some r.name | Method_of _ | Canvas_host -> None) rows
 
 let js_name name = match (name, math_key name) with "is_nan", _ -> "isNaN" | _, Some key -> "Math." ^ key | _, None -> Ast.js_spelling name
 
