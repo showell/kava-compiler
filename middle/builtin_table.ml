@@ -10,11 +10,9 @@ type family = Unprefixed | Math
 
 type row_owner = Method_of of owner | Global of family | Canvas_host
 
-type usage = Called of argument_rule list | Constant | Unlisted
+type usage = Called of argument_rule list | Only_called of argument_rule list | Constant | Unlisted
 
-type written = As_value | Only_called of { strip_pieces : string list }
-
-type row = { row_owner : row_owner; key : string; name : string; measure : measure option; usage : usage; optional : int; answer : Kava_types.shape option; written : written }
+type row = { row_owner : row_owner; key : string; name : string; measure : measure option; usage : usage; optional : int; answer : Kava_types.shape option }
 
 type text_method =
   | Char_at
@@ -101,21 +99,19 @@ let text_method_named name : text_method option = List.find_opt (fun m -> (text_
 
 let text_row (m : text_method) : row =
   let f = text_facts m in
-  { row_owner = Method_of String; key = f.name; name = f.name; measure = f.measure; usage = Called f.parameters; optional = 0; answer = None; written = As_value }
+  { row_owner = Method_of String; key = f.name; name = f.name; measure = f.measure; usage = Called f.parameters; optional = 0; answer = None }
 
 let family_name (family : family) key = match family with Unprefixed -> key | Math -> Ast.math_name key
 
-let row ?answer ?(written = As_value) row_owner key measure parameters =
+let row ?answer row_owner key measure parameters =
   let name = match row_owner with Global family -> family_name family key | Method_of _ | Canvas_host -> key in
-  (match (written, parameters) with
-  | Only_called { strip_pieces }, Some listed when List.length strip_pieces = List.length listed + 1 -> ()
-  | Only_called _, _ -> invalid_arg ("Builtin_table: " ^ name ^ "'s strip pieces are not one more than its parameters")
-  | As_value, _ -> ());
-  { row_owner; key; name; measure; usage = (match parameters with Some listed -> Called listed | None -> Unlisted); optional = 0; answer; written }
+  { row_owner; key; name; measure; usage = (match parameters with Some listed -> Called listed | None -> Unlisted); optional = 0; answer }
 
-let canvas ?(optional = 0) ?answer name parameters = { row_owner = Canvas_host; key = name; name; measure = None; usage = Called parameters; optional; answer; written = As_value }
+let only_called ?answer key parameters = { row_owner = Global Unprefixed; key; name = key; measure = None; usage = Only_called parameters; optional = 0; answer }
 
-let constant family key = { row_owner = Global family; key; name = family_name family key; measure = Some One; usage = Constant; optional = 0; answer = None; written = As_value }
+let canvas ?(optional = 0) ?answer name parameters = { row_owner = Canvas_host; key = name; name; measure = None; usage = Called parameters; optional; answer }
+
+let constant family key = { row_owner = Global family; key; name = family_name family key; measure = Some One; usage = Constant; optional = 0; answer = None }
 
 let math_row key =
   match key with
@@ -160,10 +156,10 @@ let rows =
     row ~answer:Number g "parse_int" None (Some [ Text; Index ]);
     row ~answer:Number g "parse_float" None (Some [ Text ]);
     row ~answer:Boolean g "is_nan" None (Some [ Number ]);
-    row ~written:(Only_called { strip_pieces = [ "("; ").indexOf("; ","; ")" ] }) g "index_of_starting_at" None (Some [ Text; Text; Index ]);
+    only_called "index_of_starting_at" [ Text; Text; Index ];
     row ~answer:Text g "string_from_char_code" None (Some [ Index ]);
-    row ~answer:(Array_of (Whole I64)) ~written:(Only_called { strip_pieces = [ "Array.from({ length: "; " }, (_, i) => i)" ] }) g "range" None (Some [ Index ]);
-    row ~written:(Only_called { strip_pieces = [ "console.log("; ")" ] }) g "print_line" None (Some [ Text ]);
+    only_called ~answer:(Array_of (Whole I64)) "range" [ Index ];
+    only_called "print_line" [ Text ];
     canvas "background" [ Text ];
     canvas "fill" [ Text ];
     canvas "noFill" [];
@@ -212,7 +208,7 @@ let math_table =
 
 let math_key name = match Hashtbl.find_opt math_table name with Some (r : row) -> Some r.key | None -> None
 
-let is_math_function name : bool = match Hashtbl.find_opt math_table name with Some { usage = Called _; _ } -> true | Some { usage = Constant | Unlisted; _ } | None -> false
+let is_math_function name : bool = match Hashtbl.find_opt math_table name with Some { usage = Called _; _ } -> true | Some { usage = Only_called _ | Constant | Unlisted; _ } | None -> false
 
 let owner_name (owner : owner) = match owner with Array -> "Array" | String -> "String" | Map -> "Map" | Set -> "Set"
 
@@ -238,7 +234,7 @@ let row_found builtin =
 
 let signature builtin =
   match (row_found builtin, builtin) with
-  | Some { usage = Called parameters; _ }, _ -> Some parameters
+  | Some { usage = Called parameters | Only_called parameters; _ }, _ -> Some parameters
   | Some { usage = Constant; _ }, _ -> None
   | (Some { usage = Unlisted; _ } | None), _ -> None
 
@@ -246,9 +242,7 @@ let optional_count builtin = match row_found builtin with Some r -> r.optional |
 
 let answer builtin = match row_found builtin with Some r -> r.answer | None -> None
 
-let written builtin = match row_found builtin with Some r -> r.written | None -> As_value
-
-let is_only_called name : bool = match written (Of_global name) with Only_called _ -> true | As_value -> false
+let is_only_called name : bool = match row_found (Of_global name) with Some { usage = Only_called _; _ } -> true | Some { usage = Called _ | Constant | Unlisted; _ } | None -> false
 
 let method_names =
   List.sort_uniq compare (List.filter_map (fun r -> match r.row_owner with Method_of (Array | String | Map | Set) -> Some r.name | _ -> None) rows)
@@ -261,4 +255,4 @@ let is_canvas_host builtin : bool = match row_found builtin with Some { row_owne
 
 let canvas_host_names = List.filter_map (fun r -> if r.row_owner = Canvas_host then Some r.name else None) rows
 
-let is_constant builtin : bool = match row_found builtin with Some { usage = Constant; _ } -> true | Some { usage = Called _ | Unlisted; _ } | None -> false
+let is_constant builtin : bool = match row_found builtin with Some { usage = Constant; _ } -> true | Some { usage = Called _ | Only_called _ | Unlisted; _ } | None -> false
