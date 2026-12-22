@@ -101,7 +101,7 @@ let text_row (m : text_method) : row =
   let f = text_facts m in
   { row_owner = Method_of String; key = f.name; name = f.name; measure = f.measure; usage = Called f.parameters; optional = 0; answer = None }
 
-let family_name (family : family) key = match family with Unprefixed -> key | Math -> "math_" ^ String.lowercase_ascii key
+let family_name (family : family) key = match family with Unprefixed -> key | Math -> Ast.math_name key
 
 let row ?answer row_owner key measure parameters =
   let name = match row_owner with Global family -> family_name family key | Method_of _ | Canvas_host -> key in
@@ -111,8 +111,14 @@ let canvas ?(optional = 0) ?answer name parameters = { row_owner = Canvas_host; 
 
 let constant family key = { row_owner = Global family; key; name = family_name family key; measure = Some One; usage = Constant; optional = 0; answer = None }
 
+let math_row key =
+  match key with
+  | "PI" | "E" -> constant Math key
+  | "min" | "max" | "imul" -> row (Global Math) key (Some One) (Some [ Number; Number ])
+  | _ -> row (Global Math) key (Some One) (Some [ Number ])
+
 let rows =
-  let a = Method_of Array and m = Global Math and g = Global Unprefixed in
+  let a = Method_of Array and g = Global Unprefixed in
   let one = Some One and receiver = Some Receiver_length in
   [ row a "includes" receiver (Some [ Passed ]);
     row a "sort" (Some Receiver_sorted) (Some [ Passed ]);
@@ -142,19 +148,6 @@ let rows =
     row a "push" one (Some [ Passed ]);
     row a "pop" one (Some []);
     row a "at" one None;
-    row m "floor" one (Some [ Number ]);
-    row m "ceil" one (Some [ Number ]);
-    row m "round" one (Some [ Number ]);
-    row m "trunc" one (Some [ Number ]);
-    row m "abs" one (Some [ Number ]);
-    row m "sign" one (Some [ Number ]);
-    row m "sqrt" one (Some [ Number ]);
-    row m "min" one (Some [ Number; Number ]);
-    row m "max" one (Some [ Number; Number ]);
-    row m "fround" one (Some [ Number ]);
-    row m "imul" one (Some [ Number; Number ]);
-    constant Math "PI";
-    constant Math "E";
     row a "flat_map" None (Some [ Passed ]);
     row a "take" None (Some [ Index ]);
     row g "String" None (Some [ Convertible ]);
@@ -184,7 +177,7 @@ let rows =
     canvas ~answer:Number "mouseX" [];
     canvas ~answer:Number "mouseY" [];
     canvas ~answer:Boolean "keyIsDown" [ Text ] ]
-  |> fun listed -> Long_lists.append listed (Long_lists.map text_row text_methods)
+  |> fun listed -> Long_lists.append listed (Long_lists.append (Long_lists.map text_row text_methods) (Long_lists.map math_row Ast.math_keys))
 
 let by_key =
   let table = Hashtbl.create 128 in

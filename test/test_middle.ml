@@ -973,7 +973,6 @@ let fault_text outcome = match outcome with Ok () -> "<held>" | Error why -> why
 let () =
   same "kava's math builtins, in the table's order" (String.concat " " Builtin_table.math_names)
     "math_floor math_ceil math_round math_trunc math_abs math_sign math_sqrt math_min math_max math_fround math_imul math_pi math_e";
-  check "every math builtin is a global the front end resolves" (List.for_all (fun name -> List.mem name (Ast.global_names Core)) Builtin_table.math_names);
   check "near miss: `math_pow` is the library's, no builtin" (Builtin_table.signature (Of_global "math_pow") = None && not (List.mem "math_pow" Builtin_table.math_names));
   check "the cost table names `includes`" (Builtin_table.cost_measure Array "includes" <> None);
   check "near miss: `flat_map` has a signature and no cost" (Builtin_table.cost_measure Array "flat_map" = None && Builtin_table.signature (Of_array "flat_map") = Some [ Passed ]);

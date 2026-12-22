@@ -348,7 +348,7 @@ math_properties :=
 (Rlist.append (!math_properties) (({ key = (Heap.native_name (native)); value = (made : Value_rules.got).value } : Heap.property)));
 ()
 end);
-let math_globals = (Rlist.map (!math_properties) (fun (p : Heap.property) -> ({ name = ("math_" ^ (String.lowercase_ascii (p.key))); value = p.value } : globals_name_value))) in
+let math_globals = (Rlist.map (!math_properties) (fun (p : Heap.property) -> ({ name = (Ast.math_name (p.key)); value = p.value } : globals_name_value))) in
 let math_object = (Value_rules.alloc (!s) (Heap.Namespace ("Math", Heap.Properties.of_list !math_properties))) in
 s := (math_object : Value_rules.got).machine;
 let object_properties = ref (Rlist.empty) in

@@ -170,6 +170,10 @@ let pattern_names (pattern : 'w source_pattern) : string list = Long_lists.map (
 
 let parameter_names (parameters : 'w source_parameters) : string list = Long_lists.map (fun (bound : parameter_name) -> bound.name) parameters.names
 
+let math_keys = [ "floor"; "ceil"; "round"; "trunc"; "abs"; "sign"; "sqrt"; "min"; "max"; "fround"; "imul"; "PI"; "E" ]
+
+let math_name key = "math_" ^ String.lowercase_ascii key
+
 let global_names (library : library) : string list =
   let core =
     [ "console"; "Math"; "Object"; "String"; "Array"; "Number"; "NaN"; "Infinity"; "setTimeout"; "setInterval"; "clearTimeout"; "clearInterval";
@@ -179,10 +183,7 @@ let global_names (library : library) : string list =
     [ "background"; "fill"; "noFill"; "stroke"; "noStroke"; "line"; "rect"; "circle"; "ellipse"; "polygon"; "text"; "forward"; "back"; "turn";
       "penUp"; "penDown"; "goto"; "mouseX"; "mouseY"; "keyIsDown"; "onClick"; "onCollect" ]
   in
-  let math =
-    [ "math_floor"; "math_ceil"; "math_round"; "math_trunc"; "math_abs"; "math_sign"; "math_sqrt"; "math_min"; "math_max"; "math_fround"; "math_imul";
-      "math_pi"; "math_e" ]
-  in
+  let math = Long_lists.map math_name math_keys in
   match library with Core -> Long_lists.append core math | Canvas -> Long_lists.append core (Long_lists.append canvas math)
 
 let is_print_line (callee : 'w source_expression) : bool = match callee with Name ("print_line", Global _, _) -> true | _ -> false
