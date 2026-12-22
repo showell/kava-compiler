@@ -1350,6 +1350,7 @@ let () =
       ("near miss: `assign` destructured from an object of the program's", "const { assign } = { assign: 1 };\nprint_line(`${assign}`);\n", "found") ];
   let reflect = "builtins: `Reflect` reaches every object's properties by a call, past the rules that hold each one: read and write each property by name" in
   let maker = "builtins: `Function` makes functions from text, past every rule: write the function out" in
+  let json = "builtins: `JSON` isn't in kava: serialization waits for a program that needs it, and a value's text is a template, `${x}`" in
   let console_said = "output: `console` is JavaScript's output, not kava's: print a line with `print_line(s)`, its text a template, `print_line(`n ${n}`)`" in
   List.iter
     (fun (said, text, expected) -> same said (found_of_outcome text) expected)
@@ -1360,6 +1361,9 @@ let () =
       ("`getPrototypeOf` destructured from `Object`", "const { getPrototypeOf } = Object;\n", "builtins 1:28 " ^ obj);
       ("`Object.keys`, `values` and `entries` called", "const o = { a: 1 };\nprint_line(`${Object.keys(o)} ${Object.values(o)} ${Object.entries(o)}`);\n", "builtins 2:15 " ^ obj);
       ("`Object` read by `typeof`", "print_line(`${typeof Object}`);\n", "builtins 1:22 " ^ obj);
+      ("`JSON.parse` called", "print_line(`${JSON.parse(\"1\")}`);\n", "builtins 1:15 " ^ json);
+      ("`JSON` read by `typeof`", "print_line(typeof JSON);\n", "builtins 1:19 " ^ json);
+      ("near miss: a local named `JSON`", "function f() {\n  const JSON = { parse: 1 };\n  return JSON.parse;\n}\nprint_line(`${f()}`);\n", "found");
       ("near miss: a dictionary is a `Map`", "const m = new Map();\nm.set(\"a\", 1);\nprint_line(`${m.get(\"a\")} ${m.size}`);\n", "found");
       ("`Reflect` called", "Reflect.set({}, \"a\", 1);\n", "builtins 1:1 " ^ reflect);
       ("`Reflect` declared as a local", "const Reflect = 1;\n", "builtins 1:7 " ^ reflect);

@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	6	16	type: `arr.index_of(2)` has no known type (it is a method called on `arr`, which has no known type), and `n` is i32: type `arr` where it comes from, as the type it holds
+refused	typing	9	16	type: `arr.index_of(2)` has no known type (it is a method called on `arr`, which has no known type), and `n` is i32: type `arr` where it comes from, as the type it holds

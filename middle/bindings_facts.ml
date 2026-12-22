@@ -31,7 +31,7 @@ type math_reading = Read of string | Other
 
 type math_use = { position : position; reading : math_reading }
 
-type reflective = Prototype_key | Global_object | Reflect_object | Function_maker | Object_global | Console_object
+type reflective = Prototype_key | Global_object | Reflect_object | Function_maker | Object_global | Json_global | Console_object
 
 type reflective_use = { position : position; reached : reflective }
 

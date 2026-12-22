@@ -1,4 +1,4 @@
-// refused: type: `xs` is i64[], and `stringify` is a method of a value with no known type, so untyped code could change it: type that value as the type it holds, or keep `xs` from it (line 4, column 18)
+// refused: builtins: `JSON` isn't in kava: serialization waits for a program that needs it, and a value's text is a template, `${x}` (line 4, column 3)
 function g()      {
   const xs        = [1, 2];
   JSON.stringify(xs, (k, v) => {

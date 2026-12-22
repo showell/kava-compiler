@@ -98,6 +98,7 @@ let facts (resolved : Resolve.resolved_program) =
     | "Math", Global _ -> st.math_uses <- { position; reading = Other } :: st.math_uses
     | "console", Global _ -> reflective position Console_object
     | "Object", Global _ -> reflective position Object_global
+    | "JSON", (Global _ | Undeclared) -> reflective position Json_global
     | ("index_of_from" | "print_line"), (Global _ | Undeclared) -> st.called_only <- (name, position) :: st.called_only
     | _ -> ()
   in

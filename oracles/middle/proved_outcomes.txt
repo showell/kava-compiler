@@ -1548,7 +1548,6 @@ oracles/middle/programs/x86/tests/refused/string-replace-pattern.kava	reads
 oracles/middle/programs/x86/tests/refused/string-slice-place.kava	reads
 oracles/middle/programs/x86/tests/refused/timer-arguments.kava	reads
 oracles/middle/programs/x86/tests/refused/typeof-date.kava	reads
-oracles/middle/programs/x86/tests/refused/typeof-json.kava	reads
 oracles/middle/programs/x86/tests/refused/uncaught.kava	reads
 oracles/middle/programs/x86/tests/refused/undeclared-read.kava	reads
 oracles/middle/programs/x86/tests/refused/value-arithmetic.kava	reads

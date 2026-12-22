@@ -75,6 +75,7 @@ let builtins_kept (facts : Bindings_facts.t) kinds =
     | Reflect_object -> "builtins: `Reflect` reaches every object's properties by a call, past the rules that hold each one: read and write each property by name"
     | Function_maker -> "builtins: `Function` makes functions from text, past every rule: write the function out"
     | Console_object -> "output: `console` is JavaScript's output, not kava's: print a line with `print_line(s)`, its text a template, `print_line(`n ${n}`)`"
+    | Json_global -> "builtins: `JSON` isn't in kava: serialization waits for a program that needs it, and a value's text is a template, `${x}`"
     | Object_global -> "builtins: `Object` isn't in kava: a record's fields are known by its type, so write each one, `o.key = value`, and a dictionary is a `Map`"
   in
   let reached = Long_lists.map (fun (found : reflective_use) -> (found.position, reached_why found.reached)) facts.reflective_uses in

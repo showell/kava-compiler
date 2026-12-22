@@ -1,67 +1,85 @@
 kava-tree 1
 n	0	program	Block
+n	1	statements	FunctionDeclaration
+n	2	1	FunctionDefinition
+a	3	name	made
+n	3	binding	Plain
+n	3	statements	Return
+n	5	1	ArrayLit
+n	6	1	Single
+n	7	1	Number
+a	8	1	3ff0000000000000
+a	8	2	Integer
+n	6	1	Single
+n	9	1	Number
+a	10	1	4000000000000000
+a	10	2	Integer
+n	6	1	Single
+n	11	1	Number
+a	12	1	4008000000000000
+a	12	2	Integer
+a	6	2	6	10
+a	3	capture	CapturesNothing
+a	3	form	Ordinary
+a	3	at	5	1
+a	2	2	Local	0	0
 n	1	statements	Declare
-a	2	1	Const
-n	2	2	Declarator
-n	3	pattern	Leaf
-n	4	1	ToName
-a	5	1	arr
-a	5	2	Local	0	0
-a	5	3	5	7
-n	3	init	Initialized
-n	6	1	Call
-n	7	1	Member
-n	8	1	Name
-a	9	1	JSON
-a	9	2	Undeclared
-a	9	3	5	13
-a	8	2	parse
-a	8	3	5	17
-n	7	2	Single
-n	10	1	Text
-a	11	1	[1, 2, 3]
-a	7	3	5	23
-a	3	at	5	7
-n	1	statements	Declare
-a	12	1	Const
-n	12	2	Declarator
-n	13	pattern	Leaf
-n	14	1	ToName
-a	15	1	n
-a	15	2	Local	0	1
-a	15	3	6	7
-n	13	init	Initialized
-n	16	1	Call
-n	17	1	Member
+a	13	1	Const
+n	13	2	Declarator
+n	14	pattern	Leaf
+n	15	1	ToName
+a	16	1	arr
+a	16	2	Local	0	1
+a	16	3	8	7
+n	14	init	Initialized
+n	17	1	Call
 n	18	1	Name
-a	19	1	arr
+a	19	1	made
 a	19	2	Local	0	0
-a	19	3	6	16
-a	18	2	index_of
-a	18	3	6	19
-n	17	2	Single
-n	20	1	Number
-a	21	1	4000000000000000
-a	21	2	Integer
-a	17	3	6	28
-a	13	at	6	7
-n	1	statements	Expression
-n	22	1	Call
-n	23	1	Name
-a	24	1	print_line
-a	24	2	Global	19
-a	24	3	7	1
-n	23	2	Single
-n	25	1	Template
-a	26	1	
-a	26	1	
-n	26	2	Name
-a	27	1	n
+a	19	3	8	13
+a	18	3	8	17
+a	14	at	8	7
+n	1	statements	Declare
+a	20	1	Const
+n	20	2	Declarator
+n	21	pattern	Leaf
+n	22	1	ToName
+a	23	1	n
+a	23	2	Local	0	2
+a	23	3	9	7
+n	21	init	Initialized
+n	24	1	Call
+n	25	1	Member
+n	26	1	Name
+a	27	1	arr
 a	27	2	Local	0	1
-a	27	3	7	15
-a	26	3	7	13
-a	23	3	7	11
+a	27	3	9	16
+a	26	2	index_of
+a	26	3	9	19
+n	25	2	Single
+n	28	1	Number
+a	29	1	4000000000000000
+a	29	2	Integer
+a	25	3	9	28
+a	21	at	9	7
+n	1	statements	Expression
+n	30	1	Call
+n	31	1	Name
+a	32	1	print_line
+a	32	2	Global	19
+a	32	3	10	1
+n	31	2	Single
+n	33	1	Template
+a	34	1	
+a	34	1	
+n	34	2	Name
+a	35	1	n
+a	35	2	Local	0	2
+a	35	3	10	15
+a	34	3	10	13
+a	31	3	10	11
 n	1	scoping	Scoped
-a	28	1	arr
-a	28	1	n
-a	1	capture	CapturesNothing
+a	36	1	made
+a	36	1	arr
+a	36	1	n
+a	1	capture	Captures

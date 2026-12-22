@@ -1,4 +1,4 @@
-// refused: type: `JSON.parse("[1, null]")` has no known type (it has no known type: `parse` isn't a builtin with a known answer), and `xs` is i64[]: annotate where `JSON.parse("[1, null]")` comes from as `i64[]` (line 3, column 21)
+// refused: builtins: `JSON` isn't in kava: serialization waits for a program that needs it, and a value's text is a template, `${x}` (line 3, column 21)
 function g()      {
   const xs        = JSON.parse("[1, null]");
   return xs.length;

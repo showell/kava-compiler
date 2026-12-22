@@ -165,7 +165,7 @@ An untyped local's type is its initializer's, fixed where it is declared, for it
 
 - one that starts as an integer literal (`let total = 0`) that no use settles: none of its writes or typed reads asks a type, or one writes a value of no known type. Otherwise such a local takes its type from its uses (Steve, 12-20): `let total = 0; total += i` with `i` an i32 makes `total` an i32, its overflow trap kept; uses that disagree, an i64 and a number written, are refused: "no one type holds both an i64 and a number: write one to a typed local of its own" (test_middle; `refused/type-literal-local.kava`, a number read into an i32 place);
 - one declared with no value (`let x;`);
-- one whose initializer has no known type (`JSON.parse(...)`, `null`, an untyped parameter).
+- one whose initializer has no known type (a call of a function with no result type, `null`, an untyped parameter).
 
 A typed array, record, instance, Map or Set written to a local with no such type is refused, since the local would hide it from the rules (`refused/holes-f20_untyped_local_undefined_then.kava`), and an array written with no type (`let names = ["a", "b"]`) takes no typed array (`refused/inferred-join-alias.kava`). A function body is walked after the code it can see (at the end of the function, or the program, it is written in), so its reads and writes of a local declared below it meet the local's type (`refused/type-local-later-write.kava`). An untyped parameter is always unknown.
 
@@ -496,6 +496,7 @@ Strip and checked modes erase every expect, its line kept, so a program prints e
 | the name `Reflect`, the same | read and write each property by name |
 | the name `Function`, the same | write the function out |
 | the name `Object`, read, called, written or destructured (Steve, 12-22: "I fear that some Object methods become unnecessary pitfalls") | a record's fields are known by its type, so write each one, `o.key = value`, and a dictionary is a `Map` |
+| the name `JSON`, the same (Steve, 12-22: "We eventually need a serialization strategy, of course, but I don't believe any of our benchmark or sample programs motivate it") | a value's text is a template, `${x}` |
 
 A local named `globalThis`, `Reflect` or `Function` is refused too, since a reader can't tell a local `globalThis.Array` from the global. `test/test_middle.ml` holds each refusal, and `refused/holes-p24_reflect_set.kava`, `refused/holes-p30_object_assign.kava` and `refused/holes-a28_define_property.kava` are among the middle oracles'. Without `Object.keys` and `JSON`, an object's key order is never seen by a kava program.
 
@@ -548,7 +549,7 @@ Each item is decided and not yet built, or built in part, each part tagged. Wher
 
 **[Status: Decided]** In checked mode (section 2.4). **[Status: Built]** wasm and x86. **[Status: Decided]** the VM.
 
-**[Status: Decided]** Errors that a program handles go through Result-style tagged unions. Builtins that can fail, such as `JSON.parse`, get versions that return a Result once unions land.
+**[Status: Decided]** Errors that a program handles go through Result-style tagged unions. Builtins that can fail, such as `parse_int`, get versions that return a Result once unions land.
 
 ### Tagged unions
 

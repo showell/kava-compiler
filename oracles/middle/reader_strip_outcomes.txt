@@ -646,7 +646,7 @@ oracles/middle/programs/kava/tests/refused/holes-a14_globalthis_var.kava	refused
 oracles/middle/programs/kava/tests/refused/holes-a15_prototype_patch.kava	refused at an earlier step
 oracles/middle/programs/kava/tests/refused/holes-a17_push_spread_untyped.kava	refused at typing
 oracles/middle/programs/kava/tests/refused/holes-a18_typed_from_untyped_call.kava	refused at typing
-oracles/middle/programs/kava/tests/refused/holes-a19_json_parse.kava	refused at typing
+oracles/middle/programs/kava/tests/refused/holes-a19_json_parse.kava	refused at an earlier step
 oracles/middle/programs/kava/tests/refused/holes-a20_default_param_untyped.kava	refused at an earlier step
 oracles/middle/programs/kava/tests/refused/holes-a21_rest_param_spread.kava	refused at typing
 oracles/middle/programs/kava/tests/refused/holes-a22_untyped_map_holds.kava	refused at typing
@@ -694,7 +694,7 @@ oracles/middle/programs/kava/tests/refused/holes-e01_callback_third_arg.kava	ref
 oracles/middle/programs/kava/tests/refused/holes-e02_filter_third_arg_length.kava	refused at typing
 oracles/middle/programs/kava/tests/refused/holes-e03_reduce_fourth_arg.kava	refused at typing
 oracles/middle/programs/kava/tests/refused/holes-e04_some_third_arg.kava	refused at typing
-oracles/middle/programs/kava/tests/refused/holes-e05_json_replacer.kava	refused at typing
+oracles/middle/programs/kava/tests/refused/holes-e05_json_replacer.kava	refused at an earlier step
 oracles/middle/programs/kava/tests/refused/holes-e06_map_third_arg.kava	refused at typing
 oracles/middle/programs/kava/tests/refused/holes-e07_tagged_template.kava	refused at an earlier step
 oracles/middle/programs/kava/tests/refused/holes-e08_global_fn_arg.kava	refused at typing
@@ -1548,7 +1548,6 @@ oracles/middle/programs/x86/tests/refused/string-replace-pattern.kava	strip text
 oracles/middle/programs/x86/tests/refused/string-slice-place.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/x86/tests/refused/timer-arguments.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/x86/tests/refused/typeof-date.kava	strip text but for lines calling a later layer's edits
-oracles/middle/programs/x86/tests/refused/typeof-json.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/x86/tests/refused/uncaught.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/x86/tests/refused/undeclared-read.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/x86/tests/refused/value-arithmetic.kava	strip text but for lines calling a later layer's edits
