@@ -11,7 +11,7 @@ a	3	names	c
 n	3	statements	Return
 n	5	1	Call
 n	6	1	Name
-a	7	1	wrap_i32
+a	7	1	to_i32_wrapped
 a	7	2	Undeclared
 a	7	3	6	10
 n	6	2	Single
@@ -23,30 +23,30 @@ n	10	2	Call
 n	11	1	Name
 a	12	1	to_number
 a	12	2	Undeclared
-a	12	3	6	19
+a	12	3	6	25
 n	11	2	Single
 n	13	1	Name
 a	14	1	h
 a	14	2	Local	0	0
-a	14	3	6	29
-a	11	3	6	28
+a	14	3	6	35
+a	11	3	6	34
 n	10	3	Number
 a	15	1	403f000000000000
 a	15	2	Integer
-a	10	4	6	32
+a	10	4	6	38
 n	9	3	Call
 n	16	1	Name
 a	17	1	to_number
 a	17	2	Undeclared
-a	17	3	6	39
+a	17	3	6	45
 n	16	2	Single
 n	18	1	Name
 a	19	1	c
 a	19	2	Local	0	1
-a	19	3	6	49
-a	16	3	6	48
-a	9	4	6	37
-a	6	3	6	18
+a	19	3	6	55
+a	16	3	6	54
+a	9	4	6	43
+a	6	3	6	24
 a	3	capture	CapturesNothing
 a	3	form	Ordinary
 a	3	at	5	1
@@ -201,7 +201,7 @@ a	75	2	Local	0	3
 a	75	3	19	15
 n	74	2	Call
 n	76	1	Name
-a	77	1	wrap_i32
+a	77	1	to_i32_wrapped
 a	77	2	Undeclared
 a	77	3	19	20
 n	76	2	Single
@@ -213,35 +213,35 @@ a	80	2	Integer
 n	79	3	Number
 a	81	1	4014000000000000
 a	81	2	Integer
-a	79	4	19	40
-a	76	3	19	28
+a	79	4	19	46
+a	76	3	19	34
 n	74	2	Call
 n	82	1	Name
-a	83	1	wrap_i32
+a	83	1	to_i32_wrapped
 a	83	2	Undeclared
-a	83	3	19	48
+a	83	3	19	54
 n	82	2	Single
 n	84	1	Number
 a	85	1	41e0000000000000
 a	85	2	Integer
-a	82	3	19	56
+a	82	3	19	68
 n	74	2	Call
 n	86	1	Name
-a	87	1	wrap_i32
+a	87	1	to_i32_wrapped
 a	87	2	Undeclared
-a	87	3	19	72
+a	87	3	19	84
 n	86	2	Single
 n	88	1	Unary
 a	89	1	Negate
 n	89	2	Number
 a	90	1	3ff8000000000000
 a	90	2	Decimal
-a	89	3	19	81
-a	86	3	19	80
+a	89	3	19	99
+a	86	3	19	98
 a	74	3	19	13
 a	74	3	19	18
-a	74	3	19	46
-a	74	3	19	70
+a	74	3	19	52
+a	74	3	19	82
 a	71	3	19	11
 n	1	statements	Declare
 a	91	1	Const

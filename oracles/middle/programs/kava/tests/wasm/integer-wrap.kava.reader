@@ -3,31 +3,31 @@ file	"integer-wrap.kava"
 strip_edits	9
 strip_edits	0	{start=433, end=443, text=""}
 strip_edits	1	{start=616, end=624, text=""}
-strip_edits	2	{start=712, end=719, text=""}
-strip_edits	3	{start=790, end=797, text=""}
-strip_edits	4	{start=847, end=855, text=""}
-strip_edits	5	{start=867, end=872, text=""}
-strip_edits	6	{start=909, end=914, text=""}
-strip_edits	7	{start=1063, end=1068, text=""}
-strip_edits	8	{start=1084, end=1089, text=""}
+strip_edits	2	{start=718, end=725, text=""}
+strip_edits	3	{start=796, end=803, text=""}
+strip_edits	4	{start=853, end=861, text=""}
+strip_edits	5	{start=873, end=878, text=""}
+strip_edits	6	{start=915, end=920, text=""}
+strip_edits	7	{start=1069, end=1074, text=""}
+strip_edits	8	{start=1090, end=1095, text=""}
 checked_edits	17
 checked_edits	0	{start=433, end=443, text=""}
 checked_edits	1	{start=607, end=607, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type xs: number[] failed (integer-wrap.kava, line 8)\");"}
 checked_edits	2	{start=616, end=624, text=""}
 checked_edits	3	{start=630, end=630, text=" if (!(typeof line === \"string\")) $kava_fail(\"kava: type line: string failed (integer-wrap.kava, line 9)\");"}
-checked_edits	4	{start=712, end=719, text=""}
-checked_edits	5	{start=776, end=776, text=" if (!((Array.isArray(tops) && tops.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail(\"kava: type tops: i32[] failed (integer-wrap.kava, line 12)\");"}
-checked_edits	6	{start=790, end=797, text=""}
-checked_edits	7	{start=833, end=833, text=" if (!((Array.isArray(bottoms) && bottoms.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail(\"kava: type bottoms: i32[] failed (integer-wrap.kava, line 13)\");"}
-checked_edits	8	{start=847, end=855, text=""}
-checked_edits	9	{start=861, end=861, text=" if (!(typeof quotients === \"string\")) $kava_fail(\"kava: type quotients: string failed (integer-wrap.kava, line 14)\");"}
-checked_edits	10	{start=867, end=872, text=""}
-checked_edits	11	{start=877, end=877, text=" if (!($kava_is_i64(k))) $kava_fail(\"kava: type k: i64 failed (integer-wrap.kava, line 15)\");"}
-checked_edits	12	{start=909, end=914, text=""}
-checked_edits	13	{start=919, end=919, text=" if (!($kava_is_i64(j))) $kava_fail(\"kava: type j: i64 failed (integer-wrap.kava, line 17)\");"}
-checked_edits	14	{start=1063, end=1068, text=""}
-checked_edits	15	{start=1073, end=1073, text=" if (!($kava_is_i32(h))) $kava_fail(\"kava: type h: i32 failed (integer-wrap.kava, line 25)\");"}
-checked_edits	16	{start=1084, end=1089, text=""}
+checked_edits	4	{start=718, end=725, text=""}
+checked_edits	5	{start=782, end=782, text=" if (!((Array.isArray(tops) && tops.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail(\"kava: type tops: i32[] failed (integer-wrap.kava, line 12)\");"}
+checked_edits	6	{start=796, end=803, text=""}
+checked_edits	7	{start=839, end=839, text=" if (!((Array.isArray(bottoms) && bottoms.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail(\"kava: type bottoms: i32[] failed (integer-wrap.kava, line 13)\");"}
+checked_edits	8	{start=853, end=861, text=""}
+checked_edits	9	{start=867, end=867, text=" if (!(typeof quotients === \"string\")) $kava_fail(\"kava: type quotients: string failed (integer-wrap.kava, line 14)\");"}
+checked_edits	10	{start=873, end=878, text=""}
+checked_edits	11	{start=883, end=883, text=" if (!($kava_is_i64(k))) $kava_fail(\"kava: type k: i64 failed (integer-wrap.kava, line 15)\");"}
+checked_edits	12	{start=915, end=920, text=""}
+checked_edits	13	{start=925, end=925, text=" if (!($kava_is_i64(j))) $kava_fail(\"kava: type j: i64 failed (integer-wrap.kava, line 17)\");"}
+checked_edits	14	{start=1069, end=1074, text=""}
+checked_edits	15	{start=1079, end=1079, text=" if (!($kava_is_i32(h))) $kava_fail(\"kava: type h: i32 failed (integer-wrap.kava, line 25)\");"}
+checked_edits	16	{start=1090, end=1095, text=""}
 body_wraps	0
 uses	45
 uses	0	{name="xs", index=1, line=8, column=7, role=Bound, code=Ordinary}
@@ -39,8 +39,8 @@ uses	5	{name="x", index=62, line=10, column=12, role=Bound, code=Ordinary}
 uses	6	{name="xs", index=64, line=10, column=17, role=Read, code=Ordinary}
 uses	7	{name="line", index=66, line=10, column=21, role=Assigned, code=Ordinary}
 uses	8	{name="line", index=68, line=10, column=28, role=Read, code=Ordinary}
-uses	9	{name="wrap_i32", index=72, line=10, column=41, role=Read, code=Ordinary}
-uses	10	{name="x", index=74, line=10, column=50, role=Read, code=Ordinary}
+uses	9	{name="to_i32_wrapped", index=72, line=10, column=41, role=Read, code=Ordinary}
+uses	10	{name="x", index=74, line=10, column=56, role=Read, code=Ordinary}
 uses	11	{name="print_line", index=77, line=11, column=1, role=Read, code=Ordinary}
 uses	12	{name="line", index=79, line=11, column=12, role=Read, code=Ordinary}
 uses	13	{name="tops", index=83, line=12, column=7, role=Bound, code=Ordinary}
@@ -68,11 +68,11 @@ uses	34	{name="i", index=226, line=26, column=10, role=Bound, code=Ordinary}
 uses	35	{name="i", index=232, line=26, column=22, role=Read, code=Ordinary}
 uses	36	{name="i", index=237, line=26, column=34, role=Updated, code=Ordinary}
 uses	37	{name="h", index=239, line=26, column=37, role=Assigned, code=Ordinary}
-uses	38	{name="wrap_i32", index=241, line=26, column=41, role=Read, code=Ordinary}
-uses	39	{name="to_number", index=243, line=26, column=50, role=Read, code=Ordinary}
-uses	40	{name="h", index=245, line=26, column=60, role=Read, code=Ordinary}
-uses	41	{name="to_number", index=250, line=26, column=70, role=Read, code=Ordinary}
-uses	42	{name="i", index=252, line=26, column=80, role=Read, code=Ordinary}
+uses	38	{name="to_i32_wrapped", index=241, line=26, column=41, role=Read, code=Ordinary}
+uses	39	{name="to_number", index=243, line=26, column=56, role=Read, code=Ordinary}
+uses	40	{name="h", index=245, line=26, column=66, role=Read, code=Ordinary}
+uses	41	{name="to_number", index=250, line=26, column=76, role=Read, code=Ordinary}
+uses	42	{name="i", index=252, line=26, column=86, role=Read, code=Ordinary}
 uses	43	{name="print_line", index=256, line=27, column=1, role=Read, code=Ordinary}
 uses	44	{name="h", index=259, line=27, column=15, role=Read, code=Ordinary}
 constants	6

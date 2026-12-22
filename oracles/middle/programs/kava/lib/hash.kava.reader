@@ -10,12 +10,12 @@ strip_edits	5	{start=480, end=488, text=""}
 strip_edits	6	{start=525, end=533, text=""}
 strip_edits	7	{start=564, end=572, text=""}
 strip_edits	8	{start=609, end=617, text=""}
-strip_edits	9	{start=719, end=724, text=""}
-strip_edits	10	{start=755, end=760, text=""}
-strip_edits	11	{start=802, end=807, text=""}
-strip_edits	12	{start=912, end=917, text=""}
-strip_edits	13	{start=918, end=926, text=""}
-strip_edits	14	{start=935, end=940, text=""}
+strip_edits	9	{start=725, end=730, text=""}
+strip_edits	10	{start=761, end=766, text=""}
+strip_edits	11	{start=814, end=819, text=""}
+strip_edits	12	{start=930, end=935, text=""}
+strip_edits	13	{start=936, end=944, text=""}
+strip_edits	14	{start=953, end=958, text=""}
 checked_edits	29
 checked_edits	0	{start=368, end=373, text=""}
 checked_edits	1	{start=376, end=381, text=""}
@@ -33,19 +33,19 @@ checked_edits	12	{start=598, end=598, text=" if (!(typeof bhi === \"number\")) $
 checked_edits	13	{start=609, end=617, text=""}
 checked_edits	14	{start=637, end=637, text=" if (!(typeof blo === \"number\")) $kava_fail(\"kava: type blo: number failed (hash.kava, line 14)\");"}
 checked_edits	15	{start=639, end=645, text="{ const result ="}
-checked_edits	16	{start=700, end=700, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (hash.kava, line 8)\"); return result; }"}
-checked_edits	17	{start=719, end=724, text=""}
-checked_edits	18	{start=738, end=738, text=" if (!($kava_is_i32(MIX_FIRST))) $kava_fail(\"kava: type MIX_FIRST: i32 failed (hash.kava, line 18)\");"}
-checked_edits	19	{start=755, end=760, text=""}
-checked_edits	20	{start=784, end=784, text=" if (!($kava_is_i32(MIX_SECOND))) $kava_fail(\"kava: type MIX_SECOND: i32 failed (hash.kava, line 19)\");"}
-checked_edits	21	{start=802, end=807, text=""}
-checked_edits	22	{start=831, end=831, text=" if (!($kava_is_i32(SEED_GOLDEN))) $kava_fail(\"kava: type SEED_GOLDEN: i32 failed (hash.kava, line 20)\");"}
-checked_edits	23	{start=912, end=917, text=""}
-checked_edits	24	{start=918, end=926, text=""}
-checked_edits	25	{start=935, end=940, text=""}
-checked_edits	26	{start=945, end=945, text=" if (!($kava_is_i32(h))) $kava_fail(\"kava: type h: i32 failed (hash.kava, line 24)\");"}
-checked_edits	27	{start=1079, end=1085, text="{ const result ="}
-checked_edits	28	{start=1118, end=1118, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (hash.kava, line 23)\"); return result; }"}
+checked_edits	16	{start=706, end=706, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (hash.kava, line 8)\"); return result; }"}
+checked_edits	17	{start=725, end=730, text=""}
+checked_edits	18	{start=744, end=744, text=" if (!($kava_is_i32(MIX_FIRST))) $kava_fail(\"kava: type MIX_FIRST: i32 failed (hash.kava, line 18)\");"}
+checked_edits	19	{start=761, end=766, text=""}
+checked_edits	20	{start=796, end=796, text=" if (!($kava_is_i32(MIX_SECOND))) $kava_fail(\"kava: type MIX_SECOND: i32 failed (hash.kava, line 19)\");"}
+checked_edits	21	{start=814, end=819, text=""}
+checked_edits	22	{start=849, end=849, text=" if (!($kava_is_i32(SEED_GOLDEN))) $kava_fail(\"kava: type SEED_GOLDEN: i32 failed (hash.kava, line 20)\");"}
+checked_edits	23	{start=930, end=935, text=""}
+checked_edits	24	{start=936, end=944, text=""}
+checked_edits	25	{start=953, end=958, text=""}
+checked_edits	26	{start=963, end=963, text=" if (!($kava_is_i32(h))) $kava_fail(\"kava: type h: i32 failed (hash.kava, line 24)\");"}
+checked_edits	27	{start=1097, end=1103, text="{ const result ="}
+checked_edits	28	{start=1136, end=1136, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (hash.kava, line 23)\"); return result; }"}
 body_wraps	0
 uses	59
 uses	0	{name="imul", index=1, line=8, column=10, role=Bound, code=Ordinary}
@@ -69,18 +69,18 @@ uses	17	{name="bu", index=68, line=13, column=33, role=Read, code=Ordinary}
 uses	18	{name="blo", index=74, line=14, column=8, role=Bound, code=Ordinary}
 uses	19	{name="bu", index=78, line=14, column=22, role=Read, code=Ordinary}
 uses	20	{name="bhi", index=80, line=14, column=27, role=Read, code=Ordinary}
-uses	21	{name="wrap_i32", index=85, line=15, column=9, role=Read, code=Ordinary}
-uses	22	{name="ahi", index=88, line=15, column=19, role=Read, code=Ordinary}
-uses	23	{name="blo", index=90, line=15, column=25, role=Read, code=Ordinary}
-uses	24	{name="alo", index=92, line=15, column=31, role=Read, code=Ordinary}
-uses	25	{name="bhi", index=94, line=15, column=37, role=Read, code=Ordinary}
-uses	26	{name="alo", index=99, line=15, column=52, role=Read, code=Ordinary}
-uses	27	{name="blo", index=101, line=15, column=58, role=Read, code=Ordinary}
+uses	21	{name="to_i32_wrapped", index=85, line=15, column=9, role=Read, code=Ordinary}
+uses	22	{name="ahi", index=88, line=15, column=25, role=Read, code=Ordinary}
+uses	23	{name="blo", index=90, line=15, column=31, role=Read, code=Ordinary}
+uses	24	{name="alo", index=92, line=15, column=37, role=Read, code=Ordinary}
+uses	25	{name="bhi", index=94, line=15, column=43, role=Read, code=Ordinary}
+uses	26	{name="alo", index=99, line=15, column=58, role=Read, code=Ordinary}
+uses	27	{name="blo", index=101, line=15, column=64, role=Read, code=Ordinary}
 uses	28	{name="MIX_FIRST", index=106, line=18, column=7, role=Bound, code=Ordinary}
 uses	29	{name="MIX_SECOND", index=113, line=19, column=7, role=Bound, code=Ordinary}
-uses	30	{name="wrap_i32", index=117, line=19, column=25, role=Read, code=Ordinary}
+uses	30	{name="to_i32_wrapped", index=117, line=19, column=25, role=Read, code=Ordinary}
 uses	31	{name="SEED_GOLDEN", index=123, line=20, column=7, role=Bound, code=Ordinary}
-uses	32	{name="wrap_i32", index=127, line=20, column=26, role=Read, code=Ordinary}
+uses	32	{name="to_i32_wrapped", index=127, line=20, column=26, role=Read, code=Ordinary}
 uses	33	{name="mix32", index=133, line=23, column=10, role=Bound, code=Ordinary}
 uses	34	{name="x", index=135, line=23, column=16, role=Bound, code=Ordinary}
 uses	35	{name="h", index=143, line=24, column=6, role=Bound, code=Ordinary}

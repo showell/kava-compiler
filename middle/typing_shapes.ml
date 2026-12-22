@@ -1,6 +1,6 @@
 open Kava_types
 
-let conversions = [ "to_i32"; "to_i64"; "to_number"; "div_trunc"; "div_floor"; "wrap_i32"; "wrap_i64"; "index_of_from" ]
+let conversions = [ "to_i32"; "to_i64"; "to_number"; "div_trunc"; "div_floor"; "to_i32_wrapped"; "to_i64_wrapped"; "index_of_from" ]
 
 let reserved_names = "print_line" :: conversions
 

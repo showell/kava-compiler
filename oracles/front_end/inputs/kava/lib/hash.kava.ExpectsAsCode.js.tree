@@ -179,7 +179,7 @@ a	60	at	14	8
 n	3	statements	Return
 n	69	1	Call
 n	70	1	Name
-a	71	1	wrap_i32
+a	71	1	to_i32_wrapped
 a	71	2	Undeclared
 a	71	3	15	9
 n	70	2	Single
@@ -194,41 +194,41 @@ a	76	1	Multiply
 n	76	2	Name
 a	77	1	ahi
 a	77	2	Local	0	4
-a	77	3	15	19
+a	77	3	15	25
 n	76	3	Name
 a	78	1	blo
 a	78	2	Local	0	7
-a	78	3	15	25
-a	76	4	15	23
+a	78	3	15	31
+a	76	4	15	29
 n	75	3	Binary
 a	79	1	Multiply
 n	79	2	Name
 a	80	1	alo
 a	80	2	Local	0	5
-a	80	3	15	31
+a	80	3	15	37
 n	79	3	Name
 a	81	1	bhi
 a	81	2	Local	0	6
-a	81	3	15	37
-a	79	4	15	35
-a	75	4	15	29
+a	81	3	15	43
+a	79	4	15	41
+a	75	4	15	35
 n	74	3	Number
 a	82	1	40f0000000000000
 a	82	2	Integer
-a	74	4	15	42
+a	74	4	15	48
 n	73	3	Binary
 a	83	1	Multiply
 n	83	2	Name
 a	84	1	alo
 a	84	2	Local	0	5
-a	84	3	15	52
+a	84	3	15	58
 n	83	3	Name
 a	85	1	blo
 a	85	2	Local	0	7
-a	85	3	15	58
-a	83	4	15	56
-a	73	4	15	50
-a	70	3	15	17
+a	85	3	15	64
+a	83	4	15	62
+a	73	4	15	56
+a	70	3	15	23
 a	3	capture	CapturesNothing
 a	3	form	Ordinary
 a	3	at	8	1
@@ -257,14 +257,14 @@ a	95	3	19	7
 n	93	init	Initialized
 n	96	1	Call
 n	97	1	Name
-a	98	1	wrap_i32
+a	98	1	to_i32_wrapped
 a	98	2	Undeclared
 a	98	3	19	25
 n	97	2	Single
 n	99	1	Number
 a	100	1	41e08d94d1600000
 a	100	2	Integer
-a	97	3	19	33
+a	97	3	19	39
 a	93	at	19	7
 n	1	statements	Declare
 a	101	1	Const
@@ -277,14 +277,14 @@ a	104	3	20	7
 n	102	init	Initialized
 n	105	1	Call
 n	106	1	Name
-a	107	1	wrap_i32
+a	107	1	to_i32_wrapped
 a	107	2	Undeclared
 a	107	3	20	26
 n	106	2	Single
 n	108	1	Number
 a	109	1	41e3c6ef36200000
 a	109	2	Integer
-a	106	3	20	34
+a	106	3	20	40
 a	102	at	20	7
 n	1	statements	FunctionDeclaration
 n	110	1	FunctionDefinition

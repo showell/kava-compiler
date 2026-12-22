@@ -1,1 +1,1 @@
-kava: type: `wrap_i64` is refused: an i64 here holds at most ±(2^53 - 1), so 64-bit wrapping isn't defined for it: use `wrap_i32`, or check the value's range explicitly (line 4, column 10)
+kava: type: `to_i64_wrapped` is refused: an i64 here holds at most ±(2^53 - 1), so 64-bit wrapping isn't defined for it: use `to_i32_wrapped`, or check the value's range explicitly (line 4, column 10)

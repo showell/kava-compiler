@@ -76,10 +76,10 @@ global	string_from_char_code()	no site	-	in the table
 global	stroke()	no site	-	in the table
 global	text()	no site	-	in the table
 global	to_i32()	40 sites in 20 programs	first benchmark_kava_programs/city.kava:21:47	not in the table
+global	to_i32_wrapped()	17 sites in 4 programs	first canvas/campfire_digest.kava:313:9	not in the table
 global	to_i64()	26 sites in 13 programs	first benchmark_kava_programs/bank.kava:121:46	not in the table
 global	to_number()	205 sites in 67 programs	first benchmark_kava_programs/rocco.kava:136:10	not in the table
 global	turn()	no site	-	in the table
-global	wrap_i32()	17 sites in 4 programs	first canvas/campfire_digest.kava:313:9	not in the table
 no kind	.length	1 site in 1 program	first kava/tests/wasm/array-empty-untyped.kava:8:21	-
 no kind	[]	2 sites in 1 program	first kava/tests/wasm/array-empty-untyped.kava:8:36	-
 no kind	fill()	6 sites in 2 programs	first wasm/tests/array-fill-length-trap.kava:5:27	not in the table

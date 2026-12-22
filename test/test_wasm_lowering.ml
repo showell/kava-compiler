@@ -40,7 +40,7 @@ let () =
   compiled "const a: i64 = -3;\nprint_line(`${math_abs(to_number(a))} ${math_min(to_number(a), 1.5)}`);";
   compiled "const a: i32 = -3;\nconst b: i64 = to_i64(a);\nconst c: i32 = to_i32(a);\nprint_line(`${b} ${c}`);";
   compiled "const x: number = 2.5;\nconst b: i64 = to_i64(x);\nprint_line(`${b}`);";
-  compiled "const a: i32 = 7;\nprint_line(`${wrap_i32(to_number(a))}`);";
+  compiled "const a: i32 = 7;\nprint_line(`${to_i32_wrapped(to_number(a))}`);";
   compiled "print_line(`${math_floor(1.5)}`);";
   compiled "print_line(`${math_min(1, 2)}`);";
   compiled "print_line(`${\"a\" + \"b\"}`);";
@@ -154,7 +154,7 @@ let () =
   compiled "const args: string[] = process.argv;\nprint_line(`${args.length} ${Number(args[0])}`);";
   compiled "print_line(`${1}`);";
   compiled "const n: number = 0.5;\nconst k: i64 = 3;\nprint_line(`${n} ${`${k}` === \"3\"}`);";
-  refused "print_line(`${Symbol(1)}`);" "a call of anything but a top-level function, Math's methods, to_number, to_i32, to_i64, wrap_i32, div_trunc, div_floor, index_of_from, Number or String of one value, or a string's methods";
+  refused "print_line(`${Symbol(1)}`);" "a call of anything but a top-level function, Math's methods, to_number, to_i32, to_i64, to_i32_wrapped, div_trunc, div_floor, index_of_from, Number or String of one value, or a string's methods";
   refused "print_line(`${Array}`);" "the global `Array`";
   refused "throw new Error(\"x\");" "throw";
   refused "const e = new Error(\"x\");\nprint_line(`${1}`);" "`new` (classes come at W9)";

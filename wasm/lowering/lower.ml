@@ -1472,10 +1472,10 @@ and plain_lowered ctx (e : expression) : Value_kind.t option =
           kept_recorded ctx at;
           known ctx ~kind:Value_kind.Integer a;
           Some Value_kind.Integer)
-  | Call { callee = Name ("wrap_i32", (Global _ | Undeclared), at); arguments = [ Single a ]; _ } ->
+  | Call { callee = Name ("to_i32_wrapped", (Global _ | Undeclared), at); arguments = [ Single a ]; _ } ->
       (match trap_found ctx at ~is_wanted:(function Trap.Integer_trap (Wrapped, _) -> true | _ -> false) with
        | Some trap -> Lower_traps.wrapped ctx.shared.census trap
-       | None -> failwith "kava bug: a wrap_i32 with no trap proved");
+       | None -> failwith "kava bug: a to_i32_wrapped with no trap proved");
       (match Node_kinds.natural facts a with
        | Some Value_kind.Integer -> known ctx ~kind:Value_kind.Integer a
        | _ ->

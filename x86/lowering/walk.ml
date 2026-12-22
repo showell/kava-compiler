@@ -410,7 +410,7 @@ and boxed ctx (v : Counted_tree.value) : Ir.integer =
 and dynamic_int32 ctx w =
   match Ir.call ctx.ir Wrap_i32.name [ Double_register (dynamic_number ctx w) ] ~result:(Some Integer_class) with
   | Some (Integer_register r) -> r
-  | _ -> kava_bug "rt.wrap_i32 with no integer"
+  | _ -> kava_bug "rt.to_i32_wrapped with no integer"
 
 and dynamic_as_number ctx (i : Ir.integer) = Ir.double_bits ctx.ir (Ir.double_of_integer ctx.ir i)
 
@@ -579,15 +579,15 @@ and integer ctx (e : Counted_tree.integer) : whole =
   | Wrapped { value = a; trapped; _ } ->
       (match trapped with
        | Some { trap; _ } -> Trap_census.recorded ctx.census trap Trap_census.Kept
-       | None -> kava_bug "a wrap_i32 with no trap proved");
+       | None -> kava_bug "a to_i32_wrapped with no trap proved");
       Int (Ir.low_word ctx.ir (as_integer ctx (integer ctx a)))
   | Number_wrapped { value = a; trapped; _ } -> (
       (match trapped with
        | Some { trap; _ } -> Trap_census.recorded ctx.census trap Trap_census.Kept
-       | None -> kava_bug "a wrap_i32 with no trap proved");
+       | None -> kava_bug "a to_i32_wrapped with no trap proved");
       match Ir.call ctx.ir Wrap_i32.name [ Double_register (number ctx a) ] ~result:(Some Integer_class) with
       | Some (Integer_register r) -> Int r
-      | _ -> kava_bug "rt.wrap_i32 with no integer")
+      | _ -> kava_bug "rt.to_i32_wrapped with no integer")
   | Converted { width; source; at; trapped } -> (
       let messages (message : Trap_texts.messages) =
         match message with

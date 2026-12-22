@@ -10,5 +10,5 @@ let quotients = "";
 for (const p of pairs) quotients = quotients + " " + math_floor(p[0] / p[1]);
 print_line(`${quotients}`);
 let h = 0;
-for (let i = 0; i < 1000; ++i) h = wrap_i32(to_number(h) * 31 + to_number(i));
+for (let i = 0; i < 1000; ++i) h = to_i32_wrapped(to_number(h) * 31 + to_number(i));
 print_line(`${h}`);

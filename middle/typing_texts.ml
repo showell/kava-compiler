@@ -563,7 +563,7 @@ let expect_refusal ~text known = "an `expect` states a boolean, and `" ^ text ^ 
 
 let unmet_expect_refusal = "type: an `expect` states a comparison or a call, not a lone literal"
 let wrap_i64_refusal =
-  "`wrap_i64` is refused: an i64 here holds at most ±(2^53 - 1), so 64-bit wrapping isn't defined for it: use `wrap_i32`, or check the value's range explicitly"
+  "`to_i64_wrapped` is refused: an i64 here holds at most ±(2^53 - 1), so 64-bit wrapping isn't defined for it: use `to_i32_wrapped`, or check the value's range explicitly"
 
 let two_values_refusal conversion = "`" ^ conversion ^ "` takes two values, `" ^ conversion ^ "(a, b)`"
 
@@ -575,7 +575,7 @@ let conversion_value_refusal ~said conversion = said ^ ": `" ^ conversion ^ "` t
 
 let numberless_text text = "`" ^ text ^ "` is no number"
 
-let wrap_value_refusal text = "`" ^ text ^ "` is no number: `wrap_i32` takes an i32, an i64 or a number"
+let wrap_value_refusal text = "`" ^ text ^ "` is no number: `to_i32_wrapped` takes an i32, an i64 or a number"
 
 let items_handed_refusal ~text array =
   "`" ^ text ^ "` hands the items of a " ^ name array ^ " to untyped code, which could change them: loop with `for (const item of ...)`, where each item keeps its type"

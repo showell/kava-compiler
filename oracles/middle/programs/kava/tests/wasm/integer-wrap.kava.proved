@@ -5,8 +5,8 @@ trap	1	19	48	Floored	i32
 trap	2	20	5	Stepped(Increment)	i64
 trap	3	22	3	Stepped(Increment)	i64
 trap	4	26	32	Stepped(Increment)	i32
-trap	5	26	50	Kept	number
-trap	6	26	70	Kept	number
+trap	5	26	56	Kept	number
+trap	6	26	76	Kept	number
 trap	7	26	41	Wrapped	i32
 declared-fields	0
 bindings	12
@@ -33,7 +33,7 @@ expression	6	8	132	Unary	number
 expression	7	8	172	Unary	number
 expression	8	10	33	Binary	string
 expression	9	10	39	Binary	string
-expression	10	10	49	Call	i32
+expression	10	10	55	Call	i32
 expression	11	12	21	ArrayLit	Items(i32)
 expression	12	12	25	Unary	i32
 expression	13	12	32	Unary	i32
@@ -51,9 +51,9 @@ expression	24	20	5	Step	i64
 expression	25	22	3	Step	i64
 expression	26	26	24	Binary	boolean
 expression	27	26	32	Step	i32
-expression	28	26	49	Call	i32
-expression	29	26	59	Call	number
-expression	30	26	63	Binary	number
-expression	31	26	68	Binary	number
-expression	32	26	79	Call	number
+expression	28	26	55	Call	i32
+expression	29	26	65	Call	number
+expression	30	26	69	Binary	number
+expression	31	26	74	Binary	number
+expression	32	26	85	Call	number
 signatures	0

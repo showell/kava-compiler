@@ -227,7 +227,7 @@ and plain_expression facts own ~at (e : expression) =
       numeric_arguments facts arguments ~what:(Printf.sprintf "`%s` of a value that is not a number or an integer" math_name) (Some position)
   | Call { callee; position; _ } when Ast.is_print_line callee ->
       refuse "print_line used as a value" (Some position)
-  | Call { callee = Name ((("to_number" | "to_i32" | "to_i64" | "wrap_i32") as name), (Global _ | Undeclared), _); arguments = [ Single a ]; position; _ } ->
+  | Call { callee = Name ((("to_number" | "to_i32" | "to_i64" | "to_i32_wrapped") as name), (Global _ | Undeclared), _); arguments = [ Single a ]; position; _ } ->
       expression facts own ~at:(Some position) a;
       numeric_operand facts a ~what:(Printf.sprintf "`%s` of a value that is not a number or an integer" name) (Some position)
   | Call { callee = Name ((("div_trunc" | "div_floor") as name), (Global _ | Undeclared), _); arguments = [ Single a; Single b ] as arguments; position; _ } ->
@@ -299,7 +299,7 @@ and plain_expression facts own ~at (e : expression) =
              arguments
        | None -> numbers_wanted arguments)
   | Call { position; _ } ->
-      refuse "a call of anything but a top-level function, Math's methods, to_number, to_i32, to_i64, wrap_i32, div_trunc, div_floor, index_of_from, Number or String of one value, or a string's methods" (Some position)
+      refuse "a call of anything but a top-level function, Math's methods, to_number, to_i32, to_i64, to_i32_wrapped, div_trunc, div_floor, index_of_from, Number or String of one value, or a string's methods" (Some position)
   | Text _ -> ()
   | Template (_, expressions, positions) ->
       let rec slots expressions positions =
@@ -594,7 +594,7 @@ and comparator_checked facts (comparator : declared_function) =
       | Call { callee; position; _ } when Ast.is_print_line callee -> refused "prints" (Some position)
       | Call { callee = Member { key = "sort"; _ }; position; _ } -> refused "sorts" (Some position)
       | Call { callee = Name (math_name, Global _, _); arguments; _ } when Builtin_table.is_math_function math_name -> arguments_read arguments
-      | Call { callee = Name (("to_number" | "to_i32" | "to_i64" | "wrap_i32" | "div_trunc" | "div_floor" | "index_of_from"), (Global _ | Undeclared), _); arguments; _ } ->
+      | Call { callee = Name (("to_number" | "to_i32" | "to_i64" | "to_i32_wrapped" | "div_trunc" | "div_floor" | "index_of_from"), (Global _ | Undeclared), _); arguments; _ } ->
           arguments_read arguments
       | Call { callee = Member { receiver; key = "char_code_at" | "index_of" | "includes"; _ }; arguments; _ } when is_text receiver ->
           expression receiver;

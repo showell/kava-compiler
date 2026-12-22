@@ -1666,14 +1666,14 @@ and conversion_type (state : State.t) ~code ~conversion ~(arguments : Ast.elemen
     known
   in
   match conversion with
-  | "wrap_i64" -> refuse_arguments Typing_texts.wrap_i64_refusal (Declared (Whole I64))
-  | "wrap_i32" -> (
+  | "to_i64_wrapped" -> refuse_arguments Typing_texts.wrap_i64_refusal (Declared (Whole I64))
+  | "to_i32_wrapped" -> (
     match arguments with
     | [ Single value ] ->
       let is_number : bool = match free state value with Declared shape | Plain shape -> Typing_shapes.is_numeric shape | Literal -> true | _ -> false in
       if is_number then State.add_trap state ~at ~span ~operator:at ~operation:(Integer_trap (Wrapped, I32)) else State.refused state at (Typing_texts.wrap_value_refusal (spelling value));
       Declared (Whole I32)
-    | _ -> refuse_arguments (Typing_texts.one_value_refusal "wrap_i32") (Declared (Whole I32)))
+    | _ -> refuse_arguments (Typing_texts.one_value_refusal "to_i32_wrapped") (Declared (Whole I32)))
   | "index_of_from" ->
     ignore (builtin_read state ~builtin:(Of_global conversion) ~arguments ~at ~receiver:Unspelled);
     Declared (Whole I64)

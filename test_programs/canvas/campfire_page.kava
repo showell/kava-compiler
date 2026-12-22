@@ -310,12 +310,12 @@ function imul(a: i32, b: i32): i32 {
 	const alo: number = au - ahi * 65536;
 	const bhi: number = math_floor(bu / 65536);
 	const blo: number = bu - bhi * 65536;
-	return wrap_i32((ahi * blo + alo * bhi) * 65536 + alo * blo);
+	return to_i32_wrapped((ahi * blo + alo * bhi) * 65536 + alo * blo);
 }
 
 const MIX_FIRST: i32 = 0x7feb352d;
-const MIX_SECOND: i32 = wrap_i32(0x846ca68b);
-const SEED_GOLDEN: i32 = wrap_i32(0x9e3779b1);
+const MIX_SECOND: i32 = to_i32_wrapped(0x846ca68b);
+const SEED_GOLDEN: i32 = to_i32_wrapped(0x9e3779b1);
 
 // A 32-bit integer hash (lowbias32), the seeded PRNG: [0, 1).
 function mix32(x: i32): number {
@@ -1430,11 +1430,11 @@ function campfire_emitter(kind: i32, fire: Fire): Emitter {
 
 const PARTICLE_STEPS: number = 6;
 
-const SLOT_MIX: i32 = wrap_i32(0x85ebca77);
-const DRAW_MIX: i32 = wrap_i32(0xc2b2ae3d);
+const SLOT_MIX: i32 = to_i32_wrapped(0x85ebca77);
+const DRAW_MIX: i32 = to_i32_wrapped(0xc2b2ae3d);
 
 function particle_random(seed: i32, j: number, k: i32): number {
-	return mix32(imul(seed, SEED_GOLDEN) ^ imul(wrap_i32(j), SLOT_MIX) ^ imul(k + 1, DRAW_MIX)) * 2 - 1;
+	return mix32(imul(seed, SEED_GOLDEN) ^ imul(to_i32_wrapped(j), SLOT_MIX) ^ imul(k + 1, DRAW_MIX)) * 2 - 1;
 }
 
 function particle_about_axis(p: V3, e: Emitter, step: number): V3 {

@@ -329,10 +329,10 @@ let () =
     "-5 9 5 5 -5 131073 196611\n[exit 0]";
   same "math_abs of an i32's -2^31 traps (it leaves i32)"
     (ran "let a: i32 = -2147483648;\nprint_line(`${math_abs(a)}`);") "kava: i32 overflow: `math_abs` (pin.kava, line 2, column 15)\n[exit 1]";
-  same "wrap_i32 of an integer: its low word, sign-extended"
-    (ran "let a: i64 = 4294967297;\nlet b: i64 = 2147483648;\nprint_line(`${wrap_i32(a)} ${wrap_i32(b)}`);") "1 -2147483648\n[exit 0]";
-  same "wrap_i32 of a number: truncated, then its low word (past 2^63 too)"
-    (ran "let z: number = 1.5;\nlet h: number = -1e20;\nprint_line(`${wrap_i32(z)} ${wrap_i32(h)}`);") "1 -1661992960\n[exit 0]";
+  same "to_i32_wrapped of an integer: its low word, sign-extended"
+    (ran "let a: i64 = 4294967297;\nlet b: i64 = 2147483648;\nprint_line(`${to_i32_wrapped(a)} ${to_i32_wrapped(b)}`);") "1 -2147483648\n[exit 0]";
+  same "to_i32_wrapped of a number: truncated, then its low word (past 2^63 too)"
+    (ran "let z: number = 1.5;\nlet h: number = -1e20;\nprint_line(`${to_i32_wrapped(z)} ${to_i32_wrapped(h)}`);") "1 -1661992960\n[exit 0]";
   same "refused by the band: a global builtin it doesn't build (each named at its call)"
     (String.concat "|" [ refused_with "let a: i64 = 7;\nprint_line(`${is_nan(to_number(a))}`);" "a call of is_nan"; refused_with "let a: i64 = 7;\nNumber.is_finite(to_number(a));" "Number.is_finite" ])
     "not compiled yet: a call of is_nan|not compiled yet: a call of Number.is_finite (line 2, column 7)";

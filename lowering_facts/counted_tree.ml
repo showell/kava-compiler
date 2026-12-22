@@ -342,7 +342,7 @@ let of_kind (k : Value_kind.t option) : class_ option =
   | Some (Value_kind.Array items) -> Option.map (fun c -> Array_class c) (Classes.of_shape items)
   | Some _ | None -> None
 
-let global_functions = [ "Number"; "to_number"; "to_i32"; "to_i64"; "div_trunc"; "div_floor"; "wrap_i32" ]
+let global_functions = [ "Number"; "to_number"; "to_i32"; "to_i64"; "div_trunc"; "div_floor"; "to_i32_wrapped" ]
 
 let builtin_built (e : Ast.expression) =
   match e with
@@ -605,7 +605,7 @@ and integer_node b (e : Ast.expression) : integer =
             | None -> failwith "kava bug: a division with no trap stated"
           in
           node e (Divided { floored; left; right = integer b r; at; trapped })
-      | Call { callee = Name ("wrap_i32", (Global _ | Undeclared), at); arguments = [ Single a ]; _ } -> (
+      | Call { callee = Name ("to_i32_wrapped", (Global _ | Undeclared), at); arguments = [ Single a ]; _ } -> (
           match classified b a with
           | Some Integer_class -> node e (Wrapped { value = integer_node b a; at; trapped = trapped_at b (Some at) (is_integer_trap (fun o -> o = Trap.Wrapped)) })
           | _ -> node e (Number_wrapped { value = number b a; at; trapped = trapped_at b (Some at) (is_integer_trap (fun o -> o = Trap.Wrapped)) }))

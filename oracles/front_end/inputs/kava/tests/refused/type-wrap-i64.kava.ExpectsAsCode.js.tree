@@ -9,7 +9,7 @@ a	3	names	x
 n	3	statements	Return
 n	5	1	Call
 n	6	1	Name
-a	7	1	wrap_i64
+a	7	1	to_i64_wrapped
 a	7	2	Undeclared
 a	7	3	4	10
 n	6	2	Single
@@ -18,12 +18,12 @@ a	9	1	Multiply
 n	9	2	Name
 a	10	1	x
 a	10	2	Local	0	0
-a	10	3	4	19
+a	10	3	4	25
 n	9	3	Number
 a	11	1	4000000000000000
 a	11	2	Integer
-a	9	4	4	21
-a	6	3	4	18
+a	9	4	4	27
+a	6	3	4	24
 a	3	capture	CapturesNothing
 a	3	form	Ordinary
 a	3	at	3	1

@@ -1,14 +1,14 @@
 kava-proved 1
 traps	10
-trap	0	6	19	Kept	number
-trap	1	6	39	Kept	number
+trap	0	6	25	Kept	number
+trap	1	6	45	Kept	number
 trap	2	6	10	Wrapped	i32
 trap	3	10	10	Floored	i32
 trap	4	14	10	Floored	i64
 trap	5	18	30	Stepped(Increment)	i32
 trap	6	19	20	Wrapped	i32
-trap	7	19	48	Wrapped	i32
-trap	8	19	72	Wrapped	i32
+trap	7	19	54	Wrapped	i32
+trap	8	19	84	Wrapped	i32
 trap	9	21	44	Divided	i32
 declared-fields	0
 bindings	9
@@ -22,20 +22,20 @@ binding	6	17	5	i32
 binding	7	18	10	i32
 binding	8	20	7	i32
 expressions	22
-expression	0	6	18	Call	i32
-expression	1	6	28	Call	number
-expression	2	6	32	Binary	number
-expression	3	6	37	Binary	number
-expression	4	6	48	Call	number
+expression	0	6	24	Call	i32
+expression	1	6	34	Call	number
+expression	2	6	38	Binary	number
+expression	3	6	43	Binary	number
+expression	4	6	54	Call	number
 expression	5	10	19	Call	i32
 expression	6	14	19	Call	i64
 expression	7	18	24	Binary	boolean
 expression	8	18	30	Step	i32
 expression	9	18	42	Call	i32
-expression	10	19	28	Call	i32
-expression	11	19	56	Call	i32
-expression	12	19	80	Call	i32
-expression	13	19	81	Unary	number
+expression	10	19	34	Call	i32
+expression	11	19	68	Call	i32
+expression	12	19	98	Call	i32
+expression	13	19	99	Unary	number
 expression	14	20	25	Unary	i32
 expression	15	21	19	Call	i32
 expression	16	21	20	Unary	i32

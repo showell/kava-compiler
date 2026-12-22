@@ -1617,10 +1617,10 @@ let () =
     "refused: builtins: kava spells `indexOf` as `index_of`: its builtins are snake_case, and a name of your own is spelled apart from them (section 2.19)";
   same "near miss: a one-word builtin is spelled as in JavaScript" (stripped "const xs = [1];\nprint_line(`${xs.includes(1)}`);\n")
     "const xs = [1];\nconsole.log(`${xs.includes(1)}`);\n";
-  same "a proved wrap_i32 is ToInt32" (stripped "function h(n: i32): i32 { return wrap_i32(n * n); }\nprint_line(`${h(70000)}`);\n")
+  same "a proved to_i32_wrapped is ToInt32" (stripped "function h(n: i32): i32 { return to_i32_wrapped(n * n); }\nprint_line(`${h(70000)}`);\n")
     "function h(n) { return ((n * n) | 0); }\nconsole.log(`${h(70000)}`);\n";
   same "a trailing comma goes from a division, a wrap and a conversion"
-    (stripped "function h(n: i32, m: i64): i32 { return div_trunc(n, 2,) + wrap_i32(n,) + to_i32(m,); }\nprint_line(`${h(7, 8)}`);\n")
+    (stripped "function h(n: i32, m: i64): i32 { return div_trunc(n, 2,) + to_i32_wrapped(n,) + to_i32(m,); }\nprint_line(`${h(7, 8)}`);\n")
     "function h(n, m) { return Math.trunc((n) / ( 2)) + ((n) | 0) + (m); }\nconsole.log(`${h(7, 8)}`);\n";
   same "near miss: a search's trailing comma stays, in JavaScript's own call"
     (stripped "print_line(`${index_of_from(\"a,b\", \",\", 0,)}`);\n")
@@ -2607,7 +2607,7 @@ let () =
     String.concat "\n"
       [ "function f(xs: i32[], i: i32, m: Map<string, i32>, x: number): i32 {"; "  let n: i32 = 1;"; "  n += i;"; "  ++n;"; "  xs[i] = math_abs(n);";
         "  const a: i32 = math_abs(n);"; "  const b: i32 = n % i;"; "  const c: i32 = div_trunc(n, i);"; "  const d: i32 = n ** i;"; "  const e: i32 = -n;";
-        "  const g: i32 = to_i32(x);"; "  const h: i32 = xs[i];"; "  const k: i32 = m.get(\"a\");"; "  const s: i32 = n * i;"; "  const w: i32 = wrap_i32(x);";
+        "  const g: i32 = to_i32(x);"; "  const h: i32 = xs[i];"; "  const k: i32 = m.get(\"a\");"; "  const s: i32 = n * i;"; "  const w: i32 = to_i32_wrapped(x);";
         "  return a + b;"; "}"; "print_line(`${f([1], 0, new Map(), 1.5)}`);"; "" ]
   in
   match Kava_program.read ~file:"t.kava" text with

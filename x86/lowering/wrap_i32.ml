@@ -1,6 +1,6 @@
 open Ir
 
-let name = "rt.wrap_i32"
+let name = "rt.to_i32_wrapped"
 
 let large_exponent = 1086
 let exponent_bias_and_bits = 1075
@@ -14,7 +14,7 @@ let graph () : Ir.graph =
   let place l = Ir.place t l ~depth in
   let imm n = Immediate (Int32.of_int n) in
   place (label ());
-  let x = match Ir.parameter t Double_class 0 with Double_register x -> x | _ -> failwith "x86 bug: wrap_i32's parameter" in
+  let x = match Ir.parameter t Double_class 0 with Double_register x -> x | _ -> failwith "x86 bug: to_i32_wrapped's parameter" in
   let result = Ir.integer_variable t in
   let finished = label () in
   let ended () = Ir.terminate t (Jump finished) in
