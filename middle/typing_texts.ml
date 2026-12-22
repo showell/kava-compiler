@@ -84,8 +84,6 @@ let reason = function
   | Given_both (one, other) -> "is given both " ^ described_text one ^ " and " ^ described_text other
   | Made_untyped Made_map -> "is a Map made with no declared type"
   | Made_untyped Made_set -> "is a Set made with no declared type"
-  | Made_untyped Made_array -> "is an array made with no item type"
-  | Array_holes -> "has holes until it is filled"
   | Item_of_untyped_array _ -> "is an item read of an array with no known type"
   | Field_of_untyped_item array -> "is a field of an item of `" ^ Expression_text.spelling array ^ "`, " ^ "an array with no known type"
   | Index_not_integer (key, found) -> "is an item read at `" ^ Expression_text.spelling key ^ "`, which is " ^ name found ^ ", not an integer"
@@ -153,7 +151,6 @@ let fix (known : Known.known) fitting =
     let result_fix callee =
       "give `" ^ callee ^ "` the result type `" ^ target ^ "`, declared by name: `function " ^ callee ^ "(...): " ^ target ^ "`"
     in
-    let filled_fix = "make it filled, with its item type: `new Array<" ^ (match fitting.shape with Array_of item -> name item | _ -> "T") ^ ">(n).fill(v)`" in
     let made_fix made = "declare it with its type where it is made: `const m: " ^ target ^ " = new " ^ made ^ "()`" in
     match why with
     | Untyped_parameter -> "type the parameter `" ^ named ^ "` as `" ^ target ^ "`"
@@ -164,7 +161,6 @@ let fix (known : Known.known) fitting =
       "an index is a whole number, and a read outside the array traps: " ^ "type the index `i32` where it is declared, or convert it: `to_i32(...)`"
     | Made_untyped Made_map -> made_fix "Map"
     | Made_untyped Made_set -> made_fix "Set"
-    | Made_untyped Made_array | Array_holes -> filled_fix
     | Item_of_untyped_array root ->
       let array = Expression_text.spelling root in
       String.concat " "
@@ -198,7 +194,6 @@ let fix (known : Known.known) fitting =
       "a pattern's names have no type: read the part from the typed value " ^ "itself, a field `<value>." ^ named ^ "` or an item `<array>[i]`"
     | Unproved_instance when is_collection_place && is_local_name fitting.text ->
       "type `" ^ fitting.text ^ "` where it is declared: `let " ^ fitting.text ^ ": " ^ target ^ " = ...`"
-    | _ when is_array_place && List.exists (fun prefix -> String.starts_with ~prefix named) [ "Array("; "Array.from("; "new Array(" ] -> filled_fix
     | _ when convert <> "" -> "convert it to its type where it comes from: `" ^ convert ^ "(...)` " ^ "of a number, or annotate its source as `" ^ target ^ "`"
     | _ -> "annotate where `" ^ named ^ "` comes from as `" ^ target ^ "`")
 
@@ -403,12 +398,6 @@ let kept_typed_refusal ~text shape place =
     | _ -> "type that value as the type it holds, or keep `" ^ text ^ "` from it"
   in
   "`" ^ text ^ "` is " ^ named ^ ", and " ^ untyped_place_text place ^ ", so untyped code could change it: " ^ fix
-
-let array_length_refusal ~text found =
-  "`" ^ text ^ "` is an array's length, a whole number, and it is " ^ found ^ ": give it an integer type, or convert it, `to_i32(" ^ text ^ ")`"
-
-let array_holes_refusal item =
-  "`new Array<" ^ name item ^ ">(n)` has holes until it is filled: fill it where it is made, `new Array<" ^ name item ^ ">(n).fill(v)`"
 
 let map_source_refusal ~text map =
   "`" ^ text ^ "` is the source of a " ^ name map ^ ", which is made from its pairs written in place: "

@@ -529,7 +529,6 @@ oracles/middle/programs/kava/tests/refused/cost-nested-row-bound.kava	strip text
 oracles/middle/programs/kava/tests/refused/cost-nested-row-callee.kava	strip text
 oracles/middle/programs/kava/tests/refused/cost-nested-row-length-local.kava	strip text
 oracles/middle/programs/kava/tests/refused/cost-nested-row-walk.kava	strip text
-oracles/middle/programs/kava/tests/refused/cost-new-array-in-loop.kava	strip text
 oracles/middle/programs/kava/tests/refused/cost-not-equal-bound.kava	strip text
 oracles/middle/programs/kava/tests/refused/cost-old-spelling-constant.kava	refused alike
 oracles/middle/programs/kava/tests/refused/cost-old-spelling.kava	refused alike
@@ -1359,8 +1358,6 @@ oracles/middle/programs/x86/tests/argv-constants-call.kava	strip text
 oracles/middle/programs/x86/tests/argv-constants.kava	strip text
 oracles/middle/programs/x86/tests/array-callbacks-length.kava	strip text
 oracles/middle/programs/x86/tests/array-fill.kava	strip text
-oracles/middle/programs/x86/tests/array-from-length-kinds.kava	strip text
-oracles/middle/programs/x86/tests/array-from-length.kava	strip text
 oracles/middle/programs/x86/tests/array-methods.kava	strip text
 oracles/middle/programs/x86/tests/array-walks.kava	strip text
 oracles/middle/programs/x86/tests/arrays-objects.kava	strip text
@@ -1472,11 +1469,7 @@ oracles/middle/programs/x86/tests/property-update.kava	strip text
 oracles/middle/programs/x86/tests/prototype-names.kava	strip text
 oracles/middle/programs/x86/tests/push-fast.kava	strip text
 oracles/middle/programs/x86/tests/refused/arity.kava	refused alike
-oracles/middle/programs/x86/tests/refused/array-from-length-string.kava	strip text
 oracles/middle/programs/x86/tests/refused/array-hole.kava	strip text
-oracles/middle/programs/x86/tests/refused/array-length-most.kava	strip text
-oracles/middle/programs/x86/tests/refused/array-length-near-heap.kava	strip text
-oracles/middle/programs/x86/tests/refused/array-length-past-heap.kava	strip text
 oracles/middle/programs/x86/tests/refused/array-method.kava	strip text
 oracles/middle/programs/x86/tests/refused/assigned-unready.kava	refused alike
 oracles/middle/programs/x86/tests/refused/bitwise-not-boolean.kava	strip text

@@ -529,7 +529,6 @@ oracles/middle/programs/kava/tests/refused/cost-nested-row-bound.kava	reads
 oracles/middle/programs/kava/tests/refused/cost-nested-row-callee.kava	reads
 oracles/middle/programs/kava/tests/refused/cost-nested-row-length-local.kava	reads
 oracles/middle/programs/kava/tests/refused/cost-nested-row-walk.kava	reads
-oracles/middle/programs/kava/tests/refused/cost-new-array-in-loop.kava	reads
 oracles/middle/programs/kava/tests/refused/cost-not-equal-bound.kava	reads
 oracles/middle/programs/kava/tests/refused/cost-old-spelling-constant.kava	refused alike
 oracles/middle/programs/kava/tests/refused/cost-old-spelling.kava	refused alike
@@ -1359,8 +1358,6 @@ oracles/middle/programs/x86/tests/argv-constants-call.kava	reads
 oracles/middle/programs/x86/tests/argv-constants.kava	reads
 oracles/middle/programs/x86/tests/array-callbacks-length.kava	reads
 oracles/middle/programs/x86/tests/array-fill.kava	reads
-oracles/middle/programs/x86/tests/array-from-length-kinds.kava	reads
-oracles/middle/programs/x86/tests/array-from-length.kava	reads
 oracles/middle/programs/x86/tests/array-methods.kava	reads
 oracles/middle/programs/x86/tests/array-walks.kava	reads
 oracles/middle/programs/x86/tests/arrays-objects.kava	reads
@@ -1472,11 +1469,7 @@ oracles/middle/programs/x86/tests/property-update.kava	reads
 oracles/middle/programs/x86/tests/prototype-names.kava	reads
 oracles/middle/programs/x86/tests/push-fast.kava	reads
 oracles/middle/programs/x86/tests/refused/arity.kava	refused alike
-oracles/middle/programs/x86/tests/refused/array-from-length-string.kava	reads
 oracles/middle/programs/x86/tests/refused/array-hole.kava	reads
-oracles/middle/programs/x86/tests/refused/array-length-most.kava	reads
-oracles/middle/programs/x86/tests/refused/array-length-near-heap.kava	reads
-oracles/middle/programs/x86/tests/refused/array-length-past-heap.kava	reads
 oracles/middle/programs/x86/tests/refused/array-method.kava	reads
 oracles/middle/programs/x86/tests/refused/assigned-unready.kava	refused alike
 oracles/middle/programs/x86/tests/refused/bitwise-not-boolean.kava	reads

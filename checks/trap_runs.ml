@@ -5,7 +5,7 @@ let differ path detail = differing := (path, detail) :: !differing
 
 let is_message line (messages : Middle.Trap_texts.messages) : bool =
   match messages with
-  | Overflow_message text | Remainder_messages { zero = text } | Outside_message text | Missing_message text | Length_message text | Narrowed_message text -> line = text
+  | Overflow_message text | Remainder_messages { zero = text } | Outside_message text | Missing_message text | Narrowed_message text -> line = text
   | Division_messages { overflow; zero } -> line = overflow || line = zero
   | Power_messages { overflow; negative } -> line = overflow || line = negative
   | Conversion_message { before; after } ->

@@ -10,8 +10,8 @@ Set	.size	9 sites in 8 programs	first benchmark_kava_programs/city.kava:397:61	-
 Set	add()	16 sites in 10 programs	first benchmark_kava_programs/city.kava:188:9	in the table
 Set	delete()	5 sites in 5 programs	first benchmark_kava_programs/city.kava:360:9	in the table
 Set	has()	8 sites in 3 programs	first benchmark_kava_programs/city.kava:167:13	in the table
-array	.length	352 sites in 104 programs	first benchmark_kava_programs/bank.kava:121:32	-
-array	[]	740 sites in 115 programs	first benchmark_kava_programs/bank.kava:99:28	-
+array	.length	347 sites in 102 programs	first benchmark_kava_programs/bank.kava:121:32	-
+array	[]	732 sites in 114 programs	first benchmark_kava_programs/bank.kava:99:28	-
 array	at()	no site	-	in the table
 array	concat()	no site	-	in the table
 array	every()	no site	-	in the table
@@ -70,7 +70,7 @@ global	parse_float()	no site	-	in the table
 global	parse_int()	no site	-	in the table
 global	penDown()	no site	-	in the table
 global	penUp()	no site	-	in the table
-global	print_line()	5647 sites in 363 programs	first benchmark_kava_programs/bank.kava:122:23	in the table
+global	print_line()	5640 sites in 361 programs	first benchmark_kava_programs/bank.kava:122:23	in the table
 global	range()	no site	-	in the table
 global	rect()	no site	-	in the table
 global	string_from_char_code()	no site	-	in the table
@@ -83,7 +83,6 @@ global	to_number()	205 sites in 67 programs	first benchmark_kava_programs/rocco.
 global	turn()	no site	-	in the table
 no kind	.length	1 site in 1 program	first kava/tests/wasm/array-empty-untyped.kava:8:21	-
 no kind	[]	2 sites in 1 program	first kava/tests/wasm/array-empty-untyped.kava:8:36	-
-no kind	fill()	6 sites in 2 programs	first wasm/tests/array-fill-length-trap.kava:5:27	not in the table
 no kind	join()	1 site in 1 program	first kava/tests/wasm/array-empty-untyped.kava:10:20	not in the table
 no kind	push()	2 sites in 1 program	first kava/tests/wasm/array-empty-untyped.kava:5:34	not in the table
 process	.argv	24 sites in 13 programs	first benchmark_kava_programs/bank.kava:121:27	-

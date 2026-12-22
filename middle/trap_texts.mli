@@ -16,7 +16,6 @@ type messages =
   | Conversion_message of { before : string; after : string }
   | Outside_message of string
   | Missing_message of string
-  | Length_message of string
   | Narrowed_message of string
   | Silent
 

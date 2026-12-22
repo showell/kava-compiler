@@ -1103,8 +1103,8 @@ let () =
   same "near miss: of a parameter, whose kind the rules don't read" (found_of_outcome "function f(xs) {\n  xs.push = 1;\n}\nf([1]);\n") "found";
   same "near miss: of two variables given each other, a cycle" (found_of_outcome "let a = [];\nlet b = a;\na = b;\nb.slice = 1;\nprint_line(`${a}`);\n") "found";
   same "near miss: of a variable given an array and a string" (found_of_outcome "let a = [];\na = \"s\";\na.slice = 1;\nprint_line(`${a}`);\n") "found";
-  same "a global's prototype written is refused" (found_of_outcome "Array.prototype.slice = 1;\n")
-    "builtins 1:1 builtins: this writes into `Array.prototype`, and kava's builtins are fixed: name your own function instead";
+  same "a global's prototype written is refused" (found_of_outcome "Map.prototype.get = 1;\n")
+    "builtins 1:1 builtins: this writes into `Map.prototype`, and kava's builtins are fixed: name your own function instead";
   same "near miss: a program's own `prototype`" (found_of_outcome "const Thing = { prototype: {} };\nThing.prototype.slice = 1;\nprint_line(`${Thing}`);\n") "found"
 
 let ruled_outcome text =
@@ -1300,7 +1300,7 @@ let () =
     (fun (said, text) -> same ("known gap, passes today: " ^ said) (found_of_outcome text) "found")
     [ ("a write through a parameter", "function f(xs) {\n  xs.push = 1;\n}\nf([1]);\n");
       ("a write of a builtin's name on a member's value", "const o = { a: [1] };\no.a.push = 1;\n");
-      ("a global's prototype through an alias", "const A = Array;\nA.prototype.push = 1;\n");
+      ("a global's prototype through an alias", "const M = Map;\nM.prototype.get = 1;\n");
       ("`__proto__` through a computed key", "const k = \"__proto__\";\nconst o = {};\nprint_line(`${o[k]}`);\n") ];
   let proto = "builtins: `__proto__` reaches an object's prototype, where the builtins live, and kava's builtins are fixed: name the property something else" in
   let global = "builtins: `globalThis` reaches every builtin by another name, past the rules that hold each one: call a builtin by its own name" in
@@ -1365,8 +1365,8 @@ let () =
   List.iter
     (fun (said, text, expected) -> same said (found_of_outcome text) expected)
     [ ("`Object.keys` written", "Object.keys = 1;\n", "builtins 1:1 " ^ obj);
-      ("`Array.isArray` written", "Array.isArray = 1;\n", "builtins 1:1 " ^ over "over `Array.isArray`");
-      ("`Array.isArray` written by a compound assignment", "Array.isArray += 1;\n", "builtins 1:1 " ^ over "over `Array.isArray`");
+      ("`Number.isInteger` written", "Number.isInteger = 1;\n", "builtins 1:1 " ^ over "over `Number.isInteger`");
+      ("`Number.isInteger` written by a compound assignment", "Number.isInteger += 1;\n", "builtins 1:1 " ^ over "over `Number.isInteger`");
       ("`Number.x` stepped", "++Number.x;\n", "builtins 1:1 " ^ over "over `Number.x`");
       ("`Object.keys` written by a string key", "Object[\"keys\"] = 1;\n", "builtins 1:1 " ^ obj);
       ("`Object.keys` written by a template key", "Object[`keys`] = 1;\n", "builtins 1:1 " ^ obj);
@@ -2168,10 +2168,10 @@ let () =
     "const zs = [[1]];\nown const xs = [];\nxs.push(zs.take(0));\nprint_line(`${xs.length}`);\n"
     "own const zs = [[1]];\nown const xs = [];\nxs.push(zs.take(0));\nprint_line(`${xs.length}`);\n"
     "found 3:9 fact left out: `zs.take(0)` is part of a value that isn't held, so `xs` would share it: build a new value from its fields";
-  pair "Array.from's answer is new by its callback"
-    "const xs = [[1]];\nown const ys = Array.from(xs);\nprint_line(`${ys.length}`);\n"
-    "own const ys = Array.from([1, 2], () => [0]);\nprint_line(`${ys.length}`);\n"
-    "found 2:16 fact left out: `Array.from(xs)` isn't a value kava can see is new, so `ys` could share it: build a new value here, or call a declared function whose result is `own`";
+  pair "a map of range is new by its callback"
+    "const xs = [[1]];\nown const ys = range(1).map(() => xs[0]);\nprint_line(`${ys.length}`);\n"
+    "own const ys = range(2).map(() => [0]);\nprint_line(`${ys.length}`);\n"
+    "found 2:35 fact left out: `xs[0]` is part of a value that isn't held, so `ys` would share it: build a new value from its fields";
   pair "a spread inside a new Map's entries"
     "const es = [[\"a\", [1]]];\nown const m = new Map([...es]);\nprint_line(`${m.size}`);\n"
     "own const m = new Map([[\"a\", [1]]]);\nprint_line(`${m.size}`);\n"
@@ -2616,7 +2616,7 @@ let () =
     let tokens = read.typed.ruled.owned.reader.tokens in
     let said (messages : Trap_texts.messages) =
       match messages with
-      | Overflow_message text | Remainder_messages { zero = text } | Outside_message text | Missing_message text | Length_message text | Narrowed_message text -> text
+      | Overflow_message text | Remainder_messages { zero = text } | Outside_message text | Missing_message text | Narrowed_message text -> text
       | Division_messages { overflow; zero } -> overflow ^ " / " ^ zero
       | Power_messages { overflow; negative } -> overflow ^ " / " ^ negative
       | Conversion_message { before; after } -> before ^ "<value>" ^ after

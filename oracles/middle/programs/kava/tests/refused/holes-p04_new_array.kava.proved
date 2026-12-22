@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	3	21	type: `new Array(3)` has no known type (it has holes until it is filled), and `xs` is i64[]: make it filled, with its item type: `new Array<i64>(n).fill(v)`
+refused	builtins	3	25	builtins: `Array` isn't in kava: its builtins are listed in LANGUAGE.md, section 2.19

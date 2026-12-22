@@ -174,17 +174,6 @@ let item_checked e census (trap : Trap.t) ~array ~index =
    | _ -> failwith "lowering bug: an item check on a trap of no item read or store");
   trapped_when e message
 
-let length_checked e census (trap : Trap.t) ~length =
-  recorded census trap Checked;
-  let message = match census.messages trap with
-    | Trap_texts.Length_message text -> text
-    | _ -> failwith "lowering bug: an array length trap with no length message"
-  in
-  local_get e length;
-  add e (Wasm_instr.I64_const 4294967295L);
-  numeric e Numeric_op.I64_gt_u;
-  trapped_when e message
-
 type guarded_read = { start : int; stop : int; cold_start : int; cold_stop : int; address_start : int; address_stop : int }
 
 let item_read_guarded e census (trap : Trap.t) ~guard ~array ~index ~address ~load =
@@ -240,5 +229,5 @@ let is_lowered (operation : Trap.operation) : bool =
   match operation with
   | Kept _ -> true
   | Integer_trap ((Overflow | Remainder | Negated | Compound _ | Stepped _ | Converted | Divided | Floored | Wrapped | Absolute), _) -> true
-  | Item_trap (Indexed | Stored | Missing | Text_read) | Made_length -> true
+  | Item_trap (Indexed | Stored | Missing | Text_read) -> true
   | Integer_trap (Powered, _) | Narrowed _ -> false

@@ -55,7 +55,7 @@ const [p, q, ...rest] = t;
 console.log(`${first} ${fourth} ${p} ${q} ${rest}`);
 console.log(`${t.map((x) => x * 2)} ${t.filter((x) => x > 2)} ${t.reduce((x, y) => x + y, 0)}`);
 console.log(`${t.find((x) => x > 4)} ${t.findIndex((x) => x > 4)} ${t.some((x) => x > 8)} ${t.every((x) => x > 0)}`);
-console.log(`${Array.from(t, (x) => x + 1)} ${Array.of(1, 2)} ${t.slice(2, 4)} ${[...t.keys()]} ${[...t.entries()][1]}`);
+console.log(`${t.map((x) => x + 1)} ${[1, 2]} ${t.slice(2, 4)} ${[...t.keys()]} ${[...t.entries()][1]}`);
 
 // Widened in place: to a fraction, to -0, past 32 bits, to NaN, to a string,
 // to undefined and to an object; each is read back as itself.

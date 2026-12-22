@@ -529,7 +529,6 @@ oracles/middle/programs/kava/tests/refused/cost-nested-row-bound.kava	strip text
 oracles/middle/programs/kava/tests/refused/cost-nested-row-callee.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/refused/cost-nested-row-length-local.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/refused/cost-nested-row-walk.kava	strip text but for lines calling a later layer's edits
-oracles/middle/programs/kava/tests/refused/cost-new-array-in-loop.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/refused/cost-not-equal-bound.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/refused/cost-old-spelling-constant.kava	the reader's refusal
 oracles/middle/programs/kava/tests/refused/cost-old-spelling.kava	the reader's refusal
@@ -743,9 +742,9 @@ oracles/middle/programs/kava/tests/refused/holes-h10_function_expr_callback.kava
 oracles/middle/programs/kava/tests/refused/holes-h11_chain_in_return_untyped.kava	refused at typing
 oracles/middle/programs/kava/tests/refused/holes-h12_chain_literal.kava	refused at typing
 oracles/middle/programs/kava/tests/refused/holes-p03_length_write.kava	refused at typing
-oracles/middle/programs/kava/tests/refused/holes-p04_new_array.kava	refused at typing
-oracles/middle/programs/kava/tests/refused/holes-p06_array_from_length.kava	refused at typing
-oracles/middle/programs/kava/tests/refused/holes-p07_array_call.kava	refused at typing
+oracles/middle/programs/kava/tests/refused/holes-p04_new_array.kava	refused at an earlier step
+oracles/middle/programs/kava/tests/refused/holes-p06_array_from_length.kava	refused at an earlier step
+oracles/middle/programs/kava/tests/refused/holes-p07_array_call.kava	refused at an earlier step
 oracles/middle/programs/kava/tests/refused/holes-p08_delete.kava	refused at an earlier step
 oracles/middle/programs/kava/tests/refused/holes-p09_elision.kava	refused at an earlier step
 oracles/middle/programs/kava/tests/refused/holes-p10_copy_within.kava	refused at typing
@@ -1359,8 +1358,6 @@ oracles/middle/programs/x86/tests/argv-constants-call.kava	strip text but for li
 oracles/middle/programs/x86/tests/argv-constants.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/x86/tests/array-callbacks-length.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/x86/tests/array-fill.kava	strip text but for lines calling a later layer's edits
-oracles/middle/programs/x86/tests/array-from-length-kinds.kava	strip text but for lines calling a later layer's edits
-oracles/middle/programs/x86/tests/array-from-length.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/x86/tests/array-methods.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/x86/tests/array-walks.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/x86/tests/arrays-objects.kava	strip text but for lines calling a later layer's edits
@@ -1472,11 +1469,7 @@ oracles/middle/programs/x86/tests/property-update.kava	strip text but for lines 
 oracles/middle/programs/x86/tests/prototype-names.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/x86/tests/push-fast.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/x86/tests/refused/arity.kava	refused at typing
-oracles/middle/programs/x86/tests/refused/array-from-length-string.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/x86/tests/refused/array-hole.kava	strip text but for lines calling a later layer's edits
-oracles/middle/programs/x86/tests/refused/array-length-most.kava	strip text but for lines calling a later layer's edits
-oracles/middle/programs/x86/tests/refused/array-length-near-heap.kava	strip text but for lines calling a later layer's edits
-oracles/middle/programs/x86/tests/refused/array-length-past-heap.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/x86/tests/refused/array-method.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/x86/tests/refused/assigned-unready.kava	refused at an earlier step
 oracles/middle/programs/x86/tests/refused/bitwise-not-boolean.kava	strip text but for lines calling a later layer's edits

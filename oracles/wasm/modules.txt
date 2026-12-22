@@ -92,8 +92,6 @@ oracles/wasm/programs/wasm/tests/argv-one.kava	18142 bytes, md5 f722659ece24e730
 oracles/wasm/programs/wasm/tests/argv-several.kava	20029 bytes, md5 66a8a6907e83261368a02b53a9977af0
 oracles/wasm/programs/wasm/tests/array-edges.kava	25685 bytes, md5 7c25439de5c66ccf53ed22c96a78bb81
 oracles/wasm/programs/wasm/tests/array-empty-typed.kava	19067 bytes, md5 f3db05706c542970e8f3a030706e8376
-oracles/wasm/programs/wasm/tests/array-fill-length-trap.kava	17658 bytes, md5 8f4dfeaffa6d2b434461f7a9013ad826
-oracles/wasm/programs/wasm/tests/array-fill.kava	21177 bytes, md5 ceb4caa675c7f39e8d99dc01c425f222
 oracles/wasm/programs/wasm/tests/array-loops-nested.kava	19355 bytes, md5 23c6cee158286fff3b27aadadad5beca
 oracles/wasm/programs/wasm/tests/array-methods.kava	27411 bytes, md5 8a3fe28ee16e4e23d9bc211614acdfe7
 oracles/wasm/programs/wasm/tests/array-store-order.kava	19469 bytes, md5 a0f1837e592793c8d07f99038b9c1fe1

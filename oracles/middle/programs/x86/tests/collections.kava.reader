@@ -3,7 +3,7 @@ file	"collections.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	295
+uses	266
 uses	0	{name="m", index=1, line=3, column=7, role=Bound, code=Ordinary}
 uses	1	{name="Map", index=4, line=3, column=15, role=Read, code=Ordinary}
 uses	2	{name="m", index=8, line=4, column=1, role=Read, code=Ordinary}
@@ -250,55 +250,26 @@ uses	242	{name="either", index=1102, line=94, column=60, role=Read, code=Ordinar
 uses	243	{name="get", index=1107, line=94, column=70, role=Field, code=Ordinary}
 uses	244	{name="print_line", index=1114, line=95, column=1, role=Read, code=Ordinary}
 uses	245	{name="Set", index=1120, line=95, column=23, role=Read, code=Ordinary}
-uses	246	{name="Array", index=1132, line=95, column=42, role=Read, code=Ordinary}
-uses	247	{name="isArray", index=1134, line=95, column=48, role=Field, code=Ordinary}
-uses	248	{name="s", index=1138, line=95, column=60, role=Read, code=Ordinary}
-uses	249	{name="Array", index=1142, line=95, column=67, role=Read, code=Ordinary}
-uses	250	{name="isArray", index=1144, line=95, column=73, role=Field, code=Ordinary}
-uses	251	{name="s", index=1146, line=95, column=81, role=Read, code=Ordinary}
-uses	252	{name="Array", index=1149, line=95, column=87, role=Read, code=Ordinary}
-uses	253	{name="isArray", index=1151, line=95, column=93, role=Field, code=Ordinary}
-uses	254	{name="Array", index=1155, line=95, column=106, role=Read, code=Ordinary}
-uses	255	{name="Array", index=1164, line=95, column=124, role=Read, code=Ordinary}
-uses	256	{name="print_line", index=1172, line=96, column=1, role=Read, code=Ordinary}
-uses	257	{name="Array", index=1175, line=96, column=15, role=Read, code=Ordinary}
-uses	258	{name="from", index=1177, line=96, column=21, role=Field, code=Ordinary}
-uses	259	{name="Array", index=1182, line=96, column=36, role=Read, code=Ordinary}
-uses	260	{name="from", index=1184, line=96, column=42, role=Field, code=Ordinary}
-uses	261	{name="x", index=1193, line=96, column=56, role=Bound, code=Ordinary}
-uses	262	{name="i", index=1195, line=96, column=59, role=Bound, code=Ordinary}
-uses	263	{name="x", index=1198, line=96, column=65, role=Read, code=Ordinary}
-uses	264	{name="i", index=1202, line=96, column=74, role=Read, code=Ordinary}
-uses	265	{name="range", index=1205, line=96, column=80, role=Read, code=Ordinary}
-uses	266	{name="map", index=1210, line=96, column=89, role=Field, code=Ordinary}
-uses	267	{name="i", index=1213, line=96, column=94, role=Bound, code=Ordinary}
-uses	268	{name="i", index=1216, line=96, column=100, role=Read, code=Ordinary}
-uses	269	{name="i", index=1218, line=96, column=104, role=Read, code=Ordinary}
-uses	270	{name="print_line", index=1223, line=97, column=1, role=Read, code=Ordinary}
-uses	271	{name="Array", index=1226, line=97, column=15, role=Read, code=Ordinary}
-uses	272	{name="from", index=1228, line=97, column=21, role=Field, code=Ordinary}
-uses	273	{name="Set", index=1231, line=97, column=30, role=Read, code=Ordinary}
-uses	274	{name="Array", index=1243, line=97, column=49, role=Read, code=Ordinary}
-uses	275	{name="from", index=1245, line=97, column=55, role=Field, code=Ordinary}
-uses	276	{name="Map", index=1248, line=97, column=64, role=Read, code=Ordinary}
-uses	277	{name="Array", index=1260, line=97, column=84, role=Read, code=Ordinary}
-uses	278	{name="from", index=1262, line=97, column=90, role=Field, code=Ordinary}
-uses	279	{name="Array", index=1271, line=97, column=113, role=Read, code=Ordinary}
-uses	280	{name="from", index=1273, line=97, column=119, role=Field, code=Ordinary}
-uses	281	{name="q", index=1293, line=98, column=7, role=Bound, code=Ordinary}
-uses	282	{name="print_line", index=1303, line=99, column=1, role=Read, code=Ordinary}
-uses	283	{name="q", index=1306, line=99, column=15, role=Read, code=Ordinary}
-uses	284	{name="shift", index=1308, line=99, column=17, role=Field, code=Ordinary}
-uses	285	{name="q", index=1312, line=99, column=28, role=Read, code=Ordinary}
-uses	286	{name="q", index=1314, line=99, column=33, role=Read, code=Ordinary}
-uses	287	{name="unshift", index=1316, line=99, column=35, role=Field, code=Ordinary}
-uses	288	{name="q", index=1321, line=99, column=49, role=Read, code=Ordinary}
-uses	289	{name="unshift", index=1323, line=99, column=51, role=Field, code=Ordinary}
-uses	290	{name="q", index=1329, line=99, column=66, role=Read, code=Ordinary}
-uses	291	{name="shift", index=1334, line=99, column=74, role=Field, code=Ordinary}
-uses	292	{name="q", index=1338, line=99, column=85, role=Read, code=Ordinary}
-uses	293	{name="length", index=1340, line=99, column=87, role=Field, code=Ordinary}
-uses	294	{name="q", index=1342, line=99, column=97, role=Read, code=Ordinary}
+uses	246	{name="print_line", index=1134, line=96, column=1, role=Read, code=Ordinary}
+uses	247	{name="range", index=1137, line=96, column=15, role=Read, code=Ordinary}
+uses	248	{name="map", index=1142, line=96, column=24, role=Field, code=Ordinary}
+uses	249	{name="i", index=1145, line=96, column=29, role=Bound, code=Ordinary}
+uses	250	{name="i", index=1148, line=96, column=35, role=Read, code=Ordinary}
+uses	251	{name="i", index=1150, line=96, column=39, role=Read, code=Ordinary}
+uses	252	{name="q", index=1156, line=97, column=7, role=Bound, code=Ordinary}
+uses	253	{name="print_line", index=1166, line=98, column=1, role=Read, code=Ordinary}
+uses	254	{name="q", index=1169, line=98, column=15, role=Read, code=Ordinary}
+uses	255	{name="shift", index=1171, line=98, column=17, role=Field, code=Ordinary}
+uses	256	{name="q", index=1175, line=98, column=28, role=Read, code=Ordinary}
+uses	257	{name="q", index=1177, line=98, column=33, role=Read, code=Ordinary}
+uses	258	{name="unshift", index=1179, line=98, column=35, role=Field, code=Ordinary}
+uses	259	{name="q", index=1184, line=98, column=49, role=Read, code=Ordinary}
+uses	260	{name="unshift", index=1186, line=98, column=51, role=Field, code=Ordinary}
+uses	261	{name="q", index=1192, line=98, column=66, role=Read, code=Ordinary}
+uses	262	{name="shift", index=1197, line=98, column=74, role=Field, code=Ordinary}
+uses	263	{name="q", index=1201, line=98, column=85, role=Read, code=Ordinary}
+uses	264	{name="length", index=1203, line=98, column=87, role=Field, code=Ordinary}
+uses	265	{name="q", index=1205, line=98, column=97, role=Read, code=Ordinary}
 constants	26
 constants	0	1
 constants	1	160
@@ -325,7 +296,7 @@ constants	21	797
 constants	22	897
 constants	23	1027
 constants	24	1051
-constants	25	1293
+constants	25	1156
 ghost_names	0
 ghost_fields	0
 loops	6
@@ -335,14 +306,13 @@ loops	2	{first=597, past=639}
 loops	3	{first=648, past=666}
 loops	4	{first=681, past=711}
 loops	5	{first=904, past=931}
-bodies	7
+bodies	6
 bodies	0	{first=494, past=508}
 bodies	1	{first=548, past=560}
 bodies	2	{first=1038, past=1041}
 bodies	3	{first=1047, past=1048}
 bodies	4	{first=1057, past=1076}
-bodies	5	{first=1198, past=1203}
-bodies	6	{first=1216, past=1219}
+bodies	5	{first=1148, past=1151}
 loop_bodies	6
 loop_bodies	0	{line=31, first=432, past=454}
 loop_bodies	1	{line=34, first=465, past=476}
@@ -350,7 +320,7 @@ loop_bodies	2	{line=49, first=606, past=639}
 loop_bodies	3	{line=57, first=655, past=666}
 loop_bodies	4	{line=62, first=700, past=711}
 loop_bodies	5	{line=77, first=918, past=931}
-sites	75
+sites	63
 sites	0	{index=10, kind=Called("set")}
 sites	1	{index=17, kind=Called("set")}
 sites	2	{index=24, kind=Called("set")}
@@ -409,35 +379,22 @@ sites	54	{index=1085, kind=Called("add")}
 sites	55	{index=1097, kind=Called("get")}
 sites	56	{index=1107, kind=Called("get")}
 sites	57	{index=1118, kind=Spread}
-sites	58	{index=1134, kind=Called("isArray")}
-sites	59	{index=1137, kind=Spread}
-sites	60	{index=1144, kind=Called("isArray")}
-sites	61	{index=1151, kind=Called("isArray")}
-sites	62	{index=1157, kind=Called("of")}
-sites	63	{index=1166, kind=Called("of")}
-sites	64	{index=1177, kind=Called("from")}
-sites	65	{index=1184, kind=Called("from")}
-sites	66	{index=1210, kind=Called("map")}
-sites	67	{index=1228, kind=Called("from")}
-sites	68	{index=1245, kind=Called("from")}
-sites	69	{index=1262, kind=Called("from")}
-sites	70	{index=1273, kind=Called("from")}
-sites	71	{index=1308, kind=Called("shift")}
-sites	72	{index=1316, kind=Called("unshift")}
-sites	73	{index=1323, kind=Called("unshift")}
-sites	74	{index=1334, kind=Called("shift")}
+sites	58	{index=1142, kind=Called("map")}
+sites	59	{index=1171, kind=Called("shift")}
+sites	60	{index=1179, kind=Called("unshift")}
+sites	61	{index=1186, kind=Called("unshift")}
+sites	62	{index=1197, kind=Called("shift")}
 cost_claims	0
 loop_claims	0
 sizes	0
 functions	0
-bodies_typed	7
+bodies_typed	6
 bodies_typed	0	{first=494, past=508, typed=false}
 bodies_typed	1	{first=548, past=560, typed=false}
 bodies_typed	2	{first=1038, past=1041, typed=false}
 bodies_typed	3	{first=1047, past=1048, typed=false}
 bodies_typed	4	{first=1057, past=1076, typed=false}
-bodies_typed	5	{first=1198, past=1203, typed=false}
-bodies_typed	6	{first=1216, past=1219, typed=false}
+bodies_typed	5	{first=1148, past=1151, typed=false}
 edge_guards	0
 owned_declared	0
 parameter_holds	0

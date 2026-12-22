@@ -77,8 +77,6 @@ let rec expr w ~recording (e : expression) live =
   | Template (_, items, _) -> before_all items live
   | Member { receiver; _ } | Optional_member { receiver; _ } -> expr w ~recording receiver live
   | Index { receiver; key; _ } | Optional_index { receiver; key; _ } -> before_all [ receiver; key ] live
-  | Call { callee = Member { receiver = New (Name ("Array", Global _, _), [ Single length ], _); key = "fill"; _ }; arguments = [ Single filler ]; _ } ->
-      before_all [ length; filler ] live
   | Call { callee = Member { receiver; _ }; arguments; _ } -> before_all (receiver :: elements arguments) live
   | Call { arguments; _ } | Optional_call { arguments; _ } -> before_all (elements arguments) live
   | Array_lit (items, _) -> before_all (elements items) live

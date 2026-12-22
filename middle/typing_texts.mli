@@ -68,8 +68,6 @@ val own_local_refusal : text:string -> what:string -> local:string -> typed:stri
 val inferred_array_text : string
 val kept_in_local_refusal : local:string -> untyped:string -> Kava_types.shape -> string
 val kept_typed_refusal : text:string -> Kava_types.shape -> Known.untyped_place -> string
-val array_length_refusal : text:string -> string -> string
-val array_holes_refusal : Kava_types.shape -> string
 val map_source_refusal : text:string -> Kava_types.shape -> string
 val map_pair_refusal : text:string -> Kava_types.shape -> string
 val set_source_refusal : text:string -> item:Kava_types.shape -> found:Kava_types.shape option -> string

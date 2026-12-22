@@ -24,10 +24,6 @@ let made_type st ~made =
       let read = match Type_syntax.shape_at tokens at with Ok read -> read | Error fault -> S.refuse_at st fault.at fault.why in
       (match read.shape with Map_of _ | Set_of _ -> () | _ -> S.refuse_at st read.next ("expected `(` after `new " ^ made ^ "`'s type argument"));
       Some read
-    | "Array" ->
-      let item = match Type_syntax.shape_at tokens (Tokens.plus at 2) with Ok read -> read | Error fault -> S.refuse_at st fault.at fault.why in
-      if (Tokens.get tokens item.next).kind <> Punct ">" then S.refuse_at st item.next "expected `>` to close `new Array`'s item type: `new Array<i64>(n).fill(0)`";
-      Some { Type_syntax.shape = Array_of item.shape; next = Tokens.next item.next }
     | _ -> None
   in
   match shape_read with

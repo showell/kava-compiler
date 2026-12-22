@@ -92,8 +92,6 @@ oracles/wasm/programs/wasm/tests/argv-one.kava	2 traps: 2 checked, 0 kept, 0 eli
 oracles/wasm/programs/wasm/tests/argv-several.kava	4 traps: 3 checked, 0 kept, 1 elided
 oracles/wasm/programs/wasm/tests/array-edges.kava	52 traps: 42 checked, 1 kept, 9 elided
 oracles/wasm/programs/wasm/tests/array-empty-typed.kava	4 traps: 2 checked, 1 kept, 1 elided
-oracles/wasm/programs/wasm/tests/array-fill-length-trap.kava	1 traps: 1 checked, 0 kept, 0 elided
-oracles/wasm/programs/wasm/tests/array-fill.kava	22 traps: 18 checked, 0 kept, 4 elided
 oracles/wasm/programs/wasm/tests/array-loops-nested.kava	3 traps: 3 checked, 0 kept, 0 elided
 oracles/wasm/programs/wasm/tests/array-methods.kava	5 traps: 4 checked, 0 kept, 1 elided
 oracles/wasm/programs/wasm/tests/array-store-order.kava	12 traps: 10 checked, 0 kept, 2 elided

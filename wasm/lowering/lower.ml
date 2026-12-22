@@ -1194,10 +1194,6 @@ and plain_lowered ctx (e : expression) : Value_kind.t option =
       item_address ctx ~array:a ~index:(Index_i64 i) layout;
       item_loaded ctx layout ~offset:0;
       Some (item_kind kind)
-  | Call { callee = Member { receiver = New (Name ("Array", Global _, name_at), [ Single length ], _); key = "fill"; _ }; arguments = [ Single filler ]; _ } ->
-      let kind = match Node_kinds.natural facts e with Some k -> k | None -> invalid_arg "Lower: a filled array with no kind" in
-      array_filled ctx kind ~name_at ~length ~filler;
-      Some kind
   | Call { callee = Member { receiver; key = "join"; _ }; arguments = [ Single separator ]; _ } ->
       known ctx ~kind:(array_kind facts receiver) receiver;
       known ctx ~kind:Value_kind.Text separator;
@@ -1857,48 +1853,6 @@ and array_made ctx kind items =
           add ctx (Wasm_instr.Store (Item_layout.store layout ~offset:(i lsl shift)))
       | Spread _ -> invalid_arg "Lower: a spread in an array")
     items;
-  local_get ctx a
-
-and array_filled ctx kind ~name_at ~length ~filler =
-  let layout = item_layout kind in
-  let shift = Item_layout.shift layout in
-  known ctx ~kind:Value_kind.Integer length;
-  let n = new_local ctx Value_kind.Integer in
-  local_set ctx n;
-  (match trap_found ctx name_at ~is_wanted:(fun op -> op = Trap.Made_length) with
-   | Some trap -> Lower_traps.length_checked (emitter ctx) ctx.shared.census trap ~length:n
-   | None -> failwith "kava bug: an array's length with no trap proved");
-  item_value ctx kind filler;
-  let stored_type = match layout with Item_layout.Doubles | Integer_doubles -> Value_type.F64 | Words | Values -> Value_type.I64 | Bytes -> Value_type.I32 in
-  let v = new_typed_local ctx stored_type in
-  local_set ctx v;
-  local_get ctx n;
-  numeric ctx Numeric_op.I32_wrap_i64;
-  i32_const ctx shift;
-  i32_const ctx (Item_layout.code layout);
-  array_call ctx Runtime.new_array_routine;
-  let a = new_local ctx kind in
-  local_set ctx a;
-  let i = new_typed_local ctx Value_type.I32 in
-  i32_const ctx 0;
-  local_set ctx i;
-  let exit_label = Code.block ctx.code Block_type.Empty in
-  let top = Code.loop ctx.code Block_type.Empty in
-  local_get ctx i;
-  local_get ctx n;
-  numeric ctx Numeric_op.I32_wrap_i64;
-  numeric ctx Numeric_op.I32_ge_u;
-  Code.br_if ctx.code exit_label;
-  item_address ctx ~array:a ~index:(Index_i32 i) layout;
-  local_get ctx v;
-  add ctx (Wasm_instr.Store (Item_layout.store layout ~offset:0));
-  local_get ctx i;
-  i32_const ctx 1;
-  numeric ctx Numeric_op.I32_add;
-  local_set ctx i;
-  Code.br ctx.code top;
-  Code.end_ ctx.code top;
-  Code.end_ ctx.code exit_label;
   local_get ctx a
 
 and spread_made ctx kind items =

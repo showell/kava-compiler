@@ -95,8 +95,6 @@ wasm/tests/argv-one.kava	compiled
 wasm/tests/argv-several.kava	refused	band	8:43	a comparison of arrays, records, Maps or Sets (their identity)
 wasm/tests/array-edges.kava	refused	x86	23:7	a binding of a kind other than an integer, a boolean, a string, a number or an array of them
 wasm/tests/array-empty-typed.kava	compiled
-wasm/tests/array-fill-length-trap.kava	refused	band	5:32	a call of the method fill
-wasm/tests/array-fill.kava	refused	band	6:32	a call of the method fill
 wasm/tests/array-loops-nested.kava	refused	band	6:37	an item of something other than an array
 wasm/tests/array-methods.kava	refused	band	35:11	an array literal with a spread
 wasm/tests/array-store-order.kava	refused	band	14:20	a comparison of arrays, records, Maps or Sets (their identity)

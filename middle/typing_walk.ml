@@ -386,8 +386,6 @@ and expression_walked (state : State.t) (code : Ast.expression) (want : want) : 
     site_kept state Unary_operation position known;
     known
   | Binary _ | Member _ | Index _ | Logical _ -> spine state code want
-  | Call { callee = Member { receiver = New (Name ("Array", Global _, name_at), [ Single length ], _); key = "fill"; _ }; arguments = [ Single value ]; position; span } ->
-    array_filled state ~code ~name_at ~length ~value ~position ~span ~want
   | Call { callee = Member { receiver; key; _ }; _ } when is_method_callee receiver key -> spine state code want
   | Conditional (test, yes, no) ->
     let _, test_end = walked_end state (fun () -> free state test) in
@@ -430,13 +428,6 @@ and expression_walked (state : State.t) (code : Ast.expression) (want : want) : 
       site_kept state Call new_at known;
       known
     | None -> collection_made state code want)
-  | New (Name ("Array", Global _, name_at), arguments, _) -> (
-    elements_walked state arguments;
-    match Hashtbl.find_opt state.typed_makes name_at.offset with
-    | Some (Array_of item) ->
-      State.refused state name_at (Typing_texts.array_holes_refusal item);
-      unknown (Written code) Array_holes
-    | _ -> unknown (Written code) Array_holes)
   | New (callee, arguments, _) -> untyped_new state ~code ~callee ~arguments
   | Instance (_, methods) ->
     ignore (free state methods);
@@ -1267,30 +1258,6 @@ and collection_made (state : State.t) (code : Ast.expression) (want : want) : kn
       unknown (Written code) Unproved_instance)
   | New (callee, arguments, _) -> untyped_new state ~code ~callee ~arguments
   | _ -> invalid_arg "Typing_walk.collection_made: not a `new`"
-
-and array_filled (state : State.t) ~code ~(name_at : Lexer.source_position) ~length ~value ~(position : Lexer.source_position) ~span ~want : known =
-  let item =
-    match (Hashtbl.find_opt state.typed_makes name_at.offset, want) with
-    | Some (Array_of item), _ | None, Want (Array_of item) -> Some item
-    | _ -> None
-  in
-  let length_at = start_place length state.here in
-  let is_whole_literal : bool = match length with Number (value, _, _) -> Float.is_integer value | _ -> false in
-  (match expression state length (Want (Whole I64)) with
-   | (Declared found | Plain found) when Typing_shapes.is_integer found -> ()
-   | Literal when is_whole_literal -> ()
-   | Declared found | Plain found -> State.refused state length_at (Typing_texts.array_length_refusal ~text:(spelling length) (Typing_shapes.written_name found))
-   | _ -> State.refused state length_at (Typing_texts.array_length_refusal ~text:(spelling length) "of no known type"));
-  match item with
-  | Some item ->
-    State.add_trap state ~at:name_at ~span:(edits_span span) ~operator:name_at ~operation:Made_length;
-    place_held ~is_key_place:false state ~code:value ~place:("the " ^ Typing_shapes.written_name (Array_of item) ^ "'s item") ~shape:item;
-    let known = Declared (Array_of item) in
-    site_kept state Call position known;
-    known
-  | None ->
-    ignore (free state value);
-    unknown (Written code) (Made_untyped Made_array)
 
 and untyped_new (state : State.t) ~code ~callee ~arguments =
   ignore (free state callee);

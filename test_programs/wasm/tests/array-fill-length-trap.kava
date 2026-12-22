@@ -1,8 +1,0 @@
-// trap: kava: array made with a length outside 0 to 2^32 - 1: `Array`
-// `new Array<T>(n).fill(v)` with a length no array has: kava's trap,
-// where JavaScript throws its RangeError.
-function made(n: i64): i64[] {
-  return new Array<i64>(n).fill(1);
-}
-print_line(`${made(2).length}`);
-print_line(`${made(-1).length}`);
