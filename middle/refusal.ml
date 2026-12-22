@@ -1,6 +1,6 @@
 type rule =
   | Tokens | Reader | Claims | Ghosts | Parse | Expects
-  | Defaults | Math | Calls_only | Builtins | Ownership
+  | Defaults | Calls_only | Builtins | Ownership
   | Handovers | Block_functions | Early_calls | Cost | Enforced_only
   | Typing | Contracts | Arity | One_effect
 
@@ -14,7 +14,6 @@ let step_word = function
   | Parse -> "tree"
   | Expects -> "expects"
   | Defaults -> "defaults"
-  | Math -> "math"
   | Calls_only -> "calls-only"
   | Builtins -> "builtins"
   | Ownership -> "found"

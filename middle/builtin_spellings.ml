@@ -12,12 +12,12 @@ let edited_elsewhere = Typing_shapes.reserved_names
 
 let spelled_by_strip =
   List.filter
-    (fun name -> Builtin_table.js_name name <> name && not (List.mem name edited_elsewhere))
+    (fun name -> Ast.js_spelling name <> name && not (List.mem name edited_elsewhere))
     (Long_lists.append Builtin_table.method_names Builtin_table.global_names)
 
 let js_spellings =
   let table = Hashtbl.create 64 in
-  List.iter (fun name -> Hashtbl.replace table name (Builtin_table.js_name name)) spelled_by_strip;
+  List.iter (fun name -> Hashtbl.replace table name (Ast.js_spelling name)) spelled_by_strip;
   table
 
 let js_spelled name = Hashtbl.find_opt js_spellings name
@@ -41,7 +41,7 @@ let kava_by_js =
   let table = Hashtbl.create 256 in
   List.iter
     (fun kava ->
-      let js = Builtin_table.js_name kava in
+      let js = Ast.js_spelling kava in
       if js <> kava && not (Hashtbl.mem table js) then Hashtbl.replace table js kava)
     kava_names;
   table

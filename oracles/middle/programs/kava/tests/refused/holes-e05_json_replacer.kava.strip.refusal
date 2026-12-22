@@ -1,1 +1,1 @@
-kava: builtins: `JSON` isn't in kava: serialization waits for a program that needs it, and a value's text is a template, `${x}` (line 4, column 3)
+kava: builtins: `JSON` isn't in kava: its builtins are listed in LANGUAGE.md, section 2.19 (line 4, column 3)

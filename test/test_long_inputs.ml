@@ -132,7 +132,7 @@ let () =
 let () =
   let terms = size_of 100_000 in
   let sum = linked ~start:"let a = 1;\nlet x = a" ~link:" + a" ~finish:" + Math.pow(a, 2);\nprint_line(`${x}`);\n" terms in
-  held (Printf.sprintf "a `Math.pow` at the end of a %d-term sum is refused" terms) (String.starts_with ~prefix:"math 2:" (found_of_outcome sum));
+  held (Printf.sprintf "a `Math.pow` at the end of a %d-term sum is refused" terms) (String.starts_with ~prefix:"builtins 2:" (found_of_outcome sum));
   let links = size_of 100_000 in
   let chain = "let a0 = [];\n" ^ repeated links ~between:"" (fun i -> Printf.sprintf "let a%d = a%d;\n" i (i - 1)) ^ Printf.sprintf "a%d.push = 1;\n" links in
   held_text (Printf.sprintf "a builtin written over at the end of a %d-variable chain is refused" links) (found_of_outcome chain)

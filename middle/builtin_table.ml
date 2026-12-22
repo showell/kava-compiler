@@ -247,8 +247,6 @@ let is_method_name name : bool = List.mem name method_names
 
 let global_names = List.filter_map (fun r -> match r.row_owner with Global _ -> Some r.name | Method_of _ | Canvas_host -> None) rows
 
-let js_name name = match (name, math_key name) with "is_nan", _ -> "isNaN" | _, Some key -> "Math." ^ key | _, None -> Ast.js_spelling name
-
 let is_canvas_host builtin : bool = match row_found builtin with Some { row_owner = Canvas_host; _ } -> true | Some _ | None -> false
 
 let canvas_host_names = List.filter_map (fun r -> if r.row_owner = Canvas_host then Some r.name else None) rows

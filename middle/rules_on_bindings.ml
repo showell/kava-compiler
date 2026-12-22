@@ -14,27 +14,6 @@ let defaults_held (facts : Bindings_facts.t) =
     refused Defaults position
       "defaults: this default value is no literal, and a pattern's default is a literal (a number, a string, a boolean, `null` or `undefined`) or nothing: read the item, then test it: `const v = a === undefined ? d : a`"
 
-let math_library_names =
-  [ ("sin", "math_sin"); ("cos", "math_cos"); ("tan", "math_tan"); ("atan", "math_atan"); ("atan2", "math_atan2"); ("exp", "math_exp"); ("log", "math_log"); ("pow", "math_pow") ]
-
-let math_held (facts : Bindings_facts.t) =
-  match facts.math_uses with
-  | [] -> Ok ()
-  | found :: _ -> (
-    let listed = String.concat ", " (Long_lists.map (fun name -> "`" ^ name ^ "`") Builtin_table.math_names) in
-    let respelled = match found.reading with Read name when List.mem (Builtin_table.math_spelling name) Builtin_table.math_names -> Some name | _ -> None in
-    let library_name = match found.reading with Read name -> List.assoc_opt name math_library_names | Other -> None in
-    match (found.reading, library_name, respelled) with
-    | _, _, Some name -> refused Math found.position (Builtin_spellings.respelled_text ("Math." ^ name) (Builtin_table.math_spelling name))
-    | Read name, Some library_name, None ->
-      let power_note = if name = "pow" then " (`**` is the integer power)" else "" in
-      refused Math found.position
-        (Printf.sprintf "math: `Math.%s` is not in kava: its digits differ between engines; use `%s` from kava/lib/math.kava, which gives the same digits on every target%s: kava has no modules yet, so put the library's text in front of the program's, as the canvas scenes' `.program` files do" name library_name power_note)
-    | _ ->
-      let what = match found.reading with Read name -> Printf.sprintf "`Math.%s` isn't in kava" name | Other -> "`Math` isn't in kava" in
-      refused Math found.position
-        (Printf.sprintf "math: %s, whose math builtins are %s: `**` is the integer power, and a power of numbers is `math_pow` from kava/lib/math.kava" what listed))
-
 let own_calls (facts : Bindings_facts.t) =
   List.filter_map
     (fun (site : builtin_call) -> match site.callee with Global_named (("index_of_from" | "print_line") as name) -> Some (name, site.callee_position) | _ -> None)
@@ -75,8 +54,7 @@ let builtins_kept (facts : Bindings_facts.t) kinds =
     | Reflect_object -> "builtins: `Reflect` reaches every object's properties by a call, past the rules that hold each one: read and write each property by name"
     | Function_maker -> "builtins: `Function` makes functions from text, past every rule: write the function out"
     | Console_object -> "output: `console` is JavaScript's output, not kava's: print a line with `print_line(s)`, its text a template, `print_line(`n ${n}`)`"
-    | Json_global -> "builtins: `JSON` isn't in kava: serialization waits for a program that needs it, and a value's text is a template, `${x}`"
-    | Object_global -> "builtins: `Object` isn't in kava: a record's fields are known by its type, so write each one, `o.key = value`, and a dictionary is a `Map`"
+    | Javascript_global name -> Printf.sprintf "builtins: `%s` isn't in kava: its builtins are listed in LANGUAGE.md, section 2.19" name
   in
   let reached = Long_lists.map (fun (found : reflective_use) -> (found.position, reached_why found.reached)) facts.reflective_uses in
   let writes =

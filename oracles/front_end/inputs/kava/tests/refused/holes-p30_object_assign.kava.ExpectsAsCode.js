@@ -1,4 +1,4 @@
-// refused: builtins: `Object` isn't in kava: a record's fields are known by its type, so write each one, `o.key = value`, and a dictionary is a `Map` (line 4, column 3)
+// refused: builtins: `Object` isn't in kava: its builtins are listed in LANGUAGE.md, section 2.19 (line 4, column 3)
 function g()      {
   const xs        = [];
   Object.assign(xs, { 3: 1 });

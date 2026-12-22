@@ -206,7 +206,16 @@ let children (e : expression) : expression list =
   | Instance_of (a, b, _, _) -> [ a; b ]
   | Written _ -> .
 
+let js_exceptions =
+  let table = Hashtbl.create 16 in
+  List.iter (fun key -> Hashtbl.replace table (math_name key) ("Math." ^ key)) math_keys;
+  Hashtbl.replace table "is_nan" "isNaN";
+  table
+
 let js_spelling (name : string) : string =
-  match String.split_on_char '_' name with
-  | [] -> name
-  | first :: rest -> String.concat "" (first :: Long_lists.map String.capitalize_ascii rest)
+  match Hashtbl.find_opt js_exceptions name with
+  | Some js -> js
+  | None -> (
+    match String.split_on_char '_' name with
+    | [] -> name
+    | first :: rest -> String.concat "" (first :: Long_lists.map String.capitalize_ascii rest))

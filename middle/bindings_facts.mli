@@ -27,11 +27,7 @@ type default_owner = Parameter_default of { function_name : function_name; param
 
 type defaulted = { position : position; owner : default_owner }
 
-type math_reading = Read of string | Other
-
-type math_use = { position : position; reading : math_reading }
-
-type reflective = Prototype_key | Global_object | Reflect_object | Function_maker | Object_global | Json_global | Console_object
+type reflective = Prototype_key | Global_object | Reflect_object | Function_maker | Javascript_global of string | Console_object
 
 type reflective_use = { position : position; reached : reflective }
 
@@ -60,7 +56,6 @@ val names_copied : (int, Binding.t) Hashtbl.t -> names
 type t = {
   variables : variables;
   defaults : defaulted list;
-  math_uses : math_use list;
   builtin_calls : builtin_call list;
   member_writes : member_write list;
   called_only : (string * position) list;

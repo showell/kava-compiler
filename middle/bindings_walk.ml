@@ -9,7 +9,6 @@ type state = {
   names : (int, Binding.t) Hashtbl.t;
   mutable declared_functions : function_declared list;
   mutable defaults : defaulted list;
-  mutable math_uses : math_use list;
   mutable builtin_calls : builtin_call list;
   mutable member_writes : member_write list;
   mutable called_only : (string * position) list;
@@ -84,7 +83,7 @@ let facts (resolved : Resolve.resolved_program) =
   let start : position = { line = 1; column = 1; offset = 0; origin = Written } in
   let st =
     { origins = Array.make count None; writes = Array.make count []; scopes = Array.make count None; names = Hashtbl.create 64; declared_functions = [];
-      defaults = []; math_uses = []; builtin_calls = []; member_writes = []; called_only = []; written_methods = Names.empty; reflective_uses = [];
+      defaults = []; builtin_calls = []; member_writes = []; called_only = []; written_methods = Names.empty; reflective_uses = [];
       pattern_position = start }
   in
   let tasks = Stack.create () in
@@ -95,10 +94,8 @@ let facts (resolved : Resolve.resolved_program) =
   let reflective position reached = st.reflective_uses <- { position; reached } :: st.reflective_uses in
   let globals_met name (slot : Ast.slot) position =
     match (name, slot) with
-    | "Math", Global _ -> st.math_uses <- { position; reading = Other } :: st.math_uses
     | "console", Global _ -> reflective position Console_object
-    | "Object", Global _ -> reflective position Object_global
-    | "JSON", (Global _ | Undeclared) -> reflective position Json_global
+    | ("Math" | "Object" | "JSON"), (Global _ | Undeclared) -> reflective position (Javascript_global name)
     | ("index_of_from" | "print_line"), (Global _ | Undeclared) -> st.called_only <- (name, position) :: st.called_only
     | _ -> ()
   in
@@ -241,7 +238,6 @@ let facts (resolved : Resolve.resolved_program) =
     | Unary { operand; _ } -> next [ Expression operand ]
     | Binary { left; right; _ } | Logical (_, left, right) | Instance_of (left, right, _, _) -> next [ Expression left; Expression right ]
     | Conditional (test, yes, no) -> next [ Expression test; Expression yes; Expression no ]
-    | Member { receiver = Name ("Math", Global _, position); key; _ } -> st.math_uses <- { position; reading = Read key } :: st.math_uses
     | Member { receiver; key; position; _ } | Optional_member { receiver; key; position; _ } -> member_key key position; next [ Expression receiver ]
     | Index { receiver; key; position; _ } | Optional_index { receiver; key; position; _ } ->
       (match constant_key key with Some named -> member_key named position | None -> ());
@@ -341,7 +337,7 @@ let facts (resolved : Resolve.resolved_program) =
   while not (Stack.is_empty tasks) do
     match Stack.pop tasks with Expression e -> expression e | Statement s -> statement s | Action act -> act ()
   done;
-  { variables = variables_copied st.origins (Array.map List.rev st.writes) st.scopes; defaults = List.rev st.defaults; math_uses = List.rev st.math_uses;
+  { variables = variables_copied st.origins (Array.map List.rev st.writes) st.scopes; defaults = List.rev st.defaults;
     builtin_calls = List.rev st.builtin_calls; member_writes = List.rev st.member_writes; called_only = List.rev st.called_only;
     written_methods = st.written_methods; reflective_uses = List.rev st.reflective_uses; names = names_copied st.names;
     declared_functions = List.rev st.declared_functions }

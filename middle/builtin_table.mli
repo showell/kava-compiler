@@ -88,7 +88,6 @@ val answer : builtin -> Kava_types.shape option
 val method_names : string list
 val is_method_name : string -> bool
 val global_names : string list
-val js_name : string -> string
 val is_canvas_host : builtin -> bool
 
 val canvas_host_names : string list

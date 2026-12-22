@@ -1,7 +1,5 @@
 val defaults_held : Bindings_facts.t -> (unit, Refusal.t) result
 
-val math_held : Bindings_facts.t -> (unit, Refusal.t) result
-
 val own_calls : Bindings_facts.t -> (string * Lexer.source_position) list
 
 val calls_held : Bindings_facts.t -> (string * Lexer.source_position) list -> (unit, Refusal.t) result

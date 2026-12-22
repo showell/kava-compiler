@@ -1,2 +1,2 @@
 kava-proved 1
-refused	math	3	16	math: `Math.pow` is not in kava: its digits differ between engines; use `math_pow` from kava/lib/math.kava, which gives the same digits on every target (`**` is the integer power): kava has no modules yet, so put the library's text in front of the program's, as the canvas scenes' `.program` files do
+refused	builtins	3	16	builtins: `Math` isn't in kava: its builtins are listed in LANGUAGE.md, section 2.19

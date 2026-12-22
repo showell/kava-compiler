@@ -8,9 +8,9 @@ let span start stop : Edits.span = { start; stop }
 let applied text edits = match Edits.text_with text edits with Ok made -> made | Error (`Overlapping at) -> Printf.sprintf "<overlapping at %d>" at
 
 let () =
-  let words = Refusal.[ Tokens; Reader; Claims; Ghosts; Parse; Expects; Defaults; Math; Calls_only; Builtins; Ownership ] in
-  same "the eleven found steps' words, in order" (String.concat " " (List.map Refusal.step_word words))
-    "tokens reader claims ghosts tree expects defaults math calls-only builtins found";
+  let words = Refusal.[ Tokens; Reader; Claims; Ghosts; Parse; Expects; Defaults; Calls_only; Builtins; Ownership ] in
+  same "the ten found steps' words, in order" (String.concat " " (List.map Refusal.step_word words))
+    "tokens reader claims ghosts tree expects defaults calls-only builtins found";
   let later = Refusal.[ Handovers; Block_functions; Early_calls; Cost; Enforced_only; Typing; Contracts; Arity ] in
   same "the read steps' words, in order, as `kava-proved 1` prints them" (String.concat " " (List.map Refusal.step_word later))
     "handovers block-functions early-calls cost enforced-only typing contracts arity"
@@ -1081,22 +1081,10 @@ let () =
   same "a pattern's default that is no literal is refused" (found_of_outcome "function f() {\n  return 1;\n}\nconst [a = f()] = [1];\nprint_line(`${a}`);\n")
     "defaults 4:8 defaults: this default value is no literal, and a pattern's default is a literal (a number, a string, a boolean, `null` or `undefined`) or nothing: read the item, then test it: `const v = a === undefined ? d : a`";
   same "near miss: a literal default, a negative number" (found_of_outcome "const [a = -1] = [1];\nprint_line(`${a}`);\n") "found";
-  let members = "`math_floor`, `math_ceil`, `math_round`, `math_trunc`, `math_abs`, `math_sign`, `math_sqrt`, `math_min`, `math_max`, `math_fround`, `math_imul`, `math_pi`, `math_e`" in
-  let math what = Printf.sprintf "math: %s, whose math builtins are %s: `**` is the integer power, and a power of numbers is `math_pow` from kava/lib/math.kava" what members in
-  let library name library_name note =
-    Printf.sprintf
-      "math: `Math.%s` is not in kava: its digits differ between engines; use `%s` from kava/lib/math.kava, which gives the same digits on every target%s: kava has no modules yet, so put the library's text in front of the program's, as the canvas scenes' `.program` files do"
-      name library_name note
-  in
-  same "`Math.pow` is refused, naming the library's" (found_of_outcome "print_line(`${Math.pow(2, 3)}`);\n") ("math 1:15 " ^ library "pow" "math_pow" " (`**` is the integer power)");
-  same "`Math.sin` is refused, naming the library's" (found_of_outcome "print_line(`${Math.sin(1)}`);\n") ("math 1:15 " ^ library "sin" "math_sin" "");
-  same "`Math.atan2` is refused, naming the library's" (found_of_outcome "print_line(`${Math.atan2(1, 2)}`);\n") ("math 1:15 " ^ library "atan2" "math_atan2" "");
-  same "near miss: `Math.hypot`, which the library lacks, is refused as no member" (found_of_outcome "print_line(`${Math.hypot(3, 4)}`);\n")
-    ("math 1:15 " ^ math "`Math.hypot` isn't in kava");
-  same "near miss: `Math.asin`, which the library lacks, is refused as no member" (found_of_outcome "print_line(`${Math.asin(1)}`);\n")
-    ("math 1:15 " ^ math "`Math.asin` isn't in kava");
+  let math = "builtins: `Math` isn't in kava: its builtins are listed in LANGUAGE.md, section 2.19" in
+  same "`Math.pow` is refused as a use of `Math`" (found_of_outcome "print_line(`${Math.pow(2, 3)}`);\n") ("builtins 1:15 " ^ math);
   same "near miss: `math_floor`" (found_of_outcome "print_line(`${math_floor(2.5)}`);\n") "found";
-  same "`Math` read as a value is refused" (found_of_outcome "const m = Math;\nprint_line(`${m.floor(1)}`);\n") ("math 1:11 " ^ math "`Math` isn't in kava");
+  same "`Math` read as a value is refused" (found_of_outcome "const m = Math;\nprint_line(`${m.floor(1)}`);\n") ("builtins 1:11 " ^ math);
   same "near miss: a program's own `Math` is no global's" (found_of_outcome "const Math = { pow: 1 };\nprint_line(`${Math.pow}`);\n") "found";
   same "`index_of_from` used as a value is refused" (found_of_outcome "const f = index_of_from;\nprint_line(`${f}`);\n")
     "calls-only 1:11 search: `index_of_from` is kava's own search from a position, written only as a call, `index_of_from(s, t, start)`: call it where the search is made";
@@ -1316,7 +1304,7 @@ let () =
       ("`__proto__` through a computed key", "const k = \"__proto__\";\nconst o = {};\nprint_line(`${o[k]}`);\n") ];
   let proto = "builtins: `__proto__` reaches an object's prototype, where the builtins live, and kava's builtins are fixed: name the property something else" in
   let global = "builtins: `globalThis` reaches every builtin by another name, past the rules that hold each one: call a builtin by its own name" in
-  let obj = "builtins: `Object` isn't in kava: a record's fields are known by its type, so write each one, `o.key = value`, and a dictionary is a `Map`" in
+  let obj = "builtins: `Object` isn't in kava: its builtins are listed in LANGUAGE.md, section 2.19" in
   List.iter
     (fun (said, text, expected) -> same said (found_of_outcome text) expected)
     [ ("a write through `__proto__`", "[].__proto__.push = 1;\n", "builtins 1:3 " ^ proto);
@@ -1349,7 +1337,7 @@ let () =
       ("near miss: `assign` destructured from an object of the program's", "const { assign } = { assign: 1 };\nprint_line(`${assign}`);\n", "found") ];
   let reflect = "builtins: `Reflect` reaches every object's properties by a call, past the rules that hold each one: read and write each property by name" in
   let maker = "builtins: `Function` makes functions from text, past every rule: write the function out" in
-  let json = "builtins: `JSON` isn't in kava: serialization waits for a program that needs it, and a value's text is a template, `${x}`" in
+  let json = "builtins: `JSON` isn't in kava: its builtins are listed in LANGUAGE.md, section 2.19" in
   let console_said = "output: `console` is JavaScript's output, not kava's: print a line with `print_line(s)`, its text a template, `print_line(`n ${n}`)`" in
   List.iter
     (fun (said, text, expected) -> same said (found_of_outcome text) expected)
@@ -1384,8 +1372,8 @@ let () =
       ("`Object.keys` written by a template key", "Object[`keys`] = 1;\n", "builtins 1:1 " ^ obj);
       ("a member of `Object` written by a computed key", "const k = \"keys\";\nObject[k] = 1;\n", "builtins 2:1 " ^ obj);
       ("`Object.keys` as a destructuring target", "[Object.keys] = [1];\n", "builtins 1:2 " ^ obj);
-      ("`Math.floor` written, refused as a use of `Math` first", "Math.floor = 1;\n", "math 1:1 math: `Math` isn't in kava, whose math builtins are `math_floor`, `math_ceil`, `math_round`, `math_trunc`, `math_abs`, `math_sign`, `math_sqrt`, `math_min`, `math_max`, `math_fround`, `math_imul`, `math_pi`, `math_e`: `**` is the integer power, and a power of numbers is `math_pow` from kava/lib/math.kava");
-      ("`Math.floor` called names `math_floor`", "print_line(`${Math.floor(1.5)}`);\n", "math 1:15 builtins: kava spells `Math.floor` as `math_floor`: its builtins are snake_case, and a name of your own is spelled apart from them (section 2.19)");
+      ("`Math.floor` written, refused as a use of `Math` first", "Math.floor = 1;\n", "builtins 1:1 builtins: `Math` isn't in kava: its builtins are listed in LANGUAGE.md, section 2.19");
+      ("`Math.floor` called is a use of `Math`", "print_line(`${Math.floor(1.5)}`);\n", "builtins 1:15 builtins: `Math` isn't in kava: its builtins are listed in LANGUAGE.md, section 2.19");
       ("near miss: a local `Math` object's member written", "function f() {\n  const Math = { floor: 1 };\n  Math.floor = 2;\n  return Math.floor;\n}\nprint_line(`${f()}`);\n", "found");
       ("near miss: a local `console` object's member written", "const console = { log: 1 };\nconsole.log = 2;\n", "found");
       ("near miss: an ordinary object's property written", "const o = { floor: 1 };\no.floor = 2;\no[\"keys\"] = 3;\nprint_line(`${o}`);\n", "found") ];

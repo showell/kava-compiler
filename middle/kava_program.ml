@@ -19,7 +19,6 @@ let owned ~file text =
   let kinds = Receiver_kinds.table bindings in
   let own_calls = Rules_on_bindings.own_calls bindings in
   let* () = Rules_on_bindings.defaults_held bindings in
-  let* () = Rules_on_bindings.math_held bindings in
   let* () = Rules_on_bindings.calls_held bindings own_calls in
   let* () = Rules_on_bindings.builtins_kept bindings kinds in
   let* () = Builtin_spellings.spellings_held reader in
