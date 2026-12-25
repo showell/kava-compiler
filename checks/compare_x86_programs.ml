@@ -1,9 +1,9 @@
 let census_differences ~file text (x86 : X86_lowering.Program_executable.executable) : bool * string list =
   let differences = ref [] in
   let differ s = differences := s :: !differences in
-  let key = Lowering_facts.Trap_census.key in
+  let key = Lowering_facts.Trap_outcomes.key in
   let named (trap : Middle.Trap.t) = Printf.sprintf "the trap at line %d, column %d" trap.position.line trap.position.column in
-  let outcome_text (o : Lowering_facts.Trap_census.outcome option) =
+  let outcome_text (o : Lowering_facts.Trap_outcomes.outcome option) =
     match o with Some Checked -> "Checked" | Some Kept -> "Kept" | Some Elided -> "Elided" | None -> "no outcome"
   in
   let compared =
@@ -27,7 +27,7 @@ let census_differences ~file text (x86 : X86_lowering.Program_executable.executa
   let branches = Hashtbl.create 64 in
   List.iter (fun trap -> Hashtbl.replace branches (key trap) (1 + Option.value ~default:0 (Hashtbl.find_opt branches (key trap)))) x86.stub_branches;
   List.iter
-    (fun ((trap : Middle.Trap.t), (o : Lowering_facts.Trap_census.outcome option)) ->
+    (fun ((trap : Middle.Trap.t), (o : Lowering_facts.Trap_outcomes.outcome option)) ->
       let n = Option.value ~default:0 (Hashtbl.find_opt branches (key trap)) in
       let is_unplaced : bool = List.exists (fun t -> key t = key trap) x86.unplaced_traps in
       match o with

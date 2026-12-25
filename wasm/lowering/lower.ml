@@ -23,7 +23,7 @@ type shared = {
   maps_called : bool array;
   mutable arguments_called : bool;
   mutable number_text_at : int option;
-  census : Trap_census.census;
+  traps : Lower_traps.traps;
   frees : frees option;
   frees_called : bool array;
   released_sites : (string, int * Escapes.form) Hashtbl.t;
@@ -59,7 +59,7 @@ let shared_of_facts facts ~census ~frees ~inlining ~unrolled ~values ~wrapped ~t
   let start_index = Module_imports.start_index ~exported:(Program_facts.is_exported facts) in
   {
     facts;
-    census;
+    traps = { census; outcomes = Trap_outcomes.of_traps census.order };
     start_index;
     runtime_first = start_index + 1 + List.length facts.Program_facts.function_order + (2 * List.length facts.comparator_order);
     globals = B.create 16;
@@ -258,11 +258,11 @@ let emitter ctx : Lower_traps.emitter =
         index);
   }
 
-let trap_found ctx position ~is_wanted = Trap_census.found ctx.shared.census position ~is_wanted
+let trap_found ctx position ~is_wanted = Trap_census.found ctx.shared.traps.census position ~is_wanted
 
 let kept_recorded ctx position =
   match trap_found ctx position ~is_wanted:(function Trap.Kept _ -> true | _ -> false) with
-  | Some trap -> Trap_census.kept ctx.shared.census trap
+  | Some trap -> Trap_outcomes.kept ctx.shared.traps.outcomes trap
   | None -> ()
 
 let read_constant ctx binding = Constant_bindings.constant ctx.shared.facts.constant_bindings ctx.constants binding
@@ -390,9 +390,9 @@ let binary_applied ~(divisor : expression option) ctx (kind : Value_kind.t) oper
   else
   let constant_divisor : bool = match divisor with Some e -> is_carried_constant ctx e | None -> false in
   match (match kind with Integer -> trap_found ctx position ~is_wanted | _ -> None) with
-  | Some trap when not (Trap_census.is_written ctx.shared.census trap (Some operator)) ->
-      Lower_traps.elided ~constant_divisor (emitter ctx) ctx.shared.census trap operator
-  | Some trap -> Lower_traps.binary_checked ~constant_divisor (emitter ctx) ctx.shared.census trap operator
+  | Some trap when not (Trap_census.is_written ctx.shared.traps.census trap (Some operator)) ->
+      Lower_traps.elided ~constant_divisor (emitter ctx) ctx.shared.traps trap operator
+  | Some trap -> Lower_traps.binary_checked ~constant_divisor (emitter ctx) ctx.shared.traps trap operator
   | None ->
   match arithmetic kind operator with
   | Some op -> numeric ctx op
@@ -1088,12 +1088,12 @@ and plain_lowered ctx (e : expression) : Value_kind.t option =
       | Integer -> (
           let is_wanted (operation : Trap.operation) : bool = match operation with Trap.Integer_trap (Negated, _) -> true | _ -> false in
           match trap_found ctx position ~is_wanted with
-          | Some trap when Trap_census.is_written ctx.shared.census trap None ->
+          | Some trap when Trap_census.is_written ctx.shared.traps.census trap None ->
               known ctx ~kind operand;
-              Lower_traps.negated_checked (emitter ctx) ctx.shared.census trap;
+              Lower_traps.negated_checked (emitter ctx) ctx.shared.traps trap;
               Some Value_kind.Integer
           | Some trap ->
-              Trap_census.recorded ctx.shared.census trap Trap_census.Elided;
+              Trap_outcomes.recorded ctx.shared.traps.outcomes trap Trap_outcomes.Elided;
               add ctx (Wasm_instr.I64_const 0L); known ctx ~kind operand; numeric ctx Numeric_op.I64_sub; Some Value_kind.Integer
           | None -> add ctx (Wasm_instr.I64_const 0L); known ctx ~kind operand; numeric ctx Numeric_op.I64_sub; Some Value_kind.Integer)
       | _ -> known ctx ~kind:Value_kind.Number operand; numeric ctx Numeric_op.F64_neg; Some Value_kind.Number)
@@ -1298,7 +1298,7 @@ and plain_lowered ctx (e : expression) : Value_kind.t option =
       in
       let u = new_local ctx Value_kind.Number in
       local_set ctx u;
-      Lower_traps.unit_checked (emitter ctx) ctx.shared.census trap ~unit:u;
+      Lower_traps.unit_checked (emitter ctx) ctx.shared.traps trap ~unit:u;
       numeric ctx Numeric_op.I64_trunc_f64_s;
       Some Value_kind.Integer
   | Call { callee = Member { receiver; key = ("index_of" | "includes") as key; _ }; arguments = [ Single sought ]; _ } ->
@@ -1323,7 +1323,7 @@ and plain_lowered ctx (e : expression) : Value_kind.t option =
       in
       let is_wanted (operation : Trap.operation) : bool = match operation with Trap.Integer_trap (Remainder, _) -> true | _ -> false in
       (match trap_found ctx position ~is_wanted with
-       | Some trap -> Lower_traps.wrapped_remainder (emitter ctx) ctx.shared.census trap ~divisor:(fun () -> known ctx ~kind:Value_kind.Integer right) ~counter:c.remainder
+       | Some trap -> Lower_traps.wrapped_remainder (emitter ctx) ctx.shared.traps trap ~divisor:(fun () -> known ctx ~kind:Value_kind.Integer right) ~counter:c.remainder
        | None -> invalid_arg "Lower: a kept remainder with no trap");
       Some Value_kind.Integer
   | Binary { operator; left; right; position; _ } ->
@@ -1343,7 +1343,7 @@ and plain_lowered ctx (e : expression) : Value_kind.t option =
          | Nullish -> invalid_arg "Lower: `??`");
         Code.end_ ctx.code label
       in
-      (match If_conversion.planned facts ctx.shared.census ~budget:Converted_spans.budget ~constant_kind:(constant_kind ctx) ~is_proved_read:(is_proved_read ctx) ~kind:Value_kind.Boolean e with
+      (match If_conversion.planned facts ctx.shared.traps.census ~budget:Converted_spans.budget ~constant_kind:(constant_kind ctx) ~is_proved_read:(is_proved_read ctx) ~kind:Value_kind.Boolean e with
        | Guarded_read -> guarded_read ctx right
        | Combined -> (
            let start = Code.length ctx.code in
@@ -1370,7 +1370,7 @@ and plain_lowered ctx (e : expression) : Value_kind.t option =
       let lowered_arm arm () = known ctx ~kind arm in
       (match
          if String_counts.is_owned_conditional (counts ctx) e then If_conversion.Branch
-         else If_conversion.planned facts ctx.shared.census ~budget:Converted_spans.budget ~constant_kind:(constant_kind ctx) ~is_proved_read:(is_proved_read ctx) ~kind e
+         else If_conversion.planned facts ctx.shared.traps.census ~budget:Converted_spans.budget ~constant_kind:(constant_kind ctx) ~is_proved_read:(is_proved_read ctx) ~kind e
        with
        | Branch | Combined | Guarded_read -> branched ~yes:(lowered_arm yes) ~no:(lowered_arm no)
        | Integer_of_test { negated } -> (
@@ -1433,7 +1433,7 @@ and plain_lowered ctx (e : expression) : Value_kind.t option =
                local_get ctx x; add ctx (Wasm_instr.I64_const 0L); numeric ctx Numeric_op.I64_ge_s;
                add ctx Wasm_instr.Select;
                (match trap_found ctx position ~is_wanted:(function Trap.Integer_trap (Absolute, _) -> true | _ -> false) with
-                | Some trap -> Lower_traps.absolute_checked (emitter ctx) ctx.shared.census trap
+                | Some trap -> Lower_traps.absolute_checked (emitter ctx) ctx.shared.traps trap
                 | None -> ())
            | "imul", [ a; b ] ->
                known ctx ~kind:Value_kind.Integer a; numeric ctx Numeric_op.I32_wrap_i64;
@@ -1462,7 +1462,7 @@ and plain_lowered ctx (e : expression) : Value_kind.t option =
       match trap_found ctx at ~is_wanted:is_converted with
       | Some trap ->
           known ctx ~kind:Value_kind.Number a;
-          Lower_traps.converted_checked (emitter ctx) ctx.shared.census trap;
+          Lower_traps.converted_checked (emitter ctx) ctx.shared.traps trap;
           Some Value_kind.Integer
       | None ->
           kept_recorded ctx at;
@@ -1470,7 +1470,7 @@ and plain_lowered ctx (e : expression) : Value_kind.t option =
           Some Value_kind.Integer)
   | Call { callee = Name ("to_i32_wrapped", (Global _ | Undeclared), at); arguments = [ Single a ]; _ } ->
       (match trap_found ctx at ~is_wanted:(function Trap.Integer_trap (Wrapped, _) -> true | _ -> false) with
-       | Some trap -> Lower_traps.wrapped ctx.shared.census trap
+       | Some trap -> Lower_traps.wrapped ctx.shared.traps trap
        | None -> failwith "kava bug: a to_i32_wrapped with no trap proved");
       (match Node_kinds.natural facts a with
        | Some Value_kind.Integer -> known ctx ~kind:Value_kind.Integer a
@@ -1499,7 +1499,7 @@ and plain_lowered ctx (e : expression) : Value_kind.t option =
         | _ -> false
       in
       match trap_found ctx at ~is_wanted with
-      | Some trap -> Lower_traps.divided_recorded (emitter ctx) ctx.shared.census trap ~constant_divisor:(is_carried_constant ctx b); Some Value_kind.Integer
+      | Some trap -> Lower_traps.divided_recorded (emitter ctx) ctx.shared.traps trap ~constant_divisor:(is_carried_constant ctx b); Some Value_kind.Integer
       | None -> failwith "kava bug: a division with no trap proved")
   | Call { callee = Name (_, slot, _); arguments; _ } -> (
       let binding = slot_binding slot in
@@ -1539,7 +1539,7 @@ and text_query ctx (m : Builtin_table.text_method) ~receiver ~(arguments : eleme
     unit_at n;
     let u = new_local ctx Value_kind.Number in
     local_set ctx u;
-    Lower_traps.unit_checked (emitter ctx) ctx.shared.census (trap ()) ~unit:u
+    Lower_traps.unit_checked (emitter ctx) ctx.shared.traps (trap ()) ~unit:u
   in
   let f64 x = add ctx (Wasm_instr.F64_const x) in
   let index_held = number_held in
@@ -1796,7 +1796,7 @@ and maps_writer ctx : Lower_maps.writer =
     missing =
       (fun position ~found ->
         match trap_found ctx position ~is_wanted:(fun op -> op = Trap.Item_trap Trap.Missing) with
-        | Some trap -> Lower_traps.missing_checked (emitter ctx) ctx.shared.census trap ~found
+        | Some trap -> Lower_traps.missing_checked (emitter ctx) ctx.shared.traps trap ~found
         | None -> failwith "kava bug: a Map's get with no trap proved");
   }
 
@@ -1820,7 +1820,7 @@ and guarded_read ctx right =
         | None -> failwith "kava bug: an item's read with no trap proved"
       in
       let guarded =
-        Lower_traps.item_read_guarded (emitter ctx) ctx.shared.census trap ~guard:g ~array:a ~index:i
+        Lower_traps.item_read_guarded (emitter ctx) ctx.shared.traps trap ~guard:g ~array:a ~index:i
           ~address:(fun () -> item_address ctx ~array:a ~index:(Index_i64 i) layout)
           ~load:(Item_layout.load layout ~offset:0)
       in
@@ -2160,7 +2160,7 @@ and inline_stored ctx ~store ~receiver ~key ~stored ~position =
 and item_trap_checked ctx position operation ~array ~index =
   let is_wanted (op : Trap.operation) : bool = op = Trap.Item_trap operation in
   match trap_found ctx position ~is_wanted with
-  | Some trap -> Lower_traps.item_checked (emitter ctx) ctx.shared.census trap ~array ~index
+  | Some trap -> Lower_traps.item_checked (emitter ctx) ctx.shared.traps trap ~array ~index
   | None -> failwith "kava bug: an item's read or store with no trap proved"
 
 and tested ctx e =
@@ -2252,7 +2252,7 @@ and inlined_call ctx (plan : Inlining.plan) arguments ~(into : slots option) =
   ctx.loops <- [];
   walk_event ctx Walk_holds.Copy_entered;
   ctx.inline_context <- plan.context;
-  Trap_census.copy_entered ctx.shared.census;
+  Trap_outcomes.copy_entered ctx.shared.traps.outcomes;
   (match plan.copy.exit with
    | Falls_through ->
        ctx.return_to <- Copy_end { exit = None; kind = result; slots = into };
@@ -2268,7 +2268,7 @@ and inlined_call ctx (plan : Inlining.plan) arguments ~(into : slots option) =
        List.iter (!copy_statement ctx) d.statements;
        if result <> None then add ctx Wasm_instr.Unreachable;
        Code.end_ ctx.code exit);
-  Trap_census.copy_left ctx.shared.census;
+  Trap_outcomes.copy_left ctx.shared.traps.outcomes;
   scope_left ctx;
   ctx.copy_depth <- copy_depth;
   ctx.temporaries <- temporaries;
@@ -2656,10 +2656,10 @@ and plain_statement ctx (s : statement) =
       ctx.unrolled_copies <- ctx.unrolled_copies + 1;
       List.iteri
         (fun k item ->
-          if k > 0 then Trap_census.copy_entered ctx.shared.census;
+          if k > 0 then Trap_outcomes.copy_entered ctx.shared.traps.outcomes;
           Constant_bindings.carry ctx.constants plan.name { literal = item; kind = Value_kind.Integer };
           statement ctx body;
-          if k > 0 then Trap_census.copy_left ctx.shared.census)
+          if k > 0 then Trap_outcomes.copy_left ctx.shared.traps.outcomes)
         plan.items;
       ctx.unrolled_copies <- ctx.unrolled_copies - 1;
       (match had with Some c -> Constant_bindings.carry ctx.constants plan.name c | None -> Constant_bindings.dropped ctx.constants plan.name)
@@ -2859,9 +2859,9 @@ and loop ctx s ~labels ~test_first ~body ~update ~test_after =
               failwith (Printf.sprintf "kava bug: the proved access at byte %d is one node with two arrays" offset)
           | Some _ | None -> Loop_spans.Access_table.replace ctx.proved_items access local)
         plan.accesses;
-      Trap_census.copy_entered ctx.shared.census;
+      Trap_outcomes.copy_entered ctx.shared.traps.outcomes;
       loop_placed ctx s ~labels ~test_first ~body ~update ~test_after;
-      Trap_census.copy_left ctx.shared.census;
+      Trap_outcomes.copy_left ctx.shared.traps.outcomes;
       Loop_spans.Access_table.reset ctx.proved_items;
       Code.else_ ctx.code label;
       loop_placed ctx s ~labels ~test_first ~body ~update ~test_after;

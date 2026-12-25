@@ -104,7 +104,7 @@ let prepared spec =
     | [ "planner"; shape ] ->
       let tree =
         match Lowering_facts.Band.of_read ~file:"pin.kava" (read_of (shape_of shape n)) with
-        | Ok band -> band.tree
+        | Ok tree -> tree
         | Error refusal -> failwith ("growth_counted: the band refused: " ^ refusal.what)
       in
       (nothing, fun () -> ignore (X86_lowering.Inline_decisions.decided ~limits:X86_lowering.Inline_decisions.limits tree : X86_lowering.Inline_decisions.t))

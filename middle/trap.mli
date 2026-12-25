@@ -31,3 +31,4 @@ type t = { position : position; operation : operation; anchor : anchor }
 
 val compound_assignment : Ast.binary_operator -> compound_operator option
 
+val integer_type : t -> Kava_integers.integer_type

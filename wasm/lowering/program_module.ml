@@ -8,7 +8,7 @@ let zero_of_kind (kind : Value_kind.t) =
   | Integer | Text | Array _ | Object _ | Map _ | Set _ -> Initial_i64 0L
   | Boolean -> Initial_i32 (Wasm_i32.of_int32 0l)
 
-let module_of_read ~file ~exports ~keep ~free_body (read : Kava_program.read) : (Wasm_module.t * Trap_census.counts, Lower_refusals.refusal) result =
+let module_of_read ~file ~exports ~keep ~free_body (read : Kava_program.read) : (Wasm_module.t * Trap_outcomes.counts, Lower_refusals.refusal) result =
   let read = Comparators.lifted read in
   let facts = Program_facts.of_read ~exports ~keep read in
   let exported = Program_facts.is_exported facts in
@@ -96,7 +96,7 @@ let module_of_read ~file ~exports ~keep ~free_body (read : Kava_program.read) : 
         + (if maps_present then Maps_runtime.count else 0)
       in
       let boundary = Lower_exports.boundary shared ~file facts ~start_index:shared.start_index ~functions ~first_wrapper in
-      let counts = Trap_census.counted census in
+      let counts = Trap_outcomes.counted shared.traps.outcomes in
       let first = shared.runtime_first in
       let plan_table =
         if not shared.owned_release then 0
@@ -289,7 +289,7 @@ let module_of_read ~file ~exports ~keep ~free_body (read : Kava_program.read) : 
 type compiled_module = {
   wasm : Wasm_module.t;
   bytes : string;
-  census : Trap_census.counts;
+  census : Trap_outcomes.counts;
   expect_traps : int;
   read : Kava_program.read;
 }

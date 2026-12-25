@@ -3,7 +3,7 @@ let dumped (program : string) : string =
   | Error (refusal : Middle.Refusal.t) -> "kava refused it: " ^ refusal.why ^ "\n"
   | Ok read -> (
       match Lowering_facts.Band.of_read ~file:(Filename.basename program) read with
-      | Ok band -> Tree_dump.program_text band.tree
+      | Ok tree -> Tree_dump.program_text tree
       | Error (r : Lowering_facts.Facts_refusal.refusal) -> "the tree refused it: " ^ r.what ^ "\n")
 
 let () =

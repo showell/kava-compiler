@@ -1,6 +1,4 @@
-type t = { tree : Counted_tree.program; census : Trap_census.census }
-
-type steps = { lifted : Kava_program.read; counts : String_counts.t; census : Trap_census.census; tree : Counted_tree.program }
+type steps = { lifted : Kava_program.read; counts : String_counts.t; tree : Counted_tree.program }
 
 let string_counts facts (read : Kava_program.read) : String_counts.t =
   let answers : Escapes.backend_answers =
@@ -19,6 +17,6 @@ let steps ~file (read : Kava_program.read) : (steps, Facts_refusal.refusal) resu
   | exception Facts_refusal.Refused r -> Error r
   | counts ->
       let checks = Proved_checks.of_program ~file ~calls:(Call_graph.of_program facts lifted.compilers_tree) facts lifted in
-      Result.map (fun tree -> { lifted; counts; census = checks.census; tree }) (Counted_tree.of_program lifted facts counts checks.census)
+      Result.map (fun tree -> { lifted; counts; tree }) (Counted_tree.of_program lifted facts counts checks.census)
 
-let of_read ~file read = Result.map (fun (s : steps) : t -> { tree = s.tree; census = s.census }) (steps ~file read)
+let of_read ~file read = Result.map (fun (s : steps) -> s.tree) (steps ~file read)

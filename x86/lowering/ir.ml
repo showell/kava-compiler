@@ -191,19 +191,19 @@ let stub_made ?value_after t trap message check =
   t.stubs <- stub :: t.stubs;
   stub
 
-let trap_branch t census trap ~message check =
-  Trap_census.recorded census trap Trap_census.Checked;
+let trap_branch t outcomes trap ~message check =
+  Trap_outcomes.recorded outcomes trap Trap_outcomes.Checked;
   let stub = stub_made t trap message check in
   add t (Trap_if (check, stub))
 
-let converted_branch t census trap ~before ~after value integer_type =
-  Trap_census.recorded census trap Trap_census.Checked;
+let converted_branch t outcomes trap ~before ~after value integer_type =
+  Trap_outcomes.recorded outcomes trap Trap_outcomes.Checked;
   let check = Converted_outside { value; integer_type } in
   let stub = stub_made ~value_after:after t trap before check in
   add t (Trap_if (check, stub))
 
-let converted_number t census trap ~before ~after value integer_type =
-  Trap_census.recorded census trap Trap_census.Checked;
+let converted_number t outcomes trap ~before ~after value integer_type =
+  Trap_outcomes.recorded outcomes trap Trap_outcomes.Checked;
   let truncated = fresh t in
   add t (Integer_of_double (truncated, value));
   let check = Converted_number_outside { value; truncated; integer_type } in
@@ -213,8 +213,8 @@ let converted_number t census trap ~before ~after value integer_type =
 
 let quotient ?into t ~floored a b = let d = destination t into in add t (Quotient { destination = d; dividend = a; divisor = b; floored }); d
 
-let checked_quotient ?into t census trap ~floored ~(zero : string option) ~(overflow : string option) a b =
-  Trap_census.recorded census trap Trap_census.Checked;
+let checked_quotient ?into t outcomes trap ~floored ~(zero : string option) ~(overflow : string option) a b =
+  Trap_outcomes.recorded outcomes trap Trap_outcomes.Checked;
   let branch check message = add t (Trap_if (check, stub_made t trap message check)) in
   Option.iter (branch (Zero b)) zero;
   let d = quotient ?into t ~floored a b in
@@ -225,9 +225,9 @@ let absolute t a = let d = fresh t in add t (Absolute (d, a)); d
 let wrapped_product t a b = let d = fresh t in add t (Wrapped_product (d, a, b)); d
 let low_word t a = let d = fresh t in add t (Low_word (d, a)); d
 
-let checked_product ?into t census trap ~message left right =
+let checked_product ?into t outcomes trap ~message left right =
   let product = destination t into in
-  trap_branch t census trap ~message (Product_outside { product; left; right });
+  trap_branch t outcomes trap ~message (Product_outside { product; left; right });
   product
 
 let reference_variable t : reference = fresh t

@@ -197,7 +197,7 @@ and block = { statements : statement list; holds : hold list }
 
 type function_body = { signature : func; parameters : local list; held_parameters : (local * hold) list; body : block; calls : call_site list }
 
-type program = { functions : function_body list; entry : block; entry_size : int; entry_calls : call_site list; globals : local list }
+type program = { functions : function_body list; entry : block; entry_size : int; entry_calls : call_site list; globals : local list; traps : Trap.t list }
 
 let refuse what position = Facts_refusal.refuse ?at:position what
 
@@ -1357,7 +1357,7 @@ let of_program (read : Kava_program.read) (facts : Program_facts.t) (counts : St
         (fun binding -> if Constant_bindings.top_constant facts.constant_bindings binding <> None then None else Program_facts.Binding_table.find_opt b.locals binding)
         (List.sort (fun x y -> compare (Binding.to_int x) (Binding.to_int y)) (Global_uses.named facts.global_uses))
     in
-    { functions; entry; entry_size = Inlining.source_size read.compilers_tree.statements; entry_calls; globals }
+    { functions; entry; entry_size = Inlining.source_size read.compilers_tree.statements; entry_calls; globals; traps = census.order }
   with
   | program -> Ok program
   | exception Facts_refusal.Refused r -> Error r

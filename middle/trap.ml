@@ -37,3 +37,8 @@ let compound_assignment : Ast.binary_operator -> compound_operator option = func
   | Divide | Power | Strict_equal | Strict_not_equal | Less | Less_or_equal | Greater | Greater_or_equal | Bit_and | Bit_or | Bit_exclusive_or | Shift_left
   | Shift_right | Shift_right_unsigned ->
     None
+
+let integer_type (trap : t) : Kava_integers.integer_type =
+  match trap.operation with
+  | Integer_trap (_, integer_type) -> integer_type
+  | _ -> failwith "lowering bug: an integer check on a trap of no integer type"

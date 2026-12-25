@@ -4,7 +4,7 @@ type check_write = { trap : Trap.t; branches : int; writes : int }
 
 type executable = {
   bytes : string;
-  census : Trap_census.counts;
+  census : Trap_outcomes.counts;
   stub_branches : Trap.t list;
   unplaced_traps : Trap.t list;
   check_writes : check_write list;
@@ -55,7 +55,7 @@ let function_code name (graph : Ir.graph) : Assembly.item list * Assembly.item l
   in
   (code, selected.texts, selected, stub_branches selected allocation.items)
 
-let executable ?heap_cap ?poison (program : Walk.program) ~(census : Trap_census.census) : executable =
+let executable ?heap_cap ?poison (program : Walk.program) ~(outcomes : Trap_outcomes.t) : executable =
   let open X86_instr in
   let selected = Select.selected ~part:Elf.entry program.entry in
   let allocation = Allocate.allocated selected in
@@ -114,7 +114,7 @@ let executable ?heap_cap ?poison (program : Walk.program) ~(census : Trap_census
   in
   {
     bytes = Elf.executable (Elf.assembled items);
-    census = Trap_census.counted census;
+    census = Trap_outcomes.counted outcomes;
     stub_branches = Long_lists.map (fun (s : Ir.stub) -> s.trap) (Long_lists.concat_map Fun.id (Long_lists.map (fun (_, _, _, b) -> b) parts));
     unplaced_traps = Long_lists.concat_map (fun (_, _, (s : Select.selected), _) -> Long_lists.map (fun (u : Ir.stub) -> u.trap) s.unplaced_stubs) parts;
     check_writes = Long_lists.concat_map (fun (_, _, s, b) -> check_writes s b) parts;
@@ -123,12 +123,13 @@ let executable ?heap_cap ?poison (program : Walk.program) ~(census : Trap_census
 let limited ?heap_cap ?poison ~limits ~file (read : Kava_program.read) : outcome =
   match Band.of_read ~file read with
   | Error { what; position } -> Lowering_refused { what; position; layer = Band }
-  | Ok { tree; census } -> (
+  | Ok tree -> (
+      let outcomes = Trap_outcomes.of_traps tree.traps in
       match Walk.callees tree with
       | exception Refusals.Refused refusal -> Lowering_refused refusal
       | functions -> (
-          match Walk.program ~census ~inlining:(Inline_decisions.decided ~limits tree) ~functions tree with
-          | program -> Compiled (executable ?heap_cap ?poison program ~census)
+          match Walk.program ~outcomes ~inlining:(Inline_decisions.decided ~limits tree) ~functions tree with
+          | program -> Compiled (executable ?heap_cap ?poison program ~outcomes)
           | exception Refusals.Refused refusal -> Lowering_refused refusal
           | exception Facts_refusal.Refused { what; position } -> Lowering_refused { what; position; layer = Band }))
 

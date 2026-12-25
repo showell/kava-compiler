@@ -166,7 +166,7 @@ let () =
       let census_lines = Buffer.create 4096 in
       let module_lines = Buffer.create 4096 in
       let counted_rows = Buffer.create 4096 in
-      let total = ref { Lowering_facts.Trap_census.traps = 0; checked = 0; kept = 0; elided = 0; trap_outcomes = [] } in
+      let total = ref { Lowering_facts.Trap_outcomes.traps = 0; checked = 0; kept = 0; elided = 0; trap_outcomes = [] } in
       let expected_traps = ref 0 in
       let middle_programs = Filename.concat (Filename.dirname oracles) "middle/programs" in
       let programs_prefix = Filename.concat oracles "programs/" in

@@ -90,7 +90,7 @@ let lowered_checks text ~twin =
       let census = Trap_census.census_of_traps ~messages:(Trap_texts.messages ~file:"pin.kava" read.typed.ruled.owned.reader.tokens) ~products ~ranges read.program_traps in
       let unrolled = Unrolled_loops.of_program ~arrays ~inlining ~frees:None statements in
       let shared = Lower.shared_of_facts facts ~census ~frees:None ~inlining ~unrolled ~values:Value_records.none ~wrapped:Wrapped_remainders.none ~trapped_appends:[] in
-      Trap_census.copy_entered census;
+      Trap_outcomes.copy_entered shared.traps.outcomes;
       let lowered = Lower.top_function shared ~order f in
       let trap_routine = shared.runtime_first + Lower.own_routine Wasm_backend.Runtime.trap_routine in
       let calls = Array.fold_left (fun n (i : Wasm_backend.Wasm_instr.t) -> match i with Call index when (index :> int) = trap_routine -> n + 1 | _ -> n) 0 lowered.body in

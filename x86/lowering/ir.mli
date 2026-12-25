@@ -158,10 +158,10 @@ val boolean_or : t -> boolean -> boolean -> boolean
 val boolean_equal : t -> boolean -> boolean -> boolean
 val boolean_select : t -> boolean -> yes:boolean -> no:boolean -> boolean
 
-val checked_product : ?into:integer -> t -> Trap_census.census -> Trap.t -> message:string -> integer -> source -> integer
+val checked_product : ?into:integer -> t -> Trap_outcomes.t -> Trap.t -> message:string -> integer -> source -> integer
 
 val checked_quotient :
-  ?into:integer -> t -> Trap_census.census -> Trap.t -> floored:bool -> zero:string option -> overflow:string option -> integer -> integer -> integer
+  ?into:integer -> t -> Trap_outcomes.t -> Trap.t -> floored:bool -> zero:string option -> overflow:string option -> integer -> integer -> integer
 
 val quotient : ?into:integer -> t -> floored:bool -> integer -> integer -> integer
 
@@ -169,11 +169,11 @@ val absolute : t -> integer -> integer
 val wrapped_product : t -> integer -> source -> integer
 val low_word : t -> integer -> integer
 
-val trap_branch : t -> Trap_census.census -> Trap.t -> message:string -> check -> unit
+val trap_branch : t -> Trap_outcomes.t -> Trap.t -> message:string -> check -> unit
 
-val converted_number : t -> Trap_census.census -> Trap.t -> before:string -> after:string -> double -> Kava_integers.integer_type -> integer
+val converted_number : t -> Trap_outcomes.t -> Trap.t -> before:string -> after:string -> double -> Kava_integers.integer_type -> integer
 
-val converted_branch : t -> Trap_census.census -> Trap.t -> before:string -> after:string -> integer -> Kava_integers.integer_type -> unit
+val converted_branch : t -> Trap_outcomes.t -> Trap.t -> before:string -> after:string -> integer -> Kava_integers.integer_type -> unit
 
 
 val reference_variable : t -> reference

@@ -197,7 +197,7 @@ and block = { statements : statement list; holds : hold list }
 
 type function_body = { signature : func; parameters : local list; held_parameters : (local * hold) list; body : block; calls : call_site list }
 
-type program = { functions : function_body list; entry : block; entry_size : int; entry_calls : call_site list; globals : local list }
+type program = { functions : function_body list; entry : block; entry_size : int; entry_calls : call_site list; globals : local list; traps : Trap.t list }
 
 val counted_nodes : program -> (counted * key * key) list
 
