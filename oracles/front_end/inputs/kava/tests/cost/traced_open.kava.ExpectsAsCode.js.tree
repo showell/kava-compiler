@@ -931,7 +931,7 @@ n	1	statements	Expression
 n	341	1	Call
 n	342	1	Name
 a	343	1	print_line
-a	343	2	Global	19
+a	343	2	Global	12
 a	343	3	111	1
 n	342	2	Single
 n	344	1	Template

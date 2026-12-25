@@ -12,7 +12,7 @@ type span = { start_offset : int; end_offset : int }
 
 type result_type = Unsaid | Void_said | Typed_said of Written_type.t
 
-type 'w source_expression = Number of float * Lexer.spelling * Source_position.t | Text of string | Template of string list * 'w source_expression list * Source_position.t list | Boolean of bool | Null | Undefined | Name of string * slot * Source_position.t | Array_lit of 'w source_element list * Source_position.t | Object_lit of 'w source_object_part list * Source_position.t | Unary of { operator : Operators.unary_operator; operand : 'w source_expression; position : Source_position.t; span : span } | Binary of { operator : Operators.binary_operator; left : 'w source_expression; right : 'w source_expression; position : Source_position.t; span : span } | Logical of Operators.logical_operator * 'w source_expression * 'w source_expression | Conditional of 'w source_expression * 'w source_expression * 'w source_expression | Written of 'w | Member of { receiver : 'w source_expression; key : string; position : Source_position.t; span : span } | Index of { receiver : 'w source_expression; key : 'w source_expression; position : Source_position.t; span : span } | Call of { callee : 'w source_expression; arguments : 'w source_element list; position : Source_position.t; span : span } | Optional_member of { receiver : 'w source_expression; key : string; position : Source_position.t; span : span } | Optional_index of { receiver : 'w source_expression; key : 'w source_expression; position : Source_position.t; span : span } | Optional_call of { callee : 'w source_expression; arguments : 'w source_element list; position : Source_position.t; span : span } | Chain of 'w source_expression | Function of 'w source_function_definition | New of 'w source_expression * 'w source_element list * Written_type.made option * Source_position.t
+type 'w source_expression = Number of float * Lexer.spelling * Source_position.t | Text of string | Template of string list * 'w source_expression list * Source_position.t list | Boolean of bool | Null | Undefined | Name of string * slot * Source_position.t | Array_lit of 'w source_element list * Source_position.t | Object_lit of 'w source_object_part list * Source_position.t | Unary of { operator : Operators.unary_operator; operand : 'w source_expression; position : Source_position.t; span : span } | Binary of { operator : Operators.binary_operator; left : 'w source_expression; right : 'w source_expression; position : Source_position.t; span : span } | Logical of Operators.logical_operator * 'w source_expression * 'w source_expression | Conditional of 'w source_expression * 'w source_expression * 'w source_expression | Written of 'w | Member of { receiver : 'w source_expression; key : string; position : Source_position.t; span : span } | Index of { receiver : 'w source_expression; key : 'w source_expression; position : Source_position.t; span : span } | Call of { callee : 'w source_expression; arguments : 'w source_element list; position : Source_position.t; span : span } | Optional_member of { receiver : 'w source_expression; key : string; position : Source_position.t; span : span } | Optional_index of { receiver : 'w source_expression; key : 'w source_expression; position : Source_position.t; span : span } | Optional_call of { callee : 'w source_expression; arguments : 'w source_element list; position : Source_position.t; span : span } | Chain of 'w source_expression | Function of 'w source_function_definition
 and 'w source_write = Assign of { target : 'w source_target; operator : assignment_operator; value : 'w source_expression; position : Source_position.t; operator_position : Source_position.t; span : span } | Update of { target : 'w source_target; step : Operators.step; position : Source_position.t; operator_position : Source_position.t; span : span } | Destructure of 'w source_pattern * 'w source_expression * Source_position.t
 
 and js = Nested of js source_write [@@unboxed]
@@ -239,7 +239,7 @@ let math_name key = "math_" ^ String.lowercase_ascii key
 let global_names (library : library) : string list =
   let core =
     [ "console"; "Math"; "Object"; "String"; "Array"; "Number"; "NaN"; "Infinity"; "setTimeout"; "setInterval"; "clearTimeout"; "clearInterval";
-      "Error"; "TypeError"; "RangeError"; "ReferenceError"; "SyntaxError"; "Map"; "Set"; "print_line"; "string_from_char_code"; "range" ]
+      "print_line"; "string_from_char_code"; "range" ]
   in
   let canvas =
     [ "background"; "fill"; "noFill"; "stroke"; "noStroke"; "line"; "rect"; "circle"; "ellipse"; "polygon"; "text"; "forward"; "back"; "turn";
@@ -263,7 +263,6 @@ let children (e : expression) : expression list =
   | Member { receiver; _ } | Optional_member { receiver; _ } -> [ receiver ]
   | Index { receiver; key; _ } | Optional_index { receiver; key; _ } -> [ receiver; key ]
   | Call { callee; arguments; _ } | Optional_call { callee; arguments; _ } -> callee :: elements arguments
-  | New (callee, arguments, _, _) -> callee :: elements arguments
   | Chain x -> [ x ]
   | Written _ -> .
 

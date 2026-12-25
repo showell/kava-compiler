@@ -87,8 +87,6 @@ let rec expression_form (e : Ast.expression) : string =
   | Optional_member _ | Optional_index _ | Optional_call _ -> "an optional chain (`?.`)"
   | Chain inner -> expression_form inner
   | Function _ -> "a function value"
-  | New (Name (name, _, _), _, _, _) -> "a `new " ^ name ^ "`"
-  | New _ -> "a `new`"
   | Written _ -> .
 
 type 'w piece = Spelled of string | Whole of 'w Ast.source_expression | Inner of 'w Ast.source_expression | Listed of 'w Ast.source_element list | Target of 'w Ast.source_target | Write of 'w Ast.source_write
@@ -123,7 +121,6 @@ let pieces ~(nested : 'w -> 'w Ast.source_write) (code : 'w Ast.source_expressio
   | Member { receiver; key; _ } -> [ Inner receiver; Spelled ("." ^ key) ]
   | Index { receiver; key; _ } -> [ Inner receiver; Spelled "["; Whole key; Spelled "]" ]
   | Call { callee; arguments; _ } -> [ Inner callee; Listed arguments ]
-  | New (callee, arguments, _, _) -> [ Spelled "new "; Inner callee; Listed arguments ]
   | Optional_member { receiver; key; _ } -> [ Inner receiver; Spelled ("?." ^ key) ]
   | Optional_index { receiver; key; _ } -> [ Inner receiver; Spelled "?.["; Whole key; Spelled "]" ]
   | Optional_call { callee; arguments; _ } -> [ Inner callee; Spelled "?."; Listed arguments ]

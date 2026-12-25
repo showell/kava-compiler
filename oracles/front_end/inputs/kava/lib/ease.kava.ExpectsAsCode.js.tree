@@ -16,7 +16,7 @@ n	4	statements	Return
 n	6	1	Call
 n	7	1	Name
 a	8	1	math_max
-a	8	2	Global	30
+a	8	2	Global	23
 a	8	3	7	46
 n	7	2	Single
 n	9	1	Number
@@ -26,7 +26,7 @@ n	7	2	Single
 n	11	1	Call
 n	12	1	Name
 a	13	1	math_min
-a	13	2	Global	29
+a	13	2	Global	22
 a	13	3	7	58
 n	12	2	Single
 n	14	1	Number
@@ -219,7 +219,7 @@ a	75	3	10	68
 n	74	3	Call
 n	76	1	Name
 a	77	1	math_floor
-a	77	2	Global	22
+a	77	2	Global	15
 a	77	3	10	76
 n	76	2	Single
 n	78	1	Binary
@@ -254,7 +254,7 @@ n	83	statements	Return
 n	85	1	Call
 n	86	1	Name
 a	87	1	math_min
-a	87	2	Global	29
+a	87	2	Global	22
 a	87	3	16	9
 n	86	2	Single
 n	88	1	Call

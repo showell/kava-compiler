@@ -1,2 +1,2 @@
 kava-tree 1
-fault	1	1	unsupported: classes: Kava has no classes: use a record type and functions that take it, as `benchmark_kava_programs/bank.kava` does
+fault	1	1	unsupported: classes: Kava has no classes: use a record type and functions that take it

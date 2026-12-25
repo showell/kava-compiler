@@ -159,7 +159,6 @@ let tree_facts (program : Ast.program) : tree_facts =
         in
         expression callee;
         arguments ~into items
-      | New (callee, items, _, _) -> expression callee; arguments items
       | Function definition -> func definition
       | Template (_, parts, _) -> List.iter read parts
       | Unary { operand; _ } -> expression operand

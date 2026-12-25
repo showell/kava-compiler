@@ -2,13 +2,10 @@ type subject = Unnamed | Named of string | Written of Ast.expression
 
 type described = Described_shape of Kava_types.shape | Described_literal | Described_unassigned | Described_untyped
 
-type made = Made_map | Made_set
-
 type unknowing =
   | Fits_no_type
   | Optional_chain
   | Is_function
-  | Unproved_instance
   | Destructuring
   | Given_by_pattern
   | Bound_by_pattern
@@ -50,7 +47,6 @@ type unknowing =
   | Unknown_item
   | Entry_taken_apart
   | Given_both of described * described
-  | Made_untyped of made
   | Item_of_untyped_array of Ast.expression
   | Field_of_untyped_item of Ast.expression
   | Index_not_integer of Ast.expression * Kava_types.shape

@@ -90,7 +90,6 @@ and plain_expression w (e : expression) =
   | Call { callee = Name (math_name, Global _, _); arguments; _ } when Builtin_table.is_math_function math_name -> elements arguments
   | Call { callee; arguments; _ } when Ast.is_print_line callee ->
       elements arguments
-  | New _ when Map_forms.is_made e -> met w Off_list
   | Call { callee = Member { receiver; key = "push" | "unshift"; _ }; arguments; _ } ->
       expression w receiver;
       elements arguments

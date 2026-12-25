@@ -1,27 +1,2 @@
 kava-proved 1
-traps	3
-trap	0	20	7	Stepped(Increment)	i64
-trap	1	24	44	Compound("-=")	i64
-trap	2	24	59	Stepped(Increment)	i64
-bindings	9
-binding	0	9	15	Items(string)
-binding	1	9	32	i64
-binding	2	14	7	i64
-binding	3	15	14	string
-binding	4	23	7	i64
-binding	5	24	12	i64
-binding	6	28	17	Items(string)
-binding	7	28	34	i64
-binding	8	45	7	Items(string)
-expressions	8
-expression	0	18	9	Unary	boolean
-expression	1	20	7	Step	i64
-expression	2	24	39	Binary	boolean
-expression	3	24	44	Binary	i64
-expression	4	24	59	Step	i64
-expression	5	31	13	Binary	boolean
-expression	6	32	48	Call	i64
-expression	7	45	25	ArrayLit	Items(string)
-signatures	2
-signature	0	9	1	"rows"	Proved(i64)	[("words", Proved(Items(string))), ("width", Proved(i64))]
-signature	1	28	1	"report"	Unknown	[("words", Proved(Items(string))), ("width", Proved(i64))]
+refused	reader	13	16	unsupported: `new`: kava makes no object with `new`: write a record or an array literal, or `range(n)` for n items; Maps, Sets and Errors are not in kava yet

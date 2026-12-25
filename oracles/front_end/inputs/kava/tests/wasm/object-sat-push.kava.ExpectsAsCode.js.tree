@@ -1570,7 +1570,7 @@ n	341	statements	Expression
 n	599	1	Call
 n	600	1	Name
 a	601	1	print_line
-a	601	2	Global	19
+a	601	2	Global	12
 a	601	3	70	3
 n	600	2	Single
 n	602	1	Template

@@ -6,8 +6,6 @@ type formatted = { text : Rstr.t; depth_now : int }
 
 type shown = (formatted, Run_status.refusal) result
 
-type collection = { id : int; name : Rstr.t; table : Heap.table; pairs : bool }
-
 type kind = Array_kind of Heap.value Rlist.t | Object_kind
 
 type entries = { pieces : Rstr.t Rlist.t; open_ : Rstr.t; close : Rstr.t; kind : kind }
@@ -476,8 +474,6 @@ end)
 | Heap.Failure (_, _) -> ((raise (Run_status.Refused (Run_status.Unsupported ("unsupported: printing an error (node prints its stack)")))))
 | Heap.Iteration (_) -> ((raise (Run_status.Refused (Run_status.Unsupported ("unsupported: printing an iterator")))))
 | (Heap.Unready_variable | Heap.Variable (_) | Heap.Environment (_)) -> ((Crash.crash "Inspect.format_cell: no JavaScript value refers to a VM box or an environment"))
-| Heap.Map_of (table) -> ((format_table (context) ~id:(id) ~name:("Map") ~table:(table) ~pairs:(true) (recurse)))
-| Heap.Set_of (table) -> ((format_table (context) ~id:(id) ~name:("Set") ~table:(table) ~pairs:(false) (recurse)))
 | Heap.Array (items) -> (begin
 (if (Rlist.contains ~eq:U64.is_eq ((context).seen) (id)) then (begin
 (raise (Run_status.Refused (Run_status.Unsupported ("unsupported: printing a circular structure"))))
@@ -555,62 +551,6 @@ out :=
 end);
 ({ text = (reduce_to_single_string (({ (context) with depth_now = !depth_now } : context)) (({ pieces = !out; open_ = "{"; close = "}"; kind = Object_kind } : entries)) (recurse)); depth_now = !depth_now } : formatted)
 end
-
-and format_table (context : context) ~id:(id) ~name:(name) ~table:(table) ~pairs:(pairs) (recurse : int) : formatted =
-(if (Rlist.contains ~eq:U64.is_eq ((context).seen) (id)) then (begin
-(raise (Run_status.Refused (Run_status.Unsupported ("unsupported: printing a circular structure"))))
-end)
-else ((if (U64.is_eq ((table : Heap.table).size) (0)) then (begin
-(plain (context) (((name) ^ "(0) {}")))
-end)
-else ((if (U64.is_gt (recurse) (2)) then (begin
-(plain (context) (("[" ^ (name) ^ "]")))
-end)
-else (begin
-let inner = (let evaluated_2 = (U64.plus (recurse) (1)) in
-let evaluated_4 = (U64.plus ((context).indent) (2)) in
-({ (context) with depth_now = evaluated_2; seen = (Rlist.append ((context).seen) (id)); indent = evaluated_4 } : context)) in
-let depth_now = ref ((inner : context).depth_now) in
-let out = ref (Rlist.empty) in
-Rlist.iter ((table : Heap.table).entries) (fun entry ->
-begin
-(match (entry : Heap.entry).held with
-| Heap.Standing { key = key; value = value; _ } when (U64.is_lt ((Rlist.len (!out))) (100)) -> (begin
-let shown_key = (format_value (({ (inner) with depth_now = !depth_now } : context)) (key) ((U64.plus (recurse) (1)))) in
-depth_now := (shown_key : formatted).depth_now;
-(if pairs then (begin
-let shown_value = (format_value (({ (inner) with depth_now = !depth_now } : context)) (value) ((U64.plus (recurse) (1)))) in
-depth_now := (shown_value : formatted).depth_now;
-out := 
-(Rlist.append (!out) ((((shown_key).text) ^ " => " ^ ((shown_value).text))));
-()
-end)
-else (begin
-out := 
-(Rlist.append (!out) ((shown_key).text));
-()
-end))
-end)
-| _ -> (()))
-end);
-let more = 
-(U64.minus ((table : Heap.table).size) ((Rlist.len (!out)))) in
-let pieces = (if (U64.is_gt (more) (0)) then (begin
-let plural = (if (U64.is_gt (more) (1)) then (begin
-"s"
-end)
-else (begin
-""
-end)) in
-(Rlist.append (!out) (("... " ^ ((U64.to_str (more))) ^ " more item" ^ (plural))))
-end)
-else (begin
-!out
-end)) in
-({ text = (let evaluated_2 = ({ pieces = pieces; open_ = ((name) ^ "(" ^ ((U64.to_str ((table : Heap.table).size))) ^ ") {"); close = "}"; kind = Object_kind } : entries) in
-let evaluated_3 = (U64.plus (recurse) (1)) in
-(reduce_to_single_string (({ (context) with depth_now = !depth_now } : context)) (evaluated_2) (evaluated_3))); depth_now = !depth_now } : formatted)
-end))))))
 
 let inspect (store : Heap_store.t) (subject : Heap.value) : (Rstr.t, Run_status.refusal) result =
 (match (begin

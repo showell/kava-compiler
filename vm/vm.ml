@@ -76,10 +76,6 @@ type ordering_of_argument =
 { compare : Heap.value; left : Heap.value; right : Heap.value; 
 at : Source_position.t }
 
-type collection_walk_argument = 
-{ id : int; count : int; result_at : int; 
-at : Source_position.t }
-
 type first_frame_queued_frame_no_frame = 
 Heap.closure option
 
@@ -87,7 +83,7 @@ type called_closure_native_no_function =
 Closure of int | Native of Heap.native | No_function
 
 type method_called_array_method_collection_method_held_text_method = 
-Array_method of int | Collection_method of Collection_rules.collection_method_argument | Held | Text_method of Text_value.t
+Array_method of int | Held | Text_method of Text_value.t
 
 type array_walk_building_machine = 
 { building : with_built_argument; machine : Machine.machine }
@@ -414,9 +410,6 @@ let calling = (Instructions.indexed_calling (machine) (site)) in
 end)
 | Bytecode.Call_method_spread { name = name; callee = callee; at = 
 at; _ } -> ((spread_method_called_effect (host) (program) (machine) ~name:(name) ~callee:(callee) ~at:(at)))
-| Bytecode.Construct { count = count; callee = callee; at = 
-at; _ } -> ((Instructions.constructed (machine) ~count:(count) ~callee:(callee) ~at:(at)))
-| Bytecode.Array_of_length (at) -> ((Instructions.array_of_length (machine) (at)))
 | Bytecode.Rounded (rounding, at) -> Instructions.rounded machine rounding at
 | Bytecode.Program_arguments -> Instructions.program_arguments machine
 | Bytecode.Iter_start { source = source; at = 
@@ -448,8 +441,6 @@ let receiver = (Machine.value_at (machine) ((U64.plus (count) (2)))) in
 let method_ = (match receiver with
 | Heap.Reference (id) -> ((match (Value_rules.kind_of ((Machine.store machine)) (id)) with
 | Value_rules.Array_kind (_) -> (Array_method (id))
-| Value_rules.Map_kind -> ((Collection_method { id = id; collection = Value_rules.Is_map }))
-| Value_rules.Set_kind -> ((Collection_method { id = id; collection = Value_rules.Is_set }))
 | _ -> (Held)))
 | Heap.Text (text) -> (Text_method (text))
 | _ -> (Held)) in
@@ -459,11 +450,6 @@ let name = (match method_ with Held -> name | _ -> Ast.js_spelling name) in
 | Text_method (text) -> (begin
 let arguments = (Machine.builtin_arguments (machine) (count)) in
 (Machine.with_rule_answer (machine) ((String_rules.text_method ((Machine.rules_view machine)) (text) (name) (arguments) ((site : Bytecode.call_site).at))) (result_at))
-end)
-| Collection_method (place) when (Rstr.is_eq (name) ("forEach")) -> ((collection_walk_effect (host) (program) (machine) ~id:((place : Collection_rules.collection_method_argument).id) ~count:(count) ~result_at:(result_at) ~at:((site : Bytecode.call_site).at)))
-| Collection_method (place) -> (begin
-let arguments = (Machine.builtin_arguments (machine) (count)) in
-(Machine.with_rule_answer (machine) ((Collection_rules.collection_method ((Machine.rules_view machine)) (place) (name) (arguments) ((site : Bytecode.call_site).at))) (result_at))
 end)
 | Held -> (begin
 let calling = ({ count = count; result_at = result_at; naming = Instructions.Written ((site : Bytecode.call_site).callee); at = (site : Bytecode.call_site).at } : Instructions.calling) in
@@ -950,46 +936,6 @@ machine'
 end))))
 in
 loop_1 k machine'
-end
-
-and collection_walk_effect (host : Canvas.host) (program : Bytecode.program) (machine : Machine.machine) ~id:(id) ~count:(count) ~result_at:(result_at) ~at:(
-at) : Machine.machine =
-begin
-let callback = (if (U64.is_eq (count) (0)) then (begin
-Heap.Undefined
-end)
-else (begin
-(Machine.value_at (machine) (count))
-end)) in
-let machine' = ref (machine) in
-let i = (0) in
-let going = ref (true) in
-let rec loop_1 i =
-(if ((!going) && ((Machine.is_running (!machine')))) then (begin
-let ({ step = step; after = place; _ } : Collection_rules.stepped) = (Collection_rules.step_at ((Machine.store !machine')) (id) ((Heap.Entries : Heap.view)) (i)) in
-let i = place in
-(match step with
-| Collection_rules.Yield_pair (key, value) -> (begin
-let ({ machine = 
-after; value = _; _ } : answered) = (answered ((call_function_effect (host) (program) (!machine') ~callee:(callback) ~arguments:((Rlist.of_list [ value; key; Heap.Reference (id) ])) ~at:(at)))) in
-machine' := after;
-()
-end)
-| Collection_rules.Skip -> (())
-| (Collection_rules.Yield (_) | Collection_rules.Ended) -> (begin
-going := false;
-()
-end));
-(loop_1 (i))
-end)
-else ((if (Machine.is_running (!machine')) then (begin
-(Machine.with_result (!machine') (result_at) (Heap.Undefined))
-end)
-else (begin
-!machine'
-end))))
-in
-loop_1 i
 end
 
 and plain_called_effect (host : Canvas.host) (program : Bytecode.program) (machine : Machine.machine) (site : Bytecode.call_site) : Machine.machine =

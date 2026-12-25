@@ -2,40 +2,15 @@ open Roc
 
 type iterated = { machine : Value_rules.machine; values : Heap.value Rlist.t option }
 
-type step = Yield of Heap.value | Yield_pair of Heap.value * Heap.value | Skip | Ended
+type step = Yield of Heap.value | Yield_pair of Heap.value * Heap.value | Ended
 
 type stepped = { step : step; 
 after : int }
-
-type entry_of_error = 
-Not_entry
-
-type entry_of_result = 
-Heap.held_standing
-
-type collection_method_argument = 
-{ id : int; collection : Value_rules.collection }
-
-type iterated_not_iterable = 
-Not_iterable
-
-let iterated_ok (({ machine = machine; values = values; _ } : Value_rules.evaluations) : Value_rules.evaluations) : iterated =
-({ machine = machine; values = Some (values) } : iterated)
 
 let iteration_of (store : Heap_store.t) (id : int) : Heap.iterator_place =
 (match (Heap_store.cell (store) (id)) with
 | Heap.Iteration (walk) -> (walk)
 | _ -> ((Crash.crash "CollectionRules.iteration_of: the interpreter asks only an iterator where it walks")))
-
-let entry_step (cell : Heap.cell) (view : Heap.view) (key : Heap.value) (value : Heap.value) : step =
-(match cell with
-| Heap.Set_of (_) -> ((match view with
-| Heap.Entries -> (Yield_pair (key, key))
-| _ -> (Yield (key))))
-| _ -> ((match view with
-| Heap.Keys -> (Yield (key))
-| Heap.Values -> (Yield (value))
-| Heap.Entries -> (Yield_pair (key, value)))))
 
 let step_at (store : Heap_store.t) (source : int) (view : Heap.view) (position : int) : stepped =
 begin
@@ -50,15 +25,7 @@ let step = (match (if position < Heap.Items.count items then Some (Heap.Items.va
 | None -> (Ended)) in
 ({ step = step; after = (U64.plus (position) (1)) } : stepped)
 end)
-| (Heap.Map_of (_) | Heap.Set_of (_)) -> ((match (Heap.entry_from ((Heap.table_of (cell))) (position)) with
-| Heap.Met { ordinal = ordinal; held = held; _ } -> (begin
-let step = (match held with
-| Heap.Standing { key = key; value = value; _ } -> ((entry_step (cell) (view) (key) (value)))
-| Heap.Gone -> (Skip)) in
-({ step = step; after = (U64.plus (ordinal) (1)) } : stepped)
-end)
-| Heap.None_left -> (({ step = Ended; after = position } : stepped))))
-| _ -> ((Crash.crash "CollectionRules.step_at: a walk's source is an array, a Map or a Set")))
+| _ -> ((Crash.crash "CollectionRules.step_at: a walk's source is an array")))
 end
 
 let stepped (machine : Value_rules.machine) (({ source = source; view = view; next = next; _ } : Heap.iterator_place) : Heap.iterator_place) : Value_rules.evaluations =
@@ -83,7 +50,6 @@ machine' := made;
 values := (Rlist.append (!values) (pair));
 ()
 end)
-| Skip -> (())
 | Ended -> (begin
 going := false;
 ()
@@ -100,7 +66,7 @@ begin
 let cell = (Heap_store.cell (store) (source)) in
 (match cell with
 | Heap.Array (items) -> ((Heap.Items.count items))
-| _ -> (((Heap.table_of (cell)) : Heap.table).next_ordinal))
+| _ -> ((Crash.crash "CollectionRules.walk_length: a walk's source is an array")))
 end
 
 let iterated (machine : Value_rules.machine) (subject : Heap.value) : iterated =
@@ -110,8 +76,6 @@ let iterated (machine : Value_rules.machine) (subject : Heap.value) : iterated =
 let items = (Value_rules.items_of ((machine : Value_rules.machine).store) (id)) in
 ({ machine = machine; values = Some (items) } : iterated)
 end)
-| Value_rules.Map_kind -> ((iterated_ok ((stepped (machine) (({ source = id; view = (Heap.Entries : Heap.view); next = 0 } : Heap.iterator_place))))))
-| Value_rules.Set_kind -> ((iterated_ok ((stepped (machine) (({ source = id; view = (Heap.Values : Heap.view); next = 0 } : Heap.iterator_place))))))
 | Value_rules.Iterator_kind -> (begin
 let walk = (iteration_of ((machine : Value_rules.machine).store) (id)) in
 let ({ machine = 
@@ -124,94 +88,3 @@ end)
 | Heap.Text (text) -> (({ machine = machine; values = Some ((Rlist.map ((Text_value.characters (text))) ((fun character ->
 Heap.Text (character))))) } : iterated))
 | _ -> (({ machine = machine; values = None } : iterated)))
-
-let entry_of (store : Heap_store.t) (subject : Heap.value) : entry_of_result option =
-(match subject with
-| Heap.Reference (id) -> ((match (Heap_store.cell (store) (id)) with
-| Heap.Array (items) -> (Some ((let evaluated_1 = 
-(Heap.Items.value_at items 0) in
-let evaluated_2 = 
-(Heap.Items.value_at items 1) in
-({ key = evaluated_1; value = evaluated_2 } : Heap.held_standing))))
-| (Heap.Object (properties)) -> (Some (({ key = (Heap.property_value (properties) ("0")); value = (Heap.property_value (properties) ("1")) } : Heap.held_standing)))
-| _ -> (Some (({ key = Heap.Undefined; value = Heap.Undefined } : Heap.held_standing)))))
-| _ -> (None))
-
-let collection_made (machine : Value_rules.machine) (collection : Value_rules.collection) (arguments : Builtin_arguments.t) (site : Source_position.t) : Value_rules.got =
-begin
-let ({ machine = made; value = collection_value; _ } : Value_rules.got) = (Value_rules.alloc (machine) ((match collection with
-| Value_rules.Is_map -> (Heap.Map_of (Heap.empty_table))
-| Value_rules.Is_set -> (Heap.Set_of (Heap.empty_table))))) in
-let id = (match collection_value with
-| Heap.Reference (placed) -> (placed)
-| _ -> ((Crash.crash "CollectionRules.collection_made: an allocation answers a reference"))) in
-let given = 
-(Builtin_arguments.at arguments 0) in
-(if (Value_rules.is_nullish (given)) then (begin
-({ machine = made; value = collection_value } : Value_rules.got)
-end)
-else (begin
-let ({ machine = walked; values = given_values; _ } : iterated) = (iterated (made) (given)) in
-(match given_values with
-| None -> (({ machine = (Value_rules.with_not_iterable (walked) (given) (Value_rules.Argument) (site)); value = Heap.Undefined } : Value_rules.got))
-| Some (values) -> (begin
-let machine' = ref (walked) in
-Rlist.iter (values) (fun each ->
-begin
-(if (Value_rules.is_running (!machine')) then (begin
-machine' := (match collection with
-| Value_rules.Is_set -> (({ (!machine') with store = (Heap_store.with_entry ((!machine' : Value_rules.machine).store) (id) (each) (each)) } : Value_rules.machine))
-| Value_rules.Is_map -> ((match (entry_of ((!machine' : Value_rules.machine).store) (each)) with
-| Some (({ key = key; value = value; _ } : Heap.held_standing)) -> (({ (!machine') with store = (Heap_store.with_entry ((!machine' : Value_rules.machine).store) (id) (key) (value)) } : Value_rules.machine))
-| None -> (begin
-let shown = 
-(match (Value_rules.text_of ((!machine' : Value_rules.machine).store) (each)) with Ok value -> value | Error _ -> (Value_rules.type_of ((!machine' : Value_rules.machine).store) (each))) in
-(Value_rules.with_error (!machine') (Heap.Type_error) (("Iterator value " ^ (shown) ^ " is not an entry object")) (site))
-end))));
-()
-end))
-end);
-({ machine = !machine'; value = Heap.Reference (id) } : Value_rules.got)
-end))
-end))
-end
-
-let collection_method (machine : Value_rules.machine) (({ id = id; collection = collection; _ } : collection_method_argument) : collection_method_argument) (name : Rstr.t) (arguments : Builtin_arguments.t) (site : Source_position.t) : Value_rules.got =
-begin
-let key = 
-(Builtin_arguments.at arguments 0) in
-(match (collection, name) with
-| (Value_rules.Is_map, "get") -> (begin
-let table = (Heap.table_of ((Heap_store.cell ((machine : Value_rules.machine).store) (id)))) in
-let found = (match (Heap.entry_value (table) (key)) with
-| Ok (value) -> (value)
-| Error (Heap.Missing) -> (Heap.Undefined)) in
-({ machine = machine; value = found } : Value_rules.got)
-end)
-| (Value_rules.Is_map, "set") -> (begin
-let value = 
-(Builtin_arguments.at arguments 1) in
-({ machine = ({ (machine) with store = (Heap_store.with_entry ((machine : Value_rules.machine).store) (id) (key) (value)) } : Value_rules.machine); value = Heap.Reference (id) } : Value_rules.got)
-end)
-| (Value_rules.Is_set, "add") -> (({ machine = ({ (machine) with store = (Heap_store.with_entry ((machine : Value_rules.machine).store) (id) (key) (key)) } : Value_rules.machine); value = Heap.Reference (id) } : Value_rules.got))
-| (_, "has") -> (begin
-let table = (Heap.table_of ((Heap_store.cell ((machine : Value_rules.machine).store) (id)))) in
-({ machine = machine; value = Heap.Boolean ((Rtry.is_ok ((Heap.entry_value (table) (key))))) } : Value_rules.got)
-end)
-| (_, "delete") -> (begin
-let table = (Heap.table_of ((Heap_store.cell ((machine : Value_rules.machine).store) (id)))) in
-let stood = (Rtry.is_ok ((Heap.entry_value (table) (key)))) in
-(if stood then (begin
-({ machine = ({ (machine) with store = (Heap_store.without_entry ((machine : Value_rules.machine).store) (id) (key)) } : Value_rules.machine); value = Heap.Boolean (true) } : Value_rules.got)
-end)
-else (begin
-({ machine = machine; value = Heap.Boolean (false) } : Value_rules.got)
-end))
-end)
-| (_, "clear") -> (({ machine = ({ (machine) with store = (Heap_store.cleared ((machine : Value_rules.machine).store) (id)) } : Value_rules.machine); value = Heap.Undefined } : Value_rules.got))
-| (_, "forEach") -> ((Crash.crash "CollectionRules.collection_method: the VM runs `forEach`"))
-| (_, "keys") -> ((Value_rules.alloc (machine) ((Heap.Iteration { source = id; view = (Heap.Keys : Heap.view); next = 0 }))))
-| (_, "values") -> ((Value_rules.alloc (machine) ((Heap.Iteration { source = id; view = (Heap.Values : Heap.view); next = 0 }))))
-| (_, "entries") -> ((Value_rules.alloc (machine) ((Heap.Iteration { source = id; view = (Heap.Entries : Heap.view); next = 0 }))))
-| _ -> ((Value_rules.fault_got (machine) (("unsupported: the " ^ ((Value_rules.collection_name (collection))) ^ " method `" ^ (name) ^ "`" ^ ((Value_rules.line_note (site))))))))
-end

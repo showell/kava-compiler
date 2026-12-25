@@ -116,21 +116,17 @@ code 29
 2  MakeClosure 97:19
 3  CallMethod 97:18
 code 30
-declaration 0 99:11
-1  GetProperty 99:19
-4  Construct 100:5
+0  LoadBoxed 100:14
+3  Binary 100:18
+4  Call 100:15
 code 31
-0  LoadBoxed 104:14
-3  Binary 104:18
-4  Call 104:15
-code 32
-0  MakeClosure 103:5
-2  LoadBoxed 106:5
-4  Call 106:6
-code 33 (main)
+0  MakeClosure 99:5
+2  LoadBoxed 102:5
+4  Call 102:6
+code 32 (main)
 declaration 0 3:7
-declaration 3 109:12
-declaration 4 113:12
+declaration 3 105:12
+declaration 4 109:12
 0  MakeClosure 4:3
 1  MakeClosure 8:3
 2  MakeClosure 12:3
@@ -157,18 +153,17 @@ declaration 4 113:12
 23  MakeClosure 94:3
 24  MakeClosure 97:3
 25  MakeClosure 98:3
-26  MakeClosure 102:3
-27  MakeArray 3:15
-29  LoadBoxed 109:17
-30  IterStart 109:12
-38  Call 111:6
-41  MethodLookup 112:16
-43  CallMethod 112:16
-49  MethodLookup 114:16
-52  GetProperty 114:21
-53  TemplatePart 114:18
-55  GetProperty 114:33
-56  TemplatePart 114:30
-57  CallMethod 114:16
+26  MakeArray 3:15
+28  LoadBoxed 105:17
+29  IterStart 105:12
+37  Call 107:6
+40  MethodLookup 108:16
+42  CallMethod 108:16
+48  MethodLookup 110:16
+51  GetProperty 110:21
+52  TemplatePart 110:18
+54  GetProperty 110:33
+55  TemplatePart 110:30
+56  CallMethod 110:16
 frame none
 [exit 0]

@@ -1,12 +1,2 @@
 kava-proved 1
-traps	0
-bindings	3
-binding	0	2	7	string
-binding	1	3	7	number
-binding	2	6	12	string
-expressions	1
-expression	0	6	27	Call	Items(string)
-signatures	3
-signature	0	7	28	""	Unknown	[("w", Unknown), ("n", Unknown)]
-signature	1	8	30	""	Unknown	[("a", Unknown), ("b", Unknown)]
-signature	2	9	34	""	Unknown	[("w", Unknown), ("n", Unknown)]
+refused	reader	5	16	unsupported: `new`: kava makes no object with `new`: write a record or an array literal, or `range(n)` for n items; Maps, Sets and Errors are not in kava yet

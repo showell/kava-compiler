@@ -154,9 +154,6 @@ and expression (tree : js_expression) : expression =
       up (Conditional (test, yes, expression no))
     | Written (Nested w) -> found w
     | Function definition -> up (Function (function_shape definition))
-    | New (callee, arguments, made, site) ->
-      let callee = expression callee in
-      up (New (callee, Long_lists.map element arguments, made, site))
   in
   down tree []
 

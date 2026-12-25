@@ -195,7 +195,7 @@ n	67	init	Initialized
 n	70	1	Call
 n	71	1	Name
 a	72	1	math_round
-a	72	2	Global	24
+a	72	2	Global	17
 a	72	3	67	20
 n	71	2	Single
 n	73	1	Binary
@@ -2901,7 +2901,7 @@ n	1051	init	Initialized
 n	1054	1	Call
 n	1055	1	Name
 a	1056	1	math_round
-a	1056	2	Global	24
+a	1056	2	Global	17
 a	1056	3	253	20
 n	1055	2	Single
 n	1057	1	Binary

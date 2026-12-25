@@ -52,11 +52,11 @@ let is_slotted ~in_reset_pass ~scalar_replaced ~owned n (site : Escapes.site) : 
 let is_text_form (form : Escapes.form) : bool =
   match form with
   | Text_joined | Text_appended | Templated | Sliced | Joined | Remade -> true
-  | Array_literal | Object_literal | Grown | Split | Array_sliced | Collection | Boxed | Collection_grown -> false
+  | Array_literal | Object_literal | Grown | Split | Array_sliced | Boxed | Collection_grown -> false
 
 let is_block_form (form : Escapes.form) : bool =
   match form with
-  | Array_literal | Object_literal | Split | Array_sliced | Collection -> true
+  | Array_literal | Object_literal | Split | Array_sliced -> true
   | Text_joined | Text_appended | Templated | Sliced | Joined | Remade | Grown | Boxed | Collection_grown -> false
 
 let holds_texts (kind : Value_kind.t) =
@@ -183,7 +183,6 @@ let rec scanned w (f : fn) (e : expression) =
        let site = w.sites.(n) in
        if is_block_form site.form then
          match site.form, block_kind w e with
-         | Collection, _ -> dropping w f
          | _, Some k ->
              if holds_texts k then begin
                dropping w f;

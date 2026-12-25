@@ -155,9 +155,6 @@ let () =
   compiled "print_line(`${1}`);";
   compiled "const n: number = 0.5;\nconst k: i64 = 3;\nprint_line(`${n} ${`${k}` === \"3\"}`);";
   refused "print_line(`${Symbol(1)}`);" "a call of anything but a top-level function, Math's methods, to_number, to_i32, to_i64, to_i32_wrapped, div_trunc, div_floor, index_of_starting_at, Number or String of one value, or a string's methods";
-  refused "print_line(`${Map}`);" "the global `Map`";
-  refused "throw new Error(\"x\");" "throw";
-  refused "const e = new Error(\"x\");\nprint_line(`${1}`);" "`new` (classes come at W9)";
   compiled "print_line(`${math_pi} ${math_e}`);";
   compiled "const xs: number[] = [1];\nprint_line(`${xs[0]}`);";
   refused "function f(z: number): void {\n  const e = [];\n  e.push(z);\n  print_line(`${e.length}`);\n}\nf(1);"
@@ -260,8 +257,6 @@ let () =
      | Compiled _ -> "compiled"
      | Kava_refused why -> "kava refused: " ^ why)
     "a sort's comparator that writes an object (it allocates) (a comparator, and each function it calls, reads its two items, its own locals and top-level numbers, integers, booleans and strings, and writes only its own locals) (line 4, column 16)";
-  refused "const xs: number[] = [2, 1];\nxs.sort((a, b) => {\n  const m: Map<string, i32> = new Map();\n  m.set(\"k\", 1);\n  return a - b;\n});\nprint_line(`${xs.length}`);"
-    "a sort's comparator that calls `new` (it allocates) (a comparator, and each function it calls, reads its two items, its own locals and top-level numbers, integers, booleans and strings, and writes only its own locals)";
   List.iter
     (fun (key, remade) -> same ("Text_methods.is_remade " ^ key) (string_of_bool (Text_methods.is_remade key)) (string_of_bool remade))
     [ ("trim", true); ("to_upper_case", true); ("to_lower_case", true); ("repeat", true); ("pad_end", true); ("replace_all", true); ("pad_start", true); ("at", true);

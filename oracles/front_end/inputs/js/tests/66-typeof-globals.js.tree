@@ -113,68 +113,26 @@ n	41	2	Single
 n	44	1	Unary
 a	45	1	TypeOf
 n	45	2	Name
-a	46	1	Error
-a	46	2	Global	12
+a	46	1	Json
+a	46	2	Undeclared
 a	46	3	5	20
 a	45	3	5	13
 n	41	2	Single
 n	47	1	Unary
 a	48	1	TypeOf
 n	48	2	Name
-a	49	1	TypeError
-a	49	2	Global	13
-a	49	3	5	34
-a	48	3	5	27
+a	49	1	window
+a	49	2	Undeclared
+a	49	3	5	33
+a	48	3	5	26
 n	41	2	Single
 n	50	1	Unary
 a	51	1	TypeOf
 n	51	2	Name
-a	52	1	Map
-a	52	2	Global	17
-a	52	3	5	52
-a	51	3	5	45
-n	41	2	Single
-n	53	1	Unary
-a	54	1	TypeOf
-n	54	2	Name
-a	55	1	Set
-a	55	2	Global	18
-a	55	3	5	64
-a	54	3	5	57
+a	52	1	notDeclaredAnywhere
+a	52	2	Undeclared
+a	52	3	5	48
+a	51	3	5	41
 a	41	3	5	12
-n	1	statements	Expression
-n	56	1	Call
-n	57	1	Member
-n	58	1	Name
-a	59	1	console
-a	59	2	Global	0
-a	59	3	6	1
-a	58	2	log
-a	58	3	6	8
-n	57	2	Single
-n	60	1	Unary
-a	61	1	TypeOf
-n	61	2	Name
-a	62	1	Json
-a	62	2	Undeclared
-a	62	3	6	20
-a	61	3	6	13
-n	57	2	Single
-n	63	1	Unary
-a	64	1	TypeOf
-n	64	2	Name
-a	65	1	window
-a	65	2	Undeclared
-a	65	3	6	33
-a	64	3	6	26
-n	57	2	Single
-n	66	1	Unary
-a	67	1	TypeOf
-n	67	2	Name
-a	68	1	notDeclaredAnywhere
-a	68	2	Undeclared
-a	68	3	6	48
-a	67	3	6	41
-a	57	3	6	12
 n	1	scoping	Scoped
 a	1	capture	CapturesNothing

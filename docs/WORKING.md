@@ -61,6 +61,15 @@ When a decision touches one of these, the call is already made.
   look at the types when a method is special-cased by name outside it, a
   fix adds a flag or an option field, a second fix lands on the same
   method, or a commit grows past its clump.
+- **Code without a sound design leaves** (12-25): "We keep letting things
+  become a liability. We have already proven that we can generate a bunch of
+  tests for try/catch/throw. But we don't have a fundamentally good design
+  for try/catch/throw in the compiler." Code we keep is on the one path (one
+  grammar, the middle, the band, each backend reading the tree) and has a
+  design we would write today; everything else is a liability. A feature
+  with no such design leaves whole: refused by name, with its code and its
+  programs deleted, not rewritten to stay alive. Its tests are cheap to make
+  again when its column comes, and git keeps the old ones.
 - **Engaged, each real design decision is one short question with a strong
   lean;** away, decide and record where each lives. Language changes and
   anything hard to undo wait for Steve. Thoroughness over speed.

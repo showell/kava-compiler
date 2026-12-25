@@ -1,2 +1,0 @@
-kava-proved 1
-refused	typing	3	18	type: `key` is string, and `n` is i64: type `n` as `string`

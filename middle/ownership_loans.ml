@@ -35,7 +35,7 @@ let is_scalar_path (code : Ast.expression) (flow : flow) : bool =
 
 let rec start_place (code : Ast.expression) : Source_position.t option =
   match code with
-  | Name (_, _, at) | New (_, _, _, at) -> Some at
+  | Name (_, _, at) -> Some at
   | Member { receiver; _ } | Index { receiver; _ } | Optional_member { receiver; _ } | Optional_index { receiver; _ } -> start_place receiver
   | Call { callee; _ } | Optional_call { callee; _ } -> start_place callee
   | Chain inner -> start_place inner

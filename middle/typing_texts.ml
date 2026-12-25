@@ -34,7 +34,6 @@ let reason = function
   | Fits_no_type -> "fits no type"
   | Optional_chain -> "is an optional chain"
   | Is_function -> "is a function"
-  | Unproved_instance -> "is an instance, whose types aren't proved yet"
   | Destructuring -> "is a destructuring"
   | Given_by_pattern -> "is given a value by a pattern"
   | Bound_by_pattern -> "is bound by a pattern"
@@ -78,8 +77,6 @@ let reason = function
   | Loop_head_rows -> "is a part of a row written in the loop's head and taken apart, " ^ "which has no type"
   | Entry_taken_apart -> "is a part of a typed Map's entry, taken apart past `[key, value]`"
   | Given_both (one, other) -> "is given both " ^ described_text one ^ " and " ^ described_text other
-  | Made_untyped Made_map -> "is a Map made with no declared type"
-  | Made_untyped Made_set -> "is a Set made with no declared type"
   | Item_of_untyped_array _ -> "is an item read of an array with no known type"
   | Field_of_untyped_item array -> "is a field of an item of `" ^ Expression_text.spelling array ^ "`, " ^ "an array with no known type"
   | Index_not_integer (key, found) -> "is an item read at `" ^ Expression_text.spelling key ^ "`, which is " ^ name found ^ ", not an integer"
@@ -121,16 +118,10 @@ let key_fix ~(found : Kava_types.shape) fitting ~convert =
   | Whole _, Number -> rounding_fix ~text:fitting.text ~is_division:fitting.is_division ~convert
   | _ -> "a Map's key or a Set's item is a string, an i32 or an i64, not " ^ name found ^ ": key by a string or an integer id"
 
-let is_local_name text : bool =
-  let is_start c : bool = match c with 'a' .. 'z' | 'A' .. 'Z' | '_' | '$' -> true | _ -> false in
-  let is_part c : bool = is_start c || match c with '0' .. '9' -> true | _ -> false in
-  text <> "" && is_start text.[0] && String.for_all is_part text
-
 let fix (known : Known.known) fitting =
   let target = name fitting.shape in
   let convert = match fitting.shape with Number -> "to_number" | Whole I32 -> "to_i32" | Whole I64 -> "to_i64" | _ -> "" in
   let is_array_place : bool = match fitting.shape with Array_of _ -> true | _ -> false in
-  let is_collection_place : bool = match fitting.shape with Map_of _ | Set_of _ -> true | _ -> false in
   let typed_place found = "type " ^ fitting.place ^ " as `" ^ name found ^ "`" in
   let is_convertible found : bool = convert <> "" && Typing_shapes.is_numeric found in
   match known with
@@ -147,7 +138,6 @@ let fix (known : Known.known) fitting =
     let result_fix callee =
       "give `" ^ callee ^ "` the result type `" ^ target ^ "`, declared by name: `function " ^ callee ^ "(...): " ^ target ^ "`"
     in
-    let made_fix made = "declare it with its type where it is made: `const m: " ^ target ^ " = new " ^ made ^ "()`" in
     match why with
     | Untyped_parameter -> "type the parameter `" ^ named ^ "` as `" ^ target ^ "`"
     | Given_both _ | Given_by_pattern | Starts_as_literal | Declared_valueless -> "type `" ^ named ^ "` where it is declared: `let " ^ named ^ ": " ^ target ^ " = ...`"
@@ -155,8 +145,6 @@ let fix (known : Known.known) fitting =
     | Named_untyped _ | Untyped_callee -> result_fix "f"
     | Index_not_integer _ | Index_unknown _ ->
       "an index is a whole number, and a read outside the array traps: " ^ "type the index `i32` where it is declared, or convert it: `to_i32(...)`"
-    | Made_untyped Made_map -> made_fix "Map"
-    | Made_untyped Made_set -> made_fix "Set"
     | Item_of_untyped_array root ->
       let array = Expression_text.spelling root in
       String.concat " "
@@ -188,8 +176,6 @@ let fix (known : Known.known) fitting =
     | Unknown_receiver receiver -> "type `" ^ Expression_text.spelling receiver ^ "` where it comes from, " ^ "as the type it holds"
     | Taken_apart ->
       "a pattern's names have no type: read the part from the typed value " ^ "itself, a field `<value>." ^ named ^ "` or an item `<array>[i]`"
-    | Unproved_instance when is_collection_place && is_local_name fitting.text ->
-      "type `" ^ fitting.text ^ "` where it is declared: `let " ^ fitting.text ^ ": " ^ target ^ " = ...`"
     | _ when convert <> "" -> "convert it to its type where it comes from: `" ^ convert ^ "(...)` " ^ "of a number, or annotate its source as `" ^ target ^ "`"
     | _ -> "annotate where `" ^ named ^ "` comes from as `" ^ target ^ "`")
 
@@ -348,18 +334,6 @@ let kept_typed_refusal ~text shape place =
     | _ -> "type that value as the type it holds, or keep `" ^ text ^ "` from it"
   in
   "`" ^ text ^ "` is " ^ named ^ ", and " ^ untyped_place_text place ^ ", so untyped code could change it: " ^ fix
-
-let map_source_refusal ~text map =
-  "`" ^ text ^ "` is the source of a " ^ name map ^ ", which is made from its pairs written in place: "
-  ^ "write them, `new Map([[key, value], ...])`, or make it empty, `new Map()`, and add each with `set(key, value)`"
-
-let map_pair_refusal ~text map =
-  "`" ^ text ^ "` is an item of a " ^ name map ^ "'s source, and each is a pair written out: write `[key, value]`"
-
-let set_source_refusal ~text ~item ~(found : Kava_types.shape option) =
-  let said = match found with Some found -> "its items are " ^ name found ^ ", not " ^ name item | None -> "its items aren't known to be " ^ name item in
-  "`" ^ text ^ "` is the source of a " ^ name (Kava_types.Set_of item) ^ ", and " ^ said ^ ": "
-  ^ "write them in place, `new Set([item, ...])`, or make it empty, `new Set()`, and add each with `add(item)`"
 
 let rest_array_refusal ~text ~array ~place shape =
   "`" ^ text ^ "` is " ^ name array ^ ", and " ^ place ^ " is " ^ name shape ^ ": each argument there is one item: pass its items one by one"

@@ -5,12 +5,12 @@
 --
 --   shale scripts/string_drop_class.shale
 --
--- It writes programs that put a dropping call (one giving a field, a
--- global or a Map's entry a new string) beside a string read of that same
+-- It writes programs that put a dropping call (one giving a field or a
+-- global a new string) beside a string read of that same
 -- place, in every position the language reads a string in: each of a
 -- call's argument positions, an operand of + and of a comparison, a
 -- return, a template's part, an array's and an object's literal item, a
--- Map's set, a for-of's subject, an if's and a while's condition, a
+-- for-of's subject, an if's and a while's condition, a
 -- switch's subject and case test, a for's test and update, a string
 -- method's receiver and argument, a printed template, a nested call, an item and
 -- a field store, a global's = and +=, a Holding local's += and s = s + x,
@@ -18,7 +18,7 @@
 -- deep; the place's own compound assignment (READ += DROP, whose read of
 -- its target is implicit), as a statement and as a for's update, for each
 -- place that can be assigned; read from
--- a field, a global, a Map value (set over, or deleted and set), a nested
+-- a field, a global, a nested
 -- field and a record in an array; and a for-of whose body appends to its
 -- own subject (a Holding local, a global). checks/compare_wasm_programs.exe
 -- compiles each plain and poisoned, and checks/wasm_programs.mjs runs both
@@ -47,7 +47,6 @@ const POSITIONS = {
   {"template", "const s: string = `${READ}${DROP}`;"},
   {"array", "const xs: string[] = [READ, DROP];\n    const s: string = xs.join(\"\");"},
   {"object", "const o: P = { a: READ, b: DROP };\n    const s: string = o.a + o.b;"},
-  {"map_set", "const mm: Map<string, string> = new Map();\n    mm.set(READ, DROP);\n    let s: string = \"\";\n    for (const k of mm.keys()) s = s + k + mm.get(k);"},
   {"for_of", "let s: string = \"\";\n    for (const c of READ) s = s + c + DROP;"},
   {"if", "let s: string = \"no\";\n    if (READ + DROP === \"zz\") s = \"yes\";\n    else s = \"else\";"},
   {"while", "let s: string = \"\";\n    let k: i64 = 0;\n    while (k < 2 && (READ + DROP).length > 0) {\n      s = s + k;\n      k = k + 1;\n    }"},
@@ -94,12 +93,6 @@ const KINDS = {
    made = "const r: R = { name: \"a\" + \"b\" };"},
   {name = "global", assignable = true, prelude = "let g: string = \"a\" + \"b\";\nfunction drop(): string {\n  g = \"n\" + g.length;\n  return \"!\";\n}\nfunction ret(): string {\n  return g + drop();\n}\n",
    read = "g", dropping = "drop()", ret = "ret()", params = "", args = "", reset = "g = \"a\" + \"b\";", made = ""},
-  {name = "map", assignable = false, prelude = "function drop(m: Map<string, string>): string {\n  m.set(\"a\", \"n\" + m.get(\"a\").length);\n  return \"!\";\n}\nfunction ret(m: Map<string, string>): string {\n  return m.get(\"a\") + drop(m);\n}\n",
-   read = "m.get(\"a\")", dropping = "drop(m)", ret = "ret(m)", params = "m: Map<string, string>", args = "m", reset = "m.set(\"a\", \"a\" + \"b\");",
-   made = "const m: Map<string, string> = new Map();\n  m.set(\"a\", \"a\" + \"b\");"},
-  {name = "map_delete", assignable = false, prelude = "function drop(m: Map<string, string>): string {\n  const n = m.get(\"a\").length;\n  m.delete(\"a\");\n  m.set(\"a\", \"n\" + n);\n  return \"!\";\n}\nfunction ret(m: Map<string, string>): string {\n  return m.get(\"a\") + drop(m);\n}\n",
-   read = "m.get(\"a\")", dropping = "drop(m)", ret = "ret(m)", params = "m: Map<string, string>", args = "m", reset = "m.set(\"a\", \"a\" + \"b\");",
-   made = "const m: Map<string, string> = new Map();\n  m.set(\"a\", \"a\" + \"b\");"},
   {name = "nested", assignable = true, prelude = "type Q = { name: string };\ntype R = { q: Q };\nfunction drop(r: R): string {\n  r.q.name = \"n\" + r.q.name.length;\n  return \"!\";\n}\nfunction ret(r: R): string {\n  return r.q.name + drop(r);\n}\n",
    read = "r.q.name", dropping = "drop(r)", ret = "ret(r)", params = "r: R", args = "r", reset = "r.q.name = \"a\" + \"b\";",
    made = "const r: R = { q: { name: \"a\" + \"b\" } };"},

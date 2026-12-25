@@ -230,7 +230,6 @@ and frozen_path_met (loop : Ast.for_of_loop) frozen (flow : flow) =
     let is_map : bool =
       match (iterable_shape, loop.iterable) with
       | Some (Map_of _), _ -> true
-      | _, Name (_, slot, _) -> ( match variable slot with Some binding -> is_untyped_map flow.walk binding | None -> false)
       | _ -> false
     in
     let item_shape : Kava_types.shape option =
@@ -506,7 +505,6 @@ and expression_walked (code : Ast.expression) handling (flow : flow) : flow =
     let alternate_flow = expression no handling tested in
     either consequent_flow alternate_flow
   | Function definition -> function_made definition flow None
-  | New (callee, arguments, _, _) -> elements arguments Kept (expression callee Lent flow)
   | Number _ | Text _ | Boolean _ | Null | Undefined -> flow
   | Written _ -> .
   | Binary _ | Logical _ | Member _ | Optional_member _ | Index _ | Optional_index _ | Chain _ | Call _ | Optional_call _ ->

@@ -146,7 +146,6 @@ and expression (scopes : scopes) (tree : Ast.js_expression) : Ast.js_expression 
     | Conditional (test, yes, no) -> up (Conditional (each test, each yes, each no))
     | Written (Nested w) -> up (Written (Nested (write scopes w)))
     | Function definition -> up (Function (function_definition scopes definition))
-    | New (callee, arguments, made, site) -> up (New (each callee, Long_lists.map (element scopes) arguments, made, site))
   in
   down tree []
 

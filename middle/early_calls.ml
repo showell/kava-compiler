@@ -106,7 +106,7 @@ let early_calls_held (resolved : Resolve.resolved_program) =
     | Conditional (test, yes, no) -> next [ value region test; value region yes; value region no ]
     | Member { receiver; _ } | Optional_member { receiver; _ } -> next [ value region receiver ]
     | Index { receiver; key; _ } | Optional_index { receiver; key; _ } -> next [ value region receiver; value region key ]
-    | Call { callee; arguments; position; _ } | Optional_call { callee; arguments; position; _ } | New (callee, arguments, _, position) ->
+    | Call { callee; arguments; position; _ } | Optional_call { callee; arguments; position; _ } ->
       called region callee position;
       next (elements region arguments)
     | Function definition -> used_values := (made_here region definition, existence region) :: !used_values

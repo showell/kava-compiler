@@ -62,9 +62,6 @@ val loop_item : walk -> Binding.t -> Ast.expression option
 val add_declared_shape : walk -> Binding.t -> Kava_types.shape -> unit
 val declared_shape : walk -> Binding.t -> Kava_types.shape option
 
-val add_untyped_map : walk -> Binding.t -> unit
-val is_untyped_map : walk -> Binding.t -> bool
-
 val add_declared_typed : walk -> Binding.t -> unit
 val is_declared_typed : walk -> Binding.t -> bool
 

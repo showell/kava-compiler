@@ -1,6 +1,0 @@
-scheduled
-first
-caught in the callback
-about to throw
-Uncaught RangeError: not caught (line 13)
-[exit 1]

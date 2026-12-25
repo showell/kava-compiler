@@ -3758,7 +3758,7 @@ n	1537	init	Initialized
 n	1540	1	Call
 n	1541	1	Name
 a	1542	1	math_min
-a	1542	2	Global	29
+a	1542	2	Global	22
 a	1542	3	335	20
 n	1541	2	Single
 n	1543	1	Number
@@ -3768,7 +3768,7 @@ n	1541	2	Single
 n	1545	1	Call
 n	1546	1	Name
 a	1547	1	math_max
-a	1547	2	Global	30
+a	1547	2	Global	23
 a	1547	3	335	32
 n	1546	2	Single
 n	1548	1	Number
@@ -5237,7 +5237,7 @@ n	2115	init	Initialized
 n	2118	1	Call
 n	2119	1	Name
 a	2120	1	math_max
-a	2120	2	Global	30
+a	2120	2	Global	23
 a	2120	3	407	21
 n	2119	2	Single
 n	2121	1	Binary
@@ -5366,7 +5366,7 @@ a	2165	2	Set
 n	2165	3	Call
 n	2167	1	Name
 a	2168	1	math_max
-a	2168	2	Global	30
+a	2168	2	Global	23
 a	2168	3	411	15
 n	2167	2	Single
 n	2169	1	Member
@@ -5788,7 +5788,7 @@ a	2326	2	Set
 n	2326	3	Call
 n	2328	1	Name
 a	2329	1	math_max
-a	2329	2	Global	30
+a	2329	2	Global	23
 a	2329	3	429	38
 n	2328	2	Single
 n	2330	1	Name
@@ -6358,7 +6358,7 @@ a	2552	1	Multiply
 n	2552	2	Call
 n	2553	1	Name
 a	2554	1	math_floor
-a	2554	2	Global	22
+a	2554	2	Global	15
 a	2554	3	488	29
 n	2553	2	Single
 n	2555	1	Binary
@@ -6462,7 +6462,7 @@ a	2593	key	u
 n	2593	value	Call
 n	2594	1	Name
 a	2595	1	math_min
-a	2595	2	Global	29
+a	2595	2	Global	22
 a	2595	3	491	35
 n	2594	2	Single
 n	2596	1	Number
@@ -6472,7 +6472,7 @@ n	2594	2	Single
 n	2598	1	Call
 n	2599	1	Name
 a	2600	1	math_max
-a	2600	2	Global	30
+a	2600	2	Global	23
 a	2600	3	491	47
 n	2599	2	Single
 n	2601	1	Number
@@ -6554,7 +6554,7 @@ n	2624	init	Initialized
 n	2627	1	Call
 n	2628	1	Name
 a	2629	1	math_min
-a	2629	2	Global	29
+a	2629	2	Global	22
 a	2629	3	497	20
 n	2628	2	Single
 n	2630	1	Number
@@ -6564,7 +6564,7 @@ n	2628	2	Single
 n	2632	1	Call
 n	2633	1	Name
 a	2634	1	math_max
-a	2634	2	Global	30
+a	2634	2	Global	23
 a	2634	3	497	32
 n	2633	2	Single
 n	2635	1	Number
@@ -6599,7 +6599,7 @@ n	2646	1	Binary
 a	2647	1	Multiply
 n	2647	2	Name
 a	2648	1	math_pi
-a	2648	2	Global	33
+a	2648	2	Global	26
 a	2648	3	498	30
 n	2647	3	Name
 a	2649	1	c
@@ -7253,7 +7253,7 @@ a	2913	key	alpha
 n	2913	value	Call
 n	2914	1	Name
 a	2915	1	math_min
-a	2915	2	Global	29
+a	2915	2	Global	22
 a	2915	3	524	78
 n	2914	2	Single
 n	2916	1	Number
@@ -8163,13 +8163,13 @@ n	3267	statements	Return
 n	3269	1	Call
 n	3270	1	Name
 a	3271	1	math_round
-a	3271	2	Global	24
+a	3271	2	Global	17
 a	3271	3	561	9
 n	3270	2	Single
 n	3272	1	Call
 n	3273	1	Name
 a	3274	1	math_min
-a	3274	2	Global	29
+a	3274	2	Global	22
 a	3274	3	561	20
 n	3273	2	Single
 n	3275	1	Number
@@ -8179,7 +8179,7 @@ n	3273	2	Single
 n	3277	1	Call
 n	3278	1	Name
 a	3279	1	math_max
-a	3279	2	Global	30
+a	3279	2	Global	23
 a	3279	3	561	34
 n	3278	2	Single
 n	3280	1	Number
@@ -8300,7 +8300,7 @@ a	3321	key	a
 n	3321	value	Call
 n	3322	1	Name
 a	3323	1	math_min
-a	3323	2	Global	29
+a	3323	2	Global	22
 a	3323	3	565	98
 n	3322	2	Single
 n	3324	1	Number
@@ -8310,7 +8310,7 @@ n	3322	2	Single
 n	3326	1	Call
 n	3327	1	Name
 a	3328	1	math_max
-a	3328	2	Global	30
+a	3328	2	Global	23
 a	3328	3	565	110
 n	3327	2	Single
 n	3329	1	Number
@@ -8547,7 +8547,7 @@ n	3396	init	Initialized
 n	3399	1	Call
 n	3400	1	Name
 a	3401	1	math_sqrt
-a	3401	2	Global	28
+a	3401	2	Global	21
 a	3401	3	575	22
 n	3400	2	Single
 n	3402	1	Binary
@@ -8906,7 +8906,7 @@ a	3523	1	4000000000000000
 a	3523	2	Integer
 n	3522	3	Name
 a	3524	1	math_pi
-a	3524	2	Global	33
+a	3524	2	Global	26
 a	3524	3	585	27
 a	3522	4	585	25
 n	3521	3	Name
@@ -10706,7 +10706,7 @@ a	4191	3	644	24
 n	4190	3	Call
 n	4192	1	Name
 a	4193	1	math_min
-a	4193	2	Global	29
+a	4193	2	Global	22
 a	4193	3	644	28
 n	4192	2	Single
 n	4194	1	Name
@@ -12335,13 +12335,13 @@ a	4811	1	4000000000000000
 a	4811	2	Integer
 n	4810	3	Name
 a	4812	1	math_pi
-a	4812	2	Global	33
+a	4812	2	Global	26
 a	4812	3	704	60
 a	4810	4	704	58
 n	4809	3	Call
 n	4813	1	Name
 a	4814	1	math_min
-a	4814	2	Global	29
+a	4814	2	Global	22
 a	4814	3	704	70
 n	4813	2	Single
 n	4815	1	Number
@@ -12356,7 +12356,7 @@ a	4819	2	Integer
 n	4818	3	Call
 n	4820	1	Name
 a	4821	1	math_floor
-a	4821	2	Global	22
+a	4821	2	Global	15
 a	4821	3	704	86
 n	4820	2	Single
 n	4822	1	Binary
@@ -13159,7 +13159,7 @@ a	5134	2	Decimal
 n	5133	3	Call
 n	5135	1	Name
 a	5136	1	math_min
-a	5136	2	Global	29
+a	5136	2	Global	22
 a	5136	3	723	103
 n	5135	2	Single
 n	5137	1	Number
@@ -13282,12 +13282,12 @@ n	5181	1	Binary
 a	5182	1	Multiply
 n	5182	2	Name
 a	5183	1	math_pi
-a	5183	2	Global	33
+a	5183	2	Global	26
 a	5183	3	729	56
 n	5182	3	Call
 n	5184	1	Name
 a	5185	1	math_min
-a	5185	2	Global	29
+a	5185	2	Global	22
 a	5185	3	729	66
 n	5184	2	Single
 n	5186	1	Number
@@ -13500,7 +13500,7 @@ a	5262	4	737	12
 n	5261	3	Call
 n	5265	1	Name
 a	5266	1	math_max
-a	5266	2	Global	30
+a	5266	2	Global	23
 a	5266	3	737	21
 n	5265	2	Single
 n	5267	1	Number
@@ -13522,7 +13522,7 @@ a	5275	1	4000000000000000
 a	5275	2	Integer
 n	5274	3	Name
 a	5276	1	math_pi
-a	5276	2	Global	33
+a	5276	2	Global	26
 a	5276	3	737	46
 a	5274	4	737	44
 n	5273	3	Binary
@@ -13534,7 +13534,7 @@ a	5278	3	737	57
 n	5277	3	Call
 n	5279	1	Name
 a	5280	1	math_floor
-a	5280	2	Global	22
+a	5280	2	Global	15
 a	5280	3	737	65
 n	5279	2	Single
 n	5281	1	Name
@@ -13683,7 +13683,7 @@ a	5333	1	4000000000000000
 a	5333	2	Integer
 n	5332	3	Name
 a	5334	1	math_pi
-a	5334	2	Global	33
+a	5334	2	Global	26
 a	5334	3	741	47
 a	5332	4	741	45
 n	5331	3	Member
@@ -13711,7 +13711,7 @@ a	5330	4	741	72
 n	5329	3	Call
 n	5341	1	Name
 a	5342	1	math_max
-a	5342	2	Global	30
+a	5342	2	Global	23
 a	5342	3	741	87
 n	5341	2	Single
 n	5343	1	Number
@@ -14520,7 +14520,7 @@ a	5644	3	760	9
 n	5643	3	Call
 n	5645	1	Name
 a	5646	1	math_floor
-a	5646	2	Global	22
+a	5646	2	Global	15
 a	5646	3	760	13
 n	5645	2	Single
 n	5647	1	Name
@@ -15586,7 +15586,7 @@ a	6032	1	Multiply
 n	6032	2	Call
 n	6033	1	Name
 a	6034	1	math_min
-a	6034	2	Global	29
+a	6034	2	Global	22
 a	6034	3	805	24
 n	6033	2	Single
 n	6035	1	Number
@@ -15821,7 +15821,7 @@ n	6123	2	Unary
 a	6124	1	Negate
 n	6124	2	Name
 a	6125	1	math_pi
-a	6125	2	Global	33
+a	6125	2	Global	26
 a	6125	3	813	25
 a	6124	3	813	24
 n	6123	3	Number
@@ -16027,7 +16027,7 @@ a	6199	2	Set
 n	6199	3	Call
 n	6201	1	Name
 a	6202	1	math_sqrt
-a	6202	2	Global	28
+a	6202	2	Global	21
 a	6202	3	820	27
 n	6201	2	Single
 n	6203	1	Number
@@ -16045,7 +16045,7 @@ a	6206	2	Set
 n	6206	3	Call
 n	6208	1	Name
 a	6209	1	math_sqrt
-a	6209	2	Global	28
+a	6209	2	Global	21
 a	6209	3	820	48
 n	6208	2	Single
 n	6210	1	Number
@@ -16079,7 +16079,7 @@ a	6221	2	Set
 n	6221	3	Call
 n	6223	1	Name
 a	6224	1	math_sqrt
-a	6224	2	Global	28
+a	6224	2	Global	21
 a	6224	3	821	27
 n	6223	2	Single
 n	6225	1	Number
@@ -16099,7 +16099,7 @@ a	6230	1	Negate
 n	6230	2	Call
 n	6231	1	Name
 a	6232	1	math_sqrt
-a	6232	2	Global	28
+a	6232	2	Global	21
 a	6232	3	821	49
 n	6231	2	Single
 n	6233	1	Number
@@ -16167,7 +16167,7 @@ n	6256	1	Binary
 a	6257	1	Multiply
 n	6257	2	Name
 a	6258	1	math_pi
-a	6258	2	Global	33
+a	6258	2	Global	26
 a	6258	3	823	36
 n	6257	3	Name
 a	6259	1	p
@@ -16707,7 +16707,7 @@ a	6449	1	Divide
 n	6449	2	Call
 n	6450	1	Name
 a	6451	1	math_round
-a	6451	2	Global	24
+a	6451	2	Global	17
 a	6451	3	849	36
 n	6450	2	Single
 n	6452	1	Binary
@@ -16742,7 +16742,7 @@ n	6461	2	Single
 n	6463	1	Call
 n	6464	1	Name
 a	6465	1	math_round
-a	6465	2	Global	24
+a	6465	2	Global	17
 a	6465	3	850	24
 n	6464	2	Single
 n	6466	1	Name
@@ -17465,7 +17465,7 @@ a	6747	1	Multiply
 n	6747	2	Call
 n	6748	1	Name
 a	6749	1	math_min
-a	6749	2	Global	29
+a	6749	2	Global	22
 a	6749	3	871	113
 n	6748	2	Single
 n	6750	1	Number
@@ -17878,7 +17878,7 @@ a	6905	4	880	31
 n	6904	2	Call
 n	6909	1	Name
 a	6910	1	math_min
-a	6910	2	Global	29
+a	6910	2	Global	22
 a	6910	3	880	38
 n	6909	2	Single
 n	6911	1	Number

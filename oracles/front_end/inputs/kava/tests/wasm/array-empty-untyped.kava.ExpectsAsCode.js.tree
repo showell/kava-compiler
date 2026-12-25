@@ -190,7 +190,7 @@ n	77	statements	Expression
 n	82	1	Call
 n	83	1	Name
 a	84	1	print_line
-a	84	2	Global	19
+a	84	2	Global	12
 a	84	3	10	3
 n	83	2	Single
 n	85	1	Call

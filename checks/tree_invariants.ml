@@ -44,7 +44,7 @@ let rec expression (v : visitor) (e : Ast.js_expression) =
       | Written (Nested (Update { target = written; position; operator_position; _ })) -> at position; at operator_position; [ target v written ]
       | Member { receiver; key; position; _ } | Optional_member { receiver; key; position; _ } -> v.on_position (Some key) position; [ each receiver ]
       | Index { receiver; key; position; _ } | Optional_index { receiver; key; position; _ } -> at position; [ each receiver; each key ]
-      | Call { callee; arguments; position; _ } | Optional_call { callee; arguments; position; _ } | New (callee, arguments, _, position) ->
+      | Call { callee; arguments; position; _ } | Optional_call { callee; arguments; position; _ } ->
         at position; each callee :: Long_lists.map (element v) arguments
       | Chain inner -> [ each inner ]
       | Function definition -> [ function_shape v definition ]
@@ -192,7 +192,7 @@ let check_operation_keys (tree : Ast.js_program) =
     | Written (Nested (Assign { operator = Logically _; target = aimed; position; _ })) -> target_read aimed position
     | Written (Nested (Assign { operator = Set; _ })) -> ()
     | Written (Nested (Update { target = aimed; position; _ })) -> key Step position; target_read aimed position
-    | Call { position; _ } | Optional_call { position; _ } | New (_, _, _, position) -> key Call position
+    | Call { position; _ } | Optional_call { position; _ } -> key Call position
     | Member { position; _ } | Optional_member { position; _ } -> key Member_read position
     | Index { position; _ } | Optional_index { position; _ } -> key Index_read position
     | Array_lit (_, position) -> key Array_literal position
@@ -278,7 +278,7 @@ let operands (e : Ast.js_expression) : Ast.js_expression list =
   | Written (Nested (Update { target; _ })) -> target_operands target
   | Member { receiver; _ } | Optional_member { receiver; _ } -> [ receiver ]
   | Index { receiver; key; _ } | Optional_index { receiver; key; _ } -> [ receiver; key ]
-  | Call { callee; arguments; _ } | Optional_call { callee; arguments; _ } | New (callee, arguments, _, _) -> callee :: element_values arguments
+  | Call { callee; arguments; _ } | Optional_call { callee; arguments; _ } -> callee :: element_values arguments
   | Chain inner -> [ inner ]
   | Function definition -> (match definition.statements with [ Return body ] -> [ body ] | _ -> [])
   | Written (Nested (Destructure (_, value, _))) -> [ value ]
@@ -513,19 +513,6 @@ let check_operand_extents (tokens : Lexer.token array) index_starting (tree : As
       let closing = bracket_partner what p in
       expect what (closing + 1) (Punct "=");
       (match starting 0 what ~own_paren:(-1) (closing + 2) with Some value -> placed p value.last | None -> Unwritten)
-    | New (_, _, _, position) ->
-      let what = where "a `new`" position in
-      let p = token_index what position in
-      (match starting 0 what ~own_paren:(-1) (p + 1) with
-       | None -> Unwritten
-       | Some callee ->
-         if is_at (callee.last + 1) (Punct "(") then begin
-           let closing = bracket_partner what (callee.last + 1) in
-           last_argument_held what operands extents ~opening:(callee.last + 1) ~closing;
-           placed p closing
-         end
-         else if Array.length operands > 1 then broken "F6: %s has arguments but no `(` after its callee" what
-         else placed p callee.last)
     | Binary { position; _ } | Unary { position; _ } | Written (Nested (Assign { position; _ })) | Written (Nested (Update { position; _ })) | Member { position; _ } | Optional_member { position; _ }
     | Index { position; _ } | Optional_index { position; _ } | Call { position; _ } | Optional_call { position; _ }
       when position.origin = Desugared ->
@@ -592,24 +579,13 @@ let check_operand_extents (tokens : Lexer.token array) index_starting (tree : As
       let extent =
         match tokens.(p).kind with
         | Name "function" -> function_extent what position None
-        | Name "new" -> (
-          match starting 0 what ~own_paren:(-1) (p + 1) with
-          | None -> Unwritten
-          | Some callee ->
-            if is_at (callee.last + 1) (Punct "(") then begin
-              let closing = bracket_partner what (callee.last + 1) in
-              last_argument_held what operands extents ~opening:(callee.last + 1) ~closing;
-              placed p closing
-            end
-            else if Array.length operands > 1 then broken "F6: %s has arguments but no `(` after its callee" what
-            else placed p callee.last)
         | Punct ("(" | "?.") ->
           let opening = if is_at p (Punct "?.") then p + 1 else p in
           expect what opening (Punct "(");
           let closing = bracket_partner what opening in
           last_argument_held what operands extents ~opening ~closing;
           (match ending 0 what ~own_paren:(-1) (p - 1) with Some callee -> placed callee.first closing | None -> Unwritten)
-        | _ -> broken "F6: %s sits at no `(`, `?.`, `new`, `super` or `function`" what
+        | _ -> broken "F6: %s sits at no `(`, `?.` or `function`" what
       in
       held "a Call" position span extent;
       extent
@@ -754,8 +730,6 @@ let check_spans (tokens : Lexer.token list) (tree : Ast.js_program) =
     | Written (Nested (Assign { position; span; _ })) -> check "an Assign" position span any
     | Written (Nested (Update { position; span; _ })) -> check "an Update" position span any
     | Call { callee = Function _; arguments = []; position; span } -> check "a named function's wrapper" position span (closes "}")
-    | Call { position; span; _ } when (match Hashtbl.find_opt index_starting position.offset with Some i -> tokens.(i).kind = Name "new" | None -> false) ->
-      check "a class's `new`" position span any
     | Call { position; span; _ } | Optional_call { position; span; _ } -> check "a Call" position span (closes ")")
     | Index { position; span; _ } | Optional_index { position; span; _ } -> check "an Index" position span (closes "]")
     | Member { key; position; span; _ } | Optional_member { key; position; span; _ } -> check "a Member" position span (named key)
@@ -842,7 +816,7 @@ let check_bindings (resolved : Resolve.js_resolved_program) =
         | Written (Nested (Update { target = written; _ })) -> [ target stack written ]
         | Member { receiver; _ } | Optional_member { receiver; _ } -> [ each receiver ]
         | Index { receiver; key; _ } | Optional_index { receiver; key; _ } -> [ each receiver; each key ]
-        | Call { callee; arguments; _ } | Optional_call { callee; arguments; _ } | New (callee, arguments, _, _) -> each callee :: Long_lists.map (element stack) arguments
+        | Call { callee; arguments; _ } | Optional_call { callee; arguments; _ } -> each callee :: Long_lists.map (element stack) arguments
         | Chain inner -> [ each inner ]
         | Function definition -> [ function_shape stack definition ]
         | Written (Nested (Destructure (bound, value, _))) -> [ pattern stack bound; each value ])

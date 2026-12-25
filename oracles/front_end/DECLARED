@@ -43,7 +43,6 @@ node	Logical
 node	Matches
 node	Member
 node	Name
-node	New
 node	NoDefault
 node	NoFinally
 node	NoRest

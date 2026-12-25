@@ -388,7 +388,7 @@ n	132	init	Initialized
 n	135	1	Call
 n	136	1	Name
 a	137	1	math_max
-a	137	2	Global	30
+a	137	2	Global	23
 a	137	3	41	21
 n	136	2	Single
 n	138	1	Number
@@ -398,7 +398,7 @@ n	136	2	Single
 n	140	1	Call
 n	141	1	Name
 a	142	1	math_min
-a	142	2	Global	29
+a	142	2	Global	22
 a	142	3	41	33
 n	141	2	Single
 n	143	1	Name
@@ -426,7 +426,7 @@ n	148	init	Initialized
 n	151	1	Call
 n	152	1	Name
 a	153	1	math_min
-a	153	2	Global	29
+a	153	2	Global	22
 a	153	3	42	19
 n	152	2	Single
 n	154	1	Name
@@ -437,7 +437,7 @@ n	152	2	Single
 n	156	1	Call
 n	157	1	Name
 a	158	1	math_max
-a	158	2	Global	30
+a	158	2	Global	23
 a	158	3	42	35
 n	157	2	Single
 n	159	1	Name
@@ -736,7 +736,7 @@ n	1	statements	Expression
 n	267	1	Call
 n	268	1	Name
 a	269	1	print_line
-a	269	2	Global	19
+a	269	2	Global	12
 a	269	3	73	1
 n	268	2	Single
 n	270	1	Template
@@ -829,7 +829,7 @@ n	1	statements	Expression
 n	305	1	Call
 n	306	1	Name
 a	307	1	print_line
-a	307	2	Global	19
+a	307	2	Global	12
 a	307	3	74	1
 n	306	2	Single
 n	308	1	Template
@@ -899,7 +899,7 @@ n	1	statements	Expression
 n	332	1	Call
 n	333	1	Name
 a	334	1	print_line
-a	334	2	Global	19
+a	334	2	Global	12
 a	334	3	75	1
 n	333	2	Single
 n	335	1	Template
@@ -972,7 +972,7 @@ n	1	statements	Expression
 n	362	1	Call
 n	363	1	Name
 a	364	1	print_line
-a	364	2	Global	19
+a	364	2	Global	12
 a	364	3	76	1
 n	363	2	Single
 n	365	1	Template

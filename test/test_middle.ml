@@ -220,7 +220,6 @@ let () =
       ("x ||= y;", "x ??= y");
       ("++n;", "++n");
       ("--n;", "--n");
-      ("new Map([[\"a\", [1]]]);", "new Map([...])");
       ("o?.k?.[0]?.(z);", "o?.k?.[0]?.(z)");
       ("f(\"q\\\"\\n\", `t`, {}, () => 1, null, undefined, true);", "f(\"q\\\"\\n\", a template, { ... }, a function, null, undefined, true)");
       ("~a >>> 2;", "~a >>> 2") ];
@@ -329,8 +328,6 @@ let () =
     "1:8 type: `void` is only a function's result, written `): void`; a value has a type: name it";
   same "a name inside a record's field and an array" (read_refusal "let r: { ps: Q[] } = { ps: [] };\n")
     "1:14 type: `Q` names no type of this program: declare `type Q = <type>;`, or name a type it declares";
-  same "a Map's type argument names it" (read_refusal "let m = new Map<string, Nope>();\n")
-    "1:25 type: `Nope` names no type of this program: declare `type Nope = <type>;`, or name a type it declares";
   same "a destructuring's type names it" (read_refusal "const { a }: Nope = o;\n")
     "1:14 type: `Nope` names no type of this program: declare `type Nope = <type>;`, or name a type it declares"
 
@@ -471,8 +468,8 @@ let () =
   same "a generator inside a function" (reader_refusal "function g() {\n  size f(n) { return [n]; }\n}") "2:3 a `size` generator stands at the top level"
 
 let () =
-  same "the reader refuses a class, with the parser's text, before it reads a member" (reader_refusal "class C {\n m() {\n return /}/;\n }\n}\n") "1:1 unsupported: classes: Kava has no classes: use a record type and functions that take it, as `benchmark_kava_programs/bank.kava` does";
-  same "near miss: a class expression, the same" (reader_refusal "const C = class {};\n") "1:11 unsupported: classes: Kava has no classes: use a record type and functions that take it, as `benchmark_kava_programs/bank.kava` does";
+  same "the reader refuses a class, with the parser's text, before it reads a member" (reader_refusal "class C {\n m() {\n return /}/;\n }\n}\n") "1:1 unsupported: classes: Kava has no classes: use a record type and functions that take it";
+  same "near miss: a class expression, the same" (reader_refusal "const C = class {};\n") "1:11 unsupported: classes: Kava has no classes: use a record type and functions that take it";
   same "near miss: a name `klass` reads" (reader_refusal "const klass = 1;\n") "<read>";
   same "near miss: a property named `class` reads" (reader_refusal "const o = { class: 1 };\nprint_line(`${o.class} ${o?.class}`);\n") "<read>"
 
@@ -650,35 +647,6 @@ let () =
     "found 3:12 `first` is owned, and this use would share it: hand it over (`own first`) or lend it (`lent first`)";
   same "near miss: handed over with `own`, it is spent there"
     (ownership_outcome "own const queue = [];\nown let first = [\"x\"];\nqueue.push(own first);\nprint_line(`${queue.length}`);\n") "moves [] appends [] takes []";
-  let lent_streets loop = "type Inner = { n: i64 };\ntype Street = { to: string, inner: Inner, path: string[] };\nfunction g(s: string): i64 { return 1; }\nfunction f(lent streets: Map<string, Street[]>): i64 {\n  own const d: Map<string, i64> = new Map();\n  own const kept: Inner[] = [];\n  own const paths: string[][] = [];\n  let t: i64 = 0;\n  for (const street of streets.get(\"x\")) " ^ loop ^ "\n  return t + d.size + kept.length + paths.length;\n}\nprint_line(`${1}`);\n" in
-  same "a string field of a lent Map's item, as a Map's key" (ownership_outcome (lent_streets "d.set(street.to, 1);")) "moves [] appends [] takes []";
-  same "a string field of a lent Map's item, as an argument" (ownership_outcome (lent_streets "t += g(street.to);")) "moves [] appends [] takes []";
-  same "near miss: a record field of it, kept by an owned array"
-    (ownership_outcome (lent_streets "kept.push(street.inner);"))
-    "found 9:52 `street.inner` is lent by `street`, and this use would keep it: use it in place, or hand `street` over whole";
-  same "near miss: an array field of it, kept by an owned array"
-    (ownership_outcome (lent_streets "paths.push(street.path);"))
-    "found 9:53 `street.path` is lent by `street`, and this use would keep it: use it in place, or hand `street` over whole";
-  let lent_values loop = "type Inner = { n: i64 };\ntype Street = { to: string, inner: Inner };\nfunction f(lent streets: Map<string, Street>): i64 {\n  own const d: Map<string, i64> = new Map();\n  own const kept: Inner[] = [];\n  for (const street of streets.values()) " ^ loop ^ "\n  return d.size + kept.length;\n}\nprint_line(`${1}`);\n" in
-  same "a string field of a lent Map's values() item, as a Map's key" (ownership_outcome (lent_values "d.set(street.to, 1);")) "moves [] appends [] takes []";
-  same "near miss: its record field, kept by an owned array"
-    (ownership_outcome (lent_values "kept.push(street.inner);"))
-    "found 6:52 `street.inner` is lent by `street`, and this use would keep it: use it in place, or hand `street` over whole";
-  let lent_found use = "type Inner = { n: i64 };\ntype Street = { to: string, inner: Inner };\nfunction f(lent streets: Street[]): i64 {\n  own const d: Map<string, i64> = new Map();\n  own const kept: Inner[] = [];\n  " ^ use ^ "\n  return d.size + kept.length;\n}\nprint_line(`${1}`);\n" in
-  same "a string field of a lent array's find, as a Map's key"
-    (ownership_outcome (lent_found "d.set(streets.find((s) => s.to === \"x\").to, 1);")) "moves [] appends [] takes []";
-  same "near miss: its record field, kept by an owned array"
-    (ownership_outcome (lent_found "kept.push(streets.find((s) => s.to === \"x\").inner);"))
-    "found 6:13 `streets.inner` is lent by `streets`, which is lent, and this use would keep it: use it in place";
-  same "an owned Map's entry's key kept" (ownership_outcome "own const m: Map<string, number[]> = new Map();\nlet last = \"\";\nfor (const [key, row] of m) last = key;\nprint_line(`${last} ${m.size}`);\n") "moves [] appends [] takes []";
-  same "near miss: its value, an array, kept"
-    (ownership_outcome "own const m: Map<string, number[]> = new Map();\nlet last: number[] = [];\nfor (const [key, row] of m) last = row;\nprint_line(`${last} ${m.size}`);\n")
-    "found 3:36 `row` is an item lent by `m`, and this use would keep it: use it in place, or take it out of `m` (`m.take(...)`)";
-  same "an owned Map of numbers' value kept" (ownership_outcome "own const m: Map<string, number> = new Map();\nlet last = 0;\nfor (const [key, n] of m) last = n;\nprint_line(`${last} ${m.size}`);\n") "moves [] appends [] takes []";
-  same "a string got from an owned Map is a value" (ownership_outcome "own const m: Map<string, string> = new Map();\nm.set(\"a\", \"b\");\nconst s = m.get(\"a\");\nprint_line(`${s} ${m.size}`);\n") "moves [] appends [] takes []";
-  same "near miss: an array got from an owned Map is lent by it"
-    (ownership_outcome "own const m: Map<string, string[]> = new Map();\nm.set(\"a\", []);\nconst s = m.get(\"a\");\nprint_line(`${s} ${m.size}`);\n")
-    "found 3:11 `m.get(...)` is lent by `m`, and this use would keep it: use it in place, or take it out (`m.take(k)`)";
   same "an outer owned name given a new value inside a function is refused"
     (ownership_outcome "own let a: number[] = [1];\nown let b: number[] = [2];\nfunction swap(): void {\n  const t = a.length;\n  a = [t];\n}\nswap();\nprint_line(`${a.length} ${b.length}`);\n")
     "found 5:3 wrong: `a` is owned by the code around this function, and a function changes nothing it didn't create: give it a new value there, from this function's result (`): own T`), or lend it for change (`inout`) and change it in place";
@@ -700,24 +668,25 @@ let () =
     (ownership_outcome (consumer "  for (const x of xs) t = t + x.n;\n  t = t + consume(own xs);"))
     "moves [] appends [] takes []";
   let walker body =
-    "type R = { n: number, parts: number[] };\ntype S = { players: R[], spare: R[] };\nfunction main(): void {\n  own const s: S = { players: [{ n: 1, parts: [1] }], spare: [] };\n  own const xs: number[][] = [[1, 2], [3]];\n  own const m: Map<string, number[]> = new Map();\n  let t: number = 0;\n"
-    ^ body ^ "\n  print_line(`${t} ${s.players.length} ${xs.length} ${m.size}`);\n}\nmain();\n"
+    "type R = { n: number, parts: number[] };\ntype S = { players: R[], spare: R[] };\nfunction main(): void {\n  own const s: S = { players: [{ n: 1, parts: [1] }], spare: [] };\n  own const xs: number[][] = [[1, 2], [3]];\n  let t: number = 0;\n"
+    ^ body ^ "\n  print_line(`${t} ${s.players.length} ${xs.length}`);\n}\nmain();\n"
   in
   same "a walked record field given a new value in its walk is refused"
     (ownership_outcome (walker "  for (const p of s.players) {\n    t = t + p.n;\n    s.players = [];\n  }"))
-    "found 10:5 wrong: this assignment drops what a loop walks, `s.players`, which would free it while the loop still walks it: do it after the loop";
+    "found 9:5 wrong: this assignment drops what a loop walks, `s.players`, which would free it while the loop still walks it: do it after the loop";
   same "a walked item given a new value in its walk is refused"
     (ownership_outcome (walker "  for (const v of xs[0]) {\n    t = t + v;\n    xs[0] = [9];\n  }"))
-    "found 10:5 wrong: this assignment drops what a loop walks, `xs[0]`, which would free it while the loop still walks it: do it after the loop";
-  same "a walked Map value set over in its walk is refused"
-    (ownership_outcome (walker "  for (const v of m.get(\"a\")) {\n    t = t + v;\n    m.set(\"a\", [9]);\n  }"))
-    "found 10:6 wrong: `set` drops what a loop walks, `m.get(\"a\")`, which would free it while the loop still walks it: do it after the loop";
+    "found 9:5 wrong: this assignment drops what a loop walks, `xs[0]`, which would free it while the loop still walks it: do it after the loop";
   same "near miss: a field beside the walked one given a new value"
     (ownership_outcome (walker "  for (const p of s.players) {\n    t = t + p.n;\n    s.spare = [];\n  }"))
     "moves [] appends [] takes []";
   same "near miss: an item of the walked array given a new value"
     (ownership_outcome (walker "  for (const v of xs) {\n    t = t + v.length;\n    xs[1] = [9];\n  }"))
     "moves [] appends [] takes []";
+  let lent_found use = "type Inner = { n: i64 };\ntype Street = { to: string, inner: Inner };\nfunction f(lent streets: Street[]): i64 {\n  own const kept: Inner[] = [];\n  " ^ use ^ "\n  return kept.length;\n}\nprint_line(`${1}`);\n" in
+  same "a record field of a lent array's find, kept by an owned array, is refused"
+    (ownership_outcome (lent_found "kept.push(streets.find((s) => s.to === \"x\").inner);"))
+    "found 5:13 `streets.inner` is lent by `streets`, which is lent, and this use would keep it: use it in place";
   same "`own let` of two names is refused" (ownership_outcome "own let a = \"x\", b = \"y\";\nprint_line(`${a} ${b}`);\n")
     "found 1:9 `own let` and `own const` declare one name";
   same "near miss: one name each" (ownership_outcome "own let a = \"x\";\nown let b = \"y\";\nprint_line(`${a} ${b}`);\n") "moves [] appends [] takes []";
@@ -733,11 +702,6 @@ let () =
   same "near miss: given a new value in the body, it is live again"
     (ownership_outcome "own let s = \"a\";\nlet t = \"\";\nfor (let i = 0; i < 2; ++i) {\n  t = s;\n  s = \"b\";\n}\nprint_line(`${t}`);\n")
     "moves [4:7] appends [] takes []";
-  same "an `expect` holding a take is refused"
-    (ownership_outcome "own const m = new Map([[\"a\", [1]]]);\nexpect m.take(\"a\").length === 1;\nprint_line(`${m.size}`);\n")
-    "expects 2:9 an `expect` only reads, so it can't hold `.take(...)`, which changes what it is called on";
-  same "near miss: an `expect` reading the map"
-    (ownership_outcome "own const m = new Map([[\"a\", [1]]]);\nexpect m.get(\"a\").length === 1;\nprint_line(`${m.size}`);\n") "moves [] appends [] takes []";
   let expecting claim = ownership_outcome ("const q = [1];\nconst k = \"at\";\nexpect " ^ claim ^ ";\nprint_line(`${q.length}`);\n") in
   let refused at what = Printf.sprintf "expects 3:%d an `expect` only reads, so it can't hold %s" at what in
   let push = "`.push(...)`, which changes what it is called on" in
@@ -785,15 +749,6 @@ let () =
     "found 1:19 `take` is kava's: it moves an item out of a Map or an Array, so a method can't be named `take`: name it otherwise";
   same "near miss: a method named otherwise"
     (ownership_outcome "const o = { took: function () { return 1; } };\nprint_line(`${o.took()}`);\n") "moves [] appends [] takes []";
-  same "a `take` called by `?.()` is refused"
-    (ownership_outcome "own const m = new Map([[\"a\", [1]]]);\nprint_line(`${m.take?.(\"a\")}`);\n") "found 2:16 a `take` is called with its arguments at once: write `m.take(k)`";
-  same "near miss: called with its arguments at once"
-    (ownership_outcome "own const m = new Map([[\"a\", [1]]]);\nprint_line(`${m.take(\"a\")}`);\n") "moves [] appends [] takes [2:16/2:21]";
-  same "a variable handed over in a `try` is maybe spent in its `catch`"
-    (ownership_outcome "own let s = \"a\";\nlet t = \"\";\ntry {\n  t = s;\n  throw new Error(\"x\");\n} catch (e) {\n  print_line(`${s}`);\n}\n")
-    "found 7:17 `s` may be spent here: it was handed over at line 4 on a way that reaches here";
-  same "near miss: given a new value in the `catch` first"
-    (ownership_outcome "own let s = \"a\";\nlet t = \"\";\ntry {\n  t = s;\n  throw new Error(\"x\");\n} catch (e) {\n  s = \"b\";\n  print_line(`${s}`);\n}\n") "moves [4:7] appends [] takes []";
   same "a hand-over falling through to the next case is maybe spent there"
     (ownership_outcome "own let s = \"a\";\nlet t = \"\";\nconst k = 1;\nswitch (k) {\n  case 1:\n    t = s;\n  case 2:\n    print_line(`${s}`);\n    break;\n}\n")
     "found 8:19 `s` may be spent here: it was handed over at line 6 on a way that reaches here";
@@ -1150,7 +1105,7 @@ let () =
   same "near miss: `(1) + (2 && 3)`, as parsed, holds" (spans_outcome "(1) + (2 && 3);\n") "holds";
   same "literal and positionless operands at both ends hold"
     (spans_outcome
-       "let o = {};\nf(1, 'a',);\nf({ a: 1 });\nx[0] = -1;\ny = true ? null : `t`;\nz = (1 || 2) * f(x => ({}));\nnew C(1);\nw = [1][0];\nv = !(undefined ?? 0);\n")
+       "let o = {};\nf(1, 'a',);\nf({ a: 1 });\nx[0] = -1;\ny = true ? null : `t`;\nz = (1 || 2) * f(x => ({}));\nw = [1][0];\nv = !(undefined ?? 0);\n")
     "holds";
   List.iter
     (fun text -> same ("a target's receiver no position places holds: " ^ text) (spans_outcome text) "holds")
@@ -1247,7 +1202,6 @@ let () =
       ("`JSON.parse` called", "print_line(`${JSON.parse(\"1\")}`);\n", "builtins 1:15 " ^ json);
       ("`JSON` read by `typeof`", "print_line(typeof JSON);\n", "builtins 1:19 " ^ json);
       ("near miss: a local named `JSON`", "function f() {\n  const JSON = { parse: 1 };\n  return JSON.parse;\n}\nprint_line(`${f()}`);\n", "found");
-      ("near miss: a dictionary is a `Map`", "const m = new Map();\nm.set(\"a\", 1);\nprint_line(`${m.get(\"a\")} ${m.size}`);\n", "found");
       ("`Reflect` called", "Reflect.set({}, \"a\", 1);\n", "builtins 1:1 " ^ reflect);
       ("`Reflect` declared as a local", "const Reflect = 1;\n", "builtins 1:7 " ^ reflect);
       ("near miss: a local named `Reflection`", "const Reflection = 1;\nprint_line(`${Reflection}`);\n", "found");
@@ -1390,10 +1344,6 @@ let () =
     "type P = { n: number, tags: string[] };\nconst mk = (): P => ({ n: 1, tags: [] });\nown const ys: P[] = [];\nys.push(mk());\nprint_line(`${ys.length}`);\n"
     "type P = { n: number, tags: string[] };\nconst mk = (): own P => ({ n: 1, tags: [] });\nown const ys: P[] = [];\nys.push(mk());\nprint_line(`${ys.length}`);\n"
     "found 4:9 fact left out: `mk`'s result isn't declared new, so `ys` would share it: declare it `): own P`";
-  pair "a Map's entries are each new (the orchestrator's 12-17 decision)"
-    "const xs: number[] = [1];\nown const m: Map<string, number[]> = new Map([[\"a\", xs]]);\nprint_line(`${m.size}`);\n"
-    "own const m: Map<string, number[]> = new Map([[\"a\", [1]]]);\nprint_line(`${m.size}`);\n"
-    "found 2:53 fact left out: `xs` isn't held, so another name may share it, and `m` would share it too: hold it (`own let xs = ...`, with a new value) and hand it over (`own xs`), or build a new value from its fields";
   pair "a loan of a value that can change takes a held one"
     "type P = { n: number, tags: string[] };\nfunction f(lent ps: P[]): i64 {\n  return ps.length;\n}\nconst ps: P[] = [];\nprint_line(`${f(lent ps)}`);\n"
     "type P = { n: number, tags: string[] };\nfunction f(lent ps: P[]): i64 {\n  return ps.length;\n}\nown const ps: P[] = [];\nprint_line(`${f(lent ps)}`);\n"
@@ -1729,9 +1679,6 @@ let () =
       ("an unshift",
        "  const xs: P[] = [];\n  xs.unshift(made(1));\n  print_line(`${xs.length}`);\n",
        "  own const xs: P[] = [];\n  xs.unshift(made(1));\n  print_line(`${xs.length}`);\n");
-      ("a Map's set",
-       "  const m: Map<string, P> = new Map();\n  m.set(\"a\", made(1));\n  print_line(`${m.size}`);\n",
-       "  own const m: Map<string, P> = new Map();\n  m.set(\"a\", made(1));\n  print_line(`${m.size}`);\n");
       ("a conditional in a record literal's field",
        "  const b: boolean = true;\n  const w: W = { p: b ? made(1) : made(0), n: 0 };\n  print_line(`${w.n}`);\n",
        "  const b: boolean = true;\n  own const w: W = { p: b ? made(1) : made(0), n: 0 };\n  print_line(`${w.n}`);\n");
@@ -1805,10 +1752,6 @@ let () =
     "type P = { n: number, tags: string[] };\nown const xs: P[] = [{ n: 1, tags: [] }];\nxs.fill({ n: 0, tags: [] });\nprint_line(`${xs.length}`);\n"
     "own const ns: number[] = [1, 2];\nns.fill(0);\nprint_line(`${ns.length}`);\n"
     "found 3:8 wrong: `fill` puts one value in every item of `xs`, so its items would share it: push a new value for each item instead";
-  pair "a Set's add is a store"
-    "own const s = new Set();\nconst a = [1];\ns.add(a);\nprint_line(`${s.size}`);\n"
-    "own const s = new Set();\ns.add([1]);\nprint_line(`${s.size}`);\n"
-    "found 3:7 fact left out: `a` isn't held, so another name may share it, and `s` would share it too: hold it (`own let a = ...`, with a new value) and hand it over (`own a`), or build a new value from its fields, or type the place it goes if it holds a string or a number";
   pair "unshift is a store"
     "type P = { n: number, tags: string[] };\nconst q: P = { n: 1, tags: [] };\nown const xs: P[] = [];\nxs.unshift(q);\nprint_line(`${xs.length}`);\n"
     "type P = { n: number, tags: string[] };\nown const xs: P[] = [];\nxs.unshift({ n: 1, tags: [] });\nprint_line(`${xs.length}`);\n"
@@ -1829,10 +1772,6 @@ let () =
     "const xs = [[1]];\nown const ys = range(1).map(() => xs[0]);\nprint_line(`${ys.length}`);\n"
     "own const ys = range(2).map(() => [0]);\nprint_line(`${ys.length}`);\n"
     "found 2:35 fact left out: `xs[0]` is part of a value that isn't held, so `ys` would share it: build a new value from its fields";
-  pair "a spread inside a new Map's entries"
-    "const es = [[\"a\", [1]]];\nown const m = new Map([...es]);\nprint_line(`${m.size}`);\n"
-    "own const m = new Map([[\"a\", [1]]]);\nprint_line(`${m.size}`);\n"
-    "found 2:24 wrong: `...es` copies entries that can change, so `m` would share them: write each entry in place";
   pair "an object literal's method named like a builtin's copy is no copy"
     "const kept: number[] = [1];\nconst b = { slice(): number[] { return kept; } };\nown const ys: number[] = b.slice();\nprint_line(`${ys.length}`);\n"
     "const kept: number[] = [1];\nconst b = { slice(): number[] { return kept; } };\nown const ys: number[] = kept.slice(0, kept.length);\nprint_line(`${ys.length} ${b.slice().length}`);\n"
@@ -1948,10 +1887,6 @@ let () =
     "type V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\nconst o = { m: function (a) { return 1; } };\nprint_line(`${o.m(lent xs[0])}`);\n"
     "type V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\nprint_line(`${one(lent xs[0])}`);\n"
     "found 10:24 not built yet: `lent xs[0]` goes to `o.m`, and only a declared function's `lent` parameter takes a loan of an item yet: call a declared function whose parameter is `lent`";
-  pair "R9: a Map's value isn't lent"
-    "type V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nown const m: Map<string, V> = new Map();\nprint_line(`${one(lent m.get(\"a\"))}`);\n"
-    "type V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nfunction inMap(lent m: Map<string, V>, key: string): number {\n  return 0;\n}\nown const m: Map<string, V> = new Map();\nprint_line(`${inMap(lent m, \"a\")}`);\n"
-    "found 9:24 not built yet: `lent m.get(\"a\")` lends a Map's value, which kava can't lend yet: lend the Map (`lent m`) and pass the key";
   pair "R10: a callback's item as root"
     "type W = { vs: V[] };\ntype V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nown const ws: W[] = [{ vs: [{ x: 1, tags: [] }] }];\nws.for_each((w) => print_line(`${one(lent w.vs[0])}`));\n"
     "type W = { vs: V[] };\ntype V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nown const ws: W[] = [{ vs: [{ x: 1, tags: [] }] }];\nfor (const w of ws) print_line(`${one(lent w.vs[0])}`);\n"
@@ -1972,10 +1907,6 @@ let () =
     same name (outcome refused) expected;
     same ("near miss: " ^ name) (outcome fixed) "accepted"
   in
-  pair "A4: a for-of over a Map's value, changed through get"
-    "type P = { x: number, tags: string[] };\nown const m: Map<string, P[]> = new Map();\nm.set(\"a\", [{ x: 1, tags: [] }]);\nfor (const p of m.get(\"a\")) {\n  m.get(\"a\").push({ x: 2, tags: [] });\n  print_line(`${p.x}`);\n}\n"
-    "type P = { x: number, tags: string[] };\nown const m: Map<string, P[]> = new Map();\nm.set(\"a\", [{ x: 1, tags: [] }]);\nfor (const p of m.get(\"a\")) {\n  print_line(`${p.x}`);\n}\nm.get(\"a\").push({ x: 2, tags: [] });\n"
-    "found 5:13 wrong: `push` changes `m.get(\"a\")` while its item `p` is still in use (line 6): make the change after the loop, or keep what you need of `p` in a new value before it";
   pair "A4: an item passed to a call stays in use until the call ends"
     "type P = { x: number, tags: string[] };\nfunction show(lent a: P, n: i64): void {\n  print_line(`${a.x} ${n}`);\n}\nown const xs: P[] = [{ x: 1, tags: [] }];\nfor (const p of xs) show(lent p, xs.push({ x: 2, tags: [] }));\n"
     "type P = { x: number, tags: string[] };\nfunction show(lent a: P, n: i64): void {\n  print_line(`${a.x} ${n}`);\n}\nown const xs: P[] = [{ x: 1, tags: [] }];\nfor (const p of xs) {\n  show(lent p, 0);\n  xs.push({ x: 2, tags: [] });\n}\n"
@@ -1992,9 +1923,9 @@ let () =
     "const xs = [[1]];\nfor (const p of xs) {\n  xs?.pop();\n  print_line(`${p.length}`);\n}\n"
     "const xs = [[1]];\nconst ys = [[2]];\nfor (const p of xs) {\n  ys?.pop();\n  print_line(`${p.length}`);\n}\n"
     "found 3:5 wrong: `pop` changes `xs` while its item `p` is still in use (line 4): make the change after the loop, or keep what you need of `p` in a new value before it";
-  pair "A4 near misses: a sibling field's store, a Map walk by its key, a nested walk, break and continue, the name given a new value"
+  pair "A4 near misses: a sibling field's store, a nested walk, break and continue, the name given a new value"
     "type P = { x: number, tags: string[] };\ntype S = { players: P[], keeper: string };\nown const s: S = { players: [{ x: 1, tags: [] }], keeper: \"\" };\nfor (const p of s.players) {\n  s.players.pop();\n  print_line(`${p.x}`);\n}\n"
-    "type P = { x: number, tags: string[] };\ntype S = { players: P[], keeper: string };\nown const s: S = { players: [{ x: 1, tags: [] }], keeper: \"\" };\nfor (const p of s.players) {\n  s.keeper = \"k\";\n  print_line(`${p.x}`);\n}\nown const m: Map<string, P> = new Map();\nm.set(\"a\", { x: 1, tags: [] });\nfor (const [k] of m) {\n  m.set(\"b\", { x: 2, tags: [] });\n  print_line(\"key\");\n}\nown const xs: P[] = [{ x: 1, tags: [] }];\nfor (const p of xs) {\n  for (const q of xs) {\n    if (q.x > 5) break;\n    if (p.x > 5) continue;\n    print_line(`${p.x + q.x}`);\n  }\n}\nown let ws: P[] = [{ x: 1, tags: [] }];\nfor (const w of ws) {\n  ws = [];\n  print_line(`${w.x}`);\n}\n"
+    "type P = { x: number, tags: string[] };\ntype S = { players: P[], keeper: string };\nown const s: S = { players: [{ x: 1, tags: [] }], keeper: \"\" };\nfor (const p of s.players) {\n  s.keeper = \"k\";\n  print_line(`${p.x}`);\n}\nown const xs: P[] = [{ x: 1, tags: [] }];\nfor (const p of xs) {\n  for (const q of xs) {\n    if (q.x > 5) break;\n    if (p.x > 5) continue;\n    print_line(`${p.x + q.x}`);\n  }\n}\nown let ws: P[] = [{ x: 1, tags: [] }];\nfor (const w of ws) {\n  ws = [];\n  print_line(`${w.x}`);\n}\n"
     "found 5:12 wrong: `pop` changes `s.players` while its item `p` is still in use (line 6): make the change after the loop, or keep what you need of `p` in a new value before it";
   ()
 
@@ -2253,7 +2184,7 @@ let () =
       [ "function f(xs: i32[], i: i32, m: Map<string, i32>, x: number): i32 {"; "  let n: i32 = 1;"; "  n += i;"; "  ++n;"; "  xs[i] = math_abs(n);";
         "  const a: i32 = math_abs(n);"; "  const b: i32 = n % i;"; "  const c: i32 = div_trunc(n, i);"; "  const d: i32 = n ** i;"; "  const e: i32 = -n;";
         "  const g: i32 = to_i32(x);"; "  const h: i32 = xs[i];"; "  const k: i32 = m.get(\"a\");"; "  const s: i32 = n * i;"; "  const w: i32 = to_i32_wrapped(x);";
-        "  return a + b;"; "}"; "print_line(`${f([1], 0, new Map(), 1.5)}`);"; "" ]
+        "  return a + b;"; "}"; "print_line(\"\");"; "" ]
   in
   match Kava_program.read ~file:"t.kava" text with
   | Error refusal -> check ("the trap texts' program reads: " ^ refusal.why) false

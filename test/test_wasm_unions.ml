@@ -81,12 +81,7 @@ let () =
     (String.trim (Value_records.dump (Value_records.of_program read facts)))
     "{last, len, start, tag, width} -> value\n{last, x} -> value\n{len, tag} -> value";
   same "no union literal is an Escapes site (a union holds no heap)"
-    (string_of_int (List.length (List.filter (fun (s : Escapes.site) -> s.form = Object_literal) (Escapes.sites escapes)))) "0";
-  same "near miss: a Map's value makes the union record a reference (an object, still lowered)"
-    (let text = fit ^ main_of "  const m: Map<string, Fit> = new Map();\n  m.set(\"a\", { tag: \"Prefix\", len: 4 });\n  const k = m.get(\"a\");\n  print_line(`${k.tag === \"Prefix\" ? k.len : 0}`);\n" in
-     let read, facts, _ = analysed text in
-     String.trim (Value_records.dump (Value_records.of_program read facts)) ^ " / " ^ outcome text)
-    "{len, tag} -> reference: a literal in a place the allow-list doesn't name (4:3) / compiled"
+    (string_of_int (List.length (List.filter (fun (s : Escapes.site) -> s.form = Object_literal) (Escapes.sites escapes)))) "0"
 
 let () =
   let dump text =

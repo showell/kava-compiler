@@ -55,16 +55,20 @@ let outputs_resolve all =
     Corpus.layer_folders
 
 let programs_run all =
-  let expect path run = if not (Sys.file_exists run) then break "programs run" (path ^ " has no " ^ run) in
+  let held_by_a_layer path key =
+    let held = [ "oracles/wasm/programs/" ^ key ^ ".wasm-run"; "oracles/middle/programs/" ^ key ^ ".proved" ] in
+    if not (List.exists Sys.file_exists held) then break "programs run" (path ^ " is held by no layer: none of " ^ String.concat ", " held)
+  in
   List.iter
     (fun path ->
-      if starts_with path "test_programs/wasm/tests/" && Filename.check_suffix path ".kava" then begin
-        let key = String.sub path 14 (String.length path - 14) in
-        let held = [ "oracles/wasm/programs/" ^ key ^ ".wasm-run"; "oracles/middle/programs/" ^ key ^ ".proved" ] in
-        if not (List.exists Sys.file_exists held) then break "programs run" (path ^ " is held by no layer: none of " ^ String.concat ", " held)
-      end
-      else if starts_with path "benchmark_kava_programs/" && Filename.check_suffix path ".kava" then
-        expect path ("oracles/wasm/programs/" ^ path ^ ".wasm-run"))
+      if starts_with path "test_programs/wasm/tests/" && Filename.check_suffix path ".kava" then
+        held_by_a_layer path (String.sub path 14 (String.length path - 14))
+      else if starts_with path "benchmark_kava_programs/" && Filename.check_suffix path ".kava" then begin
+        let run = "oracles/wasm/programs/" ^ path ^ ".wasm-run" and proved = "oracles/middle/programs/" ^ path ^ ".proved" in
+        let is_refused () : bool = List.exists (fun line -> String.starts_with ~prefix:"refused" line) (String.split_on_char '\n' (In_channel.with_open_bin proved In_channel.input_all)) in
+        if not (Sys.file_exists run || (Sys.file_exists proved && is_refused ())) then
+          break "programs run" (path ^ " has no " ^ run ^ ", and its " ^ proved ^ " holds no refusal")
+      end)
     all
 
 let path_char c = match c with 'a' .. 'z' | 'A' .. 'Z' | '0' .. '9' | '_' | '.' | '/' | '-' -> true | _ -> false

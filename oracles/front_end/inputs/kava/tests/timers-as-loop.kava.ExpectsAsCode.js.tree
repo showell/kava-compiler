@@ -62,7 +62,7 @@ n	10	body	Expression
 n	24	1	Call
 n	25	1	Name
 a	26	1	print_line
-a	26	2	Global	19
+a	26	2	Global	12
 a	26	3	7	46
 n	25	2	Single
 n	27	1	Template

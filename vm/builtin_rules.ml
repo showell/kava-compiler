@@ -12,51 +12,11 @@ type array_from_values_result =
 type globals_result = 
 { store : Heap_store.t; values : Heap.value Rlist.t }
 
-type constructed_collected_errors_nothing_program = 
-Collected of Value_rules.collection | Errors of Heap.error_name | Nothing | Program
-
 type object_listing_not_listed_unsupported = 
 Rstr.t option
 
 type globals_name_value = 
 { name : Rstr.t; value : Heap.value }
-
-let error_made (machine : Value_rules.machine) (name : Heap.error_name) (arguments : Builtin_arguments.t) (site : Source_position.t) : Value_rules.got =
-begin
-let message = (if Builtin_arguments.is_absent arguments 0 then (Ok (""))
-else ((Value_rules.text_of ((machine : Value_rules.machine).store) (Builtin_arguments.at arguments 0)))) in
-(match message with
-| Ok (text) -> ((Value_rules.alloc (machine) (Heap.Failure (name, text))))
-| Error (Run_status.Unsupported (why)) -> ((Value_rules.fault_got (machine) (((why) ^ ((Value_rules.line_note (site))))))))
-end
-
-let array_of_length (machine : Value_rules.machine) (length : Heap.value) (site : Source_position.t) : Value_rules.got =
-(match length with
-| Heap.Number (n) when ((Float.is_integer (n)) && ((n >= 0.0)) && ((n <= 4294967295.0))) -> ((Value_rules.alloc (machine) (Heap.array_of ((Rlist.of_list ((List.init ((int_of_float (n))) ((fun _ -> Heap.Undefined)))))))))
-| Heap.Number _ -> ((Value_rules.error_got (machine) (Heap.Range_error) ("Invalid array length") (site)))
-| _ -> ((Value_rules.fault_got (machine) (("unsupported: `new Array(x)` of anything but a length" ^ ((Value_rules.line_note (site))))))))
-
-let constructed (machine : Value_rules.machine) (maker : Heap.value) (callee : Ast.js_expression) (arguments : Builtin_arguments.t) (site : Source_position.t) : Value_rules.got =
-(if (not ((Value_rules.is_running (machine)))) then (begin
-({ machine = machine; value = Heap.Undefined } : Value_rules.got)
-end)
-else (begin
-let made = (match maker with
-| Heap.Reference (id) -> ((match (Heap_store.cell ((machine : Value_rules.machine).store) (id)) with
-| Heap.Builtin (Heap.Make_error (name), _) -> (Errors (name))
-| Heap.Builtin (Heap.Make_map, _) -> (Collected (Value_rules.Is_map))
-| Heap.Builtin (Heap.Make_set, _) -> (Collected (Value_rules.Is_set))
-| Heap.Fun (_) -> (Program)
-| _ -> (Nothing)))
-| _ -> (Nothing)) in
-(match made with
-| Errors (name) -> ((error_made (machine) (name) (arguments) (site)))
-| Collected (collection) -> ((Collection_rules.collection_made (machine) (collection) (arguments) (site)))
-| Program -> ((Value_rules.fault_got (machine) (("unsupported: `new` on a function of the program (constructors and prototypes)" ^ ((Value_rules.line_note (site)))))))
-| Nothing -> ((match (Value_rules.builtin_constructor ((machine : Value_rules.machine).store) (maker)) with
-| Some (name) -> ((Value_rules.fault_got (machine) (("unsupported: `new` of the builtin `" ^ (name) ^ "`" ^ ((Value_rules.line_note (site)))))))
-| None -> ((Value_rules.error_got (machine) (Heap.Type_error) ((((Value_rules.source_text (callee))) ^ " is not a constructor")) (site))))))
-end))
 
 let math (machine : Value_rules.machine) (name : Rstr.t) (arguments : Builtin_arguments.t) (
 function_ : (float -> float)) (site : Source_position.t) : Value_rules.got =
@@ -312,7 +272,6 @@ end)
 | Heap.Is_integer -> ((match (Builtin_arguments.number_at arguments 0) with
 | Some (x) -> (({ machine = machine; value = Heap.Boolean ((((not ((F64.is_nan (x))))) && ((((not ((F64.is_infinite (x))))) && ((F64.is_eq ((F64.div_trunc_by (x) (1.0))) (x))))))) } : Value_rules.got))
 | _ -> (({ machine = machine; value = Heap.Boolean (false) } : Value_rules.got))))
-| Heap.Make_error (name) -> ((Value_rules.fault_got (machine) (("unsupported: calling `" ^ ((Heap.error_name_text (name))) ^ "` without `new`" ^ ((Value_rules.line_note (site)))))))
 | Heap.Array_from when (not ((is_mapped (arguments)))) -> (begin
 let ({ machine = walked; listed = listed; _ } : array_from_values_result) = (array_from_values (machine) (
 (Builtin_arguments.at arguments 0))) in
@@ -324,7 +283,6 @@ end)
 | Heap.Range -> ((match (Builtin_arguments.number_at arguments 0) with
 | Some (n) when (((F64.is_gte (n) (0.0))) && ((((F64.is_lte (n) (10000000.0))) && ((F64.is_eq ((F64.div_trunc_by (n) (1.0))) (n)))))) -> ((Value_rules.alloc (machine) (Heap.array_of ((Rlist.of_list (List.init (int_of_float n) (fun i -> Heap.Number (float_of_int i))))))))
 | _ -> ((Value_rules.fault_got (machine) (("unsupported: `range` of anything but a whole number from 0 to 10,000,000" ^ ((Value_rules.line_note (site)))))))))
-| (Heap.Make_map | Heap.Make_set) -> ((Value_rules.error_got (machine) (Heap.Type_error) (("Constructor " ^ ((Heap.native_name (native))) ^ " requires 'new'")) (site)))
 | (Heap.Array_from | Heap.Log | Heap.Paint (_) | Heap.Move (_) | Heap.Sense (_) | Heap.Timing (_) | Heap.On_click | Heap.On_collect) -> ((Crash.crash "BuiltinRules.native_called: the VM runs a builtin that makes an effect or calls back itself")))
 
 let canvas_natives : Heap.native Rlist.t = (Rlist.of_list [ Heap.Paint (Heap.Background); Heap.Paint (Heap.Fill); Heap.Paint (Heap.No_fill); Heap.Paint (Heap.Stroke); Heap.Paint (Heap.No_stroke); Heap.Paint (Heap.Line); Heap.Paint (Heap.Rect); Heap.Paint (Heap.Circle); Heap.Paint (Heap.Ellipse); Heap.Paint (Heap.Polygon); Heap.Paint (Heap.Words); Heap.Move (Heap.Forward); Heap.Move (Heap.Back); Heap.Move (Heap.Turn); Heap.Move (Heap.Pen_up); Heap.Move (Heap.Pen_down); Heap.Move (Heap.Goto); Heap.Sense (Heap.Mouse_x); Heap.Sense (Heap.Mouse_y); Heap.Sense (Heap.Key_is_down); Heap.On_click; Heap.On_collect ])
@@ -394,22 +352,6 @@ let timer_builtin = (Value_rules.alloc (!s) (Heap.Builtin (native, Heap.Properti
 s := (timer_builtin : Value_rules.got).machine;
 made' := 
 (Rlist.append (!made') (({ name = (Heap.native_name (native)); value = (timer_builtin : Value_rules.got).value } : globals_name_value)));
-()
-end);
-Rlist.iter ((Rlist.of_list [ Heap.Plain_error; Heap.Type_error; Heap.Range_error; Heap.Reference_error; Heap.Syntax_error ])) (fun name ->
-begin
-let maker = (Value_rules.alloc (!s) (Heap.Builtin (Heap.Make_error (name), Heap.Properties.created ()))) in
-s := (maker : Value_rules.got).machine;
-made' := 
-(Rlist.append (!made') (({ name = (Heap.error_name_text (name)); value = (maker : Value_rules.got).value } : globals_name_value)));
-()
-end);
-Rlist.iter ((Rlist.of_list [ Heap.Make_map; Heap.Make_set ])) (fun native ->
-begin
-let maker = (Value_rules.alloc (!s) (Heap.Builtin (native, Heap.Properties.created ()))) in
-s := (maker : Value_rules.got).machine;
-made' := 
-(Rlist.append (!made') (({ name = (Heap.native_name (native)); value = (maker : Value_rules.got).value } : globals_name_value)));
 ()
 end);
 (match library with

@@ -1068,7 +1068,7 @@ n	434	statements	Expression
 n	439	1	Call
 n	440	1	Name
 a	441	1	print_line
-a	441	2	Global	19
+a	441	2	Global	12
 a	441	3	160	3
 n	440	2	Single
 n	442	1	Call

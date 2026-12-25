@@ -470,20 +470,6 @@ and primary parser : Ast.js_expression * state =
   | Name "false" -> (Ast.Boolean false, after)
   | Name "null" -> (Ast.Null, after)
   | Name "undefined" -> (Ast.Undefined, after)
-  | Name "new" -> (
-    if is_punct after "." then refuse_here after "unsupported: `new.target`";
-    let callee, after_name = nested after new_callee in
-    let made, after_callee =
-      match callee with
-      | Ast.Name (("Map" | "Set"), _, _) when is_punct after_name "<" && (is_word after "Map" || is_word after "Set") -> (
-        match Written_type.read_made after.tokens after.token_index with
-        | Ok reading -> (Some reading.read, { after_name with token_index = reading.next })
-        | Error fault -> written_fault after fault)
-      | Ast.Name _ when is_punct after_name "<" -> refuse_here after_name (Shared_refusal.refusal_text New_type_arguments)
-      | _ -> (None, after_name)
-    in
-    let given, after_given = if is_punct after_callee "(" then arguments after_callee else ([], after_callee) in
-    (Ast.New (callee, given, made, site), after_given))
   | Name "function" -> function_expression after site
   | Name text -> if is_reserved text then refuse_here parser ("`" ^ text ^ "` can't start an expression") else (Ast.Name (text, Unresolved, site), after)
   | Punct "(" ->
@@ -539,23 +525,6 @@ and function_rest parser ~name ~position : Ast.js_function_definition * state =
   let parameters, after_list = parameter_list parser in
   let result, after_parameters = result_after after_list in
   function_body after_parameters ~name ~parameters ~result ~position ~functions_before:parser.functions
-
-and new_callee parser : Ast.js_expression * state =
-  let rec more built state =
-    let current = current_token state in
-    let site = current.position in
-    match current.kind with
-    | Punct "." ->
-      let key, after = or_fault (property_name (next_state state)) in
-      more (Ast.Member { receiver = built; key; position = site; span = node_span parser after }) after
-    | Punct "[" ->
-      let key, after_key = expression (next_state state) in
-      let closed = or_fault (expect_punct after_key "]") in
-      more (Ast.Index { receiver = built; key; position = site; span = node_span parser closed }) closed
-    | _ -> (built, state)
-  in
-  let first, after = primary parser in
-  more first after
 
 and object_rest parser site : Ast.js_expression * state =
   let rec more state parts =

@@ -726,7 +726,7 @@ n	162	statements	Expression
 n	282	1	Call
 n	283	1	Name
 a	284	1	print_line
-a	284	2	Global	19
+a	284	2	Global	12
 a	284	3	57	3
 n	283	2	Single
 n	285	1	Binary
@@ -760,7 +760,7 @@ n	162	statements	Expression
 n	295	1	Call
 n	296	1	Name
 a	297	1	print_line
-a	297	2	Global	19
+a	297	2	Global	12
 a	297	3	58	3
 n	296	2	Single
 n	298	1	Binary
@@ -789,7 +789,7 @@ n	162	statements	Expression
 n	306	1	Call
 n	307	1	Name
 a	308	1	print_line
-a	308	2	Global	19
+a	308	2	Global	12
 a	308	3	59	3
 n	307	2	Single
 n	309	1	Conditional

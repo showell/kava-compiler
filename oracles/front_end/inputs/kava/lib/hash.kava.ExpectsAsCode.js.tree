@@ -86,7 +86,7 @@ n	28	init	Initialized
 n	31	1	Call
 n	32	1	Name
 a	33	1	math_floor
-a	33	2	Global	22
+a	33	2	Global	15
 a	33	3	11	22
 n	32	2	Single
 n	34	1	Binary
@@ -142,7 +142,7 @@ n	49	init	Initialized
 n	52	1	Call
 n	53	1	Name
 a	54	1	math_floor
-a	54	2	Global	22
+a	54	2	Global	15
 a	54	3	13	22
 n	53	2	Single
 n	55	1	Binary

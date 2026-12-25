@@ -421,18 +421,6 @@ let () =
   same "near miss: pushing onto each listed item, one of which is the global, is refused"
     (page ~exports:[ "draw" ] "const G: number[][] = [[1]];\nfunction draw(t: number): number { const mine: number[][] = []; const all: number[][][] = [G, mine]; for (const it of all) { it.push([t]); } return to_number(all.length); }\nprint_line(`${draw(1)}`);")
     "a value made during a page's call and kept where `_start`'s values live (a array literal in `draw`: into a global); the page's heap reset would hand its bytes out again, so make it in `_start`";
-  same "a frame's put into a `_start` Map grows its table there: refused"
-    (page ~exports:[ "draw" ] "const M: Map<i32, number> = new Map();\nM.set(0, 1);\nfunction draw(t: number): number { M.set(to_i32(t), 1); return to_number(M.size); }\nprint_line(`${draw(1)}`);")
-    "a value made during a page's call and kept where `_start`'s values live (a Map or Set growth in `draw`: into a global); the page's heap reset would hand its bytes out again, so make it in `_start`";
-  same "near miss: a frame's put into its own Map is kept"
-    (page ~exports:[ "draw" ] "const M: Map<i32, number> = new Map();\nM.set(0, 1);\nfunction draw(t: number): number { const mine: Map<i32, number> = new Map(); mine.set(to_i32(t), 1); return to_number(mine.size + M.size); }\nprint_line(`${draw(1)}`);")
-    "kept";
-  same "a frame's add into a `_start` Set: refused"
-    (page ~exports:[ "draw" ] "const S: Set<i32> = new Set();\nfunction draw(t: number): number { S.add(to_i32(t)); return to_number(S.size); }\nprint_line(`${draw(1)}`);")
-    "a value made during a page's call and kept where `_start`'s values live (a Map or Set growth in `draw`: into a global); the page's heap reset would hand its bytes out again, so make it in `_start`";
-  same "near miss: `_start`'s own add is kept"
-    (page ~exports:[ "draw" ] "const S: Set<i32> = new Set();\nS.add(1);\nfunction draw(t: number): number { return to_number(S.size) + t; }\nprint_line(`${draw(1)}`);")
-    "kept";
   same "an object a function always makes new, written by a frame: kept"
     (page ~exports:[ "draw" ] "type V = { x: number };\ntype H = { v: V };\nconst G: H = { v: { x: 0 } };\nfunction pick(a: H, b: H, k: number): H { if (k > 0) return a; return b; }\nfunction make(t: number): H { return { v: { x: t } }; }\nfunction draw(t: number): number { const m: H = make(t); const h: H = pick(G, m, t); m.v = { x: t }; return h.v.x; }\nprint_line(`${draw(1)}`);")
     "kept";
@@ -732,12 +720,6 @@ let () =
   values_unrefused "near miss: a field written in a sort's comparator"
     (v1 ^ main_of "  const vs: V[] = [{ x: 2, y: 1 }, { x: 1, y: 2 }];\n  vs.sort((l, r) => {\n    l.y = 0;\n    return l.x - r.x;\n  });\n  print_line(`${vs[0].x}`);\n")
     "{x, y} -> reference: a field written";
-  values "near miss: a Map's value"
-    (v1 ^ adder ^ main_of "  const a: V = { x: 1, y: 2 };\n  const m: Map<string, V> = new Map();\n  m.set(\"a\", add(a, a));\n  print_line(`${a.x}`);\n")
-    "{x, y} -> reference: a use the allow-list doesn't name";
-  values "near miss: walked out of a Map, never set into one"
-    (v1 ^ adder ^ main_of "  const m: Map<string, V> = new Map();\n  let t: number = 0;\n  for (const v of m.values()) {\n    t = t + v.x;\n  }\n  print_line(`${add({ x: t, y: 1 }, { x: 1, y: 1 }).x}`);\n")
-    "{x, y} -> reference: a walk of a Map or a Set, or a pattern, names one";
   values "a call whose record answer is dropped, a whole statement: still a value"
     (v1 ^ adder ^ main_of "  const a: V = { x: 1, y: 2 };\n  add(a, a);\n  print_line(`${add(a, a).x}`);\n") "{x, y} -> value";
   values "two record types of one name set: a number field beside a written record's (every fields list read)"
@@ -790,9 +772,6 @@ let () =
   owned_pin "near miss: a Plain temporary lent to the owned array's helper stays Escapes'"
     "function sum(lent xs: i32[]): i64 {\n  return xs.length;\n}\nfunction main(): void {\n  own const os: i32[] = [1, 2];\n  const ps: i32[] = [3];\n  print_line(`${sum(lent os) + sum(lent ps)}`);\n}\nmain();\n"
     "owner main own const os\nowner-held main array literal\n";
-  owned_pin "an owned Map's value and an owned record's field, stored after"
-    (rows ^ "function main(): void {\n  own const m: Map<string, R[]> = new Map();\n  m.set(\"a\", [{ n: 1, s: \"x\" }]);\n  own let r: R = { n: 0, s: \"y\" };\n  r = { n: 2, s: \"z\" };\n  print_line(`${m.size} ${r.n}`);\n}\nmain();\n")
-    "owner main own const m\nowner main own r\nowner-held main Map or Set\nowner-held main array literal\nowner-held main object literal\nowner-held main object literal\nowner-held main object literal\n";
   grows "a loop in each function of a call chain" loop_chain 40;
   grows "a call chain" call_chain 40;
   grows "a recursive ring" ring 40;

@@ -12,15 +12,10 @@ type conversion_asked = { subject : Heap.value; key : Rstr.t }
 
 type origin = Written of Ast.js_expression | Argument | Nested
 
-type kind = Object_kind | Array_kind of int | Function_kind | Builtin_kind | Error_kind | Map_kind | Set_kind | Iterator_kind
-
-type collection = Is_map | Is_set
+type kind = Object_kind | Array_kind of int | Function_kind | Builtin_kind | Error_kind | Iterator_kind
 
 type uncaught_ending_result = 
 Uncaught of Rstr.t | Faulted of Rstr.t
-
-type builtin_constructor_error = 
-Not_builtin
 
 type numbered_places_error = 
 Unnumbered
@@ -56,14 +51,14 @@ begin
 let held = (match subject with
 | Heap.Reference (id) -> ((match (Heap_store.cell (store) (id)) with
 | Heap.Object (properties) -> ((match (Heap.found_property (properties) (key)) with
-| Some (found) -> (Ok (found))
-| None -> (Error (Heap.Missing))))
-| _ -> (Error (Heap.Missing))))
-| _ -> (Error (Heap.Missing))) in
+| Some (found) -> (Some (found))
+| None -> (None)))
+| _ -> (None)))
+| _ -> (None)) in
 (match held with
-| Ok (value) when (Rstr.is_eq ((type_of (store) (value))) ("function")) -> (Callable)
-| Ok (_) -> (Not_callable)
-| Error (Heap.Missing) -> (Absent))
+| Some (value) when (Rstr.is_eq ((type_of (store) (value))) ("function")) -> (Callable)
+| Some (_) -> (Not_callable)
+| None -> (Absent))
 end
 
 let conversion_unsupported (key : Rstr.t) : Rstr.t =
@@ -139,8 +134,6 @@ Error (Run_status.Unsupported ((conversion_unsupported (key))))) in
 | (Not_callable, Callable) -> ((Run_status.or_refused ((called ("valueOf")))))
 | (Not_callable, _) -> ((raise (Run_status.Refused (Run_status.Unsupported (primitive_unsupported))))))
 end)
-| Heap.Map_of (_) -> ("[object Map]")
-| Heap.Set_of (_) -> ("[object Set]")
 | Heap.Failure (name, "") -> ((Heap.error_name_text (name)))
 | Heap.Failure (name, message) -> ((((Heap.error_name_text (name))) ^ ": " ^ (message)))
 | _ -> ((raise (Run_status.Refused (Run_status.Unsupported ("unsupported: turning a function or a builtin object into text"))))))))
@@ -586,8 +579,6 @@ let kind_of (store : Heap_store.t) (id : int) : kind =
 | Heap.Namespace (_, _) -> (Builtin_kind)
 | Heap.Timer_handle (_) -> (Builtin_kind)
 | Heap.Failure (_, _) -> (Error_kind)
-| Heap.Map_of (_) -> (Map_kind)
-| Heap.Set_of (_) -> (Set_kind)
 | Heap.Iteration (_) -> (Iterator_kind)
 | (Heap.Unready_variable | Heap.Variable (_) | Heap.Environment (_)) -> ((Crash.crash "ValueRules.kind_of: no JavaScript value refers to a VM box or an environment")))
 
@@ -671,22 +662,6 @@ else
   | Ok value -> { machine; value }
   | Error why -> fault_got machine (why ^ line_note site)
 
-let collection_name (collection : collection) : Rstr.t =
-(match collection with
-| Is_map -> ("Map")
-| Is_set -> ("Set"))
-
-let collection_property (machine : machine) (collection : collection) (table : Heap.table) (key : Rstr.t) (site : Source_position.t) : got =
-(if (Rstr.is_eq (key) ("size")) then (begin
-({ machine = machine; value = Heap.Number ((U64.to_f64 ((table : Heap.table).size))) } : got)
-end)
-else ((if (((is_prototype_name (key))) || ((Rlist.contains ~eq:Rstr.is_eq ((Rlist.of_list [ "get"; "set"; "add"; "has"; "delete"; "clear"; "forEach"; "keys"; "values"; "entries" ])) (key)))) then (begin
-(fault_got (machine) (("unsupported: the " ^ ((collection_name (collection))) ^ " method `" ^ (key) ^ "` outside a call" ^ ((line_note (site))))))
-end)
-else (begin
-({ machine = machine; value = Heap.Undefined } : got)
-end))))
-
 let property (machine : machine) (
 object_ : Heap.value) (key : Rstr.t) (site : Source_position.t) : got =
 (match object_ with
@@ -716,8 +691,6 @@ end)
 end)
 | Heap.Fun (_) -> ((fault_got (machine) (("unsupported: a function's properties (`" ^ (key) ^ "`)" ^ ((line_note (site)))))))
 | Heap.Timer_handle (_) -> ((fault_got (machine) (("unsupported: a timer's properties (`" ^ (key) ^ "`)" ^ ((line_note (site)))))))
-| (Heap.Map_of (_) as cell) -> ((collection_property (machine) (Is_map) ((Heap.table_of (cell))) (key) (site)))
-| (Heap.Set_of (_) as cell) -> ((collection_property (machine) (Is_set) ((Heap.table_of (cell))) (key) (site)))
 | Heap.Iteration (_) -> ((fault_got (machine) (("unsupported: an iterator's properties and methods (`" ^ (key) ^ "`)" ^ ((line_note (site)))))))
 | (Heap.Unready_variable | Heap.Variable (_) | Heap.Environment (_)) -> ((Crash.crash "ValueRules.property: no JavaScript value refers to a VM box or an environment"))
 | Heap.Failure (name, message) -> ((match key with
@@ -781,7 +754,6 @@ else (begin
 | Error (Inspect.Not_index) -> ((fault_got (machine) (("unsupported: writing an array's `length` or a named property" ^ ((line_note (site))))))))
 end)
 | Error_kind -> ((fault_got (machine) (("unsupported: writing a property of an error" ^ ((line_note (site)))))))
-| (Map_kind | Set_kind) -> ((fault_got (machine) (("unsupported: writing a property of a Map or a Set (use its methods)" ^ ((line_note (site)))))))
 | _ -> ((fault_got (machine) (("unsupported: writing a property of a function or a builtin" ^ ((line_note (site)))))))))
 | (Heap.Null | Heap.Undefined) -> (begin
 let nothing = (if ((object_) = (Heap.Null)) then (begin

@@ -53,8 +53,8 @@ let () =
   check "the first repeated name" (Scope_layout.repeated_name [ "a"; "b"; "b"; "a" ] = Some "b");
   check "no name repeated" (Scope_layout.repeated_name [ "a"; "b" ] = None);
   let parse_fault text = match Parser.unresolved_program text with Ok _ -> "parsed" | Error (fault : Lexer.fault) -> fault.why in
-  check "a class is refused by name (Steve 12-25: \"Let's eliminate classes from kava for now\")" (parse_fault "class A {}" = "unsupported: classes: Kava has no classes: use a record type and functions that take it, as `benchmark_kava_programs/bank.kava` does");
-  check "a class expression gets the same refusal" (parse_fault "const A = class {};" = "unsupported: classes: Kava has no classes: use a record type and functions that take it, as `benchmark_kava_programs/bank.kava` does");
+  check "a class is refused by name (Steve 12-25: \"Let's eliminate classes from kava for now\")" (parse_fault "class A {}" = "unsupported: classes: Kava has no classes: use a record type and functions that take it");
+  check "a class expression gets the same refusal" (parse_fault "const A = class {};" = "unsupported: classes: Kava has no classes: use a record type and functions that take it");
   check "near miss: a name `klass` reads" (parse_fault "const klass = 1;" = "parsed");
   check "the offset of `bc` in \"a\\n  bc\" is 4, on line 2, column 3"
     (match Lexer.tokens "a\n  bc" with
@@ -247,8 +247,6 @@ let () =
   check_outcome "near miss: a comparison" "x < Foo;" "parsed";
   check_outcome "for ... in" "for (let k in o) {}" "1:6 unsupported: `for ... in` (use `for ... of` over Object.keys)";
   check_outcome "for ... of" "for (let k of o) {}" "parsed";
-  check_outcome "new.target" "new.target;" "1:4 unsupported: `new.target`";
-  check_outcome "new of a name" "new Foo();" "parsed";
   check_outcome "a tagged template" "f`x`;" "1:2 unsupported: tagged templates";
   check_outcome "a template as an argument" "f(`x`);" "parsed";
   check_outcome "an operator after ?." "a?.+b;" "1:4 expected a property's name, `[` or `(` after `?.`, found `+`";
@@ -257,11 +255,6 @@ let () =
   check_outcome "another key in an object literal" "({proto: 1});" "parsed";
   check_outcome "a getter in an object literal" "({ get x() {} });" "1:4 unsupported: getters, setters and async methods";
   check_outcome "a property named get" "({ get: 1 });" "parsed";
-  let type_argument = "a type argument on `new` is kava's, read in a .kava file; JavaScript reads `new Set<i64>(xs)` as the comparisons `(new Set < i64) > (xs)`" in
-  check_outcome "a Set's type argument on new, read as TypeScript reads it (Steve 12-17: \"We generally want to match TypeScript more than JavaScript\")" "const s = new Set<i64>([1]);" "parsed";
-  check_outcome "a type argument on another name's new" "const s = new Foo<i64>([1]);" ("1:18 " ^ type_argument);
-  check_outcome "new's instance compared, in parentheses" "const b = (new Set) < 3;" "parsed";
-  check_outcome "new's instance compared, after its arguments" "const b = new Set() < 3;" "parsed";
   check_outcome "a function as an if's lone body" "if (x) function f() {}" "1:8 unsupported: a function declared as the lone body of `if`, `while` or `for` (put it in a block)";
   check_outcome "a function in an if's block" "if (x) { function f() {} }" "parsed";
   check_outcome "loose equality" "x == y;" "1:3 unsupported: loose equality, use `===` or `!==` (`==`)";
@@ -286,7 +279,7 @@ let () =
         printed;
       !found
   in
-  check "a canvas name in a canvas program is global, after the core's" (slot_of Ast.Canvas "fill;" "fill" = "Global 23");
+  check "a canvas name in a canvas program is global, after the core's" (slot_of Ast.Canvas "fill;" "fill" = "Global 16");
   check "a canvas name in a core program is undeclared" (slot_of Ast.Core "fill;" "fill" = "Undeclared");
   check "a core name is global" (slot_of Ast.Core "console;" "console" = "Global 0");
   check "a name one function out is one hop away" (slot_of Ast.Core "let a = 1; function f(p) { return a; }" "a" = "Local 1 0");

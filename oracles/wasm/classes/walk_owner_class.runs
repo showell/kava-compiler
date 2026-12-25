@@ -1,72 +1,54 @@
 == walk-class-name-given.kava
-54741 2 2 2 2 3 3
+54741 2 2 2 2 3
 [exit 0]
 == walk-class-name-other_given.kava
-7200 2 2 2 2 3 3
+7200 2 2 2 2 3
 [exit 0]
 == walk-class-part-given.kava
-54741 2 2 2 2 3 3
+54741 2 2 2 2 3
 [exit 0]
 == walk-class-part-other_given.kava
-7200 2 2 2 2 3 3
+7200 2 2 2 2 3
 [exit 0]
 == walk-class-paren-given.kava
-54741 2 2 2 2 3 3
+54741 2 2 2 2 3
 [exit 0]
 == walk-class-paren-other_given.kava
-7200 2 2 2 2 3 3
+7200 2 2 2 2 3
 [exit 0]
 == walk-class-cond_part-given.kava
-33291 2 2 2 2 3 3
+33291 2 2 2 2 3
 [exit 0]
 == walk-class-cond_part-other_given.kava
-31050 2 2 2 2 3 3
+31050 2 2 2 2 3
 [exit 0]
 == walk-class-cond_name-given.kava
-33291 2 2 2 2 3 3
+33291 2 2 2 2 3
 [exit 0]
 == walk-class-cond_name-other_given.kava
-31050 2 2 2 2 3 3
+31050 2 2 2 2 3
 [exit 0]
 == walk-class-cond_mixed-given.kava
-33291 2 2 2 2 3 3
+33291 2 2 2 2 3
 [exit 0]
 == walk-class-cond_mixed-other_given.kava
-31050 2 2 2 2 3 3
+31050 2 2 2 2 3
 [exit 0]
 == walk-class-cond_member-given.kava
-33291 2 2 2 2 3 3
+33291 2 2 2 2 3
 [exit 0]
 == walk-class-cond_member-other_given.kava
-31050 2 2 2 2 3 3
-[exit 0]
-== walk-class-map_set-given.kava
-94500 2 2 2 2 0 3
-[exit 0]
-== walk-class-map_set-other_given.kava
-188080 2 2 2 2 4 3
-[exit 0]
-== walk-class-set_add-given.kava
-2700 2 2 2 2 3 3
-[exit 0]
-== walk-class-set_add-other_given.kava
-13400 2 2 2 2 3 3
+31050 2 2 2 2 3
 [exit 0]
 == walk-class-string-given.kava
-8712 2 2 2 2 3 4
+8712 2 2 2 2 4
 [exit 0]
 == walk-class-string-other_given.kava
-7200 2 2 2 2 3 3
+7200 2 2 2 2 3
 [exit 0]
 == walk-class-top_level-given.kava
-54741 2 2 2 2 3 3
+54741 2 2 2 2 3
 [exit 0]
 == walk-class-top_level-other_given.kava
-7200 2 2 2 2 3 3
-[exit 0]
-== walk-class-map_values-given.kava
-47250 2 2 2 2 0 3
-[exit 0]
-== walk-class-map_values-other_given.kava
-140830 2 2 2 2 3 3
+7200 2 2 2 2 3
 [exit 0]

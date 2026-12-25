@@ -23,6 +23,5 @@ TypeError | Cannot destructure property 'a' of 'object null' as it is null.
 TypeError | number 5 is not iterable (cannot read property Symbol(Symbol.iterator))
 TypeError | Cannot read properties of undefined (reading 'b')
 TypeError | Reduce of empty array with no initial value
-TypeError | m is not a constructor
 RangeError | Maximum call stack size exceeded
 [exit 0]

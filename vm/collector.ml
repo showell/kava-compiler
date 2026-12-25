@@ -26,11 +26,6 @@ let with_references_of (waiting : waiting) (cell : Heap.cell) : unit =
   | Heap.Fun { fun_ = _; scope; _ } -> waiting_with waiting scope
   | Heap.Environment { code = _; boxes; _ } -> Rlist.iter boxes (waiting_with waiting)
   | Heap.Variable value -> with_value waiting value
-  | Heap.Map_of _ | Heap.Set_of _ ->
-    Rlist.iter (Heap.table_of cell).entries (fun (entry : Heap.entry) ->
-      match entry.held with
-      | Heap.Standing { key; value; _ } -> with_value waiting key; with_value waiting value
-      | Heap.Gone -> ())
   | Heap.Iteration { source; view = _; next = _; _ } -> waiting_with waiting source
   | Heap.Unready_variable | Heap.Timer_handle _ | Heap.Failure (_, _) -> ()
 

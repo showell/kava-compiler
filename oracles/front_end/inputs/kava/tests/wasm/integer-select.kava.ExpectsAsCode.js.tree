@@ -1059,7 +1059,7 @@ n	313	statements	Expression
 n	361	1	Call
 n	362	1	Name
 a	363	1	print_line
-a	363	2	Global	19
+a	363	2	Global	12
 a	363	3	86	3
 n	362	2	Single
 n	364	1	Template
@@ -1266,7 +1266,7 @@ n	1	statements	Expression
 n	434	1	Call
 n	435	1	Name
 a	436	1	print_line
-a	436	2	Global	19
+a	436	2	Global	12
 a	436	3	101	1
 n	435	2	Single
 n	437	1	Template
@@ -1327,7 +1327,7 @@ n	1	statements	Expression
 n	456	1	Call
 n	457	1	Name
 a	458	1	print_line
-a	458	2	Global	19
+a	458	2	Global	12
 a	458	3	102	1
 n	457	2	Single
 n	459	1	Template
@@ -1373,7 +1373,7 @@ n	1	statements	Expression
 n	473	1	Call
 n	474	1	Name
 a	475	1	print_line
-a	475	2	Global	19
+a	475	2	Global	12
 a	475	3	103	1
 n	474	2	Single
 n	476	1	Template
@@ -1450,7 +1450,7 @@ n	1	statements	Expression
 n	503	1	Call
 n	504	1	Name
 a	505	1	print_line
-a	505	2	Global	19
+a	505	2	Global	12
 a	505	3	104	1
 n	504	2	Single
 n	506	1	Template
@@ -1532,7 +1532,7 @@ n	1	statements	Expression
 n	538	1	Call
 n	539	1	Name
 a	540	1	print_line
-a	540	2	Global	19
+a	540	2	Global	12
 a	540	3	105	1
 n	539	2	Single
 n	541	1	Template
@@ -1596,7 +1596,7 @@ n	1	statements	Expression
 n	565	1	Call
 n	566	1	Name
 a	567	1	print_line
-a	567	2	Global	19
+a	567	2	Global	12
 a	567	3	106	1
 n	566	2	Single
 n	568	1	Template
@@ -1684,7 +1684,7 @@ n	1	statements	Expression
 n	602	1	Call
 n	603	1	Name
 a	604	1	print_line
-a	604	2	Global	19
+a	604	2	Global	12
 a	604	3	107	1
 n	603	2	Single
 n	605	1	Template
@@ -1757,7 +1757,7 @@ n	1	statements	Expression
 n	632	1	Call
 n	633	1	Name
 a	634	1	print_line
-a	634	2	Global	19
+a	634	2	Global	12
 a	634	3	108	1
 n	633	2	Single
 n	635	1	Template
@@ -1818,7 +1818,7 @@ n	1	statements	Expression
 n	656	1	Call
 n	657	1	Name
 a	658	1	print_line
-a	658	2	Global	19
+a	658	2	Global	12
 a	658	3	109	1
 n	657	2	Single
 n	659	1	Template
@@ -1860,7 +1860,7 @@ n	1	statements	Expression
 n	673	1	Call
 n	674	1	Name
 a	675	1	print_line
-a	675	2	Global	19
+a	675	2	Global	12
 a	675	3	110	1
 n	674	2	Single
 n	676	1	Template
@@ -1974,7 +1974,7 @@ n	1	statements	Expression
 n	718	1	Call
 n	719	1	Name
 a	720	1	print_line
-a	720	2	Global	19
+a	720	2	Global	12
 a	720	3	111	1
 n	719	2	Single
 n	721	1	Template
@@ -2048,7 +2048,7 @@ n	1	statements	Expression
 n	747	1	Call
 n	748	1	Name
 a	749	1	print_line
-a	749	2	Global	19
+a	749	2	Global	12
 a	749	3	112	1
 n	748	2	Single
 n	750	1	Template
@@ -2119,7 +2119,7 @@ n	1	statements	Expression
 n	775	1	Call
 n	776	1	Name
 a	777	1	print_line
-a	777	2	Global	19
+a	777	2	Global	12
 a	777	3	114	1
 n	776	2	Single
 n	778	1	Template

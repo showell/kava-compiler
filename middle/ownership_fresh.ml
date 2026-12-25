@@ -157,25 +157,6 @@ let rec shared_refusal ?given_back ?lending (code : Ast.expression) (shape : Kav
              (Printf.sprintf
                 "`%s` calls a function this program doesn't declare, so kava can't see its result is new, and %s could share it: declare the function in this program with its result `): own T`, or build a new value here"
                 (text ()) into)))
-    | New (Name (("Map" | "Set") as made, Global _, _), arguments, _, _) -> (
-      match arguments with
-      | [] -> None
-      | [ Single (Array_lit (entries, _)) ] ->
-        first_found entries (fun (element : Ast.element) ->
-            match (made, element, shape) with
-            | "Map", Single (Array_lit ([ Single _; Single value ], _)), Some (Map_of (_, value_shape)) -> shared_refusal value (Some value_shape) ~into flow
-            | "Map", Single (Array_lit ([ Single _; Single value ], _)), _ -> shared_refusal value None ~into flow
-            | "Set", Single item, Some (Set_of item_shape) -> shared_refusal item (Some item_shape) ~into flow
-            | _, Single entry, _ -> shared_refusal entry None ~into flow
-            | _, Spread (spread, spread_at), _ ->
-              Some
-                { at = Some spread_at;
-                  why = wrong (Printf.sprintf "`...%s` copies entries that can change, so %s would share them: write each entry in place" (Expression_text.spelling spread) into) })
-      | _ ->
-        placed
-          (wrong
-             (Printf.sprintf "`new %s(...)` of a value keeps the values it is given, so %s could share them: write its entries in place, or make it empty and add each new value"
-                made into)))
     | Member { key = "length" | "size"; _ } | Optional_member { key = "length" | "size"; _ } -> None
     | Member _ | Index _ | Optional_member _ | Optional_index _ | Chain _ -> (
       match Ownership_holds.part code flow with Some _ -> None | None -> ( match Ownership_holds.held code flow with Some _ -> None | None -> part_of_plain ()))

@@ -96,10 +96,6 @@ const cases = [
   },
   () => [].reduce((a, b) => a),
   () => {
-    const m = Math.floor;
-    new m();
-  },
-  () => {
     function f(n) {
       return f(n + 1);
     }

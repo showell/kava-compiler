@@ -1,0 +1,5 @@
+// Kava has no `new` (Steve 12-25: "yes, delete Map and Set with new"). Maps
+// and Sets come back with their columns, made by builtins; until then the
+// refusal names the fix, an array or a record.
+const counts: Map<string, i64> = new Map();
+print_line(`${counts.size}`);

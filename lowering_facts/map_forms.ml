@@ -75,16 +75,6 @@ let collection_method ~kind_of (e : expression) : string option =
   | Call { callee = Member { receiver; key; _ }; _ } when is_collection (kind_of receiver) -> Some key
   | _ -> None
 
-let is_made (e : expression) : bool =
-  match e with
-  | New (Name (("Map" | "Set"), Global _, _), [], _, _) -> true
-  | _ -> false
-
-let is_made_with_source (e : expression) : bool =
-  match e with
-  | New (Name (("Map" | "Set"), Global _, _), _ :: _, _, _) -> true
-  | _ -> false
-
 type target = { name : string; slot : slot; at : Source_position.t }
 
 let named (pattern : pattern) : target option =

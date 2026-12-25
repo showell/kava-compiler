@@ -233,7 +233,7 @@ let facts (resolved : Resolve.resolved_program) =
       (match constant_key key with Some named -> member_key named position | None -> ());
       next [ Expression receiver; Expression key ]
     | Call { callee; arguments; position; _ } -> builtin_called callee arguments position; next (Expression callee :: elements arguments)
-    | Optional_call { callee; arguments; _ } | New (callee, arguments, _, _) -> next (Expression callee :: elements arguments)
+    | Optional_call { callee; arguments; _ } -> next (Expression callee :: elements arguments)
     | Chain inner -> next [ Expression inner ]
     | Function definition -> function_walk ~name:definition.name definition
     | Written _ -> .

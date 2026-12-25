@@ -637,7 +637,7 @@ n	222	2	Expression
 n	238	1	Call
 n	239	1	Name
 a	240	1	print_line
-a	240	2	Global	19
+a	240	2	Global	12
 a	240	3	48	58
 n	239	2	Single
 n	241	1	Template
@@ -675,7 +675,7 @@ n	222	3	Expression
 n	253	1	Call
 n	254	1	Name
 a	255	1	print_line
-a	255	2	Global	19
+a	255	2	Global	12
 a	255	3	49	6
 n	254	2	Single
 n	256	1	Text

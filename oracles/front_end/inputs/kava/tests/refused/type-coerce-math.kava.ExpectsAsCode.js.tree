@@ -21,7 +21,7 @@ n	6	init	Initialized
 n	9	1	Call
 n	10	1	Name
 a	11	1	math_floor
-a	11	2	Global	22
+a	11	2	Global	15
 a	11	3	2	13
 n	10	2	Single
 n	12	1	Name
@@ -41,7 +41,7 @@ n	1	statements	Expression
 n	16	1	Call
 n	17	1	Name
 a	18	1	print_line
-a	18	2	Global	19
+a	18	2	Global	12
 a	18	3	5	1
 n	17	2	Single
 n	19	1	Template

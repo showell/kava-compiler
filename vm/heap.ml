@@ -5,9 +5,6 @@ type cell_environment =
 
 type value = Number of float | Text of Text_value.t | Boolean of bool | Null | Undefined | Reference of int
 
-type held_standing = 
-{ key : value; value : value }
-
 type property = { key : Rstr.t; value : value }
 
 module Properties : sig
@@ -175,7 +172,7 @@ type sense = Mouse_x | Mouse_y | Key_is_down
 
 type timing = Set_timeout | Set_interval | Clear_timeout | Clear_interval
 
-type native = Log | Floor | Ceil | Round | Trunc | Abs | Sign | Sqrt | Pow | Min | Max | Sin | Cos | Tan | Atan | Fround | Imul | Keys | Values | Entries | String_of | Number_of | From_char_code | Is_array | Array_from | Array_of | Range | Is_integer | Paint of paint | Move of move | Sense of sense | Timing of timing | On_click | On_collect | Make_error of error_name | Make_map | Make_set
+type native = Log | Floor | Ceil | Round | Trunc | Abs | Sign | Sqrt | Pow | Min | Max | Sin | Cos | Tan | Atan | Fround | Imul | Keys | Values | Entries | String_of | Number_of | From_char_code | Is_array | Array_from | Array_of | Range | Is_integer | Paint of paint | Move of move | Sense of sense | Timing of timing | On_click | On_collect
 
 type closure = { fun_ : Ast.js_function_definition; scope : int }
 
@@ -184,22 +181,9 @@ type view = Keys | Values | Entries
 
 type iterator_place = { source : int; view : view; next : int }
 
-type held = Standing of held_standing | Gone
-
-type entry = { ordinal : int; held : held }
-
-type table = { entries : entry Rlist.t; places : (Rstr.t, int) Rdict.t; size : int; next_ordinal : int }
-
-type cell = Object of Properties.t | Array of Items.t | Fun of closure | Builtin of native * Properties.t | Namespace of Rstr.t * Properties.t | Timer_handle of int | Failure of error_name * Rstr.t | Map_of of table | Set_of of table | Iteration of iterator_place | Unready_variable | Variable of value | Environment of cell_environment
+type cell = Object of Properties.t | Array of Items.t | Fun of closure | Builtin of native * Properties.t | Namespace of Rstr.t * Properties.t | Timer_handle of int | Failure of error_name * Rstr.t | Iteration of iterator_place | Unready_variable | Variable of value | Environment of cell_environment
 
 let array_of (values : value Rlist.t) : cell = Array (Items.of_list values)
-
-
-type entry_value_error = 
-Missing
-
-type entry_from_result = 
-Met of entry | None_left
 
 let error_name_text (name : error_name) : Rstr.t =
 (match name with
@@ -208,144 +192,6 @@ let error_name_text (name : error_name) : Rstr.t =
 | Range_error -> ("RangeError")
 | Reference_error -> ("ReferenceError")
 | Syntax_error -> ("SyntaxError"))
-
-let empty_table : table = ({ entries = Rlist.empty; places = (Rdict.empty); size = 0; next_ordinal = 0 } : table)
-
-let identity_of (key : value) : Rstr.t =
-(match key with
-| Number (number) -> ((if (F64.is_nan (number)) then (begin
-"nNaN"
-end)
-else ((if (F64.is_eq (number) (0.0)) then (begin
-"n0"
-end)
-else (begin
-("n" ^ ((Number_text.number_text (number))))
-end)))))
-| Text (text) -> (("s" ^ (Text_value.to_string (text))))
-| Boolean (truth) -> ((if truth then (begin
-"t"
-end)
-else (begin
-"f"
-end)))
-| Null -> ("l")
-| Undefined -> ("u")
-| Reference (id) -> (("r" ^ ((U64.to_str (id))))))
-
-let table_of (cell : cell) : table =
-(match cell with
-| Map_of table | Set_of table -> table
-| _ -> ((Crash.crash "Heap.table_of: the interpreter asks only a Map or a Set for its table")))
-
-let entry_value (table : table) (key : value) : (value, entry_value_error) result =
-(match (Rdict.get ((table).places) ((identity_of (key)))) with
-| Ok (place) -> ((match (Rlist.get ((table).entries) (place)) with
-| Ok (({ ordinal = _; held = Standing (entry); _ } : entry)) -> (Ok ((entry : held_standing).value))
-| _ -> ((Crash.crash "Heap.entry_value: a place names a standing entry"))))
-| Error (Key_not_found) -> (Error (Missing)))
-
-let entry_with_value (({ ordinal = ordinal; held = held; _ } : entry) : entry) (value : value) : entry =
-(match held with
-| Standing { key = key; value = _; _ } -> (({ ordinal = ordinal; held = (Standing { key = key; value = value }) } : entry))
-| Gone -> ((Crash.crash "Heap.entry_with_value: a place names a standing entry")))
-
-let table_with (({ entries = entries; places = places; size = size; next_ordinal = next_ordinal; _ } : table) : table) (key : value) (value : value) : table =
-begin
-let identity = (identity_of (key)) in
-(match (Rdict.get (places) (identity)) with
-| Ok (place) -> (({ entries = 
-(match (Rlist.update (entries) (place) ((fun entry ->
-(entry_with_value (entry) (value))))) with Ok value -> value | Error _ -> (Crash.crash "Heap.table_with: a place names an entry")); places = places; size = size; next_ordinal = next_ordinal } : table))
-| Error (Key_not_found) -> (begin
-let kept = (match key with
-| Number (number) when (F64.is_eq (number) (0.0)) -> (Number (0.0))
-| _ -> (key)) in
-(let evaluated_3 = (U64.plus (size) (1)) in
-let evaluated_4 = (U64.plus (next_ordinal) (1)) in
-({ entries = (Rlist.append (entries) (({ ordinal = next_ordinal; held = (Standing { key = kept; value = value }) } : entry))); places = (Rdict.insert (places) (identity) ((Rlist.len (entries)))); size = evaluated_3; next_ordinal = evaluated_4 } : table))
-end))
-end
-
-let compacted ~entries:(entries) ~places:(places) ~size:(size) ~next_ordinal:(next_ordinal) : table =
-begin
-let kept = ref (Rlist.empty) in
-let moved' = ref (Rlist.empty) in
-Rlist.iter (entries) (fun entry ->
-begin
-moved' := 
-(Rlist.append (!moved') ((Rlist.len (!kept))));
-(match (entry).held with
-| Standing (_) -> (begin
-kept := 
-(Rlist.append (!kept) (entry));
-()
-end)
-| Gone -> (()))
-end);
-let moved = !moved' in
-({ entries = !kept; places = (Rdict.map (places) ((fun _ place ->
-
-(match (Rlist.get (moved) (place)) with Ok value -> value | Error _ -> (Crash.crash "Heap.compacted: a place names an entry"))))); size = size; next_ordinal = next_ordinal } : table)
-end
-
-let table_without (({ entries = entries; places = places; size = size; next_ordinal = next_ordinal; _ } : table) : table) (key : value) : table =
-begin
-let identity = (identity_of (key)) in
-(match (Rdict.get (places) (identity)) with
-| Ok (place) -> (begin
-let marked = 
-(match (Rlist.update (entries) (place) ((fun ({ ordinal = ordinal; held = _; _ } : entry) ->
-({ ordinal = ordinal; held = Gone } : entry)))) with Ok value -> value | Error _ -> (Crash.crash "Heap.table_without: a place names an entry")) in
-let left = 
-(U64.minus (size) (1)) in
-let remaining = (Rdict.remove (places) (identity)) in
-(if (U64.is_gt (
-(U64.minus ((Rlist.len (marked))) (left))) (left)) then (begin
-(compacted ~entries:(marked) ~places:(remaining) ~size:(left) ~next_ordinal:(next_ordinal))
-end)
-else (begin
-({ entries = marked; places = remaining; size = left; next_ordinal = next_ordinal } : table)
-end))
-end)
-| Error (Key_not_found) -> (({ entries = entries; places = places; size = size; next_ordinal = next_ordinal } : table)))
-end
-
-let entry_from (table : table) (ordinal : int) : entry_from_result =
-begin
-let entries = (table).entries in
-(match (Rlist.get (entries) (ordinal)) with
-| Ok (entry) when (U64.is_eq ((entry).ordinal) (ordinal)) -> (Met (entry))
-| _ -> (begin
-let low = ref (0) in
-let high = ref ((U64.min ((Rlist.len (entries))) ((U64.plus (ordinal) (1))))) in
-while (U64.is_lt (!low) (!high)) do
-begin
-let middle = (U64.div_trunc_by ((U64.plus (!low) (!high))) (2)) in
-let below = (match (Rlist.get (entries) (middle)) with
-| Ok (entry) -> ((U64.is_lt ((entry).ordinal) (ordinal)))
-| Error (Out_of_bounds) -> ((Crash.crash "Heap.entry_from: the search stays inside the entries"))) in
-(if below then (begin
-low := (U64.plus (middle) (1));
-()
-end)
-else (begin
-high := middle;
-()
-end))
-end
-done;
-(match (Rlist.get (entries) (!low)) with
-| Ok (entry) -> (Met (entry))
-| Error (Out_of_bounds) -> (None_left))
-end))
-end
-
-let cell_with_table (cell : cell) (write : (table -> table)) : cell =
-(match cell with
-| Map_of table -> Map_of (write table)
-| Set_of table -> Set_of (write table)
-| _ -> ((Crash.crash "Heap.cell_with_table: the interpreter writes entries only to a Map or a Set")))
 
 let native_name (native : native) : Rstr.t =
 (match native with
@@ -406,10 +252,7 @@ let native_name (native : native) : Rstr.t =
 | Clear_timeout -> ("clearTimeout")
 | Clear_interval -> ("clearInterval")))
 | On_click -> ("onClick")
-| On_collect -> ("onCollect")
-| Make_error (name) -> ((error_name_text (name)))
-| Make_map -> ("Map")
-| Make_set -> ("Set"))
+| On_collect -> ("onCollect"))
 
 let found_property (properties : Properties.t) (key : Rstr.t) : value option = Properties.found properties key
 

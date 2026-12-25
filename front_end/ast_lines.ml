@@ -327,7 +327,7 @@ and print_spine printer ~parent ~field (expression : Ast.js_expression) (rests :
     let id = print_node printer ~parent ~field "Chain" in
     print_spine printer ~parent:id ~field:"1" inner rests
   | Number _ | Text _ | Template _ | Boolean _ | Null | Undefined | Name _ | Array_lit _ | Object_lit _ | Unary _ | Conditional _ | Written _
-  | Function _ | New _ ->
+  | Function _ ->
     print_form printer ~parent ~field expression;
     List.iter (fun rest -> rest ()) rests
 
@@ -374,18 +374,13 @@ and print_form printer ~parent ~field (expression : Ast.js_expression) =
   | Function definition ->
     let id = print_node printer ~parent ~field "Function" in
     print_function printer ~parent:id ~field:"1" ~name_text:(Option.value ~default:"") definition
-  | New (callee, arguments, made, position) -> print_call printer ~parent ~field ~kind:"New" ~callee ~arguments ~position ?made []
 
-and print_call ?made printer ~parent ~field ~kind ~callee ~arguments ~position rests =
+and print_call printer ~parent ~field ~kind ~callee ~arguments ~position rests =
   let id = print_node printer ~parent ~field kind in
   print_spine printer ~parent:id ~field:"1" callee
     ((fun () ->
        print_elements printer ~parent:id ~field:"2" arguments;
-       print_place printer ~parent:id ~field:"3" position;
-       match made with
-       | Some (Written_type.Map_arguments { key; value }) -> print_texts printer ~parent:id ~field:"type_arguments" [ written_text key; written_text value ]
-       | Some (Set_arguments item) -> print_texts printer ~parent:id ~field:"type_arguments" [ written_text item ]
-       | None -> ())
+       print_place printer ~parent:id ~field:"3" position)
     :: rests)
 
 and print_elements printer ~parent ~field elements =

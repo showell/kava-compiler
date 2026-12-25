@@ -127,7 +127,7 @@ n	1	statements	Expression
 n	45	1	Call
 n	46	1	Name
 a	47	1	print_line
-a	47	2	Global	19
+a	47	2	Global	12
 a	47	3	15	1
 n	46	2	Single
 n	48	1	Template

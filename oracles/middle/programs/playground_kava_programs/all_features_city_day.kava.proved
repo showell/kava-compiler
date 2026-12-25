@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	215	38	arity: `an array's or a string's slice` takes exactly 2 arguments, and is given 1: pass both ends, `slice(start, items.length)`, or copy an array with `[...items]`
+refused	reader	88	17	unsupported: `new`: kava makes no object with `new`: write a record or an array literal, or `range(n)` for n items; Maps, Sets and Errors are not in kava yet

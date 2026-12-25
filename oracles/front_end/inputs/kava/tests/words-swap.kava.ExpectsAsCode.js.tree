@@ -645,7 +645,7 @@ n	181	statements	Expression
 n	240	1	Call
 n	241	1	Name
 a	242	1	print_line
-a	242	2	Global	19
+a	242	2	Global	12
 a	242	3	45	3
 n	241	2	Single
 n	243	1	Binary

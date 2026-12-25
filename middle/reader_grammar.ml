@@ -262,6 +262,7 @@ and term st stop =
     S.advance st;
     function_rest st
   | Name "class" when not (Reader_syntax.is_after_member_dot st) -> S.refuse st (Shared_refusal.refusal_text Classes)
+  | Name "new" when not (Reader_syntax.is_after_member_dot st) -> S.refuse st (Shared_refusal.refusal_text New)
   | Name word when next.kind = Punct "=>" && not (Reader_words.is_keyword word) ->
     let site = S.at st in
     let parameter =
@@ -275,7 +276,6 @@ and term st stop =
   | Name (("own" | "lent" | "inout") as word) when is_held -> S.refuse st ("`" ^ word ^ "` goes before a parameter or a call's argument")
   | Name word when Reader_holds.is_held_opener st word -> S.refuse st (Reader_holds.held_opener_fault word next.kind)
   | Name word when Reader_words.is_keyword word -> S.advance st
-  | Name made when (S.previous_token st).kind = Name "new" && next.kind = Punct "<" -> Reader_annotations.made_type st ~made
   | Name word ->
     Reader_uses.name_met st word;
     S.advance st

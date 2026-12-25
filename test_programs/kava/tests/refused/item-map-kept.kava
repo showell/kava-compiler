@@ -1,8 +1,0 @@
-function first(lent m) {
-  return 0;
-}
-own const m = new Map();
-own let row = [1];
-m.set("a", own row);
-const got = m.get("a");
-print_line(`${got} ${first(lent m)}`);

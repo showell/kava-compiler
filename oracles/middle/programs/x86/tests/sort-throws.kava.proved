@@ -1,9 +1,0 @@
-kava-proved 1
-traps	0
-bindings	0
-expressions	2
-expression	0	6	11	Binary	boolean
-expression	1	6	22	Binary	boolean
-signatures	2
-signature	0	5	10	""	Unknown	[("x", Unknown), ("y", Unknown)]
-signature	1	15	10	""	Unknown	[]

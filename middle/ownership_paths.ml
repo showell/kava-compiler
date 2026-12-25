@@ -99,7 +99,6 @@ type gathered = {
   loop_items : (int, Ast.expression) Hashtbl.t;
   parameters : (int, unit) Hashtbl.t;
   declared_shapes : (int, Kava_types.shape) Hashtbl.t;
-  untyped_maps : (int, unit) Hashtbl.t;
   declared_typed : (int, unit) Hashtbl.t;
   loans : (int, unit) Hashtbl.t;
   bare_items : (int, unit) Hashtbl.t;
@@ -132,7 +131,7 @@ let captured_frame () = { used = appender (); seen = Hashtbl.create 8 }
 
 let started facts ~literal_methods ~loan_hooks ~binding_count =
   let gathered =
-    { facts; literal_methods; loop_items = Hashtbl.create 16; parameters = Hashtbl.create 16; declared_shapes = Hashtbl.create 16; untyped_maps = Hashtbl.create 16; declared_typed = Hashtbl.create 16; loans = Hashtbl.create 16; bare_items = Hashtbl.create 16; moves = appender (); appends = appender (); appended = Hashtbl.create 16; takes = appender ();
+    { facts; literal_methods; loop_items = Hashtbl.create 16; parameters = Hashtbl.create 16; declared_shapes = Hashtbl.create 16; declared_typed = Hashtbl.create 16; loans = Hashtbl.create 16; bare_items = Hashtbl.create 16; moves = appender (); appends = appender (); appended = Hashtbl.create 16; takes = appender ();
       held = appender (); held_seen = Hashtbl.create 16; handovers = appender (); handover_seen = Hashtbl.create 16; spent = appender ();
       callees = Hashtbl.create 16; matched = Hashtbl.create 16; captured_frames = [ captured_frame () ];
       scope_bases = Array.make binding_count None; made_once = Hashtbl.create 16; plain_bound = None;
@@ -159,8 +158,6 @@ let add_loop_item walk binding iterable = Hashtbl.replace walk.gathered.loop_ite
 let loop_item walk binding = Hashtbl.find_opt walk.gathered.loop_items (Binding.to_int binding)
 let add_declared_shape walk binding shape = Hashtbl.replace walk.gathered.declared_shapes (Binding.to_int binding) shape
 let declared_shape walk binding = Hashtbl.find_opt walk.gathered.declared_shapes (Binding.to_int binding)
-let add_untyped_map walk binding = Hashtbl.replace walk.gathered.untyped_maps (Binding.to_int binding) ()
-let is_untyped_map walk binding : bool = Hashtbl.mem walk.gathered.untyped_maps (Binding.to_int binding)
 let add_declared_typed walk binding = Hashtbl.replace walk.gathered.declared_typed (Binding.to_int binding) ()
 let is_declared_typed walk binding : bool = Hashtbl.mem walk.gathered.declared_typed (Binding.to_int binding)
 let add_parameter walk binding = Hashtbl.replace walk.gathered.parameters (Binding.to_int binding) ()

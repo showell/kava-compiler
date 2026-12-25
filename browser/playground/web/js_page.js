@@ -71,13 +71,12 @@ const KAVA_FEATURES = [
 // What of JavaScript the interpreter runs; js/README.md, "The subset", has
 // it whole.
 const LANGUAGE = [
-  ["let, const, if, while, do ... while, for, for ... of, switch", "for ... of over arrays, strings, Maps, Sets and their iterators; labelled break and continue"],
+  ["let, const, if, while, do ... while, for, for ... of, switch", "for ... of over arrays, strings and their iterators; labelled break and continue"],
   ["throw, try, catch, finally", "any value thrown; the interpreter's own TypeErrors and ReferenceErrors are caught the same way"],
   ["[a, , ...rest] = xs, { x, y: why = 2, ...others } = o", "destructuring in declarations, assignments, parameters and for ... of; default and rest parameters"],
   ["{ ...o }, a?.b, a?.[k], f?.(), ??=, ||=, &&=", "object spread, optional chaining and the logical assignments"],
-  ["new Map(), new Set(), new Error(message)", "with get, set, add, has, delete, size, forEach, keys, values and entries"],
   ["Math, Object.keys, Array.from, and the methods of arrays and strings", "map, filter, reduce, splice, flat, at, split, replace and the rest"],
-  ["not this, new on your own functions, classes, ==, var or regular expressions", "each refused by name, never run wrong"],
+  ["not this, new, classes, ==, var or regular expressions", "each refused by name, never run wrong"],
 ];
 
 const CSS = `

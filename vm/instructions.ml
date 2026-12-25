@@ -37,10 +37,6 @@ type closure_entered_argument =
 type frame_filled_argument = 
 { code : Bytecode.code; given : int; boxes : int Rlist.t }
 
-type constructed_argument = 
-{ count : int; callee : Ast.js_expression; 
-at : Source_position.t }
-
 type timer_set_argument = 
 { repeats : Events.timer_requested_repeats; arguments : Builtin_arguments.t; calling : calling }
 
@@ -621,7 +617,7 @@ begin
 let receiver = (Machine.value_at (machine) (1)) in
 let by_name = (match receiver with
 | Heap.Reference (id) -> ((match (Value_rules.kind_of ((Machine.store machine)) (id)) with
-| (Value_rules.Array_kind (_) | Value_rules.Map_kind | Value_rules.Set_kind) -> (true)
+| Value_rules.Array_kind (_) -> (true)
 | _ -> (false)))
 | Heap.Text (_) -> (true)
 | _ -> (false)) in
@@ -632,12 +628,6 @@ else (begin
 (property_read ((Machine.pushed (machine) (receiver))) (name) (at))
 end))
 end
-
-let array_of_length (machine : Machine.machine) (at : Source_position.t) : Machine.machine =
-let length = (Machine.value_at (machine) (1)) in
-let below = (U64.minus ((Machine.top machine)) (1)) in
-let made = (Builtin_rules.array_of_length ((Machine.rules_view machine)) (length) (at)) in
-(Machine.with_rule_answer (machine) (made) (below))
 
 let rounded (machine : Machine.machine) (rounding : Bytecode.rounding) (at : Source_position.t) : Machine.machine =
   let quotient = Machine.value_at machine 1 in
@@ -654,18 +644,6 @@ let rounded (machine : Machine.machine) (rounding : Bytecode.rounding) (at : Sou
 let program_arguments (machine : Machine.machine) : Machine.machine =
   let texts = Long_lists.map (fun argument -> Heap.Text (Text_value.of_string argument)) (Machine.program_arguments machine) in
   Machine.allocated machine (Heap.array_of (Rlist.of_list texts))
-
-let constructed (machine : Machine.machine) ~count:(count) ~callee:(callee) ~at:(
-at) : Machine.machine =
-begin
-let maker = (Machine.value_at (machine) ((U64.plus (count) (1)))) in
-let arguments = (Machine.builtin_arguments (machine) (count)) in
-(let evaluated_2 = (Builtin_rules.constructed ((Machine.rules_view machine)) (maker) (callee) (arguments) (at)) in
-let evaluated_3 = 
-(U64.minus (
-(U64.minus ((Machine.top machine)) (count))) (1)) in
-(Machine.with_rule_answer (machine) (evaluated_2) (evaluated_3)))
-end
 
 let timer_set (machine : Machine.machine) ~repeats:(repeats) ~arguments:(arguments) ~calling:(calling) : Machine.machine =
 begin
@@ -699,8 +677,6 @@ let given = (Machine.value_at (machine) (1)) in
 (match given with
 | Heap.Reference (id) -> ((match (Value_rules.kind_of ((Machine.store machine)) (id)) with
 | (Value_rules.Array_kind (_) | Value_rules.Iterator_kind) -> (machine)
-| Value_rules.Map_kind -> ((Machine.allocated ((Machine.dropped (machine) (1))) ((Heap.Iteration { source = id; view = (Heap.Entries : Heap.view); next = 0 }))))
-| Value_rules.Set_kind -> ((Machine.allocated ((Machine.dropped (machine) (1))) ((Heap.Iteration { source = id; view = (Heap.Values : Heap.view); next = 0 }))))
 | _ -> ((not_iterable (machine) (source) (at)))))
 | Heap.Text (text) -> (begin
 let characters = (Rlist.map ((Text_value.characters (text))) ((fun character ->
@@ -712,26 +688,13 @@ end)
 end
 
 let walk_stepped (machine : Machine.machine) (id : int) (exit : int) : Machine.machine =
-begin
-let ({ source = source; view = view; next = next; _ } : Heap.iterator_place) = (Collection_rules.iteration_of ((Machine.store machine)) (id)) in
-let place = (next) in
-let step' = (Collection_rules.Skip) in
-let rec loop_1 place step' =
-(if ((step') = (Collection_rules.Skip)) then (begin
-let ({ step = step; after = 
-after; _ } : Collection_rules.stepped) = (Collection_rules.step_at ((Machine.store machine)) (source) (view) (place)) in
-let step' = step in
-let place = after in
-(loop_1 (place) (step'))
-end)
-else (let moved = ((Machine.with_store machine (Heap_store.with_iterator_at ((Machine.store machine)) (id) (place)))) in
-(match step' with
-| Collection_rules.Yield (value) -> ((Machine.pushed (moved) (value)))
-| Collection_rules.Yield_pair (key, value) -> ((Machine.allocated (moved) (Heap.array_of ((Rlist.of_list [ key; value ])))))
-| (Collection_rules.Skip | Collection_rules.Ended) -> ((Machine.with_pc (moved) ((U64.plus ((Machine.pc moved)) (exit))))))))
-in
-loop_1 place step'
-end
+  let ({ source; view; next; _ } : Heap.iterator_place) = Collection_rules.iteration_of (Machine.store machine) id in
+  let ({ step; after; _ } : Collection_rules.stepped) = Collection_rules.step_at (Machine.store machine) source view next in
+  let moved = Machine.with_store machine (Heap_store.with_iterator_at (Machine.store machine) id after) in
+  match step with
+  | Collection_rules.Yield value -> Machine.pushed moved value
+  | Collection_rules.Yield_pair (key, value) -> Machine.allocated moved (Heap.array_of (Rlist.of_list [ key; value ]))
+  | Collection_rules.Ended -> Machine.with_pc moved (U64.plus (Machine.pc moved) exit)
 
 let iterated (machine : Machine.machine) (slot : int) (exit : int) : Machine.machine =
 begin

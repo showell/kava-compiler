@@ -83,6 +83,7 @@ const REVIEWED = {
   ["vm/instructions.ml:items_destructured:machine"] = "rules_view then with_rules: the rules' store taken back into the machine it was lent from, as meant",
   ["vm/instructions.ml:items_destructured:back"] = "placed is the Some arm and the reads the None arm (another path); there rules_view then with_rule_answer is the lend and take back, and top is with_rule_answer's argument, read before it runs",
   ["vm/instructions.ml:items_from:machine"] = "line 313 only reads (items_of copies the items); placed is the first write",
+  ["vm/instructions.ml:walk_stepped:machine"] = "iteration_of and step_at only read the store (the iterator's place, one step of its source); with_store, last, is the one write",
   ["vm/instructions.ml:local_updated:machine"] = "the consume is the Number arm; the read is the next arm, another path",
   ["vm/instructions.ml:boxed_updated:machine"] = "the consume is the Some Number arm; the read is the next arm, another path",
   ["vm/instructions.ml:property_read:machine"] = "rules_view lends the store to the rule (missing_property, property), which writes only the store and its own status; top reads the stack, untouched",

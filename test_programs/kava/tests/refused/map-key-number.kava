@@ -1,3 +1,0 @@
-// A Map's key is a string or an integer: a number may be NaN or -0.
-const m: Map<number, i32> = new Map();
-print_line(`${m.size}`);

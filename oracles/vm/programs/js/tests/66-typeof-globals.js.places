@@ -15,14 +15,8 @@ code 0 (main)
 26  CallMethod 4:12
 29  MethodLookup 5:12
 31  Unary 5:13
-33  Unary 5:27
-35  Unary 5:45
-37  Unary 5:57
-38  CallMethod 5:12
-41  MethodLookup 6:12
-43  Unary 6:13
-45  Unary 6:26
-47  Unary 6:41
-48  CallMethod 6:12
+33  Unary 5:26
+35  Unary 5:41
+36  CallMethod 5:12
 frame none
 [exit 0]

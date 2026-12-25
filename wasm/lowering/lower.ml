@@ -944,7 +944,6 @@ let slot_released ctx slot n (form : Escapes.form) =
   | Text_joined | Text_appended | Templated | Sliced | Joined | Remade -> frees_call ctx Frees_runtime.text_dropped_routine
   | Array_literal | Split | Array_sliced -> i32_const ctx Memory_layout.inline_room; frees_call ctx Frees_runtime.release_record_routine
   | Object_literal | Boxed -> i32_const ctx Memory_layout.object_record_bytes; frees_call ctx Frees_runtime.release_record_routine
-  | Collection -> maps_call ctx Maps_runtime.release_routine
   | Grown -> invalid_arg "Lower: a push's growth released"
   | Collection_grown -> invalid_arg "Lower: a Map's or Set's growth released (a site of the frames' walk alone)"
 
@@ -1103,7 +1102,6 @@ and plain_lowered ctx (e : expression) : Value_kind.t option =
       ctx.shared.arguments_called <- true;
       arguments_call ctx Arguments_runtime.array_routine;
       Some (Value_kind.Array Kava_types.Text)
-  | New _ when Map_forms.is_made e -> invalid_arg "Lower: a Map or a Set made with no typed place (known makes one)"
   | Call _ when Option.is_some (Global_conversions.number_argument e) ->
       known ctx ~kind:Value_kind.Text (Option.get (Global_conversions.number_argument e));
       ctx.shared.number_text_at <- Some (string_constant_address ctx.shared Arguments_runtime.number_text);
@@ -1751,24 +1749,6 @@ and walked_dropped ctx e =
 
 and known ctx ~kind e =
   match e, kind with
-  | New _, (Map _ | Set _) when Map_forms.is_made e ->
-      maps_call ctx Maps_runtime.new_routine;
-      let texts =
-        match kind with
-        | Map (k, v) -> (if k = Kava_types.Text then Maps_runtime.texts_keys else 0) + if v = Kava_types.Text then Maps_runtime.texts_values else 0
-        | Set k -> if k = Kava_types.Text then Maps_runtime.texts_keys + Maps_runtime.texts_set else 0
-        | _ -> 0
-      in
-      if texts <> 0 && String_counts.counting (counts ctx) then begin
-        ctx.shared.frees_called.(Frees_runtime.text_dropped_routine) <- true;
-        let m = new_typed_local ctx Value_type.I64 in
-        add ctx (Wasm_instr.Local_tee (Local_index.of_int m));
-        numeric ctx Numeric_op.I32_wrap_i64;
-        i32_const ctx texts;
-        add ctx (Wasm_instr.Store (Memory_access.store Memory_access.I32_store ~align:2 ~offset:Maps_runtime.texts_offset));
-        local_get ctx m
-      end;
-      site_kept ctx e
   | Object_lit (parts, _), Object _ when not (Value_records.is_flat_literal ctx.shared.values e) -> object_made ctx kind parts; site_kept ctx e
   | (Number _ | Unary { operator = Negate; operand = Number _; _ }), Value_kind.Number
     when Node_kinds.natural ctx.shared.facts e = Some Value_kind.Integer ->

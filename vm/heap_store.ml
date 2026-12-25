@@ -82,16 +82,6 @@ let with_items (store : t) (id : int) (values : Heap.value Rlist.t) : t =
   Heap.Items.replaced (items_in store id) values;
   store
 
-let with_entry (store : t) (id : int) (key : Heap.value) (value : Heap.value) : t =
-  updated store id (fun written -> Heap.cell_with_table written (fun table -> Heap.table_with table key value))
-
-let without_entry (store : t) (id : int) (key : Heap.value) : t =
-  updated store id (fun written -> Heap.cell_with_table written (fun table -> Heap.table_without table key))
-
-let cleared (store : t) (id : int) : t =
-  updated store id (fun written ->
-    Heap.cell_with_table written (fun table -> { Heap.empty_table with next_ordinal = table.next_ordinal }))
-
 let with_iterator_at (store : t) (id : int) (next : int) : t =
   updated store id (fun written ->
     match written with

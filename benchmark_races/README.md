@@ -80,8 +80,8 @@ commit 13fc2eb6; each was last changed there at 10eacb3d (2026-12-08).
 | `benchmark_roc_programs/wasm_platform/main.roc`, `host.c` | the Roc contestants' platform: a WASI command whose `_start` reads the race's numbers and writes the Roc's bytes | roc-js-interpreter `benchmark_roc_programs/wasm_platform/` |
 | `benchmark_kava_programs/nibble_machine.kava`, `fibonacci_bignum.kava` | our contestants | this repository's `oracles/middle/programs/benchmark_kava_programs/` |
 | `benchmark_kava_programs/squares_race.kava` | our contestant | this repository's own, also a wasm program |
-| `benchmark_kava_programs/city.kava` | our contestant | this repository's own, also a wasm plant (roc-js-interpreter's `benchmark_kava_programs/city.kava` with the fair rewrite, benchmark_races/city/README.md) |
-| `benchmark_kava_programs/bank.kava` | our contestant | this repository's own, also a wasm plant (a port of bank_race.roc, benchmark_races/bank/README.md) |
+| `benchmark_kava_programs/city.kava` | our contestant, refused until the Map and Set columns (docs/BAND.md, columns 5 and 6), since it writes `new Map` and `new Set` | this repository's own, also a wasm plant (roc-js-interpreter's `benchmark_kava_programs/city.kava` with the fair rewrite, benchmark_races/city/README.md) |
+| `benchmark_kava_programs/bank.kava` | our contestant, refused until the Map column (docs/BAND.md, column 5), since it writes `new Map` | this repository's own, also a wasm plant (a port of bank_race.roc, benchmark_races/bank/README.md) |
 | `benchmark_kava_programs/rocco.kava` | our contestant | this repository's own, also a wasm plant (a port of rocco.roc, benchmark_races/rocco/README.md) |
 | `benchmark_races/verify_fibonacci_with_bigint.js` | the fib race's oracle, F(N) by BigInt (run untimed, for an N with no stored hash) | roc-js-interpreter `benchmark_races/fib/verify.js` |
 | `benchmark_races/wasm_race_host.mjs` | the one host both contestants run under | written here, on `checks/wasi_host.mjs` |

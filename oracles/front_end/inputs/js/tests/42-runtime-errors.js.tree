@@ -893,171 +893,139 @@ n	430	1	Function
 n	431	1	FunctionDefinition
 a	432	name	
 n	432	binding	Plain
-a	432	names	m
-n	432	statements	Declare
-a	434	1	Const
-n	434	2	Declarator
-n	435	pattern	Leaf
-n	436	1	ToName
-a	437	1	m
-a	437	2	Local	0	0
-a	437	3	99	11
-n	435	init	Initialized
-n	438	1	Member
-n	439	1	Name
-a	440	1	Math
-a	440	2	Global	1
-a	440	3	99	15
-a	439	2	floor
-a	439	3	99	19
-a	435	at	99	11
+a	432	names	f
+n	432	statements	FunctionDeclaration
+n	434	1	FunctionDefinition
+a	435	name	f
+a	435	parameters	n
+n	435	binding	Plain
+a	435	names	n
+n	435	statements	Return
+n	437	1	Call
+n	438	1	Name
+a	439	1	f
+a	439	2	Local	1	0
+a	439	3	100	14
+n	438	2	Single
+n	440	1	Binary
+a	441	1	Add
+n	441	2	Name
+a	442	1	n
+a	442	2	Local	0	0
+a	442	3	100	16
+n	441	3	Number
+a	443	1	3ff0000000000000
+a	443	2	Integer
+a	441	4	100	18
+a	438	3	100	15
+a	435	capture	CapturesNothing
+a	435	at	99	5
+a	434	2	Local	0	0
 n	432	statements	Expression
-n	441	1	New
-n	442	1	Name
-a	443	1	m
-a	443	2	Local	0	0
-a	443	3	100	9
-a	442	3	100	5
-a	432	capture	CapturesNothing
+n	444	1	Call
+n	445	1	Name
+a	446	1	f
+a	446	2	Local	0	0
+a	446	3	102	5
+n	445	2	Single
+n	447	1	Number
+a	448	1	0000000000000000
+a	448	2	Integer
+a	445	3	102	6
+a	432	capture	Captures
 a	432	at	98	3
-n	7	1	Single
-n	444	1	Function
-n	445	1	FunctionDefinition
-a	446	name	
-n	446	binding	Plain
-a	446	names	f
-n	446	statements	FunctionDeclaration
-n	448	1	FunctionDefinition
-a	449	name	f
-a	449	parameters	n
-n	449	binding	Plain
-a	449	names	n
-n	449	statements	Return
-n	451	1	Call
-n	452	1	Name
-a	453	1	f
-a	453	2	Local	1	0
-a	453	3	104	14
-n	452	2	Single
-n	454	1	Binary
-a	455	1	Add
-n	455	2	Name
-a	456	1	n
-a	456	2	Local	0	0
-a	456	3	104	16
-n	455	3	Number
-a	457	1	3ff0000000000000
-a	457	2	Integer
-a	455	4	104	18
-a	452	3	104	15
-a	449	capture	CapturesNothing
-a	449	at	103	5
-a	448	2	Local	0	0
-n	446	statements	Expression
-n	458	1	Call
-n	459	1	Name
-a	460	1	f
-a	460	2	Local	0	0
-a	460	3	106	5
-n	459	2	Single
-n	461	1	Number
-a	462	1	0000000000000000
-a	462	2	Integer
-a	459	3	106	6
-a	446	capture	Captures
-a	446	at	102	3
 a	7	2	3	15
 a	3	at	3	7
 n	1	statements	ForOf
-n	463	1	ForOfLoop
-a	464	binding	Const
-n	464	pattern	Leaf
-n	465	1	ToName
-a	466	1	c
-a	466	2	Local	0	0
-a	466	3	109	12
-a	464	names	c
-n	464	iterable	Name
-a	467	1	cases
-a	467	2	Local	0	0
-a	467	3	109	17
-n	464	body	BlockStatement
-n	468	1	Block
-n	469	statements	Try
-n	470	1	TryStatement
-n	471	block	Block
-n	472	statements	Expression
-n	473	1	Call
-n	474	1	Name
-a	475	1	c
-a	475	2	Local	0	0
-a	475	3	111	5
-a	474	3	111	6
-n	472	statements	Expression
-n	476	1	Call
-n	477	1	Member
-n	478	1	Name
-a	479	1	console
-a	479	2	Global	0
-a	479	3	112	5
-a	478	2	log
-a	478	3	112	12
-n	477	2	Single
-n	480	1	Text
-a	481	1	no error
-a	477	3	112	16
-n	472	scoping	Unscoped
-a	472	capture	CapturesNothing
-n	471	handler	Caught
-n	483	1	CatchClause
-n	484	parameter	Bound
-n	485	1	Leaf
-n	486	1	ToName
-a	487	1	e
-a	487	2	Local	0	0
-a	487	3	113	12
-a	484	names	e
-n	484	body	Block
-n	488	statements	Expression
-n	489	1	Call
-n	490	1	Member
-n	491	1	Name
-a	492	1	console
-a	492	2	Global	0
-a	492	3	114	5
-a	491	2	log
-a	491	3	114	12
-n	490	2	Single
-n	493	1	Template
-a	494	1	
-a	494	1	 | 
-a	494	1	
-n	494	2	Member
-n	495	1	Name
-a	496	1	e
-a	496	2	Local	0	0
-a	496	3	114	20
-a	495	2	name
-a	495	3	114	21
-n	494	2	Member
-n	497	1	Name
-a	498	1	e
-a	498	2	Local	0	0
-a	498	3	114	32
-a	497	2	message
-a	497	3	114	33
-a	494	3	114	18
-a	494	3	114	30
-a	490	3	114	16
-n	488	scoping	Unscoped
-a	488	capture	CapturesNothing
-a	484	capture	CapturesNothing
-a	484	at	113	5
-n	471	finalizer	NoFinally
-n	469	scoping	Unscoped
-a	469	capture	CapturesNothing
-a	464	capture	CapturesNothing
-a	464	at	109	12
+n	449	1	ForOfLoop
+a	450	binding	Const
+n	450	pattern	Leaf
+n	451	1	ToName
+a	452	1	c
+a	452	2	Local	0	0
+a	452	3	105	12
+a	450	names	c
+n	450	iterable	Name
+a	453	1	cases
+a	453	2	Local	0	0
+a	453	3	105	17
+n	450	body	BlockStatement
+n	454	1	Block
+n	455	statements	Try
+n	456	1	TryStatement
+n	457	block	Block
+n	458	statements	Expression
+n	459	1	Call
+n	460	1	Name
+a	461	1	c
+a	461	2	Local	0	0
+a	461	3	107	5
+a	460	3	107	6
+n	458	statements	Expression
+n	462	1	Call
+n	463	1	Member
+n	464	1	Name
+a	465	1	console
+a	465	2	Global	0
+a	465	3	108	5
+a	464	2	log
+a	464	3	108	12
+n	463	2	Single
+n	466	1	Text
+a	467	1	no error
+a	463	3	108	16
+n	458	scoping	Unscoped
+a	458	capture	CapturesNothing
+n	457	handler	Caught
+n	469	1	CatchClause
+n	470	parameter	Bound
+n	471	1	Leaf
+n	472	1	ToName
+a	473	1	e
+a	473	2	Local	0	0
+a	473	3	109	12
+a	470	names	e
+n	470	body	Block
+n	474	statements	Expression
+n	475	1	Call
+n	476	1	Member
+n	477	1	Name
+a	478	1	console
+a	478	2	Global	0
+a	478	3	110	5
+a	477	2	log
+a	477	3	110	12
+n	476	2	Single
+n	479	1	Template
+a	480	1	
+a	480	1	 | 
+a	480	1	
+n	480	2	Member
+n	481	1	Name
+a	482	1	e
+a	482	2	Local	0	0
+a	482	3	110	20
+a	481	2	name
+a	481	3	110	21
+n	480	2	Member
+n	483	1	Name
+a	484	1	e
+a	484	2	Local	0	0
+a	484	3	110	32
+a	483	2	message
+a	483	3	110	33
+a	480	3	110	18
+a	480	3	110	30
+a	476	3	110	16
+n	474	scoping	Unscoped
+a	474	capture	CapturesNothing
+a	470	capture	CapturesNothing
+a	470	at	109	5
+n	457	finalizer	NoFinally
+n	455	scoping	Unscoped
+a	455	capture	CapturesNothing
+a	450	capture	CapturesNothing
+a	450	at	105	12
 n	1	scoping	Scoped
-a	502	1	cases
+a	488	1	cases
 a	1	capture	Captures

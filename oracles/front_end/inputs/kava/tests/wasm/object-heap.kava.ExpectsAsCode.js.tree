@@ -50,7 +50,7 @@ n	1	statements	Expression
 n	20	1	Call
 n	21	1	Name
 a	22	1	print_line
-a	22	2	Global	19
+a	22	2	Global	12
 a	22	3	10	1
 n	21	2	Single
 n	23	1	Text
@@ -180,7 +180,7 @@ n	1	statements	Expression
 n	71	1	Call
 n	72	1	Name
 a	73	1	print_line
-a	73	2	Global	19
+a	73	2	Global	12
 a	73	3	16	1
 n	72	2	Single
 n	74	1	Template

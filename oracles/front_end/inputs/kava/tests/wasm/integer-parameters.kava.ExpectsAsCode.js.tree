@@ -159,7 +159,7 @@ n	49	statements	Return
 n	51	1	Call
 n	52	1	Name
 a	53	1	math_floor
-a	53	2	Global	22
+a	53	2	Global	15
 a	53	3	27	10
 n	52	2	Single
 n	54	1	Binary
@@ -208,7 +208,7 @@ a	68	1	Remainder
 n	68	2	Call
 n	69	1	Name
 a	70	1	math_floor
-a	70	2	Global	22
+a	70	2	Global	15
 a	70	3	30	10
 n	69	2	Single
 n	71	1	Binary
@@ -335,7 +335,7 @@ n	1	statements	Expression
 n	116	1	Call
 n	117	1	Name
 a	118	1	print_line
-a	118	2	Global	19
+a	118	2	Global	12
 a	118	3	34	1
 n	117	2	Single
 n	119	1	Template
@@ -497,7 +497,7 @@ n	1	statements	Expression
 n	178	1	Call
 n	179	1	Name
 a	180	1	print_line
-a	180	2	Global	19
+a	180	2	Global	12
 a	180	3	37	1
 n	179	2	Single
 n	181	1	Template
@@ -601,7 +601,7 @@ n	1	statements	Expression
 n	219	1	Call
 n	220	1	Name
 a	221	1	print_line
-a	221	2	Global	19
+a	221	2	Global	12
 a	221	3	40	1
 n	220	2	Single
 n	222	1	Template
@@ -680,7 +680,7 @@ n	1	statements	Expression
 n	250	1	Call
 n	251	1	Name
 a	252	1	print_line
-a	252	2	Global	19
+a	252	2	Global	12
 a	252	3	43	1
 n	251	2	Single
 n	253	1	Template
@@ -739,7 +739,7 @@ n	1	statements	Expression
 n	272	1	Call
 n	273	1	Name
 a	274	1	print_line
-a	274	2	Global	19
+a	274	2	Global	12
 a	274	3	44	1
 n	273	2	Single
 n	275	1	Template
@@ -887,7 +887,7 @@ n	1	statements	Expression
 n	329	1	Call
 n	330	1	Name
 a	331	1	print_line
-a	331	2	Global	19
+a	331	2	Global	12
 a	331	3	47	1
 n	330	2	Single
 n	332	1	Template

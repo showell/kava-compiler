@@ -95,7 +95,7 @@ n	1	statements	Expression
 n	36	1	Call
 n	37	1	Name
 a	38	1	print_line
-a	38	2	Global	19
+a	38	2	Global	12
 a	38	3	19	1
 n	37	2	Single
 n	39	1	Template
@@ -117,7 +117,7 @@ n	1	statements	Expression
 n	43	1	Call
 n	44	1	Name
 a	45	1	print_line
-a	45	2	Global	19
+a	45	2	Global	12
 a	45	3	20	1
 n	44	2	Single
 n	46	1	Template
@@ -145,7 +145,7 @@ n	1	statements	Expression
 n	51	1	Call
 n	52	1	Name
 a	53	1	print_line
-a	53	2	Global	19
+a	53	2	Global	12
 a	53	3	21	1
 n	52	2	Single
 n	54	1	Binary
@@ -169,7 +169,7 @@ n	1	statements	Expression
 n	60	1	Call
 n	61	1	Name
 a	62	1	print_line
-a	62	2	Global	19
+a	62	2	Global	12
 a	62	3	22	1
 n	61	2	Single
 n	63	1	Binary
@@ -220,7 +220,7 @@ n	1	statements	Expression
 n	79	1	Call
 n	80	1	Name
 a	81	1	print_line
-a	81	2	Global	19
+a	81	2	Global	12
 a	81	3	24	1
 n	80	2	Single
 n	82	1	Binary
@@ -239,7 +239,7 @@ n	1	statements	Expression
 n	86	1	Call
 n	87	1	Name
 a	88	1	print_line
-a	88	2	Global	19
+a	88	2	Global	12
 a	88	3	25	1
 n	87	2	Single
 n	89	1	Binary
@@ -258,7 +258,7 @@ n	1	statements	Expression
 n	93	1	Call
 n	94	1	Name
 a	95	1	print_line
-a	95	2	Global	19
+a	95	2	Global	12
 a	95	3	26	1
 n	94	2	Single
 n	96	1	Binary
@@ -282,7 +282,7 @@ n	1	statements	Expression
 n	102	1	Call
 n	103	1	Name
 a	104	1	print_line
-a	104	2	Global	19
+a	104	2	Global	12
 a	104	3	27	1
 n	103	2	Single
 n	105	1	Template
@@ -317,7 +317,7 @@ n	1	statements	Expression
 n	113	1	Call
 n	114	1	Name
 a	115	1	print_line
-a	115	2	Global	19
+a	115	2	Global	12
 a	115	3	28	1
 n	114	2	Single
 n	116	1	Template
@@ -365,7 +365,7 @@ n	1	statements	Expression
 n	129	1	Call
 n	130	1	Name
 a	131	1	print_line
-a	131	2	Global	19
+a	131	2	Global	12
 a	131	3	29	1
 n	130	2	Single
 n	132	1	Binary
@@ -471,7 +471,7 @@ n	1	statements	Expression
 n	167	1	Call
 n	168	1	Name
 a	169	1	print_line
-a	169	2	Global	19
+a	169	2	Global	12
 a	169	3	34	1
 n	168	2	Single
 n	170	1	Name
@@ -606,7 +606,7 @@ n	1	statements	Expression
 n	218	1	Call
 n	219	1	Name
 a	220	1	print_line
-a	220	2	Global	19
+a	220	2	Global	12
 a	220	3	40	1
 n	219	2	Single
 n	221	1	Template

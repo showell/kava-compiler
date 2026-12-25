@@ -1,8 +1,0 @@
-code 0 (main)
-declaration 0 1:7
-2  Construct 1:11
-5  MethodLookup 2:12
-7  GetProperty 2:14
-8  CallMethod 2:12
-frame none
-[exit 0]

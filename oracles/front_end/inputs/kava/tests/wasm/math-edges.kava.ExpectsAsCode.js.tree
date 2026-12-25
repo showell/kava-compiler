@@ -126,7 +126,7 @@ n	50	statements	Expression
 n	52	1	Call
 n	53	1	Name
 a	54	1	print_line
-a	54	2	Global	19
+a	54	2	Global	12
 a	54	3	15	3
 n	53	2	Single
 n	55	1	Template
@@ -137,7 +137,7 @@ a	56	1
 n	56	2	Call
 n	57	1	Name
 a	58	1	math_floor
-a	58	2	Global	22
+a	58	2	Global	15
 a	58	3	15	17
 n	57	2	Single
 n	59	1	Name
@@ -148,7 +148,7 @@ a	57	3	15	27
 n	56	2	Call
 n	61	1	Name
 a	62	1	math_ceil
-a	62	2	Global	23
+a	62	2	Global	16
 a	62	3	15	34
 n	61	2	Single
 n	63	1	Name
@@ -159,7 +159,7 @@ a	61	3	15	43
 n	56	2	Call
 n	65	1	Name
 a	66	1	math_trunc
-a	66	2	Global	25
+a	66	2	Global	18
 a	66	3	15	50
 n	65	2	Single
 n	67	1	Name
@@ -475,7 +475,7 @@ n	1	statements	Expression
 n	190	1	Call
 n	191	1	Name
 a	192	1	print_line
-a	192	2	Global	19
+a	192	2	Global	12
 a	192	3	37	1
 n	191	2	Single
 n	193	1	Template
@@ -485,7 +485,7 @@ a	194	1
 n	194	2	Call
 n	195	1	Name
 a	196	1	math_min
-a	196	2	Global	29
+a	196	2	Global	22
 a	196	3	37	15
 n	195	2	Single
 n	197	1	Name
@@ -501,7 +501,7 @@ a	195	3	37	23
 n	194	2	Call
 n	201	1	Name
 a	202	1	math_min
-a	202	2	Global	29
+a	202	2	Global	22
 a	202	3	37	48
 n	201	2	Single
 n	203	1	Name
@@ -521,7 +521,7 @@ n	1	statements	Expression
 n	207	1	Call
 n	208	1	Name
 a	209	1	print_line
-a	209	2	Global	19
+a	209	2	Global	12
 a	209	3	38	1
 n	208	2	Single
 n	210	1	Template
@@ -531,7 +531,7 @@ a	211	1
 n	211	2	Call
 n	212	1	Name
 a	213	1	math_max
-a	213	2	Global	30
+a	213	2	Global	23
 a	213	3	38	15
 n	212	2	Single
 n	214	1	Name
@@ -547,7 +547,7 @@ a	212	3	38	23
 n	211	2	Call
 n	218	1	Name
 a	219	1	math_max
-a	219	2	Global	30
+a	219	2	Global	23
 a	219	3	38	48
 n	218	2	Single
 n	220	1	Name
@@ -567,7 +567,7 @@ n	1	statements	Expression
 n	224	1	Call
 n	225	1	Name
 a	226	1	print_line
-a	226	2	Global	19
+a	226	2	Global	12
 a	226	3	39	1
 n	225	2	Single
 n	227	1	Template
@@ -579,7 +579,7 @@ a	228	1
 n	228	2	Call
 n	229	1	Name
 a	230	1	math_min
-a	230	2	Global	29
+a	230	2	Global	22
 a	230	3	39	15
 n	229	2	Single
 n	231	1	Name
@@ -594,7 +594,7 @@ a	229	3	39	23
 n	228	2	Call
 n	235	1	Name
 a	236	1	math_min
-a	236	2	Global	29
+a	236	2	Global	22
 a	236	3	39	35
 n	235	2	Single
 n	237	1	Number
@@ -609,7 +609,7 @@ a	235	3	39	43
 n	228	2	Call
 n	241	1	Name
 a	242	1	math_max
-a	242	2	Global	30
+a	242	2	Global	23
 a	242	3	39	55
 n	241	2	Single
 n	243	1	Name
@@ -624,7 +624,7 @@ a	241	3	39	63
 n	228	2	Call
 n	247	1	Name
 a	248	1	math_max
-a	248	2	Global	30
+a	248	2	Global	23
 a	248	3	39	75
 n	247	2	Single
 n	249	1	Number
@@ -645,7 +645,7 @@ n	1	statements	Expression
 n	253	1	Call
 n	254	1	Name
 a	255	1	print_line
-a	255	2	Global	19
+a	255	2	Global	12
 a	255	3	40	1
 n	254	2	Single
 n	256	1	Template
@@ -655,13 +655,13 @@ a	257	1
 n	257	2	Call
 n	258	1	Name
 a	259	1	math_min
-a	259	2	Global	29
+a	259	2	Global	22
 a	259	3	40	15
 n	258	2	Single
 n	260	1	Call
 n	261	1	Name
 a	262	1	math_min
-a	262	2	Global	29
+a	262	2	Global	22
 a	262	3	40	24
 n	261	2	Single
 n	263	1	Number
@@ -681,13 +681,13 @@ a	258	3	40	23
 n	257	2	Call
 n	269	1	Name
 a	270	1	math_max
-a	270	2	Global	30
+a	270	2	Global	23
 a	270	3	40	48
 n	269	2	Single
 n	271	1	Call
 n	272	1	Name
 a	273	1	math_max
-a	273	2	Global	30
+a	273	2	Global	23
 a	273	3	40	57
 n	272	2	Single
 n	274	1	Unary
@@ -714,7 +714,7 @@ n	1	statements	Expression
 n	281	1	Call
 n	282	1	Name
 a	283	1	print_line
-a	283	2	Global	19
+a	283	2	Global	12
 a	283	3	41	1
 n	282	2	Single
 n	284	1	Template
@@ -723,7 +723,7 @@ a	285	1
 n	285	2	Call
 n	286	1	Name
 a	287	1	math_min
-a	287	2	Global	29
+a	287	2	Global	22
 a	287	3	41	15
 n	286	2	Single
 n	288	1	Unary
@@ -745,7 +745,7 @@ n	1	statements	Expression
 n	293	1	Call
 n	294	1	Name
 a	295	1	print_line
-a	295	2	Global	19
+a	295	2	Global	12
 a	295	3	42	1
 n	294	2	Single
 n	296	1	Template
@@ -757,7 +757,7 @@ a	297	1
 n	297	2	Call
 n	298	1	Name
 a	299	1	math_abs
-a	299	2	Global	26
+a	299	2	Global	19
 a	299	3	42	15
 n	298	2	Single
 n	300	1	Name
@@ -768,7 +768,7 @@ a	298	3	42	23
 n	297	2	Call
 n	302	1	Name
 a	303	1	math_abs
-a	303	2	Global	26
+a	303	2	Global	19
 a	303	3	42	42
 n	302	2	Single
 n	304	1	Unary
@@ -782,7 +782,7 @@ a	302	3	42	50
 n	297	2	Call
 n	307	1	Name
 a	308	1	math_abs
-a	308	2	Global	26
+a	308	2	Global	19
 a	308	3	42	65
 n	307	2	Single
 n	309	1	Name
@@ -793,7 +793,7 @@ a	307	3	42	73
 n	297	2	Call
 n	311	1	Name
 a	312	1	math_abs
-a	312	2	Global	26
+a	312	2	Global	19
 a	312	3	42	82
 n	311	2	Single
 n	313	1	Unary
@@ -813,7 +813,7 @@ n	1	statements	Expression
 n	316	1	Call
 n	317	1	Name
 a	318	1	print_line
-a	318	2	Global	19
+a	318	2	Global	12
 a	318	3	43	1
 n	317	2	Single
 n	319	1	Template
@@ -825,7 +825,7 @@ a	320	1
 n	320	2	Call
 n	321	1	Name
 a	322	1	math_sqrt
-a	322	2	Global	28
+a	322	2	Global	21
 a	322	3	43	15
 n	321	2	Single
 n	323	1	Name
@@ -836,7 +836,7 @@ a	321	3	43	24
 n	320	2	Call
 n	325	1	Name
 a	326	1	math_sqrt
-a	326	2	Global	28
+a	326	2	Global	21
 a	326	3	43	43
 n	325	2	Single
 n	327	1	Unary
@@ -849,7 +849,7 @@ a	325	3	43	52
 n	320	2	Call
 n	330	1	Name
 a	331	1	math_sqrt
-a	331	2	Global	28
+a	331	2	Global	21
 a	331	3	43	60
 n	330	2	Single
 n	332	1	Number
@@ -859,7 +859,7 @@ a	330	3	43	69
 n	320	2	Call
 n	334	1	Name
 a	335	1	math_sqrt
-a	335	2	Global	28
+a	335	2	Global	21
 a	335	3	43	76
 n	334	2	Single
 n	336	1	Name
@@ -876,7 +876,7 @@ n	1	statements	Expression
 n	338	1	Call
 n	339	1	Name
 a	340	1	print_line
-a	340	2	Global	19
+a	340	2	Global	12
 a	340	3	44	1
 n	339	2	Single
 n	341	1	Template
@@ -888,7 +888,7 @@ a	342	1
 n	342	2	Call
 n	343	1	Name
 a	344	1	math_fround
-a	344	2	Global	31
+a	344	2	Global	24
 a	344	3	44	15
 n	343	2	Single
 n	345	1	Number
@@ -898,7 +898,7 @@ a	343	3	44	26
 n	342	2	Call
 n	347	1	Name
 a	348	1	math_fround
-a	348	2	Global	31
+a	348	2	Global	24
 a	348	3	44	35
 n	347	2	Single
 n	349	1	Number
@@ -908,7 +908,7 @@ a	347	3	44	46
 n	342	2	Call
 n	351	1	Name
 a	352	1	math_fround
-a	352	2	Global	31
+a	352	2	Global	24
 a	352	3	44	55
 n	351	2	Single
 n	353	1	Number
@@ -918,7 +918,7 @@ a	351	3	44	66
 n	342	2	Call
 n	355	1	Name
 a	356	1	math_fround
-a	356	2	Global	31
+a	356	2	Global	24
 a	356	3	44	80
 n	355	2	Single
 n	357	1	Number
@@ -934,7 +934,7 @@ n	1	statements	Expression
 n	359	1	Call
 n	360	1	Name
 a	361	1	print_line
-a	361	2	Global	19
+a	361	2	Global	12
 a	361	3	45	1
 n	360	2	Single
 n	362	1	Template
@@ -945,7 +945,7 @@ a	363	1
 n	363	2	Call
 n	364	1	Name
 a	365	1	math_fround
-a	365	2	Global	31
+a	365	2	Global	24
 a	365	3	45	15
 n	364	2	Single
 n	366	1	Number
@@ -955,7 +955,7 @@ a	364	3	45	26
 n	363	2	Call
 n	368	1	Name
 a	369	1	math_fround
-a	369	2	Global	31
+a	369	2	Global	24
 a	369	3	45	53
 n	368	2	Single
 n	370	1	Number
@@ -965,7 +965,7 @@ a	368	3	45	64
 n	363	2	Call
 n	372	1	Name
 a	373	1	math_fround
-a	373	2	Global	31
+a	373	2	Global	24
 a	373	3	45	74
 n	372	2	Single
 n	374	1	Unary
@@ -983,7 +983,7 @@ n	1	statements	Expression
 n	377	1	Call
 n	378	1	Name
 a	379	1	print_line
-a	379	2	Global	19
+a	379	2	Global	12
 a	379	3	46	1
 n	378	2	Single
 n	380	1	Template
@@ -995,7 +995,7 @@ a	381	1
 n	381	2	Call
 n	382	1	Name
 a	383	1	math_fround
-a	383	2	Global	31
+a	383	2	Global	24
 a	383	3	46	15
 n	382	2	Single
 n	384	1	Name
@@ -1006,7 +1006,7 @@ a	382	3	46	26
 n	381	2	Call
 n	386	1	Name
 a	387	1	math_fround
-a	387	2	Global	31
+a	387	2	Global	24
 a	387	3	46	45
 n	386	2	Single
 n	388	1	Name
@@ -1017,7 +1017,7 @@ a	386	3	46	56
 n	381	2	Call
 n	390	1	Name
 a	391	1	math_fround
-a	391	2	Global	31
+a	391	2	Global	24
 a	391	3	46	66
 n	390	2	Single
 n	392	1	Name
@@ -1028,7 +1028,7 @@ a	390	3	46	77
 n	381	2	Call
 n	394	1	Name
 a	395	1	math_fround
-a	395	2	Global	31
+a	395	2	Global	24
 a	395	3	46	86
 n	394	2	Single
 n	396	1	Number
@@ -1044,7 +1044,7 @@ n	1	statements	Expression
 n	398	1	Call
 n	399	1	Name
 a	400	1	print_line
-a	400	2	Global	19
+a	400	2	Global	12
 a	400	3	47	1
 n	399	2	Single
 n	401	1	Template
@@ -1054,7 +1054,7 @@ a	402	1
 n	402	2	Call
 n	403	1	Name
 a	404	1	math_fround
-a	404	2	Global	31
+a	404	2	Global	24
 a	404	3	47	15
 n	403	2	Single
 n	405	1	Number
@@ -1064,7 +1064,7 @@ a	403	3	47	26
 n	402	2	Call
 n	407	1	Name
 a	408	1	math_fround
-a	408	2	Global	31
+a	408	2	Global	24
 a	408	3	47	54
 n	407	2	Single
 n	409	1	Unary

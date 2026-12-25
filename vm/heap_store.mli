@@ -19,9 +19,6 @@ val with_item : t -> int -> int -> Heap.value -> t
 val with_items_pushed : t -> int -> Heap.value Rlist.t -> t
 val with_last_dropped : t -> int -> t
 val with_items : t -> int -> Heap.value Rlist.t -> t
-val with_entry : t -> int -> Heap.value -> Heap.value -> t
-val without_entry : t -> int -> Heap.value -> t
-val cleared : t -> int -> t
 val with_iterator_at : t -> int -> int -> t
 val with_variable : t -> int -> Heap.value -> t
 

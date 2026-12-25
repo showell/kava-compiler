@@ -10,7 +10,6 @@ type form =
   | Remade
   | Split
   | Array_sliced
-  | Collection
   | Boxed
   | Collection_grown
 

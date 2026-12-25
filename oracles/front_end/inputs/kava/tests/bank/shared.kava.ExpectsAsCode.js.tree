@@ -1316,7 +1316,7 @@ n	391	statements	Expression
 n	497	1	Call
 n	498	1	Name
 a	499	1	print_line
-a	499	2	Global	19
+a	499	2	Global	12
 a	499	3	109	3
 n	498	2	Single
 n	500	1	Conditional
@@ -1395,7 +1395,7 @@ n	391	statements	Expression
 n	525	1	Call
 n	526	1	Name
 a	527	1	print_line
-a	527	2	Global	19
+a	527	2	Global	12
 a	527	3	110	3
 n	526	2	Single
 n	528	1	Binary
@@ -1430,7 +1430,7 @@ n	391	statements	Expression
 n	538	1	Call
 n	539	1	Name
 a	540	1	print_line
-a	540	2	Global	19
+a	540	2	Global	12
 a	540	3	111	3
 n	539	2	Single
 n	541	1	Binary

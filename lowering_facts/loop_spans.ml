@@ -35,7 +35,7 @@ let of_loop ~(lays_out : Kava_types.shape -> bool) (facts : Program_facts.t) (s 
         Local_writes.iter
           ~each:(function
             | Tree_nodes.A_statement (While _ | For _ | For_of _) -> raise Kept
-            | Tree_nodes.An_expression (Call _ | Optional_call _ | New _ | Function _) | Tree_nodes.A_write (Destructure _) -> raise Kept
+            | Tree_nodes.An_expression (Call _ | Optional_call _ | Function _) | Tree_nodes.A_write (Destructure _) -> raise Kept
             | Tree_nodes.A_write (Assign { target = To_index { receiver; key; _ }; operator = Set; _ } as store) when is_index i key -> (
                 match named receiver with Some a -> accesses := (Store store, a, true) :: !accesses | None -> raise Kept)
             | Tree_nodes.A_write (Assign { target = To_index _; _ } | Update { target = To_index _; _ }) -> raise Kept

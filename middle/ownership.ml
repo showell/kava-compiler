@@ -26,22 +26,8 @@ let declared_shapes_noted (resolved : Resolve.resolved_program) walk =
       match (Ownership_facts.declared_type_at facts at.offset, init) with
       | Some shape, _ -> Some shape
       | None, Some (Array_lit (items, _)) -> literal_items items
-      | None, Some (New (Name ("Map", Global _, _), [ Single (Array_lit (entries, _)) ], _, _)) -> (
-        let pair (entry : Ast.element) : (Kava_types.shape * Kava_types.shape) option =
-          let scalar (code : Ast.expression) : Kava_types.shape option = match code with Number _ -> Some Number | Text _ -> Some Text | _ -> None in
-          match entry with
-          | Single (Array_lit ([ Single key; Single value ], _)) -> (
-            match (scalar key, scalar value) with Some key, Some value -> Some (key, value) | _ -> None)
-          | _ -> None
-        in
-        match Long_lists.map pair entries with
-        | Some first :: rest when List.for_all (fun each -> each = Some first) rest -> Some (Map_of (fst first, snd first))
-        | _ -> None)
       | None, _ -> None
     in
-    (match (shape, init) with
-     | None, Some (New (Name ("Map", Global _, _), _, _, _)) -> Ownership_paths.add_untyped_map walk binding
-     | _ -> ());
     if Ownership_facts.declared_type_at facts at.offset <> None then Ownership_paths.add_declared_typed walk binding;
     match shape with Some shape -> Ownership_paths.add_declared_shape walk binding shape | None -> ()
   in

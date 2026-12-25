@@ -1,6 +1,6 @@
 open Ast
 
-type form = Array_literal | Object_literal | Text_joined | Text_appended | Templated | Sliced | Joined | Grown | Remade | Split | Array_sliced | Collection | Boxed | Collection_grown
+type form = Array_literal | Object_literal | Text_joined | Text_appended | Templated | Sliced | Joined | Grown | Remade | Split | Array_sliced | Boxed | Collection_grown
 
 type reason =
   | Returned
@@ -32,7 +32,6 @@ let form_text = function
   | Remade -> "string method"
   | Split -> "split"
   | Array_sliced -> "array slice"
-  | Collection -> "Map or Set"
   | Collection_grown -> "Map or Set growth"
   | Boxed -> "boxed value"
 
@@ -75,7 +74,7 @@ end)
 
 let form_number = function
   | Array_literal -> 0 | Object_literal -> 1 | Text_joined -> 2 | Text_appended -> 3
-  | Templated -> 4 | Sliced -> 5 | Joined -> 6 | Grown -> 7 | Remade -> 9 | Split -> 10 | Array_sliced -> 11 | Collection -> 12 | Boxed -> 13 | Collection_grown -> 14
+  | Templated -> 4 | Sliced -> 5 | Joined -> 6 | Grown -> 7 | Remade -> 9 | Split -> 10 | Array_sliced -> 11 | Boxed -> 13 | Collection_grown -> 14
 
 type made = {
   made_form : form;
@@ -516,8 +515,6 @@ and plain_value st u (e : expression) : int option =
   | Optional_member _ | Optional_index _ | Optional_call _ | Chain _ -> refused_form "an optional form"
   | Function f -> refused_form ~at:f.position "a function value"
   | Written _ -> .
-  | New (_, _, _, p) when Map_forms.is_made e -> Some (site st u Collection ~position:(Some p) e ~keys:[])
-  | New (_, _, _, p) -> refused_form ~at:p "`new`"
 
 let rec statement st u (s : statement) =
   match s with
@@ -765,7 +762,7 @@ let walked (context : context) (read : Kava_program.read) (facts : Program_facts
          functions;
        let rec is_new_block (e : expression) : bool =
          match e with
-         | Array_lit _ | Object_lit _ | New _ -> true
+         | Array_lit _ | Object_lit _ -> true
          | Call { callee = Name (_, Local { binding; _ }, _); _ } -> (
              match Program_facts.Binding_table.find_opt st.function_units binding with Some c -> Hashtbl.mem new_answers c | None -> false)
          | Name (_, Local { binding; _ }, _) -> (
@@ -981,7 +978,6 @@ let site_number t (e : expression) =
   | Call { callee = Member { key = "split"; _ }; position; _ } -> at Split position
   | Call { callee = Member { key; _ }; position; _ } when Text_methods.is_remade key -> at Remade position
   | Index { position; _ } -> at Remade position
-  | New (_, _, _, position) -> at Collection position
   | _ -> None
 
 let write_site_number t (w : write) =

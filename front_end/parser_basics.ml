@@ -118,6 +118,7 @@ let name_here (parser : state) what : (string * state, Lexer.fault) result =
 let unsupported_word text =
   match text with
   | "class" -> Some (Shared_refusal.refusal_text Classes)
+  | "new" -> Some (Shared_refusal.refusal_text New)
   | "var" -> Some "unsupported: `var` (use `let` or `const`)"
   | "delete" -> Some "unsupported: `delete`"
   | "void" -> Some "unsupported: `void`"

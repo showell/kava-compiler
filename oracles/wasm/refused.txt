@@ -26,7 +26,6 @@ wasm/tests/refused/object-printed.kava	not compiled yet: a value that is not a n
 wasm/tests/refused/object-shapes.kava	not compiled yet: a value that is not a number, an integer, a boolean, a string, an array, an object, a Map or a Set (line 1, column 5)
 wasm/tests/refused/object-spread.kava	not compiled yet: a value that is not a number, an integer, a boolean, a string, an array, an object, a Map or a Set (line 1, column 7)
 wasm/tests/refused/pattern-name-unproved.kava	not compiled yet: a for-of of anything but a string or an array into a name (line 3, column 12)
-wasm/tests/refused/set-untyped.kava	not compiled yet: `done` has no type kava proves: type it (`done: Map<K, V>` or `done: Set<T>`) (line 1, column 7)
 wasm/tests/refused/string-index-inferred-number.kava	not compiled yet: `t.char_at(c)` reads at `c`, which is number, no integer: an index is a whole number, and a read outside the string or array traps: type the index `i32` where it is declared, or convert it: `to_i32(...)` (line 3, column 24)
 wasm/tests/refused/string-lone-surrogate.kava	refused by kava (its .proved)
 wasm/tests/refused/string-mixed.kava	not compiled yet: a value that is not a number, an integer, a boolean, a string, an array, an object, a Map or a Set (line 1, column 5)

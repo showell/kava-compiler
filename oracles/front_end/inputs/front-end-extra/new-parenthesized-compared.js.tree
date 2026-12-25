@@ -1,2 +1,0 @@
-kava-tree 1
-fault	2	21	a type argument on `new` is kava's, read in a .kava file; JavaScript reads `new Set<i64>(xs)` as the comparisons `(new Set < i64) > (xs)`

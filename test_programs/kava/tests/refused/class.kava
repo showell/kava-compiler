@@ -1,7 +1,6 @@
 // Kava has no classes (Steve 12-25: "Let's eliminate classes from kava for
 // now. At the very least, they should be the last thing we do."). The refusal
-// names the fix, a record type and functions that take it, as
-// benchmark_kava_programs/bank.kava is written.
+// names the fix, a record type and functions that take it.
 class Account {
   balance: i64 = 0;
 }

@@ -1,3 +1,0 @@
-const done = new Set();
-done.add("a");
-print_line(`${done.size}`);

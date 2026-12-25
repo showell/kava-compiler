@@ -1,10 +1,6 @@
 val annotation : Reader_state.t -> is_proved:bool -> Reader_facts.typed
 
 
-val made_type : Reader_state.t -> made:string -> unit
-
-val type_argument_refusal : string -> string
-
 val add_signature : Reader_state.t -> site:Tokens.index -> parameters:Reader_facts.parameter list -> result:Reader_facts.result_type -> unit
 
 val result_type : Reader_state.t -> Reader_facts.result_type

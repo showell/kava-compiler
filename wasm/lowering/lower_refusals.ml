@@ -80,7 +80,6 @@ let rec is_bare_number (e : expression) : bool =
 
 let operand_wanted facts (e : expression) ~(wanted : Value_kind.t) ~what position =
   match Node_kinds.natural facts e with
-  | None when Map_forms.is_made e -> if not (Map_forms.is_collection (Some wanted)) then refuse what position
   | None -> if is_bare_number e && not (is_numeric wanted) then refuse what position
   | Some kind when Value_kind.equal kind wanted -> ()
   | Some Integer when wanted = Number -> ()
@@ -159,7 +158,6 @@ and plain_expression facts own ~at (e : expression) =
       match binary_name operator with
       | Some name -> refuse name (Some position)
       | None ->
-          if Map_forms.is_made left || Map_forms.is_made right then refuse "a Map or a Set made as an operand" (Some position);
           let walked side =
             match Union_facts.compared_tag_receiver ~operator ~tag_union:(Node_kinds.tag_read_union facts) left right side with
             | Some receiver -> object_read facts own ~at receiver (Some position)
@@ -355,9 +353,6 @@ and plain_expression facts own ~at (e : expression) =
   | Chain _ -> refuse "an optional chain" at
   | Function f -> refuse "a function value (closures come later)" (Some f.position)
   | Written _ -> .
-  | New _ when Map_forms.is_made e -> ()
-  | New (_, _, _, position) when Map_forms.is_made_with_source e -> refuse "a Map or a Set made from items (`new Set(xs)`)" (Some position)
-  | New (_, _, _, position) -> refuse "`new` (classes come at W9)" (Some position)
 
 and object_read facts own ~at receiver position =
   expression facts own ~at receiver;
@@ -418,7 +413,6 @@ let statement_expression facts own ~at (e : expression) =
       match arguments with
       | [ Single e ] -> expression facts own ~at:(Some position) e
       | _ -> refuse "print_line of other than one string" (Some position))
-  | New (_, _, _, position) when Map_forms.is_made e -> refuse "a Map or a Set made and dropped" (Some position)
   | _ -> expression facts own ~at e
 
 let rec statement facts own ~result ~top ~at (s : statement) =
@@ -458,10 +452,6 @@ and plain_statement facts own ~result ~top ~at (s : statement) =
           | Leaf (To_name (name, Local _, position)), Some (Array_lit ([], _) as init)
             when Node_kinds.natural facts init = None ->
               refuse (Printf.sprintf "`%s` has no type kava proves: type it (`%s: T[]`, T the type its items hold)" name name)
-                (Some position)
-          | Leaf (To_name (name, Local { binding; _ }, position)), Some init
-            when Map_forms.is_made init && Program_facts.binding_kind facts binding = None ->
-              refuse (Printf.sprintf "`%s` has no type kava proves: type it (`%s: Map<K, V>` or `%s: Set<T>`)" name name name)
                 (Some position)
           | Leaf (To_name (_, Local { binding; _ }, position)), Some init ->
               expression facts own ~at:(Some position) init;
@@ -597,7 +587,6 @@ and comparator_checked facts (comparator : declared_function) =
       | Template (_, _, []) -> refused "writes a template (it allocates)" (Some f.position)
       | Array_lit (_, position) -> refused "writes an array (it allocates)" (Some position)
       | Object_lit (_, position) -> refused "writes an object (it allocates)" (Some position)
-      | New (_, _, _, position) -> refused "calls `new` (it allocates)" (Some position)
       | Function definition -> refused "writes a function" (Some definition.position)
       | Null | Undefined -> refused "reads null or undefined" (Some f.position)
       | Optional_member { position; _ } | Optional_index { position; _ } | Optional_call { position; _ } -> refused "reads an optional form" (Some position)

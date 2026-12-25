@@ -325,7 +325,6 @@ let rec is_pure (expression : Ast.js_expression) : bool =
 | Ast.Written _ -> (false)
 | Ast.Call _ -> (false)
 | Ast.Function (_) -> (false)
-| Ast.New (_, _, _, _) -> (false)
 | Ast.Optional_member { receiver = left; _ } -> ((is_pure (left)))
 | Ast.Optional_index { receiver = left; key = right; _ } -> ((((is_pure (left))) && ((is_pure (right)))))
 | Ast.Optional_call _ -> (false)
@@ -711,16 +710,6 @@ end)
 let made = (function_made (state) (definition)) in
 (compiled ((made : function_made_result).state) ((Emitted_ops.of_list [ Do ((made).op) ])))
 end)
-| Ast.New (callee, arguments, _, site) -> (begin
-(if (List.exists is_spread arguments) then (begin
-(refusal (("spread in `new`'s arguments" ^ ((Value_rules.line_note (site))))))
-end)
-else (begin
-let made = (expression_compiled (state) (callee)) in
-let given = (singles ((made : compiled).state) (arguments)) in
-(compiled ((given : compiled).state) ((Emitted_ops.append ((Emitted_ops.concat ((made : compiled).ops) ((given : compiled).ops))) (Do ((Bytecode.Construct { count = (List.length (arguments)); callee = callee; at = site }))))))
-end))
-end)
 | Ast.Chain (chain) -> (begin
 
 let done_ = (link_compiled (state) (chain)) in
@@ -790,12 +779,7 @@ begin
 let spreads = (List.exists is_spread arguments) in
 (match callee with
 | Ast.Member { receiver = object_; key = name; _ } -> (begin
-let holder = (match object_ with
-| Ast.New ((Ast.Name ("Array", (Ast.Global _ | Ast.Undeclared | Ast.Unresolved), _)), [Ast.Single (length)], _, made_at) when ((name = "fill")) -> (begin
-let sized = (expression_compiled (state) (length)) in
-(compiled ((sized : compiled).state) ((Emitted_ops.append ((sized : compiled).ops) (Do (Bytecode.Array_of_length (made_at))))))
-end)
-| _ -> ((expression_compiled (state) (object_)))) in
+let holder = (expression_compiled (state) (object_)) in
 let given = (if spreads then (begin
 (elements_array ((holder : compiled).state) (arguments))
 end)

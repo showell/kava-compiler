@@ -190,9 +190,6 @@ let () =
     "`random(10)` has no known type (it comes from `random`, a function value: `makeRandom` returns a closure, and Kava has no function type yet), and `drawn` is i32: keep the closure's state in a record and pass it to named functions, as `type State = { n: i32 }` with `function step(inout state: State): i32`";
   same_text "a call of an untyped function, its subject unnamed" (refusal ~text:"load()" (Known.unknown Unnamed (Call_untyped "load")) "`rows`" Number)
     "`load()` has no known type (it is a call of `load`, which has no result type), and `rows` is number: give `load` the result type `number`, declared by name: `function load(...): number`";
-  let new_map : Ast.expression = New (name "Map", [], None, written_at 0) in
-  same_text "a Map made with no type" (refusal ~text:"m" (Known.unknown (Written new_map) (Made_untyped Made_map)) "`made`'s result" (Map_of (Text, Whole I32)))
-    "`m` has no known type (`new Map()` is a Map made with no declared type), and `made`'s result is Map<string, i32>: declare it with its type where it is made: `const m: Map<string, i32> = new Map()`";
   same_text "an untyped parameter" (refusal ~text:"n" (Known.unknown (Named "n") Untyped_parameter) "`post`'s parameter `amount`" (Whole I32))
     "`n` has no known type (it is a parameter with no type), and `post`'s parameter `amount` is i32: type the parameter `n` as `i32`";
   same_text "a local that starts as a literal" (refusal ~text:"i" (Known.unknown (Named "i") Starts_as_literal) "`n`" (Whole I32))
@@ -231,8 +228,6 @@ let () =
     "`people[stats.oldestAt].name` has no known type (`stats` is an object written with no type), and `greet`'s parameter `name` is string: give `stats` a record type where it is written: `const stats: { <field>: <type>, ... } = { ... }`";
   same_text "near miss: for a record place, the place's own type" (refusal ~text:"s" (Known.unknown (Named "s") Untyped_object_literal) "the record it updates" (Record [ ("a", Number) ]))
     "`s` has no known type (it is an object written with no type), and the record it updates is { a: number }: give `s` its record type where it is written: `const s: { a: number } = { ... }`";
-  same_text "an instance whose types aren't proved" (refusal ~text:"new Set(xs)" (Known.unknown Unnamed Unproved_instance) "`seen`" (Set_of (Whole I64)))
-    "`new Set(xs)` has no known type (it is an instance, whose types aren't proved yet), and `seen` is Set<i64>: annotate where `new Set(xs)` comes from as `Set<i64>`";
   same_text "an array literal with no type, named apart" (refusal ~text:"a" (Known.unknown (Named "a") Untyped_array_literal) "`first`'s parameter `xs`" (Array_of (Whole I64)))
     "`a` has no known type (it is an array written with no type), and `first`'s parameter `xs` is i64[]: annotate where `a` comes from as `i64[]`";
   same_text "a pattern's write of a typed local" (Typing_texts.pattern_write_refusal "a" (Whole I64))

@@ -1,7 +1,5 @@
 module S = Reader_state
 
-let type_argument_refusal made = "a type argument on `new` is read for `Map` and `Set`: `new " ^ made ^ "` takes none"
-
 let annotated st ~is_proved ~delete : Reader_facts.typed =
   let at = S.at st in
   let read = match Written_shapes.written_at (S.tokens st) (Tokens.next at) with Ok read -> read | Error fault -> S.refuse_at st fault.at fault.why in
@@ -15,27 +13,6 @@ let annotated st ~is_proved ~delete : Reader_facts.typed =
   ({ shape; written } : Reader_facts.typed)
 
 let annotation st ~is_proved = annotated st ~is_proved ~delete:S.delete_type
-
-let made_type st ~made =
-  let at = S.at st in
-  let tokens = S.tokens st in
-  let shape_read =
-    match made with
-    | "Map" | "Set" ->
-      let read = match Written_shapes.written_at tokens at with Ok read -> read | Error fault -> S.refuse_at st fault.at fault.why in
-      (match read.written.form with Map_type _ | Set_type _ -> ignore (S.shaped st read.written) | _ -> S.refuse_at st read.next ("expected `(` after `new " ^ made ^ "`'s type argument"));
-      Some read
-    | _ -> None
-  in
-  match shape_read with
-  | Some read ->
-    let written = S.one_line st { first = at; past = read.next } in
-    S.delete_type st { first = Tokens.next at; past = read.next };
-    if S.code st <> Ordinary then S.record st (fun b -> { b with drafted = { addition = Type_annotation { written }; index = at } :: b.drafted });
-    S.set_place st read.next
-  | None ->
-    S.advance st;
-    S.refuse st (type_argument_refusal made)
 
 let is_typed (parameter : Reader_facts.parameter) : bool = match parameter.shape with Typed _ -> true | Untyped -> false
 

@@ -147,10 +147,7 @@ let () =
     (fit_type ^ "const lit = { tag: \"Prefix\", len: 3 };\nconst k: Fit = lit;\nprint_line(`${k.tag}`);\n")
     "typing 3:16 type: `lit` has no known type (it is an object written with no type), and `k` is Fit: give `lit` its union type where it is written: `const lit: Fit = { tag: ..., ... }`";
   accepted "near miss: the literal typed where it is written, as the message says"
-    (fit_type ^ "const lit: Fit = { tag: \"Prefix\", len: 3 };\nconst k: Fit = lit;\nprint_line(`${k.tag}`);\n");
-  accepted "a Map's union value compared with undefined, as a record's may be"
-    (fit_type ^ "const m: Map<string, Fit> = new Map();\nm.set(\"a\", { tag: \"NoRoom\" });\nprint_line(`${m.get(\"a\") !== undefined}`);\n")
-
+    (fit_type ^ "const lit: Fit = { tag: \"Prefix\", len: 3 };\nconst k: Fit = lit;\nprint_line(`${k.tag}`);\n")
 let () =
   refused "inout on a union"
     (fit_type ^ "function f(inout k: Fit): i64 {\n  return k.tag === \"NoRoom\" ? 0 : 1;\n}\nlet k: Fit = { tag: \"Prefix\", len: 1 };\nprint_line(`${f(inout k)}`);\n")

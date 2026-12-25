@@ -1,4 +1,0 @@
-// A take in an arrow function's body, of a Map the closure captures.
-own const m = new Map([[0, [1]], [1, [2]]]);
-const pop = (k) => m.take(k);
-print_line(`${pop(0).length}`);

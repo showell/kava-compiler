@@ -16,7 +16,7 @@
 --   under oracles/front_end/inputs in one process, no compare;
 -- - vm: each program of roc-js-interpreter's js/bench (fib.js is fib(22))
 --   and of this repository's vm_benchmarks (callbacks, methods, collect,
---   mapset, template), this repository's js_vm against Roc's js-vm, each
+--   template), this repository's js_vm against Roc's js-vm, each
 --   one's CPU time and Roc's over ours. Roc's side is js-vm's release build when
 --   roc-js-interpreter's build cache holds one for js/roc as it stands
 --   (tools/roc_build.shale, `cached=1`); a release build costs about half

@@ -11,7 +11,7 @@ let first_place (code : Ast.expression) : Source_position.t option =
   let rec down (code : Ast.expression) fallback =
     incr place_steps;
     match code with
-    | Name (_, _, at) | New (_, _, _, at) -> Some at
+    | Name (_, _, at) -> Some at
     | Unary { position; _ } -> Some position
     | Binary { left; position; _ } -> down left (Some position)
     | Member { receiver; position; _ } | Index { receiver; position; _ } -> down receiver (Some position)
@@ -408,14 +408,6 @@ and expression_walked (state : State.t) (code : Ast.expression) (want : want) : 
       if State.has_typed_parameter signature then State.refused state definition.position Typing_texts.function_taken_refusal;
       State.function_met state definition;
       unknown Unnamed Is_function)
-  | New (Name (("Map" | "Set"), Global _, _), _, made, new_at) -> (
-    match made with
-    | Some made ->
-      let known = collection_made state code (Want (Tree_types.made_shape state.types made)) in
-      site_kept state Call new_at known;
-      known
-    | None -> collection_made state code want)
-  | New (callee, arguments, _, _) -> untyped_new state ~code ~callee ~arguments
   | Written _ -> .
 
 and spine (state : State.t) (code : Ast.expression) (want : want) : known =
@@ -629,24 +621,6 @@ and items_held (state : State.t) ~(items : Ast.element list) ~item ~place ~is_ke
       | Spread (value, _) -> place_held ~is_consumed:true ~is_key_place:false state ~code:value ~place:"this spread" ~shape:(Array_of item))
     items
 
-and pairs_held (state : State.t) ~(pairs : Ast.element list) ~key ~value =
-  let map = Kava_types.Map_of (key, value) in
-  let map_name = Typing_shapes.written_name map in
-  List.iter
-    (fun (element : Ast.element) ->
-      match element with
-      | Single (Array_lit ([ Single key_code; Single value_code ], _)) ->
-        place_held ~is_key_place:true state ~code:key_code ~place:("the " ^ map_name ^ "'s key") ~shape:key;
-        place_held ~is_key_place:false state ~code:value_code ~place:("the " ^ map_name ^ "'s value") ~shape:value
-      | Single pair ->
-        let at = start_place pair state.here in
-        ignore (free state pair);
-        State.refused state at (Typing_texts.map_pair_refusal ~text:(spelling pair) map)
-      | Spread (pair, _) ->
-        let at = start_place pair state.here in
-        ignore (free state pair);
-        State.refused state at (Typing_texts.map_source_refusal ~text:("..." ^ spelling pair) map))
-    pairs
 
 and object_type (state : State.t) ~(parts : Ast.object_part list) ~want =
   match want with
@@ -1165,57 +1139,6 @@ and walked_end (state : State.t) walk =
   let moves = state.here_moves in
   let known = walk () in
   (known, if state.here_moves > moves then Some state.here else None)
-
-and collection_made (state : State.t) (code : Ast.expression) (want : want) : known =
-  match code with
-  | New (Name (("Map" | "Set") as made, Global _, _), [], _, _) -> (
-    match want with
-    | Want (Map_of (key, value)) when made = "Map" -> Declared (Map_of (key, value))
-    | Want (Set_of item) when made = "Set" -> Declared (Set_of item)
-    | _ -> unknown (Written code) (Made_untyped (if made = "Map" then Made_map else Made_set)))
-  | New ((Name ("Map", Global _, _) as callee), ([ Single source ] as arguments), _, _) -> (
-    match (want, source) with
-    | Want (Map_of (key, value)), Array_lit (pairs, _) ->
-      pairs_held state ~pairs ~key ~value;
-      Declared (Map_of (key, value))
-    | Want (Map_of _ as map), _ ->
-      let at = start_place source state.here in
-      ignore (free state source);
-      State.refused state at (Typing_texts.map_source_refusal ~text:(spelling source) map);
-      Declared map
-    | _ -> untyped_new state ~code ~callee ~arguments)
-  | New (Name ("Set", Global _, _), [ Single source ], _, _) -> (
-    match want with
-    | Want (Set_of item) -> (
-      match source with
-      | Array_lit (items, _) ->
-        items_held state ~items ~item ~place:("the " ^ Typing_shapes.written_name (Set_of item) ^ "'s item") ~is_key_place:true;
-        Declared (Set_of item)
-      | _ ->
-        let at = start_place source state.here in
-        let source_known =
-          match source with
-          | Call { callee = Member { receiver; key = ("entries" | "keys" | "values") as part; _ }; arguments = []; position; span } ->
-            iterator_items state ~iterable:source ~receiver ~part ~position ~span
-          | New (Name ("Set", Global _, _), _, _, _) -> expression state source (Want (Set_of item))
-          | _ -> expression state source (Want (Array_of item))
-        in
-        let refuse found = State.refused state at (Typing_texts.set_source_refusal ~text:(spelling source) ~item ~found) in
-        (match source_known with
-         | Declared (Array_of found | Set_of found) when found = item -> ()
-         | Declared (Array_of found | Set_of found) -> refuse (Some found)
-         | _ -> refuse None);
-        Declared (Set_of item))
-    | _ ->
-      ignore (free state source);
-      unknown (Written code) Unproved_instance)
-  | New (callee, arguments, _, _) -> untyped_new state ~code ~callee ~arguments
-  | _ -> invalid_arg "Typing_walk.collection_made: not a `new`"
-
-and untyped_new (state : State.t) ~code ~callee ~arguments =
-  ignore (free state callee);
-  elements_walked state arguments;
-  unknown (Written code) Unproved_instance
 
 and iterator_items (state : State.t) ~(iterable : Ast.expression) ~receiver ~part ~position ~span : known =
   let object_known, object_end = walked_end state (fun () -> free state receiver) in

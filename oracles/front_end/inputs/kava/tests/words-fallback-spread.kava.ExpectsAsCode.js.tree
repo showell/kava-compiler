@@ -72,7 +72,7 @@ n	3	statements	Expression
 n	32	1	Call
 n	33	1	Name
 a	34	1	print_line
-a	34	2	Global	19
+a	34	2	Global	12
 a	34	3	10	3
 n	33	2	Single
 n	35	1	Template

@@ -31,7 +31,6 @@
 #   compare stays fast.
 
 # The benchmark races' contestants and the squares compositions.
-benchmark_kava_programs/city.kava fast console accepted oracles/wasm/programs/benchmark_kava_programs/city.kava.wasm-run ["2", "10"]
 benchmark_kava_programs/fibonacci_bignum.kava fast console accepted oracles/wasm/programs/benchmark_kava_programs/fibonacci_bignum.kava.wasm-run ["1000"]
 benchmark_kava_programs/nibble_machine.kava fast console accepted oracles/wasm/programs/benchmark_kava_programs/nibble_machine.kava.wasm-run ["2"]
 # The first program on item loans (docs/ITEM_LOANS.md, B): the pose-tree frame.
@@ -64,15 +63,12 @@ test_programs/playground_kava_programs/fib.kava fast console accepted oracles/pr
 test_programs/playground_kava_programs/fractal_tree.program fast canvas accepted oracles/programs-extra/expected/playground_kava_programs/fractal_tree.program.log
 test_programs/playground_kava_programs/garbage_collection.kava fast console accepted oracles/programs-extra/expected/playground_kava_programs/garbage_collection.kava.out
 test_programs/playground_kava_programs/garbage_collection_heard.kava fast canvas accepted oracles/vm/programs/playground_kava_programs/garbage_collection_heard.kava.log
-test_programs/playground_kava_programs/maps_patterns_and_errors.kava fast console accepted oracles/programs-extra/expected/playground_kava_programs/maps_patterns_and_errors.kava.out
 test_programs/playground_kava_programs/quicksort.kava fast console accepted oracles/programs-extra/expected/playground_kava_programs/quicksort.kava.out
 test_programs/playground_kava_programs/shopping_cart_ownership.kava fast console accepted oracles/programs-extra/expected/playground_kava_programs/shopping_cart_ownership.kava.out
 test_programs/playground_kava_programs/starfield.kava fast canvas accepted oracles/vm/programs/playground_kava_programs/starfield.kava.log
 test_programs/playground_kava_programs/ticking_clock.program fast canvas accepted oracles/programs-extra/expected/playground_kava_programs/ticking_clock.program.log
 test_programs/playground_kava_programs/timers.kava fast console accepted oracles/programs-extra/expected/playground_kava_programs/timers.kava.out
 test_programs/playground_kava_programs/turtle_spiral.kava fast canvas accepted oracles/vm/programs/playground_kava_programs/turtle_spiral.kava.log
-test_programs/playground_kava_programs/types_contracts_and_cost_claims.kava fast console accepted oracles/programs-extra/expected/playground_kava_programs/types_contracts_and_cost_claims.kava.out
-test_programs/playground_kava_programs/word_count.kava fast console accepted oracles/programs-extra/expected/playground_kava_programs/word_count.kava.out
 
 # The x86 kernels.
 test_programs/x86/kernels/append_read.kava fast console accepted oracles/programs-extra/expected/x86/kernels/append_read.kava.out

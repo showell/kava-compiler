@@ -232,7 +232,7 @@ n	34	statements	Expression
 n	89	1	Call
 n	90	1	Name
 a	91	1	print_line
-a	91	2	Global	19
+a	91	2	Global	12
 a	91	3	15	3
 n	90	2	Single
 n	92	1	Template
