@@ -602,7 +602,7 @@ and integer ctx (e : Counted_tree.integer) : whole =
           let v = number ctx a in
           let before, after = messages message in
           Int (Ir.converted_number ctx.ir ctx.outcomes trap ~before ~after v width))
-  | Integer_math { name; arguments; trapped } -> math ctx name arguments trapped (node_place e)
+  | Integer_math { math = f; arguments; trapped } -> math ctx f arguments trapped (node_place e)
 
 and number ctx (e : Counted_tree.number) : Ir.double =
   placed ctx e;
@@ -623,7 +623,7 @@ and number ctx (e : Counted_tree.number) : Ir.double =
        | Some { trap; _ } -> Trap_outcomes.kept ctx.outcomes trap
        | None -> ());
       number ctx a
-  | Number_math { name; arguments } -> math_number ctx name arguments (node_place e)
+  | Number_math { math = f; arguments } -> math_number ctx f arguments (node_place e)
   | Text_read s -> Text_number.read ctx.ir (text ctx s)
   | Number_of_dynamic d -> consumed_number ctx d
   | Number_narrowed n -> Ir.double_of_bits ctx.ir (narrowed_word ctx n Dynamic_runtime.tagged_number)
@@ -852,26 +852,28 @@ and divided ctx ~floored (a : Counted_tree.integer) (b : Counted_tree.integer) (
 and evaluated_in_order ctx (arguments : Counted_tree.value list) : value list =
   Long_lists.map (fun (a, later) -> let v = value ctx a in if later then copied_value ctx v else v) (Long_lists.combine arguments (writes_later arguments))
 
-and math ctx key (arguments : Counted_tree.integer list) (trapped : Counted_tree.trapped option) position : whole =
-  match key, Long_lists.map (of_value Integers) (evaluated_in_order ctx (Long_lists.map (fun a -> Counted_tree.Integer a) arguments)) with
-  | ("min" | "max"), first :: rest ->
-      let comparison : Ir.comparison = if key = "min" then Less else Greater in
+and math ctx (f : Ast.math_function) (arguments : Counted_tree.integer list) (trapped : Counted_tree.trapped option) position : whole =
+  let refused () = refuse ("a call of " ^ Ast.math_name (Ast.math_function_key f) ^ " on integers") (Some position) in
+  match f, Long_lists.map (of_value Integers) (evaluated_in_order ctx (Long_lists.map (fun a -> Counted_tree.Integer a) arguments)) with
+  | (Min | Max), first :: rest ->
+      let comparison : Ir.comparison = if f = Min then Less else Greater in
       Int
         (List.fold_left
            (fun x y -> let y = as_integer ctx y in Ir.integer_select ctx.ir (Ir.compare ctx.ir comparison x (Register y)) ~yes:x ~no:y)
            (as_integer ctx first) rest)
-  | ("floor" | "ceil" | "round" | "trunc"), [ a ] -> Int (as_integer ctx a)
-  | "abs", [ a ] -> (
+  | (Floor | Ceil | Round | Trunc), [ a ] -> Int (as_integer ctx a)
+  | Abs, [ a ] -> (
       let d = Ir.absolute ctx.ir (as_integer ctx a) in
       match trapped with
       | Some { trap; message; _ } ->
           Ir.trap_branch ctx.ir ctx.outcomes trap ~message:(overflow_message message) (Outside (d, Trap.integer_type trap));
           Int d
       | None -> Int d)
-  | "imul", [ a; b ] -> Int (Ir.wrapped_product ctx.ir (as_integer ctx a) (as_source ctx b))
-  | _ -> refuse ("a call of " ^ Builtin_table.math_spelling key ^ " on integers") (Some position)
+  | Imul, [ a; b ] -> Int (Ir.wrapped_product ctx.ir (as_integer ctx a) (as_source ctx b))
+  | (Sign | Sqrt | Fround), _ -> refused ()
+  | (Min | Max | Floor | Ceil | Round | Trunc | Abs | Imul), _ -> refused ()
 
-and math_number ctx key (arguments : Counted_tree.number list) position : Ir.double =
+and math_number ctx (f : Ast.math_function) (arguments : Counted_tree.number list) position : Ir.double =
   let values = evaluated_in_order ctx (Long_lists.map (fun a -> Counted_tree.Number a) arguments) in
   let ir = ctx.ir in
   let word n = Ir.Register (Ir.constant ir n) in
@@ -909,23 +911,25 @@ and math_number ctx key (arguments : Counted_tree.number list) position : Ir.dou
     chosen either_nan
       ~yes:(fun () -> constant Float.nan)
       ~no:(fun () ->
-        chosen (Ir.double_compare ir (if key = "min" then Less else Greater) a b)
+        chosen (Ir.double_compare ir (if f = Min then Less else Greater) a b)
           ~yes:(fun () -> a)
           ~no:(fun () ->
             chosen (Ir.double_compare ir Equal a b)
-              ~yes:(fun () -> of_bits (Ir.word_bitwise ir (if key = "min" then Word_or else Word_and) (bits a) (Register (bits b))))
+              ~yes:(fun () -> of_bits (Ir.word_bitwise ir (if f = Min then Word_or else Word_and) (bits a) (Register (bits b))))
               ~no:(fun () -> b)))
   in
-  match key, Long_lists.map (of_value Doubles) values with
-  | "sqrt", [ a ] -> Ir.double_sqrt ir a
-  | "fround", [ a ] -> Ir.double_single ir a
-  | "abs", [ a ] -> magnitude a
-  | "trunc", [ a ] -> truncated a
-  | "floor", [ a ] -> floored a
-  | "ceil", [ a ] -> ceiled a
-  | "round", [ a ] -> rounded a
-  | ("min" | "max"), first :: rest -> List.fold_left picked first rest
-  | _ -> refuse ("a call of " ^ Builtin_table.math_spelling key ^ " on numbers") (Some position)
+  let refused () = refuse ("a call of " ^ Ast.math_name (Ast.math_function_key f) ^ " on numbers") (Some position) in
+  match f, Long_lists.map (of_value Doubles) values with
+  | Sqrt, [ a ] -> Ir.double_sqrt ir a
+  | Fround, [ a ] -> Ir.double_single ir a
+  | Abs, [ a ] -> magnitude a
+  | Trunc, [ a ] -> truncated a
+  | Floor, [ a ] -> floored a
+  | Ceil, [ a ] -> ceiled a
+  | Round, [ a ] -> rounded a
+  | (Min | Max), first :: rest -> List.fold_left picked first rest
+  | (Sign | Imul), _ -> refused ()
+  | (Sqrt | Fround | Abs | Trunc | Floor | Ceil | Round | Min | Max), _ -> refused ()
 
 and item_checked ctx (trapped : Counted_tree.trapped option) ~stored a i =
   match trapped with

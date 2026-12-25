@@ -170,7 +170,25 @@ let pattern_names (pattern : 'w source_pattern) : string list = Long_lists.map (
 
 let parameter_names (parameters : 'w source_parameters) : string list = Long_lists.map (fun (bound : parameter_name) -> bound.name) parameters.names
 
-let math_keys = [ "floor"; "ceil"; "round"; "trunc"; "abs"; "sign"; "sqrt"; "min"; "max"; "fround"; "imul"; "PI"; "E" ]
+type math_function = Floor | Ceil | Round | Trunc | Abs | Sign | Sqrt | Min | Max | Fround | Imul
+
+let math_functions = [ Floor; Ceil; Round; Trunc; Abs; Sign; Sqrt; Min; Max; Fround; Imul ]
+
+let math_function_key (f : math_function) : string =
+  match f with
+  | Floor -> "floor"
+  | Ceil -> "ceil"
+  | Round -> "round"
+  | Trunc -> "trunc"
+  | Abs -> "abs"
+  | Sign -> "sign"
+  | Sqrt -> "sqrt"
+  | Min -> "min"
+  | Max -> "max"
+  | Fround -> "fround"
+  | Imul -> "imul"
+
+let math_keys = Long_lists.append (Long_lists.map math_function_key math_functions) [ "PI"; "E" ]
 
 let math_name key = "math_" ^ String.lowercase_ascii key
 

@@ -208,6 +208,9 @@ let math_table =
 
 let math_key name = match Hashtbl.find_opt math_table name with Some (r : row) -> Some r.key | None -> None
 
+let math_function name : Ast.math_function option =
+  Option.bind (math_key name) (fun key -> List.find_opt (fun f -> Ast.math_function_key f = key) Ast.math_functions)
+
 let is_math_function name : bool = match Hashtbl.find_opt math_table name with Some { usage = Called _; _ } -> true | Some { usage = Only_called _ | Constant | Unlisted; _ } | None -> false
 
 let owner_name (owner : owner) = match owner with Array -> "Array" | String -> "String" | Map -> "Map" | Set -> "Set"

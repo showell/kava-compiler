@@ -91,7 +91,7 @@ and integer_form =
   | Wrapped of { value : integer; at : Lexer.source_position; trapped : trapped option }
   | Number_wrapped of { value : number; at : Lexer.source_position; trapped : trapped option }
   | Converted of { width : Kava_integers.integer_type; source : convertible; at : Lexer.source_position; trapped : trapped option }
-  | Integer_math of { name : string; arguments : integer list; trapped : trapped option }
+  | Integer_math of { math : Ast.math_function; arguments : integer list; trapped : trapped option }
 
 and convertible = Integer_source of integer | Number_source of number
 
@@ -105,7 +105,7 @@ and number_form =
   | Text_read of text
   | Number_of_dynamic of dynamic
   | Number_narrowed of narrowed
-  | Number_math of { name : string; arguments : number list }
+  | Number_math of { math : Ast.math_function; arguments : number list }
 
 and boolean_form =
   | Boolean_constant of bool
@@ -323,10 +323,6 @@ let counting b (action : String_counts.action) : counted option =
   | Held -> Some { shares = false; kept = scope_hold () }
   | Share_held -> Some { shares = true; kept = scope_hold () }
 
-let math_methods = [ "min"; "max"; "floor"; "ceil"; "round"; "trunc"; "abs"; "imul"; "sqrt"; "fround" ]
-
-let math_method key at = if not (List.mem key math_methods) then refuse ("a call of " ^ Builtin_table.math_spelling key) (Some at)
-
 type class_ = Integer_class | Number_class | Boolean_class | Text_class | Array_class of Classes.t | Effect_class | Dynamic_class
 
 let of_kind (k : Value_kind.t option) : class_ option =
@@ -342,7 +338,7 @@ let global_functions = [ "Number"; "to_number"; "to_i32"; "to_i64"; "div_trunc";
 
 let builtin_built (e : Ast.expression) =
   match e with
-  | Call { callee = Name (math_name, (Global _ | Undeclared), at); _ } when Builtin_table.is_math_function math_name -> math_method (Option.get (Builtin_table.math_key math_name)) at
+  | Call { callee = Name (math_name, (Global _ | Undeclared), _); _ } when Builtin_table.is_math_function math_name -> ()
   | Call { callee = Member { receiver = Name (_, (Global _ | Undeclared), _); position = at; _ } as callee; _ } -> refuse (Expression_text.callee_text callee) (Some at)
   | Call { callee = Name (name, (Global _ | Undeclared), at) as callee; _ } when name <> "print_line" && not (List.mem name global_functions) ->
       refuse (Expression_text.callee_text callee) (Some at)
@@ -617,11 +613,10 @@ and integer_node b (e : Ast.expression) : integer =
             match trapped_at b (Some at) (is_integer_trap (fun o -> o = Trap.Converted)) with Some t -> Some t | None -> trapped_at b (Some at) is_kept_trap
           in
           node e (Converted { width; source; at; trapped })
-      | Call { callee = Name (math_name, (Global _ | Undeclared), at); arguments; _ } when Builtin_table.is_math_function math_name ->
-          let key = Option.get (Builtin_table.math_key math_name) in
-          math_method key at;
-          let trapped = if key = "abs" then trapped_at b place (is_integer_trap (fun o -> o = Trap.Absolute)) else None in
-          node e (Integer_math { name = key; arguments = Long_lists.map (integer b) (singles "a spread argument of Math's" arguments); trapped })
+      | Call { callee = Name (math_name, (Global _ | Undeclared), _); arguments; _ } when Builtin_table.is_math_function math_name ->
+          let math = Option.get (Builtin_table.math_function math_name) in
+          let trapped = if math = Abs then trapped_at b place (is_integer_trap (fun o -> o = Trap.Absolute)) else None in
+          node e (Integer_math { math; arguments = Long_lists.map (integer b) (singles "a spread argument of Math's" arguments); trapped })
       | Call { callee = Member { receiver; key = "push"; _ }; arguments = [ Single x ]; _ }
         when (match Node_kinds.natural facts receiver with Some (Value_kind.Array _) -> true | _ -> false) ->
           let array = array b receiver in
@@ -653,10 +648,9 @@ and number_node b (e : Ast.expression) : number =
       | Call { callee = Name ("to_number", (Global _ | Undeclared), at); arguments = [ Single a ]; _ } -> node e (To_number { value = number b a; at; trapped = trapped_at b (Some at) is_kept_trap })
       | Call { callee = Name ("Number", (Global _ | Undeclared), _); arguments = [ Single s ]; _ } when Node_kinds.natural facts s = Some Value_kind.Text -> node e (Text_read (text_node b s))
       | Call { callee = Name ("Number", (Global _ | Undeclared), _); arguments = [ Single s ]; _ } when classified b s = Some Dynamic_class -> node e (Number_of_dynamic (dynamic_node b s))
-      | Call { callee = Name (math_name, (Global _ | Undeclared), at); arguments; _ } when Builtin_table.is_math_function math_name ->
-          let key = Option.get (Builtin_table.math_key math_name) in
-          math_method key at;
-          node e (Number_math { name = key; arguments = Long_lists.map (number b) (singles "a spread argument of Math's" arguments) })
+      | Call { callee = Name (math_name, (Global _ | Undeclared), _); arguments; _ } when Builtin_table.is_math_function math_name ->
+          let math = Option.get (Builtin_table.math_function math_name) in
+          node e (Number_math { math; arguments = Long_lists.map (number b) (singles "a spread argument of Math's" arguments) })
       | _ -> unbuilt e)
 
 and boolean_node b (e : Ast.expression) : boolean =
@@ -788,11 +782,10 @@ and dynamic_node b (e : Ast.expression) : dynamic =
       | Logical (operator, left, right) ->
           let l = dynamic b left in
           node e (Dynamic_logical { operator; left = l; right = part b (dynamic b) right })
-      | Call { callee = Name (math_name, (Global _ | Undeclared), at); arguments; _ } when Builtin_table.is_math_function math_name ->
-          let key = Option.get (Builtin_table.math_key math_name) in
-          math_method key at;
+      | Call { callee = Name (math_name, (Global _ | Undeclared), _); arguments; _ } when Builtin_table.is_math_function math_name ->
+          let math = Option.get (Builtin_table.math_function math_name) in
           let arguments = Long_lists.map (number b) (singles "a spread argument of Math's" arguments) in
-          node e (Boxed (Number (node e (Number_math { name = key; arguments }))))
+          node e (Boxed (Number (node e (Number_math { math; arguments }))))
       | Call { callee = Member { receiver; key; position; _ }; _ } when is_dynamic_receiver receiver -> refuse ("a method of a dynamic value, `." ^ key ^ "` (column 2, strings, and the columns after it)") (Some position)
       | Member { receiver; key; position; _ } when is_dynamic_receiver receiver -> refuse ("a member of a dynamic value, `." ^ key ^ "` (column 4, records; a string's own, column 2)") (Some position)
       | _ -> unbuilt e)

@@ -75,6 +75,8 @@ val math_spelling : string -> string
 
 val math_key : string -> string option
 
+val math_function : string -> Ast.math_function option
+
 val is_math_function : string -> bool
 
 val is_builtin_global : string -> bool

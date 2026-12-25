@@ -351,8 +351,8 @@ let () =
     (ran "function sumTo(n: i32): i32 {\n  let total = 0;\n  for (let i: i32 = 1; i <= n; ++i) total += i;\n  return total;\n}\nprint_line(`${sumTo(65536)}`);") "kava: i32 overflow: `+=` (pin.kava, line 3, column 43)\n[exit 1]";
   same "near miss: String of an integer, a number and a boolean" (ran "let a: i64 = 7;\nconst z: number = -0;\nprint_line(`${`${a}` + `${z}` + `${a > 1}`}`);") "70true\n[exit 0]";
   same "near miss: div_trunc" (ran "let a: i64 = 7;\nprint_line(`${div_trunc(a, 2)}`);") "3\n[exit 0]";
-  same "a Math method x86 doesn't compile is refused by name, before any kind is asked"
-    (refused_with "let a: i64 = 7;\nmath_sign(to_number(a));" "a call of math_sign") "not compiled yet: a call of math_sign";
+  same "a Math function x86 doesn't compile is refused by x86, naming it and its kind (Steve 12-25: each backend decides which it compiles)"
+    (refused_with "let a: i64 = 7;\nmath_sign(to_number(a));" "a call of math_sign on numbers") "not compiled yet: a call of math_sign on numbers";
   same "to_i32 of an i64 narrows it, checked; past i32 its value printed"
     (ran "let a: i64 = 7;\nlet b: i64 = 3000000000;\nprint_line(`${to_i32(a)}`);\nprint_line(`${to_i32(b)}`);")
     "7\nkava: to_i32 of 3000000000 traps: no i32 holds it (pin.kava, line 4, column 15)\n[exit 1]";

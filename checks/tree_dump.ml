@@ -170,7 +170,7 @@ and integer (i : integer) : doc =
   | Wrapped { value = v; at; trapped = t } -> Node ("wrapped@" ^ place at ^ trapped t, [ integer v ])
   | Number_wrapped { value = v; at; trapped = t } -> Node ("wrapped@" ^ place at ^ trapped t, [ number_node v ])
   | Converted { width = w; source; at; trapped = t } -> Node ("converted " ^ width_text w ^ "@" ^ place at ^ trapped t, [ convertible source ])
-  | Integer_math { name; arguments; trapped = t } -> Node ("math:int " ^ name ^ trapped t, Long_lists.map integer arguments)
+  | Integer_math { math; arguments; trapped = t } -> Node ("math:int " ^ Ast.math_function_key math ^ trapped t, Long_lists.map integer arguments)
 
 and convertible (c : convertible) : doc =
   match c with Integer_source i -> integer i | Number_source n -> number_node n
@@ -183,7 +183,7 @@ and number_node (n : number) : doc =
   | Number_negated x -> Node ("negated:num", [ number_node x ])
   | Number_arithmetic (o, a, b) -> Node (operator o ^ ":num", [ number_node a; number_node b ])
   | To_number { value = v; at; trapped = t } -> Node ("to-number@" ^ place at ^ trapped t, [ number_node v ])
-  | Number_math { name; arguments } -> Node ("math:num " ^ name, Long_lists.map number_node arguments)
+  | Number_math { math; arguments } -> Node ("math:num " ^ Ast.math_function_key math, Long_lists.map number_node arguments)
   | Number_of_dynamic d -> Node ("to-number:dyn", [ dynamic d ])
   | Number_narrowed n -> narrowed "num" n
   | Text_read t -> Node ("of-text:num", [ text t ])

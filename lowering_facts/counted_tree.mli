@@ -91,7 +91,7 @@ and integer_form =
   | Wrapped of { value : integer; at : Lexer.source_position; trapped : trapped option }
   | Number_wrapped of { value : number; at : Lexer.source_position; trapped : trapped option }
   | Converted of { width : Kava_integers.integer_type; source : convertible; at : Lexer.source_position; trapped : trapped option }
-  | Integer_math of { name : string; arguments : integer list; trapped : trapped option }
+  | Integer_math of { math : Ast.math_function; arguments : integer list; trapped : trapped option }
 
 and convertible = Integer_source of integer | Number_source of number
 
@@ -105,7 +105,7 @@ and number_form =
   | Text_read of text
   | Number_of_dynamic of dynamic
   | Number_narrowed of narrowed
-  | Number_math of { name : string; arguments : number list }
+  | Number_math of { math : Ast.math_function; arguments : number list }
 
 and boolean_form =
   | Boolean_constant of bool
