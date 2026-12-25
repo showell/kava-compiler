@@ -12,7 +12,10 @@
 -- files= names exactly what is staged (a path a rename moved to names it),
 -- or all=1 takes whatever is staged; anything else staged refuses, so
 -- nothing left staged by an earlier step rides along unnamed (27cdc5af
--- carried a rename its message never named).
+-- carried a rename its message never named). A change left unstaged, or a
+-- file git doesn't track, refuses too: the gates ran on the whole working
+-- tree, so a commit of part of it is not what they passed (59dc1bab, never
+-- pushed, held a step's renames without its code).
 --
 -- on demand: every commit (docs/GATES.md).
 --
@@ -28,6 +31,10 @@ function main()
   if message == "" then fail(WHO .. ": message=<file>, the commit's message") end
   local staged = must(run({"git", "diff", "--cached", "--name-only"}, {timeout_ms = 30000, whole = 1000000})).out
   if trim(staged) == "" then fail(WHO .. ": nothing is staged") end
+  local unstaged = trim(must(run({"git", "diff", "--name-only"}, {timeout_ms = 30000, whole = 1000000})).out)
+  if unstaged ~= "" then fail(WHO .. ": changed and not staged, so the commit would not be the tree the gates passed: " .. join(lines(unstaged), ", ") .. "; nothing committed") end
+  local untracked = trim(must(run({"git", "ls-files", "--others", "--exclude-standard"}, {timeout_ms = 30000, whole = 1000000})).out)
+  if untracked ~= "" then fail(WHO .. ": not tracked, so the commit would not be the tree the gates passed: " .. join(lines(untracked), ", ") .. "; nothing committed") end
   if arg("all", "0") ~= "1" then
     local named = arg("files", "")
     if named == "" then fail(WHO .. ": files=<path>,<path> names what is staged, or all=1 takes whatever is") end
