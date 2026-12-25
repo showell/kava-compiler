@@ -4,12 +4,27 @@ kava-compiler reads a kava program and writes JavaScript, wasm or an
 x86-64 executable. This page holds the layers and the rules between them.
 Each layer's own doc holds its detail.
 
+## The layer rule
+
+Steve, 12-22: "Each layer transforms values of one OCaml type into values
+of the next layer's input type. Each layer should produce literally a value
+of a single type. That type might be a record of a tree and a couple lookup
+tables, but it should be a type. Even at edges. The input to the compiler
+has a single type that is a string of characters. The output of the
+compiler is a string of bytes. Every layer is a big function that converts
+a value from one type to another."
+
+So each layer is one function from its input type to its output type, and
+it reads nothing but its input. A layer never reaches across layers (Steve,
+12-22: "the whole concept of layers forbids reaching across layers"): a
+fact a later layer needs is carried in every output between them.
+
 ## The layers
 
 - **front_end/**: the lexer, the parser, class desugaring, scopes and name
   resolution. Its output is the tree.
 - **middle/**: kava's rules, ownership, typing and the trap proofs.
-  Its output is `Kava_program.read`, the one record every later layer reads.
+  Its output is one record, `Kava_program.read`.
   A program it can't prove is refused with kava's reason.
 - **lowering_facts/**: facts every backend reads, decided once: each
   node's kind (Node_kinds), the inliner's plans, the traps' census, and the
@@ -24,7 +39,7 @@ Each layer's own doc holds its detail.
 
 ## The middle's record
 
-`Kava_program.read` is what every later layer reads. Its rules:
+`Kava_program.read` is the middle's output. Its rules:
 
 - **Keys.** A written node's fact is keyed by its token's byte offset, an
   operation's by (operation, offset), a function's by its number, a
