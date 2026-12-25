@@ -45,6 +45,8 @@ let clamped t index = if index < Array.length t.tokens then index else end_index
 
 let get t index = t.tokens.(clamped t index)
 
+let lexed t = t.tokens
+
 let start_offset t index = (get t index).position.offset
 
 let end_offset t index = (get t index).end_offset

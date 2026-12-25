@@ -18,6 +18,8 @@ val end_index : t -> index
 
 val get : t -> index -> Lexer.token
 
+val lexed : t -> Lexer.token array
+
 val start_offset : t -> index -> int
 val end_offset : t -> index -> int
 

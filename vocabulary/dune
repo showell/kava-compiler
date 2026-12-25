@@ -1,5 +1,5 @@
-; The vocabulary every layer shares (Steve 12-25, q357): a source position
-; and kava's operators, one home each, so a layer that may use only its
+; The vocabulary every layer shares (Steve 12-25, q357): a source position,
+; kava's operators and a refusal's kind, one home each, so a layer that may use only its
 ; input's library can still name them. A leaf library, as stop_texts and
 ; number_table are: it depends on nothing.
 (library

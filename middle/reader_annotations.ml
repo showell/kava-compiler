@@ -5,7 +5,7 @@ let class_type_argument_refusal made =
 
 let annotation st ~is_proved : Reader_facts.typed =
   let at = S.at st in
-  let read = match Type_syntax.shape_at (S.tokens st) (Tokens.next at) with Ok read -> read | Error fault -> S.refuse_at st fault.at fault.why in
+  let read = match Written_shapes.shape_at (S.tokens st) (Tokens.next at) with Ok read -> read | Error fault -> S.refuse_at st fault.at fault.why in
   let shape = Type_aliases.resolved (S.aliases st) read.shape in
   let written = S.one_line st { first = Tokens.next at; past = read.next } in
   S.delete_stretch st { first = at; past = read.next };
@@ -21,7 +21,7 @@ let made_type st ~made =
   let shape_read =
     match made with
     | "Map" | "Set" ->
-      let read = match Type_syntax.shape_at tokens at with Ok read -> read | Error fault -> S.refuse_at st fault.at fault.why in
+      let read = match Written_shapes.shape_at tokens at with Ok read -> read | Error fault -> S.refuse_at st fault.at fault.why in
       (match read.shape with Map_of _ | Set_of _ -> () | _ -> S.refuse_at st read.next ("expected `(` after `new " ^ made ^ "`'s type argument"));
       Some read
     | _ -> None

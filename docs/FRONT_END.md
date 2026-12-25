@@ -11,7 +11,7 @@ Today the middle reads the text twice:
 
 | Pass | What it reads | What it gives |
 |---|---|---|
-| The reader (`Kava_reader` and the `Reader_*` modules, `Type_syntax`, `Type_aliases`) | kava's tokens, with kava's grammar: types, cost claims, holds, contracts, ghost code and expects | `Reader_facts.t`, lists of facts keyed by token index or byte offset, the text and its tokens, and the spans of kava-only syntax |
+| The reader (`Kava_reader` and the `Reader_*` modules, `Type_aliases`) | kava's tokens, with kava's grammar: types, cost claims, holds, contracts, ghost code and expects | `Reader_facts.t`, lists of facts keyed by token index or byte offset, the text and its tokens, and the spans of kava-only syntax |
 | The front end, called from the middle (`Ownership.parse_blanked`) | the text with that kava-only syntax blanked out: a JavaScript program | a JavaScript tree, which `One_effect.kava_tree` turns into kava's |
 
 The middle's modules then join the two by position. This allows three
@@ -49,13 +49,13 @@ Decided (Steve 12-25, agreeing to each lean of q356's design note, reviewed twic
 
 ### Three principles
 
-1. **The front end holds syntax as it is written, and the middle gives it meaning.** `Type_syntax` splits. The front end gains a tree of written types (below). The middle keeps a function from that tree to `Kava_types.shape`, which makes the refusals of meaning, such as a Map's key rules and unknown names. `Type_aliases` reads tokens only to find classes and aliases ahead of time, so once aliases are items of the tree, it needs none.
+1. **The front end holds syntax as it is written, and the middle gives it meaning.** `Type_syntax` split (12-25, step 3): `Written_type`, in the front end, is the tree of written types (below) and the one grammar of them, with the refusals of syntax; `Written_shapes`, in the middle, maps that tree to `Kava_types.shape`. Each refusal stays where the grammar met it, so a Map's key rule, which reads the written form, is the grammar's. `Type_aliases` keeps the alias rules, which are meaning, and reads tokens only to find classes and aliases ahead of time, so once aliases are items of the tree, it needs none.
 2. **One tree.** The parser gives `'w = js`, and `One_effect.kava_tree` gives `'w = kava`. The `'w` parameter marks the step before and after that pass, not a language. The annotations are fields of the shared `source_*` types, so both steps carry them, and a program written in plain JavaScript (the VM's corpus, until q339) parses with each field empty.
 3. **Each annotation carries its own position,** so a refusal's place comes from the tree. A message that quotes the source quotes the tree's own spelling of it.
 
 ### The written type
 
-`type_syntax` is `Named of name`, `Array_of`, `Record of field list`, `Generic of { name; arguments }` (`Map<K, V>`, `Set<T>`), or `Held of Own_type | Lent_type * type_syntax` (`own T`, `lent T`, also nested, as in a Map's value). Each carries its position. An alias's body is `Plain of type_syntax`, or `Variants of variant list`, whose literal tags can stand only there. The middle maps each written hold to `Kava_types.hold`, and it refuses what is meaning, not syntax: a `Generic` that is not `Map` or `Set`, or a wrong count of arguments.
+`Written_type.t` is `{ hold : Own_type | Lent_type option; form; position }`, and its form is `Named of name`, `Array_of`, `Record of field list`, `Map_type of { key; value }` or `Set_type of item`, so a wrong count of type arguments can't be written. The hold is a field, so holds can't nest (`own T`, `lent T`, also inside, as in a Map's value). An alias's body is `Plain of t`, or `Variants of variant list`, whose literal tags can stand only there.
 
 ### The fields, node by node
 
@@ -63,12 +63,12 @@ Decided (Steve 12-25, agreeing to each lean of q356's design note, reviewed twic
 |---|---|
 | the program | a list of top-level items: a statement, `Expect of expression`, `Type_alias of { name; body }` or `Size_generator of { name; definition }`. These three are refused anywhere else today, so the type makes nesting them unwritable |
 | a statement | `Ghost of statement`, for `ghost let`, `ghost <statement>` and `ghost { }` |
-| a declaration | each declarator's `written : type_syntax option`, for a pattern too, which `enforced_only` refuses. `own let` and `own const` are a statement of their own, `Declare_owned of { binding; name; position; written; value }`, with one name (question 4) |
+| a declaration | each declarator's `written : Written_type.t option`, for a pattern too, which `enforced_only` refuses. `own let` and `own const` are a statement of their own, `Declare_owned of { binding; name; position; written; value }`, with one name (question 4) |
 | a value after `=` | wherever the reader takes `own x` after `=`, the value is `Plain of expression` or `Handed of { name; position }`: a declarator's initializer, a plain assignment's value (not `+=`), a parameter's or a pattern's default, and a class field's value |
 | a function's parameters | a list, each `Named of { name; position; hold : Own \| Lent \| Inout option; written; default }`, `Destructured of { pattern; owned : bool; written; default }` (a pattern takes `own` alone) or `Rest of { binding : Named or Destructured, without a default }`. It replaces `names` and `binding`; the flat list of names, and whether the parameters are plain, derive from it |
-| a function (`source_function_shape`) | `result : Unsaid \| Void_said \| Typed_said of type_syntax` (the `own` in `: own T` is the written type's `Held`), `cost : claim option`, and `contract : { word : Requires \| Ensures; condition : expression } list` |
+| a function (`source_function_shape`) | `result : Unsaid \| Void_said \| Typed_said of Written_type.t` (the `own` in `: own T` is the written type's `hold`), `cost : claim option`, and `contract : { word : Requires \| Ensures; condition : expression } list` |
 | a call's arguments | their own type, no longer `element`: `Single`, `Spread`, `Own of { name; position }`, `Inout of { name; position }` or `Lent of { place : expression; position }`. An array literal keeps `element`, so `[own x]` is unwritable, and so are `own f()` and a held spread |
-| `New` | `type_argument : type_syntax option` |
+| `New` | `type_arguments : (Map_arguments of { key; value } \| Set_arguments of item) option`, read only when the callee is `Map` or `Set`; any other `new Name<` stays refused |
 | a loop | `for`, `for-of` and a test-first `while` carry `costs : claim list` and `invariants : expression list`; a do-while carries none, as the reader refuses them there. A `for-of` binding gains `written` |
 | a class | no class node exists: classes desugar into declarators, so the front end's class table (`Class_desugaring.class_entry`) gains `fields : { name; written; value; ghost : bool; is_static; position } list` and `invariants : expression list`, and accessors keep their types through their functions |
 
@@ -76,7 +76,7 @@ A claim is `{ over : Constant | Over of { class_word; size : expression }; posit
 
 **What then derives from the tree, and goes:** `uses` (a handed use is a `Held` element or a `Handed` value), `constants`, `loops`, `bodies`, `loop_bodies`, `sites`, `declared_functions`, `typed_names`, `typed_parameters`, `signatures`, `expects` and `drafted` (`enforced_only` walks the fields). So do `strip_cuts` and `tree_cuts` with the blanking, and the text and tokens. The front end's output record is the tree, its class table and the counts `Resolve` gives now.
 
-**What the types forbid:** an annotation without its node, `lent` or `inout` on a pattern, a held array item or spread, `own` of anything but a name, `inout T` as a type, an expect or an alias inside a block, function clauses on a loop, two grammars that drift, and a later layer reaching back to characters. **What stays the middle's to refuse,** as meaning, not syntax: a hold or an `own` declaration in ghost code or a clause, an invariant on a loop whose body is no block, and a `Generic` or a `new`'s type argument other than `Map` or `Set`.
+**What the types forbid:** an annotation without its node, `lent` or `inout` on a pattern, a held array item or spread, `own` of anything but a name, `inout T` as a type, an expect or an alias inside a block, function clauses on a loop, two grammars that drift, and a later layer reaching back to characters. **What stays the middle's to refuse,** as meaning, not syntax: a hold or an `own` declaration in ghost code or a clause, an invariant on a loop whose body is no block.
 
 ### The order of the build
 
@@ -90,7 +90,7 @@ Each step is one family, and each is gated. The parser reads the family from the
 6. ghosts and size generators;
 7. the reader, the blanking, `Reader_facts`, and the tokens past the front end go.
 
-The reader's type grammar and its alias table last until step 6, since the reader still reads ghost regions and size generators, which it cuts whole. So from step 3 to step 6, two type grammars and two alias tables live side by side. That is the overlap of the transition, and step 7 ends it. The overlap is scaffolding, listed in q356 with what removes it.
+The reader reads types until step 6, since it still reads ghost regions, size generators, claims and contracts, but it reads them with the front end's grammar (`Written_type`, called on its tokens), so there is one grammar of types throughout. What lives side by side from step 3 to step 6 is two ways to find the aliases: the tree's alias items, and `Type_aliases`' scan of the tokens. That is the overlap of the transition, and step 7 ends it. The overlap is scaffolding, listed in q356 with what removes it.
 
 ### Known unknowns
 

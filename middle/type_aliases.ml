@@ -20,8 +20,6 @@ let alias_name_at tokens at =
     if Reader_words.is_infix_word word then None else Some word
   | _ -> None
 
-let is_builtin_name name : bool = match name with "number" | "i32" | "i64" | "string" | "boolean" | "bigint" -> true | _ -> false
-
 let depth_after (kind : Lexer.token_kind) depth =
   match kind with
   | Punct ("(" | "[" | "{") | Template_head _ -> depth + 1
@@ -104,7 +102,7 @@ let scanned tokens =
   let classes = Hashtbl.create 8 in
   let written_by_name = Hashtbl.create 8 in
   let declaration_flags = Array.make count false in
-  let refused at why = Error { Type_syntax.at; why } in
+  let refused at why = Error { Written_shapes.at; why } in
   let rec scan (at : Tokens.index) depth written_newest_first =
     if (at :> int) >= count then Ok (List.rev written_newest_first)
     else begin
@@ -113,11 +111,11 @@ let scanned tokens =
        | _ -> ());
       match alias_name_at tokens at with
       | Some name when depth = 0 ->
-        let* read = Type_syntax.alias_type_at tokens (Tokens.plus at 3) ~name in
+        let* read = Written_shapes.alias_type_at tokens (Tokens.plus at 3) ~name in
         let name_index = Tokens.next at in
         if not (is_punct tokens read.next ";") then
           refused read.next ("expected `;` to end the alias `" ^ name ^ "`: write `type " ^ name ^ " = <type>;`")
-        else if is_builtin_name name then
+        else if Written_type.builtin_word name <> None then
           refused name_index ("type: `" ^ name ^ "` is a builtin type, so an alias can't be named it: name the alias otherwise")
         else if Hashtbl.mem written_by_name name then
           refused name_index ("type: a second alias `" ^ name ^ "`: an alias is declared once: rename this one, or delete it")

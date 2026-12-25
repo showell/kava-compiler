@@ -188,7 +188,7 @@ and type_alias st =
   let name = S.one_line st { first = Tokens.next at; past = Tokens.plus at 2 } in
   if S.code st <> Ordinary || not (Type_aliases.is_declaration_start (S.aliases st) at) then
     S.refuse st ("type: an alias stands at the top level: move `type " ^ name ^ "` out of its block");
-  let read = match Type_syntax.alias_type_at (S.tokens st) (Tokens.plus at 3) ~name with Ok read -> read | Error fault -> S.refuse_at st fault.at fault.why in
+  let read = match Written_shapes.alias_type_at (S.tokens st) (Tokens.plus at 3) ~name with Ok read -> read | Error fault -> S.refuse_at st fault.at fault.why in
   let past = Tokens.next read.next in
   S.delete_stretch st { first = at; past };
   S.set_place st past

@@ -1,5 +1,6 @@
 ; The front end. The resolved-tree oracle is its regression test (gate 3). The lexer
-; layer: lexer.ml. The parser layer: ast, number_text, shared_refusal,
+; layer: lexer.ml. The parser layer: ast, written_type (a written type and its
+; grammar, which the middle's reader also calls), number_text, shared_refusal,
 ; parser_basics, parser, class_desugaring, scope_layout and the printer
 ; ast_lines, and ast_places (an expression's own place, the one
 ; position both the middle and the band name a node by). The resolver: resolve. Long_lists: the list functions

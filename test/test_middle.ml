@@ -142,7 +142,7 @@ let () =
   check "near miss: i32 is no i64" (not (equal (Whole Kava_integers.I32) (Whole Kava_integers.I64)))
 
 let read_type text n =
-  match Type_syntax.shape_at (tokens_of text) (at n) with
+  match Written_shapes.shape_at (tokens_of text) (at n) with
   | Ok { shape; next } -> Printf.sprintf "%s, next %d" (Kava_types.spelling shape) (next :> int)
   | Error { at; why } -> Printf.sprintf "fault at %d: %s" (at :> int) why
 
@@ -152,7 +152,7 @@ let () =
   same "near miss: `[` without `]` ends the type" (read_type "number[0]" 0) "number, next 1";
   same "a record, a trailing comma" (read_type "{ b: i32, a: string, } x" 0) "{ a: string, b: i32 }, next 10";
   check "the record keeps its written order"
-    (match Type_syntax.shape_at (tokens_of "{ b: i32, a: string }") Tokens.first with
+    (match Written_shapes.shape_at (tokens_of "{ b: i32, a: string }") Tokens.first with
      | Ok { shape = Kava_types.Record [ ("b", _); ("a", _) ]; _ } -> true
      | _ -> false);
   same "a parenthesized type" (read_type "(i32)[]" 0) "i32[], next 5";
@@ -260,7 +260,7 @@ let () =
     (match aliases_of "type K = string;\ntype M = Map<string, K>;\n" with
      | Ok a -> Type_aliases.resolved a (Kava_types.Instance "M") = Kava_types.Map_of (Kava_types.Text, Kava_types.Text)
      | Error _ -> false);
-  same "near miss: an alias as a Set's item is Type_syntax's refusal" (alias_refusal "type K = string;\ntype S = Set<K>;\n")
+  same "near miss: an alias as a Set's item is the type grammar's refusal" (alias_refusal "type K = string;\ntype S = Set<K>;\n")
     "10 a Map's key or a Set's item is `string`, `i32` or `i64` written out, not a name (`K`), even one that aliases a string: write the type itself, or key an object by a string or an integer id";
   check "a record's fields keep their written order"
     (match aliases_of "type R = { z: number, a: N };\ntype N = i64;\n" with
@@ -282,7 +282,7 @@ let () =
   same "no `;` after the type" (alias_refusal "type A = number\nlet x = 1;\n") "4 expected `;` to end the alias `A`: write `type A = <type>;`";
   same "the first refusal in written order wins over a later alias's" (alias_refusal "type A = Nope;\ntype B = B;\n")
     "1 type: the alias `A` names `Nope`, which is no type of this program: declare `type Nope = <type>;` or `class Nope`, or name a type it declares";
-  same "a type it can't read is Type_syntax's refusal" (alias_refusal "type A = ;") "3 expected a type";
+  same "a type it can't read is the type grammar's refusal" (alias_refusal "type A = ;") "3 expected a type";
   check "an alias inside a block is not scanned"
     (match aliases_of "function f() { type A = number; }" with Ok a -> not (Type_aliases.is_declaration_start a (at 5)) | Error _ -> false);
   check "near miss: at the top level it is, at its `type`"

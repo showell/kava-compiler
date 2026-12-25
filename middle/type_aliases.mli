@@ -1,6 +1,6 @@
 type t
 
-val scanned : Tokens.t -> (t, Type_syntax.fault) result
+val scanned : Tokens.t -> (t, Written_shapes.fault) result
 
 val alias_name_at : Tokens.t -> Tokens.index -> string option
 
