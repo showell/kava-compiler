@@ -46,15 +46,6 @@ let proved_text = function Proved_refused line -> "kava-proved 1\n" ^ line ^ "\n
 
 let proved ~file text = proved_text (proved_of_read (Middle.Kava_program.read ~file text))
 
-type strip = Strip_text of string | Strip_refused of string
-
-let strip_refusal_line (refusal : Middle.Refusal.t) = Printf.sprintf "kava: %s (line %d, column %d)\n" refusal.why refusal.position.line refusal.position.column
-
-let strip ~file text =
-  match Middle.Kava_program.typed ~file text with
-  | Error refusal -> Strip_refused (strip_refusal_line refusal)
-  | Ok typed -> Strip_text (Middle.Kava_output.strip typed)
-
 let places_outcome library text = Bytecode_places.program_places text library
 
 let places_text (outcome : (string, string) result) =

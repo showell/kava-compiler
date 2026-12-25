@@ -1,1 +1,0 @@
-kava: type: `n` is i64, and `x` is number: an i64 becomes a number only by `to_number`, so the switch to floating-point arithmetic shows in the code: write `to_number(n)` (line 5, column 19)

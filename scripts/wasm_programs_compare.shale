@@ -32,7 +32,7 @@
 -- (one that ends by proc_exit), each differing .wasm-frames and each differing .wasm-counted count over
 -- the held ones (scripts/held_files.shale), for a commit that moves them on
 -- purpose; a new program's .wasm-run is taken so (an empty file first), then
--- read beside node once (scripts/node_sanity.shale). The scratch folders go
+-- read beside node once, by hand (oracles/README.md). The scratch folders go
 -- either way.
 
 use("./held_files.shale")

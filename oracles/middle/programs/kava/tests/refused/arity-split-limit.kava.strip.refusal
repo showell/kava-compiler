@@ -1,1 +1,0 @@
-kava: arity: `a string's split` takes exactly 1 argument, and is given 2: split on the separator alone, and keep the first parts, `line.split(sep).slice(0, n)` (line 4, column 25)

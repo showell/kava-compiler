@@ -1,1 +1,0 @@
-kava: type: `m.take("a")` is number[], and `row` is string: type `row` as `number[]` (line 2, column 21)

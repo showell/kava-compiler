@@ -1,1 +1,0 @@
-kava: `xs[2] = 1` is an assignment inside an expression: write it as a statement of its own, then use what it sets (line 3, column 19)

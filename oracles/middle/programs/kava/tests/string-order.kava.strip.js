@@ -1,5 +1,0 @@
-// Strings sorted by their code units: the near miss of
-// refused/locale-compare.kava.
-const words = ["c", "a", "b"];
-words.sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
-console.log(words.join(","));

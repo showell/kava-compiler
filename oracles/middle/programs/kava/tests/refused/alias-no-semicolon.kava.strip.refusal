@@ -1,1 +1,0 @@
-kava: expected `;` to end the alias `Count`: write `type Count = <type>;` (line 2, column 1)

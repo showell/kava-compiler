@@ -1,7 +1,0 @@
-// A sum read at once as an item tests its range only past the array's
-// length (wasm/roc/LowerTraps.roc, `index_sum_trap`), and still traps with the
-// sum's message when it passes 2^53 - 1, before the read's.
-const xs = [1, 2, 3];
-function at(a, b) { return xs[a + b]; }
-console.log(`${at(1, 1)}`);
-console.log(`${at(9007199254740990, 5)}`);

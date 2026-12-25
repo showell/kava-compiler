@@ -1,1 +1,0 @@
-kava: type: `h` is a method of class `A`, whose `this` is typed: taken out as a value it could be called with any other `this`: call it on its instance (line 12, column 7)

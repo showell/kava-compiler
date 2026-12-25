@@ -6,8 +6,8 @@
 // strings); what it wrote to file 1, then file 2, then `[exit <n>]`, must
 // equal its `.wasm-run` oracle byte for byte. A wasm trap that is no
 // proc_exit is a difference. The oracle is kava's own frozen run (node is in
-// no gate, Steve 12-21; scripts/node_sanity.shale is node's one look at a
-// new program): given `take` after the folder, a run that ends by
+// no gate, Steve 12-21; node looks at a new program once, by hand,
+// oracles/README.md): given `take` after the folder, a run that ends by
 // proc_exit and differs is written over its oracle, named, for a commit that
 // moves it on purpose, and its poisoned build is held to the new run.
 //

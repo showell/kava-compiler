@@ -1,1 +1,0 @@
-kava: type: `program >> 6` takes i32s, and its operands are number: JavaScript would cut their bits to 32: convert them, `to_i32(...)` (line 78, column 19)

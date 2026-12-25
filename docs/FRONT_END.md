@@ -39,8 +39,9 @@ it is not the target.
 
 ## The order
 
-1. q341 removes JavaScript from the compiler. That deletes the strip, the
-   one reader of `strip_cuts` and `checked_edits` outside the reader.
+1. q341 removes JavaScript from the compiler: the strip and checked mode
+   go, and `checked_edits` with them, which leaves the blanking as the one
+   reader of `strip_cuts` outside the reader.
 2. A brief design note on the tree's annotations across the whole
    language, rows before columns, reviewed by a cold review agent.
 3. The front end grows kava's grammar, and the middle's modules move from

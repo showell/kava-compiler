@@ -19,9 +19,8 @@ const COVERAGE = arg("coverage", false)
 -- the linear-time tripwires and the compiler's growth. Only a full run
 -- writes the stamp scripts/push.shale reads, so every push carries one.
 const FULL = arg("full", false)
--- take_outcomes=1: the strip, reader-strip and proved compares write this
--- run's outcome of each program as their held list (oracles/middle/
--- *_outcomes.txt), the deliberate move when a program's outcome changes
+-- take_outcomes=1: the proved compare writes this run's outcome of each
+-- program as its held list (oracles/middle/proved_outcomes.txt), the deliberate move when a program's outcome changes
 -- on purpose; the diff names every program moved.
 const TAKE_OUTCOMES = arg("take_outcomes", false)
 function taking(argv)
@@ -327,17 +326,6 @@ function vm_end_to_end()
   return nil
 end
 
-function strips(misses)
-  local r = run(taking({dune_exe(), "exec", "--root", ".", "--no-build", checks_dir() .. "/compare_strips.exe", "--", oracles_middle_programs()}), {timeout_ms = 120000, tail = 40})
-  local m = re_find(r.out, "strip: [^\n]*")
-  if r.code ~= 0 or m == nil then
-    print(r.out)
-    fail(WHO .. ": 3 strip failed: a program's strip text or refusal differs from its oracle (above)")
-  end
-  if none_differ(misses, "STRIP", m.text) then print("ok   3 " .. m.text .. " (" .. r.ms .. " ms)") end
-  return nil
-end
-
 function programs(misses)
   local r = run({"shale", "scripts/programs_compare.shale"}, {timeout_ms = 300000, tail = 40})
   local m = re_find(r.out, "programs: [^\n]*")
@@ -349,19 +337,6 @@ function programs(misses)
   return nil
 end
 
-function reader_strips(misses)
-  local r = run(taking({dune_exe(), "exec", "--root", ".", "--no-build", checks_dir() .. "/compare_reader_strips.exe", "--", oracles_middle_programs()}), {timeout_ms = 120000, tail = 40})
-  local m = re_find(r.out, "reader strips: [^\n]*")
-  if r.code ~= 0 or m == nil then
-    print(r.out)
-    fail(WHO .. ": 3 reader strips failed: a program's strip text or refusal differs from kava's (above)")
-  end
-  if none_differ(misses, "READER_STRIPS", m.text) then print("ok   3 " .. m.text .. " (" .. r.ms .. " ms)") end
-  return nil
-end
-
--- The warnings each dune file's flags turn off (`-w +a-4-9...`), folders
--- with the same set grouped, so gate 1's claim is read, not written.
 function warnings_off()
   local by_set = {}
   local order = {}
@@ -601,11 +576,9 @@ function gate_three(misses)
   end
   print(texts_line.text .. " (" .. texts.ms .. " ms)")
   -- The middle layers' oracles (scripts/middle_oracles_gate.shale): the
-  -- refused programs, each program's outputs, each `.found` refusal held to
-  -- kava's strip refusal, and oracles/found-extra's programs, their Founds'
-  -- items and their near-miss pairs. The reader strips below compare
-  -- the OCaml with the strip outputs, and the found compare
-  -- (FOUND) with the `.found` oracles.
+  -- refused programs, each program's outputs, and oracles/found-extra's
+  -- programs, their Founds' items and their near-miss pairs. The found
+  -- compare below (FOUND) holds the OCaml to the `.found` oracles.
   local middle = run({"shale", "scripts/middle_oracles_gate.shale"}, {timeout_ms = 120000, tail = 40})
   if middle.ended ~= "exit" or middle.code ~= 0 then
     print(middle.out)
@@ -635,8 +608,6 @@ function gate_three(misses)
   for h in re_lines(wasm.out, "^ok ") do push(wasm_said, h.text) end
   print(join(wasm_said, "\n") .. " (" .. wasm.ms .. " ms in all)")
   reader(misses)
-  reader_strips(misses)
-  strips(misses)
   programs(misses)
   trap_texts(misses)
   found(misses)

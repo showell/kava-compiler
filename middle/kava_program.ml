@@ -3,7 +3,6 @@ type owned = {
   tree : Resolve.resolved_program;
   bindings : Bindings_facts.t;
   kinds : Receiver_kinds.t;
-  own_calls : (string * Source_position.t) list;
   uses : Global_uses.t;
   found : Ownership_facts.found;
 }
@@ -24,7 +23,7 @@ let owned ~file text =
   let* () = Builtin_spellings.spellings_held reader in
   let uses = Global_uses.of_program tree.tree in
   let* found = Ownership.found reader tree ~uses in
-  Ok { reader; tree; bindings; kinds; own_calls; uses; found }
+  Ok { reader; tree; bindings; kinds; uses; found }
 
 type ruled = { owned : owned }
 

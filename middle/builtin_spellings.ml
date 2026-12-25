@@ -8,33 +8,6 @@ let named_tokens tokens (chosen : string -> 'a option) =
   in
   walk Tokens.first []
 
-let edited_elsewhere = Typing_shapes.reserved_names
-
-let spelled_by_strip =
-  List.filter
-    (fun name -> Ast.js_spelling name <> name && not (List.mem name edited_elsewhere) && not (Builtin_table.is_only_called name))
-    (Long_lists.append Builtin_table.method_names Builtin_table.global_names)
-
-let js_spellings =
-  let table = Hashtbl.create 64 in
-  List.iter (fun name -> Hashtbl.replace table name (Ast.js_spelling name)) spelled_by_strip;
-  table
-
-let js_spelled name = Hashtbl.find_opt js_spellings name
-
-let strip_edits ~(cuts : Edits.span list) tokens =
-  let rec kept (cuts : Edits.span list) named edits =
-    match named with
-    | [] -> List.rev edits
-    | (at, _, js) :: rest -> (
-      let span : Edits.span = { start = Tokens.start_offset tokens at; stop = Tokens.end_offset tokens at } in
-      match cuts with
-      | (cut : Edits.span) :: later when cut.stop < span.stop -> kept later named edits
-      | (cut : Edits.span) :: _ when cut.start <= span.start -> kept cuts rest edits
-      | _ -> kept cuts rest (Edits.replacement span js :: edits))
-  in
-  kept (List.sort (fun (a : Edits.span) (b : Edits.span) -> compare a.stop b.stop) cuts) (named_tokens tokens js_spelled) []
-
 let kava_names = List.sort_uniq compare (Long_lists.append Builtin_table.method_names (Long_lists.append Builtin_table.global_names Typing_shapes.reserved_names))
 
 let kava_by_js =

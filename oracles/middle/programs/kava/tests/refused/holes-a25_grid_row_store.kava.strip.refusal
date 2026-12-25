@@ -1,1 +1,0 @@
-kava: fact left out: `grid[1]`: an item read of a i64[][] would share the item, which can change: pass it straight to a function's `lent` parameter (`f(lent grid[1])`), or loop with `for (const item of ...)`, where each item is lent in place (line 3, column 3)

@@ -2,7 +2,7 @@
 
 The compiler for Kava, in OCaml. Kava is a cousin of TypeScript: familiar
 JavaScript syntax, with types and constraints the compiler enforces,
-compiled to JavaScript, WebAssembly and native x86-64. Kava is still mostly
+compiled to WebAssembly and native x86-64, and run by its VM. Kava is still mostly
 a research project, but we have built non-trivial toy apps from it.
 docs/ARCHITECTURE.md says how the compiler is laid out.
 
@@ -15,7 +15,7 @@ docs/ARCHITECTURE.md says how the compiler is laid out.
   library `roc`, Roc's builtins with Roc's meanings, which the front end
   and the VM call.
 - `commands/`: the programs a person runs (`kava_to_wasm`, `kava_to_x86`,
-  `kava_strip`, `js_vm`, `tree`, ...).
+  `js_vm`, `tree`, ...).
 - `checks/`, `scripts/`, `gates.shale`: the gates (docs/GATES.md);
   `test/`: the unit tests.
 - `oracles/`: every layer's oracles (oracles/README.md); `test_programs/`:

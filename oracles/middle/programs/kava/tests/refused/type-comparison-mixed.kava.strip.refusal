@@ -1,1 +1,0 @@
-kava: type: `a < b` compares i64 and number, and an i64 becomes a number only by `to_number`, so the switch to floating-point arithmetic shows in the code: convert one (`to_number(a)`) (line 5, column 15)

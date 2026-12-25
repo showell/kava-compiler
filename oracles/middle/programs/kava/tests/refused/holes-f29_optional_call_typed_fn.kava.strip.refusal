@@ -1,1 +1,0 @@
-kava: type: `"s"` is string, and `put`'s parameter `k` is i64: type `put`'s parameter `k` as `string` (line 6, column 6)

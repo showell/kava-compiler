@@ -1,1 +1,0 @@
-kava: arity: `math_min` takes exactly 2 arguments, and is given 1: compare two at a time, `math_min(a, math_min(b, c))` (line 2, column 23)

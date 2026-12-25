@@ -1,8 +1,0 @@
-// stops: x86: a number's `to_string` in a radix other than 10, of a number with a fraction or past 2^53 in size, is not compiled yet
-// A number's digits past its point in a radix other than 10 are node's own
-// algorithm, not compiled yet: the whole number's digits print, then the
-// fraction's stops.
-const whole = 10;
-const half = 2.5;
-console.log(whole.toString(2));
-console.log(half.toString(2));

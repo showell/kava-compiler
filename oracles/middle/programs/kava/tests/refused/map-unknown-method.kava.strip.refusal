@@ -1,1 +1,0 @@
-kava: type: `m.for_each(a function)`: `for_each` on a Map<string, i32>, with these arguments, isn't among the methods the type rules know: use `get`, `take`, `set`, `has` or `delete`, or walk `m.keys()` or `m.values()` with `for...of` (line 3, column 11)

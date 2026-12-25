@@ -1,1 +1,0 @@
-kava: type: `b * 2` multiplies boolean and number, and a boolean is no number: write `(b ? 1 : 0)` (line 2, column 13)

@@ -47,8 +47,9 @@ writes, and runs the oracle gates. What moved is git's diff. The VM's runs
 compare with `take=1` (scripts/wasm_programs_compare.shale, which
 oracle_regen runs): a `.wasm-run`, kava's own run, frozen, and a
 `.wasm-counted`, from its DIFFER line. Node is in no gate (Steve 12-21):
-it looks at a new program's run once, by hand
-(scripts/node_sanity.shale).
+it looks at a new program's run once, by hand: an agent writes the
+program's JavaScript, runs it under node, and reads the difference
+(Steve 12-22: "This can be done manually by agents").
 
 ## The front end's (`front_end/`)
 
@@ -71,9 +72,7 @@ Checked by `scripts/middle_oracles_gate.shale`. For each `.kava` program
 (and `test_programs/found-extra/`'s, a refusal at each of the ownership
 rules' steps beside its near miss):
 
-- `<path>.strip.js`, or `.strip.refusal` (`kava: <why> (line <n>,
-  column <n>)`); kava is given
-  the program's base name as its file;
+- kava is given the program's base name as its file;
 - `<path>.found` (`kava-found 1`): the ownership rules' Found, or the first
   refusal up to them;
 - `<path>.reader` (`kava-reader 1`, checks/reader_lines.ml): the reader's
@@ -107,8 +106,8 @@ by both backends' compares.
   original, kept for its `// arguments:` line), the trap programs, the
   races at small sizes, and the canvas modules. Beside each: `.wasm-run`,
   what it printed, then `[exit <n>]` (a
-  run of `wasm/tests/` is node's lines running its strip, `commands/kava_strip`,
-  with its arguments: `// arguments: a b`, or `// arguments-json: [...]`; a
+  run of `wasm/tests/` is kava's own, first read beside node's, with its
+  arguments: `// arguments: a b`, or `// arguments-json: [...]`; a
   trap's message follows them, checks/trap_runs.ml holds it);
   `.wasm-counted` for a run that exits 0, the instructions our counted
   module ran; `.wasm-exports` for a canvas module, its export section. A

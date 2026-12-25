@@ -31,7 +31,7 @@ const OUTPUT_KEPT = 20000;
 // (scripts/build_playground.shale writes js_samples.js from it). A console
 // sample (`console: true`) draws nothing, so the page hides the canvas for
 // it and its output sits at the top of the column. The Kava samples wait
-// for the middle's strip (U9); until then a program whose first line is
+// for the playground to run kava's checks (q339); until then a program whose first line is
 // `// Kava:` is refused with one line.
 export { SAMPLES };
 
@@ -57,7 +57,7 @@ const BUILTINS = [
 // What Kava adds to JavaScript, for a reader curious about what is
 // coming: this build doesn't check or run it yet (KAVA_COMING).
 // docs/LANGUAGE.md has it whole.
-const KAVA_COMING = "Coming: this build doesn't run Kava yet. Its checker and strip are being ported to OCaml, and land with the middle's last step (U9); until then a program whose first line starts \"// Kava:\" is refused. What the language adds:";
+const KAVA_COMING = "Coming: this build doesn't run Kava yet. The playground will run kava's checks, then the VM; until then a program whose first line starts \"// Kava:\" is refused. What the language adds:";
 const KAVA_FEATURES = [
   ["i32, i64, number, string, boolean", "the scalar types; i32 and i64 are whole numbers that trap on overflow, an exact widening happens by itself, and any other conversion is written by name: toI32, toI64, toNumber"],
   ["string[], { x: i64, y: i64 }, Map<string, i64>, Set<i64>", "arrays, records, Maps and Sets of a type; a Map's keys and a Set's items are strings or integers"],

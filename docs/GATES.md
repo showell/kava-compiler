@@ -71,8 +71,8 @@ commits, so the slow tier runs once a clump.
    markers naming open queue items (scripts/no_comments_lint.shale).
 3. **Oracle compares**: every layer held to its oracles (oracles/README.md),
    byte for byte: the front end's trees, tokens and tree invariants, the cut
-   fuzz and the fault texts; the middle's reader, strips, Found, proved
-   facts and trap texts; the VM's places, numbers and runs; wasm's encoder,
+   fuzz and the fault texts; the middle's reader, Found, proved facts and
+   trap texts; the VM's places, numbers and runs; wasm's encoder,
    programs, refusals and class checks; x86's encodings, runs, census, hot
    loop and number texts; and, in the slow tier, the browser targets, the
    playground, the linear-time tripwires and the compiler's growth.

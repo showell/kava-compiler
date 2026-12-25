@@ -57,13 +57,6 @@
  (modules kava_to_counted_wasm)
  (libraries wasm_lowering wasm_backend)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
-; kava_strip prints a kava program's strip text (Kava_output.strip), which
-; node runs to give an oracles/wasm/programs run its printed lines.
-(executable
- (name kava_strip)
- (modules kava_strip)
- (libraries middle)
- (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 ; oracle_reprint prints every oracle file the port prints again
 ; (checks/oracle_texts.ml), writing the moved ones and deleting the ones it
 ; no longer writes, in one process.

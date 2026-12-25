@@ -82,8 +82,8 @@ const FIB_HASHES = {["740000"] = "d5f4013933480b5983a65518c13f471105157327e2fba2
 const SQUARES_TOTALS = {["400"] = "27103218", ["100"] = "6779701", ["20"] = "1357485"}
 
 -- The city race's oracle: the sha256 of node's whole output over the
--- race's strip (`dune exec commands/kava_strip.exe -- benchmark_kava_programs/city.kava`,
--- run with ROUNDS SIZE), by ROUNDS at SIZE 10 (2026-12-17), at the race's
+-- race's strip (the JavaScript kava wrote then for city.kava, run with
+-- ROUNDS SIZE), by ROUNDS at SIZE 10 (2026-12-17), at the race's
 -- three sizes. At 30 and 15,000 the last two lines, the ledgers and
 -- midnight's report, are roc-js-interpreter's benchmark_races/run_city_race.shale
 -- LEDGERS for the same count, node's then (it held none for 1,000).

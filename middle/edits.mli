@@ -6,8 +6,6 @@ type edit = private
 
 val insertion : int -> string -> edit
 
-val edit_span : edit -> span
-
 val replacement : span -> string -> edit
 
 val cut : span -> edit

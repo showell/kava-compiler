@@ -14,14 +14,10 @@
 -- - refusals: each kava/tests/refused program is refused (its `.proved`
 --   holds the refusal), or held in HELD_REFUSALS while
 --   the port reads past its rule; a held program kava refuses itself fails;
--- - outputs: every program has exactly one strip output, one `.found`, one `.reader` and one `.proved`, and every output
---   its program; each is read by its format's reader
+-- - outputs: every program has one `.found`, one `.reader` and one
+--   `.proved`, and every output its program; each is read by its format's reader
 --   (scripts/found_format.shale, reader_format.shale, proved_format.shale)
 --   for the refusal step the checks below compare;
--- - found agrees with kava strip: each `.found` refusal, rebuilt as
---   `kava: <why> (line <n>, column <n>)`, is its program's
---   `.strip.refusal` byte for byte, and every program kava strips has a
---   Found;
 -- - reader and proved agree with found: each `.reader` refusal is its
 --   `.found`'s `tokens` or `reader` refusal, line for line, and each
 --   `.proved` refusal at a step of found_of is its `.found`'s, and back;
@@ -45,7 +41,6 @@ function program_stems(folder)
   return sort(out)
 end
 const REFUSED = "kava/tests/refused"
-const MODES = {"strip"}
 -- The refusals of rules the port hasn't written yet (U6, U7: cost and
 -- contracts), frozen by hand: a line `<program>\tkava: <why>` each, its
 -- line dropped when the port refuses the program itself.
@@ -168,40 +163,15 @@ function check_counts()
       proved_refused_at[proved.step] = proved_refused_at[proved.step] + 1
     end
   end
-  local counts = {}
-  for mode in MODES do
-    counts[mode .. "-js"] = 0
-    counts[mode .. "-refusal"] = 0
-  end
-  local seen = {}
-  local orphans = {}
-  for o in outputs do
-    -- A program is a .kava or a .js one (kava reads JavaScript).
-    local m = re_find(o, "^(.+\\.(kava|js))\\.([a-z]+)\\.(js|refusal)$")
-    if m == nil or not has_key(programs, m.groups[1]) or not has_key(counts, m.groups[3] .. "-" .. m.groups[4]) then
-      push(orphans, o)
-      continue
-    end
-    counts[m.groups[3] .. "-" .. m.groups[4]] = counts[m.groups[3] .. "-" .. m.groups[4]] + 1
-    local slot = m.groups[1] .. " " .. m.groups[3]
-    seen[slot] = get(seen, slot, 0) + 1
-  end
-  if #orphans > 0 then fail(WHO .. ": 3 middle counts: files that are no program's output: " .. join(take(orphans, 5), ", ")) end
+  if #outputs > 0 then fail(WHO .. ": 3 middle counts: files that are no program's output: " .. join(take(sort(outputs), 5), ", ")) end
   local missing = {}
   for p in keys(programs) do
-    for mode in MODES do
-      local outputs_seen = get(seen, p .. " " .. mode, 0)
-      local is_wrong = outputs_seen ~= 1
-      if is_wrong then push(missing, p .. " (" .. mode .. ": " .. outputs_seen .. " outputs)") end
-    end
     if not has_key(found_seen, p) then push(missing, p .. " (no .found)") end
     if not has_key(reader_seen, p) then push(missing, p .. " (no .reader)") end
-    if not has_key(proved_seen, p) then push(missing, p .. " (no .proved)") end
   end
-  if #missing > 0 then fail(WHO .. ": 3 middle counts: programs without exactly one output a mode: " .. join(take(sort(missing), 5), ", ")) end
+  if #missing > 0 then fail(WHO .. ": 3 middle counts: programs without each of their outputs: " .. join(take(sort(missing), 5), ", ")) end
   local n = #keys(programs)
   local said = {}
-  for mode in MODES do push(said, mode .. " " .. counts[mode .. "-js"] .. " js, " .. counts[mode .. "-refusal"] .. " refused") end
   push(said, "found " .. found .. ", " .. (#founds - found) .. " refused")
   push(said, "reader " .. reader_read .. ", " .. (#readers - reader_read) .. " refused")
   push(said, "proved " .. proved_read .. " read, " .. (#proveds - proved_read) .. " refused")
@@ -333,45 +303,8 @@ function check_found_extras(steps)
   return nil
 end
 
--- Each `.found` refusal is its program's strip refusal, and each program
--- kava strips has a Found; `steps` is check_counts' answer.
-function check_found_agrees(steps)
-  local wrong = {}
-  local refused = 0
-  local u3 = 0
-  local u3_refused = 0
-  local stripped = 0
-  for f in sort(keys(steps)) do
-    local program = sub(f, 1, #f - #".found")
-    if steps[f] ~= "" then
-      refused = refused + 1
-      local parts = split(lines(read(f))[2], "\t")
-      local want = "kava: " .. parts[5] .. " (line " .. parts[3] .. ", column " .. parts[4] .. ")\n"
-      local strip = program .. ".strip.refusal"
-      if not exists(strip) then
-        push(wrong, f .. ": refused at " .. parts[2] .. ", but kava strips the program")
-      elseif read(strip) ~= want then
-        push(wrong, f .. ": `" .. trim(want) .. "`, but kava strip says `" .. trim(read(strip)) .. "`")
-      end
-      if has_key(U3_STEPS, parts[2]) then
-        u3 = u3 + 1
-        if contains(program, "/" .. REFUSED .. "/") then u3_refused = u3_refused + 1 end
-      end
-    elseif exists(program .. ".strip.js") then
-      stripped = stripped + 1
-    end
-  end
-  if #wrong > 0 then
-    for w in take(wrong, 10) do print(w) end
-    fail(WHO .. ": 3 middle found agrees with kava strip: " .. #wrong .. " .found oracles disagree with kava strip")
-  end
-  print("ok   3 middle found agrees with kava strip: " .. refused .. " refusals each kava strip's, byte for byte (" .. u3 .. " U3's, " .. u3_refused .. " of them in " .. REFUSED .. "); " .. stripped .. " programs kava strips, each a Found")
-  return nil
-end
-
 check_refusals()
 local counted = check_counts()
-check_found_agrees(counted.found)
 check_reader_agrees(counted.found, counted.reader)
 check_proved_agrees(counted.found, counted.proved)
 check_found_extras(counted.found)

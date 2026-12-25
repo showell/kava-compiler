@@ -1,1 +1,0 @@
-kava: type: `1 << n` takes i32s, and its operands are number: JavaScript would cut their bits to 32: convert them, `to_i32(...)` (line 11, column 20)

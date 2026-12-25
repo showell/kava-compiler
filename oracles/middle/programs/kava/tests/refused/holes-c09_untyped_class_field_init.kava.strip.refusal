@@ -1,1 +1,0 @@
-kava: the program without its additions is not in the JavaScript subset: unsupported: class fields (set them on `this` in the constructor) (line 3, column 3)

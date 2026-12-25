@@ -21,7 +21,7 @@
 --   roc-js-interpreter's js/playground.shale sets), each from
 --   test_programs/playground_kava_programs/, its title its first
 --   line's comment. The 2 Kava samples are left out: they wait for the
---   middle's strip (U9).
+--   playground to run kava's checks (q339).
 --
 -- Then it runs browser/playground/check.mjs on the site under node, then
 -- browser/playground/check_boot.mjs (the page's own boot, and its loud

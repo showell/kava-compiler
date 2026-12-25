@@ -1,1 +1,0 @@
-kava: type: `hits + chain_J(xs)` has no known type (`chain_J(xs)` has no known type: `chain_J` has no known answer), and `chain_K`'s result is i32: convert it to its type where it comes from: `to_i32(...)` of a number, or annotate its source as `i32` (line 34, column 10)

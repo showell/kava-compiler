@@ -1,1 +1,0 @@
-kava: calls: `index_of_starting_at` is kava's own builtin, written only as a call, `index_of_starting_at(...)`: write the call where it is used, never the bare name (line 3, column 11)

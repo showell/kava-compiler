@@ -1542,124 +1542,31 @@ let () =
   check (Printf.sprintf "a class chain parses linearly: words ratio %.2f at 500 against 2000 classes (bound %.1f)" ratio words_ratio_bound) (ratio <= words_ratio_bound)
 
 let () =
-  let proved text =
-    match Strip_refusals.proved_outcome text with
-    | Some Proved_reads -> "reads"
-    | Some (Proved_refuses { step; line }) -> step ^ " " ^ line
-    | None -> "none"
-  in
-  same "a `.proved` refusal reads as its step and its strip line" (proved "kava-proved 1\nrefused\ttyping\t2\t7\ttype: x\n")
-    "typing kava: type: x (line 2, column 7)\n";
-  same "a `.proved` read reads" (proved "kava-proved 1\ntraps\t0\n") "reads";
-  same "near miss: a refusal line short a field is none" (proved "kava-proved 1\nrefused\ttyping\t2\ttype: x\n") "none";
-  same "near miss: no header is none" (proved "refused\ttyping\t2\t7\ttype: x\n") "none";
-  let said (verdict : Strip_refusals.verdict) =
-    match verdict with
-    | Matched Typing -> "matched at typing"
-    | Matched Arity -> "matched at arity"
-    | Matched Earlier_steps -> "matched at the earlier steps"
-    | Differs -> "differs"
-    | Oracles_apart -> "oracles apart"
-  in
-  let at step line : Strip_refusals.proved = Proved_refuses { step; line } in
-  let verdict strip proved middle = said (Strip_refusals.verdict ~strip ~proved ~middle) in
-  let typed = "kava: type: `x` is declared i32 but given a string (line 2, column 7)\n" in
-  same "a typing refusal the middle makes too matches" (verdict typed (at "typing" typed) (Some typed)) "matched at typing";
-  same "near miss: the middle's line a column off differs"
-    (verdict typed (at "typing" typed) (Some "kava: type: `x` is declared i32 but given a string (line 2, column 8)\n")) "differs";
-  same "near miss: the middle reading the program differs" (verdict typed (at "typing" typed) None) "differs";
-  let arity = "kava: arity: `f` takes 2 arguments, given 1 (line 3, column 1)\n" in
-  same "an arity refusal the middle makes too matches" (verdict arity (at "arity" arity) (Some arity)) "matched at arity";
-  same "near miss: an arity: refusal made at typing is counted at typing" (verdict arity (at "typing" arity) (Some arity)) "matched at typing";
-  let found = "kava: `xs` is handed to `f` and then read (line 6, column 3)\n" in
-  same "an earlier step's refusal the middle makes too matches" (verdict found (at "found" found) (Some found)) "matched at the earlier steps";
-  same "near miss: an earlier step's refusal where the middle refuses at typing differs" (verdict found (at "found" found) (Some typed)) "differs";
-  let claim = "kava: cost: `xs` is claimed but never measured (line 1, column 1)\n" in
-  same "a cost: refusal at the claims step is compared" (verdict claim (at "claims" claim) (Some claim)) "matched at the earlier steps";
-  same "near miss: a cost: refusal `.proved` reads past: the oracles part" (verdict claim Proved_reads None) "oracles apart";
-  same "near miss: a cost: refusal `.proved` refuses before cost with another line: the oracles part" (verdict claim (at "found" found) (Some found)) "oracles apart";
-  let contract = "kava: contracts: the contract on `f` does not hold (line 5, column 1)\n" in
-  same "a contracts refusal the middle makes too matches" (verdict contract (at "contracts" contract) (Some contract)) "matched at the earlier steps";
-  same "near miss: the middle refusing what `.proved` refuses at the contracts differs" (verdict contract (at "contracts" contract) (Some typed)) "differs";
-  same "near miss: `.proved` at the contracts with another line: the oracles part" (verdict contract (at "contracts" typed) None) "oracles apart";
-  same "near miss: an unworded refusal `.proved` reads past: the oracles part" (verdict contract Proved_reads None) "oracles apart";
-  same "near miss: a typing refusal `.proved` reads past: the oracles part" (verdict typed Proved_reads (Some typed)) "oracles apart"
-
-let () =
-  let text = "const a = 1;\n  expect a === 1;\nprint_line(`${a}`);\n" in
-  match Kava_reader.read ~file:"pin.kava" text with
-  | Error (refusal : Refusal.t) -> same "the expect pin reads" refusal.why ""
-  | Ok facts ->
-    let erased_with edits = applied text (Expect_edits.erased facts edits) in
-    same "an insertion at the expect's own start, inside its deletion's spaces, goes with it"
-      (erased_with [ Edits.insertion 15 "X" ]) "const a = 1;\n\nprint_line(`${a}`);\n";
-    same "near miss: an insertion at the deletion's start belongs to the code beside it"
-      (erased_with [ Edits.insertion 13 "X" ]) "const a = 1;\nX\nprint_line(`${a}`);\n"
-
-let () =
-  let stripped text =
+  let judged text =
     match Kava_program.typed ~file:"pin.kava" text with
-    | Ok typed -> Kava_output.strip typed
+    | Ok _ -> "accepted"
     | Error (refusal : Refusal.t) -> "refused: " ^ refusal.why
   in
-  let typed_half = "function h(n: i32): i32 { return div_trunc(n, 2); }\nprint_line(`${h(7)}`);\n" in
-  same "a proved div_trunc is Math.trunc, the comma's spaces kept" (stripped typed_half)
-    "function h(n) { return Math.trunc((n) / ( 2)); }\nconsole.log(`${h(7)}`);\n";
-  same "a proved div_floor is Math.floor, its first comma at depth 0"
-    (stripped "function f(a: i32, b: i32): i32 { return a + b; }\nfunction h(n: i32): i32 { return div_floor(f(n, n), 2); }\nprint_line(`${h(-7)}`);\n")
-    "function f(a, b) { return a + b; }\nfunction h(n) { return Math.floor((f(n, n)) / ( 2)); }\nconsole.log(`${h(-7)}`);\n";
-  same "a builtin method's kava name is JavaScript's in the strip, a definition of it too"
-    (stripped "const s = \"ab\";\nconst o = { to_upper_case: () => \"own\" };\nprint_line(`${s.char_code_at(1)} ${s.to_upper_case()} ${o.to_upper_case()}`);\n")
-    "const s = \"ab\";\nconst o = { toUpperCase: () => \"own\" };\nconsole.log(`${s.charCodeAt(1)} ${s.toUpperCase()} ${o.toUpperCase()}`);\n";
-  same "a builtin method's JavaScript spelling is refused, naming kava's" (stripped "const s = \"ab\";\nprint_line(`${s.charCodeAt(1)}`);\n")
+  same "a builtin method's JavaScript spelling is refused, naming kava's" (judged "const s = \"ab\";\nprint_line(`${s.charCodeAt(1)}`);\n")
     "refused: builtins: kava spells `charCodeAt` as `char_code_at`: its builtins are snake_case, and a name of your own is spelled apart from them (section 2.19)";
-  same "it is refused as a name of the program's own too" (stripped "const o = { indexOf: 1 };\nprint_line(`${o.indexOf}`);\n")
+  same "it is refused as a name of the program's own too" (judged "const o = { indexOf: 1 };\nprint_line(`${o.indexOf}`);\n")
     "refused: builtins: kava spells `indexOf` as `index_of`: its builtins are snake_case, and a name of your own is spelled apart from them (section 2.19)";
-  same "near miss: a one-word builtin is spelled as in JavaScript" (stripped "const xs = [1];\nprint_line(`${xs.includes(1)}`);\n")
-    "const xs = [1];\nconsole.log(`${xs.includes(1)}`);\n";
-  same "a proved to_i32_wrapped is ToInt32" (stripped "function h(n: i32): i32 { return to_i32_wrapped(n * n); }\nprint_line(`${h(70000)}`);\n")
-    "function h(n) { return ((n * n) | 0); }\nconsole.log(`${h(70000)}`);\n";
-  same "a trailing comma goes from a division, a wrap and a conversion"
-    (stripped "function h(n: i32, m: i64): i32 { return div_trunc(n, 2,) + to_i32_wrapped(n,) + to_i32(m,); }\nprint_line(`${h(7, 8)}`);\n")
-    "function h(n, m) { return Math.trunc((n) / ( 2)) + ((n) | 0) + (m); }\nconsole.log(`${h(7, 8)}`);\n";
-  same "near miss: a search's trailing comma is no argument, and the call's end replaces it"
-    (stripped "print_line(`${index_of_starting_at(\"a,b\", \",\", 0,)}`);\n")
-    "console.log(`${(\"a,b\").indexOf( \",\", 0)}`);\n";
-  same "a narrowing to_i32 and a kept to_number lose their names"
-    (stripped "function h(n: i64): number { return to_number(to_i32(n)); }\nprint_line(`${h(7)}`);\n")
-    "function h(n) { return ((n)); }\nconsole.log(`${h(7)}`);\n";
-  same "near miss: an untyped value's div_trunc is refused, never left a call"
-    (stripped "function h(n) { return div_trunc(n, 2); }\nprint_line(`${h(7)}`);\n")
+  same "near miss: a one-word builtin is spelled as in JavaScript" (judged "const xs = [1];\nprint_line(`${xs.includes(1)}`);\n") "accepted";
+  same "near miss: a builtin method's kava name is accepted, a definition of it too"
+    (judged "const s = \"ab\";\nconst o = { to_upper_case: () => \"own\" };\nprint_line(`${s.char_code_at(1)} ${s.to_upper_case()} ${o.to_upper_case()}`);\n") "accepted";
+  same "an untyped value's div_trunc is refused" (judged "function h(n) { return div_trunc(n, 2); }\nprint_line(`${h(7)}`);\n")
     "refused: type: `div_trunc(n, 2)` divides two i32s or two i64s, and a value with no known type isn't one: write `math_floor(a / b)` on numbers";
   same "near miss: an object's property named div_trunc is no call of kava's"
-    (stripped "const o = { div_trunc: (a, b) => a - b };\nprint_line(`${o.div_trunc(7, 2)}`);\n")
-    "const o = { div_trunc: (a, b) => a - b };\nconsole.log(`${o.div_trunc(7, 2)}`);\n";
-  same "near miss: a local function named div_trunc can't shadow kava's: it is refused"
-    (stripped "function u() { const div_trunc = (a, b) => a - b; return div_trunc(7, 2); }\nprint_line(`${u()}`);\n")
+    (judged "const o = { div_trunc: (a, b) => a - b };\nprint_line(`${o.div_trunc(7, 2)}`);\n") "accepted";
+  same "a local function named div_trunc can't shadow kava's: it is refused"
+    (judged "function u() { const div_trunc = (a, b) => a - b; return div_trunc(7, 2); }\nprint_line(`${u()}`);\n")
     "refused: type: `div_trunc` is kava's own builtin: a program may not declare it: rename it";
-  same "a search is JavaScript's index_of, from its first comma at depth 0"
-    (stripped "print_line(`${index_of_starting_at([\"a,b\"].join(\",\"), \",\", 0)}`);\n")
-    "console.log(`${([\"a,b\"].join(\",\")).indexOf( \",\", 0)}`);\n";
-  same "print_line is node's console.log in strip mode" (stripped "const n: i32 = 4;\nprint_line(`n ${n}`);\n") "const n = 4;\nconsole.log(`n ${n}`);\n";
-  same "print_line of a number is refused in typed code" (stripped "function f(n: i32): void {\n  print_line(n);\n}\nf(4);\n")
+  same "print_line of a number is refused in typed code" (judged "function f(n: i32): void {\n  print_line(n);\n}\nf(4);\n")
     "refused: type: `n` is a built-in's text, a string, but it is i32: pass a string";
-  same "print_line used as a value is refused" (stripped "const f = print_line;\nf(\"a\");\n")
+  same "print_line used as a value is refused" (judged "const f = print_line;\nf(\"a\");\n")
     "refused: calls: `print_line` is kava's own builtin, written only as a call, `print_line(...)`: write the call where it is used, never the bare name";
-  same "near miss: an object's property named index_of_starting_at is left alone"
-    (stripped "const o = { index_of_starting_at: (a, b) => a };\nprint_line(`${o.index_of_starting_at(1, 2)}`);\n")
-    "const o = { index_of_starting_at: (a, b) => a };\nconsole.log(`${o.index_of_starting_at(1, 2)}`);\n";
-  same "a take is kava's method, and the method follows the program on a line of its own"
-    (stripped "own const xs = [[1], [2]];\nconst a = xs.take(1);\nprint_line(`${a.length}`);")
-    ("const xs = [[1], [2]];\nconst a = xs[$kava_take()](1);\nconsole.log(`${a.length}`);\n" ^ Check_texts.take_method);
-  same "the take method's text" Check_texts.take_method "function $kava_take() {\n  if ($kava_take.key === undefined) {\n    const key = Symbol(\"kava take\");\n    const put = (proto, value) => Object.defineProperty(proto, key, { value });\n    put(Map.prototype, function (k) {\n      const v = this.get(k);\n      this.delete(k);\n      return v;\n    });\n    put(Array.prototype, function (i) { return this.splice(i, 1)[0]; });\n    put(Object.prototype, function () {\n      throw new Error(\"kava: `take` moves an item out of a Map or an Array\");\n    });\n    $kava_take.key = key;\n  }\n  return $kava_take.key;\n}\n";
-  same "an optional take keeps its `?.`"
-    (stripped "own const m = new Map([[\"k\", [4]]]);\nconst b = m?.take(\"k\");\nprint_line(`${b}`);\n")
-    ("const m = new Map([[\"k\", [4]]]);\nconst b = m?.[$kava_take()](\"k\");\nconsole.log(`${b}`);\n" ^ Check_texts.take_method);
-  same "near miss: a program with no take gets no method" (stripped "const xs = [[1], [2]];\nprint_line(`${xs.length}`);\n")
-    "const xs = [[1], [2]];\nconsole.log(`${xs.length}`);\n";
-  same "a typed edit inside an expect goes with the expect; one beside it stays"
-    (stripped "function h(n: i32): i32 { return div_trunc(n, 2); }\nconst nine: i32 = 9;\nexpect div_trunc(nine, 2) === 4;\nprint_line(`${div_trunc(nine, 2)}`);\n")
-    "function h(n) { return Math.trunc((n) / ( 2)); }\nconst nine = 9;\n\nconsole.log(`${Math.trunc((nine) / ( 2))}`);\n"
+  same "near miss: an object's property named index_of_starting_at is accepted"
+    (judged "const o = { index_of_starting_at: (a, b) => a };\nprint_line(`${o.index_of_starting_at(1, 2)}`);\n") "accepted"
 
 let () =
   let outcome text =

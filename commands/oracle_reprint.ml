@@ -10,7 +10,7 @@ let front_end = { name = "front_end"; folder = "oracles/front_end/inputs/"; mark
 
 let middle =
   { name = "middle"; folder = "oracles/middle/programs/"; markers = [ ".proved" ]; program_suffix = "";
-    printed = [ ".reader"; ".found"; ".proved"; ".strip.js"; ".strip.refusal"; ".ExpectsAsCode.js"; ".ExpectsCut.js"; ".ExpectsAsCode.js.tree"; ".ExpectsCut.js.tree" ] }
+    printed = [ ".reader"; ".found"; ".proved"; ".ExpectsAsCode.js"; ".ExpectsCut.js"; ".ExpectsAsCode.js.tree"; ".ExpectsCut.js.tree" ] }
 
 let vm =
   { name = "vm"; folder = "oracles/vm/programs/"; markers = [ ".out"; ".log" ]; program_suffix = "";
@@ -57,8 +57,6 @@ let rec printed layer kind path =
   | "middle", ".reader" -> Some (Oracle_texts.reader ~file text)
   | "middle", ".found" -> Some (Oracle_texts.found ~file text)
   | "middle", ".proved" -> Some (Oracle_texts.proved ~file text)
-  | "middle", ".strip.js" -> ( match Oracle_texts.strip ~file text with Strip_text js -> Some js | Strip_refused _ -> None)
-  | "middle", ".strip.refusal" -> ( match Oracle_texts.strip ~file text with Strip_refused line -> Some line | Strip_text _ -> None)
   | "middle", (".ExpectsAsCode.js" | ".ExpectsCut.js") -> (
     if not (has_front_end_texts path) then None
     else

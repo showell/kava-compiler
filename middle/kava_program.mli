@@ -3,7 +3,6 @@ type owned = {
   tree : Resolve.resolved_program;
   bindings : Bindings_facts.t;
   kinds : Receiver_kinds.t;
-  own_calls : (string * Source_position.t) list;
   uses : Global_uses.t;
   found : Ownership_facts.found;
 }
@@ -13,7 +12,6 @@ val owned : file:string -> string -> (owned, Refusal.t) result
 type ruled = { owned : owned }
 
 val ruled : file:string -> string -> (ruled, Refusal.t) result
-
 
 type typed = { ruled : ruled; proved : Typing.proved }
 

@@ -1,1 +1,0 @@
-kava: type: `text[t]` reads at `t`, which is number, no integer: an index is a whole number, and a read outside the string or array traps: type the index `i32` where it is declared, or convert it: `to_i32(...)` (line 109, column 33)

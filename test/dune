@@ -12,7 +12,7 @@
  (name test_middle)
  (modules test_middle)
  (deps (glob_files_rec ../test_programs/*.kava))
- (libraries harness middle_pins roc compiler middle tree_invariants strip_refusals vm)
+ (libraries harness middle_pins roc compiler middle tree_invariants vm)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
 ; The typing leaves' unit cases (test_typing.ml): the Roc test blocks of

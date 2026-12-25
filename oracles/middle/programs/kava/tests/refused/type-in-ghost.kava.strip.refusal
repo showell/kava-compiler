@@ -1,1 +1,0 @@
-kava: a type (`: i32`) isn't enforced yet, so a program can't use it (line 1, column 12)
