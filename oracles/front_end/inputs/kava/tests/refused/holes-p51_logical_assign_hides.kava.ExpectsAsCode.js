@@ -1,4 +1,4 @@
-const XS        = [1];
+const XS: i64[] = [1];
 function g() {
   let b = null;
   b ||= XS;

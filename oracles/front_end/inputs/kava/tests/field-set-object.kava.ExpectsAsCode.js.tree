@@ -8,6 +8,7 @@ n	4	1	ToName
 a	5	1	pair
 a	5	2	Local	0	0
 a	5	3	3	7
+a	3	written	{ x: i32 }[]
 n	3	init	Initialized
 n	6	1	ArrayLit
 n	7	1	Single
@@ -26,6 +27,9 @@ a	14	name	at
 a	14	parameters	xs
 a	14	parameters	k
 n	14	binding	Plain
+a	14	parameter_type	0	{ x: i32 }[]
+a	14	parameter_type	1	i32
+a	14	result	{ x: i32 }
 a	14	names	xs
 a	14	names	k
 n	14	statements	Return

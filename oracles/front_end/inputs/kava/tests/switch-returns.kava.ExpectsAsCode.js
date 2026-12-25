@@ -2,7 +2,7 @@
 // city's `sectorOf` (benchmark_kava_programs/city.kava), its `default` before
 // a case. The near miss, a `break` out of it, is
 // refused/switch-break-reaches-end.kava.
-function sectorOf(job        )         {
+function sectorOf(job: string): string {
   switch (job) {
     case "nurse":
     case "doctor":

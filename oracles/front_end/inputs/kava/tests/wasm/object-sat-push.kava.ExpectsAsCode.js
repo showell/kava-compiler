@@ -6,65 +6,65 @@
 // Typed, an item read `xs[k]` is unknown until range proofs come, so `item`
 // reads one through `slice`, whose result has the array's type, and `for
 // ... of`, which gives its item that type; past the end it gives 0.
-function item(xs       , k     )      {
+function item(xs: i32[], k: i32): i32 {
   for (const v of xs.slice(k, k + 1)) return v;
   return 0;
 }
-function filled(n     , x     )        {
-  const out        = [];
-  for (let i      = 0; i < n; ++i) out.push(x);
+function filled(n: i32, x: i32): i32[] {
+  const out: i32[] = [];
+  for (let i: i32 = 0; i < n; ++i) out.push(x);
   return out;
 }
-function push_watch(st                                                        , lit     , blocker     , cref     )       {
-  const pool        = st.pool;
-  const wofs        = st.wofs;
-  const n      = item(st.wlen, lit);
-  const cap      = item(st.wcap, lit);
+function push_watch(st: { pool: i32[], wofs: i32[], wlen: i32[], wcap: i32[] }, lit: i32, blocker: i32, cref: i32): void {
+  const pool: i32[] = st.pool;
+  const wofs: i32[] = st.wofs;
+  const n: i32 = item(st.wlen, lit);
+  const cap: i32 = item(st.wcap, lit);
   if (n === cap) {
-    const newcap      = 2 * cap > 4 ? 2 * cap : 4;
-    const newofs      = to_i32(pool.length);
+    const newcap: i32 = 2 * cap > 4 ? 2 * cap : 4;
+    const newofs: i32 = to_i32(pool.length);
     if (n > 0) {
-      const oldofs      = item(wofs, lit);
-      for (let i      = 0; i < 2 * n; ++i) pool.push(item(pool, oldofs + i));
-      for (let i      = 0; i < 2 * (newcap - n); ++i) pool.push(item(pool, newofs + i));
+      const oldofs: i32 = item(wofs, lit);
+      for (let i: i32 = 0; i < 2 * n; ++i) pool.push(item(pool, oldofs + i));
+      for (let i: i32 = 0; i < 2 * (newcap - n); ++i) pool.push(item(pool, newofs + i));
     } else {
-      for (let i      = 0; i < 2 * newcap; ++i) pool.push(item(pool, i));
+      for (let i: i32 = 0; i < 2 * newcap; ++i) pool.push(item(pool, i));
     }
     wofs[lit] = newofs;
     st.wcap[lit] = newcap;
   }
-  const j      = item(wofs, lit) + 2 * n;
+  const j: i32 = item(wofs, lit) + 2 * n;
   pool[j] = blocker;
   pool[j + 1] = cref;
   st.wlen[lit] = n + 1;
 }
-function next_seed(seed     )      {
+function next_seed(seed: i32): i32 {
   return (seed * 75 + 74) % 65537;
 }
-function shifted(x     , places     )      {
-  let out      = x;
-  for (let i      = 0; i < places; ++i) out = div_trunc(out - (out % 2), 2);
+function shifted(x: i32, places: i32): i32 {
+  let out: i32 = x;
+  for (let i: i32 = 0; i < places; ++i) out = div_trunc(out - (out % 2), 2);
   return out;
 }
 function main() {
-  const lits      = 60;
-  const st                                                         = { pool: filled(8, 0), wofs: filled(lits, 0), wlen: filled(lits, 0), wcap: filled(lits, 0) };
-  let seed      = 4242;
-  let total      = 0;
-  for (let r      = 0; r < 4; ++r) {
+  const lits: i32 = 60;
+  const st: { pool: i32[], wofs: i32[], wlen: i32[], wcap: i32[] } = { pool: filled(8, 0), wofs: filled(lits, 0), wlen: filled(lits, 0), wcap: filled(lits, 0) };
+  let seed: i32 = 4242;
+  let total: i64 = 0;
+  for (let r: i32 = 0; r < 4; ++r) {
     st.pool = filled(8, 0);
-    for (let l      = 0; l < lits; ++l) {
+    for (let l: i32 = 0; l < lits; ++l) {
       st.wofs[l] = 0;
       st.wlen[l] = 0;
       st.wcap[l] = 0;
     }
-    for (let k      = 0; k < 1200; ++k) {
+    for (let k: i32 = 0; k < 1200; ++k) {
       seed = next_seed(seed);
-      const gone      = shifted(seed, 6) % lits;
+      const gone: i32 = shifted(seed, 6) % lits;
       if (item(st.wlen, gone) > 0) st.wlen[gone] = item(st.wlen, gone) - 1;
       push_watch(st, seed % lits, shifted(seed, 4) % lits, 1 + 5 * k);
     }
-    const pool        = st.pool;
+    const pool: i32[] = st.pool;
     total = (total + pool.length + to_i64(item(pool, to_i32(pool.length) - 1)) + to_i64(item(st.wlen, seed % lits))) % 1000000007;
   }
   print_line(`${total}`);

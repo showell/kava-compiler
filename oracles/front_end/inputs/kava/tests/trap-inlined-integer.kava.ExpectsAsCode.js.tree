@@ -5,6 +5,8 @@ n	2	1	FunctionDefinition
 a	3	name	down
 a	3	parameters	run
 n	3	binding	Plain
+a	3	parameter_type	0	i64
+a	3	result	i64
 a	3	names	run
 n	3	statements	Return
 n	5	1	Binary
@@ -27,6 +29,9 @@ a	10	name	stepped
 a	10	parameters	start
 a	10	parameters	n
 n	10	binding	Plain
+a	10	parameter_type	0	i64
+a	10	parameter_type	1	i64
+a	10	result	i64
 a	10	names	start
 a	10	names	n
 a	10	names	run
@@ -38,6 +43,7 @@ n	14	1	ToName
 a	15	1	run
 a	15	2	Local	0	2
 a	15	3	9	7
+a	13	written	i64
 n	13	init	Initialized
 n	16	1	Name
 a	17	1	start
@@ -55,6 +61,7 @@ n	22	1	ToName
 a	23	1	i
 a	23	2	Local	0	0
 a	23	3	10	12
+a	21	written	i64
 n	21	init	Initialized
 n	24	1	Number
 a	25	1	0000000000000000

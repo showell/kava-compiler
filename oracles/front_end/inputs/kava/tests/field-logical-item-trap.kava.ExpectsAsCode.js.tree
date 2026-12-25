@@ -8,6 +8,7 @@ n	4	1	ToName
 a	5	1	rs
 a	5	2	Local	0	0
 a	5	3	5	7
+a	3	written	{ f: boolean }[]
 n	3	init	Initialized
 n	6	1	ArrayLit
 n	7	1	Single
@@ -27,6 +28,7 @@ n	15	1	ToName
 a	16	1	xs
 a	16	2	Local	0	1
 a	16	3	6	7
+a	14	written	i32[]
 n	14	init	Initialized
 n	17	1	ArrayLit
 n	18	1	Single
@@ -41,6 +43,9 @@ a	22	name	pick
 a	22	parameters	ys
 a	22	parameters	k
 n	22	binding	Plain
+a	22	parameter_type	0	{ f: boolean }[]
+a	22	parameter_type	1	i32
+a	22	result	{ f: boolean }
 a	22	names	ys
 a	22	names	k
 n	22	statements	Expression
@@ -81,6 +86,7 @@ n	36	1	ToName
 a	37	1	i
 a	37	2	Local	0	3
 a	37	3	11	5
+a	35	written	i32
 n	35	init	Initialized
 n	38	1	Number
 a	39	1	4008000000000000

@@ -24,6 +24,13 @@ a	11	parameters	d
 a	11	parameters	e
 a	11	parameters	f
 n	11	binding	Plain
+a	11	parameter_type	1	i64
+a	11	parameter_type	2	i64
+a	11	parameter_type	3	i64
+a	11	parameter_type	4	i64
+a	11	parameter_type	5	i64
+a	11	parameter_type	6	i64
+a	11	result	void
 a	11	names	this
 a	11	names	a
 a	11	names	b
@@ -48,6 +55,13 @@ a	16	parameters	d
 a	16	parameters	e
 a	16	parameters	f
 n	16	binding	Plain
+a	16	parameter_type	1	i64
+a	16	parameter_type	2	i64
+a	16	parameter_type	3	i64
+a	16	parameter_type	4	i64
+a	16	parameter_type	5	i64
+a	16	parameter_type	6	i64
+a	16	result	void
 a	16	names	this
 a	16	names	a
 a	16	names	b

@@ -8,6 +8,7 @@ n	4	1	ToName
 a	5	1	xs
 a	5	2	Local	0	0
 a	5	3	8	7
+a	3	written	number[]
 n	3	init	Initialized
 n	6	1	ArrayLit
 n	7	1	Single
@@ -116,6 +117,7 @@ n	53	1	ToName
 a	54	1	line
 a	54	2	Local	0	1
 a	54	3	9	5
+a	52	written	string
 n	52	init	Initialized
 n	55	1	Text
 a	56	1	
@@ -186,6 +188,7 @@ n	80	1	ToName
 a	81	1	tops
 a	81	2	Local	0	2
 a	81	3	12	7
+a	79	written	i32[]
 n	79	init	Initialized
 n	82	1	ArrayLit
 n	83	1	Single
@@ -253,6 +256,7 @@ n	111	1	ToName
 a	112	1	bottoms
 a	112	2	Local	0	3
 a	112	3	13	7
+a	110	written	i32[]
 n	110	init	Initialized
 n	113	1	ArrayLit
 n	114	1	Single
@@ -311,6 +315,7 @@ n	139	1	ToName
 a	140	1	quotients
 a	140	2	Local	0	4
 a	140	3	14	5
+a	138	written	string
 n	138	init	Initialized
 n	141	1	Text
 a	142	1	
@@ -323,6 +328,7 @@ n	145	1	ToName
 a	146	1	k
 a	146	2	Local	0	5
 a	146	3	15	5
+a	144	written	i64
 n	144	init	Initialized
 n	147	1	Number
 a	148	1	0000000000000000
@@ -351,6 +357,7 @@ n	158	1	ToName
 a	159	1	j
 a	159	2	Local	0	0
 a	159	3	17	7
+a	157	written	i64
 n	157	init	Initialized
 n	160	1	Number
 a	161	1	0000000000000000
@@ -465,6 +472,7 @@ n	202	1	ToName
 a	203	1	h
 a	203	2	Local	0	6
 a	203	3	25	5
+a	201	written	i32
 n	201	init	Initialized
 n	204	1	Number
 a	205	1	0000000000000000
@@ -481,6 +489,7 @@ n	210	1	ToName
 a	211	1	i
 a	211	2	Local	0	0
 a	211	3	26	10
+a	209	written	i32
 n	209	init	Initialized
 n	212	1	Number
 a	213	1	0000000000000000

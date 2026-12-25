@@ -4,8 +4,8 @@
 // canvas/campfire/digest.mjs prints the same of campfire.js. No page's
 // module holds it.
 
-function main()       {
-	const times           = [0, 0.75, 1.3, 8, 33.3, 61.7];
+function main(): void {
+	const times: number[] = [0, 0.75, 1.3, 8, 33.3, 61.7];
 	for (const t of times) print_digest(t, frame(t, 960, 600));
 }
 

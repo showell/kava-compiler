@@ -5,6 +5,8 @@ n	2	1	FunctionDefinition
 a	3	name	digit16
 a	3	parameters	d
 n	3	binding	Plain
+a	3	parameter_type	0	i32
+a	3	result	i32
 a	3	names	d
 n	3	statements	Return
 n	5	1	Name
@@ -19,6 +21,7 @@ n	1	statements	FunctionDeclaration
 n	7	1	FunctionDefinition
 a	8	name	small
 n	8	binding	Plain
+a	8	result	i32
 n	8	statements	Return
 n	10	1	Number
 a	11	1	4008000000000000
@@ -31,6 +34,7 @@ n	1	statements	FunctionDeclaration
 n	12	1	FunctionDefinition
 a	13	name	big
 n	13	binding	Plain
+a	13	result	i32
 n	13	statements	Return
 n	15	1	Number
 a	16	1	4058c00000000000

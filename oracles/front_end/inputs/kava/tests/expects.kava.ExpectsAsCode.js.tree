@@ -5,6 +5,8 @@ n	2	1	FunctionDefinition
 a	3	name	square
 a	3	parameters	n
 n	3	binding	Plain
+a	3	parameter_type	0	i32
+a	3	result	i32
 a	3	names	n
 n	3	statements	Return
 n	5	1	Binary
@@ -27,6 +29,8 @@ n	9	1	FunctionDefinition
 a	10	name	label
 a	10	parameters	n
 n	10	binding	Plain
+a	10	parameter_type	0	i32
+a	10	result	string
 a	10	names	n
 n	10	statements	Return
 n	12	1	Conditional
@@ -148,6 +152,7 @@ n	57	1	ToName
 a	58	1	total
 a	58	2	Local	0	2
 a	58	3	16	7
+a	56	written	i32
 n	56	init	Initialized
 n	59	1	Binary
 a	60	1	Add

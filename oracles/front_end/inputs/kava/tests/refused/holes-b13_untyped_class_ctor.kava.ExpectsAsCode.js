@@ -3,7 +3,7 @@ class U {
     this.a = a;
   }
 }
-const XS        = [];
+const XS: i64[] = [];
 function u() {
   const w = new U(XS);
   w.a[3] = 1;

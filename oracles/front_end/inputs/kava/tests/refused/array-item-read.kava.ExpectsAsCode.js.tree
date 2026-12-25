@@ -8,6 +8,7 @@ n	4	1	ToName
 a	5	1	rs
 a	5	2	Local	0	0
 a	5	3	1	7
+a	3	written	{ a: number[] }[]
 n	3	init	Initialized
 n	6	1	ArrayLit
 n	7	1	Single

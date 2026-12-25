@@ -6,6 +6,9 @@ a	3	name	fill
 a	3	parameters	b
 a	3	parameters	xs
 n	3	binding	Plain
+a	3	parameter_type	0	i64[]
+a	3	parameter_type	1	i64[]
+a	3	result	void
 a	3	names	b
 a	3	names	xs
 n	3	statements	ForOf
@@ -66,6 +69,8 @@ n	24	1	FunctionDefinition
 a	25	name	f
 a	25	parameters	xs
 n	25	binding	Plain
+a	25	parameter_type	0	i64[]
+a	25	result	i64
 a	25	names	xs
 a	25	names	b
 a	25	names	t
@@ -77,6 +82,7 @@ n	29	1	ToName
 a	30	1	b
 a	30	2	Local	0	1
 a	30	3	8	9
+a	28	written	i64[]
 n	28	init	Initialized
 n	31	1	ArrayLit
 a	32	2	8	20
@@ -106,6 +112,7 @@ n	42	1	ToName
 a	43	1	t
 a	43	2	Local	0	2
 a	43	3	10	7
+a	41	written	i64
 n	41	init	Initialized
 n	44	1	Number
 a	45	1	0000000000000000

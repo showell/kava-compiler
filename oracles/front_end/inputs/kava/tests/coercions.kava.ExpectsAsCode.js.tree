@@ -10,6 +10,13 @@ a	3	parameters	xs
 a	3	parameters	words
 a	3	parameters	r
 n	3	binding	Plain
+a	3	parameter_type	0	number
+a	3	parameter_type	1	i64
+a	3	parameter_type	2	string
+a	3	parameter_type	3	number[]
+a	3	parameter_type	4	string[]
+a	3	parameter_type	5	{ a: number }
+a	3	result	void
 a	3	names	a
 a	3	names	b
 a	3	names	s

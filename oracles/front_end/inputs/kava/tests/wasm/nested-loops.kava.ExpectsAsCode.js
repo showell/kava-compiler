@@ -2,9 +2,9 @@
 // The original's `continue outer` is a plain `break` here, which leaves the
 // inner loop at the end of the outer loop's body (a labelled `continue` is
 // refused in Kava); its `break outer` stays.
-let total      = 0;
-outer: for (let i      = 0; i < 10; ++i) {
-  for (let j      = 0; j < 10; ++j) {
+let total: i32 = 0;
+outer: for (let i: i32 = 0; i < 10; ++i) {
+  for (let j: i32 = 0; j < 10; ++j) {
     if (j === i) break;
     if (i + j > 12) break outer;
     if ((i * j) % 3 === 0) continue;
@@ -12,21 +12,21 @@ outer: for (let i      = 0; i < 10; ++i) {
   }
 }
 print_line(`${total}`);
-let k      = 0;
-let steps      = 0;
+let k: i32 = 0;
+let steps: i32 = 0;
 while (k < 100) {
   k = k * 2 + 1;
   ++steps;
   if (steps > 50) break;
 }
 print_line(`${k} ${steps}`);
-let d      = 10;
+let d: i32 = 10;
 do {
   d -= 3;
 } while (d > 0);
 print_line(`${d}`);
-let count      = 0;
-for (let i      = 0; i < 20; ++i) {
+let count: i32 = 0;
+for (let i: i32 = 0; i < 20; ++i) {
   if (i % 2 === 0 || i % 5 === 0) continue;
   if (i > 3 && i < 9) count += 10;
   count += 1;

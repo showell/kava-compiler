@@ -6,6 +6,9 @@ a	3	name	buffer
 a	3	parameters	w
 a	3	parameters	h
 n	3	binding	Plain
+a	3	parameter_type	0	i64
+a	3	parameter_type	1	i64
+a	3	result	own Pixel[]
 a	3	names	w
 a	3	names	h
 n	3	statements	Return
@@ -37,6 +40,11 @@ a	13	parameters	px
 a	13	parameters	w
 a	13	parameters	h
 n	13	binding	Plain
+a	13	parameter_type	0	number
+a	13	parameter_type	1	Pixel[]
+a	13	parameter_type	2	i64
+a	13	parameter_type	3	i64
+a	13	result	i64
 a	13	names	t
 a	13	names	px
 a	13	names	w
@@ -50,6 +58,7 @@ n	17	1	ToName
 a	18	1	black
 a	18	2	Local	0	4
 a	18	3	20	8
+a	16	written	Pixel
 n	16	init	Initialized
 n	19	1	Call
 n	20	1	Name
@@ -85,6 +94,7 @@ n	34	1	ToName
 a	35	1	i
 a	35	2	Local	0	0
 a	35	3	21	11
+a	33	written	i64
 n	33	init	Initialized
 n	36	1	Number
 a	37	1	0000000000000000
@@ -205,6 +215,7 @@ n	79	1	ToName
 a	80	1	warm
 a	80	2	Local	0	2
 a	80	3	28	9
+a	78	written	Pixel[]
 n	78	init	Initialized
 n	81	1	Call
 n	82	1	Name
@@ -229,6 +240,7 @@ n	90	1	ToName
 a	91	1	warmed
 a	91	2	Local	0	3
 a	91	3	29	7
+a	89	written	i64
 n	89	init	Initialized
 n	92	1	Call
 n	93	1	Name

@@ -1,6 +1,6 @@
-function main(xs       , ys       )                             {
-  let c      = 0;
-  for (let i      = 0; i < xs.length; ++i) {
+function main(xs: i64[], ys: i64[]): i64                        {
+  let c: i64 = 0;
+  for (let i: i64 = 0; i < xs.length; ++i) {
     const [a, ...rest] = ys;
     c += 1;
   }

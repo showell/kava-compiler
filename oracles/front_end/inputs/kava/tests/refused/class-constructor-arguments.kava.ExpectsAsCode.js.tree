@@ -24,6 +24,7 @@ a	13	name
 a	13	parameters	this
 a	13	parameters	n
 n	13	binding	Plain
+a	13	parameter_type	1	number
 a	13	names	this
 a	13	names	n
 n	13	statements	Expression
@@ -56,6 +57,7 @@ n	24	1	FunctionDefinition
 a	25	name	C
 a	25	parameters	n
 n	25	binding	Plain
+a	25	parameter_type	0	number
 a	25	names	n
 a	25	names	this
 n	25	statements	Declare

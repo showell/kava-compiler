@@ -1,6 +1,6 @@
-function first(xs       )      {
+function first(xs: i64[]): i64 {
   if (xs.length === 0) return 0;
-  const v      = xs[0] + 1;
+  const v: i64 = xs[0] + 1;
   return v;
 }
 function untyped() {

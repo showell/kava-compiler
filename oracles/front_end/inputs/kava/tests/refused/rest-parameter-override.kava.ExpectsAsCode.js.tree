@@ -19,6 +19,8 @@ a	11	name	f
 a	11	parameters	this
 a	11	parameters	xs
 n	11	binding	Plain
+a	11	parameter_type	1	i32[]
+a	11	result	i32
 a	11	names	this
 a	11	names	xs
 n	11	statements	Return
@@ -157,6 +159,8 @@ n	70	1	ToName
 a	71	1	xs
 a	71	2	Local	0	1
 a	71	3	9	8
+a	63	rest_type	i32[]
+a	63	result	i32
 a	63	names	this
 a	63	names	xs
 n	63	statements	Return
@@ -298,6 +302,8 @@ n	125	1	FunctionDefinition
 a	126	name	k
 a	126	parameters	a
 n	126	binding	Plain
+a	126	parameter_type	0	A
+a	126	result	i32
 a	126	names	a
 a	126	names	xs
 n	126	statements	Declare
@@ -308,6 +314,7 @@ n	130	1	ToName
 a	131	1	xs
 a	131	2	Local	0	1
 a	131	3	14	9
+a	129	written	i32[]
 n	129	init	Initialized
 n	132	1	ArrayLit
 n	133	1	Single

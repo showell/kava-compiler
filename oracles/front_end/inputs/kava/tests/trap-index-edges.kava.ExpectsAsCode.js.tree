@@ -6,6 +6,9 @@ a	3	name	edges
 a	3	parameters	cells
 a	3	parameters	n
 n	3	binding	Plain
+a	3	parameter_type	0	boolean[]
+a	3	parameter_type	1	i64
+a	3	result	i64
 a	3	names	cells
 a	3	names	n
 a	3	names	count
@@ -17,6 +20,7 @@ n	7	1	ToName
 a	8	1	count
 a	8	2	Local	0	2
 a	8	3	5	7
+a	6	written	i64
 n	6	init	Initialized
 n	9	1	Number
 a	10	1	0000000000000000
@@ -33,6 +37,7 @@ n	15	1	ToName
 a	16	1	i
 a	16	2	Local	0	0
 a	16	3	6	12
+a	14	written	i64
 n	14	init	Initialized
 n	17	1	Number
 a	18	1	0000000000000000
@@ -194,6 +199,8 @@ n	78	1	FunctionDefinition
 a	79	name	last
 a	79	parameters	cells
 n	79	binding	Plain
+a	79	parameter_type	0	boolean[]
+a	79	result	i64
 a	79	names	cells
 n	79	statements	Return
 n	81	1	Binary
@@ -219,6 +226,9 @@ a	87	name	upto
 a	87	parameters	cells
 a	87	parameters	n
 n	87	binding	Plain
+a	87	parameter_type	0	boolean[]
+a	87	parameter_type	1	i64
+a	87	result	i64
 a	87	names	cells
 a	87	names	n
 a	87	names	count
@@ -230,6 +240,7 @@ n	91	1	ToName
 a	92	1	count
 a	92	2	Local	0	2
 a	92	3	19	7
+a	90	written	i64
 n	90	init	Initialized
 n	93	1	Number
 a	94	1	0000000000000000
@@ -246,6 +257,7 @@ n	99	1	ToName
 a	100	1	i
 a	100	2	Local	0	0
 a	100	3	20	12
+a	98	written	i64
 n	98	init	Initialized
 n	101	1	Number
 a	102	1	0000000000000000

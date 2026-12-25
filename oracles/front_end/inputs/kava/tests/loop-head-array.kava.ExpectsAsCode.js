@@ -3,10 +3,10 @@
 // untyped code can change it while the loop walks it. The near miss, an
 // array of integer literals alone, is refused/type-loop-literal.kava; one
 // whose items disagree is refused/loop-head-array-mixed.kava.
-function total(xs       )      {
-  let t      = 0;
+function total(xs: i64[]): i64 {
+  let t: i64 = 0;
   for (const k of [xs.length, 2]) {
-    for (let i      = 0; i < k; ++i) t += i;
+    for (let i: i64 = 0; i < k; ++i) t += i;
   }
   for (const w of ["ab", "c"]) t += w.length;
   return t;

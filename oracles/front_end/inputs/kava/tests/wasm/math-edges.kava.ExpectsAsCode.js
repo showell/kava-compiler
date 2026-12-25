@@ -2,16 +2,16 @@
 // node (wasm/roc/Math.roc): rounding of ±0.5, -0, the infinities, NaN,
 // numbers about 2^52 and 2^53 and huge ones; min and max with NaN and
 // with -0 and +0 either way round; fround's rounding, ties to even.
-const big         = 4503599627370496;
-const huge         = 1e308;
-const tiny         = 5e-324;
-let zero         = 0;
-let negative_zero         = -zero;
+const big: number = 4503599627370496;
+const huge: number = 1e308;
+const tiny: number = 5e-324;
+let zero: number = 0;
+let negative_zero: number = -zero;
 // Typed, the builtins `Infinity` and `NaN` have no known type, so a typed
 // parameter takes them spelled as divisions.
-const infinity         = 1 / 0;
-const nan         = 0 / 0;
-function rounded(x        )       {
+const infinity: number = 1 / 0;
+const nan: number = 0 / 0;
+function rounded(x: number): void {
   print_line(`${math_floor(x)} ${math_ceil(x)} ${math_trunc(x)}`);
 }
 rounded(0.5);

@@ -8,89 +8,89 @@
 // branch: an arm that calls, a fraction, a `number` variable, a literal past
 // 2^53, a top-level const, a literal -0; and a product whose operand isn't
 // proved small.
-const BASE      = 10000000;
+const BASE: i64 = 10000000;
 
-function carry(s     )      {
+function carry(s: i64): i64 {
   return s >= BASE ? 1 : 0;
 }
-function notCarry(s     )      {
+function notCarry(s: i64): i64 {
   return s >= BASE ? 0 : 1;
 }
-function pick(a     , b     )      {
+function pick(a: i64, b: i64): i64 {
   return a < b ? 7 : -3;
 }
-function above(a     , b     , x     , y     )      {
-  let r      = 0;
+function above(a: i64, b: i64, x: i64, y: i64): i64 {
+  let r: i64 = 0;
   r = a > b ? x : y;
   return r;
 }
-function same(a     , b     , x     , y     )      {
-  const r      = a === b ? x : y;
+function same(a: i64, b: i64, x: i64, y: i64): i64 {
+  const r: i64 = a === b ? x : y;
   return r;
 }
-function apart(a     , b     , x     )      {
-  let r      = 1;
+function apart(a: i64, b: i64, x: i64): i64 {
+  let r: i64 = 1;
   r += a !== b ? x : 0;
   return r - 1;
 }
-function small(a     , b     )      {
-  const r      = a < b ? 2147483647 : -2147483648;
+function small(a: i32, b: i32): i32 {
+  const r: i32 = a < b ? 2147483647 : -2147483648;
   return r;
 }
-function halved(a     , b     )         {
+function halved(a: i64, b: i64): number {
   return to_number(a < b ? 3 : 4) / 2;
 }
-function twice(x     )      {
+function twice(x: i64): i64 {
   return x * 2;
 }
-function called(a     , b     )      {
+function called(a: i64, b: i64): i64 {
   return a < b ? twice(a) : 0;
 }
-function fraction(a     , b     )         {
+function fraction(a: i64, b: i64): number {
   return a < b ? 0.5 : 1;
 }
-function doubled(a     , b     , d        )         {
+function doubled(a: i64, b: i64, d: number): number {
   return a < b ? d : 0;
 }
-function past(a     , b     )         {
+function past(a: i64, b: i64): number {
   return a < b ? 9007199254740994 : 0;
 }
-function upTo(a     , b     )      {
+function upTo(a: i64, b: i64): i64 {
   return a <= b ? BASE : -1;
 }
-function negativeZero(a     , b     )         {
+function negativeZero(a: i64, b: i64): number {
   return a < b ? -0 : 1;
 }
 // A step of fib: a += b in base 10^7 limbs.
-function addInto(a       , b       )       {
-  let c      = 0;
-  let i      = 0;
+function addInto(a: i64[], b: i64[]): void {
+  let c: i64 = 0;
+  let i: i64 = 0;
   while (i < a.length) {
-    const s      = a[i] + b[i] + c;
+    const s: i64 = a[i] + b[i] + c;
     c = s >= BASE ? 1 : 0;
     a[i] = s - c * BASE;
     i = i + 1;
   }
   if (c > 0) a.push(c);
 }
-function limbs(a       )         {
-  let out         = "";
-  for (let i      = 0; i < a.length; ++i) out = out + " " + a[i];
+function limbs(a: i64[]): string {
+  let out: string = "";
+  for (let i: i64 = 0; i < a.length; ++i) out = out + " " + a[i];
   return out;
 }
-function sums()       {
-  const x        = [9999999, 9999999, 5];
+function sums(): void {
+  const x: i64[] = [9999999, 9999999, 5];
   addInto(x, [1, 0, 4]);
-  const z        = [9999999, 9999999];
+  const z: i64[] = [9999999, 9999999];
   addInto(z, [9999999, 9999999]);
   print_line(`${limbs(x)} ${limbs(z)}`);
 }
 // The carry's variable is written with a parameter too, so its product
 // keeps its test.
-function scaled(k     , n     )      {
-  let c      = 0;
-  let total      = 0;
-  for (let i      = 0; i < n; ++i) {
+function scaled(k: i64, n: i64): i64 {
+  let c: i64 = 0;
+  let total: i64 = 0;
+  for (let i: i64 = 0; i < n; ++i) {
     c = i >= 2 ? 1 : 0;
     total = total + c * BASE;
   }

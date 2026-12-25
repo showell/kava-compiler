@@ -2,14 +2,14 @@
 // allow-list holds since slice W1b (x86/ARRAY_LAYOUTS.md): js-x86 keeps its
 // bytes, the walk's step reads each by the layout's lowering, and it prints
 // what node prints.
-function grown(n     )            {
-  const flags            = [true];
-  for (let i      = 0; i < n; ++i) flags.push(i % 3 === 0);
+function grown(n: i64): boolean[] {
+  const flags: boolean[] = [true];
+  for (let i: i64 = 0; i < n; ++i) flags.push(i % 3 === 0);
   return flags;
 }
-function main()       {
-  const a            = grown(10);
-  let count      = 0;
+function main(): void {
+  const a: boolean[] = grown(10);
+  let count: i64 = 0;
   for (const f of a) {
     if (f) ++count;
   }

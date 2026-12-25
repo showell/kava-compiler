@@ -4,6 +4,7 @@ n	1	statements	FunctionDeclaration
 n	2	1	FunctionDefinition
 a	3	name	f
 n	3	binding	Plain
+a	3	result	number
 a	3	names	g
 n	3	statements	Declare
 a	5	1	Const
@@ -19,6 +20,8 @@ n	10	1	FunctionDefinition
 a	11	name	g
 a	11	parameters	K
 n	11	binding	Plain
+a	11	parameter_type	0	number
+a	11	result	number
 a	11	names	K
 n	11	statements	Return
 n	13	1	Binary
@@ -83,6 +86,7 @@ n	33	1	ToName
 a	34	1	K
 a	34	2	Local	0	1
 a	34	3	8	7
+a	32	written	number
 n	32	init	Initialized
 n	35	1	Number
 a	36	1	4014000000000000

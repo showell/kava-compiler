@@ -8,6 +8,7 @@ n	4	1	ToName
 a	5	1	BASE
 a	5	2	Local	0	0
 a	5	3	5	7
+a	3	written	i64
 n	3	init	Initialized
 n	6	1	Number
 a	7	1	4024000000000000
@@ -19,6 +20,9 @@ a	9	name	addInto
 a	9	parameters	a
 a	9	parameters	b
 n	9	binding	Plain
+a	9	parameter_type	0	i64[]
+a	9	parameter_type	1	i64[]
+a	9	result	void
 a	9	names	a
 a	9	names	b
 a	9	names	aLength
@@ -33,6 +37,7 @@ n	13	1	ToName
 a	14	1	aLength
 a	14	2	Local	0	2
 a	14	3	7	9
+a	12	written	i64
 n	12	init	Initialized
 n	15	1	Member
 n	16	1	Name
@@ -50,6 +55,7 @@ n	20	1	ToName
 a	21	1	bLength
 a	21	2	Local	0	3
 a	21	3	8	9
+a	19	written	i64
 n	19	init	Initialized
 n	22	1	Member
 n	23	1	Name
@@ -67,6 +73,7 @@ n	27	1	ToName
 a	28	1	carry
 a	28	2	Local	0	4
 a	28	3	9	7
+a	26	written	i64
 n	26	init	Initialized
 n	29	1	Number
 a	30	1	0000000000000000
@@ -80,6 +87,7 @@ n	33	1	ToName
 a	34	1	i
 a	34	2	Local	0	5
 a	34	3	10	7
+a	32	written	i64
 n	32	init	Initialized
 n	35	1	Number
 a	36	1	0000000000000000
@@ -108,6 +116,7 @@ n	46	1	ToName
 a	47	1	s
 a	47	2	Local	0	0
 a	47	3	12	11
+a	45	written	i64
 n	45	init	Initialized
 n	48	1	Binary
 a	49	1	Add
@@ -242,6 +251,7 @@ n	93	1	ToName
 a	94	1	s
 a	94	2	Local	0	0
 a	94	3	18	11
+a	92	written	i64
 n	92	init	Initialized
 n	95	1	Binary
 a	96	1	Add
@@ -374,6 +384,8 @@ n	138	1	FunctionDefinition
 a	139	name	digits
 a	139	parameters	limbs
 n	139	binding	Plain
+a	139	parameter_type	0	i64[]
+a	139	result	string
 a	139	names	limbs
 a	139	names	s
 a	139	names	i
@@ -385,6 +397,7 @@ n	143	1	ToName
 a	144	1	s
 a	144	2	Local	0	1
 a	144	3	26	7
+a	142	written	string
 n	142	init	Initialized
 n	145	1	Text
 a	146	1	
@@ -397,6 +410,7 @@ n	149	1	ToName
 a	150	1	i
 a	150	2	Local	0	2
 a	150	3	27	7
+a	148	written	i64
 n	148	init	Initialized
 n	151	1	Binary
 a	152	1	Subtract
@@ -485,6 +499,7 @@ n	1	statements	FunctionDeclaration
 n	180	1	FunctionDefinition
 a	181	name	main
 n	181	binding	Plain
+a	181	result	void
 a	181	names	lo
 a	181	names	hi
 a	181	names	j
@@ -496,6 +511,7 @@ n	185	1	ToName
 a	186	1	lo
 a	186	2	Local	0	0
 a	186	3	35	7
+a	184	written	i64[]
 n	184	init	Initialized
 n	187	1	ArrayLit
 n	188	1	Single
@@ -512,6 +528,7 @@ n	193	1	ToName
 a	194	1	hi
 a	194	2	Local	0	1
 a	194	3	36	7
+a	192	written	i64[]
 n	192	init	Initialized
 n	195	1	ArrayLit
 n	196	1	Single
@@ -528,6 +545,7 @@ n	201	1	ToName
 a	202	1	j
 a	202	2	Local	0	2
 a	202	3	37	7
+a	200	written	i64
 n	200	init	Initialized
 n	203	1	Number
 a	204	1	0000000000000000
@@ -572,6 +590,7 @@ n	221	1	ToName
 a	222	1	t
 a	222	2	Local	0	0
 a	222	3	40	11
+a	220	written	i64[]
 n	220	init	Initialized
 n	223	1	Name
 a	224	1	lo

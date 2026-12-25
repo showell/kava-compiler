@@ -5,39 +5,39 @@
 class Account {
                      
                    
-  constructor(owner        , balance     ) {
+  constructor(owner: string, balance: i64) {
     this.owner = owner;
     this.balance = balance;
   }
-  deposit(amount     )      {
+  deposit(amount: i64): i64 {
     this.balance += amount;
     return this.balance;
   }
-  describe()         {
+  describe(): string {
     return this.owner + " has " + this.balance;
   }
 }
 
 class Savings extends Account {
                      
-  constructor(owner        , balance     ) {
+  constructor(owner: string, balance: i64) {
     super(owner, balance);
   }
-  interest()         {
+  interest(): number {
     return to_number(this.balance) * this.rate;
   }
 }
 
-function total(accounts           )      {
-  let sum      = 0;
+function total(accounts: Account[]): i64 {
+  let sum: i64 = 0;
   for (const account of accounts) sum += account.balance;
   return sum;
 }
 
-const ada          = new Account("ada", 100);
-const bob          = new Savings("bob", 40);
+const ada: Account = new Account("ada", 100);
+const bob: Savings = new Savings("bob", 40);
 ada.deposit(5);
 print_line(`${ada.describe()} ${bob.describe()} ${bob.interest()}`);
-const all            = [ada, bob];
+const all: Account[] = [ada, bob];
 print_line(`${total(all)}`);
 print_line(`${ada.deposit(9007199254740991)}`);

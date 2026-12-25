@@ -2,11 +2,11 @@
 // (LoadBoxed), a place x86/roc/LaidOut.roc's rule doesn't follow: js-x86
 // keeps the program's `i64[]`s boxed (MadeElsewhere) and prints what node
 // prints.
-function f(a       )      {
-  const g = ()      => a[1];
+function f(a: i64[]): i64 {
+  const g = (): i64 => a[1];
   return g();
 }
-function main()       {
+function main(): void {
   print_line(`${f([3, -4])}`);
 }
 main();

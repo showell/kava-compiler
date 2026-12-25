@@ -11,7 +11,7 @@ let first_place (code : Ast.expression) : Source_position.t option =
   let rec down (code : Ast.expression) fallback =
     incr place_steps;
     match code with
-    | Name (_, _, at) | New (_, _, at) -> Some at
+    | Name (_, _, at) | New (_, _, _, at) -> Some at
     | Unary { position; _ } -> Some position
     | Binary { left; position; _ } -> down left (Some position)
     | Member { receiver; position; _ } | Index { receiver; position; _ } -> down receiver (Some position)
@@ -417,18 +417,18 @@ and expression_walked (state : State.t) (code : Ast.expression) (want : want) : 
       if State.has_typed_parameter signature && state.in_class = None then State.refused state definition.position Typing_texts.function_taken_refusal;
       State.function_met state definition;
       unknown Unnamed Is_function)
-  | New (Name (class_name, _, name_at), arguments, _) when State.is_typed_class state class_name ->
+  | New (Name (class_name, _, name_at), arguments, _, _) when State.is_typed_class state class_name ->
     let signature = State.constructor_types state class_name in
     ignore (direct_call state ~function_name:class_name ~signature ~arguments ~at:name_at);
     Declared (Instance class_name)
-  | New (Name (("Map" | "Set"), Global _, name_at), _, new_at) -> (
+  | New (Name (("Map" | "Set"), Global _, name_at), _, _, new_at) -> (
     match Hashtbl.find_opt state.typed_makes name_at.offset with
     | Some made ->
       let known = collection_made state code (Want made) in
       site_kept state Call new_at known;
       known
     | None -> collection_made state code want)
-  | New (callee, arguments, _) -> untyped_new state ~code ~callee ~arguments
+  | New (callee, arguments, _, _) -> untyped_new state ~code ~callee ~arguments
   | Instance (_, methods) ->
     ignore (free state methods);
     unknown Unnamed Is_instance
@@ -1215,12 +1215,12 @@ and walked_end (state : State.t) walk =
 
 and collection_made (state : State.t) (code : Ast.expression) (want : want) : known =
   match code with
-  | New (Name (("Map" | "Set") as made, Global _, _), [], _) -> (
+  | New (Name (("Map" | "Set") as made, Global _, _), [], _, _) -> (
     match want with
     | Want (Map_of (key, value)) when made = "Map" -> Declared (Map_of (key, value))
     | Want (Set_of item) when made = "Set" -> Declared (Set_of item)
     | _ -> unknown (Written code) (Made_untyped (if made = "Map" then Made_map else Made_set)))
-  | New ((Name ("Map", Global _, _) as callee), ([ Single source ] as arguments), _) -> (
+  | New ((Name ("Map", Global _, _) as callee), ([ Single source ] as arguments), _, _) -> (
     match (want, source) with
     | Want (Map_of (key, value)), Array_lit (pairs, _) ->
       pairs_held state ~pairs ~key ~value;
@@ -1231,7 +1231,7 @@ and collection_made (state : State.t) (code : Ast.expression) (want : want) : kn
       State.refused state at (Typing_texts.map_source_refusal ~text:(spelling source) map);
       Declared map
     | _ -> untyped_new state ~code ~callee ~arguments)
-  | New (Name ("Set", Global _, _), [ Single source ], _) -> (
+  | New (Name ("Set", Global _, _), [ Single source ], _, _) -> (
     match want with
     | Want (Set_of item) -> (
       match source with
@@ -1244,7 +1244,7 @@ and collection_made (state : State.t) (code : Ast.expression) (want : want) : kn
           match source with
           | Call { callee = Member { receiver; key = ("entries" | "keys" | "values") as part; _ }; arguments = []; position; span } ->
             iterator_items state ~iterable:source ~receiver ~part ~position ~span
-          | New (Name ("Set", Global _, _), _, _) -> expression state source (Want (Set_of item))
+          | New (Name ("Set", Global _, _), _, _, _) -> expression state source (Want (Set_of item))
           | _ -> expression state source (Want (Array_of item))
         in
         let refuse found = State.refused state at (Typing_texts.set_source_refusal ~text:(spelling source) ~item ~found) in
@@ -1256,7 +1256,7 @@ and collection_made (state : State.t) (code : Ast.expression) (want : want) : kn
     | _ ->
       ignore (free state source);
       unknown (Written code) Unproved_instance)
-  | New (callee, arguments, _) -> untyped_new state ~code ~callee ~arguments
+  | New (callee, arguments, _, _) -> untyped_new state ~code ~callee ~arguments
   | _ -> invalid_arg "Typing_walk.collection_made: not a `new`"
 
 and untyped_new (state : State.t) ~code ~callee ~arguments =
@@ -2225,7 +2225,8 @@ let program (state : State.t) (tree : Ast.written_program) =
     (fun (item : Ast.item) ->
       match item with
       | Statement code -> statement state code
-      | Expect { condition; position; _ } -> expected state condition position (discarded state condition))
+      | Expect { condition; position; _ } -> expected state condition position (discarded state condition)
+      | Type_alias _ -> ())
     tree.items;
   state.pending <- outer_pending;
   deferred_walked state

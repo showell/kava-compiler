@@ -4,7 +4,7 @@ function h([...r]) {
   return r.length;
 }
 
-function main(xs        , ys       )                             {
+function main(xs: string, ys: i64[]): i64                        {
   h(xs); return ys.length;
 }
 

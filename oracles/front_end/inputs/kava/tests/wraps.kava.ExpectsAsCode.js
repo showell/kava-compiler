@@ -2,21 +2,21 @@
 // `divFloor` divides integers rounding toward negative infinity, beside
 // `divTrunc`, trapping on a zero divisor. The campfire port's hash and the
 // raster port's FNV (canvas/campfire/FRICTION.md) wrote both by hand.
-function mix(h     , c     )      {
+function mix(h: i32, c: i32): i32 {
   return to_i32_wrapped(to_number(h) * 31 + to_number(c));
 }
 
-function cell(x     , size     )      {
+function cell(x: i32, size: i32): i32 {
   return div_floor(x, size);
 }
 
-function longCell(x     , size     )      {
+function longCell(x: i64, size: i64): i64 {
   return div_floor(x, size);
 }
 
-let h      = 7;
-for (let i      = 0; i < 20; ++i) h = mix(h, i);
+let h: i32 = 7;
+for (let i: i32 = 0; i < 20; ++i) h = mix(h, i);
 print_line(`${h} ${to_i32_wrapped(4294967296 + 5)} ${to_i32_wrapped(2147483648)} ${to_i32_wrapped(-1.5)}`);
-const minusSeven      = -7;
+const minusSeven: i32 = -7;
 print_line(`${cell(-7, 2)} ${cell(7, 2)} ${div_trunc(minusSeven, 2)} ${longCell(-9007199254740991, 2)}`);
 print_line(`${cell(7, 0)}`);

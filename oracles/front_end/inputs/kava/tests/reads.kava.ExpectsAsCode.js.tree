@@ -6,6 +6,9 @@ a	3	name	scale
 a	3	parameters	items
 a	3	parameters	k
 n	3	binding	Plain
+a	3	parameter_type	0	number[]
+a	3	parameter_type	1	number
+a	3	result	number[]
 a	3	names	items
 a	3	names	k
 n	3	statements	For
@@ -19,6 +22,7 @@ n	9	1	ToName
 a	10	1	i
 a	10	2	Local	0	0
 a	10	3	5	12
+a	8	written	i32
 n	8	init	Initialized
 n	11	1	Number
 a	12	1	0000000000000000
@@ -92,6 +96,8 @@ n	33	1	FunctionDefinition
 a	34	name	both
 a	34	parameters	flags
 n	34	binding	Plain
+a	34	parameter_type	0	boolean[]
+a	34	result	boolean
 a	34	names	flags
 n	34	statements	Return
 n	36	1	Logical
@@ -125,6 +131,10 @@ a	45	parameters	pts
 a	45	parameters	i
 a	45	parameters	k
 n	45	binding	Plain
+a	45	parameter_type	0	i32[]
+a	45	parameter_type	1	i32
+a	45	parameter_type	2	i32
+a	45	result	i32
 a	45	names	pts
 a	45	names	i
 a	45	names	k
@@ -168,6 +178,9 @@ a	58	name	word
 a	58	parameters	words
 a	58	parameters	at
 n	58	binding	Plain
+a	58	parameter_type	0	string[]
+a	58	parameter_type	1	i64
+a	58	result	string
 a	58	names	words
 a	58	names	at
 n	58	statements	Return
@@ -198,6 +211,7 @@ n	68	1	ToName
 a	69	1	big
 a	69	2	Local	0	4
 a	69	3	17	7
+a	67	written	i64[]
 n	67	init	Initialized
 n	70	1	ArrayLit
 n	71	1	Single
@@ -218,6 +232,7 @@ n	78	1	ToName
 a	79	1	total
 a	79	2	Local	0	5
 a	79	3	18	7
+a	77	written	i64
 n	77	init	Initialized
 n	80	1	Binary
 a	81	1	Add
@@ -424,110 +439,116 @@ a	171	3	22	39
 a	160	3	22	13
 a	160	3	22	37
 a	157	3	22	11
+n	1	statements	TypeAlias
+a	172	name	Turn
+a	172	body	{ name: string, rot: i32 }
+a	172	at	24	1
 n	1	statements	Declare
-a	172	1	Const
-n	172	2	Declarator
-n	173	pattern	Leaf
-n	174	1	ToName
-a	175	1	TURNS
-a	175	2	Local	0	6
-a	175	3	25	7
-n	173	init	Initialized
-n	176	1	ArrayLit
-n	177	1	Single
-n	178	1	ObjectLit
-n	179	1	Field
-n	180	1	Property
-a	181	key	name
-n	181	value	Text
-a	182	1	same
-n	179	1	Field
-n	183	1	Property
-a	184	key	rot
-n	184	value	Number
-a	185	1	0000000000000000
-a	185	2	Integer
-n	177	1	Single
-n	186	1	ObjectLit
-n	187	1	Field
-n	188	1	Property
-a	189	key	name
-n	189	value	Text
-a	190	1	quarter
-n	187	1	Field
-n	191	1	Property
-a	192	key	rot
-n	192	value	Number
-a	193	1	3ff0000000000000
-a	193	2	Integer
-a	177	2	25	23
-a	173	at	25	7
+a	173	1	Const
+n	173	2	Declarator
+n	174	pattern	Leaf
+n	175	1	ToName
+a	176	1	TURNS
+a	176	2	Local	0	6
+a	176	3	25	7
+a	174	written	Turn[]
+n	174	init	Initialized
+n	177	1	ArrayLit
+n	178	1	Single
+n	179	1	ObjectLit
+n	180	1	Field
+n	181	1	Property
+a	182	key	name
+n	182	value	Text
+a	183	1	same
+n	180	1	Field
+n	184	1	Property
+a	185	key	rot
+n	185	value	Number
+a	186	1	0000000000000000
+a	186	2	Integer
+n	178	1	Single
+n	187	1	ObjectLit
+n	188	1	Field
+n	189	1	Property
+a	190	key	name
+n	190	value	Text
+a	191	1	quarter
+n	188	1	Field
+n	192	1	Property
+a	193	key	rot
+n	193	value	Number
+a	194	1	3ff0000000000000
+a	194	2	Integer
+a	178	2	25	23
+a	174	at	25	7
 n	1	statements	Declare
-a	194	1	Const
-n	194	2	Declarator
-n	195	pattern	Leaf
-n	196	1	ToName
-a	197	1	k
-a	197	2	Local	0	7
-a	197	3	26	7
-n	195	init	Initialized
-n	198	1	Number
-a	199	1	3ff0000000000000
-a	199	2	Integer
-a	195	at	26	7
+a	195	1	Const
+n	195	2	Declarator
+n	196	pattern	Leaf
+n	197	1	ToName
+a	198	1	k
+a	198	2	Local	0	7
+a	198	3	26	7
+a	196	written	i32
+n	196	init	Initialized
+n	199	1	Number
+a	200	1	3ff0000000000000
+a	200	2	Integer
+a	196	at	26	7
 n	1	statements	Expression
-n	200	1	Call
-n	201	1	Name
-a	202	1	print_line
-a	202	2	Global	19
-a	202	3	27	1
-n	201	2	Single
-n	203	1	Template
-a	204	1	
-a	204	1	 
-a	204	1	
-n	204	2	Member
-n	205	1	Index
-n	206	1	Name
-a	207	1	TURNS
-a	207	2	Local	0	6
-a	207	3	27	15
-n	206	2	Name
-a	208	1	k
-a	208	2	Local	0	7
-a	208	3	27	21
-a	206	3	27	20
-a	205	2	name
-a	205	3	27	23
-n	204	2	Binary
-a	209	1	Add
-n	209	2	Member
-n	210	1	Index
-n	211	1	Name
-a	212	1	TURNS
-a	212	2	Local	0	6
-a	212	3	27	32
-n	211	2	Name
-a	213	1	k
-a	213	2	Local	0	7
-a	213	3	27	38
-a	211	3	27	37
-a	210	2	rot
-a	210	3	27	40
-n	209	3	Number
-a	214	1	3ff0000000000000
-a	214	2	Integer
-a	209	4	27	45
-a	204	3	27	13
-a	204	3	27	30
-a	201	3	27	11
+n	201	1	Call
+n	202	1	Name
+a	203	1	print_line
+a	203	2	Global	19
+a	203	3	27	1
+n	202	2	Single
+n	204	1	Template
+a	205	1	
+a	205	1	 
+a	205	1	
+n	205	2	Member
+n	206	1	Index
+n	207	1	Name
+a	208	1	TURNS
+a	208	2	Local	0	6
+a	208	3	27	15
+n	207	2	Name
+a	209	1	k
+a	209	2	Local	0	7
+a	209	3	27	21
+a	207	3	27	20
+a	206	2	name
+a	206	3	27	23
+n	205	2	Binary
+a	210	1	Add
+n	210	2	Member
+n	211	1	Index
+n	212	1	Name
+a	213	1	TURNS
+a	213	2	Local	0	6
+a	213	3	27	32
+n	212	2	Name
+a	214	1	k
+a	214	2	Local	0	7
+a	214	3	27	38
+a	212	3	27	37
+a	211	2	rot
+a	211	3	27	40
+n	210	3	Number
+a	215	1	3ff0000000000000
+a	215	2	Integer
+a	210	4	27	45
+a	205	3	27	13
+a	205	3	27	30
+a	202	3	27	11
 n	1	scoping	Scoped
-a	215	1	scale
-a	215	1	both
-a	215	1	corner
-a	215	1	word
-a	215	1	big
-a	215	1	total
-a	215	1	TURNS
-a	215	1	k
+a	216	1	scale
+a	216	1	both
+a	216	1	corner
+a	216	1	word
+a	216	1	big
+a	216	1	total
+a	216	1	TURNS
+a	216	1	k
 a	1	capture	Captures

@@ -8,6 +8,7 @@ n	4	1	ToName
 a	5	1	n
 a	5	2	Local	0	0
 a	5	3	4	5
+a	3	written	i64
 n	3	init	Initialized
 n	6	1	Number
 a	7	1	0000000000000000
@@ -21,6 +22,7 @@ n	10	1	ToName
 a	11	1	units
 a	11	2	Local	0	1
 a	11	3	5	5
+a	9	written	i64
 n	9	init	Initialized
 n	12	1	Number
 a	13	1	0000000000000000
@@ -34,6 +36,7 @@ n	16	1	ToName
 a	17	1	out
 a	17	2	Local	0	2
 a	17	3	6	5
+a	15	written	string
 n	15	init	Initialized
 n	18	1	Text
 a	19	1	
@@ -143,6 +146,7 @@ n	56	1	ToName
 a	57	1	sum
 a	57	2	Local	0	3
 a	57	3	13	5
+a	55	written	number
 n	55	init	Initialized
 n	58	1	Number
 a	59	1	0000000000000000

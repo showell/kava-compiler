@@ -38,12 +38,12 @@
 // `font_codes_draw` and `font_codes_width` take the text as its UTF-16 code
 // units, an `i32[]`, for a target that can't read a string's characters.
 
-                                                                                                                                                   
-                                                                                                                      
+type FontStyle = { size: number, slant: number, spacing: number, r: number, g: number, b: number, a: number, add: i32, layer: i32, depth: number };
+type FontPolygon = { pts: number[], r: number, g: number, b: number, a: number, add: i32, layer: i32, depth: number };
 
 // The grid's cap height, and the room after each glyph, in its units.
-const FONT_CAP         = 20;
-const FONT_GAP         = 3;
+const FONT_CAP: number = 20;
+const FONT_GAP: number = 3;
 
 // The glyphs, built once by font_outlines' top-level call (below), so a
 // page's `_start` makes them and no frame grows them: glyph s's code is
@@ -51,27 +51,27 @@ const FONT_GAP         = 3;
 // part count and each part as a point count and its points, in grid units.
 // Glyph 0 is the missing glyph's box. FONT_FAULTS gets the code of each
 // glyph whose hole found no outline to its left (an outline's mistake).
-const FONT_CODES        = [];
-const FONT_AT        = [];
-const FONT_DATA           = [];
-const FONT_FAULTS        = [];
+const FONT_CODES: i32[] = [];
+const FONT_AT: i64[] = [];
+const FONT_DATA: number[] = [];
+const FONT_FAULTS: i32[] = [];
 
 // Twice the signed area of a closed list of points: its sign says which
 // way round they go.
-function font_area2(pts          )         {
-	const n      = div_trunc(pts.length, 2);
-	let sum         = 0;
-	for (let i      = 0; i < n; ++i) {
-		const j      = i + 1 === n ? 0 : i + 1;
+function font_area2(pts: number[]): number {
+	const n: i64 = div_trunc(pts.length, 2);
+	let sum: number = 0;
+	for (let i: i64 = 0; i < n; ++i) {
+		const j: i64 = i + 1 === n ? 0 : i + 1;
 		sum += pts[2 * i] * pts[2 * j + 1] - pts[2 * j] * pts[2 * i + 1];
 	}
 	return sum;
 }
 
 // Items `from` to `to` (not included) of `spec`, as their own list.
-function font_points(spec          , from     , to     )           {
-	const out           = [];
-	for (let k      = from; k < to; ++k) out.push(spec[k]);
+function font_points(spec: number[], from: i64, to: i64): number[] {
+	const out: number[] = [];
+	for (let k: i64 = from; k < to; ++k) out.push(spec[k]);
 	return out;
 }
 
@@ -79,50 +79,50 @@ function font_points(spec          , from     , to     )           {
 // to the nearest edge of the outline to its left along its row, and the
 // hole is walked the other way round from the outline, so nonzero winding
 // leaves it empty. Gives no list when no edge is to its left.
-function font_bridge(outline          , hole          )           {
-	const n      = div_trunc(outline.length, 2);
-	const m      = div_trunc(hole.length, 2);
-	const flip          = font_area2(outline) > 0 === font_area2(hole) > 0;
-	let lead      = 0;
-	for (let k      = 1; k < m; ++k) {
+function font_bridge(outline: number[], hole: number[]): number[] {
+	const n: i64 = div_trunc(outline.length, 2);
+	const m: i64 = div_trunc(hole.length, 2);
+	const flip: boolean = font_area2(outline) > 0 === font_area2(hole) > 0;
+	let lead: i64 = 0;
+	for (let k: i64 = 1; k < m; ++k) {
 		if (hole[2 * k] < hole[2 * lead]) lead = k;
 	}
-	const hx         = hole[2 * lead];
-	const hy         = hole[2 * lead + 1];
-	let edge      = -1;
-	let cx         = -Infinity;
-	for (let i      = 0; i < n; ++i) {
-		const j      = i + 1 === n ? 0 : i + 1;
-		const ax         = outline[2 * i];
-		const ay         = outline[2 * i + 1];
-		const bx         = outline[2 * j];
-		const by         = outline[2 * j + 1];
-		const crosses          = (ay <= hy && hy < by) || (by <= hy && hy < ay);
+	const hx: number = hole[2 * lead];
+	const hy: number = hole[2 * lead + 1];
+	let edge: i64 = -1;
+	let cx: number = -Infinity;
+	for (let i: i64 = 0; i < n; ++i) {
+		const j: i64 = i + 1 === n ? 0 : i + 1;
+		const ax: number = outline[2 * i];
+		const ay: number = outline[2 * i + 1];
+		const bx: number = outline[2 * j];
+		const by: number = outline[2 * j + 1];
+		const crosses: boolean = (ay <= hy && hy < by) || (by <= hy && hy < ay);
 		if (crosses) {
-			const x         = ax + (hy - ay) * (bx - ax) / (by - ay);
+			const x: number = ax + (hy - ay) * (bx - ax) / (by - ay);
 			if (x <= hx && x > cx) {
 				cx = x;
 				edge = i;
 			}
 		}
 	}
-	const out           = [];
+	const out: number[] = [];
 	if (edge < 0) return out;
-	for (let i      = 0; i <= edge; ++i) { out.push(outline[2 * i]); out.push(outline[2 * i + 1]); }
+	for (let i: i64 = 0; i <= edge; ++i) { out.push(outline[2 * i]); out.push(outline[2 * i + 1]); }
 	out.push(cx);
 	out.push(hy);
-	for (let s      = 0; s <= m; ++s) {
-		const k      = flip ? (lead + m - s % m) % m : (lead + s) % m;
+	for (let s: i64 = 0; s <= m; ++s) {
+		const k: i64 = flip ? (lead + m - s % m) % m : (lead + s) % m;
 		out.push(hole[2 * k]);
 		out.push(hole[2 * k + 1]);
 	}
 	out.push(cx);
 	out.push(hy);
-	for (let i      = edge + 1; i < n; ++i) { out.push(outline[2 * i]); out.push(outline[2 * i + 1]); }
+	for (let i: i64 = edge + 1; i < n; ++i) { out.push(outline[2 * i]); out.push(outline[2 * i + 1]); }
 	return out;
 }
 
-function font_keep(part          )       {
+function font_keep(part: number[]): void {
 	FONT_DATA.push(to_number(div_trunc(part.length, 2)));
 	for (const v of part) FONT_DATA.push(v);
 }
@@ -130,26 +130,26 @@ function font_keep(part          )       {
 // The marks in a glyph's outlines: an outline's points follow
 // FONT_OUTLINE, and a hole's, of the outline before it, FONT_HOLE (the
 // grid's coordinates never reach either).
-const FONT_OUTLINE         = 100;
-const FONT_HOLE         = -100;
+const FONT_OUTLINE: number = 100;
+const FONT_HOLE: number = -100;
 
 // One glyph from its outlines: `spec` is its width, then each outline and
 // hole as its mark and its points.
-function font_glyph(code     , spec          )       {
+function font_glyph(code: i32, spec: number[]): void {
 	FONT_CODES.push(code);
 	FONT_AT.push(FONT_DATA.length);
 	FONT_DATA.push(spec[0] + FONT_GAP);
-	let parts         = 0;
+	let parts: number = 0;
 	for (const v of spec) {
 		if (v === FONT_OUTLINE) parts += 1;
 	}
 	FONT_DATA.push(parts);
-	let part           = [];
-	let i      = 1;
+	let part: number[] = [];
+	let i: i64 = 1;
 	while (i < spec.length) {
-		let end      = i + 1;
+		let end: i64 = i + 1;
 		while (end < spec.length && spec[end] !== FONT_OUTLINE && spec[end] !== FONT_HOLE) ++end;
-		const pts           = font_points(spec, i + 1, end);
+		const pts: number[] = font_points(spec, i + 1, end);
 		if ((end - i - 1) % 2 !== 0 || pts.length < 6) FONT_FAULTS.push(code);
 		if (spec[i] === FONT_OUTLINE) {
 			if (part.length > 0) font_keep(part);
@@ -164,9 +164,9 @@ function font_glyph(code     , spec          )       {
 }
 
 // Every glyph's outlines, on the grid (x right, y down from the cap line).
-function font_outlines()       {
-	const O         = FONT_OUTLINE;
-	const H         = FONT_HOLE;
+function font_outlines(): void {
+	const O: number = FONT_OUTLINE;
+	const H: number = FONT_HOLE;
 	// The missing glyph: a hollow box.
 	font_glyph(0, [10, O, 0, 0, 10, 0, 10, 20, 0, 20, H, 2.5, 2.5, 7.5, 2.5, 7.5, 17.5, 2.5, 17.5]);
 	font_glyph(32, [4]);
@@ -240,10 +240,10 @@ function font_outlines()       {
 font_outlines();
 
 // The glyph for a code unit: a to z as A to Z, else the box.
-function font_slot(code     )      {
-	let c      = code;
+function font_slot(code: i32): i64 {
+	let c: i32 = code;
 	if (c >= 97 && c <= 122) c = c - 32;
-	for (let s      = 0; s < FONT_CODES.length; ++s) {
+	for (let s: i64 = 0; s < FONT_CODES.length; ++s) {
 		if (FONT_CODES[s] === c) return s;
 	}
 	return 0;
@@ -251,34 +251,34 @@ function font_slot(code     )      {
 
 // The codes of glyphs whose holes found no outline: none when the outlines
 // are right.
-function font_faults()      {
+function font_faults(): i64 {
 	return FONT_FAULTS.length;
 }
 
 // The width of the text's ink in pixels, from its first glyph's left to
 // its last glyph's right, at cap height `size` with `spacing` (a fraction
 // of the size) between letters; a slant adds nothing.
-function font_codes_width(codes       , size        , spacing        )         {
+function font_codes_width(codes: i32[], size: number, spacing: number): number {
 	if (codes.length === 0) return 0;
-	let units         = 0;
+	let units: number = 0;
 	for (const c of codes) units += FONT_DATA[FONT_AT[font_slot(c)]];
 	return (units - FONT_GAP) * size / FONT_CAP + spacing * size * to_number(codes.length - 1);
 }
 
 // The text's polygons onto `out`, its first capital's top left at (x, y).
-function font_codes_draw(codes       , x        , y        , style           , out               )       {
-	const k         = style.size / FONT_CAP;
-	let pen         = x;
+function font_codes_draw(codes: i32[], x: number, y: number, style: FontStyle, out: FontPolygon[]): void {
+	const k: number = style.size / FONT_CAP;
+	let pen: number = x;
 	for (const c of codes) {
-		const at      = FONT_AT[font_slot(c)];
-		const parts      = to_i64(FONT_DATA[at + 1]);
-		let p      = at + 2;
-		for (let q      = 0; q < parts; ++q) {
-			const n      = to_i64(FONT_DATA[p]);
-			const pts           = [];
-			for (let v      = 0; v < n; ++v) {
-				const gx         = FONT_DATA[p + 1 + 2 * v];
-				const gy         = FONT_DATA[p + 2 + 2 * v];
+		const at: i64 = FONT_AT[font_slot(c)];
+		const parts: i64 = to_i64(FONT_DATA[at + 1]);
+		let p: i64 = at + 2;
+		for (let q: i64 = 0; q < parts; ++q) {
+			const n: i64 = to_i64(FONT_DATA[p]);
+			const pts: number[] = [];
+			for (let v: i64 = 0; v < n; ++v) {
+				const gx: number = FONT_DATA[p + 1 + 2 * v];
+				const gy: number = FONT_DATA[p + 2 + 2 * v];
 				pts.push(pen + (gx + style.slant * (FONT_CAP - gy)) * k);
 				pts.push(y + gy * k);
 			}
@@ -290,16 +290,16 @@ function font_codes_draw(codes       , x        , y        , style           , o
 }
 
 // A string's UTF-16 code units, for the two above.
-function font_codes(text        )        {
-	const out        = [];
-	for (let i      = 0; i < text.length; ++i) out.push(to_i32(text.char_code_at(i)));
+function font_codes(text: string): i32[] {
+	const out: i32[] = [];
+	for (let i: i64 = 0; i < text.length; ++i) out.push(to_i32(text.char_code_at(i)));
 	return out;
 }
 
-function font_width(text        , size        , spacing        )         {
+function font_width(text: string, size: number, spacing: number): number {
 	return font_codes_width(font_codes(text), size, spacing);
 }
 
-function font_draw(text        , x        , y        , style           , out               )       {
+function font_draw(text: string, x: number, y: number, style: FontStyle, out: FontPolygon[]): void {
 	font_codes_draw(font_codes(text), x, y, style, out);
 }

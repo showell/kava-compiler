@@ -177,15 +177,36 @@ let close_precedes parser (kind : Lexer.token_kind) =
 
 let is_pattern_assignment parser : bool = (is_punct parser "[" || is_punct parser "{") && close_precedes parser (Punct "=")
 
+let is_infix_word word : bool = match word with "in" | "of" | "instanceof" -> true | _ -> false
+
+let is_alias_start (parser : state) : bool =
+  is_word parser "type"
+  &&
+  match (token_at parser (parser.token_index + 1), token_at parser (parser.token_index + 2)) with
+  | Some { kind = Name word; before = Same_line; _ }, Some { kind = Punct "="; before = Same_line; _ } -> not (is_infix_word word)
+  | _ -> false
+
+let alias_name (parser : state) = match (next_token parser).kind with Name word -> word | _ -> ""
+
+let past_written (parser : state) at : int option = match Written_type.read parser.tokens at with Ok reading -> Some reading.next | Error _ -> None
+
 let after_binding (parser : state) =
-  if is_punct parser "[" || is_punct parser "{" then
-    { parser with token_index = min (matching_close parser + 1) (Array.length parser.tokens - 1) }
-  else next_state parser
+  let past =
+    if is_punct parser "[" || is_punct parser "{" then { parser with token_index = min (matching_close parser + 1) (Array.length parser.tokens - 1) }
+    else next_state parser
+  in
+  if is_punct past ":" then match past_written past (past.token_index + 1) with Some next -> { past with token_index = next } | None -> past else past
 
 let is_arrow_start parser : bool =
   match (current_token parser).kind with
   | Name _ -> (next_token parser).kind = Punct "=>"
-  | Punct "(" -> close_precedes parser (Punct "=>")
+  | Punct "(" -> (
+    let past = matching_close parser + 1 in
+    match token_at parser past with
+    | Some { kind = Punct "=>"; _ } -> true
+    | Some { kind = Punct ":"; _ } -> (
+      match past_written parser (past + 1) with Some next -> (match token_at parser next with Some current -> current.kind = Punct "=>" | None -> false) | None -> false)
+    | _ -> false)
   | _ -> false
 
 let refuse_operator parser (puncts : string list) why =

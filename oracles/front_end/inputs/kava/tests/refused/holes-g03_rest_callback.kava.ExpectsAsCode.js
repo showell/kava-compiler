@@ -1,5 +1,5 @@
-function g()      {
-  const xs        = [1];
+function g(): i64 {
+  const xs: i64[] = [1];
   xs.for_each((...args) => {
     args[2].length = 9;
   });

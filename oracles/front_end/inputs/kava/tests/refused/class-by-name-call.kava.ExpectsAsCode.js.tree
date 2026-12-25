@@ -19,6 +19,8 @@ a	11	name	add
 a	11	parameters	this
 a	11	parameters	k
 n	11	binding	Plain
+a	11	parameter_type	1	number
+a	11	result	void
 a	11	names	this
 a	11	names	k
 n	11	statements	Expression

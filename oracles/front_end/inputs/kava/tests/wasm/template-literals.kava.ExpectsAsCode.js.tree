@@ -8,6 +8,7 @@ n	4	1	ToName
 a	5	1	n
 a	5	2	Local	0	0
 a	5	3	6	7
+a	3	written	i32
 n	3	init	Initialized
 n	6	1	Number
 a	7	1	4045000000000000
@@ -21,6 +22,7 @@ n	10	1	ToName
 a	11	1	s
 a	11	2	Local	0	1
 a	11	3	7	7
+a	9	written	string
 n	9	init	Initialized
 n	12	1	Text
 a	13	1	str
@@ -273,6 +275,9 @@ a	88	name	label
 a	88	parameters	x
 a	88	parameters	big
 n	88	binding	Plain
+a	88	parameter_type	0	number
+a	88	parameter_type	1	boolean
+a	88	result	string
 a	88	names	x
 a	88	names	big
 n	88	statements	Return
@@ -302,6 +307,7 @@ n	96	1	ToName
 a	97	1	row
 a	97	2	Local	0	3
 a	97	3	17	5
+a	95	written	string
 n	95	init	Initialized
 n	98	1	Text
 a	99	1	
@@ -317,6 +323,7 @@ n	104	1	ToName
 a	105	1	i
 a	105	2	Local	0	0
 a	105	3	18	10
+a	103	written	i32
 n	103	init	Initialized
 n	106	1	Number
 a	107	1	0000000000000000

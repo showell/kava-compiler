@@ -1,116 +1,124 @@
 kava-tree 1
 n	0	program	Block
+n	1	statements	TypeAlias
+a	2	name	Checksum
+a	2	body	{ sum: i32 }
+a	2	at	4	1
 n	1	statements	FunctionDeclaration
-n	2	1	FunctionDefinition
-a	3	name	add
-a	3	parameters	checksum
-a	3	parameters	text
-n	3	binding	Plain
-a	3	names	checksum
-a	3	names	text
-n	3	statements	Expression
-n	5	1	Assign
-n	6	1	ToMember
-n	7	1	Name
-a	8	1	checksum
-a	8	2	Local	0	0
-a	8	3	7	3
-a	7	2	sum
-a	6	2	Set
-n	6	3	Binary
-a	9	1	Add
-n	9	2	Member
-n	10	1	Name
-a	11	1	checksum
-a	11	2	Local	0	0
-a	11	3	7	18
-a	10	2	sum
-a	10	3	7	26
-n	9	3	Call
-n	12	1	Name
-a	13	1	to_i32
-a	13	2	Undeclared
-a	13	3	7	33
-n	12	2	Single
-n	14	1	Member
-n	15	1	Name
-a	16	1	text
-a	16	2	Local	0	1
-a	16	3	7	40
-a	15	2	length
-a	15	3	7	44
-a	12	3	7	39
-a	9	4	7	31
-a	6	4	7	3
-a	3	capture	CapturesNothing
-a	3	form	Ordinary
-a	3	at	6	1
-a	2	2	Local	0	0
+n	3	1	FunctionDefinition
+a	4	name	add
+a	4	parameters	checksum
+a	4	parameters	text
+n	4	binding	Plain
+a	4	parameter_type	0	Checksum
+a	4	parameter_type	1	string
+a	4	result	void
+a	4	names	checksum
+a	4	names	text
+n	4	statements	Expression
+n	6	1	Assign
+n	7	1	ToMember
+n	8	1	Name
+a	9	1	checksum
+a	9	2	Local	0	0
+a	9	3	7	3
+a	8	2	sum
+a	7	2	Set
+n	7	3	Binary
+a	10	1	Add
+n	10	2	Member
+n	11	1	Name
+a	12	1	checksum
+a	12	2	Local	0	0
+a	12	3	7	18
+a	11	2	sum
+a	11	3	7	26
+n	10	3	Call
+n	13	1	Name
+a	14	1	to_i32
+a	14	2	Undeclared
+a	14	3	7	33
+n	13	2	Single
+n	15	1	Member
+n	16	1	Name
+a	17	1	text
+a	17	2	Local	0	1
+a	17	3	7	40
+a	16	2	length
+a	16	3	7	44
+a	13	3	7	39
+a	10	4	7	31
+a	7	4	7	3
+a	4	capture	CapturesNothing
+a	4	form	Ordinary
+a	4	at	6	1
+a	3	2	Local	0	0
 n	1	statements	Declare
-a	17	1	Const
-n	17	2	Declarator
-n	18	pattern	Leaf
-n	19	1	ToName
-a	20	1	ledgers
-a	20	2	Local	0	1
-a	20	3	10	7
-n	18	init	Initialized
-n	21	1	ArrayLit
-n	22	1	Single
-n	23	1	ObjectLit
-n	24	1	Field
-n	25	1	Property
-a	26	key	sum
-n	26	value	Number
-a	27	1	401c000000000000
-a	27	2	Integer
-a	22	2	10	29
-a	18	at	10	7
+a	18	1	Const
+n	18	2	Declarator
+n	19	pattern	Leaf
+n	20	1	ToName
+a	21	1	ledgers
+a	21	2	Local	0	1
+a	21	3	10	7
+a	19	written	Checksum[]
+n	19	init	Initialized
+n	22	1	ArrayLit
+n	23	1	Single
+n	24	1	ObjectLit
+n	25	1	Field
+n	26	1	Property
+a	27	key	sum
+n	27	value	Number
+a	28	1	401c000000000000
+a	28	2	Integer
+a	23	2	10	29
+a	19	at	10	7
 n	1	statements	Expression
-n	28	1	Call
-n	29	1	Name
-a	30	1	add
-a	30	2	Local	0	0
-a	30	3	11	1
-n	29	2	Single
-n	31	1	Index
-n	32	1	Name
-a	33	1	ledgers
-a	33	2	Local	0	1
-a	33	3	11	5
-n	32	2	Number
-a	34	1	0000000000000000
-a	34	2	Integer
-a	32	3	11	12
-n	29	2	Single
-n	35	1	Text
-a	36	1	harbor
-a	29	3	11	4
+n	29	1	Call
+n	30	1	Name
+a	31	1	add
+a	31	2	Local	0	0
+a	31	3	11	1
+n	30	2	Single
+n	32	1	Index
+n	33	1	Name
+a	34	1	ledgers
+a	34	2	Local	0	1
+a	34	3	11	5
+n	33	2	Number
+a	35	1	0000000000000000
+a	35	2	Integer
+a	33	3	11	12
+n	30	2	Single
+n	36	1	Text
+a	37	1	harbor
+a	30	3	11	4
 n	1	statements	Expression
-n	37	1	Call
-n	38	1	Name
-a	39	1	print_line
-a	39	2	Global	19
-a	39	3	12	1
-n	38	2	Single
-n	40	1	Template
-a	41	1	
-a	41	1	
-n	41	2	Member
-n	42	1	Index
-n	43	1	Name
-a	44	1	ledgers
-a	44	2	Local	0	1
-a	44	3	12	15
-n	43	2	Number
-a	45	1	0000000000000000
-a	45	2	Integer
-a	43	3	12	22
-a	42	2	sum
-a	42	3	12	25
-a	41	3	12	13
-a	38	3	12	11
+n	38	1	Call
+n	39	1	Name
+a	40	1	print_line
+a	40	2	Global	19
+a	40	3	12	1
+n	39	2	Single
+n	41	1	Template
+a	42	1	
+a	42	1	
+n	42	2	Member
+n	43	1	Index
+n	44	1	Name
+a	45	1	ledgers
+a	45	2	Local	0	1
+a	45	3	12	15
+n	44	2	Number
+a	46	1	0000000000000000
+a	46	2	Integer
+a	44	3	12	22
+a	43	2	sum
+a	43	3	12	25
+a	42	3	12	13
+a	39	3	12	11
 n	1	scoping	Scoped
-a	46	1	add
-a	46	1	ledgers
+a	47	1	add
+a	47	1	ledgers
 a	1	capture	Captures

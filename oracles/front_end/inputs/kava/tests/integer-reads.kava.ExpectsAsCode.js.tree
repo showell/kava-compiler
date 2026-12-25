@@ -5,6 +5,8 @@ n	2	1	FunctionDefinition
 a	3	name	kept
 a	3	parameters	x
 n	3	binding	Plain
+a	3	parameter_type	0	i64
+a	3	result	i64
 a	3	names	x
 n	3	statements	Return
 n	5	1	Name
@@ -20,6 +22,8 @@ n	7	1	FunctionDefinition
 a	8	name	kept32
 a	8	parameters	x
 n	8	binding	Plain
+a	8	parameter_type	0	i32
+a	8	result	i32
 a	8	names	x
 n	8	statements	Return
 n	10	1	Name
@@ -38,6 +42,7 @@ n	14	1	ToName
 a	15	1	top
 a	15	2	Local	0	2
 a	15	3	13	7
+a	13	written	i64
 n	13	init	Initialized
 n	16	1	Number
 a	17	1	433fffffffffffff
@@ -240,6 +245,7 @@ n	91	1	ToName
 a	92	1	wide
 a	92	2	Local	0	3
 a	92	3	20	7
+a	90	written	i64[]
 n	90	init	Initialized
 n	93	1	ArrayLit
 n	94	1	Single
@@ -404,6 +410,7 @@ n	150	1	ToName
 a	151	1	narrow
 a	151	2	Local	0	4
 a	151	3	22	7
+a	149	written	i32[]
 n	149	init	Initialized
 n	152	1	ArrayLit
 n	153	1	Single
@@ -526,6 +533,7 @@ n	195	1	ToName
 a	196	1	total
 a	196	2	Local	0	5
 a	196	3	26	5
+a	194	written	i64
 n	194	init	Initialized
 n	197	1	Number
 a	198	1	0000000000000000
@@ -583,6 +591,7 @@ n	217	1	ToName
 a	218	1	small
 a	218	2	Local	0	6
 a	218	3	30	5
+a	216	written	i32
 n	216	init	Initialized
 n	219	1	Number
 a	220	1	0000000000000000
@@ -663,6 +672,7 @@ n	1	statements	FunctionDeclaration
 n	247	1	FunctionDefinition
 a	248	name	counted
 n	248	binding	Plain
+a	248	result	i64
 a	248	names	count
 a	248	names	bump
 n	248	statements	Declare
@@ -673,6 +683,7 @@ n	252	1	ToName
 a	253	1	count
 a	253	2	Local	0	0
 a	253	3	38	7
+a	251	written	i64
 n	251	init	Initialized
 n	254	1	Call
 n	255	1	Name
@@ -705,6 +716,7 @@ n	265	1	Function
 n	266	1	FunctionDefinition
 a	267	name	bump
 n	267	binding	Plain
+a	267	result	void
 n	267	statements	Expression
 n	269	1	Assign
 n	270	1	ToName
@@ -781,6 +793,7 @@ n	293	1	ToName
 a	294	1	sizes
 a	294	2	Local	0	8
 a	294	3	48	7
+a	292	written	Map<string, i64>
 n	292	init	Initialized
 n	295	1	New
 n	296	1	Name
@@ -910,6 +923,7 @@ n	346	1	ToName
 a	347	1	copied
 a	347	2	Local	0	9
 a	347	3	54	7
+a	345	written	i64[]
 n	345	init	Initialized
 n	348	1	ArrayLit
 n	349	1	Single

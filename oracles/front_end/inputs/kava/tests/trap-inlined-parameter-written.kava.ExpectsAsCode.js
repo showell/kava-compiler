@@ -3,22 +3,22 @@
 // `inlined_integers`), whose trap still holds: 2^30 + 1 doubled passes
 // 2^31 - 1. The near miss first: the same writes to an i64 parameter,
 // whose range holds them.
-function twice(x     )      {
+function twice(x: i32): i32 {
   x = x + x;
   return x;
 }
-function twice64(x     )      {
+function twice64(x: i64): i64 {
   x = x + x;
   return x;
 }
-function wide(n     )      {
-  let last      = 0;
-  for (let i      = 0; i < n; ++i) last = twice64(1073741822 + i);
+function wide(n: i64): i64 {
+  let last: i64 = 0;
+  for (let i: i64 = 0; i < n; ++i) last = twice64(1073741822 + i);
   return last;
 }
-function go(n     )      {
-  let last      = 0;
-  for (let i      = 0; i < n; ++i) {
+function go(n: i32): i32 {
+  let last: i32 = 0;
+  for (let i: i32 = 0; i < n; ++i) {
     last = twice(1073741822 + i);
     print_line(`${last}`);
   }

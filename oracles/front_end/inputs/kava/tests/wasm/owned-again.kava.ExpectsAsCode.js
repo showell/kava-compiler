@@ -7,29 +7,29 @@
 // wrong would let the next blocks land on a value still read, and a sum
 // would differ from node's.
 
-                                            
+type Pair = { left: number, right: number };
 
 // The sum of an array's items, each weighted by its place.
-function weighed(a          )         {
-  let t         = 0;
-  for (let i      = 0; i < a.length; ++i) t = t + a[i] * to_number(i + 1);
+function weighed(a: number[]): number {
+  let t: number = 0;
+  for (let i: i64 = 0; i < a.length; ++i) t = t + a[i] * to_number(i + 1);
   return t;
 }
 
-function sumPair(p      )         {
+function sumPair(p: Pair): number {
   return p.left + p.right * 3;
 }
 
 // `prev = cur; cur = [...]`: the earlier value lives on in `prev`, so it is
 // kept; the scratch beside it is freed each pass.
-function chained(n        )         {
-  const sums           = [];
-  let prev           = [0, 0];
-  let cur           = [0, 0];
-  for (let i         = 0; i < n; ++i) {
+function chained(n: number): number {
+  const sums: number[] = [];
+  let prev: number[] = [0, 0];
+  let cur: number[] = [0, 0];
+  for (let i: number = 0; i < n; ++i) {
     prev = cur;
     cur = [i, i * 2];
-    const scratch           = [i, i, i];
+    const scratch: number[] = [i, i, i];
     sums.push(weighed(prev) + weighed(cur) + weighed(scratch));
   }
   return weighed(sums) + weighed(prev);
@@ -37,25 +37,25 @@ function chained(n        )         {
 
 // Pushed into an array made before the loop: it escapes and is kept; the
 // scratch object is freed.
-function gathered(n        )         {
-  const all             = [];
-  const sums           = [];
-  for (let i         = 0; i < n; ++i) {
-    const row           = [i, i + 1];
+function gathered(n: number): number {
+  const all: number[][] = [];
+  const sums: number[] = [];
+  for (let i: number = 0; i < n; ++i) {
+    const row: number[] = [i, i + 1];
     all.push(row);
-    const p       = { left: i, right: i + 2 };
+    const p: Pair = { left: i, right: i + 2 };
     sums.push(sumPair(p));
   }
-  let t         = weighed(sums);
+  let t: number = weighed(sums);
   for (const r of all) t = t + weighed(r);
   return t;
 }
 
 // Read after a `break`: the last value made is read past the loop.
-function broken(n        )         {
-  const sums           = [];
-  let last           = [0];
-  for (let i         = 0; i < 1000; ++i) {
+function broken(n: number): number {
+  const sums: number[] = [];
+  let last: number[] = [0];
+  for (let i: number = 0; i < 1000; ++i) {
     last = [i, i * 3, i * 5];
     sums.push(weighed(last));
     if (i >= n) break;
@@ -64,11 +64,11 @@ function broken(n        )         {
 }
 
 // `continue` past the read on some passes, the value read on later ones.
-function skipping(n        )         {
-  const sums           = [];
-  let held           = [7];
-  for (let i         = 0; i < n; ++i) {
-    const a           = [i, i + 4];
+function skipping(n: number): number {
+  const sums: number[] = [];
+  let held: number[] = [7];
+  for (let i: number = 0; i < n; ++i) {
+    const a: number[] = [i, i + 4];
     if (i % 3 === 0) {
       held = a;
       continue;
@@ -79,11 +79,11 @@ function skipping(n        )         {
 }
 
 // Nested loops: the inner site's last value is read by the outer loop.
-function nested(n        )         {
-  const sums           = [];
-  for (let i         = 0; i < n; ++i) {
-    let inner           = [0];
-    for (let j         = 0; j < 5; ++j) {
+function nested(n: number): number {
+  const sums: number[] = [];
+  for (let i: number = 0; i < n; ++i) {
+    let inner: number[] = [0];
+    for (let j: number = 0; j < 5; ++j) {
       inner = [i, j, i + j];
       sums.push(j);
     }
@@ -93,14 +93,14 @@ function nested(n        )         {
 }
 
 // Blocks of the sizes the frees hand back, made between the calls.
-function churn(n        )         {
-  const a           = [n, n, n];
-  const p       = { left: n, right: n };
+function churn(n: number): number {
+  const a: number[] = [n, n, n];
+  const p: Pair = { left: n, right: n };
   return a[2] + sumPair(p);
 }
 
-let total         = 0;
-for (let i         = 0; i < 40; ++i) {
+let total: number = 0;
+for (let i: number = 0; i < 40; ++i) {
   total = total + chained(i) + gathered(i) + broken(i % 9) + skipping(i) + nested(i % 6) + churn(i);
 }
 print_line(`${chained(50)} ${gathered(50)} ${broken(20)} ${skipping(50)} ${nested(7)}`);

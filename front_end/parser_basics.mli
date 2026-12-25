@@ -83,6 +83,9 @@ val matching_close : state -> int
 
 val is_pattern_assignment : state -> bool
 
+val is_infix_word : string -> bool
+val is_alias_start : state -> bool
+val alias_name : state -> string
 val after_binding : state -> state
 
 val is_arrow_start : state -> bool

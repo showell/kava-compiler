@@ -6,17 +6,17 @@
 //
 // Typed, the sum past i32's range is a number, and `z`, whose product is
 // -0, a number too.
-function blend(s     , d     , keep     )      {
+function blend(s: i32, d: i32, keep: i32): i32 {
   return s + d * keep;
 }
-function less(s     , d     , keep     )      {
+function less(s: i32, d: i32, keep: i32): i32 {
   return s - d * keep;
 }
-function wide(s     , d     , k     )      {
+function wide(s: i64, d: i64, k: i64): i64 {
   return s + d * k;
 }
-const ds        = [0, 1, -1, 255, -255, 46340, -46340];
-let sum         = 0;
+const ds: i32[] = [0, 1, -1, 255, -255, 46340, -46340];
+let sum: number = 0;
 for (const d of ds) {
   for (const k of ds) sum = sum + blend(127, d, k) + less(3, k, d);
 }
@@ -24,6 +24,6 @@ print_line(`${sum} ${blend(0, -5, 0)} ${blend(0, 0, -5)} ${less(0, -5, 0)} ${les
 print_line(`${blend(1, 46340, 46340)} ${blend(-1, 46340, -46340)} ${less(-1, 46340, 46340)}`);
 print_line(`${wide(118490766, 94906265, 94906265)} ${wide(0, -94906265, 94906265)} ${wide(-5, 0, -3)}`);
 print_line(`${-5 * 0} ${0 * -5} ${5 * 0}`);
-let z         = 0;
-for (let i      = -3; i < 0; ++i) z = to_number(i) * 0;
+let z: number = 0;
+for (let i: i32 = -3; i < 0; ++i) z = to_number(i) * 0;
 print_line(`${z} ${z + 0}`);

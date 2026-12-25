@@ -5,6 +5,8 @@ n	2	1	FunctionDefinition
 a	3	name	tail
 a	3	parameters	xs
 n	3	binding	Plain
+a	3	parameter_type	0	i64[]
+a	3	result	i64
 a	3	names	xs
 a	3	names	first
 a	3	names	rest
@@ -54,6 +56,7 @@ n	25	1	ToName
 a	26	1	t
 a	26	2	Local	0	3
 a	26	3	9	7
+a	24	written	i64
 n	24	init	Initialized
 n	27	1	Number
 a	28	1	0000000000000000
@@ -110,6 +113,8 @@ n	43	1	FunctionDefinition
 a	44	name	widths
 a	44	parameters	grid
 n	44	binding	Plain
+a	44	parameter_type	0	i64[][]
+a	44	result	i64
 a	44	names	grid
 a	44	names	t
 n	44	statements	Declare
@@ -120,6 +125,7 @@ n	48	1	ToName
 a	49	1	t
 a	49	2	Local	0	1
 a	49	3	15	7
+a	47	written	i64
 n	47	init	Initialized
 n	50	1	Number
 a	51	1	0000000000000000

@@ -8,6 +8,7 @@ n	4	1	ToName
 a	5	1	a
 a	5	2	Local	0	0
 a	5	3	3	7
+a	3	written	number[]
 n	3	init	Initialized
 n	6	1	ArrayLit
 a	7	2	3	21
@@ -63,6 +64,7 @@ n	27	1	ToName
 a	28	1	i
 a	28	2	Local	0	0
 a	28	3	5	10
+a	26	written	i32
 n	26	init	Initialized
 n	29	1	Number
 a	30	1	0000000000000000
@@ -198,6 +200,7 @@ n	73	1	ToName
 a	74	1	t
 a	74	2	Local	0	1
 a	74	3	7	5
+a	72	written	number
 n	72	init	Initialized
 n	75	1	Number
 a	76	1	0000000000000000
@@ -261,6 +264,7 @@ n	96	1	ToName
 a	97	1	b
 a	97	2	Local	0	2
 a	97	3	10	7
+a	95	written	i32[]
 n	95	init	Initialized
 n	98	1	ArrayLit
 n	99	1	Single

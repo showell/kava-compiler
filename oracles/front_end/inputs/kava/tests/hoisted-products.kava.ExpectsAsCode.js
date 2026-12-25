@@ -4,47 +4,47 @@
 // `kept`'s `a * b + j` is made before the loop, its range tested on the
 // read's cold way; with no pass, or a pass that never reaches the `*`, a
 // product past 2^53 traps nowhere, as in checked mode.
-function kept(cells           , x     , y     , n     )      {
-  const a      = x % 1073741824;
-  const b      = y % 1073741824;
-  let count      = 0;
-  for (let j      = 0; j < n; ++j) {
-    const pair        = [j, j + 1];
+function kept(cells: boolean[], x: i64, y: i64, n: i64): i64 {
+  const a: i64 = x % 1073741824;
+  const b: i64 = y % 1073741824;
+  let count: i64 = 0;
+  for (let j: i64 = 0; j < n; ++j) {
+    const pair: i64[] = [j, j + 1];
     if (cells[a * b + j] && pair[1] > pair[0]) ++count;
   }
   return count;
 }
-function skipped(cells           , x     , y     , n     )      {
-  const a      = x % 1073741824;
-  const b      = y % 1073741824;
-  let count      = 0;
-  for (let j      = 0; j < n; ++j) {
+function skipped(cells: boolean[], x: i64, y: i64, n: i64): i64 {
+  const a: i64 = x % 1073741824;
+  const b: i64 = y % 1073741824;
+  let count: i64 = 0;
+  for (let j: i64 = 0; j < n; ++j) {
     if (j < 0 && cells[a * b + j]) ++count;
   }
   return count;
 }
 // The product alone, not an index: its test stays at the `*`.
-function alone(x     , y     , n     )      {
-  const a      = x % 1073741824;
-  const b      = y % 1073741824;
-  let total      = 0;
-  for (let j      = 0; j < n; ++j) {
+function alone(x: i64, y: i64, n: i64): i64 {
+  const a: i64 = x % 1073741824;
+  const b: i64 = y % 1073741824;
+  let total: i64 = 0;
+  for (let j: i64 = 0; j < n; ++j) {
     total = total + a * b;
   }
   return total;
 }
 // A factor the loop writes: the product is made at each pass.
-function written(cells           , x     , y     , n     )      {
-  let a      = x % 1073741824;
-  const b      = y % 1073741824;
-  let count      = 0;
-  for (let j      = 0; j < n; ++j) {
+function written(cells: boolean[], x: i64, y: i64, n: i64): i64 {
+  let a: i64 = x % 1073741824;
+  const b: i64 = y % 1073741824;
+  let count: i64 = 0;
+  for (let j: i64 = 0; j < n; ++j) {
     if (cells[a * b + j]) ++count;
     a = a % 2;
   }
   return count;
 }
-const cells            = [true, false, true, true, false, true, true];
+const cells: boolean[] = [true, false, true, true, false, true, true];
 print_line(`${kept(cells, 2, 2, 3)}`);
 print_line(`${kept(cells, 1000000000, 10000000, 0)}`);
 print_line(`${skipped(cells, 1000000000, 10000000, 5)}`);

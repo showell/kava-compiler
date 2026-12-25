@@ -146,7 +146,7 @@ and expression (scopes : scopes) (tree : Ast.js_expression) : Ast.js_expression 
     | Conditional (test, yes, no) -> up (Conditional (each test, each yes, each no))
     | Written (Nested w) -> up (Written (Nested (write scopes w)))
     | Function definition -> up (Function (function_definition scopes definition))
-    | New (callee, arguments, site) -> up (New (each callee, Long_lists.map (element scopes) arguments, site))
+    | New (callee, arguments, made, site) -> up (New (each callee, Long_lists.map (element scopes) arguments, made, site))
     | Instance (classes, methods) -> up (Instance (classes, each methods))
     | Instance_of (value, class_expression, name, site) -> up (Instance_of (each value, each class_expression, name, site))
   in
@@ -174,13 +174,13 @@ and function_definition : 'name. scopes -> 'name Ast.js_function_shape -> 'name 
             (fun (parameter : Ast.js_parameter) : Ast.js_parameter ->
               match parameter with
               | Named_parameter named -> Named_parameter { named with slot = slot inner named.name; default = Option.map (expression inner) named.default }
-              | Destructured_parameter { pattern = given; default } ->
-                Destructured_parameter { pattern = pattern inner given; default = Option.map (expression inner) default })
+              | Destructured_parameter { pattern = given; written; default } ->
+                Destructured_parameter { pattern = pattern inner given; written; default = Option.map (expression inner) default })
             definition.parameters.each;
         rest =
           Option.map
             (fun (rest : Ast.js_rest) : Ast.js_rest ->
-              match rest with Named_rest named -> Named_rest { named with slot = slot inner named.name } | Destructured_rest given -> Destructured_rest (pattern inner given))
+              match rest with Named_rest named -> Named_rest { named with slot = slot inner named.name } | Destructured_rest { pattern = given; written } -> Destructured_rest { pattern = pattern inner given; written })
             definition.parameters.rest;
       };
     statements = Long_lists.map (statement inner) definition.statements;
@@ -217,6 +217,7 @@ let program (parsed : Parser.parsed_program) (library : Ast.library) : js_resolv
     match each with
     | Statement source -> Statement (statement inner source)
     | Expect expected -> Expect { expected with condition = expression inner expected.condition }
+    | Type_alias alias -> Type_alias alias
   in
   let tree = { parsed.tree with scope; items = Long_lists.map item parsed.tree.items } in
   { tree; classes = parsed.classes; binding_count = Binding.to_int !next_base; function_count = parsed.function_count }

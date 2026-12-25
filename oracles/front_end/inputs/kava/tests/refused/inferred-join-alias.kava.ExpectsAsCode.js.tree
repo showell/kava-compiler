@@ -29,6 +29,8 @@ n	11	1	FunctionDefinition
 a	12	name	g
 a	12	parameters	ys
 n	12	binding	Plain
+a	12	parameter_type	0	string[]
+a	12	result	string
 a	12	names	ys
 a	12	names	tmp
 a	12	names	a
@@ -97,6 +99,7 @@ n	41	1	ToName
 a	42	1	out
 a	42	2	Local	0	3
 a	42	3	10	9
+a	40	written	string[]
 n	40	init	Initialized
 n	43	1	Name
 a	44	1	a

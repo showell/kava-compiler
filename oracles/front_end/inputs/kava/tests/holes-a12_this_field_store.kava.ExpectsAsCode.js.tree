@@ -19,6 +19,8 @@ a	11	name	put
 a	11	parameters	this
 a	11	parameters	k
 n	11	binding	Plain
+a	11	parameter_type	1	i64
+a	11	result	void
 a	11	names	this
 a	11	names	k
 n	11	statements	Expression
@@ -114,6 +116,7 @@ n	1	statements	FunctionDeclaration
 n	48	1	FunctionDefinition
 a	49	name	g
 n	49	binding	Plain
+a	49	result	i64
 a	49	names	b
 n	49	statements	Declare
 a	51	1	Const
@@ -123,6 +126,7 @@ n	53	1	ToName
 a	54	1	b
 a	54	2	Local	0	0
 a	54	3	8	9
+a	52	written	Box
 n	52	init	Initialized
 n	55	1	Call
 n	56	1	Name

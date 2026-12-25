@@ -1,6 +1,6 @@
 // Each implicit conversion typed code may make, one a line: the near
 // misses of kava/tests/refused/type-coerce-*.kava (KavaCoercions.roc).
-function f(a        , b     , s        , xs          , words          , r               )       {
+function f(a: number, b: i64, s: string, xs: number[], words: string[], r: { a: number }): void {
   print_line(`${"n=" + a + " b=" + b + " ok=" + true}`);
   print_line(`slot ${a} ${s}`);
   print_line(`${a < 2} ${s < "z"}`);

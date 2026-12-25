@@ -6,6 +6,9 @@ a	3	name	add
 a	3	parameters	a
 a	3	parameters	b
 n	3	binding	Plain
+a	3	parameter_type	0	i32
+a	3	parameter_type	1	i32
+a	3	result	i32
 a	3	names	a
 a	3	names	b
 n	3	statements	Return
@@ -32,6 +35,7 @@ n	11	1	ToName
 a	12	1	most
 a	12	2	Local	0	1
 a	12	3	7	7
+a	10	written	i32
 n	10	init	Initialized
 n	13	1	Number
 a	14	1	41dfffffffc00000

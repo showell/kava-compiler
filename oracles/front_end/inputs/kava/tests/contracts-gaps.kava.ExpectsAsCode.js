@@ -1,40 +1,40 @@
 // Contracts that read what a value's form says (LANGUAGE.md, "Contracts"):
 // a difference bounded by its pair, a typed variable's range whatever it is
 // given, a top-level constant, a mask and an integer division.
-const STEP      = 16;
-const TWICE      = STEP * 2;
+const STEP: i64 = 16;
+const TWICE: i64 = STEP * 2;
 
 // `requires a <= b` bounds `b - a` from below.
-function gap(a     , b     )                                          {
+function gap(a: i32, b: i32): i32                                     {
   return b - a;
 }
 
 // An array's item has no bound, but `x0`'s type does, and the `if` narrows it.
-function first_clipped(xs       )                          {
+function first_clipped(xs: i64[]): i64                     {
   if (xs.length === 0) return 0;
-  let x0      = xs[0];
+  let x0: i64 = xs[0];
   if (x0 < 0) x0 = 0;
   return x0;
 }
 
 // A clause may name a top-level constant: each call reads it as its value.
-function positive(n     )                                   {
+function positive(n: i64): i64                              {
   return n;
 }
 
 // A top-level constant is that value at every use.
-function steps()      {
+function steps(): i64 {
   return positive(STEP) + positive(TWICE);
 }
 
-function byte(b     )                                  {
+function byte(b: i32): i32                             {
   return b;
 }
 
 // `d & 255` is a byte whatever `d` is, and `divTrunc` by a positive constant
 // divides the interval.
-function low_bytes(ds       )      {
-  let total      = 0;
+function low_bytes(ds: i32[]): i32 {
+  let total: i32 = 0;
   for (const d of ds) total += byte(d & 255) + byte(div_trunc(d & 1023, 4));
   return total;
 }

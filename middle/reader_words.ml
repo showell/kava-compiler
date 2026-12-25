@@ -1,4 +1,3 @@
-let is_infix_word word : bool = match word with "in" | "of" | "instanceof" -> true | _ -> false
 let is_keyword word : bool =
   match word with
   | "break" | "case" | "catch" | "class" | "const" | "continue" | "debugger" | "default" | "delete" | "do" | "else" | "export"

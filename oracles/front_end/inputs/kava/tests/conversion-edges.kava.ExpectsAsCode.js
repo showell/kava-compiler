@@ -3,10 +3,10 @@
 // read, text that is no number at all NaN, a radix's digits read up to 2^53.
 // Valid text js-x86 doesn't read (a fraction, `0x` in `Number`) stops
 // there, held by x86/tests/refused/number-*.kava, so it isn't here.
-function whole(s        )       {
+function whole(s: string): void {
   print_line(`${"[" + s + "]"} ${Number(s)} ${is_nan(Number(s))} ${parse_int(s, 10)}`);
 }
-function radix(s        , r     )       {
+function radix(s: string, r: i64): void {
   print_line(`${"[" + s + "] in " + r} ${parse_int(s, r)}`);
 }
 whole("0");

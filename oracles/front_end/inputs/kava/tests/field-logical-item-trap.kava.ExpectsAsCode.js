@@ -2,12 +2,12 @@
 // like a plain `=` (field-set-item-trap.kava), it holds only the value, and
 // kava once dropped the object's walk and its `$kava_item`; checked mode
 // traps the read.
-const rs                   = [{ f: false }];
-const xs        = [0];
-function pick(ys                  , k     )                 {
+const rs: { f: boolean }[] = [{ f: false }];
+const xs: i32[] = [0];
+function pick(ys: { f: boolean }[], k: i32): { f: boolean } {
   print_line(`pick ${k}`);
   return ys[0];
 }
-let i      = 3;
+let i: i32 = 3;
 pick(rs, xs[i]).f ||= true;
 print_line(`${rs[0].f}`);

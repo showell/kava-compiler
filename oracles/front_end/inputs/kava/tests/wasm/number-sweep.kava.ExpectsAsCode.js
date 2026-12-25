@@ -9,16 +9,16 @@
 //
 // Typed, the seed is an i64 (its product passes i32's range, never 2^53),
 // and the ratio a number's.
-const m      = 2147483647;
-let seed      = 20261128;
-let count      = 0;
+const m: i64 = 2147483647;
+let seed: i64 = 20261128;
+let count: i32 = 0;
 while (count < 4000) {
   seed = (seed * 16807) % m;
-  const top      = seed;
+  const top: i64 = seed;
   seed = (seed * 16807) % m;
-  let x         = to_number(top) / to_number(seed);
+  let x: number = to_number(top) / to_number(seed);
   seed = (seed * 16807) % m;
-  let steps      = (seed % 63) - 32;
+  let steps: i64 = (seed % 63) - 32;
   while (steps > 0) {
     x = x * 1e10;
     --steps;
@@ -28,7 +28,7 @@ while (count < 4000) {
     ++steps;
   }
   seed = (seed * 16807) % m;
-  const sign         = seed % 2 === 0 ? 1 : -1;
+  const sign: number = seed % 2 === 0 ? 1 : -1;
   seed = (seed * 16807) % m;
   print_line(`${sign * x} ${x * 1e-7 + to_number(seed % 1000)}`);
   count += 2;

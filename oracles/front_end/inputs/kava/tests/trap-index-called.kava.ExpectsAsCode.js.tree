@@ -6,6 +6,9 @@ a	3	name	at_end
 a	3	parameters	cells
 a	3	parameters	back
 n	3	binding	Plain
+a	3	parameter_type	0	boolean[]
+a	3	parameter_type	1	i64
+a	3	result	i64
 a	3	names	cells
 a	3	names	back
 n	3	statements	Return
@@ -33,6 +36,9 @@ a	11	name	count_from
 a	11	parameters	cells
 a	11	parameters	back
 n	11	binding	Plain
+a	11	parameter_type	0	boolean[]
+a	11	parameter_type	1	i64
+a	11	result	i64
 a	11	names	cells
 a	11	names	back
 a	11	names	count
@@ -44,6 +50,7 @@ n	15	1	ToName
 a	16	1	count
 a	16	2	Local	0	2
 a	16	3	7	7
+a	14	written	i64
 n	14	init	Initialized
 n	17	1	Number
 a	18	1	0000000000000000
@@ -60,6 +67,7 @@ n	23	1	ToName
 a	24	1	i
 a	24	2	Local	0	0
 a	24	3	8	12
+a	22	written	i64
 n	22	init	Initialized
 n	25	1	Number
 a	26	1	0000000000000000

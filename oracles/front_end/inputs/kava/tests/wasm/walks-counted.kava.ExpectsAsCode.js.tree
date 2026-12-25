@@ -5,6 +5,8 @@ n	2	1	FunctionDefinition
 a	3	name	walks
 a	3	parameters	n
 n	3	binding	Plain
+a	3	parameter_type	0	i64
+a	3	result	string
 a	3	names	n
 a	3	names	ws
 a	3	names	ns
@@ -25,6 +27,7 @@ n	7	1	ToName
 a	8	1	ws
 a	8	2	Local	0	1
 a	8	3	7	9
+a	6	written	i64[]
 n	6	init	Initialized
 n	9	1	ArrayLit
 n	10	1	Single
@@ -56,6 +59,7 @@ n	22	1	ToName
 a	23	1	ns
 a	23	2	Local	0	2
 a	23	3	8	9
+a	21	written	number[]
 n	21	init	Initialized
 n	24	1	ArrayLit
 n	25	1	Single
@@ -83,6 +87,7 @@ n	35	1	ToName
 a	36	1	bs
 a	36	2	Local	0	3
 a	36	3	9	9
+a	34	written	boolean[]
 n	34	init	Initialized
 n	37	1	ArrayLit
 n	38	1	Single
@@ -104,6 +109,7 @@ n	47	1	ToName
 a	48	1	ss
 a	48	2	Local	0	4
 a	48	3	10	9
+a	46	written	string[]
 n	46	init	Initialized
 n	49	1	ArrayLit
 n	50	1	Single
@@ -125,6 +131,7 @@ n	59	1	ToName
 a	60	1	w
 a	60	2	Local	0	5
 a	60	3	11	7
+a	58	written	i64
 n	58	init	Initialized
 n	61	1	Number
 a	62	1	0000000000000000
@@ -196,6 +203,7 @@ n	87	1	ToName
 a	88	1	f
 a	88	2	Local	0	6
 a	88	3	16	7
+a	86	written	number
 n	86	init	Initialized
 n	89	1	Number
 a	90	1	0000000000000000
@@ -243,6 +251,7 @@ n	104	1	ToName
 a	105	1	t
 a	105	2	Local	0	7
 a	105	3	18	7
+a	103	written	i64
 n	103	init	Initialized
 n	106	1	Number
 a	107	1	0000000000000000
@@ -295,6 +304,7 @@ n	124	1	ToName
 a	125	1	s
 a	125	2	Local	0	8
 a	125	3	20	7
+a	123	written	string
 n	123	init	Initialized
 n	126	1	Text
 a	127	1	
@@ -346,6 +356,7 @@ n	143	1	ToName
 a	144	1	pairs
 a	144	2	Local	0	9
 a	144	3	22	7
+a	142	written	i64
 n	142	init	Initialized
 n	145	1	Number
 a	146	1	0000000000000000
@@ -430,6 +441,7 @@ n	177	1	ToName
 a	178	1	grow
 a	178	2	Local	0	10
 a	178	3	29	9
+a	176	written	i64[]
 n	176	init	Initialized
 n	179	1	ArrayLit
 n	180	1	Single
@@ -450,6 +462,7 @@ n	187	1	ToName
 a	188	1	seen
 a	188	2	Local	0	11
 a	188	3	30	7
+a	186	written	i64
 n	186	init	Initialized
 n	189	1	Number
 a	190	1	0000000000000000
@@ -618,6 +631,7 @@ n	1	statements	FunctionDeclaration
 n	246	1	FunctionDefinition
 a	247	name	after
 n	247	binding	Plain
+a	247	result	number
 a	247	names	xs
 a	247	names	sum
 a	247	names	half
@@ -629,6 +643,7 @@ n	251	1	ToName
 a	252	1	xs
 a	252	2	Local	0	0
 a	252	3	38	9
+a	250	written	i64[]
 n	250	init	Initialized
 n	253	1	ArrayLit
 n	254	1	Single
@@ -653,6 +668,7 @@ n	263	1	ToName
 a	264	1	sum
 a	264	2	Local	0	1
 a	264	3	39	7
+a	262	written	i64
 n	262	init	Initialized
 n	265	1	Number
 a	266	1	0000000000000000
@@ -700,6 +716,7 @@ n	280	1	ToName
 a	281	1	half
 a	281	2	Local	0	2
 a	281	3	41	7
+a	279	written	number
 n	279	init	Initialized
 n	282	1	Number
 a	283	1	3fe0000000000000
@@ -716,6 +733,7 @@ n	288	1	ToName
 a	289	1	i
 a	289	2	Local	0	0
 a	289	3	42	12
+a	287	written	i64
 n	287	init	Initialized
 n	290	1	Number
 a	291	1	0000000000000000
@@ -773,6 +791,7 @@ n	1	statements	FunctionDeclaration
 n	307	1	FunctionDefinition
 a	308	name	main
 n	308	binding	Plain
+a	308	result	void
 n	308	statements	Expression
 n	310	1	Call
 n	311	1	Name

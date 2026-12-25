@@ -1,4 +1,4 @@
-const GRID          = [[1]];
+const GRID: i64[][] = [[1]];
 function u() {
   const r = GRID.find((row) => true);
 }

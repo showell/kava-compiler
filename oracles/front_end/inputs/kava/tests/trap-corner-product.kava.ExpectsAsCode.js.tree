@@ -9,6 +9,12 @@ a	3	parameters	w
 a	3	parameters	a
 a	3	parameters	b
 n	3	binding	Plain
+a	3	parameter_type	0	boolean[]
+a	3	parameter_type	1	i64
+a	3	parameter_type	2	i64
+a	3	parameter_type	3	i64
+a	3	parameter_type	4	i64
+a	3	result	i64
 a	3	names	xs
 a	3	names	n
 a	3	names	w
@@ -24,6 +30,7 @@ n	7	1	ToName
 a	8	1	s
 a	8	2	Local	0	5
 a	8	3	5	9
+a	6	written	i64
 n	6	init	Initialized
 n	9	1	Binary
 a	10	1	Add
@@ -52,6 +59,7 @@ n	17	1	ToName
 a	18	1	t
 a	18	2	Local	0	6
 a	18	3	6	9
+a	16	written	i64
 n	16	init	Initialized
 n	19	1	Binary
 a	20	1	Add
@@ -105,6 +113,7 @@ n	36	1	ToName
 a	37	1	xs
 a	37	2	Local	0	1
 a	37	3	10	7
+a	35	written	boolean[]
 n	35	init	Initialized
 n	38	1	ArrayLit
 n	39	1	Single

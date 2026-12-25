@@ -5,6 +5,8 @@ n	2	1	FunctionDefinition
 a	3	name	firsts
 a	3	parameters	grid
 n	3	binding	Plain
+a	3	parameter_type	0	i64[][]
+a	3	result	i64
 a	3	names	grid
 a	3	names	t
 n	3	statements	Declare
@@ -15,6 +17,7 @@ n	7	1	ToName
 a	8	1	t
 a	8	2	Local	0	1
 a	8	3	8	7
+a	6	written	i64
 n	6	init	Initialized
 n	9	1	Number
 a	10	1	0000000000000000
@@ -66,6 +69,8 @@ n	24	1	FunctionDefinition
 a	25	name	pairs
 a	25	parameters	grid
 n	25	binding	Plain
+a	25	parameter_type	0	i64[][]
+a	25	result	i64
 a	25	names	grid
 a	25	names	t
 n	25	statements	Declare
@@ -76,6 +81,7 @@ n	29	1	ToName
 a	30	1	t
 a	30	2	Local	0	1
 a	30	3	18	7
+a	28	written	i64
 n	28	init	Initialized
 n	31	1	Number
 a	32	1	0000000000000000
@@ -104,6 +110,7 @@ n	42	1	ToName
 a	43	1	first
 a	43	2	Local	0	0
 a	43	3	20	11
+a	41	written	i32
 n	41	init	Initialized
 n	44	1	Number
 a	45	1	0000000000000000
@@ -168,6 +175,8 @@ n	64	1	FunctionDefinition
 a	65	name	stacked
 a	65	parameters	grid
 n	65	binding	Plain
+a	65	parameter_type	0	i64[][]
+a	65	result	i64
 a	65	names	grid
 a	65	names	t
 a	65	names	g2
@@ -181,6 +190,7 @@ n	69	1	ToName
 a	70	1	t
 a	70	2	Local	0	1
 a	70	3	31	7
+a	68	written	i64
 n	68	init	Initialized
 n	71	1	Number
 a	72	1	0000000000000000
@@ -194,6 +204,7 @@ n	75	1	ToName
 a	76	1	g2
 a	76	2	Local	0	2
 a	76	3	32	9
+a	74	written	i64[][]
 n	74	init	Initialized
 n	77	1	ArrayLit
 a	78	2	32	23
@@ -268,6 +279,7 @@ n	103	1	ToName
 a	104	1	h
 a	104	2	Local	0	3
 a	104	3	35	9
+a	102	written	Map<i64, i64[]>
 n	102	init	Initialized
 n	105	1	New
 n	106	1	Name
@@ -365,6 +377,8 @@ n	141	1	FunctionDefinition
 a	142	name	count
 a	142	parameters	g
 n	142	binding	Plain
+a	142	parameter_type	0	i64[][]
+a	142	result	i64
 a	142	names	g
 a	142	names	t
 n	142	statements	Declare
@@ -375,6 +389,7 @@ n	146	1	ToName
 a	147	1	t
 a	147	2	Local	0	1
 a	147	3	47	7
+a	145	written	i64
 n	145	init	Initialized
 n	148	1	Number
 a	149	1	0000000000000000
@@ -426,6 +441,8 @@ n	163	1	FunctionDefinition
 a	164	name	counted
 a	164	parameters	grid
 n	164	binding	Plain
+a	164	parameter_type	0	i64[][]
+a	164	result	i64
 a	164	names	grid
 n	164	statements	Return
 n	166	1	Call

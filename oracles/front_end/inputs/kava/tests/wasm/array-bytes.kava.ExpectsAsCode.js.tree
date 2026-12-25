@@ -5,6 +5,8 @@ n	2	1	FunctionDefinition
 a	3	name	grown
 a	3	parameters	n
 n	3	binding	Plain
+a	3	parameter_type	0	i64
+a	3	result	boolean[]
 a	3	names	n
 a	3	names	flags
 n	3	statements	Declare
@@ -15,6 +17,7 @@ n	7	1	ToName
 a	8	1	flags
 a	8	2	Local	0	1
 a	8	3	10	9
+a	6	written	boolean[]
 n	6	init	Initialized
 n	9	1	ArrayLit
 a	10	2	10	28
@@ -30,6 +33,7 @@ n	15	1	ToName
 a	16	1	i
 a	16	2	Local	0	0
 a	16	3	11	12
+a	14	written	i64
 n	14	init	Initialized
 n	17	1	Number
 a	18	1	0000000000000000
@@ -97,6 +101,8 @@ n	38	1	FunctionDefinition
 a	39	name	text
 a	39	parameters	flags
 n	39	binding	Plain
+a	39	parameter_type	0	boolean[]
+a	39	result	string
 a	39	names	flags
 a	39	names	s
 n	39	statements	Declare
@@ -107,6 +113,7 @@ n	43	1	ToName
 a	44	1	s
 a	44	2	Local	0	1
 a	44	3	15	7
+a	42	written	string
 n	42	init	Initialized
 n	45	1	Text
 a	46	1	
@@ -167,6 +174,7 @@ n	65	1	ToName
 a	66	1	a
 a	66	2	Local	0	2
 a	66	3	19	7
+a	64	written	boolean[]
 n	64	init	Initialized
 n	67	1	Call
 n	68	1	Name
@@ -311,6 +319,7 @@ n	121	1	ToName
 a	122	1	ones
 a	122	2	Local	0	3
 a	122	3	26	5
+a	120	written	i64
 n	120	init	Initialized
 n	123	1	Number
 a	124	1	0000000000000000
@@ -327,6 +336,7 @@ n	129	1	ToName
 a	130	1	i
 a	130	2	Local	0	0
 a	130	3	27	10
+a	128	written	i64
 n	128	init	Initialized
 n	131	1	Number
 a	132	1	0000000000000000
@@ -388,6 +398,7 @@ n	154	1	ToName
 a	155	1	twos
 a	155	2	Local	0	4
 a	155	3	30	5
+a	153	written	i64
 n	153	init	Initialized
 n	156	1	Number
 a	157	1	0000000000000000
@@ -404,6 +415,7 @@ n	162	1	ToName
 a	163	1	i
 a	163	2	Local	0	0
 a	163	3	31	10
+a	161	written	i64
 n	161	init	Initialized
 n	164	1	Number
 a	165	1	0000000000000000
@@ -514,6 +526,7 @@ n	203	1	ToName
 a	204	1	rows
 a	204	2	Local	0	5
 a	204	3	35	7
+a	202	written	boolean[][]
 n	202	init	Initialized
 n	205	1	ArrayLit
 n	206	1	Single
@@ -580,6 +593,7 @@ n	235	1	ToName
 a	236	1	joined
 a	236	2	Local	0	6
 a	236	3	37	5
+a	234	written	string
 n	234	init	Initialized
 n	237	1	Text
 a	238	1	
@@ -663,6 +677,7 @@ n	265	1	ToName
 a	266	1	holder
 a	266	2	Local	0	7
 a	266	3	40	7
+a	264	written	{ name: string, flags: boolean[] }
 n	264	init	Initialized
 n	267	1	ObjectLit
 n	268	1	Field
@@ -773,6 +788,7 @@ n	312	1	ToName
 a	313	1	more
 a	313	2	Local	0	8
 a	313	3	48	7
+a	311	written	boolean[]
 n	311	init	Initialized
 n	314	1	ArrayLit
 n	315	1	Single
@@ -791,6 +807,7 @@ n	322	1	ToName
 a	323	1	i
 a	323	2	Local	0	0
 a	323	3	49	10
+a	321	written	i64
 n	321	init	Initialized
 n	324	1	Number
 a	325	1	4008000000000000
@@ -860,6 +877,7 @@ n	349	1	ToName
 a	350	1	i
 a	350	2	Local	0	0
 a	350	3	50	10
+a	348	written	i64
 n	348	init	Initialized
 n	351	1	Number
 a	352	1	4014000000000000
@@ -906,6 +924,7 @@ n	368	1	ToName
 a	369	1	halves
 a	369	2	Local	0	9
 a	369	3	51	7
+a	367	written	number[]
 n	367	init	Initialized
 n	370	1	ArrayLit
 n	371	1	Single
@@ -925,6 +944,7 @@ n	378	1	ToName
 a	379	1	i
 a	379	2	Local	0	0
 a	379	3	52	10
+a	377	written	i64
 n	377	init	Initialized
 n	380	1	Number
 a	381	1	0000000000000000
@@ -990,6 +1010,7 @@ n	403	1	ToName
 a	404	1	words
 a	404	2	Local	0	10
 a	404	3	53	7
+a	402	written	string[]
 n	402	init	Initialized
 n	405	1	ArrayLit
 a	406	2	53	25
@@ -1005,6 +1026,7 @@ n	411	1	ToName
 a	412	1	i
 a	412	2	Local	0	0
 a	412	3	54	10
+a	410	written	i64
 n	410	init	Initialized
 n	413	1	Number
 a	414	1	0000000000000000
@@ -1058,6 +1080,7 @@ n	432	1	ToName
 a	433	1	cut
 a	433	2	Local	0	11
 a	433	3	55	7
+a	431	written	boolean[]
 n	431	init	Initialized
 n	434	1	ArrayLit
 a	435	2	55	24
@@ -1073,6 +1096,7 @@ n	440	1	ToName
 a	441	1	i
 a	441	2	Local	0	0
 a	441	3	56	10
+a	439	written	i64
 n	439	init	Initialized
 n	442	1	Number
 a	443	1	0000000000000000
@@ -1137,6 +1161,7 @@ n	468	1	ToName
 a	469	1	sum
 a	469	2	Local	0	12
 a	469	3	60	5
+a	467	written	number
 n	467	init	Initialized
 n	470	1	Number
 a	471	1	0000000000000000
@@ -1184,6 +1209,7 @@ n	485	1	ToName
 a	486	1	said
 a	486	2	Local	0	13
 a	486	3	62	5
+a	484	written	string
 n	484	init	Initialized
 n	487	1	Text
 a	488	1	
@@ -1289,6 +1315,8 @@ n	517	1	FunctionDefinition
 a	518	name	turns
 a	518	parameters	n
 n	518	binding	Plain
+a	518	parameter_type	0	i64
+a	518	result	string
 a	518	names	n
 a	518	names	left
 a	518	names	right
@@ -1300,6 +1328,7 @@ n	522	1	ToName
 a	523	1	left
 a	523	2	Local	0	1
 a	523	3	69	9
+a	521	written	boolean[]
 n	521	init	Initialized
 n	524	1	ArrayLit
 a	525	2	69	27
@@ -1312,6 +1341,7 @@ n	528	1	ToName
 a	529	1	right
 a	529	2	Local	0	2
 a	529	3	70	9
+a	527	written	boolean[]
 n	527	init	Initialized
 n	530	1	ArrayLit
 a	531	2	70	28
@@ -1327,6 +1357,7 @@ n	536	1	ToName
 a	537	1	i
 a	537	2	Local	0	0
 a	537	3	71	12
+a	535	written	i64
 n	535	init	Initialized
 n	538	1	Number
 a	539	1	0000000000000000
@@ -1522,6 +1553,7 @@ n	614	1	ToName
 a	615	1	same
 a	615	2	Local	0	15
 a	615	3	81	7
+a	613	written	boolean[]
 n	613	init	Initialized
 n	616	1	Name
 a	617	1	a

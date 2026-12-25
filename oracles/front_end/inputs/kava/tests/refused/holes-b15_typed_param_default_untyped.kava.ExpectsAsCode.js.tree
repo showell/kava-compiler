@@ -52,6 +52,9 @@ n	24	1	Number
 a	25	1	4008000000000000
 a	25	2	Integer
 n	15	rest	NoRest
+a	14	parameter_type	0	i64[]
+a	14	parameter_type	1	i64
+a	14	result	i64
 a	14	names	xs
 a	14	names	k
 n	14	statements	Expression

@@ -1,13 +1,13 @@
 // LIE? a contracted function's binding is written; its ensures still trusted.
-function digit16(d     )                                {
+function digit16(d: i32): i32                           {
   return d;
 }
 
-function small()                                          {
+function small(): i32                                     {
   return 3;
 }
 
-function big()      {
+function big(): i32 {
   return 99;
 }
 

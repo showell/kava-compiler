@@ -6,6 +6,9 @@ a	3	name	fib_remainder
 a	3	parameters	n
 a	3	parameters	m
 n	3	binding	Plain
+a	3	parameter_type	0	i32
+a	3	parameter_type	1	number
+a	3	result	number
 a	3	names	n
 a	3	names	m
 a	3	names	a
@@ -18,6 +21,7 @@ n	7	1	ToName
 a	8	1	a
 a	8	2	Local	0	2
 a	8	3	4	7
+a	6	written	number
 n	6	init	Initialized
 n	9	1	Number
 a	10	1	0000000000000000
@@ -31,6 +35,7 @@ n	13	1	ToName
 a	14	1	b
 a	14	2	Local	0	3
 a	14	3	5	7
+a	12	written	number
 n	12	init	Initialized
 n	15	1	Number
 a	16	1	3ff0000000000000
@@ -47,6 +52,7 @@ n	21	1	ToName
 a	22	1	i
 a	22	2	Local	0	0
 a	22	3	6	12
+a	20	written	i32
 n	20	init	Initialized
 n	23	1	Number
 a	24	1	0000000000000000
@@ -82,6 +88,7 @@ n	36	1	ToName
 a	37	1	sum
 a	37	2	Local	0	0
 a	37	3	7	11
+a	35	written	number
 n	35	init	Initialized
 n	38	1	Binary
 a	39	1	Remainder

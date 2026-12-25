@@ -49,6 +49,8 @@ n	21	1	FunctionDefinition
 a	22	name	main
 a	22	parameters	xs
 n	22	binding	Plain
+a	22	parameter_type	0	string[]
+a	22	result	i64
 a	22	names	xs
 a	22	names	t
 n	22	statements	Declare
@@ -59,6 +61,7 @@ n	26	1	ToName
 a	27	1	t
 a	27	2	Local	0	1
 a	27	3	12	7
+a	25	written	i64
 n	25	init	Initialized
 n	28	1	Number
 a	29	1	0000000000000000

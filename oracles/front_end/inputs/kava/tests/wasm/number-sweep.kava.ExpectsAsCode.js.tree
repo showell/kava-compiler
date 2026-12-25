@@ -8,6 +8,7 @@ n	4	1	ToName
 a	5	1	m
 a	5	2	Local	0	0
 a	5	3	12	7
+a	3	written	i64
 n	3	init	Initialized
 n	6	1	Number
 a	7	1	41dfffffffc00000
@@ -21,6 +22,7 @@ n	10	1	ToName
 a	11	1	seed
 a	11	2	Local	0	1
 a	11	3	13	5
+a	9	written	i64
 n	9	init	Initialized
 n	12	1	Number
 a	13	1	4173529080000000
@@ -34,6 +36,7 @@ n	16	1	ToName
 a	17	1	count
 a	17	2	Local	0	2
 a	17	3	14	5
+a	15	written	i32
 n	15	init	Initialized
 n	18	1	Number
 a	19	1	0000000000000000
@@ -86,6 +89,7 @@ n	37	1	ToName
 a	38	1	top
 a	38	2	Local	0	0
 a	38	3	17	9
+a	36	written	i64
 n	36	init	Initialized
 n	39	1	Name
 a	40	1	seed
@@ -125,6 +129,7 @@ n	51	1	ToName
 a	52	1	x
 a	52	2	Local	0	1
 a	52	3	19	7
+a	50	written	number
 n	50	init	Initialized
 n	53	1	Binary
 a	54	1	Divide
@@ -185,6 +190,7 @@ n	73	1	ToName
 a	74	1	steps
 a	74	2	Local	0	2
 a	74	3	21	7
+a	72	written	i64
 n	72	init	Initialized
 n	75	1	Binary
 a	76	1	Subtract
@@ -322,6 +328,7 @@ n	125	1	ToName
 a	126	1	sign
 a	126	2	Local	0	3
 a	126	3	31	9
+a	124	written	number
 n	124	init	Initialized
 n	127	1	Conditional
 n	128	1	Binary

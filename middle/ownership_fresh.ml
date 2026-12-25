@@ -135,7 +135,7 @@ let rec shared_refusal ?given_back ?lending (code : Ast.expression) (shape : Kav
       match receiver_shape receiver flow with
       | Some (Instance _) when Ownership_classes.is_owned_method (classes flow.walk) key && not (List.mem key builtin_methods) -> None
       | _ -> unseen ())
-    | Call { callee = Name (called, _, _); _ } | New (Name (called, _, _), _, _) when Ownership_classes.is_class (classes flow.walk) called ->
+    | Call { callee = Name (called, _, _); _ } | New (Name (called, _, _), _, _, _) when Ownership_classes.is_class (classes flow.walk) called ->
       if Ownership_classes.makes_new (classes flow.walk) called then None
       else
         placed
@@ -159,7 +159,7 @@ let rec shared_refusal ?given_back ?lending (code : Ast.expression) (shape : Kav
              (Printf.sprintf
                 "`%s` calls a function this program doesn't declare, so kava can't see its result is new, and %s could share it: declare the function in this program with its result `): own T`, or build a new value here"
                 (text ()) into)))
-    | New (Name (("Map" | "Set") as made, Global _, _), arguments, _) -> (
+    | New (Name (("Map" | "Set") as made, Global _, _), arguments, _, _) -> (
       match arguments with
       | [] -> None
       | [ Single (Array_lit (entries, _)) ] ->

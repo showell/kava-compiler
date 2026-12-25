@@ -2,30 +2,30 @@
 // over a grid's rows, a `while` with a literal, a loop that runs no pass
 // whose product would pass 2^53, and a product whose operand the loop
 // changes.
-function grid(rows     , width     )      {
-  let sum      = 0;
-  for (let r      = 0; r < rows; ++r) {
-    for (let c      = 0; c < width; ++c) sum = sum + r * width + c;
+function grid(rows: i64, width: i64): i64 {
+  let sum: i64 = 0;
+  for (let r: i64 = 0; r < rows; ++r) {
+    for (let c: i64 = 0; c < width; ++c) sum = sum + r * width + c;
   }
   return sum;
 }
-function sevens(k     , n     )      {
-  let sum      = 0;
-  let j      = 0;
+function sevens(k: i64, n: i64): i64 {
+  let sum: i64 = 0;
+  let j: i64 = 0;
   while (j < n) {
     sum = sum + k * 7 + j;
     ++j;
   }
   return sum;
 }
-function never(a     , b     , n     )      {
-  let sum      = 0;
-  for (let i      = 0; i < n; ++i) sum = sum + a * b + i;
+function never(a: i64, b: i64, n: i64): i64 {
+  let sum: i64 = 0;
+  for (let i: i64 = 0; i < n; ++i) sum = sum + a * b + i;
   return sum;
 }
-function changing(a     , n     )      {
-  let sum      = 0;
-  for (let i      = 0; i < n; ++i) {
+function changing(a: i64, n: i64): i64 {
+  let sum: i64 = 0;
+  for (let i: i64 = 0; i < n; ++i) {
     sum = sum + a * 3 + i;
     a = a + 1;
   }

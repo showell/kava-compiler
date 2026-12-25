@@ -11,18 +11,18 @@
 //
 //@ n 4
 //@ bound 2.15
-function stage_0(x     )      {
+function stage_0(x: i32): i32 {
   return x % 7;
 }
 
 //@ repeat
-function stage_K(x     )      {
+function stage_K(x: i32): i32 {
   return stage_J(x) + stage_0(x);
 }
 
 //@ end
-function driver(x     )      {
-  let total      = 0;
+function driver(x: i32): i32 {
+  let total: i32 = 0;
 //@ repeat
   total = total % 1000 + stage_K(x);
 //@ end

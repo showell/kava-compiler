@@ -5,6 +5,8 @@ n	2	1	FunctionDefinition
 a	3	name	copied
 a	3	parameters	xs
 n	3	binding	Plain
+a	3	parameter_type	0	i64[]
+a	3	result	i64
 a	3	names	xs
 a	3	names	zs
 a	3	names	s
@@ -16,6 +18,7 @@ n	7	1	ToName
 a	8	1	zs
 a	8	2	Local	0	1
 a	8	3	11	9
+a	6	written	i64[]
 n	6	init	Initialized
 n	9	1	ArrayLit
 n	10	1	Spread
@@ -34,6 +37,7 @@ n	15	1	ToName
 a	16	1	s
 a	16	2	Local	0	2
 a	16	3	12	7
+a	14	written	i64
 n	14	init	Initialized
 n	17	1	Number
 a	18	1	0000000000000000
@@ -81,6 +85,9 @@ a	31	name	chosen
 a	31	parameters	xs
 a	31	parameters	ys
 n	31	binding	Plain
+a	31	parameter_type	0	i64[]
+a	31	parameter_type	1	i64[]
+a	31	result	i64
 a	31	names	xs
 a	31	names	ys
 a	31	names	zs
@@ -129,6 +136,7 @@ n	48	1	ToName
 a	49	1	s
 a	49	2	Local	0	3
 a	49	3	23	7
+a	47	written	i64
 n	47	init	Initialized
 n	50	1	Number
 a	51	1	0000000000000000
@@ -175,6 +183,8 @@ n	63	1	FunctionDefinition
 a	64	name	halved
 a	64	parameters	xs
 n	64	binding	Plain
+a	64	parameter_type	0	i64[]
+a	64	result	i64
 a	64	names	xs
 a	64	names	half
 a	64	names	s
@@ -214,6 +224,7 @@ n	80	1	ToName
 a	81	1	s
 a	81	2	Local	0	2
 a	81	3	34	7
+a	79	written	i64
 n	79	init	Initialized
 n	82	1	Number
 a	83	1	0000000000000000
@@ -230,6 +241,7 @@ n	88	1	ToName
 a	89	1	i
 a	89	2	Local	0	0
 a	89	3	35	12
+a	87	written	i64
 n	87	init	Initialized
 n	90	1	Number
 a	91	1	0000000000000000
@@ -288,6 +300,8 @@ n	107	1	FunctionDefinition
 a	108	name	counted
 a	108	parameters	xs
 n	108	binding	Plain
+a	108	parameter_type	0	i64[]
+a	108	result	i64
 a	108	names	xs
 a	108	names	n
 a	108	names	s
@@ -299,6 +313,7 @@ n	112	1	ToName
 a	113	1	n
 a	113	2	Local	0	1
 a	113	3	44	7
+a	111	written	i64
 n	111	init	Initialized
 n	114	1	Number
 a	115	1	0000000000000000
@@ -315,6 +330,7 @@ n	120	1	ToName
 a	121	1	i
 a	121	2	Local	0	0
 a	121	3	45	12
+a	119	written	i64
 n	119	init	Initialized
 n	122	1	Number
 a	123	1	0000000000000000
@@ -360,6 +376,7 @@ n	137	1	ToName
 a	138	1	s
 a	138	2	Local	0	2
 a	138	3	46	7
+a	136	written	i64
 n	136	init	Initialized
 n	139	1	Number
 a	140	1	0000000000000000
@@ -376,6 +393,7 @@ n	145	1	ToName
 a	146	1	j
 a	146	2	Local	0	0
 a	146	3	47	12
+a	144	written	i64
 n	144	init	Initialized
 n	147	1	Number
 a	148	1	0000000000000000
@@ -435,6 +453,9 @@ a	165	name	span
 a	165	parameters	from
 a	165	parameters	to
 n	165	binding	Plain
+a	165	parameter_type	0	i32
+a	165	parameter_type	1	i32
+a	165	result	i32
 a	165	names	from
 a	165	names	to
 a	165	names	t
@@ -446,6 +467,7 @@ n	169	1	ToName
 a	170	1	t
 a	170	2	Local	0	2
 a	170	3	56	7
+a	168	written	i32
 n	168	init	Initialized
 n	171	1	Number
 a	172	1	0000000000000000
@@ -462,6 +484,7 @@ n	177	1	ToName
 a	178	1	i
 a	178	2	Local	0	0
 a	178	3	57	12
+a	176	written	i32
 n	176	init	Initialized
 n	179	1	Name
 a	180	1	from
@@ -513,6 +536,10 @@ a	194	parameters	xs
 a	194	parameters	from
 a	194	parameters	to
 n	194	binding	Plain
+a	194	parameter_type	0	i32[]
+a	194	parameter_type	1	i32
+a	194	parameter_type	2	i32
+a	194	result	i32
 a	194	names	xs
 a	194	names	from
 a	194	names	to
@@ -525,6 +552,7 @@ n	198	1	ToName
 a	199	1	ys
 a	199	2	Local	0	3
 a	199	3	66	9
+a	197	written	i32[]
 n	197	init	Initialized
 n	200	1	Call
 n	201	1	Member
@@ -570,6 +598,8 @@ n	214	1	FunctionDefinition
 a	215	name	boxed
 a	215	parameters	xs
 n	215	binding	Plain
+a	215	parameter_type	0	i64[]
+a	215	result	i64
 a	215	names	xs
 a	215	names	box
 a	215	names	s
@@ -581,6 +611,7 @@ n	219	1	ToName
 a	220	1	box
 a	220	2	Local	0	1
 a	220	3	75	9
+a	218	written	i64[]
 n	218	init	Initialized
 n	221	1	ArrayLit
 n	222	1	Single
@@ -601,6 +632,7 @@ n	228	1	ToName
 a	229	1	s
 a	229	2	Local	0	2
 a	229	3	76	7
+a	227	written	i64
 n	227	init	Initialized
 n	230	1	Number
 a	231	1	0000000000000000
@@ -647,6 +679,8 @@ n	243	1	FunctionDefinition
 a	244	name	listed
 a	244	parameters	xs
 n	244	binding	Plain
+a	244	parameter_type	0	i64[]
+a	244	result	i64
 a	244	names	xs
 a	244	names	s
 n	244	statements	Declare
@@ -657,6 +691,7 @@ n	248	1	ToName
 a	249	1	s
 a	249	2	Local	0	1
 a	249	3	86	7
+a	247	written	i64
 n	247	init	Initialized
 n	250	1	Number
 a	251	1	0000000000000000
@@ -694,6 +729,7 @@ n	266	1	ToName
 a	267	1	i
 a	267	2	Local	0	0
 a	267	3	88	14
+a	265	written	i64
 n	265	init	Initialized
 n	268	1	Number
 a	269	1	0000000000000000
@@ -756,6 +792,8 @@ n	286	1	FunctionDefinition
 a	287	name	searched
 a	287	parameters	xs
 n	287	binding	Plain
+a	287	parameter_type	0	i64[]
+a	287	result	i64
 a	287	names	xs
 a	287	names	lo
 a	287	names	hi
@@ -767,6 +805,7 @@ n	291	1	ToName
 a	292	1	lo
 a	292	2	Local	0	1
 a	292	3	98	7
+a	290	written	i64
 n	290	init	Initialized
 n	293	1	Number
 a	294	1	0000000000000000
@@ -780,6 +819,7 @@ n	297	1	ToName
 a	298	1	hi
 a	298	2	Local	0	2
 a	298	3	99	7
+a	296	written	i64
 n	296	init	Initialized
 n	299	1	Member
 n	300	1	Name

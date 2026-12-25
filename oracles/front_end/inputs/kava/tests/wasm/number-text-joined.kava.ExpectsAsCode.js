@@ -5,36 +5,36 @@
 // made inside a callee called in the middle of a template must each come
 // out whole, in node's order.
 
-function label(n        )         {
+function label(n: number): string {
   return `#${n}`;
 }
 
-function inner(k        )         {
+function inner(k: number): string {
   return "<" + k + ">";
 }
 
-let a         = 12;
-let b         = -0.5;
-let c         = 1e21;
+let a: number = 12;
+let b: number = -0.5;
+let c: number = 1e21;
 print_line(`${a}${b}`);
 print_line(`${a}-${b}-${c}`);
 print_line("x" + a + b);
 print_line("y" + (a + b) + c);
-const held         = "h" + a;
+const held: string = "h" + a;
 print_line(held + b);
 print_line(b + held);
 print_line((held + 7) + 8.25);
 print_line(`${a}:${label(b)}:${c}`);
 print_line(`${inner(a)}${inner(b)}-${a + 1}`);
 print_line(label(a) + label(b) + label(c));
-let s         = "s";
+let s: string = "s";
 s += a;
 s += b;
 s += `${c}|${a}`;
 print_line(s);
-let t         = 0;
-for (let i         = 0; i < 300; ++i) {
-  const k         = `${i}.${i * 0.5}/` + i;
+let t: number = 0;
+for (let i: number = 0; i < 300; ++i) {
+  const k: string = `${i}.${i * 0.5}/` + i;
   t = t + to_number(k.length);
 }
 print_line(`${t}`);

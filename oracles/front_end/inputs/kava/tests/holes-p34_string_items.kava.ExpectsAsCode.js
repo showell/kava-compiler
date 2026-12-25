@@ -1,7 +1,7 @@
 // A store past the end of a string[] traps in checked mode; strip mode,
 // plain JavaScript, makes the hole and prints the length it left.
-function g()      {
-  const xs           = [];
+function g(): i64 {
+  const xs: string[] = [];
   xs[2] = "a";
   return xs.length;
 }

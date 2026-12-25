@@ -5,6 +5,8 @@ n	2	1	FunctionDefinition
 a	3	name	f
 a	3	parameters	c
 n	3	binding	Plain
+a	3	parameter_type	0	boolean
+a	3	result	i64
 a	3	names	c
 n	3	statements	Labelled
 a	5	1	0
@@ -35,6 +37,7 @@ n	20	1	ToName
 a	21	1	i
 a	21	2	Local	0	0
 a	21	3	10	14
+a	19	written	i64
 n	19	init	Initialized
 n	22	1	Number
 a	23	1	0000000000000000
@@ -93,6 +96,8 @@ n	43	1	FunctionDefinition
 a	44	name	g
 a	44	parameters	c
 n	44	binding	Plain
+a	44	parameter_type	0	boolean
+a	44	result	i64
 a	44	names	c
 n	44	statements	Labelled
 a	46	1	0

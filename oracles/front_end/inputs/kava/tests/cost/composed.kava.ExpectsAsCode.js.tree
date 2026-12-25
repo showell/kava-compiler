@@ -6,6 +6,9 @@ a	3	name	seenBefore
 a	3	parameters	xs
 a	3	parameters	i
 n	3	binding	Plain
+a	3	parameter_type	0	i64[]
+a	3	parameter_type	1	i64
+a	3	result	boolean
 a	3	names	xs
 a	3	names	i
 n	3	statements	Return
@@ -45,6 +48,8 @@ n	15	1	FunctionDefinition
 a	16	name	uniqueCount
 a	16	parameters	xs
 n	16	binding	Plain
+a	16	parameter_type	0	i64[]
+a	16	result	i64
 a	16	names	xs
 a	16	names	count
 n	16	statements	Declare
@@ -55,6 +60,7 @@ n	20	1	ToName
 a	21	1	count
 a	21	2	Local	0	1
 a	21	3	15	7
+a	19	written	i64
 n	19	init	Initialized
 n	22	1	Number
 a	23	1	0000000000000000
@@ -71,6 +77,7 @@ n	28	1	ToName
 a	29	1	i
 a	29	2	Local	0	0
 a	29	3	16	12
+a	27	written	i64
 n	27	init	Initialized
 n	30	1	Number
 a	31	1	0000000000000000
@@ -147,6 +154,8 @@ n	57	1	FunctionDefinition
 a	58	name	sum
 a	58	parameters	xs
 n	58	binding	Plain
+a	58	parameter_type	0	i64[]
+a	58	result	i64
 a	58	names	xs
 a	58	names	s
 n	58	statements	Declare
@@ -157,6 +166,7 @@ n	62	1	ToName
 a	63	1	s
 a	63	2	Local	0	1
 a	63	3	29	7
+a	61	written	i64
 n	61	init	Initialized
 n	64	1	Number
 a	65	1	0000000000000000
@@ -203,6 +213,8 @@ n	77	1	FunctionDefinition
 a	78	name	total
 a	78	parameters	rows
 n	78	binding	Plain
+a	78	parameter_type	0	i64[][]
+a	78	result	i64
 a	78	names	rows
 a	78	names	t
 n	78	statements	Declare
@@ -213,6 +225,7 @@ n	82	1	ToName
 a	83	1	t
 a	83	2	Local	0	1
 a	83	3	39	7
+a	81	written	i64
 n	81	init	Initialized
 n	84	1	Number
 a	85	1	0000000000000000
@@ -266,6 +279,8 @@ n	100	1	FunctionDefinition
 a	101	name	joined
 a	101	parameters	words
 n	101	binding	Plain
+a	101	parameter_type	0	string[]
+a	101	result	string
 a	101	names	words
 a	101	names	s
 n	101	statements	Declare

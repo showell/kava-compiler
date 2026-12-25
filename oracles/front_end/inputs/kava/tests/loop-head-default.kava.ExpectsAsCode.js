@@ -8,14 +8,14 @@
 // (refused/loop-head-default-nested.kava), rows of records
 // (refused/loop-head-default-records.kava), and a declaration's item
 // (refused/loop-head-default-declared.kava).
-function firsts(grid         )      {
-  let t      = 0;
+function firsts(grid: i64[][]): i64 {
+  let t: i64 = 0;
   for (const [a = 0, b = 10] of grid) t += a + b;
   return t;
 }
 
-function labels(rows            )         {
-  let out         = "";
+function labels(rows: string[][]): string {
+  let out: string = "";
   for (const [word = "-", ...more] of rows) out = out + word + more.length;
   return out;
 }

@@ -3,8 +3,8 @@
 // adversary's P4-M1): the near misses append at the length, a parenthesis
 // round the array alone and round the whole target, then a store past the
 // length stops the program.
-function g()      {
-  const xs        = [1];
+function g(): i64 {
+  const xs: i64[] = [1];
   (xs)[1] = 4;
   ((xs[2])) = 5;
   print_line(`${xs.length}`);

@@ -1,4 +1,4 @@
-const xs        = [];
+const xs: i64[] = [];
 xs[3] = 1;
-const v      = xs[0];
+const v: i64 = xs[0];
 print_line(`${v}`);

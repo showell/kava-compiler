@@ -7,6 +7,10 @@ a	3	parameters	xs
 a	3	parameters	flag
 a	3	parameters	n
 n	3	binding	Plain
+a	3	parameter_type	0	boolean[]
+a	3	parameter_type	1	boolean
+a	3	parameter_type	2	i64
+a	3	result	i64
 a	3	names	xs
 a	3	names	flag
 a	3	names	n
@@ -19,6 +23,7 @@ n	7	1	ToName
 a	8	1	count
 a	8	2	Local	0	3
 a	8	3	9	7
+a	6	written	i64
 n	6	init	Initialized
 n	9	1	Number
 a	10	1	0000000000000000
@@ -35,6 +40,7 @@ n	15	1	ToName
 a	16	1	k
 a	16	2	Local	0	0
 a	16	3	10	12
+a	14	written	i64
 n	14	init	Initialized
 n	17	1	Number
 a	18	1	0000000000000000
@@ -122,6 +128,9 @@ a	47	name	between
 a	47	parameters	lo
 a	47	parameters	hi
 n	47	binding	Plain
+a	47	parameter_type	0	i64
+a	47	parameter_type	1	i64
+a	47	result	i64
 a	47	names	lo
 a	47	names	hi
 a	47	names	left
@@ -133,6 +142,7 @@ n	51	1	ToName
 a	52	1	left
 a	52	2	Local	0	2
 a	52	3	16	7
+a	50	written	i64
 n	50	init	Initialized
 n	53	1	Number
 a	54	1	4059000000000000
@@ -149,6 +159,7 @@ n	59	1	ToName
 a	60	1	k
 a	60	2	Local	0	0
 a	60	3	17	12
+a	58	written	i64
 n	58	init	Initialized
 n	61	1	Number
 a	62	1	0000000000000000
@@ -238,6 +249,8 @@ n	91	1	FunctionDefinition
 a	92	name	trees
 a	92	parameters	xs
 n	92	binding	Plain
+a	92	parameter_type	0	boolean[]
+a	92	result	i32
 a	92	names	xs
 a	92	names	n
 n	92	statements	Declare
@@ -248,6 +261,7 @@ n	96	1	ToName
 a	97	1	n
 a	97	2	Local	0	1
 a	97	3	23	7
+a	95	written	i32
 n	95	init	Initialized
 n	98	1	Number
 a	99	1	0000000000000000
@@ -264,6 +278,7 @@ n	104	1	ToName
 a	105	1	k
 a	105	2	Local	0	0
 a	105	3	24	12
+a	103	written	i64
 n	103	init	Initialized
 n	106	1	Number
 a	107	1	0000000000000000
@@ -327,6 +342,8 @@ n	126	1	FunctionDefinition
 a	127	name	odd
 a	127	parameters	k
 n	127	binding	Plain
+a	127	parameter_type	0	i64
+a	127	result	boolean
 a	127	names	k
 n	127	statements	Return
 n	129	1	Binary
@@ -354,6 +371,8 @@ n	135	1	FunctionDefinition
 a	136	name	kept
 a	136	parameters	xs
 n	136	binding	Plain
+a	136	parameter_type	0	boolean[]
+a	136	result	i64
 a	136	names	xs
 a	136	names	called
 a	136	names	next
@@ -366,6 +385,7 @@ n	140	1	ToName
 a	141	1	called
 a	141	2	Local	0	1
 a	141	3	31	7
+a	139	written	i64
 n	139	init	Initialized
 n	142	1	Number
 a	143	1	0000000000000000
@@ -379,6 +399,7 @@ n	146	1	ToName
 a	147	1	next
 a	147	2	Local	0	2
 a	147	3	32	7
+a	145	written	i64
 n	145	init	Initialized
 n	148	1	Number
 a	149	1	0000000000000000
@@ -392,6 +413,7 @@ n	152	1	ToName
 a	153	1	twice
 a	153	2	Local	0	3
 a	153	3	33	7
+a	151	written	i64
 n	151	init	Initialized
 n	154	1	Number
 a	155	1	0000000000000000
@@ -408,6 +430,7 @@ n	160	1	ToName
 a	161	1	k
 a	161	2	Local	0	0
 a	161	3	34	12
+a	159	written	i64
 n	159	init	Initialized
 n	162	1	Number
 a	163	1	0000000000000000
@@ -588,6 +611,7 @@ n	226	1	ToName
 a	227	1	xs
 a	227	2	Local	0	5
 a	227	3	41	7
+a	225	written	boolean[]
 n	225	init	Initialized
 n	228	1	ArrayLit
 n	229	1	Single
@@ -803,6 +827,11 @@ a	317	parameters	flag
 a	317	parameters	from
 a	317	parameters	n
 n	317	binding	Plain
+a	317	parameter_type	0	boolean[]
+a	317	parameter_type	1	boolean
+a	317	parameter_type	2	i64
+a	317	parameter_type	3	i64
+a	317	result	i64
 a	317	names	xs
 a	317	names	flag
 a	317	names	from
@@ -816,6 +845,7 @@ n	321	1	ToName
 a	322	1	count
 a	322	2	Local	0	4
 a	322	3	49	7
+a	320	written	i64
 n	320	init	Initialized
 n	323	1	Number
 a	324	1	0000000000000000
@@ -832,6 +862,7 @@ n	329	1	ToName
 a	330	1	k
 a	330	2	Local	0	0
 a	330	3	50	12
+a	328	written	i64
 n	328	init	Initialized
 n	331	1	Name
 a	332	1	from
@@ -912,6 +943,10 @@ a	358	parameters	ys
 a	358	parameters	flag
 a	358	parameters	n
 n	358	binding	Plain
+a	358	parameter_type	0	number[]
+a	358	parameter_type	1	boolean
+a	358	parameter_type	2	i64
+a	358	result	i64
 a	358	names	ys
 a	358	names	flag
 a	358	names	n
@@ -924,6 +959,7 @@ n	362	1	ToName
 a	363	1	count
 a	363	2	Local	0	3
 a	363	3	56	7
+a	361	written	i64
 n	361	init	Initialized
 n	364	1	Number
 a	365	1	0000000000000000
@@ -940,6 +976,7 @@ n	370	1	ToName
 a	371	1	k
 a	371	2	Local	0	0
 a	371	3	57	12
+a	369	written	i64
 n	369	init	Initialized
 n	372	1	Number
 a	373	1	0000000000000000
@@ -1019,6 +1056,7 @@ n	400	1	ToName
 a	401	1	noNumbers
 a	401	2	Local	0	8
 a	401	3	62	7
+a	399	written	number[]
 n	399	init	Initialized
 n	402	1	ArrayLit
 a	403	2	62	29
@@ -1061,6 +1099,7 @@ n	419	1	ToName
 a	420	1	last
 a	420	2	Local	0	9
 a	420	3	64	7
+a	418	written	boolean[]
 n	418	init	Initialized
 n	421	1	ArrayLit
 a	422	2	64	25

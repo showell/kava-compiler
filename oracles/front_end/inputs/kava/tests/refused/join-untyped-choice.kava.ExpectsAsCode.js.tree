@@ -8,6 +8,7 @@ n	4	1	ToName
 a	5	1	rs
 a	5	2	Local	0	0
 a	5	3	3	7
+a	3	written	{ a: i64 }[]
 n	3	init	Initialized
 n	6	1	ArrayLit
 n	7	1	Single
@@ -28,6 +29,7 @@ n	15	1	ToName
 a	16	1	n
 a	16	2	Local	0	1
 a	16	3	4	7
+a	14	written	i64
 n	14	init	Initialized
 n	17	1	Member
 n	18	1	Name

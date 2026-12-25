@@ -1,4 +1,4 @@
-function post(amount     )       {
+function post(amount: i32): void {
   print_line(`${amount}`);
 }
 function pay(n) {

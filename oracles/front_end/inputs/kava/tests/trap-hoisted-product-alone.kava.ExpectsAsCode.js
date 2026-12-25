@@ -1,10 +1,10 @@
 // A product its loop makes before its head, not an index, keeps its range
 // test at the `*`: it traps there, at the first pass, with its message.
-function alone(x     , y     , n     )      {
-  const a      = x % 1073741824;
-  const b      = y % 1073741824;
-  let total      = 0;
-  for (let j      = 0; j < n; ++j) {
+function alone(x: i64, y: i64, n: i64): i64 {
+  const a: i64 = x % 1073741824;
+  const b: i64 = y % 1073741824;
+  let total: i64 = 0;
+  for (let j: i64 = 0; j < n; ++j) {
     total = total + a * b;
   }
   return total;

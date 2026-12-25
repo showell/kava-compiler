@@ -4,15 +4,15 @@
 // comparator, refused/sort-records-named.kava; a `sort` of a value that is
 // no typed array, refused/sort-not-typed-array.kava; a comparator that
 // writes an item, accepted, sort-records-writes.kava.
-                                    
+type Person = { id: i64, age: i32 };
 
-function byAgeThenId(a        , b        )      {
+function byAgeThenId(a: Person, b: Person): i64 {
   if (a.age !== b.age) return b.age - a.age;
   return a.id - b.id;
 }
 
-const people           = [{ id: 2, age: 30 }, { id: 1, age: 30 }, { id: 3, age: 40 }];
+const people: Person[] = [{ id: 2, age: 30 }, { id: 1, age: 30 }, { id: 3, age: 40 }];
 people.sort((a, b) => byAgeThenId(a, b));
-const ids        = [];
+const ids: i64[] = [];
 for (const p of people) ids.push(p.id);
 print_line(ids.join(","));

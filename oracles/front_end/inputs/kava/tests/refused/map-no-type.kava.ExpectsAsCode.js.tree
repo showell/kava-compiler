@@ -4,6 +4,7 @@ n	1	statements	FunctionDeclaration
 n	2	1	FunctionDefinition
 a	3	name	made
 n	3	binding	Plain
+a	3	result	Map<string, i32>
 a	3	names	m
 n	3	statements	Declare
 a	5	1	Const

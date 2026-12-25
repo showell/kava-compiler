@@ -6,6 +6,9 @@ a	3	name	rem
 a	3	parameters	a
 a	3	parameters	b
 n	3	binding	Plain
+a	3	parameter_type	0	i64
+a	3	parameter_type	1	i64
+a	3	result	i64
 a	3	names	a
 a	3	names	b
 n	3	statements	Return
@@ -30,6 +33,9 @@ a	10	name	quotient
 a	10	parameters	a
 a	10	parameters	b
 n	10	binding	Plain
+a	10	parameter_type	0	i64
+a	10	parameter_type	1	i64
+a	10	result	i64
 a	10	names	a
 a	10	names	b
 n	10	statements	Return
@@ -59,6 +65,9 @@ a	20	name	floor
 a	20	parameters	a
 a	20	parameters	b
 n	20	binding	Plain
+a	20	parameter_type	0	i64
+a	20	parameter_type	1	i64
+a	20	result	i64
 a	20	names	a
 a	20	names	b
 n	20	statements	Return
@@ -88,6 +97,9 @@ a	30	name	rem32
 a	30	parameters	a
 a	30	parameters	b
 n	30	binding	Plain
+a	30	parameter_type	0	i32
+a	30	parameter_type	1	i32
+a	30	result	i32
 a	30	names	a
 a	30	names	b
 n	30	statements	Return
@@ -112,6 +124,9 @@ a	37	name	quotient32
 a	37	parameters	a
 a	37	parameters	b
 n	37	binding	Plain
+a	37	parameter_type	0	i32
+a	37	parameter_type	1	i32
+a	37	result	i32
 a	37	names	a
 a	37	names	b
 n	37	statements	Return
@@ -141,6 +156,9 @@ a	47	name	floor32
 a	47	parameters	a
 a	47	parameters	b
 n	47	binding	Plain
+a	47	parameter_type	0	i32
+a	47	parameter_type	1	i32
+a	47	result	i32
 a	47	names	a
 a	47	names	b
 n	47	statements	Return
@@ -170,6 +188,9 @@ a	57	name	row
 a	57	parameters	a
 a	57	parameters	b
 n	57	binding	Plain
+a	57	parameter_type	0	i64
+a	57	parameter_type	1	i64
+a	57	result	void
 a	57	names	a
 a	57	names	b
 n	57	statements	Expression
@@ -258,6 +279,9 @@ a	85	name	row32
 a	85	parameters	a
 a	85	parameters	b
 n	85	binding	Plain
+a	85	parameter_type	0	i32
+a	85	parameter_type	1	i32
+a	85	result	void
 a	85	names	a
 a	85	names	b
 n	85	statements	Expression
@@ -348,6 +372,7 @@ n	114	1	ToName
 a	115	1	pairs
 a	115	2	Local	0	8
 a	115	3	34	7
+a	113	written	i64[]
 n	113	init	Initialized
 n	116	1	ArrayLit
 n	117	1	Single
@@ -511,6 +536,7 @@ n	189	1	ToName
 a	190	1	k
 a	190	2	Local	0	9
 a	190	3	35	5
+a	188	written	i64
 n	188	init	Initialized
 n	191	1	Number
 a	192	1	0000000000000000
@@ -766,6 +792,7 @@ n	282	1	ToName
 a	283	1	top
 a	283	2	Local	0	10
 a	283	3	44	7
+a	281	written	i64
 n	281	init	Initialized
 n	284	1	Number
 a	285	1	433fffffffffffff
@@ -1023,6 +1050,7 @@ n	388	1	ToName
 a	389	1	least
 a	389	2	Local	0	11
 a	389	3	60	7
+a	387	written	i32
 n	387	init	Initialized
 n	390	1	Unary
 a	391	1	Negate
@@ -1039,6 +1067,7 @@ n	395	1	ToName
 a	396	1	most
 a	396	2	Local	0	12
 a	396	3	61	7
+a	394	written	i32
 n	394	init	Initialized
 n	397	1	Number
 a	398	1	41dfffffffc00000
@@ -1280,6 +1309,7 @@ n	492	1	ToName
 a	493	1	walked
 a	493	2	Local	0	13
 a	493	3	73	5
+a	491	written	i64
 n	491	init	Initialized
 n	494	1	Number
 a	495	1	0000000000000000
@@ -1296,6 +1326,7 @@ n	500	1	ToName
 a	501	1	i
 a	501	2	Local	0	0
 a	501	3	74	10
+a	499	written	i64
 n	499	init	Initialized
 n	502	1	Unary
 a	503	1	Negate
@@ -1434,6 +1465,7 @@ n	552	1	ToName
 a	553	1	left
 a	553	2	Local	0	14
 a	553	3	80	5
+a	551	written	i64
 n	551	init	Initialized
 n	554	1	Unary
 a	555	1	Negate
@@ -1461,6 +1493,7 @@ n	563	1	ToName
 a	564	1	right
 a	564	2	Local	0	15
 a	564	3	82	5
+a	562	written	i64
 n	562	init	Initialized
 n	565	1	Number
 a	566	1	4031000000000000

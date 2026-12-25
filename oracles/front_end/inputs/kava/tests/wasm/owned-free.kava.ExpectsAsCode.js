@@ -6,91 +6,91 @@
 // blocks of the freed sizes, so a free that was wrong would put them over a
 // kept value, and a sum would differ from node's.
 
-                                              
-                                            
-                                                                                                                                       
+type Box = { items: number[], count: number };
+type Pair = { left: number, right: number };
+type Wide = { k0: number, k1: number, k2: number, k3: number, k4: number, k5: number, k6: number, k7: number, k8: number, k9: number };
 
-const kept             = [];
+const kept: number[][] = [];
 
 // The sum of an array's items, each weighted by its place.
-function weighed(a          )         {
-  let t         = 0;
-  for (let i      = 0; i < a.length; ++i) t = t + a[i] * to_number(i + 1);
+function weighed(a: number[]): number {
+  let t: number = 0;
+  for (let i: i64 = 0; i < a.length; ++i) t = t + a[i] * to_number(i + 1);
   return t;
 }
 
 // Blocks of the sizes the frees hand back: small and grown arrays, plain and
 // grown objects.
-function churn(n        )         {
-  const a           = [n, n, n];
-  const b           = [];
-  for (let i         = 0; i < 40; ++i) b.push(n + i);
-  const p       = { left: n, right: n };
-  const w       = { k0: n, k1: n, k2: n, k3: n, k4: n, k5: n, k6: n, k7: n, k8: n, k9: n };
+function churn(n: number): number {
+  const a: number[] = [n, n, n];
+  const b: number[] = [];
+  for (let i: number = 0; i < 40; ++i) b.push(n + i);
+  const p: Pair = { left: n, right: n };
+  const w: Wide = { k0: n, k1: n, k2: n, k3: n, k4: n, k5: n, k6: n, k7: n, k8: n, k9: n };
   return a[0] + weighed(b) + sumPair(p) + w.k9;
 }
 
-function sumPair(p      )         {
+function sumPair(p: Pair): number {
   return p.left + p.right * 3;
 }
 
 // Escapes by return; the scratch array beside it is freed.
-function made(n        )           {
-  const scratch           = [n, n + 1, n + 2];
-  const out           = [weighed(scratch), n];
+function made(n: number): number[] {
+  const scratch: number[] = [n, n + 1, n + 2];
+  const out: number[] = [weighed(scratch), n];
   return out;
 }
 
 // Returned on one branch only: it escapes on both, and the scratch is freed.
-function maybe(n        , flag         )           {
-  const a           = [n, n * 2];
-  const scratch           = [n * 5, n * 6];
+function maybe(n: number, flag: boolean): number[] {
+  const a: number[] = [n, n * 2];
+  const scratch: number[] = [n * 5, n * 6];
   if (flag) return a;
   return [weighed(scratch)];
 }
 
 // Stored into a parameter's field: escapes; the scratch object is freed.
-function fill(box     , n        )         {
-  const xs           = [n, n + 1, n + 2];
+function fill(box: Box, n: number): number {
+  const xs: number[] = [n, n + 1, n + 2];
   box.items = xs;
-  const p       = { left: n, right: n + 1 };
+  const p: Pair = { left: n, right: n + 1 };
   box.count = box.count + 1;
   return sumPair(p);
 }
 
 // Stored into an older array's item and pushed into an older array: both
 // escape; the scratch is freed.
-function shelve(shelf            , n        )         {
-  const one           = [n];
-  const two           = [n, n];
+function shelve(shelf: number[][], n: number): number {
+  const one: number[] = [n];
+  const two: number[] = [n, n];
   shelf[0] = one;
   shelf.push(two);
-  const scratch           = [n, n, n, n];
+  const scratch: number[] = [n, n, n, n];
   return weighed(scratch);
 }
 
 // A callee that keeps its argument (into a top-level array), and one that
 // only reads it: the first literal escapes, the second is freed.
-function keep(a          )         {
+function keep(a: number[]): number {
   kept.push(a);
   return to_number(a.length);
 }
-function look(a          )         {
+function look(a: number[]): number {
   return a[0] + a[1];
 }
-function handed(n        )         {
-  const a           = [n, n + 7];
-  const b           = [n * 2, n + 9];
+function handed(n: number): number {
+  const a: number[] = [n, n + 7];
+  const b: number[] = [n * 2, n + 9];
   return keep(a) + look(b);
 }
 
 // A `return` and a `break` inside a loop, the literal made before it: freed
 // at each `return`; the one made in the loop is left.
-function early(n        )         {
-  const a           = [n, n * 2];
-  let t         = 0;
-  for (let i         = 0; i < 100; ++i) {
-    const b           = [i];
+function early(n: number): number {
+  const a: number[] = [n, n * 2];
+  let t: number = 0;
+  for (let i: number = 0; i < 100; ++i) {
+    const b: number[] = [i];
     t = t + b[0];
     if (i === n) return a[1] + t;
     if (i > 50) break;
@@ -99,52 +99,52 @@ function early(n        )         {
 }
 
 // Grown items and grown entries: each freed with its record.
-function grown(n        )         {
-  const a           = [];
-  for (let i         = 0; i < 100; ++i) a.push(i + n);
-  const w       = { k0: n, k1: n + 1, k2: n + 2, k3: n + 3, k4: n + 4, k5: n + 5, k6: n + 6, k7: n + 7, k8: n + 8, k9: n + 9 };
+function grown(n: number): number {
+  const a: number[] = [];
+  for (let i: number = 0; i < 100; ++i) a.push(i + n);
+  const w: Wide = { k0: n, k1: n + 1, k2: n + 2, k3: n + 3, k4: n + 4, k5: n + 5, k6: n + 6, k7: n + 7, k8: n + 8, k9: n + 9 };
   return weighed(a) + w.k0 + w.k9 + to_number(a.length);
 }
 
 // Merged at a join with a parameter, then only read: a read hands it to
 // nothing (Escapes.roc's `merged`), so it is freed at the return. The same
 // join returned, or pushed into an older array, escapes for that reason.
-function chosen(n        , c         , p      )         {
-  const o       = c ? { left: n, right: n + 1 } : p;
+function chosen(n: number, c: boolean, p: Pair): number {
+  const o: Pair = c ? { left: n, right: n + 1 } : p;
   return sumPair(o) + o.left;
 }
-function chosenOut(n        , c         , p      )       {
-  const o       = c ? { left: n, right: n + 2 } : p;
+function chosenOut(n: number, c: boolean, p: Pair): Pair {
+  const o: Pair = c ? { left: n, right: n + 2 } : p;
   return o;
 }
-function chosenStored(n        , c         , p      , shelf        )         {
-  const o       = c ? { left: n, right: n + 3 } : p;
+function chosenStored(n: number, c: boolean, p: Pair, shelf: Pair[]): number {
+  const o: Pair = c ? { left: n, right: n + 3 } : p;
   shelf.push(o);
   return o.left;
 }
 
 // A recursion: each call's literal freed at its own return, below the
 // caller's, which is still read after.
-function depth(n        )         {
-  const a           = [n, n + 1, n + 2];
+function depth(n: number): number {
+  const a: number[] = [n, n + 1, n + 2];
   if (n <= 0) return a[2];
-  const below         = depth(n - 1);
-  const b           = [below, n];
+  const below: number = depth(n - 1);
+  const b: number[] = [below, n];
   return a[0] + a[1] + a[2] + b[0] + b[1];
 }
 
-let total         = 0;
-const outs             = [];
-for (let i         = 0; i < 200; ++i) {
+let total: number = 0;
+const outs: number[][] = [];
+for (let i: number = 0; i < 200; ++i) {
   outs.push(made(i));
   total = total + churn(i);
 }
-let check         = 0;
+let check: number = 0;
 for (const o of outs) check = check + weighed(o);
 print_line(`${check} ${total}`);
 
-const flagged             = [];
-for (let i         = 0; i < 100; ++i) {
+const flagged: number[][] = [];
+for (let i: number = 0; i < 100; ++i) {
   flagged.push(maybe(i, i % 2 === 0));
   total = total + churn(i);
 }
@@ -152,9 +152,9 @@ check = 0;
 for (const o of flagged) check = check + weighed(o);
 print_line(`${check}`);
 
-const boxes        = [];
-for (let i         = 0; i < 100; ++i) {
-  const box      = { items: [], count: 0 };
+const boxes: Box[] = [];
+for (let i: number = 0; i < 100; ++i) {
+  const box: Box = { items: [], count: 0 };
   check = check + fill(box, i);
   boxes.push(box);
   total = total + churn(i);
@@ -162,9 +162,9 @@ for (let i         = 0; i < 100; ++i) {
 for (const b of boxes) check = check + weighed(b.items) + b.count;
 print_line(`${check}`);
 
-const shelf             = [[0]];
+const shelf: number[][] = [[0]];
 check = 0;
-for (let i         = 0; i < 100; ++i) {
+for (let i: number = 0; i < 100; ++i) {
   check = check + shelve(shelf, i);
   total = total + churn(i);
 }
@@ -172,7 +172,7 @@ for (const s of shelf) check = check + weighed(s);
 print_line(`${check}`);
 
 check = 0;
-for (let i         = 0; i < 100; ++i) {
+for (let i: number = 0; i < 100; ++i) {
   check = check + handed(i);
   total = total + churn(i);
 }
@@ -180,30 +180,30 @@ for (const k of kept) check = check + weighed(k);
 print_line(`${check}`);
 
 check = 0;
-for (let i         = 0; i < 120; ++i) {
+for (let i: number = 0; i < 120; ++i) {
   check = check + early(i % 70);
   total = total + churn(i);
 }
 print_line(`${check}`);
 
 check = 0;
-for (let i         = 0; i < 100; ++i) {
+for (let i: number = 0; i < 100; ++i) {
   check = check + grown(i);
   total = total + churn(i);
 }
 print_line(`${check}`);
 
 check = 0;
-for (let i         = 0; i < 30; ++i) {
+for (let i: number = 0; i < 30; ++i) {
   check = check + depth(i);
   total = total + churn(i);
 }
 print_line(`${check} ${total}`);
 
-const base       = { left: 1, right: 2 };
-const pairs         = [];
+const base: Pair = { left: 1, right: 2 };
+const pairs: Pair[] = [];
 check = 0;
-for (let i         = 0; i < 100; ++i) {
+for (let i: number = 0; i < 100; ++i) {
   check = check + chosen(i, i % 2 === 0, base);
   pairs.push(chosenOut(i, i % 3 === 0, base));
   check = check + chosenStored(i, i % 2 === 1, base, pairs);

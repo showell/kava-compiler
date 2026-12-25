@@ -5,6 +5,8 @@ n	2	1	FunctionDefinition
 a	3	name	inc
 a	3	parameters	x
 n	3	binding	Plain
+a	3	parameter_type	0	i64
+a	3	result	i64
 a	3	names	x
 n	3	statements	Return
 n	5	1	Binary
@@ -26,6 +28,8 @@ n	9	1	FunctionDefinition
 a	10	name	inc32
 a	10	parameters	x
 n	10	binding	Plain
+a	10	parameter_type	0	i32
+a	10	result	i32
 a	10	names	x
 n	10	statements	Return
 n	12	1	Binary
@@ -48,6 +52,9 @@ a	17	name	pair
 a	17	parameters	a
 a	17	parameters	b
 n	17	binding	Plain
+a	17	parameter_type	0	i64
+a	17	parameter_type	1	i64
+a	17	result	i64
 a	17	names	a
 a	17	names	b
 n	17	statements	Return
@@ -77,6 +84,8 @@ n	25	1	FunctionDefinition
 a	26	name	neg
 a	26	parameters	x
 n	26	binding	Plain
+a	26	parameter_type	0	i64
+a	26	result	i64
 a	26	names	x
 n	26	statements	Return
 n	28	1	Unary
@@ -95,6 +104,8 @@ n	31	1	FunctionDefinition
 a	32	name	neg32
 a	32	parameters	x
 n	32	binding	Plain
+a	32	parameter_type	0	i32
+a	32	result	i32
 a	32	names	x
 n	32	statements	Return
 n	34	1	Unary
@@ -139,6 +150,8 @@ n	46	1	FunctionDefinition
 a	47	name	shown
 a	47	parameters	x
 n	47	binding	Plain
+a	47	parameter_type	0	i64
+a	47	result	void
 a	47	names	x
 n	47	statements	Expression
 n	49	1	Call
@@ -164,6 +177,8 @@ n	55	1	FunctionDefinition
 a	56	name	inverse
 a	56	parameters	x
 n	56	binding	Plain
+a	56	parameter_type	0	i32
+a	56	result	number
 a	56	names	x
 n	56	statements	Return
 n	58	1	Binary
@@ -188,6 +203,8 @@ n	63	1	FunctionDefinition
 a	64	name	inverse64
 a	64	parameters	x
 n	64	binding	Plain
+a	64	parameter_type	0	i64
+a	64	result	number
 a	64	names	x
 n	64	statements	Return
 n	66	1	Binary
@@ -219,6 +236,8 @@ n	74	1	FunctionDefinition
 a	75	name	negatives
 a	75	parameters	n
 n	75	binding	Plain
+a	75	parameter_type	0	i64
+a	75	result	i64
 a	75	names	n
 a	75	names	s
 n	75	statements	Declare
@@ -229,6 +248,7 @@ n	79	1	ToName
 a	80	1	s
 a	80	2	Local	0	1
 a	80	3	36	7
+a	78	written	i64
 n	78	init	Initialized
 n	81	1	Number
 a	82	1	0000000000000000
@@ -245,6 +265,7 @@ n	87	1	ToName
 a	88	1	i
 a	88	2	Local	0	0
 a	88	3	37	12
+a	86	written	i64
 n	86	init	Initialized
 n	89	1	Number
 a	90	1	0000000000000000
@@ -303,6 +324,7 @@ n	107	1	ToName
 a	108	1	low
 a	108	2	Local	0	10
 a	108	3	40	7
+a	106	written	i64
 n	106	init	Initialized
 n	109	1	Unary
 a	110	1	Negate
@@ -319,6 +341,7 @@ n	114	1	ToName
 a	115	1	high
 a	115	2	Local	0	11
 a	115	3	41	7
+a	113	written	i64
 n	113	init	Initialized
 n	116	1	Number
 a	117	1	401c000000000000
@@ -332,6 +355,7 @@ n	120	1	ToName
 a	121	1	low32
 a	121	2	Local	0	12
 a	121	3	42	7
+a	119	written	i32
 n	119	init	Initialized
 n	122	1	Unary
 a	123	1	Negate
@@ -667,6 +691,7 @@ n	241	1	ToName
 a	242	1	z
 a	242	2	Local	0	13
 a	242	3	47	7
+a	240	written	i64
 n	240	init	Initialized
 n	243	1	Call
 n	244	1	Name
@@ -687,6 +712,7 @@ n	250	1	ToName
 a	251	1	w
 a	251	2	Local	0	14
 a	251	3	48	5
+a	249	written	i64
 n	249	init	Initialized
 n	252	1	Number
 a	253	1	0000000000000000

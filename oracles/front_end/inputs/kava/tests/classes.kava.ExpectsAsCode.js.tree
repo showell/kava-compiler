@@ -19,6 +19,8 @@ a	11	name	deposit
 a	11	parameters	this
 a	11	parameters	amount
 n	11	binding	Plain
+a	11	parameter_type	1	i64
+a	11	result	i64
 a	11	names	this
 a	11	names	amount
 n	11	statements	Expression
@@ -54,6 +56,7 @@ n	23	1	FunctionDefinition
 a	24	name	describe
 a	24	parameters	this
 n	24	binding	Plain
+a	24	result	string
 a	24	names	this
 n	24	statements	Return
 n	26	1	Binary
@@ -96,6 +99,8 @@ a	39	parameters	this
 a	39	parameters	owner
 a	39	parameters	balance
 n	39	binding	Plain
+a	39	parameter_type	1	string
+a	39	parameter_type	2	i64
 a	39	names	this
 a	39	names	owner
 a	39	names	balance
@@ -144,6 +149,8 @@ a	56	name	Account
 a	56	parameters	owner
 a	56	parameters	balance
 n	56	binding	Plain
+a	56	parameter_type	0	string
+a	56	parameter_type	1	i64
 a	56	names	owner
 a	56	names	balance
 a	56	names	this
@@ -230,6 +237,7 @@ n	91	1	FunctionDefinition
 a	92	name	interest
 a	92	parameters	this
 n	92	binding	Plain
+a	92	result	number
 a	92	names	this
 n	92	statements	Return
 n	94	1	Binary
@@ -274,6 +282,8 @@ a	108	parameters	this
 a	108	parameters	owner
 a	108	parameters	balance
 n	108	binding	Plain
+a	108	parameter_type	1	string
+a	108	parameter_type	2	i64
 a	108	names	this
 a	108	names	owner
 a	108	names	balance
@@ -316,6 +326,8 @@ a	124	name	Savings
 a	124	parameters	owner
 a	124	parameters	balance
 n	124	binding	Plain
+a	124	parameter_type	0	string
+a	124	parameter_type	1	i64
 a	124	names	owner
 a	124	names	balance
 a	124	names	this
@@ -372,6 +384,8 @@ n	144	1	FunctionDefinition
 a	145	name	total
 a	145	parameters	accounts
 n	145	binding	Plain
+a	145	parameter_type	0	Account[]
+a	145	result	i64
 a	145	names	accounts
 a	145	names	sum
 n	145	statements	Declare
@@ -382,6 +396,7 @@ n	149	1	ToName
 a	150	1	sum
 a	150	2	Local	0	1
 a	150	3	32	7
+a	148	written	i64
 n	148	init	Initialized
 n	151	1	Number
 a	152	1	0000000000000000
@@ -434,6 +449,7 @@ n	167	1	ToName
 a	168	1	ada
 a	168	2	Local	0	8
 a	168	3	37	7
+a	166	written	Account
 n	166	init	Initialized
 n	169	1	Call
 n	170	1	Name
@@ -457,6 +473,7 @@ n	178	1	ToName
 a	179	1	bob
 a	179	2	Local	0	9
 a	179	3	38	7
+a	177	written	Savings
 n	177	init	Initialized
 n	180	1	Call
 n	181	1	Name
@@ -537,6 +554,7 @@ n	209	1	ToName
 a	210	1	all
 a	210	2	Local	0	10
 a	210	3	41	7
+a	208	written	Account[]
 n	208	init	Initialized
 n	211	1	ArrayLit
 n	212	1	Single

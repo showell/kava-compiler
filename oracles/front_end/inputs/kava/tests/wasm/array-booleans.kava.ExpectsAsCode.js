@@ -1,27 +1,27 @@
 // Arrays of booleans: a sieve of flags written in place, a literal, pushed
 // to, read in tests and walked, printed one by one.
-function sieve(n     )            {
-  const prime            = [];
-  for (let i      = 0; i < n; ++i) prime.push(i > 1);
-  for (let i      = 2; i * i < n; ++i) {
+function sieve(n: i32): boolean[] {
+  const prime: boolean[] = [];
+  for (let i: i32 = 0; i < n; ++i) prime.push(i > 1);
+  for (let i: i32 = 2; i * i < n; ++i) {
     if (prime[i]) {
-      for (let j      = i * i; j < n; j = j + i) prime[j] = false;
+      for (let j: i32 = i * i; j < n; j = j + i) prime[j] = false;
     }
   }
   return prime;
 }
 
-const prime            = sieve(60);
-let count      = 0;
-let list         = "";
-for (let i      = 0; i < prime.length; ++i) {
+const prime: boolean[] = sieve(60);
+let count: i32 = 0;
+let list: string = "";
+for (let i: i64 = 0; i < prime.length; ++i) {
   if (prime[i]) {
     ++count;
     list = list + i + " ";
   }
 }
 print_line(`${count} ${list}`);
-const flags            = [true, false, true];
+const flags: boolean[] = [true, false, true];
 flags.push(!flags[1]);
 flags[0] = flags[0] === true && flags[1] === true;
 for (const f of flags) print_line(`${f}`);

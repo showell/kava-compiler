@@ -2,12 +2,12 @@
 // `s += i`, with `i` an i32, and `s += 1` each append a number's digits, as
 // JavaScript does, so `s` fits a string place. Its type is its
 // initializer's, so no appended value can unsettle it.
-function digits(n     )         {
+function digits(n: i32): string {
   let s = "";
-  for (let i      = 0; i < n; ++i) s += i;
+  for (let i: i32 = 0; i < n; ++i) s += i;
   s += 1;
   return s;
 }
 
-const shown         = digits(4);
+const shown: string = digits(4);
 print_line(shown);

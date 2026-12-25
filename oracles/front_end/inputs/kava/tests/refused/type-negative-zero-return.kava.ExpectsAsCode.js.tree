@@ -4,6 +4,7 @@ n	1	statements	FunctionDeclaration
 n	2	1	FunctionDefinition
 a	3	name	f
 n	3	binding	Plain
+a	3	result	i64
 n	3	statements	Return
 n	5	1	Unary
 a	6	1	Negate

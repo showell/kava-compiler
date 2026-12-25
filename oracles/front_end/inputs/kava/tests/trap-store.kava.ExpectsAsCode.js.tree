@@ -7,6 +7,10 @@ a	3	parameters	xs
 a	3	parameters	i
 a	3	parameters	v
 n	3	binding	Plain
+a	3	parameter_type	0	i64[]
+a	3	parameter_type	1	i64
+a	3	parameter_type	2	i64
+a	3	result	i64
 a	3	names	xs
 a	3	names	i
 a	3	names	v
@@ -47,6 +51,7 @@ n	16	1	ToName
 a	17	1	xs
 a	17	2	Local	0	1
 a	17	3	8	7
+a	15	written	i64[]
 n	15	init	Initialized
 n	18	1	ArrayLit
 n	19	1	Single

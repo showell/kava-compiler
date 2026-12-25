@@ -1,8 +1,8 @@
 function u(a) {
   a[3] = 1;
 }
-function g()      {
-  const xs        = [];
+function g(): i64 {
+  const xs: i64[] = [];
   u(xs);
   return xs.length;
 }

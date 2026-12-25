@@ -187,10 +187,10 @@ and type_alias st =
   let at = S.at st in
   let name = S.one_line st { first = Tokens.next at; past = Tokens.plus at 2 } in
   if S.code st <> Ordinary || not (Type_aliases.is_declaration_start (S.aliases st) at) then
-    S.refuse st ("type: an alias stands at the top level: move `type " ^ name ^ "` out of its block");
+    S.refuse st (Shared_refusal.refusal_text (Alias_in_block name));
   let read = match Written_shapes.alias_type_at (S.tokens st) (Tokens.plus at 3) ~name with Ok read -> read | Error fault -> S.refuse_at st fault.at fault.why in
   let past = Tokens.next read.next in
-  S.delete_stretch st { first = at; past };
+  S.delete_type st { first = at; past };
   S.set_place st past
 
 and binding st =
@@ -728,7 +728,7 @@ and member st ~class_name =
       end
       else if S.is_punct st ":" && (not is_static) && not is_accessor then declared_field st ~class_name ~name_index:key
       else begin
-        if S.is_punct st ":" then ignore (Reader_annotations.annotation st ~is_proved:false);
+        if S.is_punct st ":" then ignore (Reader_annotations.member_annotation st ~is_proved:false);
         if S.is_punct st "=" then begin
           S.advance st;
           expression st Sy.Statement_end
@@ -739,7 +739,7 @@ and member st ~class_name =
   end
 
 and declared_field st ~class_name ~name_index =
-  let typed = Reader_annotations.annotation st ~is_proved:true in
+  let typed = Reader_annotations.member_annotation st ~is_proved:true in
   let type_past = S.at st in
   let value : Reader_facts.field_value =
     if S.is_punct st "=" then begin
@@ -798,4 +798,4 @@ and size_generator st =
   let whole =
     Edits.deletion (S.text st) { start = start_offset st keyword; stop = end_offset st (Tokens.previous (S.at st)) } Edits.Spaces_after
   in
-  S.record st (fun b -> { b with strip_cuts = whole :: kept; sized_functions = name :: b.sized_functions })
+  S.record st (fun b -> { b with strip_cuts = Reader_facts.Cut_for_both whole :: kept; sized_functions = name :: b.sized_functions })

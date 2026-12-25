@@ -6,17 +6,17 @@
 // `size` generators below, one for each claim, are deleted by strip mode and
 // each written as a function nothing calls by checked mode (kava refuses a claim
 // with no generator, which nothing would measure).
-function dedupe(xs          )                                  {
-  const seen              = new Set();
-  const out           = [];
+function dedupe(xs: string[]): string[]                        {
+  const seen: Set<string> = new Set();
+  const out: string[] = [];
   for (const x of xs) {
     if (!seen.has(x)) { seen.add(x); out.push(x); }
   }
   return out;
 }
 
-function dedupeSlowly(xs          )                                     {
-  const out           = [];
+function dedupeSlowly(xs: string[]): string[]                           {
+  const out: string[] = [];
   for (const x of xs) {
     if (!out.includes(x)) out.push(x);
   }
@@ -35,7 +35,7 @@ function dedupeSlowly(xs          )                                     {
               
  
 
-const words           = ["kava", "java", "kava", "roc", "java", "node"];
+const words: string[] = ["kava", "java", "kava", "roc", "java", "node"];
 print_line(dedupe(words).join(","));
 print_line(dedupeSlowly(words).join(","));
 print_line(`${dedupe([]).length} ${dedupeSlowly(["a", "a", "a"]).join(",")}`);

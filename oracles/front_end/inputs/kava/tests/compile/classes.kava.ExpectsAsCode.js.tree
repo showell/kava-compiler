@@ -18,6 +18,7 @@ n	10	1	FunctionDefinition
 a	11	name	bump
 a	11	parameters	this
 n	11	binding	Plain
+a	11	result	void
 a	11	names	this
 n	11	statements	Expression
 n	13	1	Assign

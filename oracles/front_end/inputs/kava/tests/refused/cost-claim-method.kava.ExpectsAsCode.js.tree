@@ -19,6 +19,7 @@ a	11	name	total
 a	11	parameters	this
 a	11	parameters	xs
 n	11	binding	Plain
+a	11	result	i64
 a	11	names	this
 a	11	names	xs
 a	11	names	s
@@ -30,6 +31,7 @@ n	15	1	ToName
 a	16	1	s
 a	16	2	Local	0	2
 a	16	3	5	9
+a	14	written	i64
 n	14	init	Initialized
 n	17	1	Number
 a	18	1	0000000000000000

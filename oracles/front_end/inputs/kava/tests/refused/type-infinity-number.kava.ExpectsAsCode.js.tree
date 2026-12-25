@@ -5,6 +5,8 @@ n	2	1	FunctionDefinition
 a	3	name	low
 a	3	parameters	x
 n	3	binding	Plain
+a	3	parameter_type	0	number
+a	3	result	number
 a	3	names	x
 n	3	statements	Return
 n	5	1	Name
@@ -59,6 +61,7 @@ n	22	1	ToName
 a	23	1	n
 a	23	2	Local	0	1
 a	23	3	7	7
+a	21	written	i32
 n	21	init	Initialized
 n	24	1	Name
 a	25	1	Infinity

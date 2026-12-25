@@ -3,21 +3,21 @@
 // keeping helper, a nested function that reads it, a Set of a copy of it), fresh arrays and other
 // parameters are only read or grown when they are fresh, a priced method is
 // called on an array, and a local that names itself adds to nothing outside.
-function length_of(vs       )      {
+function length_of(vs: i64[]): i64 {
   return vs.length;
 }
 
-function reads(xs       )                                {
-  const out        = [];
-  let t      = 0;
-  for (let i      = 0; i < xs.length; ++i) {
+function reads(xs: i64[]): i64                           {
+  const out: i64[] = [];
+  let t: i64 = 0;
+  for (let i: i64 = 0; i < xs.length; ++i) {
     t += xs[i] + length_of(xs) + measured();
     if (xs.includes(i)) out.push(i);
-    const seen           = new Set(xs.slice(0, xs.length));
+    const seen: Set<i64> = new Set(xs.slice(0, xs.length));
     t += seen.size;
   }
   return t + out.length;
-  function measured()      {
+  function measured(): i64 {
     return xs.length;
   }
 }
@@ -26,8 +26,8 @@ function reads(xs       )                                {
                     
  
 
-function pair(a       , b       )                            {
-  let s      = 0;
+function pair(a: i64[], b: i64[]): i64                       {
+  let s: i64 = 0;
   for (const x of a) s += b.length;
   return s;
 }
@@ -36,9 +36,9 @@ function pair(a       , b       )                            {
                          
  
 
-function collected(xs       )                             {
-  const items        = [];
-  let n      = 0;
+function collected(xs: i64[]): i64                        {
+  const items: i64[] = [];
+  let n: i64 = 0;
   for (const x of xs) {
     items.push(x);
     n = math_max(n, 1);

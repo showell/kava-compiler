@@ -32,14 +32,14 @@ let method_calls (program : Ast.program) =
   Tree_nodes.iter
     (fun node ->
       match node with
-      | An_expression (Call { callee; _ } | Optional_call { callee; _ } | New (callee, _, _)) -> (
+      | An_expression (Call { callee; _ } | Optional_call { callee; _ } | New (callee, _, _, _)) -> (
         match method_called callee with Some (offset, what) -> if not (Hashtbl.mem found offset) then Hashtbl.add found offset what | None -> ())
       | An_expression _ | A_statement _ | A_pattern _ | A_write _ -> ())
     program.statements;
   found
 
 let spans (program : 'w Ast.source_written_program) =
-  List.filter_map (fun (item : 'w Ast.source_item) -> match item with Expect { span; _ } -> Some span | Statement _ -> None) program.items
+  List.filter_map (fun (item : 'w Ast.source_item) -> match item with Expect { span; _ } -> Some span | Statement _ | Type_alias _ -> None) program.items
 
 let refusal (reader : Reader_facts.t) ~writing (spans : Ast.span list) =
   let tokens = reader.tokens in

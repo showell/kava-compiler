@@ -8,79 +8,79 @@
 // as they are (the answer goes on as a double), an arm that calls, an arm
 // of a `number` variable, a literal past 2^53, a literal -0, and an arm
 // with a side effect, each on both ways.
-const BASE      = 10000000;
-const BIG         = 9007199254740994;
+const BASE: i64 = 10000000;
+const BIG: number = 9007199254740994;
 
-function carry(s     )      {
+function carry(s: i64): i64 {
   return s >= BASE ? 1 : 0;
 }
-function notCarry(s     )      {
+function notCarry(s: i64): i64 {
   return s >= BASE ? 0 : 1;
 }
-function pick(a     , b     )      {
+function pick(a: i64, b: i64): i64 {
   return a < b ? 7 : -3;
 }
-function upTo(a     , b     )      {
-  const r      = a <= b ? BASE : -1;
+function upTo(a: i64, b: i64): i64 {
+  const r: i64 = a <= b ? BASE : -1;
   return r;
 }
-function above(a     , b     , x     , y     )      {
-  let r      = 0;
+function above(a: i64, b: i64, x: i64, y: i64): i64 {
+  let r: i64 = 0;
   r = a > b ? x : y;
   return r;
 }
-function same(a     , b     , x     , y     )      {
-  const r      = a === b ? x : y;
+function same(a: i64, b: i64, x: i64, y: i64): i64 {
+  const r: i64 = a === b ? x : y;
   return r;
 }
-function apart(a     , b     , x     )      {
-  let r      = 1;
+function apart(a: i64, b: i64, x: i64): i64 {
+  let r: i64 = 1;
   r += a !== b ? x : 0;
   return r - 1;
 }
-function small(a     , b     )      {
-  const r      = a < b ? 2147483647 : -2147483648;
+function small(a: i32, b: i32): i32 {
+  const r: i32 = a < b ? 2147483647 : -2147483648;
   return r;
 }
-function widened(a     , b     )      {
+function widened(a: i64, b: i64): i64 {
   return (a < b ? 2147483647 : 0) + 1;
 }
 
 // Near misses: the branch stays.
-function twice(x     )      {
+function twice(x: i64): i64 {
   return x * 2;
 }
-function called(a     , b     )      {
+function called(a: i64, b: i64): i64 {
   return a < b ? twice(a) : 0;
 }
-function doubled(a     , b     , d        )         {
+function doubled(a: i64, b: i64, d: number): number {
   return a < b ? d : 0;
 }
-function past(a     , b     )         {
+function past(a: i64, b: i64): number {
   return a < b ? 9007199254740994 : 0;
 }
-function held(a     , b     )         {
+function held(a: i64, b: i64): number {
   return a < b ? BIG : 1;
 }
-function negativeZero(a     , b     )         {
+function negativeZero(a: i64, b: i64): number {
   return a < b ? -0 : 1;
 }
-let counted      = 0;
-function bump()      {
-  const was      = counted;
+let counted: i64 = 0;
+function bump(): i64 {
+  const was: i64 = counted;
   ++counted;
   return was;
 }
-function stepped(a     , b     )      {
+function stepped(a: i64, b: i64): i64 {
   return a < b ? bump() : 0;
 }
 
 // Fib's step: a += b in base 10^7 limbs, the carry chosen with no jump.
-function addInto(a       , b       )       {
-  let c      = 0;
-  let i      = 0;
+function addInto(a: i64[], b: i64[]): void {
+  let c: i64 = 0;
+  let i: i64 = 0;
   while (i < a.length) {
-    const s      = a[i] + b[i] + c;
+    const s: i64 = a[i] + b[i] + c;
     c = s >= BASE ? 1 : 0;
     a[i] = s - c * BASE;
     i = i + 1;
@@ -102,10 +102,10 @@ print_line(`${called(1, 2)} ${called(2, 1)} ${doubled(1, 2, 0.5)} ${doubled(2, 1
 print_line(`${past(1, 2)} ${past(2, 1)} ${held(1, 2)} ${held(2, 1)}`);
 print_line(`${negativeZero(1, 2)} ${negativeZero(2, 1)} ${1 / negativeZero(1, 2)}`);
 print_line(`${stepped(1, 2)} ${stepped(2, 1)} ${stepped(1, 2)} ${counted}`);
-const x        = [9999999, 9999999, 5];
-const y        = [1, 0, 4];
+const x: i64[] = [9999999, 9999999, 5];
+const y: i64[] = [1, 0, 4];
 addInto(x, y);
 print_line(x.join(" "));
-const z        = [9999999, 9999999];
+const z: i64[] = [9999999, 9999999];
 addInto(z, [9999999, 9999999]);
 print_line(z.join(" "));

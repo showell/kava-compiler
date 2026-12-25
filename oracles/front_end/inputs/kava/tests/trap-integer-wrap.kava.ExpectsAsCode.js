@@ -1,9 +1,9 @@
 // One trap: 2^32 * 2^32, whose int64 product wraps to 0, traps by its
 // overflow (`jo`), after a product of two 2^26s.
-function kept(x     )      {
+function kept(x: i64): i64 {
   return x;
 }
-const big      = kept(4294967296);
-const small      = kept(67108864);
+const big: i64 = kept(4294967296);
+const small: i64 = kept(67108864);
 print_line(`${small * small}`);
 print_line(`${big * big}`);

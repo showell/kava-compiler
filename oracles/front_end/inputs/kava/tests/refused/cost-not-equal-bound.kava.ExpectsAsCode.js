@@ -1,14 +1,14 @@
-function total(vs       )                             {
-  let s      = 0;
+function total(vs: i64[]): i64                        {
+  let s: i64 = 0;
   for (const v of vs) s += v;
   return s;
 }
                
                     
  
-function work(xs       , ys       )                             {
-  let s      = 0;
-  for (let i      = 0; i !== ys.length; ++i) s += i;
+function work(xs: i64[], ys: i64[]): i64                        {
+  let s: i64 = 0;
+  for (let i: i64 = 0; i !== ys.length; ++i) s += i;
   return s + xs.length;
 }
 

@@ -5,6 +5,8 @@ n	2	1	FunctionDefinition
 a	3	name	weigh
 a	3	parameters	v
 n	3	binding	Plain
+a	3	parameter_type	0	i64
+a	3	result	i64
 a	3	names	v
 n	3	statements	Return
 n	5	1	Binary
@@ -26,6 +28,8 @@ n	9	1	FunctionDefinition
 a	10	name	stashed
 a	10	parameters	xs
 n	10	binding	Plain
+a	10	parameter_type	0	i64[]
+a	10	result	i64
 a	10	names	xs
 a	10	names	keep
 a	10	names	lengths
@@ -43,6 +47,7 @@ n	14	1	ToName
 a	15	1	keep
 a	15	2	Local	0	1
 a	15	3	10	9
+a	13	written	i64[][]
 n	13	init	Initialized
 n	16	1	ArrayLit
 a	17	2	10	25
@@ -55,6 +60,7 @@ n	20	1	ToName
 a	21	1	lengths
 a	21	2	Local	0	2
 a	21	3	11	9
+a	19	written	i64[]
 n	19	init	Initialized
 n	22	1	ArrayLit
 a	23	2	11	26
@@ -67,6 +73,7 @@ n	26	1	ToName
 a	27	1	m
 a	27	2	Local	0	3
 a	27	3	12	9
+a	25	written	Map<i64, i64>
 n	25	init	Initialized
 n	28	1	New
 n	29	1	Name
@@ -83,6 +90,7 @@ n	33	1	ToName
 a	34	1	firsts
 a	34	2	Local	0	4
 a	34	3	13	9
+a	32	written	i64[]
 n	32	init	Initialized
 n	35	1	ArrayLit
 n	36	1	Single
@@ -187,6 +195,7 @@ n	77	1	ToName
 a	78	1	fs
 a	78	2	Local	0	6
 a	78	3	19	9
+a	76	written	i64[]
 n	76	init	Initialized
 n	79	1	ArrayLit
 n	80	1	Single
@@ -203,6 +212,7 @@ n	85	1	ToName
 a	86	1	s
 a	86	2	Local	0	7
 a	86	3	20	7
+a	84	written	i64
 n	84	init	Initialized
 n	87	1	Number
 a	88	1	0000000000000000
@@ -219,6 +229,7 @@ n	93	1	ToName
 a	94	1	i
 a	94	2	Local	0	0
 a	94	3	21	12
+a	92	written	i64
 n	92	init	Initialized
 n	95	1	Number
 a	96	1	0000000000000000
@@ -314,6 +325,8 @@ n	126	1	FunctionDefinition
 a	127	name	note
 a	127	parameters	a
 n	127	binding	Plain
+a	127	parameter_type	0	i64[]
+a	127	result	void
 a	127	names	a
 n	127	statements	Expression
 n	129	1	Call

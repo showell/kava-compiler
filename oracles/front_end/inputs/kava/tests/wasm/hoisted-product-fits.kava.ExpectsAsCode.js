@@ -3,9 +3,9 @@
 // negative fit and print, beside wasm/tests/traps/hoisted-product.kava,
 // where one past it traps at the `*`. A loop that runs no pass never tests
 // its product.
-function at(a     , b     , n     )      {
-  let sum      = 0;
-  for (let i      = 0; i < n; ++i) sum = sum + a * b;
+function at(a: i64, b: i64, n: i64): i64 {
+  let sum: i64 = 0;
+  for (let i: i64 = 0; i < n; ++i) sum = sum + a * b;
   return sum;
 }
 print_line(`${at(9007199254740991, 1, 1)}`);

@@ -8,37 +8,37 @@
 // conditional) and a call of a parameter, whose callee the walk can't find
 // (`missed:callee-not-found`), and a call of a conversion itself, which
 // calls no function of the program and gets no remark.
-function step(run     , op     )      {
+function step(run: i64, op: i64): i64 {
   if (op === 3) return run % 2;
   return run + op;
 }
 
-function quarters(places       , program     )      {
-  let run      = 1;
+function quarters(places: i64[], program: i64): i64 {
+  let run: i64 = 1;
   for (const place of places) run = step(run, div_trunc(program, place) % 4);
   return run;
 }
 
-function widened(n     )      {
-  let run      = 0;
-  for (let i      = 0; i < n; ++i) run = step(run, to_i64(i) % 4);
+function widened(n: i32): i64 {
+  let run: i64 = 0;
+  for (let i: i32 = 0; i < n; ++i) run = step(run, to_i64(i) % 4);
   return run;
 }
 
-function three()      {
+function three(): i64 {
   return 3;
 }
 
-function threes(n     )      {
-  let total      = 0;
-  for (let i      = 0; i < n; ++i) total = total + three();
+function threes(n: i64): i64 {
+  let total: i64 = 0;
+  for (let i: i64 = 0; i < n; ++i) total = total + three();
   return total;
 }
 
 // Near misses.
-function chosen(n     )      {
-  let run      = 0;
-  for (let i      = 0; i < n; ++i) run = step(run, i > 2 ? 1 : 2);
+function chosen(n: i64): i64 {
+  let run: i64 = 0;
+  for (let i: i64 = 0; i < n; ++i) run = step(run, i > 2 ? 1 : 2);
   return run;
 }
 
@@ -52,9 +52,9 @@ function passed(f, n) {
   return run;
 }
 
-function divided(n     )      {
-  let total      = 0;
-  for (let i      = 1; i <= n; ++i) total = total + div_trunc(n, i);
+function divided(n: i64): i64 {
+  let total: i64 = 0;
+  for (let i: i64 = 1; i <= n; ++i) total = total + div_trunc(n, i);
   return total;
 }
 

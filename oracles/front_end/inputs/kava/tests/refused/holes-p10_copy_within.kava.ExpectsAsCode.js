@@ -1,7 +1,7 @@
-function g()      {
-  const xs        = [1, 2];
+function g(): i64 {
+  const xs: i64[] = [1, 2];
   xs.copyWithin(1, 0);
-  const v      = xs[1];
+  const v: i64 = xs[1];
   return v;
 }
 print_line(`${g()}`);

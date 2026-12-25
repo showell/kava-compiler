@@ -1,4 +1,4 @@
-function f(xs            )       {
+function f(xs: number[][]): void {
   const g = () => {
     print_line(`${"row " + xs}`);
   };

@@ -1,7 +1,7 @@
-function g()      {
-  const r             = { a: 0 };
+function g(): i64 {
+  const r: { a: i64 } = { a: 0 };
   [r.a] = ["s"];
-  const v      = r.a;
+  const v: i64 = r.a;
   return v;
 }
 print_line(`${g()}`);

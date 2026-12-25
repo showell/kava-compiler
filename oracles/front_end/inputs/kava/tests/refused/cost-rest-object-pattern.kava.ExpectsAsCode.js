@@ -1,5 +1,5 @@
 // Adversarial pass 13: an object pattern's `{ 0: [...r] }` copies words[0].
-function main(words          )                                {
+function main(words: string[]): i64                           {
   const { 0: [...r] } = words;
   return words.length;
 }

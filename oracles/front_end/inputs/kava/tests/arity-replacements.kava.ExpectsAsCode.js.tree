@@ -8,6 +8,7 @@ n	4	1	ToName
 a	5	1	xs
 a	5	2	Local	0	0
 a	5	3	8	7
+a	3	written	i64[]
 n	3	init	Initialized
 n	6	1	ArrayLit
 n	7	1	Single
@@ -36,6 +37,7 @@ n	18	1	ToName
 a	19	1	s
 a	19	2	Local	0	1
 a	19	3	9	7
+a	17	written	string
 n	17	init	Initialized
 n	20	1	Text
 a	21	1	abcabc
@@ -48,6 +50,7 @@ n	24	1	ToName
 a	25	1	copy
 a	25	2	Local	0	2
 a	25	3	10	7
+a	23	written	i64[]
 n	23	init	Initialized
 n	26	1	ArrayLit
 n	27	1	Spread
@@ -144,6 +147,7 @@ n	62	1	ToName
 a	63	1	ys
 a	63	2	Local	0	3
 a	63	3	12	7
+a	61	written	i64[]
 n	61	init	Initialized
 n	64	1	ArrayLit
 n	65	1	Single
@@ -164,6 +168,7 @@ n	72	1	ToName
 a	73	1	out
 a	73	2	Local	0	4
 a	73	3	13	7
+a	71	written	i64[]
 n	71	init	Initialized
 n	74	1	ArrayLit
 a	75	2	13	20
@@ -356,6 +361,7 @@ n	149	1	ToName
 a	150	1	found
 a	150	2	Local	0	5
 a	150	3	19	5
+a	148	written	i64
 n	148	init	Initialized
 n	151	1	Unary
 a	152	1	Negate
@@ -375,6 +381,7 @@ n	158	1	ToName
 a	159	1	i
 a	159	2	Local	0	0
 a	159	3	20	10
+a	157	written	i64
 n	157	init	Initialized
 n	160	1	Number
 a	161	1	3ff0000000000000
@@ -500,6 +507,7 @@ n	203	1	ToName
 a	204	1	sorted
 a	204	2	Local	0	6
 a	204	3	22	7
+a	202	written	i64[]
 n	202	init	Initialized
 n	205	1	ArrayLit
 n	206	1	Spread
@@ -552,6 +560,7 @@ n	223	1	ToName
 a	224	1	a
 a	224	2	Local	0	7
 a	224	3	24	7
+a	222	written	i64
 n	222	init	Initialized
 n	225	1	Number
 a	226	1	3ff0000000000000
@@ -565,6 +574,7 @@ n	229	1	ToName
 a	230	1	b
 a	230	2	Local	0	8
 a	230	3	25	7
+a	228	written	i64
 n	228	init	Initialized
 n	231	1	Number
 a	232	1	4008000000000000
@@ -578,6 +588,7 @@ n	235	1	ToName
 a	236	1	c
 a	236	2	Local	0	9
 a	236	3	26	7
+a	234	written	i64
 n	234	init	Initialized
 n	237	1	Number
 a	238	1	4000000000000000
@@ -675,6 +686,7 @@ n	273	1	ToName
 a	274	1	zs
 a	274	2	Local	0	10
 a	274	3	28	7
+a	272	written	i64[]
 n	272	init	Initialized
 n	275	1	ArrayLit
 n	276	1	Single
@@ -691,6 +703,7 @@ n	281	1	ToName
 a	282	1	joined
 a	282	2	Local	0	11
 a	282	3	29	7
+a	280	written	i64[]
 n	280	init	Initialized
 n	283	1	Call
 n	284	1	Member
@@ -725,6 +738,7 @@ n	295	1	ToName
 a	296	1	front
 a	296	2	Local	0	12
 a	296	3	30	7
+a	294	written	i64[]
 n	294	init	Initialized
 n	297	1	ArrayLit
 n	298	1	Single
@@ -769,6 +783,7 @@ n	315	1	ToName
 a	316	1	filled
 a	316	2	Local	0	13
 a	316	3	33	7
+a	314	written	i64[]
 n	314	init	Initialized
 n	317	1	ArrayLit
 n	318	1	Single

@@ -1,6 +1,6 @@
-function scan(n     )                     {
-  let count      = 0;
-  for (let j      = -1; j < n; ++j) ++count;
+function scan(n: i64): i64                {
+  let count: i64 = 0;
+  for (let j: i64 = -1; j < n; ++j) ++count;
   return count;
 }
 

@@ -1,173 +1,179 @@
 kava-tree 1
 n	0	program	Block
+n	1	statements	TypeAlias
+a	2	name	Count
+a	2	body	{ people: i32, totalAge: i32 }
+a	2	at	4	1
 n	1	statements	Declare
-a	2	1	Const
-n	2	2	Declarator
-n	3	pattern	Leaf
-n	4	1	ToName
-a	5	1	byDistrict
-a	5	2	Local	0	0
-a	5	3	6	7
-n	3	init	Initialized
-n	6	1	New
-n	7	1	Name
-a	8	1	Map
-a	8	2	Global	17
-a	8	3	6	44
-a	7	3	6	40
-a	3	at	6	7
+a	3	1	Const
+n	3	2	Declarator
+n	4	pattern	Leaf
+n	5	1	ToName
+a	6	1	byDistrict
+a	6	2	Local	0	0
+a	6	3	6	7
+a	4	written	Map<string, Count>
+n	4	init	Initialized
+n	7	1	New
+n	8	1	Name
+a	9	1	Map
+a	9	2	Global	17
+a	9	3	6	44
+a	8	3	6	40
+a	4	at	6	7
 n	1	statements	Expression
-n	9	1	Call
-n	10	1	Member
-n	11	1	Name
-a	12	1	byDistrict
-a	12	2	Local	0	0
-a	12	3	7	1
-a	11	2	set
-a	11	3	7	11
-n	10	2	Single
-n	13	1	Text
-a	14	1	harbor
-n	10	2	Single
-n	15	1	ObjectLit
-n	16	1	Field
-n	17	1	Property
-a	18	key	people
-n	18	value	Number
-a	19	1	4000000000000000
-a	19	2	Integer
-n	16	1	Field
-n	20	1	Property
-a	21	key	totalAge
-n	21	value	Number
-a	22	1	4054000000000000
-a	22	2	Integer
-a	10	3	7	15
+n	10	1	Call
+n	11	1	Member
+n	12	1	Name
+a	13	1	byDistrict
+a	13	2	Local	0	0
+a	13	3	7	1
+a	12	2	set
+a	12	3	7	11
+n	11	2	Single
+n	14	1	Text
+a	15	1	harbor
+n	11	2	Single
+n	16	1	ObjectLit
+n	17	1	Field
+n	18	1	Property
+a	19	key	people
+n	19	value	Number
+a	20	1	4000000000000000
+a	20	2	Integer
+n	17	1	Field
+n	21	1	Property
+a	22	key	totalAge
+n	22	value	Number
+a	23	1	4054000000000000
+a	23	2	Integer
+a	11	3	7	15
 n	1	statements	Declare
-a	23	1	Let
-n	23	2	Declarator
-n	24	pattern	Leaf
-n	25	1	ToName
-a	26	1	total
-a	26	2	Local	0	1
-a	26	3	8	5
-n	24	init	Initialized
-n	27	1	Number
-a	28	1	0000000000000000
-a	28	2	Integer
-a	24	at	8	5
+a	24	1	Let
+n	24	2	Declarator
+n	25	pattern	Leaf
+n	26	1	ToName
+a	27	1	total
+a	27	2	Local	0	1
+a	27	3	8	5
+a	25	written	i32
+n	25	init	Initialized
+n	28	1	Number
+a	29	1	0000000000000000
+a	29	2	Integer
+a	25	at	8	5
 n	1	statements	ForOf
-n	29	1	ForOfLoop
-a	30	binding	Const
-n	30	pattern	ArrayPattern
-n	31	1	Item
-n	32	1	Leaf
-n	33	1	ToName
-a	34	1	district
-a	34	2	Local	0	0
-a	34	3	9	13
-n	32	2	NoDefault
-n	31	1	Item
-n	36	1	Leaf
-n	37	1	ToName
-a	38	1	count
-a	38	2	Local	0	1
-a	38	3	9	23
-n	36	2	NoDefault
-n	31	2	NoRest
-a	30	names	district
-a	30	names	count
-n	30	iterable	Name
-a	41	1	byDistrict
-a	41	2	Local	0	0
-a	41	3	9	33
-n	30	body	Expression
-n	42	1	Assign
-n	43	1	ToName
-a	44	1	total
-a	44	2	Local	1	1
-a	44	3	9	45
-a	43	2	Combine	Add
-n	43	3	Member
-n	45	1	Name
-a	46	1	count
-a	46	2	Local	0	1
-a	46	3	9	54
-a	45	2	people
-a	45	3	9	59
-a	43	4	9	45
-a	30	capture	CapturesNothing
-a	30	at	9	12
+n	30	1	ForOfLoop
+a	31	binding	Const
+n	31	pattern	ArrayPattern
+n	32	1	Item
+n	33	1	Leaf
+n	34	1	ToName
+a	35	1	district
+a	35	2	Local	0	0
+a	35	3	9	13
+n	33	2	NoDefault
+n	32	1	Item
+n	37	1	Leaf
+n	38	1	ToName
+a	39	1	count
+a	39	2	Local	0	1
+a	39	3	9	23
+n	37	2	NoDefault
+n	32	2	NoRest
+a	31	names	district
+a	31	names	count
+n	31	iterable	Name
+a	42	1	byDistrict
+a	42	2	Local	0	0
+a	42	3	9	33
+n	31	body	Expression
+n	43	1	Assign
+n	44	1	ToName
+a	45	1	total
+a	45	2	Local	1	1
+a	45	3	9	45
+a	44	2	Combine	Add
+n	44	3	Member
+n	46	1	Name
+a	47	1	count
+a	47	2	Local	0	1
+a	47	3	9	54
+a	46	2	people
+a	46	3	9	59
+a	44	4	9	45
+a	31	capture	CapturesNothing
+a	31	at	9	12
 n	1	statements	ForOf
-n	47	1	ForOfLoop
-a	48	binding	Const
-n	48	pattern	ArrayPattern
-n	49	1	Item
-n	50	1	Leaf
-n	51	1	ToName
-a	52	1	district
-a	52	2	Local	0	0
-a	52	3	10	13
-n	50	2	NoDefault
-n	49	1	Item
-n	54	1	ObjectPattern
-n	55	1	PropertyPattern
-a	56	key	people
-n	56	pattern	Leaf
-n	57	1	ToName
-a	58	1	people
-a	58	2	Local	0	1
-a	58	3	10	25
-n	56	default	NoDefault
-n	55	1	PropertyPattern
-a	60	key	totalAge
-n	60	pattern	Leaf
-n	61	1	ToName
-a	62	1	totalAge
-a	62	2	Local	0	2
-a	62	3	10	33
-n	60	default	NoDefault
-n	55	2	NoRest
-n	54	2	NoDefault
-n	49	2	NoRest
-a	48	names	district
-a	48	names	people
-a	48	names	totalAge
-n	48	iterable	Name
-a	67	1	byDistrict
-a	67	2	Local	0	0
-a	67	3	10	48
-n	48	body	Expression
-n	68	1	Assign
-n	69	1	ToName
-a	70	1	total
-a	70	2	Local	1	1
-a	70	3	10	60
-a	69	2	Combine	Add
-n	69	3	Name
-a	71	1	people
-a	71	2	Local	0	1
-a	71	3	10	69
-a	69	4	10	60
-a	48	capture	CapturesNothing
-a	48	at	10	12
+n	48	1	ForOfLoop
+a	49	binding	Const
+n	49	pattern	ArrayPattern
+n	50	1	Item
+n	51	1	Leaf
+n	52	1	ToName
+a	53	1	district
+a	53	2	Local	0	0
+a	53	3	10	13
+n	51	2	NoDefault
+n	50	1	Item
+n	55	1	ObjectPattern
+n	56	1	PropertyPattern
+a	57	key	people
+n	57	pattern	Leaf
+n	58	1	ToName
+a	59	1	people
+a	59	2	Local	0	1
+a	59	3	10	25
+n	57	default	NoDefault
+n	56	1	PropertyPattern
+a	61	key	totalAge
+n	61	pattern	Leaf
+n	62	1	ToName
+a	63	1	totalAge
+a	63	2	Local	0	2
+a	63	3	10	33
+n	61	default	NoDefault
+n	56	2	NoRest
+n	55	2	NoDefault
+n	50	2	NoRest
+a	49	names	district
+a	49	names	people
+a	49	names	totalAge
+n	49	iterable	Name
+a	68	1	byDistrict
+a	68	2	Local	0	0
+a	68	3	10	48
+n	49	body	Expression
+n	69	1	Assign
+n	70	1	ToName
+a	71	1	total
+a	71	2	Local	1	1
+a	71	3	10	60
+a	70	2	Combine	Add
+n	70	3	Name
+a	72	1	people
+a	72	2	Local	0	1
+a	72	3	10	69
+a	70	4	10	60
+a	49	capture	CapturesNothing
+a	49	at	10	12
 n	1	statements	Expression
-n	72	1	Call
-n	73	1	Name
-a	74	1	print_line
-a	74	2	Global	19
-a	74	3	11	1
-n	73	2	Single
-n	75	1	Template
-a	76	1	
-a	76	1	
-n	76	2	Name
-a	77	1	total
-a	77	2	Local	0	1
-a	77	3	11	15
-a	76	3	11	13
-a	73	3	11	11
-n	1	scoping	Scoped
-a	78	1	byDistrict
+n	73	1	Call
+n	74	1	Name
+a	75	1	print_line
+a	75	2	Global	19
+a	75	3	11	1
+n	74	2	Single
+n	76	1	Template
+a	77	1	
+a	77	1	
+n	77	2	Name
 a	78	1	total
+a	78	2	Local	0	1
+a	78	3	11	15
+a	77	3	11	13
+a	74	3	11	11
+n	1	scoping	Scoped
+a	79	1	byDistrict
+a	79	1	total
 a	1	capture	CapturesNothing

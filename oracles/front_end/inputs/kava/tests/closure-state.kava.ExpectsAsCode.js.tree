@@ -1,284 +1,295 @@
 kava-tree 1
 n	0	program	Block
+n	1	statements	TypeAlias
+a	2	name	Checksum
+a	2	body	{ sum: i32 }
+a	2	at	8	1
 n	1	statements	FunctionDeclaration
-n	2	1	FunctionDefinition
-a	3	name	add
-a	3	parameters	checksum
-a	3	parameters	text
-n	3	binding	Plain
-a	3	names	checksum
-a	3	names	text
-n	3	statements	ForOf
-n	5	1	ForOfLoop
-a	6	binding	Const
-n	6	pattern	Leaf
-n	7	1	ToName
-a	8	1	ch
-a	8	2	Local	0	0
-a	8	3	11	14
-a	6	names	ch
-n	6	iterable	Name
-a	9	1	text
-a	9	2	Local	0	1
-a	9	3	11	20
-n	6	body	Expression
-n	10	1	Assign
-n	11	1	ToMember
-n	12	1	Name
-a	13	1	checksum
-a	13	2	Local	1	0
-a	13	3	11	26
-a	12	2	sum
-a	11	2	Set
-n	11	3	Binary
-a	14	1	Remainder
-n	14	2	Binary
-a	15	1	Add
+n	3	1	FunctionDefinition
+a	4	name	add
+a	4	parameters	checksum
+a	4	parameters	text
+n	4	binding	Plain
+a	4	parameter_type	0	Checksum
+a	4	parameter_type	1	string
+a	4	result	void
+a	4	names	checksum
+a	4	names	text
+n	4	statements	ForOf
+n	6	1	ForOfLoop
+a	7	binding	Const
+n	7	pattern	Leaf
+n	8	1	ToName
+a	9	1	ch
+a	9	2	Local	0	0
+a	9	3	11	14
+a	7	names	ch
+n	7	iterable	Name
+a	10	1	text
+a	10	2	Local	0	1
+a	10	3	11	20
+n	7	body	Expression
+n	11	1	Assign
+n	12	1	ToMember
+n	13	1	Name
+a	14	1	checksum
+a	14	2	Local	1	0
+a	14	3	11	26
+a	13	2	sum
+a	12	2	Set
+n	12	3	Binary
+a	15	1	Remainder
 n	15	2	Binary
-a	16	1	Multiply
-n	16	2	Member
-n	17	1	Name
-a	18	1	checksum
-a	18	2	Local	1	0
-a	18	3	11	42
-a	17	2	sum
-a	17	3	11	50
-n	16	3	Number
-a	19	1	403f000000000000
-a	19	2	Integer
-a	16	4	11	55
-n	15	3	Call
-n	20	1	Name
-a	21	1	to_i32
-a	21	2	Undeclared
-a	21	3	11	62
-n	20	2	Single
-n	22	1	Call
-n	23	1	Member
-n	24	1	Name
-a	25	1	ch
-a	25	2	Local	0	0
-a	25	3	11	69
-a	24	2	char_code_at
-a	24	3	11	71
-n	23	2	Single
-n	26	1	Number
-a	27	1	0000000000000000
-a	27	2	Integer
-a	23	3	11	84
-a	20	3	11	68
-a	15	4	11	60
-n	14	3	Number
-a	28	1	412e848600000000
+a	16	1	Add
+n	16	2	Binary
+a	17	1	Multiply
+n	17	2	Member
+n	18	1	Name
+a	19	1	checksum
+a	19	2	Local	1	0
+a	19	3	11	42
+a	18	2	sum
+a	18	3	11	50
+n	17	3	Number
+a	20	1	403f000000000000
+a	20	2	Integer
+a	17	4	11	55
+n	16	3	Call
+n	21	1	Name
+a	22	1	to_i32
+a	22	2	Undeclared
+a	22	3	11	62
+n	21	2	Single
+n	23	1	Call
+n	24	1	Member
+n	25	1	Name
+a	26	1	ch
+a	26	2	Local	0	0
+a	26	3	11	69
+a	25	2	char_code_at
+a	25	3	11	71
+n	24	2	Single
+n	27	1	Number
+a	28	1	0000000000000000
 a	28	2	Integer
-a	14	4	11	90
-a	11	4	11	26
-a	6	capture	CapturesNothing
-a	6	at	11	14
-a	3	capture	CapturesNothing
-a	3	form	Ordinary
-a	3	at	10	1
-a	2	2	Local	0	0
+a	24	3	11	84
+a	21	3	11	68
+a	16	4	11	60
+n	15	3	Number
+a	29	1	412e848600000000
+a	29	2	Integer
+a	15	4	11	90
+a	12	4	11	26
+a	7	capture	CapturesNothing
+a	7	at	11	14
+a	4	capture	CapturesNothing
+a	4	form	Ordinary
+a	4	at	10	1
+a	3	2	Local	0	0
 n	1	statements	FunctionDeclaration
-n	29	1	FunctionDefinition
-a	30	name	byAge
-a	30	parameters	a
-a	30	parameters	b
-n	30	binding	Plain
-a	30	names	a
-a	30	names	b
-n	30	statements	Return
-n	32	1	Binary
-a	33	1	Subtract
-n	33	2	Name
-a	34	1	a
-a	34	2	Local	0	0
-a	34	3	15	10
-n	33	3	Name
-a	35	1	b
-a	35	2	Local	0	1
-a	35	3	15	14
-a	33	4	15	12
-a	30	capture	CapturesNothing
-a	30	form	Ordinary
-a	30	at	14	1
-a	29	2	Local	0	1
+n	30	1	FunctionDefinition
+a	31	name	byAge
+a	31	parameters	a
+a	31	parameters	b
+n	31	binding	Plain
+a	31	parameter_type	0	i32
+a	31	parameter_type	1	i32
+a	31	result	i32
+a	31	names	a
+a	31	names	b
+n	31	statements	Return
+n	33	1	Binary
+a	34	1	Subtract
+n	34	2	Name
+a	35	1	a
+a	35	2	Local	0	0
+a	35	3	15	10
+n	34	3	Name
+a	36	1	b
+a	36	2	Local	0	1
+a	36	3	15	14
+a	34	4	15	12
+a	31	capture	CapturesNothing
+a	31	form	Ordinary
+a	31	at	14	1
+a	30	2	Local	0	1
 n	1	statements	FunctionDeclaration
-n	36	1	FunctionDefinition
-a	37	name	counter
-n	37	binding	Plain
-a	37	names	count
-n	37	statements	Declare
-a	39	1	Let
-n	39	2	Declarator
-n	40	pattern	Leaf
-n	41	1	ToName
-a	42	1	count
-a	42	2	Local	0	0
-a	42	3	19	7
-n	40	init	Initialized
-n	43	1	Number
-a	44	1	0000000000000000
-a	44	2	Integer
-a	40	at	19	7
-n	37	statements	Return
-n	45	1	Function
-n	46	1	FunctionDefinition
-a	47	name	
-n	47	binding	Plain
-n	47	statements	Expression
-n	49	1	Update
-n	50	1	ToName
-a	51	1	count
-a	51	2	Local	1	0
-a	51	3	21	7
-a	50	2	Increment
-a	50	3	21	5
-n	47	statements	Return
-n	52	1	Name
-a	53	1	count
-a	53	2	Local	1	0
-a	53	3	22	12
-a	47	capture	CapturesNothing
-a	47	form	Ordinary
-a	47	at	20	10
-a	37	capture	Captures
-a	37	form	Ordinary
-a	37	at	18	1
-a	36	2	Local	0	2
+n	37	1	FunctionDefinition
+a	38	name	counter
+n	38	binding	Plain
+a	38	names	count
+n	38	statements	Declare
+a	40	1	Let
+n	40	2	Declarator
+n	41	pattern	Leaf
+n	42	1	ToName
+a	43	1	count
+a	43	2	Local	0	0
+a	43	3	19	7
+n	41	init	Initialized
+n	44	1	Number
+a	45	1	0000000000000000
+a	45	2	Integer
+a	41	at	19	7
+n	38	statements	Return
+n	46	1	Function
+n	47	1	FunctionDefinition
+a	48	name	
+n	48	binding	Plain
+n	48	statements	Expression
+n	50	1	Update
+n	51	1	ToName
+a	52	1	count
+a	52	2	Local	1	0
+a	52	3	21	7
+a	51	2	Increment
+a	51	3	21	5
+n	48	statements	Return
+n	53	1	Name
+a	54	1	count
+a	54	2	Local	1	0
+a	54	3	22	12
+a	48	capture	CapturesNothing
+a	48	form	Ordinary
+a	48	at	20	10
+a	38	capture	Captures
+a	38	form	Ordinary
+a	38	at	18	1
+a	37	2	Local	0	2
 n	1	statements	Declare
-a	54	1	Const
-n	54	2	Declarator
-n	55	pattern	Leaf
-n	56	1	ToName
-a	57	1	checksum
-a	57	2	Local	0	3
-a	57	3	26	7
-n	55	init	Initialized
-n	58	1	ObjectLit
-n	59	1	Field
-n	60	1	Property
-a	61	key	sum
-n	61	value	Number
-a	62	1	401c000000000000
-a	62	2	Integer
-a	55	at	26	7
+a	55	1	Const
+n	55	2	Declarator
+n	56	pattern	Leaf
+n	57	1	ToName
+a	58	1	checksum
+a	58	2	Local	0	3
+a	58	3	26	7
+a	56	written	Checksum
+n	56	init	Initialized
+n	59	1	ObjectLit
+n	60	1	Field
+n	61	1	Property
+a	62	key	sum
+n	62	value	Number
+a	63	1	401c000000000000
+a	63	2	Integer
+a	56	at	26	7
 n	1	statements	Expression
-n	63	1	Call
-n	64	1	Name
-a	65	1	add
-a	65	2	Local	0	0
-a	65	3	27	1
-n	64	2	Single
-n	66	1	Name
-a	67	1	checksum
-a	67	2	Local	0	3
-a	67	3	27	11
-n	64	2	Single
-n	68	1	Text
-a	69	1	harbor
-a	64	3	27	4
+n	64	1	Call
+n	65	1	Name
+a	66	1	add
+a	66	2	Local	0	0
+a	66	3	27	1
+n	65	2	Single
+n	67	1	Name
+a	68	1	checksum
+a	68	2	Local	0	3
+a	68	3	27	11
+n	65	2	Single
+n	69	1	Text
+a	70	1	harbor
+a	65	3	27	4
 n	1	statements	Declare
-a	70	1	Const
-n	70	2	Declarator
-n	71	pattern	Leaf
-n	72	1	ToName
-a	73	1	ticks
-a	73	2	Local	0	4
-a	73	3	28	7
-n	71	init	Initialized
-n	74	1	Call
-n	75	1	Name
-a	76	1	counter
-a	76	2	Local	0	2
-a	76	3	28	15
-a	75	3	28	22
-a	71	at	28	7
+a	71	1	Const
+n	71	2	Declarator
+n	72	pattern	Leaf
+n	73	1	ToName
+a	74	1	ticks
+a	74	2	Local	0	4
+a	74	3	28	7
+n	72	init	Initialized
+n	75	1	Call
+n	76	1	Name
+a	77	1	counter
+a	77	2	Local	0	2
+a	77	3	28	15
+a	76	3	28	22
+a	72	at	28	7
 n	1	statements	Expression
-n	77	1	Call
-n	78	1	Name
-a	79	1	ticks
-a	79	2	Local	0	4
-a	79	3	29	1
-a	78	3	29	6
+n	78	1	Call
+n	79	1	Name
+a	80	1	ticks
+a	80	2	Local	0	4
+a	80	3	29	1
+a	79	3	29	6
 n	1	statements	Expression
-n	80	1	Call
-n	81	1	Name
-a	82	1	print_untyped
-a	82	2	Local	0	5
-a	82	3	30	1
-n	81	2	Single
-n	83	1	Member
-n	84	1	Name
-a	85	1	checksum
-a	85	2	Local	0	3
-a	85	3	30	15
-a	84	2	sum
-a	84	3	30	23
-n	81	2	Single
-n	86	1	Call
-n	87	1	Name
-a	88	1	ticks
-a	88	2	Local	0	4
-a	88	3	30	29
-a	87	3	30	34
-n	81	2	Single
-n	89	1	Call
-n	90	1	Name
-a	91	1	byAge
-a	91	2	Local	0	1
-a	91	3	30	38
-n	90	2	Single
-n	92	1	Number
-a	93	1	4044000000000000
-a	93	2	Integer
-n	90	2	Single
-n	94	1	Number
-a	95	1	403e000000000000
-a	95	2	Integer
-a	90	3	30	43
-a	81	3	30	14
+n	81	1	Call
+n	82	1	Name
+a	83	1	print_untyped
+a	83	2	Local	0	5
+a	83	3	30	1
+n	82	2	Single
+n	84	1	Member
+n	85	1	Name
+a	86	1	checksum
+a	86	2	Local	0	3
+a	86	3	30	15
+a	85	2	sum
+a	85	3	30	23
+n	82	2	Single
+n	87	1	Call
+n	88	1	Name
+a	89	1	ticks
+a	89	2	Local	0	4
+a	89	3	30	29
+a	88	3	30	34
+n	82	2	Single
+n	90	1	Call
+n	91	1	Name
+a	92	1	byAge
+a	92	2	Local	0	1
+a	92	3	30	38
+n	91	2	Single
+n	93	1	Number
+a	94	1	4044000000000000
+a	94	2	Integer
+n	91	2	Single
+n	95	1	Number
+a	96	1	403e000000000000
+a	96	2	Integer
+a	91	3	30	43
+a	82	3	30	14
 n	1	statements	FunctionDeclaration
-n	96	1	FunctionDefinition
-a	97	name	print_untyped
-a	97	parameters	values
-n	97	binding	Patterned
-n	98	rest	RestOf
-n	99	1	Leaf
-n	100	1	ToName
-a	101	1	values
-a	101	2	Local	0	0
-a	101	3	31	27
-a	97	names	values
-n	97	statements	Expression
-n	102	1	Call
-n	103	1	Name
-a	104	1	print_line
-a	104	2	Global	19
-a	104	3	32	3
-n	103	2	Single
-n	105	1	Call
-n	106	1	Member
-n	107	1	Name
-a	108	1	values
-a	108	2	Local	0	0
-a	108	3	32	14
-a	107	2	join
-a	107	3	32	20
-n	106	2	Single
-n	109	1	Text
-a	110	1	 
-a	106	3	32	25
-a	103	3	32	13
-a	97	capture	CapturesNothing
-a	97	form	Ordinary
-a	97	at	31	1
-a	96	2	Local	0	5
+n	97	1	FunctionDefinition
+a	98	name	print_untyped
+a	98	parameters	values
+n	98	binding	Patterned
+n	99	rest	RestOf
+n	100	1	Leaf
+n	101	1	ToName
+a	102	1	values
+a	102	2	Local	0	0
+a	102	3	31	27
+a	98	names	values
+n	98	statements	Expression
+n	103	1	Call
+n	104	1	Name
+a	105	1	print_line
+a	105	2	Global	19
+a	105	3	32	3
+n	104	2	Single
+n	106	1	Call
+n	107	1	Member
+n	108	1	Name
+a	109	1	values
+a	109	2	Local	0	0
+a	109	3	32	14
+a	108	2	join
+a	108	3	32	20
+n	107	2	Single
+n	110	1	Text
+a	111	1	 
+a	107	3	32	25
+a	104	3	32	13
+a	98	capture	CapturesNothing
+a	98	form	Ordinary
+a	98	at	31	1
+a	97	2	Local	0	5
 n	1	scoping	Scoped
-a	111	1	add
-a	111	1	byAge
-a	111	1	counter
-a	111	1	checksum
-a	111	1	ticks
-a	111	1	print_untyped
+a	112	1	add
+a	112	1	byAge
+a	112	1	counter
+a	112	1	checksum
+a	112	1	ticks
+a	112	1	print_untyped
 a	1	capture	Captures

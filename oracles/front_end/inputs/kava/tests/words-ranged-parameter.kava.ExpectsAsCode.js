@@ -3,14 +3,14 @@
 // and the program is lowered again with the weaker rule, both arrays still
 // words, their items of the whole i64 range (x86/ARRAY_LAYOUTS.md, §4a).
 // js-x86 prints what node prints.
-function total(items       )      {
-  let sum      = 0;
+function total(items: i64[]): i64 {
+  let sum: i64 = 0;
   for (const x of items) sum = sum + x;
   return sum;
 }
-function main()       {
-  const small        = [1, 2, 3];
-  const large        = [1000000, -2000000];
+function main(): void {
+  const small: i64[] = [1, 2, 3];
+  const large: i64[] = [1000000, -2000000];
   print_line(`${total(small)} ${total(large)}`);
 }
 main();

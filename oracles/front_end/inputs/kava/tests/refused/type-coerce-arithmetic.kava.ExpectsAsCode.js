@@ -1,4 +1,4 @@
-function f(xs          , b         )      {
+function f(xs: number[], b: boolean): i64 {
   const z = b * 2;
   return 1;
 }

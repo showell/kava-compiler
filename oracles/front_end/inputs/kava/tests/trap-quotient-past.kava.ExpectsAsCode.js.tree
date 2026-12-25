@@ -6,6 +6,9 @@ a	3	name	quotient
 a	3	parameters	a
 a	3	parameters	b
 n	3	binding	Plain
+a	3	parameter_type	0	i32
+a	3	parameter_type	1	i32
+a	3	result	i32
 a	3	names	a
 a	3	names	b
 n	3	statements	Return
@@ -35,6 +38,9 @@ a	13	name	longQuotient
 a	13	parameters	a
 a	13	parameters	b
 n	13	binding	Plain
+a	13	parameter_type	0	i64
+a	13	parameter_type	1	i64
+a	13	result	i64
 a	13	names	a
 a	13	names	b
 n	13	statements	Return
@@ -66,6 +72,7 @@ n	24	1	ToName
 a	25	1	least
 a	25	2	Local	0	2
 a	25	3	10	7
+a	23	written	i32
 n	23	init	Initialized
 n	26	1	Unary
 a	27	1	Negate

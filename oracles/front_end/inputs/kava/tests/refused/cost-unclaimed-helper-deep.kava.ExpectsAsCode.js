@@ -1,12 +1,12 @@
-function k(g       )      {
-  let t      = 0;
+function k(g: i64[]): i64 {
+  let t: i64 = 0;
   for (const x of g) ++t;
   return t;
 }
-function h(a       , b       )      {
+function h(a: i64[], b: i64[]): i64 {
   return k(b);
 }
-function main(xs       , ys       )                             {
+function main(xs: i64[], ys: i64[]): i64                        {
   return h(xs, ys);
 }
               

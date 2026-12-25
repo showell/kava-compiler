@@ -5,6 +5,8 @@ n	2	1	FunctionDefinition
 a	3	name	sumTo
 a	3	parameters	n
 n	3	binding	Plain
+a	3	parameter_type	0	i32
+a	3	result	i32
 a	3	names	n
 a	3	names	total
 n	3	statements	Declare
@@ -15,6 +17,7 @@ n	7	1	ToName
 a	8	1	total
 a	8	2	Local	0	1
 a	8	3	7	7
+a	6	written	i32
 n	6	init	Initialized
 n	9	1	Number
 a	10	1	0000000000000000
@@ -31,6 +34,7 @@ n	15	1	ToName
 a	16	1	i
 a	16	2	Local	0	0
 a	16	3	8	12
+a	14	written	i32
 n	14	init	Initialized
 n	17	1	Number
 a	18	1	3ff0000000000000
@@ -83,6 +87,8 @@ n	32	1	FunctionDefinition
 a	33	name	half
 a	33	parameters	n
 n	33	binding	Plain
+a	33	parameter_type	0	i64
+a	33	result	i64
 a	33	names	n
 n	33	statements	Return
 n	35	1	Call
@@ -110,6 +116,9 @@ a	43	name	mean
 a	43	parameters	total
 a	43	parameters	count
 n	43	binding	Plain
+a	43	parameter_type	0	number
+a	43	parameter_type	1	i64
+a	43	result	number
 a	43	names	total
 a	43	names	count
 n	43	statements	Return
@@ -141,6 +150,9 @@ a	53	name	label
 a	53	parameters	word
 a	53	parameters	times
 n	53	binding	Plain
+a	53	parameter_type	0	string
+a	53	parameter_type	1	i32
+a	53	result	string
 a	53	names	word
 a	53	names	times
 n	53	statements	Return
@@ -172,6 +184,7 @@ n	63	1	ToName
 a	64	1	big
 a	64	2	Local	0	4
 a	64	3	24	7
+a	62	written	i32
 n	62	init	Initialized
 n	65	1	Number
 a	66	1	41dfffffffc00000
@@ -185,6 +198,7 @@ n	69	1	ToName
 a	70	1	small
 a	70	2	Local	0	5
 a	70	3	25	7
+a	68	written	i64
 n	68	init	Initialized
 n	71	1	Unary
 a	72	1	Negate
@@ -201,6 +215,7 @@ n	76	1	ToName
 a	77	1	word
 a	77	2	Local	0	6
 a	77	3	26	7
+a	75	written	string
 n	75	init	Initialized
 n	78	1	Text
 a	79	1	kava
@@ -213,6 +228,7 @@ n	82	1	ToName
 a	83	1	yes
 a	83	2	Local	0	7
 a	83	3	27	7
+a	81	written	boolean
 n	81	init	Initialized
 n	84	1	Binary
 a	85	1	StrictEqual

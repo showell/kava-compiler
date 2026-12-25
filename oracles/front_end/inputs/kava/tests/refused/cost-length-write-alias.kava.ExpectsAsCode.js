@@ -1,7 +1,7 @@
-function main(xs       , k     , rs                 )                             {
+function main(xs: i64[], k: i64, rs: { length: i64 }): i64                        {
   const zs = rs;
   zs.length = k;
-  let c      = 0;
+  let c: i64 = 0;
   for (const x of xs) ++c;
   return c;
 }

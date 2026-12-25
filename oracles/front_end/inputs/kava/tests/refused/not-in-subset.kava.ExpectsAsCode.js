@@ -1,4 +1,4 @@
-function f(x        )                        {
+function f(x: number): number                {
   var y = x;
   return y;
 }

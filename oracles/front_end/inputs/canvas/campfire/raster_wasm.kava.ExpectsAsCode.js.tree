@@ -5,6 +5,8 @@ n	2	1	FunctionDefinition
 a	3	name	input
 a	3	parameters	n
 n	3	binding	Plain
+a	3	parameter_type	0	i64
+a	3	result	own number[]
 a	3	names	n
 a	3	names	xs
 n	3	statements	Declare
@@ -15,6 +17,7 @@ n	7	1	ToName
 a	8	1	xs
 a	8	2	Local	0	1
 a	8	3	20	10
+a	6	written	number[]
 n	6	init	Initialized
 n	9	1	ArrayLit
 a	10	2	20	25
@@ -30,6 +33,7 @@ n	15	1	ToName
 a	16	1	i
 a	16	2	Local	0	0
 a	16	3	21	11
+a	14	written	i64
 n	14	init	Initialized
 n	17	1	Number
 a	18	1	0000000000000000
@@ -84,6 +88,8 @@ n	34	1	FunctionDefinition
 a	35	name	polygons_of
 a	35	parameters	stream
 n	35	binding	Plain
+a	35	parameter_type	0	number[]
+a	35	result	Poly[]
 a	35	names	stream
 a	35	names	polys
 a	35	names	at
@@ -95,6 +101,7 @@ n	39	1	ToName
 a	40	1	polys
 a	40	2	Local	0	1
 a	40	3	27	8
+a	38	written	Poly[]
 n	38	init	Initialized
 n	41	1	ArrayLit
 a	42	2	27	24
@@ -107,6 +114,7 @@ n	45	1	ToName
 a	46	1	at
 a	46	2	Local	0	2
 a	46	3	28	6
+a	44	written	i64
 n	44	init	Initialized
 n	47	1	Number
 a	48	1	0000000000000000
@@ -138,6 +146,7 @@ n	59	1	ToName
 a	60	1	k
 a	60	2	Local	0	0
 a	60	3	30	9
+a	58	written	i64
 n	58	init	Initialized
 n	61	1	Call
 n	62	1	Name
@@ -165,6 +174,7 @@ n	70	1	ToName
 a	71	1	pts
 a	71	2	Local	0	1
 a	71	3	31	9
+a	69	written	number[]
 n	69	init	Initialized
 n	72	1	ArrayLit
 a	73	2	31	25
@@ -180,6 +190,7 @@ n	78	1	ToName
 a	79	1	j
 a	79	2	Local	0	0
 a	79	3	32	12
+a	77	written	i64
 n	77	init	Initialized
 n	80	1	Number
 a	81	1	0000000000000000
@@ -399,6 +410,9 @@ a	155	name	buffer
 a	155	parameters	w
 a	155	parameters	h
 n	155	binding	Plain
+a	155	parameter_type	0	i64
+a	155	parameter_type	1	i64
+a	155	result	own Pixel[]
 a	155	names	w
 a	155	names	h
 n	155	statements	Return
@@ -430,6 +444,11 @@ a	165	parameters	px
 a	165	parameters	w
 a	165	parameters	h
 n	165	binding	Plain
+a	165	parameter_type	0	number[]
+a	165	parameter_type	1	Pixel[]
+a	165	parameter_type	2	i64
+a	165	parameter_type	3	i64
+a	165	result	i64
 a	165	names	stream
 a	165	names	px
 a	165	names	w
@@ -443,6 +462,7 @@ n	169	1	ToName
 a	170	1	black
 a	170	2	Local	0	4
 a	170	3	47	8
+a	168	written	Pixel
 n	168	init	Initialized
 n	171	1	Call
 n	172	1	Name
@@ -478,6 +498,7 @@ n	186	1	ToName
 a	187	1	i
 a	187	2	Local	0	0
 a	187	3	48	11
+a	185	written	i64
 n	185	init	Initialized
 n	188	1	Number
 a	189	1	0000000000000000
@@ -574,6 +595,7 @@ n	221	1	ToName
 a	222	1	warm
 a	222	2	Local	0	4
 a	222	3	56	9
+a	220	written	Pixel[]
 n	220	init	Initialized
 n	223	1	Call
 n	224	1	Name
@@ -598,6 +620,7 @@ n	232	1	ToName
 a	233	1	warmed
 a	233	2	Local	0	5
 a	233	3	57	7
+a	231	written	i64
 n	231	init	Initialized
 n	234	1	Call
 n	235	1	Name
@@ -638,6 +661,7 @@ n	250	1	ToName
 a	251	1	lines
 a	251	2	Local	0	6
 a	251	3	58	7
+a	249	written	string[]
 n	249	init	Initialized
 n	252	1	Call
 n	253	1	Name

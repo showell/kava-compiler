@@ -1,4 +1,4 @@
-const XS        = [1, 2, 3];
+const XS: i64[] = [1, 2, 3];
 function u() {
   XS.length = 9;
   XS.splice(1, 0, 5);

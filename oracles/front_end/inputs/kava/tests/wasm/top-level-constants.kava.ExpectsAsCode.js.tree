@@ -8,6 +8,7 @@ n	4	1	ToName
 a	5	1	LIMIT
 a	5	2	Local	0	0
 a	5	3	5	7
+a	3	written	i32
 n	3	init	Initialized
 n	6	1	Number
 a	7	1	4014000000000000
@@ -21,6 +22,7 @@ n	10	1	ToName
 a	11	1	TWICE
 a	11	2	Local	0	1
 a	11	3	6	7
+a	9	written	i32
 n	9	init	Initialized
 n	12	1	Binary
 a	13	1	Multiply
@@ -41,6 +43,7 @@ n	18	1	ToName
 a	19	1	NAME
 a	19	2	Local	0	2
 a	19	3	7	7
+a	17	written	string
 n	17	init	Initialized
 n	20	1	Text
 a	21	1	fourteen
@@ -53,6 +56,7 @@ n	24	1	ToName
 a	25	1	PLACES
 a	25	2	Local	0	3
 a	25	3	8	7
+a	23	written	i32[]
 n	23	init	Initialized
 n	26	1	ArrayLit
 n	27	1	Single
@@ -89,6 +93,7 @@ n	42	1	ToName
 a	43	1	started
 a	43	2	Local	0	4
 a	43	3	9	5
+a	41	written	i32
 n	41	init	Initialized
 n	44	1	Number
 a	45	1	4008000000000000
@@ -99,6 +104,8 @@ n	46	1	FunctionDefinition
 a	47	name	scaled
 a	47	parameters	x
 n	47	binding	Plain
+a	47	parameter_type	0	i32
+a	47	result	i32
 a	47	names	x
 n	47	statements	Return
 n	49	1	Binary
@@ -128,6 +135,8 @@ n	55	1	FunctionDefinition
 a	56	name	shadowed
 a	56	parameters	LIMIT
 n	56	binding	Plain
+a	56	parameter_type	0	i32
+a	56	result	i32
 a	56	names	LIMIT
 n	56	statements	Return
 n	58	1	Binary
@@ -148,6 +157,7 @@ n	1	statements	FunctionDeclaration
 n	62	1	FunctionDefinition
 a	63	name	sum_places
 n	63	binding	Plain
+a	63	result	i32
 a	63	names	total
 n	63	statements	Declare
 a	65	1	Let
@@ -157,6 +167,7 @@ n	67	1	ToName
 a	68	1	total
 a	68	2	Local	0	0
 a	68	3	20	7
+a	66	written	i32
 n	66	init	Initialized
 n	69	1	Number
 a	70	1	0000000000000000
@@ -209,6 +220,7 @@ n	1	statements	FunctionDeclaration
 n	84	1	FunctionDefinition
 a	85	name	grown
 n	85	binding	Plain
+a	85	result	i64
 n	85	statements	Expression
 n	87	1	Call
 n	88	1	Member
@@ -241,6 +253,8 @@ n	96	1	FunctionDefinition
 a	97	name	outer
 a	97	parameters	n
 n	97	binding	Plain
+a	97	parameter_type	0	i32
+a	97	result	i32
 a	97	names	n
 n	97	statements	If
 n	99	1	Binary

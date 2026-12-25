@@ -5,6 +5,8 @@ n	2	1	FunctionDefinition
 a	3	name	square
 a	3	parameters	x
 n	3	binding	Plain
+a	3	parameter_type	0	i32
+a	3	result	i32
 a	3	names	x
 n	3	statements	Return
 n	5	1	Binary
@@ -28,6 +30,9 @@ a	10	name	hypotenuse_squared
 a	10	parameters	a
 a	10	parameters	b
 n	10	binding	Plain
+a	10	parameter_type	0	i32
+a	10	parameter_type	1	i32
+a	10	result	i32
 a	10	names	a
 a	10	names	b
 n	10	statements	Return
@@ -65,6 +70,8 @@ n	22	1	FunctionDefinition
 a	23	name	is_even
 a	23	parameters	n
 n	23	binding	Plain
+a	23	parameter_type	0	i32
+a	23	result	i32
 a	23	names	n
 n	23	statements	If
 n	25	1	Binary
@@ -109,6 +116,8 @@ n	39	1	FunctionDefinition
 a	40	name	is_odd
 a	40	parameters	n
 n	40	binding	Plain
+a	40	parameter_type	0	i32
+a	40	result	i32
 a	40	names	n
 n	40	statements	If
 n	42	1	Binary
@@ -155,6 +164,10 @@ a	57	parameters	a
 a	57	parameters	b
 a	57	parameters	c
 n	57	binding	Plain
+a	57	parameter_type	0	number
+a	57	parameter_type	1	number
+a	57	parameter_type	2	number
+a	57	result	number
 a	57	names	a
 a	57	names	b
 a	57	names	c
@@ -316,6 +329,8 @@ n	117	1	FunctionDefinition
 a	118	name	triple
 a	118	parameters	x
 n	118	binding	Plain
+a	118	parameter_type	0	i32
+a	118	result	i32
 a	118	names	x
 n	118	statements	Return
 n	120	1	Binary

@@ -5,6 +5,8 @@ n	2	1	FunctionDefinition
 a	3	name	label
 a	3	parameters	x
 n	3	binding	Plain
+a	3	parameter_type	0	i64
+a	3	result	string
 a	3	names	x
 n	3	statements	Return
 n	5	1	Template
@@ -24,6 +26,8 @@ n	8	1	FunctionDefinition
 a	9	name	labels
 a	9	parameters	xs
 n	9	binding	Plain
+a	9	parameter_type	0	i64[]
+a	9	result	string[]
 a	9	names	xs
 a	9	names	out
 n	9	statements	Declare
@@ -34,6 +38,7 @@ n	13	1	ToName
 a	14	1	out
 a	14	2	Local	0	1
 a	14	3	6	9
+a	12	written	string[]
 n	12	init	Initialized
 n	15	1	ArrayLit
 a	16	2	6	25

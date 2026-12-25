@@ -6,6 +6,9 @@ a	3	name	forward
 a	3	parameters	a
 a	3	parameters	b
 n	3	binding	Plain
+a	3	parameter_type	0	i64
+a	3	parameter_type	1	i64
+a	3	result	i64
 a	3	names	a
 a	3	names	b
 a	3	names	q
@@ -18,6 +21,7 @@ n	7	1	ToName
 a	8	1	q
 a	8	2	Local	0	2
 a	8	3	7	9
+a	6	written	i64
 n	6	init	Initialized
 n	9	1	Call
 n	10	1	Name
@@ -44,6 +48,7 @@ n	18	1	ToName
 a	19	1	r
 a	19	2	Local	0	3
 a	19	3	8	9
+a	17	written	i64
 n	17	init	Initialized
 n	20	1	Binary
 a	21	1	Remainder
@@ -85,6 +90,9 @@ a	31	name	reverse
 a	31	parameters	a
 a	31	parameters	b
 n	31	binding	Plain
+a	31	parameter_type	0	i64
+a	31	parameter_type	1	i64
+a	31	result	i64
 a	31	names	a
 a	31	names	b
 a	31	names	r
@@ -97,6 +105,7 @@ n	35	1	ToName
 a	36	1	r
 a	36	2	Local	0	2
 a	36	3	12	9
+a	34	written	i64
 n	34	init	Initialized
 n	37	1	Binary
 a	38	1	Remainder
@@ -118,6 +127,7 @@ n	43	1	ToName
 a	44	1	q
 a	44	2	Local	0	3
 a	44	3	13	9
+a	42	written	i64
 n	42	init	Initialized
 n	45	1	Call
 n	46	1	Name
@@ -164,6 +174,9 @@ a	59	name	floored
 a	59	parameters	a
 a	59	parameters	b
 n	59	binding	Plain
+a	59	parameter_type	0	i64
+a	59	parameter_type	1	i64
+a	59	result	i64
 a	59	names	a
 a	59	names	b
 a	59	names	q
@@ -176,6 +189,7 @@ n	63	1	ToName
 a	64	1	q
 a	64	2	Local	0	2
 a	64	3	17	9
+a	62	written	i64
 n	62	init	Initialized
 n	65	1	Call
 n	66	1	Name
@@ -202,6 +216,7 @@ n	74	1	ToName
 a	75	1	r
 a	75	2	Local	0	3
 a	75	3	18	9
+a	73	written	i64
 n	73	init	Initialized
 n	76	1	Binary
 a	77	1	Remainder
@@ -243,6 +258,9 @@ a	87	name	flooredAfter
 a	87	parameters	a
 a	87	parameters	b
 n	87	binding	Plain
+a	87	parameter_type	0	i64
+a	87	parameter_type	1	i64
+a	87	result	i64
 a	87	names	a
 a	87	names	b
 a	87	names	r
@@ -255,6 +273,7 @@ n	91	1	ToName
 a	92	1	r
 a	92	2	Local	0	2
 a	92	3	22	9
+a	90	written	i64
 n	90	init	Initialized
 n	93	1	Binary
 a	94	1	Remainder
@@ -276,6 +295,7 @@ n	99	1	ToName
 a	100	1	q
 a	100	2	Local	0	3
 a	100	3	23	9
+a	98	written	i64
 n	98	init	Initialized
 n	101	1	Call
 n	102	1	Name
@@ -322,6 +342,9 @@ a	115	name	narrow
 a	115	parameters	a
 a	115	parameters	b
 n	115	binding	Plain
+a	115	parameter_type	0	i32
+a	115	parameter_type	1	i32
+a	115	result	i32
 a	115	names	a
 a	115	names	b
 a	115	names	q
@@ -334,6 +357,7 @@ n	119	1	ToName
 a	120	1	q
 a	120	2	Local	0	2
 a	120	3	27	9
+a	118	written	i32
 n	118	init	Initialized
 n	121	1	Call
 n	122	1	Name
@@ -360,6 +384,7 @@ n	130	1	ToName
 a	131	1	r
 a	131	2	Local	0	3
 a	131	3	28	9
+a	129	written	i32
 n	129	init	Initialized
 n	132	1	Binary
 a	133	1	Remainder
@@ -401,6 +426,9 @@ a	143	name	written
 a	143	parameters	a
 a	143	parameters	b
 n	143	binding	Plain
+a	143	parameter_type	0	i64
+a	143	parameter_type	1	i64
+a	143	result	i64
 a	143	names	a
 a	143	names	b
 a	143	names	q
@@ -413,6 +441,7 @@ n	147	1	ToName
 a	148	1	q
 a	148	2	Local	0	2
 a	148	3	32	9
+a	146	written	i64
 n	146	init	Initialized
 n	149	1	Call
 n	150	1	Name
@@ -457,6 +486,7 @@ n	164	1	ToName
 a	165	1	r
 a	165	2	Local	0	3
 a	165	3	34	9
+a	163	written	i64
 n	163	init	Initialized
 n	166	1	Binary
 a	167	1	Remainder
@@ -498,6 +528,9 @@ a	177	name	crossed
 a	177	parameters	a
 a	177	parameters	b
 n	177	binding	Plain
+a	177	parameter_type	0	i64
+a	177	parameter_type	1	i64
+a	177	result	i64
 a	177	names	a
 a	177	names	b
 a	177	names	q
@@ -510,6 +543,7 @@ n	181	1	ToName
 a	182	1	q
 a	182	2	Local	0	2
 a	182	3	38	9
+a	180	written	i64
 n	180	init	Initialized
 n	183	1	Call
 n	184	1	Name
@@ -536,6 +570,7 @@ n	192	1	ToName
 a	193	1	r
 a	193	2	Local	0	3
 a	193	3	39	9
+a	191	written	i64
 n	191	init	Initialized
 n	194	1	Binary
 a	195	1	Remainder
@@ -577,6 +612,9 @@ a	205	name	walk
 a	205	parameters	n
 a	205	parameters	w
 n	205	binding	Plain
+a	205	parameter_type	0	i64
+a	205	parameter_type	1	i64
+a	205	result	i64
 a	205	names	n
 a	205	names	w
 a	205	names	sum
@@ -588,6 +626,7 @@ n	209	1	ToName
 a	210	1	sum
 a	210	2	Local	0	2
 a	210	3	43	7
+a	208	written	i64
 n	208	init	Initialized
 n	211	1	Number
 a	212	1	0000000000000000
@@ -604,6 +643,7 @@ n	217	1	ToName
 a	218	1	i
 a	218	2	Local	0	0
 a	218	3	44	12
+a	216	written	i64
 n	216	init	Initialized
 n	219	1	Unary
 a	220	1	Negate
@@ -643,6 +683,7 @@ n	233	1	ToName
 a	234	1	row
 a	234	2	Local	0	0
 a	234	3	45	11
+a	232	written	i64
 n	232	init	Initialized
 n	235	1	Call
 n	236	1	Name
@@ -669,6 +710,7 @@ n	244	1	ToName
 a	245	1	column
 a	245	2	Local	0	1
 a	245	3	46	11
+a	243	written	i64
 n	243	init	Initialized
 n	246	1	Binary
 a	247	1	Remainder

@@ -1,7 +1,7 @@
 // A class with no methods: its instance's one field, set by its constructor and read.
 class P {
              
-  constructor(x     ) {
+  constructor(x: i32) {
     this.x = x;
   }
 }

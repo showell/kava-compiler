@@ -1,8 +1,8 @@
 // A difference's smaller side is a number the function's `requires`
 // bounds: an array subtracted is refused, naming a number parameter.
-function f(xs       , k       )                                                                {
-  let s      = 0;
-  for (let i      = k.length; i < xs.length; ++i) s += 1;
+function f(xs: i64[], k: i64[]): i64                                                           {
+  let s: i64 = 0;
+  for (let i: i64 = k.length; i < xs.length; ++i) s += 1;
   return s;
 }
            

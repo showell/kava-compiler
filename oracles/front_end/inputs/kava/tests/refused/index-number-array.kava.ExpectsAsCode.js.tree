@@ -8,6 +8,7 @@ n	4	1	ToName
 a	5	1	xs
 a	5	2	Local	0	0
 a	5	3	1	7
+a	3	written	i64[]
 n	3	init	Initialized
 n	6	1	ArrayLit
 n	7	1	Single
@@ -32,6 +33,7 @@ n	16	1	ToName
 a	17	1	c
 a	17	2	Local	0	1
 a	17	3	2	7
+a	15	written	number
 n	15	init	Initialized
 n	18	1	Number
 a	19	1	3fe0000000000000

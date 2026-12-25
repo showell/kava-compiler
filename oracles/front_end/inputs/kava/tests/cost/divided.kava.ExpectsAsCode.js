@@ -2,10 +2,10 @@
 // `divTrunc(e, k)` and `divFloor(e, k)`, is a part of `e`'s size, as
 // `e / k` is: a loop to half a length is linear in it. The near miss, a
 // divisor that is no literal, is refused/cost-divided-unknown.kava.
-function halved(xs       )                             {
+function halved(xs: i64[]): i64                        {
   const half = div_trunc(xs.length, 2);
-  let s      = 0;
-  for (let i      = 0; i < half; ++i) s += xs[i];
+  let s: i64 = 0;
+  for (let i: i64 = 0; i < half; ++i) s += xs[i];
   return s;
 }
 
@@ -13,10 +13,10 @@ function halved(xs       )                             {
                     
  
 
-function thirds(xs       )                             {
+function thirds(xs: i64[]): i64                        {
   const third = div_floor(xs.length, 3);
-  let s      = 0;
-  for (let i      = 0; i < third; ++i) s += xs[i];
+  let s: i64 = 0;
+  for (let i: i64 = 0; i < third; ++i) s += xs[i];
   return s;
 }
 

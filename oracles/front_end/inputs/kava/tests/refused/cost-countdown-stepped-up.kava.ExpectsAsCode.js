@@ -1,7 +1,7 @@
-function f(xs       )                             {
-  let s      = 0;
-  let r      = 0;
-  for (let i      = xs.length; i > 0; --i) {
+function f(xs: i64[]): i64                        {
+  let s: i64 = 0;
+  let r: i64 = 0;
+  for (let i: i64 = xs.length; i > 0; --i) {
     s += 1;
     if (r < xs.length * xs.length) { ++r; ++i; }
   }

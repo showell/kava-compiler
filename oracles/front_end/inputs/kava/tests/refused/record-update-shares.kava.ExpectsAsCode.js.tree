@@ -1,71 +1,77 @@
 kava-tree 1
 n	0	program	Block
+n	1	statements	TypeAlias
+a	2	name	Bag
+a	2	body	{ items: i64[], count: i64 }
+a	2	at	2	1
 n	1	statements	Declare
-a	2	1	Const
-n	2	2	Declarator
-n	3	pattern	Leaf
-n	4	1	ToName
-a	5	1	one
-a	5	2	Local	0	0
-a	5	3	3	7
-n	3	init	Initialized
-n	6	1	ObjectLit
-n	7	1	Field
-n	8	1	Property
-a	9	key	items
-n	9	value	ArrayLit
-n	10	1	Single
-n	11	1	Number
-a	12	1	3ff0000000000000
-a	12	2	Integer
-a	10	2	3	27
-n	7	1	Field
-n	13	1	Property
-a	14	key	count
-n	14	value	Number
-a	15	1	3ff0000000000000
-a	15	2	Integer
-a	3	at	3	7
+a	3	1	Const
+n	3	2	Declarator
+n	4	pattern	Leaf
+n	5	1	ToName
+a	6	1	one
+a	6	2	Local	0	0
+a	6	3	3	7
+a	4	written	Bag
+n	4	init	Initialized
+n	7	1	ObjectLit
+n	8	1	Field
+n	9	1	Property
+a	10	key	items
+n	10	value	ArrayLit
+n	11	1	Single
+n	12	1	Number
+a	13	1	3ff0000000000000
+a	13	2	Integer
+a	11	2	3	27
+n	8	1	Field
+n	14	1	Property
+a	15	key	count
+n	15	value	Number
+a	16	1	3ff0000000000000
+a	16	2	Integer
+a	4	at	3	7
 n	1	statements	Declare
-a	16	1	Const
-n	16	2	Declarator
-n	17	pattern	Leaf
-n	18	1	ToName
-a	19	1	two
-a	19	2	Local	0	1
-a	19	3	4	7
-n	17	init	Initialized
-n	20	1	ObjectLit
-n	21	1	Spread
-n	22	1	Name
-a	23	1	one
-a	23	2	Local	0	0
-a	23	3	4	23
-a	22	2	4	20
-n	21	1	Field
-n	24	1	Property
-a	25	key	count
-n	25	value	Number
-a	26	1	4000000000000000
-a	26	2	Integer
-a	17	at	4	7
+a	17	1	Const
+n	17	2	Declarator
+n	18	pattern	Leaf
+n	19	1	ToName
+a	20	1	two
+a	20	2	Local	0	1
+a	20	3	4	7
+a	18	written	Bag
+n	18	init	Initialized
+n	21	1	ObjectLit
+n	22	1	Spread
+n	23	1	Name
+a	24	1	one
+a	24	2	Local	0	0
+a	24	3	4	23
+a	23	2	4	20
+n	22	1	Field
+n	25	1	Property
+a	26	key	count
+n	26	value	Number
+a	27	1	4000000000000000
+a	27	2	Integer
+a	18	at	4	7
 n	1	statements	Expression
-n	27	1	Call
-n	28	1	Name
-a	29	1	print_line
-a	29	2	Global	19
-a	29	3	5	1
-n	28	2	Single
-n	30	1	Template
-a	31	1	
-a	31	1	
-n	31	2	Name
-a	32	1	two
-a	32	2	Local	0	1
-a	32	3	5	15
-a	31	3	5	13
-a	28	3	5	11
-n	1	scoping	Scoped
-a	33	1	one
+n	28	1	Call
+n	29	1	Name
+a	30	1	print_line
+a	30	2	Global	19
+a	30	3	5	1
+n	29	2	Single
+n	31	1	Template
+a	32	1	
+a	32	1	
+n	32	2	Name
 a	33	1	two
+a	33	2	Local	0	1
+a	33	3	5	15
+a	32	3	5	13
+a	29	3	5	11
+n	1	scoping	Scoped
+a	34	1	one
+a	34	1	two
 a	1	capture	CapturesNothing

@@ -12,23 +12,23 @@
 // `*=`, `%=`, `toI32` and `toI64`.
 // node prints -0 for those; the port is held to its checked build
 // (kava/tests/wasm/integer-checked.checked.out), which prints 0.
-function wide(s     , d     , k     )      {
+function wide(s: i64, d: i64, k: i64): i64 {
   return s + d * k;
 }
-function lin(r     , w     , c     )      {
+function lin(r: i64, w: i64, c: i64): i64 {
   return r * w + c;
 }
-function trunc(a     , b     )      {
+function trunc(a: i64, b: i64): i64 {
   return div_trunc(a, b);
 }
-function floor(a     , b     )      {
+function floor(a: i64, b: i64): i64 {
   return div_floor(a, b);
 }
-function rem(a     , b     )      {
+function rem(a: i64, b: i64): i64 {
   return a % b;
 }
-const edges        = [0, 1, -1, 2, -2, 67108863, -67108863, 67108864, -67108864, 67108865, -67108865, 94906265, -94906265];
-let sum      = 0;
+const edges: i64[] = [0, 1, -1, 2, -2, 67108863, -67108863, 67108864, -67108864, 67108865, -67108865, 94906265, -94906265];
+let sum: i64 = 0;
 for (const d of edges) {
   for (const k of edges) sum = (sum * 31 + wide(0, d, k) % 1000000007) % 1000000007;
 }
@@ -37,33 +37,33 @@ print_line(`${wide(0, 67108864, 67108864)} ${wide(0, -67108864, 67108864)} ${wid
 print_line(`${wide(0, 2147483648, 4194303)} ${wide(-1, -2147483648, 4194303)} ${wide(0, 4194303, -2147483648)}`);
 print_line(`${wide(0, 9007199254740991, 1)} ${wide(0, -9007199254740991, 1)} ${wide(0, 9007199254740991, -1)} ${wide(0, 1, -9007199254740991)}`);
 print_line(`${wide(0, 94906265, 94906265)} ${wide(-9007199254740991, 94906265, 94906265)} ${wide(5, 0, -9007199254740991)} ${wide(-5, -9007199254740991, 0)}`);
-const pairs        = [7, 2, -7, 2, 7, -2, -7, -2, 0, -5, 0, 5, -1, 5, 1, -5, 6, -3, -6, 3, 9007199254740991, 2, -9007199254740991, 3, 9007199254740991, -1, -9007199254740991, -1, 9007199254740991, 9007199254740990, 9007199254740990, 9007199254740991, -9007199254740990, 9007199254740991, 2147483647, -1, -2147483648, -1];
-for (let i      = 0; i + 1 < pairs.length; i += 2) {
-  const a      = pairs[i];
-  const b      = pairs[i + 1];
+const pairs: i64[] = [7, 2, -7, 2, 7, -2, -7, -2, 0, -5, 0, 5, -1, 5, 1, -5, 6, -3, -6, 3, 9007199254740991, 2, -9007199254740991, 3, 9007199254740991, -1, -9007199254740991, -1, 9007199254740991, 9007199254740990, 9007199254740990, 9007199254740991, -9007199254740990, 9007199254740991, 2147483647, -1, -2147483648, -1];
+for (let i: i64 = 0; i + 1 < pairs.length; i += 2) {
+  const a: i64 = pairs[i];
+  const b: i64 = pairs[i + 1];
   print_line(`${a} ${b} ${trunc(a, b)} ${floor(a, b)} ${rem(a, b)}`);
 }
 print_line(`${lin(-5, 0, 0)} ${lin(0, -5, 0)} ${lin(199, 200, 199)} ${lin(-94906265, 94906265, 5)} ${lin(2147483648, 4194303, -1)}`);
-let near      = 0;
-for (let i      = 9007199254740985; i < 9007199254740991; ++i) near = near + (i - 9007199254740985);
-const top      = 9007199254740991;
-for (let i      = top - 3; i < top; ++i) near = near + 1;
+let near: i64 = 0;
+for (let i: i64 = 9007199254740985; i < 9007199254740991; ++i) near = near + (i - 9007199254740985);
+const top: i64 = 9007199254740991;
+for (let i: i64 = top - 3; i < top; ++i) near = near + 1;
 print_line(`${near}`);
-let walked      = 0;
-for (let i      = -50; i < 50; ++i) walked = walked + div_trunc(i, 7) * 3 + div_floor(i, 7) + i % 7;
+let walked: i64 = 0;
+for (let i: i64 = -50; i < 50; ++i) walked = walked + div_trunc(i, 7) * 3 + div_floor(i, 7) + i % 7;
 print_line(`${walked}`);
-function negated(a     )      {
+function negated(a: i64): i64 {
   return -a;
 }
-function negated32(a     )      {
+function negated32(a: i32): i32 {
   return -a;
 }
-const n         = -0;
-let x      = 0;
+const n: number = -0;
+let x: i64 = 0;
 x = -x;
-let m      = -5;
+let m: i64 = -5;
 m *= 0;
-let r      = -6;
+let r: i64 = -6;
 r %= 3;
 print_line(`${negated(0)} ${negated32(0)} ${x} ${m} ${r} ${to_i64(n)} ${to_i32(n)} ${to_i64(-0)}`);
 print_line(`${math_min(0, rem(-6, 3))} ${math_max(rem(-4, 2), 0)} ${div_trunc(walked - walked, -3)}`);

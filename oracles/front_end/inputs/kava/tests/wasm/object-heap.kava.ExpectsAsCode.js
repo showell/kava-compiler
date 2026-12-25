@@ -3,14 +3,14 @@
 // `allocate`), past the 32 MiB where node 22's fast `fd_write` read a stale
 // memory (wasm/host.mjs), and a line is printed before the growth and one
 // after it.
-function point(i     )                             {
+function point(i: i64): { x: i64, y: i64, z: i64 } {
   return { x: i, y: i + 1, z: i + 2 };
 }
 
 print_line("before");
-let sum      = 0;
-for (let i      = 0; i < 400000; ++i) {
-  const p                             = point(i);
+let sum: i64 = 0;
+for (let i: i64 = 0; i < 400000; ++i) {
+  const p: { x: i64, y: i64, z: i64 } = point(i);
   sum = sum + p.x + p.y + p.z;
 }
 print_line(`after ${sum}`);

@@ -5,6 +5,8 @@ n	2	1	FunctionDefinition
 a	3	name	length_of
 a	3	parameters	vs
 n	3	binding	Plain
+a	3	parameter_type	0	i64[]
+a	3	result	i64
 a	3	names	vs
 n	3	statements	Return
 n	5	1	Member
@@ -23,6 +25,8 @@ n	8	1	FunctionDefinition
 a	9	name	reads
 a	9	parameters	xs
 n	9	binding	Plain
+a	9	parameter_type	0	i64[]
+a	9	result	i64
 a	9	names	xs
 a	9	names	out
 a	9	names	t
@@ -35,6 +39,7 @@ n	13	1	ToName
 a	14	1	out
 a	14	2	Local	0	1
 a	14	3	11	9
+a	12	written	i64[]
 n	12	init	Initialized
 n	15	1	ArrayLit
 a	16	2	11	22
@@ -47,6 +52,7 @@ n	19	1	ToName
 a	20	1	t
 a	20	2	Local	0	2
 a	20	3	12	7
+a	18	written	i64
 n	18	init	Initialized
 n	21	1	Number
 a	22	1	0000000000000000
@@ -63,6 +69,7 @@ n	27	1	ToName
 a	28	1	i
 a	28	2	Local	0	0
 a	28	3	13	12
+a	26	written	i64
 n	26	init	Initialized
 n	29	1	Number
 a	30	1	0000000000000000
@@ -173,6 +180,7 @@ n	70	1	ToName
 a	71	1	seen
 a	71	2	Local	0	0
 a	71	3	16	11
+a	69	written	Set<i64>
 n	69	init	Initialized
 n	72	1	New
 n	73	1	Name
@@ -241,6 +249,7 @@ n	9	statements	FunctionDeclaration
 n	95	1	FunctionDefinition
 a	96	name	measured
 n	96	binding	Plain
+a	96	result	i64
 n	96	statements	Return
 n	98	1	Member
 n	99	1	Name
@@ -263,6 +272,9 @@ a	102	name	pair
 a	102	parameters	a
 a	102	parameters	b
 n	102	binding	Plain
+a	102	parameter_type	0	i64[]
+a	102	parameter_type	1	i64[]
+a	102	result	i64
 a	102	names	a
 a	102	names	b
 a	102	names	s
@@ -274,6 +286,7 @@ n	106	1	ToName
 a	107	1	s
 a	107	2	Local	0	2
 a	107	3	30	7
+a	105	written	i64
 n	105	init	Initialized
 n	108	1	Number
 a	109	1	0000000000000000
@@ -323,6 +336,8 @@ n	122	1	FunctionDefinition
 a	123	name	collected
 a	123	parameters	xs
 n	123	binding	Plain
+a	123	parameter_type	0	i64[]
+a	123	result	i64
 a	123	names	xs
 a	123	names	items
 a	123	names	n
@@ -334,6 +349,7 @@ n	127	1	ToName
 a	128	1	items
 a	128	2	Local	0	1
 a	128	3	40	9
+a	126	written	i64[]
 n	126	init	Initialized
 n	129	1	ArrayLit
 a	130	2	40	24
@@ -346,6 +362,7 @@ n	133	1	ToName
 a	134	1	n
 a	134	2	Local	0	2
 a	134	3	41	7
+a	132	written	i64
 n	132	init	Initialized
 n	135	1	Number
 a	136	1	0000000000000000

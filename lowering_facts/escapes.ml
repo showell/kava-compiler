@@ -516,8 +516,8 @@ and plain_value st u (e : expression) : int option =
   | Optional_member _ | Optional_index _ | Optional_call _ | Chain _ -> refused_form "an optional form"
   | Function f -> refused_form ~at:f.position "a function value"
   | Written _ -> .
-  | New (_, _, p) when Map_forms.is_made e -> Some (site st u Collection ~position:(Some p) e ~keys:[])
-  | New (_, _, p) -> refused_form ~at:p "`new`"
+  | New (_, _, _, p) when Map_forms.is_made e -> Some (site st u Collection ~position:(Some p) e ~keys:[])
+  | New (_, _, _, p) -> refused_form ~at:p "`new`"
   | Instance _ -> refused_form "a class instance"
   | Instance_of (_, _, _, p) -> refused_form ~at:p "`instanceof`"
 
@@ -983,7 +983,7 @@ let site_number t (e : expression) =
   | Call { callee = Member { key = "split"; _ }; position; _ } -> at Split position
   | Call { callee = Member { key; _ }; position; _ } when Text_methods.is_remade key -> at Remade position
   | Index { position; _ } -> at Remade position
-  | New (_, _, position) -> at Collection position
+  | New (_, _, _, position) -> at Collection position
   | _ -> None
 
 let write_site_number t (w : write) =

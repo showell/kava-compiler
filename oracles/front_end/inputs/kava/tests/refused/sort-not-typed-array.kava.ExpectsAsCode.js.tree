@@ -46,6 +46,7 @@ n	22	1	ToName
 a	23	1	order
 a	23	2	Local	0	1
 a	23	3	6	7
+a	21	written	i32
 n	21	init	Initialized
 n	24	1	Call
 n	25	1	Member

@@ -14,11 +14,11 @@
 //
 //@ n 2
 //@ bound 2.15
-function reading(seed     )   
-          
-               
-       
-               {
+function reading(seed: i32): {
+//@ repeat
+  field_K: i32,
+//@ end
+  count: i32 } {
   return {
 //@ repeat
     field_K: seed % 9,
@@ -26,22 +26,22 @@ function reading(seed     )
     count: seed };
 }
 
-function summed(r   
-          
-               
-       
-              )      {
-  let total      = r.count;
+function summed(r: {
+//@ repeat
+  field_K: i32,
+//@ end
+  count: i32 }): i32 {
+  let total: i32 = r.count;
 //@ repeat
   total = total % 1000 + r.field_K;
 //@ end
   return total;
 }
 
-function histories(seed     )      {
-  let kept      = 0;
+function histories(seed: i32): i32 {
+  let kept: i32 = 0;
 //@ repeat
-  const history_K        = [];
+  const history_K: i32[] = [];
   history_K.push(seed);
   for (const h of history_K) kept = kept % 1000 + h;
 //@ end

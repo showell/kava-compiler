@@ -336,7 +336,7 @@ let () =
   match Reader_state.read_whole st (fun () -> ()) with
   | Error _ -> check "the cuts read" false
   | Ok facts ->
-    check "strip cuts: ordinary code's alone, in the order given" (facts.strip_cuts = [ cut 0; cut 6; cut 4 ]);
+    check "strip cuts: ordinary code's alone, in the order given" (Reader_facts.vm_spans facts = [ cut 0; cut 6; cut 4 ]);
     check "the code restored after each" (Reader_state.code st = Ordinary)
 
 let () =
@@ -390,7 +390,7 @@ let () =
   match Reader_state.read_whole st (fun () -> ()) with
   | Error _ -> check "the deletions read" false
   | Ok facts ->
-    same "the cuts: the clause and the whole ghost" (applied text facts.strip_cuts) "f(a) {\n\n}"
+    same "the cuts: the clause and the whole ghost" (applied text (Reader_facts.vm_spans facts)) "f(a) {\n\n}"
 
 let reader_refusal text =
   match Kava_reader.read ~file:"t.kava" text with
@@ -427,7 +427,7 @@ let () =
 let () =
   let text = "function f(xs) { return 1; }\nsize f(n: i32): i32[] { return [n]; }\n" in
   let facts = facts_of text in
-  same "the generator is cut whole" (applied text facts.strip_cuts) "function f(xs) { return 1; }\n\n";
+  same "the generator is cut whole" (applied text (Reader_facts.vm_spans facts)) "function f(xs) { return 1; }\n\n";
   check "its typed parameter's cut is dropped for the whole" (List.length facts.strip_cuts = 1);
   check "it sizes `f`" (facts.sized_functions = [ "f" ]);
   same "a second generator for one function"

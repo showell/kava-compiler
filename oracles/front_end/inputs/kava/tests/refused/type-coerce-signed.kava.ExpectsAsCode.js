@@ -1,4 +1,4 @@
-function f(s        )      {
+function f(s: string): i64 {
   const z = +s;
   return 1;
 }

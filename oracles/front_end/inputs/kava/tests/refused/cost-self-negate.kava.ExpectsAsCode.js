@@ -1,8 +1,8 @@
-function f(xs       )                             {
-  let n      = xs.length;
+function f(xs: i64[]): i64                        {
+  let n: i64 = xs.length;
   for (const x of xs) n = -(-n - xs.length);
-  let s      = 0;
-  for (let i      = 0; i < n; ++i) s += 1;
+  let s: i64 = 0;
+  for (let i: i64 = 0; i < n; ++i) s += 1;
   return s;
 }
            

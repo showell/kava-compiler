@@ -2,34 +2,34 @@
 // of many keys whose entries grow past 4, 8 and 16 (js-x86's capacities),
 // and an object holding an object. The port names its record types by
 // aliases, each exactly its definition.
-                              
-                                                    
-                                                   
-                                                                                                                                                                                                       
-function bump(c         )          {
+type Counter = { count: i32 };
+type Made = { x: i32, y: i32, inner: { sum: i32 } };
+type Stack = { items: i32[], inner: { sum: i32 } };
+type Wide = { k0: i32, k1: i32, k2: i32, k3: i32, k4: i32, k5: i32, k6: i32, k7: i32, k8: i32, k9: i32, k10: i32, k11: i32, k12: i32, k13: i32, k14: i32, k15: i32, k16: i32, k17: i32, last: string };
+function bump(c: Counter): Counter {
   c.count += 1;
   return c;
 }
-function made(x     , y     )       {
+function made(x: i32, y: i32): Made {
   return { x: x, y: y, inner: { sum: x + y } };
 }
-function sum(st       )      {
-  let t      = 0;
+function sum(st: Stack): i32 {
+  let t: i32 = 0;
   for (const v of st.items) t = t + v;
   return t + st.inner.sum;
 }
 function main() {
-  const c          = { count: 0 };
-  const same          = bump(bump(c));
+  const c: Counter = { count: 0 };
+  const same: Counter = bump(bump(c));
   print_line(`${c.count} ${same === c ? "same" : "not"} ${same !== c ? "not" : "same"}`);
-  const p       = made(2, 3);
-  const q       = made(2, 3);
+  const p: Made = made(2, 3);
+  const q: Made = made(2, 3);
   print_line(`${p === q ? "same" : "not"} ${p === p ? "same" : "not"} ${p.inner.sum} ${q.x}`);
-  const st        = { items: [1, 2, 3], inner: p.inner };
+  const st: Stack = { items: [1, 2, 3], inner: p.inner };
   print_line(`${sum(st)}`);
   p.inner.sum = 100;
   print_line(`${sum(st)} ${st.inner === p.inner ? "shared" : "apart"}`);
-  const wide       = { k0: 0, k1: 1, k2: 2, k3: 3, k4: 4, k5: 5, k6: 6, k7: 7, k8: 8, k9: 9, k10: 10, k11: 11, k12: 12, k13: 13, k14: 14, k15: 15, k16: 16, k17: 17, last: "end" };
+  const wide: Wide = { k0: 0, k1: 1, k2: 2, k3: 3, k4: 4, k5: 5, k6: 6, k7: 7, k8: 8, k9: 9, k10: 10, k11: 11, k12: 12, k13: 13, k14: 14, k15: 15, k16: 16, k17: 17, last: "end" };
   wide.k16 = wide.k16 * 2;
   print_line(`${wide.k0} ${wide.k3} ${wide.k4} ${wide.k8} ${wide.k15} ${wide.k16} ${wide.k17} ${wide.last}`);
 }

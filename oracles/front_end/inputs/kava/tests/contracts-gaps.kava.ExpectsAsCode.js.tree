@@ -8,6 +8,7 @@ n	4	1	ToName
 a	5	1	STEP
 a	5	2	Local	0	0
 a	5	3	4	7
+a	3	written	i64
 n	3	init	Initialized
 n	6	1	Number
 a	7	1	4030000000000000
@@ -21,6 +22,7 @@ n	10	1	ToName
 a	11	1	TWICE
 a	11	2	Local	0	1
 a	11	3	5	7
+a	9	written	i64
 n	9	init	Initialized
 n	12	1	Binary
 a	13	1	Multiply
@@ -39,6 +41,9 @@ a	17	name	gap
 a	17	parameters	a
 a	17	parameters	b
 n	17	binding	Plain
+a	17	parameter_type	0	i32
+a	17	parameter_type	1	i32
+a	17	result	i32
 a	17	names	a
 a	17	names	b
 n	17	statements	Return
@@ -62,6 +67,8 @@ n	23	1	FunctionDefinition
 a	24	name	first_clipped
 a	24	parameters	xs
 n	24	binding	Plain
+a	24	parameter_type	0	i64[]
+a	24	result	i64
 a	24	names	xs
 a	24	names	x0
 n	24	statements	If
@@ -91,6 +98,7 @@ n	36	1	ToName
 a	37	1	x0
 a	37	2	Local	0	1
 a	37	3	15	7
+a	35	written	i64
 n	35	init	Initialized
 n	38	1	Index
 n	39	1	Name
@@ -139,6 +147,8 @@ n	53	1	FunctionDefinition
 a	54	name	positive
 a	54	parameters	n
 n	54	binding	Plain
+a	54	parameter_type	0	i64
+a	54	result	i64
 a	54	names	n
 n	54	statements	Return
 n	56	1	Name
@@ -153,6 +163,7 @@ n	1	statements	FunctionDeclaration
 n	58	1	FunctionDefinition
 a	59	name	steps
 n	59	binding	Plain
+a	59	result	i64
 n	59	statements	Return
 n	61	1	Binary
 a	62	1	Add
@@ -188,6 +199,8 @@ n	71	1	FunctionDefinition
 a	72	name	byte
 a	72	parameters	b
 n	72	binding	Plain
+a	72	parameter_type	0	i32
+a	72	result	i32
 a	72	names	b
 n	72	statements	Return
 n	74	1	Name
@@ -203,6 +216,8 @@ n	76	1	FunctionDefinition
 a	77	name	low_bytes
 a	77	parameters	ds
 n	77	binding	Plain
+a	77	parameter_type	0	i32[]
+a	77	result	i32
 a	77	names	ds
 a	77	names	total
 n	77	statements	Declare
@@ -213,6 +228,7 @@ n	81	1	ToName
 a	82	1	total
 a	82	2	Local	0	1
 a	82	3	37	7
+a	80	written	i32
 n	80	init	Initialized
 n	83	1	Number
 a	84	1	0000000000000000

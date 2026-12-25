@@ -5,6 +5,8 @@ n	2	1	FunctionDefinition
 a	3	name	f
 a	3	parameters	xs
 n	3	binding	Plain
+a	3	parameter_type	0	i64[]
+a	3	result	i64
 a	3	names	xs
 a	3	names	n0
 a	3	names	s
@@ -33,6 +35,7 @@ n	14	1	ToName
 a	15	1	s
 a	15	2	Local	0	2
 a	15	3	3	7
+a	13	written	i64
 n	13	init	Initialized
 n	16	1	Number
 a	17	1	0000000000000000

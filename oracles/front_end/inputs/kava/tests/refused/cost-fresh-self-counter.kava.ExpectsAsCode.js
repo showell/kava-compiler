@@ -1,12 +1,12 @@
-function f(xs       )                                {
+function f(xs: i64[]): i64                           {
   // n = n + 1 in nested loops: n^2, then a loop to n inside a loop.
-  let n      = 0;
+  let n: i64 = 0;
   for (const a of xs) {
     for (const b of xs) n = n + 1;
   }
-  let t      = 0;
+  let t: i64 = 0;
   for (const a of xs) {
-    for (let i      = 0; i < n; ++i) t += i;
+    for (let i: i64 = 0; i < n; ++i) t += i;
   }
   return t;
 }

@@ -9,39 +9,39 @@
 //
 // Typed, a parameter that takes a fraction is a number, and an integer
 // reaches it by `toNumber`.
-function scaled(i     , k     )      {
+function scaled(i: i32, k: i32): i32 {
   return i * k + 1;
 }
-function halves(n        , x        )         {
+function halves(n: number, x: number): number {
   return n + x;
 }
-function rewritten(n        )         {
+function rewritten(n: number): number {
   n = n / 4;
   return n;
 }
-function down(n     )      {
+function down(n: i32): i32 {
   if (n <= 0) return 0;
   return n + down(n - 1);
 }
-function bucket(n     , w     )         {
+function bucket(n: i32, w: i32): number {
   return math_floor(to_number(n) / to_number(w));
 }
-function digit(bits     , place     )         {
+function digit(bits: i32, place: i32): number {
   return math_floor(to_number(bits) / to_number(place)) % 4;
 }
-let total      = 0;
-for (let i      = 0; i < 13; ++i) total = total + scaled(i - 6, 3);
+let total: i32 = 0;
+for (let i: i32 = 0; i < 13; ++i) total = total + scaled(i - 6, 3);
 print_line(`${total} ${scaled(-5, 2)} ${scaled(0, 0)}`);
-let buckets         = 0;
-for (let i      = 0; i < 21; ++i) buckets = buckets + bucket(i - 10, 4) * 100 + bucket(i, 3);
+let buckets: number = 0;
+for (let i: i32 = 0; i < 21; ++i) buckets = buckets + bucket(i - 10, 4) * 100 + bucket(i, 3);
 print_line(`${buckets}`);
-let mixed         = 0;
-for (let i      = 0; i < 5; ++i) mixed = mixed + halves(to_number(i), 0.25);
+let mixed: number = 0;
+for (let i: i32 = 0; i < 5; ++i) mixed = mixed + halves(to_number(i), 0.25);
 print_line(`${mixed}`);
-let last      = 0;
-for (let i      = 0; i < 10; ++i) last = i;
+let last: i32 = 0;
+for (let i: i32 = 0; i < 10; ++i) last = i;
 print_line(`${scaled(last, 7)} ${rewritten(to_number(last))} ${rewritten(3)}`);
 print_line(`${down(10)} ${down(0)} ${down(-3)}`);
-let digits         = 0;
-for (let bits      = 0; bits < 1000; ++bits) digits = digits + digit(bits, 16) + digit(bits, 1);
+let digits: number = 0;
+for (let bits: i32 = 0; bits < 1000; ++bits) digits = digits + digit(bits, 16) + digit(bits, 1);
 print_line(`${digits}`);

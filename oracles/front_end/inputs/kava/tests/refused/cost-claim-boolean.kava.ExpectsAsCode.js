@@ -1,6 +1,6 @@
 // A boolean is no size.
-function total(b         )                     {
-  let t      = 0;
+function total(b: boolean): i64                {
+  let t: i64 = 0;
   return t;
 }
 

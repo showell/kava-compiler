@@ -6,6 +6,9 @@ a	3	name	quartered
 a	3	parameters	places
 a	3	parameters	program
 n	3	binding	Plain
+a	3	parameter_type	0	i64[]
+a	3	parameter_type	1	i64
+a	3	result	i64
 a	3	names	places
 a	3	names	program
 a	3	names	total
@@ -17,6 +20,7 @@ n	7	1	ToName
 a	8	1	total
 a	8	2	Local	0	2
 a	8	3	11	7
+a	6	written	i64
 n	6	init	Initialized
 n	9	1	Number
 a	10	1	0000000000000000
@@ -88,6 +92,8 @@ n	31	1	FunctionDefinition
 a	32	name	widened
 a	32	parameters	places
 n	32	binding	Plain
+a	32	parameter_type	0	i32[]
+a	32	result	i64
 a	32	names	places
 a	32	names	total
 n	32	statements	Declare
@@ -98,6 +104,7 @@ n	36	1	ToName
 a	37	1	total
 a	37	2	Local	0	1
 a	37	3	17	7
+a	35	written	i64
 n	35	init	Initialized
 n	38	1	Number
 a	39	1	0000000000000000
@@ -164,6 +171,8 @@ n	58	1	FunctionDefinition
 a	59	name	inner
 a	59	parameters	x
 n	59	binding	Plain
+a	59	parameter_type	0	i64
+a	59	result	i64
 a	59	names	x
 n	59	statements	Return
 n	61	1	Binary
@@ -185,6 +194,8 @@ n	65	1	FunctionDefinition
 a	66	name	outer
 a	66	parameters	x
 n	66	binding	Plain
+a	66	parameter_type	0	i64
+a	66	result	i64
 a	66	names	x
 n	66	statements	Return
 n	68	1	Binary
@@ -213,6 +224,8 @@ n	75	1	FunctionDefinition
 a	76	name	called
 a	76	parameters	places
 n	76	binding	Plain
+a	76	parameter_type	0	i64[]
+a	76	result	i64
 a	76	names	places
 a	76	names	total
 n	76	statements	Declare
@@ -223,6 +236,7 @@ n	80	1	ToName
 a	81	1	total
 a	81	2	Local	0	1
 a	81	3	32	7
+a	79	written	i64
 n	79	init	Initialized
 n	82	1	Number
 a	83	1	0000000000000000
@@ -284,6 +298,9 @@ a	101	name	chosen
 a	101	parameters	places
 a	101	parameters	k
 n	101	binding	Plain
+a	101	parameter_type	0	i64[]
+a	101	parameter_type	1	i64
+a	101	result	i64
 a	101	names	places
 a	101	names	k
 a	101	names	total
@@ -295,6 +312,7 @@ n	105	1	ToName
 a	106	1	total
 a	106	2	Local	0	2
 a	106	3	38	7
+a	104	written	i64
 n	104	init	Initialized
 n	107	1	Number
 a	108	1	0000000000000000
@@ -377,6 +395,7 @@ n	134	1	ToName
 a	135	1	places
 a	135	2	Local	0	6
 a	135	3	43	7
+a	133	written	i64[]
 n	133	init	Initialized
 n	136	1	ArrayLit
 n	137	1	Single
@@ -413,6 +432,7 @@ n	152	1	ToName
 a	153	1	empty
 a	153	2	Local	0	7
 a	153	3	44	7
+a	151	written	i64[]
 n	151	init	Initialized
 n	154	1	ArrayLit
 a	155	2	44	22

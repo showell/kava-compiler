@@ -94,7 +94,7 @@ The reader reads types until step 6, since it still reads ghost regions, size ge
 
 ### Known unknowns
 
-- **The parser must decide what the reader decides with token lookahead:** `a < b` against `new Map<K, V>`, and an arrow's typed parameters (`Type_aliases.is_declaration_start`, speculative reads). This is the first place step 2 can break.
+- **The parser decides what the reader decided with token lookahead** (settled in step 3): an arrow's typed result is read when the closing `)` is followed by `:`, a type the grammar takes, and `=>`, as the reader's `is_arrow` reads it; `new Map<K, V>` and `new Set<T>` are read at the callee's own name, and `new` of any other name followed by `<` stays refused. Plain JavaScript's `c ? (a) : b => e` is then read as a typed arrow and refused for want of its `:` (`test_programs/front-end-extra/arrow-typed-in-consequent.js`): never misread, since the typed reading always needs one `:` more than JavaScript's. No program writes it.
 - **Trap messages, the expect split's quoted line (`Reader_expects.joined_line`) and some refusals quote token spellings.** Spelled from the tree, a few oracles' bytes may move, each move deliberate.
 - **The VM's JavaScript corpus runs through a grammar with contextual words** (`own`, `ghost`, `expect`, `size`, `type`, `cost`), each a word only where an annotation can stand.
 - **Refusal places,** for a refusal that moves from the reader's step to the parser's.

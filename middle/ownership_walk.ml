@@ -506,7 +506,7 @@ and expression_walked (code : Ast.expression) handling (flow : flow) : flow =
     let alternate_flow = expression no handling tested in
     either consequent_flow alternate_flow
   | Function definition -> function_made definition flow None
-  | New (callee, arguments, _) -> elements arguments Kept (expression callee Lent flow)
+  | New (callee, arguments, _, _) -> elements arguments Kept (expression callee Lent flow)
   | Instance (_, methods) -> expression methods (Moved Stored) flow
   | Instance_of (given, class_expression, _, _) -> operands given Lent class_expression Lent flow
   | Number _ | Text _ | Boolean _ | Null | Undefined -> flow

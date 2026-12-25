@@ -8,6 +8,7 @@ n	4	1	ToName
 a	5	1	a
 a	5	2	Local	0	0
 a	5	3	1	7
+a	3	written	number
 n	3	init	Initialized
 n	6	1	Number
 a	7	1	3ff8000000000000

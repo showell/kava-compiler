@@ -3,20 +3,20 @@
 // product 46341 * 46341 passes 2^31 - 1 and stops the program with checked
 // mode's message. The near miss first: the same products through a
 // `number` parameter, which no i32 bounds, print whole.
-function mul(x     , y     )      {
+function mul(x: i32, y: i32): i32 {
   return x * y;
 }
-function wide(x        , y        )         {
+function wide(x: number, y: number): number {
   return x * y;
 }
-function widened(n     )         {
-  let last         = 0;
-  for (let i      = 0; i < n; ++i) last = wide(to_number(i) + 46339, to_number(i) + 46339);
+function widened(n: i32): number {
+  let last: number = 0;
+  for (let i: i32 = 0; i < n; ++i) last = wide(to_number(i) + 46339, to_number(i) + 46339);
   return last;
 }
-function go(n     )      {
-  let last      = 0;
-  for (let i      = 0; i < n; ++i) {
+function go(n: i32): i32 {
+  let last: i32 = 0;
+  for (let i: i32 = 0; i < n; ++i) {
     last = mul(i + 46339, i + 46339);
     print_line(`${last}`);
   }

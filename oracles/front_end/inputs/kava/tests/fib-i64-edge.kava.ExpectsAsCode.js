@@ -2,14 +2,14 @@
 // (LANGUAGE.md). F(78) = 8944394323791464 fits; F(79) = 14472334024676221
 // is past 2^53 - 1, so checked mode traps its `+` with `i64 overflow`.
 // The loop computes F(n) last, never F(n + 1).
-function fib(n     )      {
+function fib(n: i32): i64 {
   if (n < 1) {
     return 0;
   }
-  let a      = 0;
-  let b      = 1;
-  for (let i      = 1; i < n; ++i) {
-    const next      = a + b;
+  let a: i64 = 0;
+  let b: i64 = 1;
+  for (let i: i32 = 1; i < n; ++i) {
+    const next: i64 = a + b;
     a = b;
     b = next;
   }

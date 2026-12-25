@@ -2,19 +2,19 @@
 // leaves it by its label: a `break` to another label, or of a loop inside,
 // stays inside. The near miss, a `break` to the block's own label, is
 // refused/type-reaches-end-labelled.kava.
-function f(c         )      {
+function f(c: boolean): i64 {
   out: {
     inner: {
       if (c) break inner;
     }
-    for (let i      = 0; i < 3; ++i) {
+    for (let i: i64 = 0; i < 3; ++i) {
       if (i > 1) break;
     }
     return 1;
   }
 }
 
-function g(c         )      {
+function g(c: boolean): i64 {
   out: {
     if (c) break out;
     return 1;

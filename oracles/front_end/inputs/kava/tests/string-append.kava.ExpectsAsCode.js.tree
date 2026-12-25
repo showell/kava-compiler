@@ -5,6 +5,8 @@ n	2	1	FunctionDefinition
 a	3	name	digits
 a	3	parameters	n
 n	3	binding	Plain
+a	3	parameter_type	0	i32
+a	3	result	string
 a	3	names	n
 a	3	names	s
 n	3	statements	Declare
@@ -30,6 +32,7 @@ n	15	1	ToName
 a	16	1	i
 a	16	2	Local	0	0
 a	16	3	7	12
+a	14	written	i32
 n	14	init	Initialized
 n	17	1	Number
 a	18	1	0000000000000000
@@ -96,6 +99,7 @@ n	38	1	ToName
 a	39	1	shown
 a	39	2	Local	0	1
 a	39	3	12	7
+a	37	written	string
 n	37	init	Initialized
 n	40	1	Call
 n	41	1	Name

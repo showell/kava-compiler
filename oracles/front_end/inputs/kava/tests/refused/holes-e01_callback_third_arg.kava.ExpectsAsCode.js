@@ -1,5 +1,5 @@
-function g()      {
-  const xs        = [1, 2];
+function g(): i64 {
+  const xs: i64[] = [1, 2];
   xs.for_each((v, i, arr) => {
     arr[9] = 1;
   });

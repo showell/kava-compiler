@@ -18,6 +18,7 @@ n	10	1	FunctionDefinition
 a	11	name	get
 a	11	parameters	this
 n	11	binding	Plain
+a	11	result	i32
 a	11	names	this
 n	11	statements	Return
 n	13	1	Number
@@ -44,6 +45,7 @@ n	22	1	ToName
 a	23	1	x
 a	23	2	Local	0	1
 a	23	3	9	11
+a	21	written	i32
 n	21	init	Initialized
 n	24	1	Call
 n	25	1	Member

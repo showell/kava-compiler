@@ -2,12 +2,12 @@
 // the inner loop's head, so the inner loop keeps nothing.
 // for (;;) around a while sharing its head; the outer writes both a and the
 // array's slot, so only the inner loop is planned.
-function f(xs           , n     )      {
-  let cells            = xs;
-  let a      = 0;
-  const b      = 2;
-  let count      = 0;
-  let j      = 0;
+function f(xs: boolean[], n: i64): i64 {
+  let cells: boolean[] = xs;
+  let a: i64 = 0;
+  const b: i64 = 2;
+  let count: i64 = 0;
+  let j: i64 = 0;
   for (;;) {
     while (j < n) {
       if (cells[a * b + j]) count = count + 1 + a * 10;

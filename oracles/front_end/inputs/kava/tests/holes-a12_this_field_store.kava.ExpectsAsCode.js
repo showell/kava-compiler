@@ -1,11 +1,11 @@
 class Box {
                     
-  put(k     )       {
+  put(k: i64): void {
     this.items[k] = 1;
   }
 }
-function g()      {
-  const b      = new Box();
+function g(): i64 {
+  const b: Box = new Box();
   b.put(3);
   return b.items.length;
 }

@@ -10,56 +10,56 @@
 // line divides by 0 on the narrow way, which still traps. Each division's
 // remark, made narrow or missed with its reason, is held in the golden
 // beside it (x86/remarks.shale).
-function narrowRem(a     , b     )      {
+function narrowRem(a: i64, b: i64): i64 {
   return a % b;
 }
-function narrowQuot(a     , b     )      {
+function narrowQuot(a: i64, b: i64): i64 {
   return div_trunc(a, b);
 }
-function narrowFloor(a     , b     )      {
+function narrowFloor(a: i64, b: i64): i64 {
   return div_floor(a, b);
 }
-function wideRem(a     , b     )      {
+function wideRem(a: i64, b: i64): i64 {
   return a % b;
 }
-function wideQuot(a     , b     )      {
+function wideQuot(a: i64, b: i64): i64 {
   return div_trunc(a, b);
 }
-function signedRem(a     , b     )      {
+function signedRem(a: i64, b: i64): i64 {
   return a % b;
 }
-function signedQuot(a     , b     )      {
+function signedQuot(a: i64, b: i64): i64 {
   return div_trunc(a, b);
 }
-function signedDivisor(a     , b     )      {
+function signedDivisor(a: i64, b: i64): i64 {
   return a % b;
 }
-function wideDivisor(a     , b     )      {
+function wideDivisor(a: i64, b: i64): i64 {
   return div_trunc(a, b);
 }
-function thirds(n     )      {
-  let total      = 0;
-  for (let i      = 0; i < n; ++i) total = total + (i % 3);
+function thirds(n: i64): i64 {
+  let total: i64 = 0;
+  for (let i: i64 = 0; i < n; ++i) total = total + (i % 3);
   return total;
 }
-function smallQuot(a     , b     )      {
+function smallQuot(a: i32, b: i32): i32 {
   return div_trunc(a, b);
 }
 
 // The quotient of two at least 0 is at least 0, so its `% 4` is an `and`.
-function quarters(n     )      {
-  let total      = 0;
-  for (let i      = 0; i < n; ++i) total = total + (div_trunc(i, 3) % 4);
+function quarters(n: i64): i64 {
+  let total: i64 = 0;
+  for (let i: i64 = 0; i < n; ++i) total = total + (div_trunc(i, 3) % 4);
   return total;
 }
-function masks(n     )         {
+function masks(n: i64): string {
   let s = "";
-  for (let i      = 0; i < n; ++i) {
+  for (let i: i64 = 0; i < n; ++i) {
     s = s + (i % 4) + "," + (i % 2147483648) + "," + (i % -8) + "," + (i % 4294967296) + " ";
   }
   return s;
 }
-function signedMasks(a     )         {
+function signedMasks(a: i64): string {
   return (a % 4) + "," + (a % -4) + "," + (a % 2147483648);
 }
 

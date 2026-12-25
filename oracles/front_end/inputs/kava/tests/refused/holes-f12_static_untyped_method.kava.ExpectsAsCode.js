@@ -4,6 +4,6 @@ class Box {
     a.length = 9;
   }
 }
-const XS        = [];
+const XS: i64[] = [];
 Box.put(XS);
 print_line(`${XS.length}`);

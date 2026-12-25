@@ -4,8 +4,8 @@
 // checked build under node and the module under wasmtime and node can be
 // held to each other line for line.
 
-function state_main()       {
-	const times           = [0, 2, 5, 9, 14, 21, 30, 38, 41, 44, 47, 52, 58, 66, 70, 75, 90, 110, 130, 170, 175.5, 200];
+function state_main(): void {
+	const times: number[] = [0, 2, 5, 9, 14, 21, 30, 38, 41, 44, 47, 52, 58, 66, 70, 75, 90, 110, 130, 170, 175.5, 200];
 	for (const t of times) print_line(`${"t=" + t + " " + numbers_joined(state_numbers(t), " ")}`);
 	print_line(`${"plan " + numbers_joined(plan_numbers(), " ")}`);
 }

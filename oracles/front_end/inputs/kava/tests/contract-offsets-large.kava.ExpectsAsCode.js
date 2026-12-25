@@ -1,13 +1,13 @@
 // The near miss of kava/tests/refused/contract-offsets-overflow-*.kava:
 // the same variable on both sides, with offsets whose difference I64 holds,
 // so each clause is proved and the program runs.
-function h(w     )                                                  {
+function h(w: i64): i64                                             {
   return w;
 }
-function caller(v     )      {
+function caller(v: i64): i64 {
   return h(v);
 }
-function g(w     )                                                           {
+function g(w: i64): i64                                                      {
   return w;
 }
 print_line(`${caller(1)} ${g(2)}`);

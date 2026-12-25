@@ -7,6 +7,10 @@ a	3	parameters	s
 a	3	parameters	d
 a	3	parameters	k
 n	3	binding	Plain
+a	3	parameter_type	0	i64
+a	3	parameter_type	1	i64
+a	3	parameter_type	2	i64
+a	3	result	i64
 a	3	names	s
 a	3	names	d
 a	3	names	k
@@ -40,6 +44,10 @@ a	12	parameters	r
 a	12	parameters	w
 a	12	parameters	c
 n	12	binding	Plain
+a	12	parameter_type	0	i64
+a	12	parameter_type	1	i64
+a	12	parameter_type	2	i64
+a	12	result	i64
 a	12	names	r
 a	12	names	w
 a	12	names	c
@@ -72,6 +80,9 @@ a	21	name	trunc
 a	21	parameters	a
 a	21	parameters	b
 n	21	binding	Plain
+a	21	parameter_type	0	i64
+a	21	parameter_type	1	i64
+a	21	result	i64
 a	21	names	a
 a	21	names	b
 n	21	statements	Return
@@ -101,6 +112,9 @@ a	31	name	floor
 a	31	parameters	a
 a	31	parameters	b
 n	31	binding	Plain
+a	31	parameter_type	0	i64
+a	31	parameter_type	1	i64
+a	31	result	i64
 a	31	names	a
 a	31	names	b
 n	31	statements	Return
@@ -130,6 +144,9 @@ a	41	name	rem
 a	41	parameters	a
 a	41	parameters	b
 n	41	binding	Plain
+a	41	parameter_type	0	i64
+a	41	parameter_type	1	i64
+a	41	result	i64
 a	41	names	a
 a	41	names	b
 n	41	statements	Return
@@ -156,6 +173,7 @@ n	49	1	ToName
 a	50	1	edges
 a	50	2	Local	0	5
 a	50	3	30	7
+a	48	written	i64[]
 n	48	init	Initialized
 n	51	1	ArrayLit
 n	52	1	Single
@@ -238,6 +256,7 @@ n	87	1	ToName
 a	88	1	sum
 a	88	2	Local	0	6
 a	88	3	31	5
+a	86	written	i64
 n	86	init	Initialized
 n	89	1	Number
 a	90	1	0000000000000000
@@ -707,6 +726,7 @@ n	274	1	ToName
 a	275	1	pairs
 a	275	2	Local	0	7
 a	275	3	40	7
+a	273	written	i64[]
 n	273	init	Initialized
 n	276	1	ArrayLit
 n	277	1	Single
@@ -925,6 +945,7 @@ n	375	1	ToName
 a	376	1	i
 a	376	2	Local	0	0
 a	376	3	41	10
+a	374	written	i64
 n	374	init	Initialized
 n	377	1	Number
 a	378	1	0000000000000000
@@ -972,6 +993,7 @@ n	394	1	ToName
 a	395	1	a
 a	395	2	Local	0	0
 a	395	3	42	9
+a	393	written	i64
 n	393	init	Initialized
 n	396	1	Index
 n	397	1	Name
@@ -992,6 +1014,7 @@ n	402	1	ToName
 a	403	1	b
 a	403	2	Local	0	1
 a	403	3	43	9
+a	401	written	i64
 n	401	init	Initialized
 n	404	1	Index
 n	405	1	Name
@@ -1221,6 +1244,7 @@ n	487	1	ToName
 a	488	1	near
 a	488	2	Local	0	8
 a	488	3	47	5
+a	486	written	i64
 n	486	init	Initialized
 n	489	1	Number
 a	490	1	0000000000000000
@@ -1237,6 +1261,7 @@ n	495	1	ToName
 a	496	1	i
 a	496	2	Local	0	0
 a	496	3	48	10
+a	494	written	i64
 n	494	init	Initialized
 n	497	1	Number
 a	498	1	433ffffffffffff9
@@ -1295,6 +1320,7 @@ n	516	1	ToName
 a	517	1	top
 a	517	2	Local	0	9
 a	517	3	49	7
+a	515	written	i64
 n	515	init	Initialized
 n	518	1	Number
 a	519	1	433fffffffffffff
@@ -1311,6 +1337,7 @@ n	524	1	ToName
 a	525	1	i
 a	525	2	Local	0	0
 a	525	3	50	10
+a	523	written	i64
 n	523	init	Initialized
 n	526	1	Binary
 a	527	1	Subtract
@@ -1386,6 +1413,7 @@ n	551	1	ToName
 a	552	1	walked
 a	552	2	Local	0	10
 a	552	3	52	5
+a	550	written	i64
 n	550	init	Initialized
 n	553	1	Number
 a	554	1	0000000000000000
@@ -1402,6 +1430,7 @@ n	559	1	ToName
 a	560	1	i
 a	560	2	Local	0	0
 a	560	3	53	10
+a	558	written	i64
 n	558	init	Initialized
 n	561	1	Unary
 a	562	1	Negate
@@ -1518,6 +1547,8 @@ n	601	1	FunctionDefinition
 a	602	name	negated
 a	602	parameters	a
 n	602	binding	Plain
+a	602	parameter_type	0	i64
+a	602	result	i64
 a	602	names	a
 n	602	statements	Return
 n	604	1	Unary
@@ -1536,6 +1567,8 @@ n	607	1	FunctionDefinition
 a	608	name	negated32
 a	608	parameters	a
 n	608	binding	Plain
+a	608	parameter_type	0	i32
+a	608	result	i32
 a	608	names	a
 n	608	statements	Return
 n	610	1	Unary
@@ -1557,6 +1590,7 @@ n	615	1	ToName
 a	616	1	n
 a	616	2	Local	0	13
 a	616	3	61	7
+a	614	written	number
 n	614	init	Initialized
 n	617	1	Unary
 a	618	1	Negate
@@ -1573,6 +1607,7 @@ n	622	1	ToName
 a	623	1	x
 a	623	2	Local	0	14
 a	623	3	62	5
+a	621	written	i64
 n	621	init	Initialized
 n	624	1	Number
 a	625	1	0000000000000000
@@ -1601,6 +1636,7 @@ n	633	1	ToName
 a	634	1	m
 a	634	2	Local	0	15
 a	634	3	64	5
+a	632	written	i64
 n	632	init	Initialized
 n	635	1	Unary
 a	636	1	Negate
@@ -1628,6 +1664,7 @@ n	644	1	ToName
 a	645	1	r
 a	645	2	Local	0	16
 a	645	3	66	5
+a	643	written	i64
 n	643	init	Initialized
 n	646	1	Unary
 a	647	1	Negate

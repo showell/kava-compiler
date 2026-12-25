@@ -5,6 +5,8 @@ n	2	1	FunctionDefinition
 a	3	name	q
 a	3	parameters	x
 n	3	binding	Plain
+a	3	parameter_type	0	i64
+a	3	result	i64
 a	3	names	x
 n	3	statements	Return
 n	5	1	Binary
@@ -297,6 +299,9 @@ a	142	name	m
 a	142	parameters	n
 a	142	parameters	g
 n	142	binding	Plain
+a	142	parameter_type	0	i64
+a	142	parameter_type	1	i64
+a	142	result	i64
 a	142	names	n
 a	142	names	g
 n	142	statements	Return

@@ -5,14 +5,14 @@
 // item out at all.
 class Account {
                    
-  constructor(balance     ) {
+  constructor(balance: i64) {
     this.balance = balance;
   }
 }
 
-    let accounts            = [new Account(5), new Account(7)];
-    let payee          = accounts.take(1);
-    let payer          = accounts.take(0);
+    let accounts: Account[] = [new Account(5), new Account(7)];
+    let payee: Account = accounts.take(1);
+    let payer: Account = accounts.take(0);
 payer.balance -= 2;
 payee.balance += 2;
 accounts.push(    payer);

@@ -7,6 +7,10 @@ a	3	parameters	x
 a	3	parameters	y
 a	3	parameters	n
 n	3	binding	Plain
+a	3	parameter_type	0	i64
+a	3	parameter_type	1	i64
+a	3	parameter_type	2	i64
+a	3	result	i64
 a	3	names	x
 a	3	names	y
 a	3	names	n
@@ -21,6 +25,7 @@ n	7	1	ToName
 a	8	1	a
 a	8	2	Local	0	3
 a	8	3	4	9
+a	6	written	i64
 n	6	init	Initialized
 n	9	1	Binary
 a	10	1	Remainder
@@ -41,6 +46,7 @@ n	15	1	ToName
 a	16	1	b
 a	16	2	Local	0	4
 a	16	3	5	9
+a	14	written	i64
 n	14	init	Initialized
 n	17	1	Binary
 a	18	1	Remainder
@@ -61,6 +67,7 @@ n	23	1	ToName
 a	24	1	total
 a	24	2	Local	0	5
 a	24	3	6	7
+a	22	written	i64
 n	22	init	Initialized
 n	25	1	Number
 a	26	1	0000000000000000
@@ -77,6 +84,7 @@ n	31	1	ToName
 a	32	1	j
 a	32	2	Local	0	0
 a	32	3	7	12
+a	30	written	i64
 n	30	init	Initialized
 n	33	1	Number
 a	34	1	0000000000000000

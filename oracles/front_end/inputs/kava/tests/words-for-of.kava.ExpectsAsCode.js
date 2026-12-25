@@ -6,27 +6,27 @@
 // `i64[]` leaves its literal's hull, so the program is lowered under the
 // weaker rule, its words of the whole i64 range. It prints what node
 // prints.
-function count_below(items       , limit     )      {
-  let n      = 0;
+function count_below(items: i64[], limit: i64): i64 {
+  let n: i64 = 0;
   for (const x of items) {
     if (x < limit) n = n + 1;
   }
   return n;
 }
-function main()       {
-  const grown        = [1, 2, 3];
-  let seen      = 0;
+function main(): void {
+  const grown: i64[] = [1, 2, 3];
+  let seen: i64 = 0;
   for (const x of grown) {
     seen = seen + x;
     if (x < 3) grown.push(x + 10);
   }
   print_line(`${seen} ${grown.length} ${grown[3]} ${grown[4]}`);
-  const values        = [5, -9007199254740991, 9007199254740991, 0];
-  let below      = 0;
+  const values: i64[] = [5, -9007199254740991, 9007199254740991, 0];
+  let below: i64 = 0;
   for (const x of values) below = below + count_below(values, x);
   print_line(`${below} ${values.length}`);
-  const flags            = [true, false, true, true];
-  let on      = 0;
+  const flags: boolean[] = [true, false, true, true];
+  let on: i64 = 0;
   for (const f of flags) {
     if (f) on = on + 1;
   }

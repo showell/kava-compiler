@@ -6,6 +6,9 @@ a	3	name	powI64
 a	3	parameters	b
 a	3	parameters	e
 n	3	binding	Plain
+a	3	parameter_type	0	i64
+a	3	parameter_type	1	i64
+a	3	result	i64
 a	3	names	b
 a	3	names	e
 n	3	statements	Return

@@ -5,6 +5,8 @@ n	2	1	FunctionDefinition
 a	3	name	is_even
 a	3	parameters	n
 n	3	binding	Plain
+a	3	parameter_type	0	i32
+a	3	result	boolean
 a	3	names	n
 n	3	statements	Return
 n	5	1	Binary
@@ -34,6 +36,10 @@ a	12	parameters	flag
 a	12	parameters	a
 a	12	parameters	b
 n	12	binding	Plain
+a	12	parameter_type	0	boolean
+a	12	parameter_type	1	i32
+a	12	parameter_type	2	i32
+a	12	result	i32
 a	12	names	flag
 a	12	names	a
 a	12	names	b
@@ -63,6 +69,9 @@ a	22	name	both
 a	22	parameters	x
 a	22	parameters	y
 n	22	binding	Plain
+a	22	parameter_type	0	boolean
+a	22	parameter_type	1	boolean
+a	22	result	boolean
 a	22	names	x
 a	22	names	y
 n	22	statements	Return
@@ -85,6 +94,8 @@ n	28	1	FunctionDefinition
 a	29	name	negate
 a	29	parameters	b
 n	29	binding	Plain
+a	29	parameter_type	0	boolean
+a	29	result	boolean
 a	29	names	b
 n	29	statements	Return
 n	31	1	Unary
@@ -106,6 +117,7 @@ n	36	1	ToName
 a	37	1	DEBUG
 a	37	2	Local	0	4
 a	37	3	16	7
+a	35	written	boolean
 n	35	init	Initialized
 n	38	1	Binary
 a	39	1	Greater
@@ -121,6 +133,7 @@ n	1	statements	FunctionDeclaration
 n	42	1	FunctionDefinition
 a	43	name	debugging
 n	43	binding	Plain
+a	43	result	boolean
 n	43	statements	Return
 n	45	1	Name
 a	46	1	DEBUG
@@ -138,6 +151,7 @@ n	49	1	ToName
 a	50	1	evens
 a	50	2	Local	0	6
 a	50	3	20	5
+a	48	written	i32
 n	48	init	Initialized
 n	51	1	Number
 a	52	1	0000000000000000
@@ -154,6 +168,7 @@ n	57	1	ToName
 a	58	1	i
 a	58	2	Local	0	0
 a	58	3	21	10
+a	56	written	i32
 n	56	init	Initialized
 n	59	1	Number
 a	60	1	0000000000000000
@@ -188,6 +203,7 @@ n	72	1	ToName
 a	73	1	even
 a	73	2	Local	0	0
 a	73	3	22	9
+a	71	written	boolean
 n	71	init	Initialized
 n	74	1	Call
 n	75	1	Name

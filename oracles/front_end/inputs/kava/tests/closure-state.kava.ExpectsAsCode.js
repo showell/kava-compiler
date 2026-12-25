@@ -5,13 +5,13 @@
 // meets a closure, are refused/closure-returned.kava,
 // refused/closure-held.kava, refused/closure-passed.kava and
 // refused/closure-typed-maker.kava.
-                             
+type Checksum = { sum: i32 };
 
-function add(      checksum          , text        )       {
+function add(      checksum: Checksum, text: string): void {
   for (const ch of text) checksum.sum = (checksum.sum * 31 + to_i32(ch.char_code_at(0))) % 1000003;
 }
 
-function byAge(a     , b     )      {
+function byAge(a: i32, b: i32): i32 {
   return a - b;
 }
 
@@ -23,7 +23,7 @@ function counter() {
   };
 }
 
-const checksum           = { sum: 7 };
+const checksum: Checksum = { sum: 7 };
 add(      checksum, "harbor");
 const ticks = counter();
 ticks();

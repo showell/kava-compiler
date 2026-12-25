@@ -1,5 +1,5 @@
-function g()      {
-  let a      = 0;
+function g(): i64 {
+  let a: i64 = 0;
   [a] = ["s"];
   return a;
 }

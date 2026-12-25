@@ -6,6 +6,9 @@ a	3	name	times
 a	3	parameters	a
 a	3	parameters	b
 n	3	binding	Plain
+a	3	parameter_type	0	i64
+a	3	parameter_type	1	i64
+a	3	result	i64
 a	3	names	a
 a	3	names	b
 n	3	statements	Return
@@ -30,6 +33,9 @@ a	10	name	rem
 a	10	parameters	a
 a	10	parameters	b
 n	10	binding	Plain
+a	10	parameter_type	0	i64
+a	10	parameter_type	1	i64
+a	10	result	i64
 a	10	names	a
 a	10	names	b
 n	10	statements	Return
@@ -53,6 +59,8 @@ n	16	1	FunctionDefinition
 a	17	name	negated
 a	17	parameters	a
 n	17	binding	Plain
+a	17	parameter_type	0	i64
+a	17	result	i64
 a	17	names	a
 n	17	statements	Return
 n	19	1	Unary
@@ -71,6 +79,8 @@ n	22	1	FunctionDefinition
 a	23	name	negated32
 a	23	parameters	a
 n	23	binding	Plain
+a	23	parameter_type	0	i32
+a	23	result	i32
 a	23	names	a
 n	23	statements	Return
 n	25	1	Unary
@@ -90,6 +100,9 @@ a	29	name	rem32
 a	29	parameters	a
 a	29	parameters	b
 n	29	binding	Plain
+a	29	parameter_type	0	i32
+a	29	parameter_type	1	i32
+a	29	result	i32
 a	29	names	a
 a	29	names	b
 n	29	statements	Return
@@ -116,6 +129,7 @@ n	37	1	ToName
 a	38	1	zero
 a	38	2	Local	0	5
 a	38	3	22	7
+a	36	written	i64
 n	36	init	Initialized
 n	39	1	Number
 a	40	1	0000000000000000
@@ -129,6 +143,7 @@ n	43	1	ToName
 a	44	1	one
 a	44	2	Local	0	6
 a	44	3	23	7
+a	42	written	i64
 n	42	init	Initialized
 n	45	1	Unary
 a	46	1	Negate
@@ -394,6 +409,7 @@ n	143	1	ToName
 a	144	1	x
 a	144	2	Local	0	7
 a	144	3	27	5
+a	142	written	i64
 n	142	init	Initialized
 n	145	1	Number
 a	146	1	0000000000000000
@@ -457,6 +473,7 @@ n	166	1	ToName
 a	167	1	m
 a	167	2	Local	0	8
 a	167	3	30	5
+a	165	written	i64
 n	165	init	Initialized
 n	168	1	Unary
 a	169	1	Negate
@@ -500,6 +517,7 @@ n	183	1	ToName
 a	184	1	r
 a	184	2	Local	0	9
 a	184	3	33	5
+a	182	written	i64
 n	182	init	Initialized
 n	185	1	Unary
 a	186	1	Negate
@@ -543,6 +561,7 @@ n	200	1	ToName
 a	201	1	n
 a	201	2	Local	0	10
 a	201	3	36	7
+a	199	written	number
 n	199	init	Initialized
 n	202	1	Unary
 a	203	1	Negate
@@ -680,6 +699,7 @@ n	254	1	ToName
 a	255	1	items
 a	255	2	Local	0	11
 a	255	3	39	7
+a	253	written	i64[]
 n	253	init	Initialized
 n	256	1	ArrayLit
 n	257	1	Single
@@ -786,6 +806,7 @@ n	298	1	ToName
 a	299	1	small
 a	299	2	Local	0	12
 a	299	3	41	7
+a	297	written	i32
 n	297	init	Initialized
 n	300	1	Number
 a	301	1	0000000000000000
@@ -799,6 +820,7 @@ n	304	1	ToName
 a	305	1	near
 a	305	2	Local	0	13
 a	305	3	42	7
+a	303	written	i64
 n	303	init	Initialized
 n	306	1	Number
 a	307	1	0000000000000000

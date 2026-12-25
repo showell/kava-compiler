@@ -1,6 +1,6 @@
-function g()      {
-  const xs        = [4];
-  const v      = xs["0"];
+function g(): i64 {
+  const xs: i64[] = [4];
+  const v: i64 = xs["0"];
   return v;
 }
 print_line(`${g()}`);

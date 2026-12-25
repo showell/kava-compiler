@@ -6,6 +6,9 @@ a	3	name	g
 a	3	parameters	a
 a	3	parameters	b
 n	3	binding	Plain
+a	3	parameter_type	0	i64[]
+a	3	parameter_type	1	i64[]
+a	3	result	i64
 a	3	names	a
 a	3	names	b
 a	3	names	n0
@@ -37,6 +40,7 @@ n	14	1	ToName
 a	15	1	s
 a	15	2	Local	0	3
 a	15	3	3	7
+a	13	written	i64
 n	13	init	Initialized
 n	16	1	Number
 a	17	1	0000000000000000
@@ -53,6 +57,7 @@ n	22	1	ToName
 a	23	1	i
 a	23	2	Local	0	0
 a	23	3	4	12
+a	21	written	i64
 n	21	init	Initialized
 n	24	1	Number
 a	25	1	0000000000000000
@@ -136,6 +141,7 @@ n	3	statements	FunctionDeclaration
 n	54	1	FunctionDefinition
 a	55	name	grow
 n	55	binding	Plain
+a	55	result	void
 n	55	statements	Expression
 n	57	1	Call
 n	58	1	Name
@@ -157,6 +163,8 @@ n	62	1	FunctionDefinition
 a	63	name	add
 a	63	parameters	p
 n	63	binding	Plain
+a	63	parameter_type	0	i64[]
+a	63	result	void
 a	63	names	p
 n	63	statements	Expression
 n	65	1	Call
@@ -185,6 +193,8 @@ n	71	1	FunctionDefinition
 a	72	name	f
 a	72	parameters	xs
 n	72	binding	Plain
+a	72	parameter_type	0	i64[]
+a	72	result	i64
 a	72	names	xs
 n	72	statements	Return
 n	74	1	Call

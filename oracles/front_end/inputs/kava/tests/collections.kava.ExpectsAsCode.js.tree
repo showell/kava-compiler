@@ -5,6 +5,8 @@ n	2	1	FunctionDefinition
 a	3	name	total
 a	3	parameters	xs
 n	3	binding	Plain
+a	3	parameter_type	0	number[]
+a	3	result	number
 a	3	names	xs
 a	3	names	sum
 n	3	statements	Declare
@@ -15,6 +17,7 @@ n	7	1	ToName
 a	8	1	sum
 a	8	2	Local	0	1
 a	8	3	6	7
+a	6	written	number
 n	6	init	Initialized
 n	9	1	Number
 a	10	1	0000000000000000
@@ -61,6 +64,8 @@ n	22	1	FunctionDefinition
 a	23	name	evens
 a	23	parameters	n
 n	23	binding	Plain
+a	23	parameter_type	0	i32
+a	23	result	i32[]
 a	23	names	n
 a	23	names	out
 n	23	statements	Declare
@@ -71,6 +76,7 @@ n	27	1	ToName
 a	28	1	out
 a	28	2	Local	0	1
 a	28	3	12	9
+a	26	written	i32[]
 n	26	init	Initialized
 n	29	1	ArrayLit
 a	30	2	12	22
@@ -86,6 +92,7 @@ n	35	1	ToName
 a	36	1	i
 a	36	2	Local	0	0
 a	36	3	13	12
+a	34	written	i32
 n	34	init	Initialized
 n	37	1	Number
 a	38	1	0000000000000000
@@ -145,6 +152,9 @@ a	56	name	withdraw
 a	56	parameters	account
 a	56	parameters	amount
 n	56	binding	Plain
+a	56	parameter_type	0	{ owner: string, balance: i64 }
+a	56	parameter_type	1	i64
+a	56	result	{ owner: string, balance: i64 }
 a	56	names	account
 a	56	names	amount
 n	56	statements	Return
@@ -186,6 +196,9 @@ a	71	name	deposit
 a	71	parameters	account
 a	71	parameters	amount
 n	71	binding	Plain
+a	71	parameter_type	0	{ owner: string, balance: i64 }
+a	71	parameter_type	1	i64
+a	71	result	void
 a	71	names	account
 a	71	names	amount
 n	71	statements	Expression
@@ -211,6 +224,8 @@ n	78	1	FunctionDefinition
 a	79	name	names
 a	79	parameters	people
 n	79	binding	Plain
+a	79	parameter_type	0	{ first: string, last: string }[]
+a	79	result	string[]
 a	79	names	people
 a	79	names	out
 n	79	statements	Declare
@@ -221,6 +236,7 @@ n	83	1	ToName
 a	84	1	out
 a	84	2	Local	0	1
 a	84	3	26	9
+a	82	written	string[]
 n	82	init	Initialized
 n	85	1	ArrayLit
 a	86	2	26	25
@@ -290,6 +306,7 @@ n	108	1	ToName
 a	109	1	xs
 a	109	2	Local	0	5
 a	109	3	31	7
+a	107	written	number[]
 n	107	init	Initialized
 n	110	1	ArrayLit
 n	111	1	Single
@@ -445,6 +462,7 @@ n	170	1	ToName
 a	171	1	account
 a	171	2	Local	0	6
 a	171	3	36	7
+a	169	written	{ owner: string, balance: i64 }
 n	169	init	Initialized
 n	172	1	ObjectLit
 n	173	1	Field

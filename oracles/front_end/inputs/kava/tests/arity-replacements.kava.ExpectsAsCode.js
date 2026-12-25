@@ -5,31 +5,31 @@
 // comparator, `math_max` and `math_min` of two (nested for three), one array
 // a `concat`, one value an `unshift`, and `fill` of the whole array. kava
 // holds a spread literal only in a typed place, so the copy is named.
-const xs        = [1, 2, 3, 1];
-const s         = "abcabc";
-const copy        = [...xs];
+const xs: i64[] = [1, 2, 3, 1];
+const s: string = "abcabc";
+const copy: i64[] = [...xs];
 print_line(`${copy.join(",")} ${xs.slice(1, xs.length).join(",")} ${s.slice(2, s.length)}`);
-const ys        = [5, 6];
-const out        = [];
+const ys: i64[] = [5, 6];
+const out: i64[] = [];
 out.push(1);
 out.push(2);
 for (const y of ys) out.push(y);
 print_line(`${out.join(",")} ${out.join("-")}`);
 print_line(`${index_of_starting_at(s, "b", 2)} ${index_of_starting_at(s, "b", 2) >= 0} ${s.index_of("c")} ${s.includes("ca")}`);
-let found      = -1;
-for (let i      = 1; i < xs.length && found < 0; ++i) if (xs[i] === 1) found = i;
+let found: i64 = -1;
+for (let i: i64 = 1; i < xs.length && found < 0; ++i) if (xs[i] === 1) found = i;
 print_line(`${found} ${xs.index_of(3)} ${xs.includes(2)}`);
-const sorted        = [...xs];
+const sorted: i64[] = [...xs];
 sorted.sort((a, b) => a - b);
-const a      = 1;
-const b      = 3;
-const c      = 2;
+const a: i64 = 1;
+const b: i64 = 3;
+const c: i64 = 2;
 print_line(`${sorted.join(",")} ${math_max(a, math_max(b, c))} ${math_min(a, math_min(b, c))}`);
-const zs        = [9];
-const joined        = xs.concat(ys).concat(zs);
-const front        = [3];
+const zs: i64[] = [9];
+const joined: i64[] = xs.concat(ys).concat(zs);
+const front: i64[] = [3];
 front.unshift(2);
 front.unshift(1);
-const filled        = [0, 0];
+const filled: i64[] = [0, 0];
 filled.fill(7);
 print_line(`${joined.join(",")} ${front.join(",")} ${filled.join(",")} ${parse_int("42", 10)}`);

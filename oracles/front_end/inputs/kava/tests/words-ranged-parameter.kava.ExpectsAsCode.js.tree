@@ -5,6 +5,8 @@ n	2	1	FunctionDefinition
 a	3	name	total
 a	3	parameters	items
 n	3	binding	Plain
+a	3	parameter_type	0	i64[]
+a	3	result	i64
 a	3	names	items
 a	3	names	sum
 n	3	statements	Declare
@@ -15,6 +17,7 @@ n	7	1	ToName
 a	8	1	sum
 a	8	2	Local	0	1
 a	8	3	7	7
+a	6	written	i64
 n	6	init	Initialized
 n	9	1	Number
 a	10	1	0000000000000000
@@ -67,6 +70,7 @@ n	1	statements	FunctionDeclaration
 n	24	1	FunctionDefinition
 a	25	name	main
 n	25	binding	Plain
+a	25	result	void
 a	25	names	small
 a	25	names	large
 n	25	statements	Declare
@@ -77,6 +81,7 @@ n	29	1	ToName
 a	30	1	small
 a	30	2	Local	0	0
 a	30	3	12	9
+a	28	written	i64[]
 n	28	init	Initialized
 n	31	1	ArrayLit
 n	32	1	Single
@@ -101,6 +106,7 @@ n	41	1	ToName
 a	42	1	large
 a	42	2	Local	0	1
 a	42	3	13	9
+a	40	written	i64[]
 n	40	init	Initialized
 n	43	1	ArrayLit
 n	44	1	Single

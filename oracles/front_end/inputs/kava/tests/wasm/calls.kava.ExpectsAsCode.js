@@ -1,26 +1,26 @@
 // Functions calling each other, ahead of their declarations, and a
 // recursion through two of them.
-function square(x     )      {
+function square(x: i32): i32 {
   return x * x;
 }
-function hypotenuse_squared(a     , b     )      {
+function hypotenuse_squared(a: i32, b: i32): i32 {
   return square(a) + square(b);
 }
-function is_even(n     )      {
+function is_even(n: i32): i32 {
   if (n === 0) return 1;
   return is_odd(n - 1);
 }
-function is_odd(n     )      {
+function is_odd(n: i32): i32 {
   if (n === 0) return 0;
   return is_even(n - 1);
 }
-function mean(a        , b        , c        )         {
+function mean(a: number, b: number, c: number): number {
   return (a + b + c) / 3;
 }
 print_line(`${hypotenuse_squared(3, 4)}`);
 print_line(`${is_even(10)} ${is_odd(7)} ${is_even(7)}`);
 print_line(`${mean(1, 2, 4)}`);
 print_line(`${triple(14)}`);
-function triple(x     )      {
+function triple(x: i32): i32 {
   return 3 * x;
 }

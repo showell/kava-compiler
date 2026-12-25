@@ -8,6 +8,7 @@ n	4	1	ToName
 a	5	1	ROUNDS
 a	5	2	Local	0	0
 a	5	3	13	7
+a	3	written	i32
 n	3	init	Initialized
 n	6	1	Number
 a	7	1	40d4820000000000
@@ -21,6 +22,7 @@ n	10	1	ToName
 a	11	1	ACCEPTED
 a	11	2	Local	0	1
 a	11	3	14	7
+a	9	written	i64
 n	9	init	Initialized
 n	12	1	Number
 a	13	1	4010000000000000
@@ -34,6 +36,7 @@ n	16	1	ToName
 a	17	1	REJECTED
 a	17	2	Local	0	2
 a	17	3	15	7
+a	15	written	i64
 n	15	init	Initialized
 n	18	1	Number
 a	19	1	4014000000000000
@@ -47,6 +50,7 @@ n	22	1	ToName
 a	23	1	POINTS
 a	23	2	Local	0	3
 a	23	3	16	7
+a	21	written	i64
 n	21	init	Initialized
 n	24	1	Number
 a	25	1	40d0000000000000
@@ -60,6 +64,7 @@ n	28	1	ToName
 a	29	1	WANT
 a	29	2	Local	0	4
 a	29	3	17	7
+a	27	written	i64
 n	27	init	Initialized
 n	30	1	Number
 a	31	1	40b5dc0000000000
@@ -73,6 +78,7 @@ n	34	1	ToName
 a	35	1	rounds
 a	35	2	Local	0	5
 a	35	3	19	7
+a	33	written	i64
 n	33	init	Initialized
 n	36	1	Conditional
 n	37	1	Binary
@@ -134,6 +140,9 @@ a	57	name	step
 a	57	parameters	run
 a	57	parameters	op
 n	57	binding	Plain
+a	57	parameter_type	0	i64
+a	57	parameter_type	1	i64
+a	57	result	i64
 a	57	names	run
 a	57	names	op
 n	57	statements	If
@@ -272,6 +281,9 @@ a	109	name	f
 a	109	parameters	bits
 a	109	parameters	places
 n	109	binding	Plain
+a	109	parameter_type	0	i64
+a	109	parameter_type	1	i64[]
+a	109	result	boolean
 a	109	names	bits
 a	109	names	places
 a	109	names	input
@@ -285,6 +297,7 @@ n	113	1	ToName
 a	114	1	input
 a	114	2	Local	0	2
 a	114	3	36	9
+a	112	written	i64
 n	112	init	Initialized
 n	115	1	Call
 n	116	1	Name
@@ -310,6 +323,7 @@ n	124	1	ToName
 a	125	1	program
 a	125	2	Local	0	3
 a	125	3	37	9
+a	123	written	i64
 n	123	init	Initialized
 n	126	1	Binary
 a	127	1	Remainder
@@ -330,6 +344,7 @@ n	132	1	ToName
 a	133	1	run
 a	133	2	Local	0	4
 a	133	3	38	7
+a	131	written	i64
 n	131	init	Initialized
 n	134	1	Name
 a	135	1	input
@@ -414,6 +429,8 @@ n	161	1	FunctionDefinition
 a	162	name	main
 a	162	parameters	rounds
 n	162	binding	Plain
+a	162	parameter_type	0	i64
+a	162	result	void
 a	162	names	rounds
 a	162	names	places
 a	162	names	total
@@ -427,6 +444,7 @@ n	166	1	ToName
 a	167	1	places
 a	167	2	Local	0	1
 a	167	3	44	9
+a	165	written	i64[]
 n	165	init	Initialized
 n	168	1	ArrayLit
 n	169	1	Single
@@ -463,6 +481,7 @@ n	184	1	ToName
 a	185	1	total
 a	185	2	Local	0	2
 a	185	3	45	7
+a	183	written	i64
 n	183	init	Initialized
 n	186	1	Number
 a	187	1	0000000000000000
@@ -476,6 +495,7 @@ n	190	1	ToName
 a	191	1	wrong
 a	191	2	Local	0	3
 a	191	3	46	7
+a	189	written	i64
 n	189	init	Initialized
 n	192	1	Number
 a	193	1	0000000000000000
@@ -489,6 +509,7 @@ n	196	1	ToName
 a	197	1	first
 a	197	2	Local	0	4
 a	197	3	47	7
+a	195	written	i64
 n	195	init	Initialized
 n	198	1	Number
 a	199	1	0000000000000000
@@ -505,6 +526,7 @@ n	204	1	ToName
 a	205	1	r
 a	205	2	Local	0	0
 a	205	3	48	12
+a	203	written	i64
 n	203	init	Initialized
 n	206	1	Number
 a	207	1	0000000000000000
@@ -540,6 +562,7 @@ n	219	1	ToName
 a	220	1	count
 a	220	2	Local	0	0
 a	220	3	49	9
+a	218	written	i64
 n	218	init	Initialized
 n	221	1	Number
 a	222	1	0000000000000000
@@ -556,6 +579,7 @@ n	227	1	ToName
 a	228	1	bits
 a	228	2	Local	0	0
 a	228	3	50	14
+a	226	written	i64
 n	226	init	Initialized
 n	229	1	Number
 a	230	1	0000000000000000

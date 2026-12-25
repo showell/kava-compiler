@@ -1,11 +1,11 @@
 // A program's examples beside its code, as Roc's `expect`s: strip and
 // checked modes erase each `expect`, its line kept, so the program prints
 // what it prints without them. One wraps an i32 sum, whose trap goes with it.
-function square(n     )      {
+function square(n: i32): i32 {
   return n * n;
 }
 
-function label(n     )         {
+function label(n: i32): string {
   return n % 2 === 0 ? "even" : "odd";
 }
 
@@ -13,7 +13,7 @@ expect square(3) === 9;
 expect label(3) === "odd";
 expect square(2) + square(1) === 5 && !(label(4) === "odd");
 
-const total      = square(4) + 1;
+const total: i32 = square(4) + 1;
 print_line(`${total} ${label(total)}`);
 expect total === 17;
 // An expect may take several lines; one inside brackets may start with

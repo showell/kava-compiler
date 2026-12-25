@@ -6,6 +6,9 @@ a	3	name	firstOf
 a	3	parameters	xs
 a	3	parameters	ys
 n	3	binding	Plain
+a	3	parameter_type	0	number[]
+a	3	parameter_type	1	number[]
+a	3	result	number
 a	3	names	xs
 a	3	names	ys
 n	3	statements	For
@@ -19,6 +22,7 @@ n	9	1	ToName
 a	10	1	i
 a	10	2	Local	0	0
 a	10	3	2	12
+a	8	written	i32
 n	8	init	Initialized
 n	11	1	Number
 a	12	1	0000000000000000

@@ -5,6 +5,8 @@ n	2	1	FunctionDefinition
 a	3	name	counted
 a	3	parameters	xs
 n	3	binding	Plain
+a	3	parameter_type	0	i64[]
+a	3	result	i64
 a	3	names	xs
 a	3	names	s
 a	3	names	r
@@ -16,6 +18,7 @@ n	7	1	ToName
 a	8	1	s
 a	8	2	Local	0	1
 a	8	3	8	7
+a	6	written	i64
 n	6	init	Initialized
 n	9	1	Number
 a	10	1	0000000000000000
@@ -29,6 +32,7 @@ n	13	1	ToName
 a	14	1	r
 a	14	2	Local	0	2
 a	14	3	9	7
+a	12	written	i64
 n	12	init	Initialized
 n	15	1	Number
 a	16	1	0000000000000000
@@ -45,6 +49,7 @@ n	21	1	ToName
 a	22	1	i
 a	22	2	Local	0	0
 a	22	3	10	12
+a	20	written	i64
 n	20	init	Initialized
 n	23	1	Number
 a	24	1	0000000000000000
@@ -123,6 +128,8 @@ n	50	1	FunctionDefinition
 a	51	name	first
 a	51	parameters	vs
 n	51	binding	Plain
+a	51	parameter_type	0	i64[]
+a	51	result	i64
 a	51	names	vs
 n	51	statements	Return
 n	53	1	Index
@@ -143,6 +150,8 @@ n	57	1	FunctionDefinition
 a	58	name	copied
 a	58	parameters	xs
 n	58	binding	Plain
+a	58	parameter_type	0	i64[]
+a	58	result	i64
 a	58	names	xs
 a	58	names	out
 a	58	names	t
@@ -154,6 +163,7 @@ n	62	1	ToName
 a	63	1	out
 a	63	2	Local	0	1
 a	63	3	26	9
+a	61	written	i64[]
 n	61	init	Initialized
 n	64	1	ArrayLit
 a	65	2	26	22
@@ -166,6 +176,7 @@ n	68	1	ToName
 a	69	1	t
 a	69	2	Local	0	2
 a	69	3	27	7
+a	67	written	i64
 n	67	init	Initialized
 n	70	1	Number
 a	71	1	0000000000000000
@@ -182,6 +193,7 @@ n	76	1	ToName
 a	77	1	i
 a	77	2	Local	0	0
 a	77	3	28	12
+a	75	written	i64
 n	75	init	Initialized
 n	78	1	Number
 a	79	1	0000000000000000
@@ -290,6 +302,8 @@ n	113	1	FunctionDefinition
 a	114	name	tallied
 a	114	parameters	xs
 n	114	binding	Plain
+a	114	parameter_type	0	i64[]
+a	114	result	i64
 a	114	names	xs
 a	114	names	n
 a	114	names	s
@@ -301,6 +315,7 @@ n	118	1	ToName
 a	119	1	n
 a	119	2	Local	0	1
 a	119	3	38	7
+a	117	written	i64
 n	117	init	Initialized
 n	120	1	Number
 a	121	1	0000000000000000
@@ -347,6 +362,7 @@ n	135	1	ToName
 a	136	1	s
 a	136	2	Local	0	2
 a	136	3	40	7
+a	134	written	i64
 n	134	init	Initialized
 n	137	1	Number
 a	138	1	0000000000000000
@@ -363,6 +379,7 @@ n	143	1	ToName
 a	144	1	i
 a	144	2	Local	0	0
 a	144	3	41	12
+a	142	written	i64
 n	142	init	Initialized
 n	145	1	Number
 a	146	1	0000000000000000

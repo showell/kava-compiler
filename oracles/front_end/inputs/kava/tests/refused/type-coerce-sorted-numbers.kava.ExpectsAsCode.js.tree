@@ -5,6 +5,8 @@ n	2	1	FunctionDefinition
 a	3	name	f
 a	3	parameters	xs
 n	3	binding	Plain
+a	3	parameter_type	0	number[]
+a	3	result	number[]
 a	3	names	xs
 n	3	statements	Return
 n	5	1	Call

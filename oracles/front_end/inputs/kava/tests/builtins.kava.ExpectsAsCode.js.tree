@@ -8,6 +8,11 @@ a	3	parameters	n
 a	3	parameters	s
 a	3	parameters	r
 n	3	binding	Plain
+a	3	parameter_type	0	number[]
+a	3	parameter_type	1	i64
+a	3	parameter_type	2	string
+a	3	parameter_type	3	number[]
+a	3	result	void
 a	3	names	xs
 a	3	names	n
 a	3	names	s
@@ -323,6 +328,7 @@ n	125	1	ToName
 a	126	1	g
 a	126	2	Local	0	4
 a	126	3	10	9
+a	124	written	number[]
 n	124	init	Initialized
 n	127	1	ArrayLit
 n	128	1	Single
@@ -347,6 +353,7 @@ n	137	1	ToName
 a	138	1	words
 a	138	2	Local	0	5
 a	138	3	11	9
+a	136	written	string[]
 n	136	init	Initialized
 n	139	1	ArrayLit
 n	140	1	Single

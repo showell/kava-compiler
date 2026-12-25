@@ -8,6 +8,7 @@ n	4	1	ToName
 a	5	1	tiny
 a	5	2	Local	0	0
 a	5	3	6	7
+a	3	written	number
 n	3	init	Initialized
 n	6	1	Number
 a	7	1	0000000000000001
@@ -171,6 +172,7 @@ n	54	1	ToName
 a	55	1	big
 a	55	2	Local	0	1
 a	55	3	10	7
+a	53	written	number
 n	53	init	Initialized
 n	56	1	Number
 a	57	1	444b1ae4d6e2ef50
@@ -303,6 +305,7 @@ n	94	1	ToName
 a	95	1	two53
 a	95	2	Local	0	2
 a	95	3	13	7
+a	93	written	number
 n	93	init	Initialized
 n	96	1	Number
 a	97	1	4340000000000000

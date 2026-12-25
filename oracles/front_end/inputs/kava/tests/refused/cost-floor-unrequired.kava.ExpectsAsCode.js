@@ -1,7 +1,7 @@
-function tail(xs       , k     , width     )                             {
-  let count      = 0;
-  const left      = k % width;
-  for (let j      = left + 1; j < xs.length; ++j) ++count;
+function tail(xs: i64[], k: i64, width: i64): i64                        {
+  let count: i64 = 0;
+  const left: i64 = k % width;
+  for (let j: i64 = left + 1; j < xs.length; ++j) ++count;
   return count;
 }
 

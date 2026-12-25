@@ -20,6 +20,7 @@ n	10	1	ToName
 a	11	1	c
 a	11	2	Local	0	1
 a	11	3	2	7
+a	9	written	number
 n	9	init	Initialized
 n	12	1	Number
 a	13	1	3ff8000000000000

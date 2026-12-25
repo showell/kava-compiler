@@ -1,8 +1,8 @@
 // Adversarial pass 14: a head's default calls a claimed linear function on
 // grid, once a trip.
-function total(g         )                            {
-  let t      = 0;
-  for (let i      = 0; i < g.length; ++i) t += 1;
+function total(g: i64[][]): i64                       {
+  let t: i64 = 0;
+  for (let i: i64 = 0; i < g.length; ++i) t += 1;
   return t;
 }
 
@@ -10,8 +10,8 @@ function total(g         )                            {
                                   
  
 
-function heads(grid         )                               {
-  let t      = 0;
+function heads(grid: i64[][]): i64                          {
+  let t: i64 = 0;
   for (const [a = total(grid)] of grid) ++t;
   return t;
 }

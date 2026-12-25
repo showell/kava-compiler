@@ -107,6 +107,7 @@ n	45	1	ToName
 a	46	1	XS
 a	46	2	Local	0	3
 a	46	3	7	7
+a	44	written	i64[]
 n	44	init	Initialized
 n	47	1	ArrayLit
 a	48	2	7	19
@@ -115,6 +116,7 @@ n	1	statements	FunctionDeclaration
 n	49	1	FunctionDefinition
 a	50	name	g
 n	50	binding	Plain
+a	50	result	i64
 a	50	names	b
 n	50	statements	Declare
 a	52	1	Const
@@ -124,6 +126,7 @@ n	54	1	ToName
 a	55	1	b
 a	55	2	Local	0	0
 a	55	3	9	9
+a	53	written	Box
 n	53	init	Initialized
 n	56	1	Call
 n	57	1	Name

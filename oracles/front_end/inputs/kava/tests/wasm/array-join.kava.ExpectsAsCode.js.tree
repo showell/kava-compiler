@@ -5,6 +5,8 @@ n	2	1	FunctionDefinition
 a	3	name	digits
 a	3	parameters	n
 n	3	binding	Plain
+a	3	parameter_type	0	i32
+a	3	result	string[]
 a	3	names	n
 a	3	names	parts
 n	3	statements	Declare
@@ -15,6 +17,7 @@ n	7	1	ToName
 a	8	1	parts
 a	8	2	Local	0	1
 a	8	3	6	9
+a	6	written	string[]
 n	6	init	Initialized
 n	9	1	ArrayLit
 a	10	2	6	27
@@ -30,6 +33,7 @@ n	15	1	ToName
 a	16	1	i
 a	16	2	Local	0	0
 a	16	3	7	12
+a	14	written	i32
 n	14	init	Initialized
 n	17	1	Number
 a	18	1	0000000000000000
@@ -93,6 +97,7 @@ n	38	1	ToName
 a	39	1	words
 a	39	2	Local	0	1
 a	39	3	11	7
+a	37	written	string[]
 n	37	init	Initialized
 n	40	1	ArrayLit
 n	41	1	Single
@@ -236,6 +241,7 @@ n	104	1	ToName
 a	105	1	empty
 a	105	2	Local	0	2
 a	105	3	14	7
+a	103	written	string[]
 n	103	init	Initialized
 n	106	1	Call
 n	107	1	Name
@@ -386,6 +392,7 @@ n	167	1	ToName
 a	168	1	odd
 a	168	2	Local	0	3
 a	168	3	18	7
+a	166	written	string[]
 n	166	init	Initialized
 n	169	1	ArrayLit
 n	170	1	Single
@@ -468,6 +475,7 @@ n	203	1	ToName
 a	204	1	twice
 a	204	2	Local	0	4
 a	204	3	20	7
+a	202	written	string[]
 n	202	init	Initialized
 n	205	1	ArrayLit
 n	206	1	Single

@@ -27,6 +27,7 @@ n	1	statements	FunctionDeclaration
 n	10	1	FunctionDefinition
 a	11	name	g
 n	11	binding	Plain
+a	11	result	i64
 a	11	names	xs
 n	11	statements	Declare
 a	13	1	Const
@@ -36,6 +37,7 @@ n	15	1	ToName
 a	16	1	xs
 a	16	2	Local	0	0
 a	16	3	5	13
+a	14	written	i64[]
 n	14	init	Initialized
 n	17	1	ArrayLit
 a	18	2	5	25

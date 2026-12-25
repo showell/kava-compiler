@@ -3,21 +3,21 @@
 // `[...xs]` (concat takes exactly one argument). The near misses, an argument that is a
 // scalar and one of another type, are refused/concat-scalar-argument.kava
 // and refused/concat-other-type.kava.
-function joined(xs       , ys       )        {
+function joined(xs: i64[], ys: i64[]): i64[] {
   return xs.concat(ys).concat(xs);
 }
 
-function counted(words          )      {
-  const both           = words.concat(words);
+function counted(words: string[]): i64 {
+  const both: string[] = words.concat(words);
   return both.length;
 }
 
-function grown(xs       )        {
-  const copy        = [...xs];
+function grown(xs: i32[]): i32[] {
+  const copy: i32[] = [...xs];
   copy.push(9);
   return copy;
 }
 
-const xs        = [1, 2];
-const ns        = [5];
+const xs: i64[] = [1, 2];
+const ns: i32[] = [5];
 print_line(`${joined(xs, [3]).join(",")} ${counted(["a", "b"])} ${grown(ns).join(",")} ${ns.length}`);

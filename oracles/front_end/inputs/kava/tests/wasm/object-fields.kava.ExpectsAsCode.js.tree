@@ -8,6 +8,7 @@ n	4	1	ToName
 a	5	1	o
 a	5	2	Local	0	0
 a	5	3	3	7
+a	3	written	{ n: i32, ok: boolean, s: string, a: i32[], p: { q: i32 } }
 n	3	init	Initialized
 n	6	1	ObjectLit
 n	7	1	Field
@@ -313,6 +314,7 @@ n	123	1	ToName
 a	124	1	before
 a	124	2	Local	0	1
 a	124	3	14	7
+a	122	written	i32
 n	122	init	Initialized
 n	125	1	Member
 n	126	1	Name
@@ -340,6 +342,7 @@ n	134	1	ToName
 a	135	1	once
 a	135	2	Local	0	2
 a	135	3	16	7
+a	133	written	i32
 n	133	init	Initialized
 n	136	1	Member
 n	137	1	Name
@@ -367,6 +370,7 @@ n	145	1	ToName
 a	146	1	twice
 a	146	2	Local	0	3
 a	146	3	18	7
+a	144	written	i32
 n	144	init	Initialized
 n	147	1	Member
 n	148	1	Name
@@ -447,6 +451,7 @@ n	171	1	ToName
 a	172	1	total
 a	172	2	Local	0	4
 a	172	3	22	5
+a	170	written	i32
 n	170	init	Initialized
 n	173	1	Number
 a	174	1	0000000000000000
@@ -463,6 +468,7 @@ n	179	1	ToName
 a	180	1	i
 a	180	2	Local	0	0
 a	180	3	23	10
+a	178	written	i32
 n	178	init	Initialized
 n	181	1	Number
 a	182	1	0000000000000000
@@ -599,6 +605,7 @@ n	227	1	ToName
 a	228	1	counts
 a	228	2	Local	0	5
 a	228	3	29	7
+a	226	written	{ hits: i32, misses: i32 }
 n	226	init	Initialized
 n	229	1	ObjectLit
 n	230	1	Field
@@ -625,6 +632,7 @@ n	241	1	ToName
 a	242	1	i
 a	242	2	Local	0	0
 a	242	3	30	10
+a	240	written	i32
 n	240	init	Initialized
 n	243	1	Number
 a	244	1	0000000000000000

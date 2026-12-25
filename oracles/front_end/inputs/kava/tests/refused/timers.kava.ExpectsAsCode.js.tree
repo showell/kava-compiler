@@ -5,6 +5,8 @@ n	2	1	FunctionDefinition
 a	3	name	lit
 a	3	parameters	hour
 n	3	binding	Plain
+a	3	parameter_type	0	i32
+a	3	result	i32
 a	3	names	hour
 n	3	statements	Return
 n	5	1	Binary
@@ -25,6 +27,7 @@ n	1	statements	FunctionDeclaration
 n	9	1	FunctionDefinition
 a	10	name	main
 n	10	binding	Plain
+a	10	result	void
 a	10	names	hour
 a	10	names	clock
 n	10	statements	Declare
@@ -35,6 +38,7 @@ n	14	1	ToName
 a	15	1	hour
 a	15	2	Local	0	0
 a	15	3	8	7
+a	13	written	i32
 n	13	init	Initialized
 n	16	1	Number
 a	17	1	4032000000000000

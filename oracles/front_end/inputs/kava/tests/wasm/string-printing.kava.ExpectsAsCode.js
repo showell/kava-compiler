@@ -7,8 +7,8 @@ print_line(` `);
 print_line(`x `);
 print_line(`héllo wörld 日本 😀`);
 print_line(`tab\there   spaced  `);
-let total      = 0;
-for (let i      = 1; i <= 3; ++i) {
+let total: i32 = 0;
+for (let i: i32 = 1; i <= 3; ++i) {
   total += i;
   print_line(`${"step " + i + ":"} ${total}`);
 }

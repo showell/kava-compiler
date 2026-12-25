@@ -3,7 +3,7 @@
 print_line(`${"hello".length} ${"".length}`);
 print_line(`${"café".length} ${"naïve façade".length}`);
 print_line(`${"日本語".length} ${"😀".length} ${("a😀b" + "é").length}`);
-let s         = "";
+let s: string = "";
 if (!s) print_line("empty is falsy");
 if (s + "x") print_line("x is truthy");
 print_line(`${s.length + 1}`);

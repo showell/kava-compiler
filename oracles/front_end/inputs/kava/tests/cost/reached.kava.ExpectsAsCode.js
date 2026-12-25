@@ -4,17 +4,17 @@
 // made of a copy, a holder of no member of the family, and a helper
 // given an array written in place (once a rest parameter, which the check
 // now refuses: adversarial pass 13).
-function f(xs       )                             {
-  let s      = 0;
-  for (let i      = 0; i < xs.length; ++i) s += a();
+function f(xs: i64[]): i64                        {
+  let s: i64 = 0;
+  for (let i: i64 = 0; i < xs.length; ++i) s += a();
   return s;
-  function a()      {
+  function a(): i64 {
     return b();
   }
-  function b()      {
+  function b(): i64 {
     return c();
   }
-  function c()      {
+  function c(): i64 {
     return xs[0];
   }
 }
@@ -23,14 +23,14 @@ function f(xs       )                             {
                     
  
 
-function peek(p       )      {
+function peek(p: i64[]): i64 {
   return p.length;
 }
 
-function g(a       , b       )                            {
+function g(a: i64[], b: i64[]): i64                       {
   const c = b;
-  let s      = 0;
-  for (let i      = 0; i < a.length; ++i) s += c.length + peek(b);
+  let s: i64 = 0;
+  for (let i: i64 = 0; i < a.length; ++i) s += c.length + peek(b);
   return s;
 }
 
@@ -38,16 +38,16 @@ function g(a       , b       )                            {
                          
  
 
-function note(p     , rest       )      {
+function note(p: i64, rest: i64[]): i64 {
   return p + rest.length;
 }
 
-function h(xs       )                             {
-  const copy        = [...xs];
-  const holder        = [1];
+function h(xs: i64[]): i64                        {
+  const copy: i64[] = [...xs];
+  const holder: i64[] = [1];
   let first = 0;
-  let s      = 0;
-  for (let i      = 0; i < xs.length; ++i) {
+  let s: i64 = 0;
+  for (let i: i64 = 0; i < xs.length; ++i) {
     [first] = [xs[i]];
     s += holder[0] + note(0, [1]) + copy.length;
   }

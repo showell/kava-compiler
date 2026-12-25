@@ -1,12 +1,12 @@
-function f(xs       )                             {
+function f(xs: i64[]): i64                        {
   // An honest overwrite kava can't prove below the length: fresh.kava's
   // `overwritten` loops over `out.length` instead.
-  const out        = [];
-  for (let i      = 0; i < xs.length; ++i) out.push(0);
-  for (let r      = 0; r < 2; ++r) {
-    for (let i      = 0; i < xs.length; ++i) out[i] = out[i] + r;
+  const out: i64[] = [];
+  for (let i: i64 = 0; i < xs.length; ++i) out.push(0);
+  for (let r: i64 = 0; r < 2; ++r) {
+    for (let i: i64 = 0; i < xs.length; ++i) out[i] = out[i] + r;
   }
-  let t      = 0;
+  let t: i64 = 0;
   for (const v of out) t += v;
   return t;
 }

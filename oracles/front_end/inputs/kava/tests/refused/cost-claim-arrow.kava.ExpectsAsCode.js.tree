@@ -14,6 +14,7 @@ n	7	1	FunctionDefinition
 a	8	name	total
 a	8	parameters	xs
 n	8	binding	Plain
+a	8	result	i64
 a	8	names	xs
 a	8	names	s
 n	8	statements	Declare
@@ -24,6 +25,7 @@ n	12	1	ToName
 a	13	1	s
 a	13	2	Local	0	1
 a	13	3	3	7
+a	11	written	i64
 n	11	init	Initialized
 n	14	1	Number
 a	15	1	0000000000000000

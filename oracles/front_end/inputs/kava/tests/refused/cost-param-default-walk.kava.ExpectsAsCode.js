@@ -8,8 +8,8 @@ function h(a, k = a.index_of("x"))               {
                          
  
 
-function main(xs          )                             {
-  let t      = 0;
+function main(xs: string[]): i64                        {
+  let t: i64 = 0;
   for (const s of xs) { h(s); ++t; }
   return t;
 }

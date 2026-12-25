@@ -16,7 +16,7 @@ let is_drafted (sized_class : Reader_facts.sized_class) : bool =
   match sized_class with Cubic -> true | Logarithmic | Linear | Linearithmic | Quadratic -> false
 
 let is_cost_start st : bool =
-  let is_named : bool = match (S.next_token st).kind with Name word -> not (Reader_words.is_infix_word word) | _ -> false in
+  let is_named : bool = match (S.next_token st).kind with Name word -> not (Parser_basics.is_infix_word word) | _ -> false in
   S.is_word st "cost" && S.is_next_on_line st && is_named
 
 let enforced_spellings =

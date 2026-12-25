@@ -8,6 +8,7 @@ n	4	1	ToName
 a	5	1	point
 a	5	2	Local	0	0
 a	5	3	4	7
+a	3	written	{ x: number, y: number }
 n	3	init	Initialized
 n	6	1	ObjectLit
 n	7	1	Field
@@ -81,6 +82,7 @@ n	31	1	ToName
 a	32	1	flags
 a	32	2	Local	0	1
 a	32	3	6	7
+a	30	written	{ on: boolean, off: boolean }
 n	30	init	Initialized
 n	33	1	ObjectLit
 n	34	1	Field
@@ -196,6 +198,7 @@ n	82	1	ToName
 a	83	1	named
 a	83	2	Local	0	2
 a	83	3	10	7
+a	81	written	{ name: string, empty: string }
 n	81	init	Initialized
 n	84	1	ObjectLit
 n	85	1	Field
@@ -274,6 +277,7 @@ n	111	1	ToName
 a	112	1	st
 a	112	2	Local	0	3
 a	112	3	12	7
+a	110	written	{ items: i32[], none: i32[] }
 n	110	init	Initialized
 n	113	1	ObjectLit
 n	114	1	Field
@@ -355,6 +359,7 @@ n	144	1	ToName
 a	145	1	outer
 a	145	2	Local	0	4
 a	145	3	14	7
+a	143	written	{ inner: { depth: i32, deeper: { depth: i32 } }, depth: i32 }
 n	143	init	Initialized
 n	146	1	ObjectLit
 n	147	1	Field
@@ -438,6 +443,7 @@ n	179	1	ToName
 a	180	1	twice
 a	180	2	Local	0	5
 a	180	3	16	7
+a	178	written	{ a: i32, b: i32 }
 n	178	init	Initialized
 n	181	1	ObjectLit
 n	182	1	Field
@@ -495,6 +501,7 @@ n	203	1	ToName
 a	204	1	empty
 a	204	2	Local	0	6
 a	204	3	18	7
+a	202	written	{  }
 n	202	init	Initialized
 n	205	1	ObjectLit
 a	202	at	18	7

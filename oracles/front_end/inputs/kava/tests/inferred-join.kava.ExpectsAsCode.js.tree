@@ -6,6 +6,9 @@ a	3	name	pick
 a	3	parameters	word
 a	3	parameters	c
 n	3	binding	Plain
+a	3	parameter_type	0	string
+a	3	parameter_type	1	boolean
+a	3	result	string
 a	3	names	word
 a	3	names	c
 a	3	names	tmp
@@ -33,6 +36,7 @@ n	13	1	ToName
 a	14	1	out
 a	14	2	Local	0	3
 a	14	3	6	9
+a	12	written	string
 n	12	init	Initialized
 n	15	1	Conditional
 n	16	1	Name
@@ -82,6 +86,7 @@ n	32	1	ToName
 a	33	1	kept
 a	33	2	Local	0	5
 a	33	3	9	9
+a	31	written	string
 n	31	init	Initialized
 n	34	1	Name
 a	35	1	a

@@ -2,11 +2,11 @@
 // a value (KavaTyping's `instance_member`): a method called on its
 // instance, through `this`, and in a function handed on that calls it.
 class A {
-  get()      {
+  get(): i32 {
     return 1;
   }
   h() {
-    const x      = this.get();
+    const x: i32 = this.get();
     return x * 2;
   }
   twice() {

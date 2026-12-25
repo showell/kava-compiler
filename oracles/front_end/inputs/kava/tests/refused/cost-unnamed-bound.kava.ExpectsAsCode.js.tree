@@ -6,6 +6,9 @@ a	3	name	count
 a	3	parameters	xs
 a	3	parameters	ys
 n	3	binding	Plain
+a	3	parameter_type	0	i64[]
+a	3	parameter_type	1	i64[]
+a	3	result	i64
 a	3	names	xs
 a	3	names	ys
 a	3	names	n
@@ -17,6 +20,7 @@ n	7	1	ToName
 a	8	1	n
 a	8	2	Local	0	2
 a	8	3	2	7
+a	6	written	i64
 n	6	init	Initialized
 n	9	1	Member
 n	10	1	Name
@@ -37,6 +41,7 @@ n	16	1	ToName
 a	17	1	i
 a	17	2	Local	0	0
 a	17	3	3	12
+a	15	written	i64
 n	15	init	Initialized
 n	18	1	Number
 a	19	1	0000000000000000

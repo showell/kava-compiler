@@ -1,4 +1,4 @@
-function f(s        )         {
+function f(s: string): string {
   const z = encodeURIComponent(s);
   return s;
 }

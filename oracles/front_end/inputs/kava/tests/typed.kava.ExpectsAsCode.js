@@ -3,27 +3,27 @@
 // integer literal alone gives a local no type); the conversions; and a trap an integer's arithmetic makes
 // past its range, which ends a checked build and which strip mode, which
 // only feeds node, leaves to node's own answer (each kind: trap-*.kava).
-function sumTo(n     )      {
-  let total      = 0;
-  for (let i      = 1; i <= n; ++i) total += i;
+function sumTo(n: i32): i32 {
+  let total: i32 = 0;
+  for (let i: i32 = 1; i <= n; ++i) total += i;
   return total;
 }
 
-function half(n     )      {
+function half(n: i64): i64 {
   return div_trunc(n, 2);
 }
 
-function mean(total        , count     )         {
+function mean(total: number, count: i64): number {
   return total / to_number(count);
 }
 
-function label(word        , times     )         {
+function label(word: string, times: i32): string {
   return word + " x" + times;
 }
 
-const big      = 2147483647;
-const small      = -9007199254740991;
-const word         = "kava";
-const yes          = sumTo(3) === 6;
+const big: i32 = 2147483647;
+const small: i64 = -9007199254740991;
+const word: string = "kava";
+const yes: boolean = sumTo(3) === 6;
 print_line(`${sumTo(10)} ${half(7)} ${half(-7)} ${mean(10, 4)} ${label(word, 3)} ${yes}`);
 print_line(`${sumTo(100000)}`);

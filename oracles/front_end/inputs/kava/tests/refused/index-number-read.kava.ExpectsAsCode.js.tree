@@ -8,6 +8,7 @@ n	4	1	ToName
 a	5	1	t
 a	5	2	Local	0	0
 a	5	3	1	7
+a	3	written	string
 n	3	init	Initialized
 n	6	1	Text
 a	7	1	abc
@@ -20,6 +21,7 @@ n	10	1	ToName
 a	11	1	c
 a	11	2	Local	0	1
 a	11	3	2	7
+a	9	written	number
 n	9	init	Initialized
 n	12	1	Number
 a	13	1	3ff0000000000000

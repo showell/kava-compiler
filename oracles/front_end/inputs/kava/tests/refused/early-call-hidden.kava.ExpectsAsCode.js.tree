@@ -4,6 +4,7 @@ n	1	statements	FunctionDeclaration
 n	2	1	FunctionDefinition
 a	3	name	f
 n	3	binding	Plain
+a	3	result	number
 n	3	statements	BlockStatement
 n	5	1	Block
 n	6	statements	Declare
@@ -14,6 +15,7 @@ n	9	1	ToName
 a	10	1	K
 a	10	2	Local	0	0
 a	10	3	4	11
+a	8	written	number
 n	8	init	Initialized
 n	11	1	Number
 a	12	1	3ff0000000000000
@@ -73,6 +75,7 @@ n	31	1	ToName
 a	32	1	K
 a	32	2	Local	0	1
 a	32	3	11	7
+a	30	written	number
 n	30	init	Initialized
 n	33	1	Number
 a	34	1	4014000000000000

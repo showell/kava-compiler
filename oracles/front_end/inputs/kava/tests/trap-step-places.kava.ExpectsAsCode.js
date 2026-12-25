@@ -2,11 +2,11 @@
 // (`c.n++`), a captured variable (a closure's `count++`), each near miss
 // printed, then one trap at the end. The wasm ports' counters and fields
 // (kava/tests/wasm/) step these places; general policy for the traps.
-const c             = { n: 2147483645 };
+const c: { n: i32 } = { n: 2147483645 };
 ++c.n;
 ++c.n;
 print_line(`${c.n}`);
-let count      = -2147483647;
+let count: i32 = -2147483647;
 const down = () => {
   --count;
 };

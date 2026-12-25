@@ -29,10 +29,10 @@
 // Its own run under wasmtime or node (`_start` with queens_state_check.kava
 // after it) prints state_numbers at the check's values of t.
 
-const KINDS           = ["intro", "place", "stuck", "advance", "remove", "solution", "final"];
+const KINDS: string[] = ["intro", "place", "stuck", "advance", "remove", "solution", "final"];
 
-function code_of(names          , name        )         {
-	let i         = 0;
+function code_of(names: string[], name: string): number {
+	let i: number = 0;
 	for (const one of names) {
 		if (one === name) return i;
 		i = i + 1;
@@ -40,20 +40,20 @@ function code_of(names          , name        )         {
 	return -1;
 }
 
-function flag(b         )         {
+function flag(b: boolean): number {
 	return b ? 1.0 : 0.0;
 }
 
-function counted_into(      out          , xs       )       {
+function counted_into(      out: number[], xs: i32[]): void {
 	out.push(to_number(xs.length));
 	for (const x of xs) out.push(x);
 }
 
-function state_numbers(t        )               {
-	const B        = board_at(t);
-	const at     = B.at;
-	const e        = at.event;
-	    let out           = [];
+function state_numbers(t: number): own number[] {
+	const B: Board = board_at(t);
+	const at: At = B.at;
+	const e: Timed = at.event;
+	    let out: number[] = [];
 	out.push(at.index);
 	out.push(at.u);
 	out.push(at.local);
@@ -90,9 +90,9 @@ function state_numbers(t        )               {
 	return out;
 }
 
-function plan_numbers()               {
-	const P       = plan();
-	    let out           = [];
+function plan_numbers(): own number[] {
+	const P: Plan = plan();
+	    let out: number[] = [];
 	out.push(P.family_count);
 	out.push(to_number(P.solutions.length));
 	for (const cols of P.solutions) {
@@ -104,5 +104,5 @@ function plan_numbers()               {
 // The program's own call of each export, once: js-x86's analysis, which
 // wasm reads, finds a function's kinds from its calls (wasm/README.md, "The
 // browser's calling convention"). Its run (`_start`) also makes the plan.
-const warm_state           = state_numbers(0);
-const warm_plan           = plan_numbers();
+const warm_state: number[] = state_numbers(0);
+const warm_plan: number[] = plan_numbers();

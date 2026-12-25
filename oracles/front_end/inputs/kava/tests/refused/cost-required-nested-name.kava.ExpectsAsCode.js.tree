@@ -5,6 +5,8 @@ n	2	1	FunctionDefinition
 a	3	name	scan
 a	3	parameters	k
 n	3	binding	Plain
+a	3	parameter_type	0	i32
+a	3	result	i32
 a	3	names	k
 a	3	names	t
 n	3	statements	Declare
@@ -15,6 +17,7 @@ n	7	1	ToName
 a	8	1	t
 a	8	2	Local	0	1
 a	8	3	2	7
+a	6	written	i32
 n	6	init	Initialized
 n	9	1	Number
 a	10	1	0000000000000000
@@ -31,6 +34,7 @@ n	15	1	ToName
 a	16	1	i
 a	16	2	Local	0	0
 a	16	3	3	12
+a	14	written	i32
 n	14	init	Initialized
 n	17	1	Number
 a	18	1	0000000000000000
@@ -78,6 +82,7 @@ n	1	statements	FunctionDeclaration
 n	31	1	FunctionDefinition
 a	32	name	helper
 n	32	binding	Plain
+a	32	result	i32
 a	32	names	rows
 n	32	statements	FunctionDeclaration
 n	34	1	FunctionDefinition
@@ -85,6 +90,9 @@ a	35	name	rows
 a	35	parameters	k
 a	35	parameters	n
 n	35	binding	Plain
+a	35	parameter_type	0	i32
+a	35	parameter_type	1	i32
+a	35	result	i32
 a	35	names	k
 a	35	names	n
 n	35	statements	Return
@@ -128,6 +136,9 @@ a	49	name	rows
 a	49	parameters	k
 a	49	parameters	n
 n	49	binding	Plain
+a	49	parameter_type	0	i32
+a	49	parameter_type	1	i32
+a	49	result	i32
 a	49	names	k
 a	49	names	n
 a	49	names	t
@@ -139,6 +150,7 @@ n	53	1	ToName
 a	54	1	t
 a	54	2	Local	0	2
 a	54	3	16	7
+a	52	written	i32
 n	52	init	Initialized
 n	55	1	Number
 a	56	1	0000000000000000
@@ -155,6 +167,7 @@ n	61	1	ToName
 a	62	1	j
 a	62	2	Local	0	0
 a	62	3	17	12
+a	60	written	i32
 n	60	init	Initialized
 n	63	1	Number
 a	64	1	0000000000000000

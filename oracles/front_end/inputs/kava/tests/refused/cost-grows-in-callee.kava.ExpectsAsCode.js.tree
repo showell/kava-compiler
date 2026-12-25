@@ -5,6 +5,8 @@ n	2	1	FunctionDefinition
 a	3	name	grow
 a	3	parameters	vs
 n	3	binding	Plain
+a	3	parameter_type	0	i64[]
+a	3	result	i64
 a	3	names	vs
 n	3	statements	Expression
 n	5	1	Call
@@ -33,6 +35,8 @@ n	13	1	FunctionDefinition
 a	14	name	f
 a	14	parameters	xs
 n	14	binding	Plain
+a	14	parameter_type	0	i64[]
+a	14	result	i64
 a	14	names	xs
 a	14	names	n0
 a	14	names	s
@@ -61,6 +65,7 @@ n	25	1	ToName
 a	26	1	s
 a	26	2	Local	0	2
 a	26	3	10	7
+a	24	written	i64
 n	24	init	Initialized
 n	27	1	Number
 a	28	1	0000000000000000
@@ -77,6 +82,7 @@ n	33	1	ToName
 a	34	1	i
 a	34	2	Local	0	0
 a	34	3	11	12
+a	32	written	i64
 n	32	init	Initialized
 n	35	1	Number
 a	36	1	0000000000000000

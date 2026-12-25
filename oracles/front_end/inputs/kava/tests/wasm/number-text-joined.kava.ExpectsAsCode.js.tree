@@ -5,6 +5,8 @@ n	2	1	FunctionDefinition
 a	3	name	label
 a	3	parameters	n
 n	3	binding	Plain
+a	3	parameter_type	0	number
+a	3	result	string
 a	3	names	n
 n	3	statements	Return
 n	5	1	Template
@@ -24,6 +26,8 @@ n	8	1	FunctionDefinition
 a	9	name	inner
 a	9	parameters	k
 n	9	binding	Plain
+a	9	parameter_type	0	number
+a	9	result	string
 a	9	names	k
 n	9	statements	Return
 n	11	1	Binary
@@ -52,6 +56,7 @@ n	19	1	ToName
 a	20	1	a
 a	20	2	Local	0	2
 a	20	3	16	5
+a	18	written	number
 n	18	init	Initialized
 n	21	1	Number
 a	22	1	4028000000000000
@@ -65,6 +70,7 @@ n	25	1	ToName
 a	26	1	b
 a	26	2	Local	0	3
 a	26	3	17	5
+a	24	written	number
 n	24	init	Initialized
 n	27	1	Unary
 a	28	1	Negate
@@ -81,6 +87,7 @@ n	32	1	ToName
 a	33	1	c
 a	33	2	Local	0	4
 a	33	3	18	5
+a	31	written	number
 n	31	init	Initialized
 n	34	1	Number
 a	35	1	444b1ae4d6e2ef50
@@ -199,6 +206,7 @@ n	73	1	ToName
 a	74	1	held
 a	74	2	Local	0	5
 a	74	3	23	7
+a	72	written	string
 n	72	init	Initialized
 n	75	1	Binary
 a	76	1	Add
@@ -410,6 +418,7 @@ n	149	1	ToName
 a	150	1	s
 a	150	2	Local	0	6
 a	150	3	30	5
+a	148	written	string
 n	148	init	Initialized
 n	151	1	Text
 a	152	1	s
@@ -480,6 +489,7 @@ n	174	1	ToName
 a	175	1	t
 a	175	2	Local	0	7
 a	175	3	35	5
+a	173	written	number
 n	173	init	Initialized
 n	176	1	Number
 a	177	1	0000000000000000
@@ -496,6 +506,7 @@ n	182	1	ToName
 a	183	1	i
 a	183	2	Local	0	0
 a	183	3	36	10
+a	181	written	number
 n	181	init	Initialized
 n	184	1	Number
 a	185	1	0000000000000000
@@ -530,6 +541,7 @@ n	197	1	ToName
 a	198	1	k
 a	198	2	Local	0	0
 a	198	3	37	9
+a	196	written	string
 n	196	init	Initialized
 n	199	1	Binary
 a	200	1	Add

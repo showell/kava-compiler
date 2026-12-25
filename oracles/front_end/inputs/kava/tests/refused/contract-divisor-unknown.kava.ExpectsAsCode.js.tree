@@ -5,6 +5,8 @@ n	2	1	FunctionDefinition
 a	3	name	small
 a	3	parameters	q
 n	3	binding	Plain
+a	3	parameter_type	0	i64
+a	3	result	i64
 a	3	names	q
 n	3	statements	Return
 n	5	1	Name
@@ -21,6 +23,9 @@ a	8	name	share
 a	8	parameters	a
 a	8	parameters	b
 n	8	binding	Plain
+a	8	parameter_type	0	i64
+a	8	parameter_type	1	i64
+a	8	result	i64
 a	8	names	a
 a	8	names	b
 n	8	statements	Return

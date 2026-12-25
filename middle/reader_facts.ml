@@ -99,11 +99,13 @@ type typed_field = { class_name : string option; name_index : Tokens.index; shap
 
 type tree_cut = { start : int; stop : int }
 
+type cut = Cut_for_both of Edits.span | Cut_for_vm of Edits.span
+
 type t = {
   file : string;
   tokens : Tokens.t;
   text : string;
-  strip_cuts : Edits.span list;
+  strip_cuts : cut list;
   uses : use list;
   constants : Tokens.index list;
   ghost_names : string list;
@@ -138,3 +140,9 @@ let drafted_text = function
   | Loop_cost -> "a loop's `cost`"
 let tree_cut_spans t =
   List.filter_map (fun (cut : tree_cut) -> if cut.stop < cut.start then None else Some { Edits.start = cut.start; stop = cut.stop }) t.tree_cuts
+
+let cut_span (cut : cut) = match cut with Cut_for_both span | Cut_for_vm span -> span
+
+let vm_spans (t : t) = Long_lists.map cut_span t.strip_cuts
+
+let parser_spans (t : t) = List.filter_map (fun (cut : cut) -> match cut with Cut_for_both span -> Some span | Cut_for_vm _ -> None) t.strip_cuts

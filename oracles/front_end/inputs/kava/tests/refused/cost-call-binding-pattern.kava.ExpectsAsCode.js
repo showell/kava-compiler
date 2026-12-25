@@ -1,10 +1,10 @@
 function g(a) { return a.length; }
 function growTop(a) { a.push(0); return 0; }
 function apply({ g }, a) { return g(a); }
-function main(xs       )                             {
+function main(xs: i64[]): i64                        {
   const n0 = xs.length;
-  let s      = 0;
-  for (let i      = 0; i < xs.length; ++i) {
+  let s: i64 = 0;
+  for (let i: i64 = 0; i < xs.length; ++i) {
     s += 1;
     if (xs.length < n0 * n0) apply({ g: growTop }, 0);
   }

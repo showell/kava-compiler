@@ -1,12 +1,12 @@
 // An item read of an i64[] (an array of numbers to js-x86) tests its
 // bounds once, in line, and that test's cold way is kava's trap: reads in
 // range, in a loop and by a call, then one at the length stops the program.
-function at(xs       , i     )      {
+function at(xs: i64[], i: i64): i64 {
   return xs[i];
 }
-function sum(xs       )      {
-  let total      = 0;
-  let i      = 0;
+function sum(xs: i64[]): i64 {
+  let total: i64 = 0;
+  let i: i64 = 0;
   while (i < xs.length) {
     total = total + xs[i];
     i = i + 1;
@@ -14,8 +14,8 @@ function sum(xs       )      {
   return total;
 }
 // The array is made in a function, so js-x86 keeps it an array of numbers.
-function main()       {
-  const xs        = [4, 5, 6];
+function main(): void {
+  const xs: i64[] = [4, 5, 6];
   print_line(`${at(xs, 0)} ${at(xs, 2)} ${sum(xs)}`);
   print_line(`${at(xs, 3)}`);
 }

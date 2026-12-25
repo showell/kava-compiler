@@ -1,9 +1,9 @@
 // One trap: `divTrunc` by zero ends the program before the `%` of the
 // same slots that shares its `idiv` (x86/roc/TypedLowering.roc,
 // `shared_remainder`): the trap is the quotient's, as checked mode's is.
-function split(a     , b     )         {
-  const q      = div_trunc(a, b);
-  const r      = a % b;
+function split(a: i64, b: i64): string {
+  const q: i64 = div_trunc(a, b);
+  const r: i64 = a % b;
   return q + " " + r;
 }
 

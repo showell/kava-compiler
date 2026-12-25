@@ -1,8 +1,8 @@
-function f(xs       )                             {
+function f(xs: i64[]): i64                        {
   const n0 = xs.length;
-  const big        = [];
-  let s      = 0; let zs = [];
-  for (let i      = 0; i < xs.length; ++i) {
+  const big: i64[] = [];
+  let s: i64 = 0; let zs = [];
+  for (let i: i64 = 0; i < xs.length; ++i) {
     s += 1;
     big.push(0);
     big.push(0);

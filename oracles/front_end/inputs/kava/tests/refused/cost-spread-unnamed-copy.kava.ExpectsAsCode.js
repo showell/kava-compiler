@@ -1,5 +1,5 @@
-function main(xs       , ys       )                             {
-  const c        = [...ys];
+function main(xs: i64[], ys: i64[]): i64                        {
+  const c: i64[] = [...ys];
   return c.length + xs.length;
 }
 

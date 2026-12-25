@@ -6,6 +6,9 @@ a	3	name	step
 a	3	parameters	run
 a	3	parameters	op
 n	3	binding	Plain
+a	3	parameter_type	0	i64
+a	3	parameter_type	1	i64
+a	3	result	i64
 a	3	names	run
 a	3	names	op
 n	3	statements	If
@@ -115,6 +118,10 @@ a	44	parameters	places
 a	44	parameters	program
 a	44	parameters	start
 n	44	binding	Plain
+a	44	parameter_type	0	i64[]
+a	44	parameter_type	1	i64
+a	44	parameter_type	2	i64
+a	44	result	i64
 a	44	names	places
 a	44	names	program
 a	44	names	start
@@ -127,6 +134,7 @@ n	48	1	ToName
 a	49	1	run
 a	49	2	Local	0	3
 a	49	3	18	7
+a	47	written	i64
 n	47	init	Initialized
 n	50	1	Name
 a	51	1	start
@@ -205,6 +213,9 @@ a	76	name	narrow
 a	76	parameters	x
 a	76	parameters	y
 n	76	binding	Plain
+a	76	parameter_type	0	i32
+a	76	parameter_type	1	i32
+a	76	result	i32
 a	76	names	x
 a	76	names	y
 n	76	statements	Return
@@ -235,6 +246,8 @@ n	84	1	FunctionDefinition
 a	85	name	narrowed
 a	85	parameters	n
 n	85	binding	Plain
+a	85	parameter_type	0	i32
+a	85	result	i32
 a	85	names	n
 a	85	names	total
 n	85	statements	Declare
@@ -245,6 +258,7 @@ n	89	1	ToName
 a	90	1	total
 a	90	2	Local	0	1
 a	90	3	28	7
+a	88	written	i32
 n	88	init	Initialized
 n	91	1	Number
 a	92	1	0000000000000000
@@ -261,6 +275,7 @@ n	97	1	ToName
 a	98	1	i
 a	98	2	Local	0	0
 a	98	3	29	12
+a	96	written	i32
 n	96	init	Initialized
 n	99	1	Number
 a	100	1	0000000000000000
@@ -342,6 +357,8 @@ n	126	1	FunctionDefinition
 a	127	name	edge
 a	127	parameters	x
 n	127	binding	Plain
+a	127	parameter_type	0	i64
+a	127	result	i64
 a	127	names	x
 n	127	statements	Return
 n	129	1	Binary
@@ -364,6 +381,9 @@ a	134	name	edges
 a	134	parameters	n
 a	134	parameters	top
 n	134	binding	Plain
+a	134	parameter_type	0	i64
+a	134	parameter_type	1	i64
+a	134	result	i64
 a	134	names	n
 a	134	names	top
 a	134	names	last
@@ -375,6 +395,7 @@ n	138	1	ToName
 a	139	1	last
 a	139	2	Local	0	2
 a	139	3	38	7
+a	137	written	i64
 n	137	init	Initialized
 n	140	1	Number
 a	141	1	0000000000000000
@@ -391,6 +412,7 @@ n	146	1	ToName
 a	147	1	i
 a	147	2	Local	0	0
 a	147	3	39	12
+a	145	written	i64
 n	145	init	Initialized
 n	148	1	Number
 a	149	1	0000000000000000
@@ -480,6 +502,8 @@ n	176	1	FunctionDefinition
 a	177	name	half
 a	177	parameters	x
 n	177	binding	Plain
+a	177	parameter_type	0	number
+a	177	result	number
 a	177	names	x
 n	177	statements	Return
 n	179	1	Binary
@@ -501,6 +525,8 @@ n	183	1	FunctionDefinition
 a	184	name	halves
 a	184	parameters	n
 n	184	binding	Plain
+a	184	parameter_type	0	i64
+a	184	result	number
 a	184	names	n
 a	184	names	total
 n	184	statements	Declare
@@ -511,6 +537,7 @@ n	188	1	ToName
 a	189	1	total
 a	189	2	Local	0	1
 a	189	3	49	7
+a	187	written	number
 n	187	init	Initialized
 n	190	1	Number
 a	191	1	3fe0000000000000
@@ -527,6 +554,7 @@ n	196	1	ToName
 a	197	1	i
 a	197	2	Local	0	0
 a	197	3	50	12
+a	195	written	i64
 n	195	init	Initialized
 n	198	1	Number
 a	199	1	0000000000000000
@@ -592,6 +620,8 @@ n	218	1	FunctionDefinition
 a	219	name	scaled
 a	219	parameters	x
 n	219	binding	Plain
+a	219	parameter_type	0	number
+a	219	result	number
 a	219	names	x
 n	219	statements	Return
 n	221	1	Binary
@@ -613,6 +643,8 @@ n	225	1	FunctionDefinition
 a	226	name	wholes
 a	226	parameters	n
 n	226	binding	Plain
+a	226	parameter_type	0	i64
+a	226	result	number
 a	226	names	n
 a	226	names	total
 n	226	statements	Declare
@@ -623,6 +655,7 @@ n	230	1	ToName
 a	231	1	total
 a	231	2	Local	0	1
 a	231	3	59	7
+a	229	written	number
 n	229	init	Initialized
 n	232	1	Number
 a	233	1	0000000000000000
@@ -639,6 +672,7 @@ n	238	1	ToName
 a	239	1	i
 a	239	2	Local	0	0
 a	239	3	60	12
+a	237	written	i64
 n	237	init	Initialized
 n	240	1	Number
 a	241	1	0000000000000000
@@ -715,6 +749,7 @@ n	265	1	ToName
 a	266	1	places
 a	266	2	Local	0	10
 a	266	3	64	7
+a	264	written	i64[]
 n	264	init	Initialized
 n	267	1	ArrayLit
 n	268	1	Single

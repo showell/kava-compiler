@@ -4,14 +4,14 @@
 // so nothing else of it is known. The near misses: integer literals alone
 // agree on no type (refused/inferred-array-literals.kava), and an inferred
 // array fits no typed array place (refused/inferred-array-place.kava).
-function counted(n     )      {
-  let count      = 0;
+function counted(n: i64): i64 {
+  let count: i64 = 0;
   const words = ["a", "b", "c"];
-  for (let j      = words.length; j < n; ++j) ++count;
+  for (let j: i64 = words.length; j < n; ++j) ++count;
   return count;
 }
 
-function sized(a     , b     )      {
+function sized(a: i32, b: i32): i64 {
   const pair = [a, b, 7];
   return pair.length + ["p", "q"].length;
 }

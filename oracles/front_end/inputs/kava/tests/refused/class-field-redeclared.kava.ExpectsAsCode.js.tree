@@ -225,6 +225,8 @@ n	96	1	FunctionDefinition
 a	97	name	f
 a	97	parameters	a
 n	97	binding	Plain
+a	97	parameter_type	0	A
+a	97	result	i32
 a	97	names	a
 n	97	statements	Return
 n	99	1	Member

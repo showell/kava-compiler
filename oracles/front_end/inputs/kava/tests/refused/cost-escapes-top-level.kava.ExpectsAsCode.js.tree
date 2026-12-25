@@ -8,6 +8,7 @@ n	4	1	ToName
 a	5	1	G
 a	5	2	Local	0	0
 a	5	3	1	5
+a	3	written	i64[]
 n	3	init	Initialized
 n	6	1	ArrayLit
 a	7	2	1	16
@@ -17,6 +18,8 @@ n	8	1	FunctionDefinition
 a	9	name	stash
 a	9	parameters	a
 n	9	binding	Plain
+a	9	parameter_type	0	i64[]
+a	9	result	void
 a	9	names	a
 n	9	statements	Expression
 n	11	1	Assign
@@ -38,6 +41,7 @@ n	1	statements	FunctionDeclaration
 n	15	1	FunctionDefinition
 a	16	name	growG
 n	16	binding	Plain
+a	16	result	void
 n	16	statements	Expression
 n	18	1	Call
 n	19	1	Member
@@ -61,6 +65,8 @@ n	24	1	FunctionDefinition
 a	25	name	f
 a	25	parameters	xs
 n	25	binding	Plain
+a	25	parameter_type	0	i64[]
+a	25	result	i64
 a	25	names	xs
 a	25	names	n0
 a	25	names	s
@@ -101,6 +107,7 @@ n	41	1	ToName
 a	42	1	s
 a	42	2	Local	0	2
 a	42	3	11	7
+a	40	written	i64
 n	40	init	Initialized
 n	43	1	Number
 a	44	1	0000000000000000
@@ -117,6 +124,7 @@ n	49	1	ToName
 a	50	1	i
 a	50	2	Local	0	0
 a	50	3	12	12
+a	48	written	i64
 n	48	init	Initialized
 n	51	1	Number
 a	52	1	0000000000000000

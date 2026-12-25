@@ -1,5 +1,5 @@
-function g()          {
-  const xs        = [1, 2];
+function g(): boolean {
+  const xs: i64[] = [1, 2];
   return xs.some((v, i, arr) => {
     arr.length = 9;
     return false;

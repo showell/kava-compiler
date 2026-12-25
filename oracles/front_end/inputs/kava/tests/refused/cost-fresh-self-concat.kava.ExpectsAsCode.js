@@ -1,8 +1,8 @@
-function f(xs       )                                {
+function f(xs: i64[]): i64                           {
   // n items concatenated n times: n^2 long.
-  const zs        = [];
+  const zs: i64[] = [];
   for (const a of xs) zs.push(1);
-  let ys        = [];
+  let ys: i64[] = [];
   for (const a of xs) ys = ys.concat(zs);
   return ys.length;
 }

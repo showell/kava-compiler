@@ -1,23 +1,23 @@
-function total(vs       )                             {
-  let s      = 0;
+function total(vs: i64[]): i64                        {
+  let s: i64 = 0;
   for (const v of vs) s += v;
   return s;
 }
                
                     
  
-function scan(k     )                     {
-  let t      = 0;
-  for (let i      = 0; i < k; ++i) ++t;
+function scan(k: i64): i64                {
+  let t: i64 = 0;
+  for (let i: i64 = 0; i < k; ++i) ++t;
   return t;
 }
               
              
  
-function work(xs       , ys       )                             {
+function work(xs: i64[], ys: i64[]): i64                        {
   let zs = xs;
   zs = ys;
-  let s      = 0;
+  let s: i64 = 0;
   for (const z of zs) s += z;
   return s;
 }

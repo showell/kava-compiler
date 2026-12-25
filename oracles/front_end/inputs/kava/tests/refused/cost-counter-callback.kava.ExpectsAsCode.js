@@ -1,8 +1,8 @@
-function f(xs       , ys       )                             {
-  let n      = 0;
+function f(xs: i64[], ys: i64[]): i64                        {
+  let n: i64 = 0;
   xs.for_each((x) => { ++n; });
-  let s      = 0;
-  for (let i      = 0; i < n; ++i) s += 1;
+  let s: i64 = 0;
+  for (let i: i64 = 0; i < n; ++i) s += 1;
   return s + xs.length;
 }
            

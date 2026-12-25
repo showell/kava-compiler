@@ -2,12 +2,12 @@
 // place, and `a` is a string[] from its declaration: a near miss of
 // inferred-join.kava.
 function bad(v) { v.push(5); }
-function g(ys          )         {
+function g(ys: string[]): string {
   const tmp = ["x", "y"];
   bad(tmp);
   let a = ys;
   a = tmp;
-  const out           = a;
+  const out: string[] = a;
   return out[2];
 }
 print_line(`${g(["a"])}`);

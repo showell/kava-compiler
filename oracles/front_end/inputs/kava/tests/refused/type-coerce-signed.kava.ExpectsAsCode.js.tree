@@ -5,6 +5,8 @@ n	2	1	FunctionDefinition
 a	3	name	f
 a	3	parameters	s
 n	3	binding	Plain
+a	3	parameter_type	0	string
+a	3	result	i64
 a	3	names	s
 a	3	names	z
 n	3	statements	Declare

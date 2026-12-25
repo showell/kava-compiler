@@ -18,6 +18,7 @@ n	10	1	FunctionDefinition
 a	11	name	get
 a	11	parameters	this
 n	11	binding	Plain
+a	11	result	i32
 a	11	names	this
 n	11	statements	Return
 n	13	1	Member
@@ -39,6 +40,8 @@ a	19	name	scaled
 a	19	parameters	this
 a	19	parameters	by
 n	19	binding	Plain
+a	19	parameter_type	1	i64
+a	19	result	i64
 a	19	names	this
 a	19	names	by
 n	19	statements	Return
@@ -158,6 +161,7 @@ n	68	1	FunctionDefinition
 a	69	name	get
 a	69	parameters	this
 n	69	binding	Plain
+a	69	result	i32
 a	69	names	this
 n	69	statements	Return
 n	71	1	Binary
@@ -185,6 +189,8 @@ a	79	name	scaled
 a	79	parameters	this
 a	79	parameters	factor
 n	79	binding	Plain
+a	79	parameter_type	1	i64
+a	79	result	i64
 a	79	names	this
 a	79	names	factor
 n	79	statements	Return
@@ -321,6 +327,8 @@ n	132	1	FunctionDefinition
 a	133	name	f
 a	133	parameters	a
 n	133	binding	Plain
+a	133	parameter_type	0	A
+a	133	result	i64
 a	133	names	a
 n	133	statements	Return
 n	135	1	Binary

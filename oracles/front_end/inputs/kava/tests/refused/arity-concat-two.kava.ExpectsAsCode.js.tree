@@ -8,6 +8,7 @@ n	4	1	ToName
 a	5	1	xs
 a	5	2	Local	0	0
 a	5	3	3	7
+a	3	written	i64[]
 n	3	init	Initialized
 n	6	1	ArrayLit
 n	7	1	Single
@@ -24,6 +25,7 @@ n	12	1	ToName
 a	13	1	ys
 a	13	2	Local	0	1
 a	13	3	4	7
+a	11	written	i64[]
 n	11	init	Initialized
 n	14	1	ArrayLit
 n	15	1	Single
@@ -40,6 +42,7 @@ n	20	1	ToName
 a	21	1	zs
 a	21	2	Local	0	2
 a	21	3	5	7
+a	19	written	i64[]
 n	19	init	Initialized
 n	22	1	ArrayLit
 n	23	1	Single

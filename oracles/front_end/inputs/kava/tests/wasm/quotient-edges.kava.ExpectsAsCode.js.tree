@@ -6,6 +6,9 @@ a	3	name	truncated
 a	3	parameters	a
 a	3	parameters	b
 n	3	binding	Plain
+a	3	parameter_type	0	i64
+a	3	parameter_type	1	i64
+a	3	result	i64
 a	3	names	a
 a	3	names	b
 n	3	statements	Return
@@ -35,6 +38,9 @@ a	13	name	floored
 a	13	parameters	a
 a	13	parameters	b
 n	13	binding	Plain
+a	13	parameter_type	0	i64
+a	13	parameter_type	1	i64
+a	13	result	i64
 a	13	names	a
 a	13	names	b
 n	13	statements	Return

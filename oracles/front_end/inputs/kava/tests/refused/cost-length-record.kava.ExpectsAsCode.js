@@ -1,8 +1,8 @@
 // A record's `length` is whatever the record holds, so a loop counting
 // up from it may start below 0: a length is an array's or a string's.
-function spin(n     , o                 )                     {
-  let count      = 0;
-  for (let j      = o.length; j < n; ++j) ++count;
+function spin(n: i64, o: { length: i64 }): i64                {
+  let count: i64 = 0;
+  for (let j: i64 = o.length; j < n; ++j) ++count;
   return count;
 }
 

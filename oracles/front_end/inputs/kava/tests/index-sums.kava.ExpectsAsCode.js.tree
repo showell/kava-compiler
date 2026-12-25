@@ -6,6 +6,9 @@ a	3	name	sums
 a	3	parameters	cells
 a	3	parameters	n
 n	3	binding	Plain
+a	3	parameter_type	0	boolean[]
+a	3	parameter_type	1	i64
+a	3	result	i64
 a	3	names	cells
 a	3	names	n
 a	3	names	count
@@ -17,6 +20,7 @@ n	7	1	ToName
 a	8	1	count
 a	8	2	Local	0	2
 a	8	3	7	7
+a	6	written	i64
 n	6	init	Initialized
 n	9	1	Number
 a	10	1	0000000000000000
@@ -33,6 +37,7 @@ n	15	1	ToName
 a	16	1	i
 a	16	2	Local	0	0
 a	16	3	8	12
+a	14	written	i64
 n	14	init	Initialized
 n	17	1	Number
 a	18	1	0000000000000000
@@ -71,6 +76,7 @@ n	32	1	ToName
 a	33	1	j
 a	33	2	Local	0	0
 a	33	3	9	14
+a	31	written	i64
 n	31	init	Initialized
 n	34	1	Number
 a	35	1	0000000000000000
@@ -184,6 +190,11 @@ a	73	parameters	x
 a	73	parameters	y
 a	73	parameters	n
 n	73	binding	Plain
+a	73	parameter_type	0	boolean[]
+a	73	parameter_type	1	i64
+a	73	parameter_type	2	i64
+a	73	parameter_type	3	i64
+a	73	result	i64
 a	73	names	cells
 a	73	names	x
 a	73	names	y
@@ -199,6 +210,7 @@ n	77	1	ToName
 a	78	1	a
 a	78	2	Local	0	4
 a	78	3	17	9
+a	76	written	i64
 n	76	init	Initialized
 n	79	1	Binary
 a	80	1	Remainder
@@ -219,6 +231,7 @@ n	85	1	ToName
 a	86	1	b
 a	86	2	Local	0	5
 a	86	3	18	9
+a	84	written	i64
 n	84	init	Initialized
 n	87	1	Binary
 a	88	1	Remainder
@@ -239,6 +252,7 @@ n	93	1	ToName
 a	94	1	count
 a	94	2	Local	0	6
 a	94	3	19	7
+a	92	written	i64
 n	92	init	Initialized
 n	95	1	Number
 a	96	1	0000000000000000
@@ -255,6 +269,7 @@ n	101	1	ToName
 a	102	1	j
 a	102	2	Local	0	0
 a	102	3	20	12
+a	100	written	i64
 n	100	init	Initialized
 n	103	1	Number
 a	104	1	0000000000000000

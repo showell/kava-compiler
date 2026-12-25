@@ -6,6 +6,9 @@ a	3	name	joined
 a	3	parameters	xs
 a	3	parameters	ys
 n	3	binding	Plain
+a	3	parameter_type	0	i64[]
+a	3	parameter_type	1	i64[]
+a	3	result	i64[]
 a	3	names	xs
 a	3	names	ys
 n	3	statements	Return
@@ -42,6 +45,8 @@ n	15	1	FunctionDefinition
 a	16	name	counted
 a	16	parameters	words
 n	16	binding	Plain
+a	16	parameter_type	0	string[]
+a	16	result	i64
 a	16	names	words
 a	16	names	both
 n	16	statements	Declare
@@ -52,6 +57,7 @@ n	20	1	ToName
 a	21	1	both
 a	21	2	Local	0	1
 a	21	3	11	9
+a	19	written	string[]
 n	19	init	Initialized
 n	22	1	Call
 n	23	1	Member
@@ -85,6 +91,8 @@ n	31	1	FunctionDefinition
 a	32	name	grown
 a	32	parameters	xs
 n	32	binding	Plain
+a	32	parameter_type	0	i32[]
+a	32	result	i32[]
 a	32	names	xs
 a	32	names	copy
 n	32	statements	Declare
@@ -95,6 +103,7 @@ n	36	1	ToName
 a	37	1	copy
 a	37	2	Local	0	1
 a	37	3	16	9
+a	35	written	i32[]
 n	35	init	Initialized
 n	38	1	ArrayLit
 n	39	1	Spread
@@ -136,6 +145,7 @@ n	52	1	ToName
 a	53	1	xs
 a	53	2	Local	0	3
 a	53	3	21	7
+a	51	written	i64[]
 n	51	init	Initialized
 n	54	1	ArrayLit
 n	55	1	Single
@@ -156,6 +166,7 @@ n	62	1	ToName
 a	63	1	ns
 a	63	2	Local	0	4
 a	63	3	22	7
+a	61	written	i32[]
 n	61	init	Initialized
 n	64	1	ArrayLit
 n	65	1	Single

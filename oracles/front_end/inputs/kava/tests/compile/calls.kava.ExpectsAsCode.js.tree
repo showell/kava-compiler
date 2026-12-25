@@ -5,6 +5,8 @@ n	2	1	FunctionDefinition
 a	3	name	stage_0
 a	3	parameters	x
 n	3	binding	Plain
+a	3	parameter_type	0	i32
+a	3	result	i32
 a	3	names	x
 n	3	statements	Return
 n	5	1	Binary
@@ -26,6 +28,8 @@ n	9	1	FunctionDefinition
 a	10	name	stage_K
 a	10	parameters	x
 n	10	binding	Plain
+a	10	parameter_type	0	i32
+a	10	result	i32
 a	10	names	x
 n	10	statements	Return
 n	12	1	Binary
@@ -62,6 +66,8 @@ n	22	1	FunctionDefinition
 a	23	name	driver
 a	23	parameters	x
 n	23	binding	Plain
+a	23	parameter_type	0	i32
+a	23	result	i32
 a	23	names	x
 a	23	names	total
 n	23	statements	Declare
@@ -72,6 +78,7 @@ n	27	1	ToName
 a	28	1	total
 a	28	2	Local	0	1
 a	28	3	25	7
+a	26	written	i32
 n	26	init	Initialized
 n	29	1	Number
 a	30	1	0000000000000000

@@ -6,6 +6,9 @@ a	3	name	item
 a	3	parameters	xs
 a	3	parameters	k
 n	3	binding	Plain
+a	3	parameter_type	0	i32[]
+a	3	parameter_type	1	i32
+a	3	result	i32
 a	3	names	xs
 a	3	names	k
 n	3	statements	ForOf
@@ -63,6 +66,9 @@ a	23	name	filled
 a	23	parameters	n
 a	23	parameters	x
 n	23	binding	Plain
+a	23	parameter_type	0	i32
+a	23	parameter_type	1	i32
+a	23	result	i32[]
 a	23	names	n
 a	23	names	x
 a	23	names	out
@@ -74,6 +80,7 @@ n	27	1	ToName
 a	28	1	out
 a	28	2	Local	0	2
 a	28	3	14	9
+a	26	written	i32[]
 n	26	init	Initialized
 n	29	1	ArrayLit
 a	30	2	14	22
@@ -89,6 +96,7 @@ n	35	1	ToName
 a	36	1	i
 a	36	2	Local	0	0
 a	36	3	15	12
+a	34	written	i32
 n	34	init	Initialized
 n	37	1	Number
 a	38	1	0000000000000000
@@ -147,6 +155,11 @@ a	55	parameters	lit
 a	55	parameters	blocker
 a	55	parameters	cref
 n	55	binding	Plain
+a	55	parameter_type	0	{ pool: i32[], wofs: i32[], wlen: i32[], wcap: i32[] }
+a	55	parameter_type	1	i32
+a	55	parameter_type	2	i32
+a	55	parameter_type	3	i32
+a	55	result	void
 a	55	names	st
 a	55	names	lit
 a	55	names	blocker
@@ -164,6 +177,7 @@ n	59	1	ToName
 a	60	1	pool
 a	60	2	Local	0	4
 a	60	3	19	9
+a	58	written	i32[]
 n	58	init	Initialized
 n	61	1	Member
 n	62	1	Name
@@ -181,6 +195,7 @@ n	66	1	ToName
 a	67	1	wofs
 a	67	2	Local	0	5
 a	67	3	20	9
+a	65	written	i32[]
 n	65	init	Initialized
 n	68	1	Member
 n	69	1	Name
@@ -198,6 +213,7 @@ n	73	1	ToName
 a	74	1	n
 a	74	2	Local	0	6
 a	74	3	21	9
+a	72	written	i32
 n	72	init	Initialized
 n	75	1	Call
 n	76	1	Name
@@ -227,6 +243,7 @@ n	85	1	ToName
 a	86	1	cap
 a	86	2	Local	0	7
 a	86	3	22	9
+a	84	written	i32
 n	84	init	Initialized
 n	87	1	Call
 n	88	1	Name
@@ -270,6 +287,7 @@ n	103	1	ToName
 a	104	1	newcap
 a	104	2	Local	0	0
 a	104	3	24	11
+a	102	written	i32
 n	102	init	Initialized
 n	105	1	Conditional
 n	106	1	Binary
@@ -310,6 +328,7 @@ n	118	1	ToName
 a	119	1	newofs
 a	119	2	Local	0	1
 a	119	3	25	11
+a	117	written	i32
 n	117	init	Initialized
 n	120	1	Call
 n	121	1	Name
@@ -347,6 +366,7 @@ n	134	1	ToName
 a	135	1	oldofs
 a	135	2	Local	0	0
 a	135	3	27	13
+a	133	written	i32
 n	133	init	Initialized
 n	136	1	Call
 n	137	1	Name
@@ -376,6 +396,7 @@ n	147	1	ToName
 a	148	1	i
 a	148	2	Local	0	0
 a	148	3	28	16
+a	146	written	i32
 n	146	init	Initialized
 n	149	1	Number
 a	150	1	0000000000000000
@@ -453,6 +474,7 @@ n	177	1	ToName
 a	178	1	i
 a	178	2	Local	0	0
 a	178	3	29	16
+a	176	written	i32
 n	176	init	Initialized
 n	179	1	Number
 a	180	1	0000000000000000
@@ -542,6 +564,7 @@ n	212	1	ToName
 a	213	1	i
 a	213	2	Local	0	0
 a	213	3	31	16
+a	211	written	i32
 n	211	init	Initialized
 n	214	1	Number
 a	215	1	0000000000000000
@@ -653,6 +676,7 @@ n	254	1	ToName
 a	255	1	j
 a	255	2	Local	0	8
 a	255	3	36	9
+a	253	written	i32
 n	253	init	Initialized
 n	256	1	Binary
 a	257	1	Add
@@ -759,6 +783,8 @@ n	290	1	FunctionDefinition
 a	291	name	next_seed
 a	291	parameters	seed
 n	291	binding	Plain
+a	291	parameter_type	0	i32
+a	291	result	i32
 a	291	names	seed
 n	291	statements	Return
 n	293	1	Binary
@@ -793,6 +819,9 @@ a	302	name	shifted
 a	302	parameters	x
 a	302	parameters	places
 n	302	binding	Plain
+a	302	parameter_type	0	i32
+a	302	parameter_type	1	i32
+a	302	result	i32
 a	302	names	x
 a	302	names	places
 a	302	names	out
@@ -804,6 +833,7 @@ n	306	1	ToName
 a	307	1	out
 a	307	2	Local	0	2
 a	307	3	45	7
+a	305	written	i32
 n	305	init	Initialized
 n	308	1	Name
 a	309	1	x
@@ -821,6 +851,7 @@ n	314	1	ToName
 a	315	1	i
 a	315	2	Local	0	0
 a	315	3	46	12
+a	313	written	i32
 n	313	init	Initialized
 n	316	1	Number
 a	317	1	0000000000000000
@@ -908,6 +939,7 @@ n	345	1	ToName
 a	346	1	lits
 a	346	2	Local	0	0
 a	346	3	50	9
+a	344	written	i32
 n	344	init	Initialized
 n	347	1	Number
 a	348	1	404e000000000000
@@ -921,6 +953,7 @@ n	351	1	ToName
 a	352	1	st
 a	352	2	Local	0	1
 a	352	3	51	9
+a	350	written	{ pool: i32[], wofs: i32[], wlen: i32[], wcap: i32[] }
 n	350	init	Initialized
 n	353	1	ObjectLit
 n	354	1	Field
@@ -1003,6 +1036,7 @@ n	389	1	ToName
 a	390	1	seed
 a	390	2	Local	0	2
 a	390	3	52	7
+a	388	written	i32
 n	388	init	Initialized
 n	391	1	Number
 a	392	1	40b0920000000000
@@ -1016,6 +1050,7 @@ n	395	1	ToName
 a	396	1	total
 a	396	2	Local	0	3
 a	396	3	53	7
+a	394	written	i64
 n	394	init	Initialized
 n	397	1	Number
 a	398	1	0000000000000000
@@ -1032,6 +1067,7 @@ n	403	1	ToName
 a	404	1	r
 a	404	2	Local	0	0
 a	404	3	54	12
+a	402	written	i32
 n	402	init	Initialized
 n	405	1	Number
 a	406	1	0000000000000000
@@ -1093,6 +1129,7 @@ n	430	1	ToName
 a	431	1	l
 a	431	2	Local	0	0
 a	431	3	56	14
+a	429	written	i32
 n	429	init	Initialized
 n	432	1	Number
 a	433	1	0000000000000000
@@ -1191,6 +1228,7 @@ n	469	1	ToName
 a	470	1	k
 a	470	2	Local	0	0
 a	470	3	61	14
+a	468	written	i32
 n	468	init	Initialized
 n	471	1	Number
 a	472	1	0000000000000000
@@ -1244,6 +1282,7 @@ n	491	1	ToName
 a	492	1	gone
 a	492	2	Local	0	0
 a	492	3	63	13
+a	490	written	i32
 n	490	init	Initialized
 n	493	1	Binary
 a	494	1	Remainder
@@ -1412,6 +1451,7 @@ n	555	1	ToName
 a	556	1	pool
 a	556	2	Local	0	0
 a	556	3	67	11
+a	554	written	i32[]
 n	554	init	Initialized
 n	557	1	Member
 n	558	1	Name

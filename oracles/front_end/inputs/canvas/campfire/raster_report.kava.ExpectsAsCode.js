@@ -4,15 +4,15 @@
 // raster_report.program's files, campfire.kava and its libraries,
 // kava/lib/raster.kava and this file, as one program.
 
-function report()           {
-	const out           = hand_cases();
-	const times           = [0, 33.3];
+function report(): string[] {
+	const out: string[] = hand_cases();
+	const times: number[] = [0, 33.3];
 	for (const t of times) {
-		const polys         = frame(t, 320, 180);
+		const polys: Poly[] = frame(t, 320, 180);
 		out.push(hashed("t=" + t + " 320x180 polygons=" + polys.length, polys, 320, 180));
 	}
 	return out;
 }
 
-const lines           = report();
+const lines: string[] = report();
 for (const l of lines) print_line(`${l}`);

@@ -5,6 +5,8 @@ n	2	1	FunctionDefinition
 a	3	name	h
 a	3	parameters	w
 n	3	binding	Plain
+a	3	parameter_type	0	i64
+a	3	result	i64
 a	3	names	w
 n	3	statements	Return
 n	5	1	Name
@@ -20,6 +22,8 @@ n	7	1	FunctionDefinition
 a	8	name	caller
 a	8	parameters	v
 n	8	binding	Plain
+a	8	parameter_type	0	i64
+a	8	result	i64
 a	8	names	v
 n	8	statements	Return
 n	10	1	Call
@@ -42,6 +46,8 @@ n	15	1	FunctionDefinition
 a	16	name	g
 a	16	parameters	w
 n	16	binding	Plain
+a	16	parameter_type	0	i64
+a	16	result	i64
 a	16	names	w
 n	16	statements	Return
 n	18	1	Name

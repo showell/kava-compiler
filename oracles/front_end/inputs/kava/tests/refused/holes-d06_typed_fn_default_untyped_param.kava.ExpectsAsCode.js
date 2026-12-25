@@ -1,5 +1,5 @@
-const XS        = [];
-function t(k     , a = XS)      {
+const XS: i64[] = [];
+function t(k: i64, a = XS): i64 {
   a.length = 9;
   return k;
 }

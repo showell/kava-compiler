@@ -162,6 +162,7 @@ n	72	1	ToName
 a	73	1	a
 a	73	2	Local	0	6
 a	73	3	7	7
+a	71	written	A
 n	71	init	Initialized
 n	74	1	Call
 n	75	1	Name

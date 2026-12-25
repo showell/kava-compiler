@@ -1,4 +1,4 @@
-const GRID          = [[1], [2]];
+const GRID: i64[][] = [[1], [2]];
 function u() {
   for (const row of GRID) {
     row[0] = "s";

@@ -1,6 +1,6 @@
 class C {
                 
-  add(k        )       {
+  add(k: number): void {
     this.n += k;
   }
 }

@@ -5,6 +5,8 @@ n	2	1	FunctionDefinition
 a	3	name	outer
 a	3	parameters	ys
 n	3	binding	Plain
+a	3	parameter_type	0	i64[]
+a	3	result	i64
 a	3	names	ys
 a	3	names	inner
 n	3	statements	FunctionDeclaration
@@ -12,6 +14,7 @@ n	5	1	FunctionDefinition
 a	6	name	inner
 a	6	parameters	xs
 n	6	binding	Plain
+a	6	result	i64
 a	6	names	xs
 a	6	names	s
 n	6	statements	Declare
@@ -22,6 +25,7 @@ n	10	1	ToName
 a	11	1	s
 a	11	2	Local	0	1
 a	11	3	5	9
+a	9	written	i64
 n	9	init	Initialized
 n	12	1	Number
 a	13	1	0000000000000000

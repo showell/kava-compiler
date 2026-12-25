@@ -44,7 +44,7 @@ let rec expression (v : visitor) (e : Ast.js_expression) =
       | Written (Nested (Update { target = written; position; operator_position; _ })) -> at position; at operator_position; [ target v written ]
       | Member { receiver; key; position; _ } | Optional_member { receiver; key; position; _ } -> v.on_position (Some key) position; [ each receiver ]
       | Index { receiver; key; position; _ } | Optional_index { receiver; key; position; _ } -> at position; [ each receiver; each key ]
-      | Call { callee; arguments; position; _ } | Optional_call { callee; arguments; position; _ } | New (callee, arguments, position) ->
+      | Call { callee; arguments; position; _ } | Optional_call { callee; arguments; position; _ } | New (callee, arguments, _, position) ->
         at position; each callee :: Long_lists.map (element v) arguments
       | Chain inner -> [ each inner ]
       | Function definition -> [ function_shape v definition ]
@@ -90,7 +90,7 @@ and function_shape : 'name. visitor -> 'name Ast.js_function_shape -> step =
           | Destructured_parameter { pattern = bound; _ } when is_bare bound -> raise (Broken "P1: a destructured parameter is a bare name, which is a Named_parameter")
           | Named_parameter _ | Destructured_parameter _ -> ())
         f.parameters.each;
-      (match f.parameters.rest with Some (Destructured_rest bound) when is_bare bound -> raise (Broken "P1: a destructured rest is a bare name, which is a Named_rest") | _ -> ());
+      (match f.parameters.rest with Some (Destructured_rest { pattern = bound; _ }) when is_bare bound -> raise (Broken "P1: a destructured rest is a bare name, which is a Named_rest") | _ -> ());
       List.iter (fun (parameter : Ast.parameter_name) -> v.on_position (Some parameter.name) parameter.position; v.on_parameter parameter) (Ast.parameter_bindings f.parameters);
       let parameters =
         match Ast.parameter_binding f.parameters with
@@ -193,7 +193,7 @@ let check_operation_keys (tree : Ast.js_program) =
     | Written (Nested (Assign { operator = Logically _; target = aimed; position; _ })) -> target_read aimed position
     | Written (Nested (Assign { operator = Set; _ })) -> ()
     | Written (Nested (Update { target = aimed; position; _ })) -> key Step position; target_read aimed position
-    | Call { position; _ } | Optional_call { position; _ } | New (_, _, position) -> key Call position
+    | Call { position; _ } | Optional_call { position; _ } | New (_, _, _, position) -> key Call position
     | Member { position; _ } | Optional_member { position; _ } -> key Member_read position
     | Index { position; _ } | Optional_index { position; _ } -> key Index_read position
     | Array_lit (_, position) -> key Array_literal position
@@ -279,7 +279,7 @@ let operands (e : Ast.js_expression) : Ast.js_expression list =
   | Written (Nested (Update { target; _ })) -> target_operands target
   | Member { receiver; _ } | Optional_member { receiver; _ } -> [ receiver ]
   | Index { receiver; key; _ } | Optional_index { receiver; key; _ } -> [ receiver; key ]
-  | Call { callee; arguments; _ } | Optional_call { callee; arguments; _ } | New (callee, arguments, _) -> callee :: element_values arguments
+  | Call { callee; arguments; _ } | Optional_call { callee; arguments; _ } | New (callee, arguments, _, _) -> callee :: element_values arguments
   | Chain inner | Instance (_, inner) -> [ inner ]
   | Function definition -> (match definition.statements with [ Return body ] -> [ body ] | _ -> [])
   | Written (Nested (Destructure (_, value, _))) -> [ value ]
@@ -461,7 +461,11 @@ let check_operand_extents (tokens : Lexer.token array) index_starting (tree : As
       else if is_at (p + 1) (Punct "(") then bracket_partner what (p + 1)
       else broken "F6: %s at %d:%d starts no `function`, arrow or method" what position.line position.column
     in
-    let body_first = if is_at (parameters_close + 1) (Punct "=>") then parameters_close + 2 else parameters_close + 1 in
+    let result_last =
+      if is_at (parameters_close + 1) (Punct ":") then match Written_type.read tokens (parameters_close + 2) with Ok reading -> reading.next - 1 | Error _ -> parameters_close
+      else parameters_close
+    in
+    let body_first = if is_at (result_last + 1) (Punct "=>") then result_last + 2 else result_last + 1 in
     if is_at body_first (Punct "{") then placed p (bracket_partner what body_first)
     else
       match body with
@@ -511,7 +515,7 @@ let check_operand_extents (tokens : Lexer.token array) index_starting (tree : As
       let closing = bracket_partner what p in
       expect what (closing + 1) (Punct "=");
       (match starting 0 what ~own_paren:(-1) (closing + 2) with Some value -> placed p value.last | None -> Unwritten)
-    | New (_, _, position) ->
+    | New (_, _, _, position) ->
       let what = where "a `new`" position in
       let p = token_index what position in
       (match starting 0 what ~own_paren:(-1) (p + 1) with
@@ -852,7 +856,7 @@ let check_bindings (resolved : Resolve.js_resolved_program) =
         | Written (Nested (Update { target = written; _ })) -> [ target stack written ]
         | Member { receiver; _ } | Optional_member { receiver; _ } -> [ each receiver ]
         | Index { receiver; key; _ } | Optional_index { receiver; key; _ } -> [ each receiver; each key ]
-        | Call { callee; arguments; _ } | Optional_call { callee; arguments; _ } | New (callee, arguments, _) -> each callee :: Long_lists.map (element stack) arguments
+        | Call { callee; arguments; _ } | Optional_call { callee; arguments; _ } | New (callee, arguments, _, _) -> each callee :: Long_lists.map (element stack) arguments
         | Chain inner | Instance (_, inner) -> [ each inner ]
         | Function definition -> [ function_shape stack definition ]
         | Written (Nested (Destructure (bound, value, _))) -> [ pattern stack bound; each value ])

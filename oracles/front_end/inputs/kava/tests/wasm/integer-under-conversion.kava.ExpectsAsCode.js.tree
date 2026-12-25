@@ -6,6 +6,9 @@ a	3	name	step
 a	3	parameters	run
 a	3	parameters	op
 n	3	binding	Plain
+a	3	parameter_type	0	i64
+a	3	parameter_type	1	i64
+a	3	result	i64
 a	3	names	run
 a	3	names	op
 n	3	statements	If
@@ -81,6 +84,9 @@ a	30	name	walked
 a	30	parameters	n
 a	30	parameters	places
 n	30	binding	Plain
+a	30	parameter_type	0	i64
+a	30	parameter_type	1	i64[]
+a	30	result	i64
 a	30	names	n
 a	30	names	places
 a	30	names	run
@@ -92,6 +98,7 @@ n	34	1	ToName
 a	35	1	run
 a	35	2	Local	0	2
 a	35	3	13	7
+a	33	written	i64
 n	33	init	Initialized
 n	36	1	Name
 a	37	1	n
@@ -171,6 +178,10 @@ a	62	parameters	a
 a	62	parameters	b
 a	62	parameters	c
 n	62	binding	Plain
+a	62	parameter_type	0	i64
+a	62	parameter_type	1	i64
+a	62	parameter_type	2	i64
+a	62	result	i64
 a	62	names	a
 a	62	names	b
 a	62	names	c
@@ -253,6 +264,8 @@ n	90	1	FunctionDefinition
 a	91	name	edges
 a	91	parameters	big
 n	91	binding	Plain
+a	91	parameter_type	0	i64
+a	91	result	i64[]
 a	91	names	big
 n	91	statements	Return
 n	93	1	ArrayLit
@@ -345,6 +358,9 @@ a	126	name	fractions
 a	126	parameters	d
 a	126	parameters	n
 n	126	binding	Plain
+a	126	parameter_type	0	number
+a	126	parameter_type	1	i64
+a	126	result	number
 a	126	names	d
 a	126	names	n
 n	126	statements	Return
@@ -556,6 +572,7 @@ n	214	1	ToName
 a	215	1	e
 a	215	2	Local	0	5
 a	215	3	28	7
+a	213	written	i64[]
 n	213	init	Initialized
 n	216	1	Call
 n	217	1	Name
@@ -576,6 +593,7 @@ n	223	1	ToName
 a	224	1	o
 a	224	2	Local	0	6
 a	224	3	29	7
+a	222	written	i64[]
 n	222	init	Initialized
 n	225	1	Call
 n	226	1	Name
@@ -720,6 +738,7 @@ n	274	1	ToName
 a	275	1	seven
 a	275	2	Local	0	7
 a	275	3	32	7
+a	273	written	i64
 n	273	init	Initialized
 n	276	1	Number
 a	277	1	401c000000000000

@@ -3,7 +3,7 @@
 // and astral characters (emoji, past U+FFFF) against characters from
 // U+E000 to U+FFFF, where UTF-16's order (a surrogate, 0xD800, first) is not
 // code-point order.
-function all(a        , b        )         {
+function all(a: string, b: string): string {
   return `${a < b}${a <= b}${a > b}${a >= b}`;
 }
 print_line(`${all("a", "b")} ${all("b", "a")} ${all("a", "a")}`);
@@ -21,12 +21,12 @@ print_line(`${all("😀", "日")} ${all("日", "😀")} ${all("😀", "z")}`);
 // Two astral characters, and an astral against the same one longer.
 print_line(`${all("😀", "😁")} ${all("😁", "😀")} ${all("𝄞", "😀")} ${all("😀", "😀a")}`);
 // The least and the most of a few words, through calls.
-function least(a        , b        )         {
+function least(a: string, b: string): string {
   return a <= b ? a : b;
 }
-function most(a        , b        )         {
+function most(a: string, b: string): string {
   return a >= b ? a : b;
 }
-let low         = least(least(least("pear", "Apple"), least("fig", "äpfel")), least("😀", "￿"));
-let high         = most(most(most("pear", "Apple"), most("fig", "äpfel")), most("😀", "￿"));
+let low: string = least(least(least("pear", "Apple"), least("fig", "äpfel")), least("😀", "￿"));
+let high: string = most(most(most("pear", "Apple"), most("fig", "äpfel")), most("😀", "￿"));
 print_line(`${low} ${high} ${most("😀", "zebra")}`);

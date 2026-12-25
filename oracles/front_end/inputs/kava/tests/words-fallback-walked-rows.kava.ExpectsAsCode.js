@@ -3,9 +3,9 @@
 // x86/roc/LaidOut.roc's rule doesn't follow, and a walked item is made
 // elsewhere: js-x86 keeps the program's `i64[]`s boxed and prints what node
 // prints.
-function main()       {
-  const rows          = [[1, 2], [3]];
-  let sum      = 0;
+function main(): void {
+  const rows: i64[][] = [[1, 2], [3]];
+  let sum: i64 = 0;
   for (const row of rows) {
     for (const x of row) sum = sum + x;
   }

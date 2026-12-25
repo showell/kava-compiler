@@ -45,7 +45,7 @@ let iter visit (statements_given : Ast.statement list) =
     | Conditional (test, yes, no) -> An_expression test :: An_expression yes :: An_expression no :: rest
     | Member { receiver; _ } | Optional_member { receiver; _ } -> An_expression receiver :: rest
     | Index { receiver; key; _ } | Optional_index { receiver; key; _ } -> An_expression receiver :: An_expression key :: rest
-    | Call { callee; arguments; _ } | Optional_call { callee; arguments; _ } | New (callee, arguments, _) ->
+    | Call { callee; arguments; _ } | Optional_call { callee; arguments; _ } | New (callee, arguments, _, _) ->
       An_expression callee :: elements arguments rest
     | Chain inner | Instance (_, inner) -> An_expression inner :: rest
     | Function definition -> function_parts definition rest

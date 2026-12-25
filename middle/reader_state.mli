@@ -1,7 +1,7 @@
 type t
 
 type building = {
-  strip_cuts : Edits.span list;
+  strip_cuts : Reader_facts.cut list;
   uses : Reader_facts.use list;
   constants : Tokens.index list;
   ghost_names : string list;
@@ -75,6 +75,8 @@ val added_since : 'a list -> mark:'a list -> 'a list
 val add_cuts : t -> Edits.span list -> unit
 
 val delete_stretch : t -> Reader_facts.stretch -> unit
+
+val delete_type : t -> Reader_facts.stretch -> unit
 
 val delete_ghost : t -> Tokens.index -> unit
 

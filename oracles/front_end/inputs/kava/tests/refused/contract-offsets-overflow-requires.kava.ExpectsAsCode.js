@@ -2,10 +2,10 @@
 // more than I64 holds: kava once crashed on the subtraction; it saturates now,
 // so the clause is not proved (kava/tests/contract-offsets-large.kava is the
 // near miss, accepted).
-function h(w     )                                                                          {
+function h(w: i64): i64                                                                     {
   return w;
 }
-function caller(v     )      {
+function caller(v: i64): i64 {
   return h(v);
 }
 print_line(`${caller(1)}`);

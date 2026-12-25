@@ -1,7 +1,7 @@
 // A near miss of edge-guard-ghost.kava: an untyped body's own `half`, a
 // local, is another variable than the typed `half`, so the ghost's call of
 // it takes no guard.
-function half(n     )      { return div_trunc(n, 2); }
+function half(n: i32): i32 { return div_trunc(n, 2); }
 function untyped() {
   const half = (s) => s + "!";
          

@@ -9,7 +9,7 @@ function attempt(what, run) {
   }
 }
 
-function withdraw(balance        , amount        )        
+function withdraw(balance: number, amount: number): number
                      
                      
                                           
@@ -18,7 +18,7 @@ function withdraw(balance        , amount        )
   return balance - amount;
 }
 
-function steps(n        )         {
+function steps(n: number): number {
   let i = 0;
   while (i < n)                 {
     ++i;
@@ -37,11 +37,11 @@ class Account {
   }
 }
 
-function half(n     )      {
+function half(n: i32): i32 {
   return n / 2;
 }
 
-function named(who                                 )         {
+function named(who: { first: string, last: string }): string {
   return who.first + " " + who.last;
 }
 
@@ -58,6 +58,6 @@ attempt("number parameter", () => withdraw("10", 5));
 attempt("record shape", () => named({ first: "Ada", last: "Lovelace", born: 1815 }));
 attempt("record field", () => named({ first: "Ada", last: 7 }));
 attempt("declared type", () => {
-  const big      = 1099511627776;
+  const big: i32 = 1099511627776;
   return big;
 });

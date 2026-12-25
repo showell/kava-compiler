@@ -7,6 +7,10 @@ a	3	parameters	size
 a	3	parameters	density
 a	3	parameters	seed
 n	3	binding	Plain
+a	3	parameter_type	0	i64
+a	3	parameter_type	1	i64
+a	3	parameter_type	2	i64
+a	3	result	boolean[]
 a	3	names	size
 a	3	names	density
 a	3	names	seed
@@ -21,6 +25,7 @@ n	7	1	ToName
 a	8	1	cells
 a	8	2	Local	0	3
 a	8	3	11	9
+a	6	written	boolean[]
 n	6	init	Initialized
 n	9	1	ArrayLit
 a	10	2	11	28
@@ -33,6 +38,7 @@ n	13	1	ToName
 a	14	1	draw
 a	14	2	Local	0	4
 a	14	3	12	7
+a	12	written	i64
 n	12	init	Initialized
 n	15	1	Name
 a	16	1	seed
@@ -47,6 +53,7 @@ n	19	1	ToName
 a	20	1	cell_count
 a	20	2	Local	0	5
 a	20	3	13	9
+a	18	written	i64
 n	18	init	Initialized
 n	21	1	Binary
 a	22	1	Multiply
@@ -71,6 +78,7 @@ n	29	1	ToName
 a	30	1	i
 a	30	2	Local	0	0
 a	30	3	14	12
+a	28	written	i64
 n	28	init	Initialized
 n	31	1	Number
 a	32	1	0000000000000000
@@ -207,6 +215,11 @@ a	80	parameters	size
 a	80	parameters	density
 a	80	parameters	seed
 n	80	binding	Plain
+a	80	parameter_type	0	i64
+a	80	parameter_type	1	i64
+a	80	parameter_type	2	i64
+a	80	parameter_type	3	i64
+a	80	result	string
 a	80	names	maps
 a	80	names	size
 a	80	names	density
@@ -220,6 +233,7 @@ n	84	1	ToName
 a	85	1	total
 a	85	2	Local	0	4
 a	85	3	27	7
+a	83	written	i64
 n	83	init	Initialized
 n	86	1	Number
 a	87	1	0000000000000000
@@ -236,6 +250,7 @@ n	92	1	ToName
 a	93	1	k
 a	93	2	Local	0	0
 a	93	3	28	12
+a	91	written	i64
 n	91	init	Initialized
 n	94	1	Number
 a	95	1	0000000000000000
@@ -409,6 +424,7 @@ n	156	1	ToName
 a	157	1	maps
 a	157	2	Local	0	2
 a	157	3	44	7
+a	155	written	i64
 n	155	init	Initialized
 n	158	1	Binary
 a	159	1	BitOr
@@ -451,6 +467,7 @@ n	173	1	ToName
 a	174	1	size
 a	174	2	Local	0	3
 a	174	3	45	7
+a	172	written	i64
 n	172	init	Initialized
 n	175	1	Binary
 a	176	1	BitOr
@@ -493,6 +510,7 @@ n	190	1	ToName
 a	191	1	density
 a	191	2	Local	0	4
 a	191	3	46	7
+a	189	written	i64
 n	189	init	Initialized
 n	192	1	Binary
 a	193	1	BitOr
@@ -535,6 +553,7 @@ n	207	1	ToName
 a	208	1	seed
 a	208	2	Local	0	5
 a	208	3	47	7
+a	206	written	i64
 n	206	init	Initialized
 n	209	1	Binary
 a	210	1	BitOr

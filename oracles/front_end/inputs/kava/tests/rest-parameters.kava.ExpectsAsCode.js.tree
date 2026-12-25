@@ -11,6 +11,8 @@ n	6	1	ToName
 a	7	1	xs
 a	7	2	Local	0	0
 a	7	3	7	21
+a	3	rest_type	i32[]
+a	3	result	i32
 a	3	names	xs
 n	3	statements	Return
 n	8	1	Binary
@@ -102,6 +104,8 @@ n	41	1	ToName
 a	42	1	xs
 a	42	2	Local	0	0
 a	42	3	12	21
+a	38	rest_type	i32[]
+a	38	result	i32
 a	38	names	xs
 n	38	statements	Return
 n	43	1	Call
@@ -171,6 +175,9 @@ n	68	1	ToName
 a	69	1	xs
 a	69	2	Local	0	1
 a	69	3	17	27
+a	61	parameter_type	0	i32
+a	61	rest_type	i32[]
+a	61	result	i32
 a	61	names	n
 a	61	names	xs
 n	61	statements	Return
@@ -252,6 +259,8 @@ n	99	1	ToName
 a	100	1	xs
 a	100	2	Local	0	0
 a	100	3	22	19
+a	96	rest_type	i64[]
+a	96	result	i64
 a	96	names	xs
 a	96	names	s
 n	96	statements	Declare
@@ -262,6 +271,7 @@ n	103	1	ToName
 a	104	1	s
 a	104	2	Local	0	1
 a	104	3	23	7
+a	102	written	i64
 n	102	init	Initialized
 n	105	1	Number
 a	106	1	0000000000000000
@@ -371,6 +381,8 @@ n	144	1	ToName
 a	145	1	xs
 a	145	2	Local	0	0
 a	145	3	29	17
+a	141	rest_type	number[]
+a	141	result	number
 a	141	names	xs
 a	141	names	s
 n	141	statements	Declare
@@ -381,6 +393,7 @@ n	148	1	ToName
 a	149	1	s
 a	149	2	Local	0	1
 a	149	3	30	7
+a	147	written	number
 n	147	init	Initialized
 n	150	1	Number
 a	151	1	0000000000000000
@@ -488,6 +501,8 @@ n	192	1	ToName
 a	193	1	xs
 a	193	2	Local	0	1
 a	193	3	37	8
+a	185	rest_type	i32[]
+a	185	result	i32
 a	185	names	this
 a	185	names	xs
 n	185	statements	Return
@@ -626,6 +641,8 @@ n	251	1	ToName
 a	252	1	ys
 a	252	2	Local	0	1
 a	252	3	42	8
+a	244	rest_type	i32[]
+a	244	result	i32
 a	244	names	this
 a	244	names	ys
 n	244	statements	Return
@@ -767,6 +784,8 @@ n	306	1	FunctionDefinition
 a	307	name	k
 a	307	parameters	a
 n	307	binding	Plain
+a	307	parameter_type	0	A
+a	307	result	i32
 a	307	names	a
 n	307	statements	Return
 n	309	1	Call

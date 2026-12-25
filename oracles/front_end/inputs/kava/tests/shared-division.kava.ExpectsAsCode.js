@@ -2,21 +2,21 @@
 // one `idiv` (x86/roc/TypedLowering.roc, `shared_remainder`): every sign
 // pair, i64's edge, a dividend smaller than its divisor, and two near
 // misses that divide twice, a slot written between and the slots crossed.
-function split(a     , b     )         {
-  const q      = div_trunc(a, b);
-  const r      = a % b;
+function split(a: i64, b: i64): string {
+  const q: i64 = div_trunc(a, b);
+  const r: i64 = a % b;
   return q + " " + r;
 }
-function rewritten(a     , b     )         {
-  let x      = a;
-  const q      = div_trunc(x, b);
+function rewritten(a: i64, b: i64): string {
+  let x: i64 = a;
+  const q: i64 = div_trunc(x, b);
   x = x + 1;
-  const r      = x % b;
+  const r: i64 = x % b;
   return q + " " + r;
 }
-function crossed(a     , b     )         {
-  const q      = div_trunc(a, b);
-  const r      = b % a;
+function crossed(a: i64, b: i64): string {
+  const q: i64 = div_trunc(a, b);
+  const r: i64 = b % a;
   return q + " " + r;
 }
 

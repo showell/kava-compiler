@@ -3,9 +3,9 @@
 // it; a store span that runs past the end pushes, as JavaScript's does; a
 // `break` leaves the loop and a `continue` skips a pixel; an empty span
 // writes nothing.
-function blend(px       , row     , from     , to     , add     )      {
-  for (let x      = from; x < to; ++x) {
-    const d      = px[row + x];
+function blend(px: i32[], row: i64, from: i64, to: i64, add: i32): i32 {
+  for (let x: i64 = from; x < to; ++x) {
+    const d: i32 = px[row + x];
     if (add === 1) {
       px[row + x] = d + 1;
     } else {
@@ -14,13 +14,13 @@ function blend(px       , row     , from     , to     , add     )      {
   }
   return px[row + from];
 }
-function fill(px       , row     , from     , to     , v     )      {
-  for (let x      = from; x < to; ++x) px[row + x] = v;
+function fill(px: i32[], row: i64, from: i64, to: i64, v: i32): i64 {
+  for (let x: i64 = from; x < to; ++x) px[row + x] = v;
   return px.length;
 }
-function first_over(px       , from     , to     , limit     )      {
-  let found      = -1;
-  for (let x      = from; x < to; ++x) {
+function first_over(px: i32[], from: i64, to: i64, limit: i32): i64 {
+  let found: i64 = -1;
+  for (let x: i64 = from; x < to; ++x) {
     if (px[x] === 0) continue;
     if (px[x] > limit) {
       found = x;
@@ -29,10 +29,10 @@ function first_over(px       , from     , to     , limit     )      {
   }
   return found;
 }
-const px        = [1, 2, 3, 4, 5, 6];
+const px: i32[] = [1, 2, 3, 4, 5, 6];
 print_line(`${blend(px, 3, 0, 3, 1)} ${blend(px, 0, 1, 3, 0)}`);
 print_line(`${px[0]} ${px[1]} ${px[2]} ${px[3]} ${px[4]} ${px[5]}`);
 print_line(`${fill(px, 3, 1, 3, 9)} ${fill(px, 4, 1, 4, 7)} ${fill(px, 0, 2, 2, 8)}`);
 print_line(`${px[0]} ${px[1]} ${px[2]} ${px[3]} ${px[4]} ${px[5]} ${px[6]} ${px[7]}`);
-const zs        = [0, 4, 0, 12, 30];
+const zs: i32[] = [0, 4, 0, 12, 30];
 print_line(`${first_over(zs, 0, 5, 10)} ${first_over(zs, 0, 5, 50)} ${first_over(zs, 4, 5, 10)}`);

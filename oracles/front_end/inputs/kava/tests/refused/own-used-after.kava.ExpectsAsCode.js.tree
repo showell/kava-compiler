@@ -6,6 +6,9 @@ a	3	name	push
 a	3	parameters	xs
 a	3	parameters	x
 n	3	binding	Plain
+a	3	parameter_type	0	number[]
+a	3	parameter_type	1	number
+a	3	result	own number[]
 a	3	names	xs
 a	3	names	x
 n	3	statements	Expression

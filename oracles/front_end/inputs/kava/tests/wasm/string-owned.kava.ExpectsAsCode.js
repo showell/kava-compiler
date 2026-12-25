@@ -7,63 +7,63 @@
 // string land on one still read, and a line would differ from node's. Each
 // loop pushes into an array made before it, so no pass hands its heap back.
 
-                                        
+type Box = { label: string, n: number };
 
 // Each item's text joined, so a string overwritten in place shows.
-function joined(a          )         {
-  let out         = "";
+function joined(a: string[]): string {
+  let out: string = "";
   for (const s of a) out = out + s + ",";
   return out;
 }
 
 // Returned: escapes; the scratch beside it is freed at the return.
-function returned(k        )         {
-  const scratch         = "s" + k;
-  const kept         = "r" + k + to_number(scratch.length);
+function returned(k: number): string {
+  const scratch: string = "s" + k;
+  const kept: string = "r" + k + to_number(scratch.length);
   return kept;
 }
 
 // Stored into an older object and an older array, and pushed.
-function stored(box     , into          , n        )         {
-  const sums           = [];
-  for (let i         = 0; i < n; ++i) {
-    const freed         = "f" + i;
+function stored(box: Box, into: string[], n: number): number {
+  const sums: number[] = [];
+  for (let i: number = 0; i < n; ++i) {
+    const freed: string = "f" + i;
     box.label = "b" + i;
     into.push("p" + i);
     sums.push(to_number(freed.length));
   }
-  let t         = 0;
+  let t: number = 0;
   for (const x of sums) t = t + x;
   return t;
 }
 
 // A callee that keeps its argument (returns it) and one that only reads it.
-function same(s        )         {
+function same(s: string): string {
   return s;
 }
-function width(s        )         {
+function width(s: string): number {
   return to_number(s.length);
 }
-function passed(n        )         {
-  const all           = [];
-  let w         = 0;
-  for (let i         = 0; i < n; ++i) {
-    const read         = "w" + i;
+function passed(n: number): string {
+  const all: string[] = [];
+  let w: number = 0;
+  for (let i: number = 0; i < n; ++i) {
+    const read: string = "w" + i;
     w = w + width(read);
-    const kept         = same("k" + i);
+    const kept: string = same("k" + i);
     all.push(kept);
   }
   return joined(all) + w;
 }
 
 // Aliases: `t = s; s += "x"` with `t` read after, and a plain churn beside.
-function aliased(n        )         {
-  const all           = [];
-  let s         = "a";
-  for (let i         = 0; i < n; ++i) {
-    const t         = s;
+function aliased(n: number): string {
+  const all: string[] = [];
+  let s: string = "a";
+  for (let i: number = 0; i < n; ++i) {
+    const t: string = s;
     s += "x";
-    const churn         = "c" + i;
+    const churn: string = "c" + i;
     all.push(t + to_number(churn.length));
   }
   return joined(all) + s;
@@ -72,11 +72,11 @@ function aliased(n        )         {
 // Carried by its variable: `s += "x"` reads `s`, the first string or the
 // site's last, a merge only (Escapes.roc), so each earlier string is freed
 // once the next is made. A copy of `s` is returned, never `s`.
-function carried(n        )         {
-  let s         = "c";
-  for (let i         = 0; i < n; ++i) {
+function carried(n: number): string {
+  let s: string = "c";
+  for (let i: number = 0; i < n; ++i) {
     s += i % 5 === 0 ? "y" : "x";
-    const churn         = "q" + i;
+    const churn: string = "q" + i;
     s += to_number(churn.length) > 2 ? "" : "-";
   }
   return s + ".";
@@ -84,45 +84,45 @@ function carried(n        )         {
 
 // The near misses: `s` returned after its loop, pushed every third pass,
 // and handed to a callee that keeps it (`same`) every other pass.
-function carriedOut(n        )         {
-  let s         = "r";
-  for (let i         = 0; i < n; ++i) {
+function carriedOut(n: number): string {
+  let s: string = "r";
+  for (let i: number = 0; i < n; ++i) {
     s += i % 4 === 0 ? "y" : "x";
-    const churn         = "q" + i;
+    const churn: string = "q" + i;
     s += to_number(churn.length) > 2 ? "" : "-";
   }
   return s;
 }
-function carriedPushed(n        )         {
-  const all           = [];
-  let s         = "p";
-  for (let i         = 0; i < n; ++i) {
+function carriedPushed(n: number): string {
+  const all: string[] = [];
+  let s: string = "p";
+  for (let i: number = 0; i < n; ++i) {
     s += "x";
     if (i % 3 === 0) all.push(s);
-    const churn         = "q" + i;
+    const churn: string = "q" + i;
     all.push(churn);
   }
   return joined(all) + s;
 }
-function carriedHanded(n        )         {
-  const all           = [];
-  let s         = "h";
-  for (let i         = 0; i < n; ++i) {
+function carriedHanded(n: number): string {
+  const all: string[] = [];
+  let s: string = "h";
+  for (let i: number = 0; i < n; ++i) {
     s += "x";
     if (i % 2 === 0) all.push(same(s));
-    const churn         = "q" + i;
+    const churn: string = "q" + i;
     all.push(churn);
   }
   return joined(all);
 }
 
 // Constants assigned then concatenated: the constant is never freed.
-function constants(n        )         {
-  const all           = [];
-  for (let i         = 0; i < n; ++i) {
-    let s         = "const";
+function constants(n: number): string {
+  const all: string[] = [];
+  for (let i: number = 0; i < n; ++i) {
+    let s: string = "const";
     s = s + i;
-    const t         = "const" + "";
+    const t: string = "const" + "";
     all.push(t);
     all.push(s.length > 5 ? "long" : "short");
   }
@@ -130,24 +130,24 @@ function constants(n        )         {
 }
 
 // A number's text inside templates, a callee's text in the middle.
-function templates(n        )         {
-  const sums           = [];
-  let last         = "";
-  for (let i         = 0; i < n; ++i) {
-    const t         = `${i}:${returned(i)}:${i * 0.25}`;
+function templates(n: number): string {
+  const sums: number[] = [];
+  let last: string = "";
+  for (let i: number = 0; i < n; ++i) {
+    const t: string = `${i}:${returned(i)}:${i * 0.25}`;
     sums.push(to_number(t.length));
     last = t;
   }
-  let w         = 0;
+  let w: number = 0;
   for (const x of sums) w = w + x;
   return last + "/" + w;
 }
 
 // Kept across a `break`: the last string made is read past the loop.
-function broken(n        )         {
-  const sums           = [];
-  let last         = "none";
-  for (let i         = 0; i < 1000; ++i) {
+function broken(n: number): string {
+  const sums: number[] = [];
+  let last: string = "none";
+  for (let i: number = 0; i < 1000; ++i) {
     last = "b" + i + "-" + i * 3;
     sums.push(to_number(last.length));
     if (i >= n) break;
@@ -155,10 +155,10 @@ function broken(n        )         {
   return last + sums.length;
 }
 
-const box      = { label: "", n: 0 };
-const into           = [];
-let total         = 0;
-for (let i         = 0; i < 30; ++i) {
+const box: Box = { label: "", n: 0 };
+const into: string[] = [];
+let total: number = 0;
+for (let i: number = 0; i < 30; ++i) {
   total = total + stored(box, into, i) + to_number(returned(i).length);
 }
 print_line(`${total} ${box.label} ${joined(into).length}`);

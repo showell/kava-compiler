@@ -5,6 +5,8 @@ n	2	1	FunctionDefinition
 a	3	name	isVowel
 a	3	parameters	c
 n	3	binding	Plain
+a	3	parameter_type	0	string
+a	3	result	boolean
 a	3	names	c
 n	3	statements	Return
 n	5	1	Call
@@ -28,6 +30,7 @@ n	11	1	FunctionDefinition
 a	12	name	vowels
 a	12	parameters	s
 n	12	binding	Plain
+a	12	result	i64
 a	12	names	s
 a	12	names	count
 n	12	statements	Declare
@@ -38,6 +41,7 @@ n	16	1	ToName
 a	17	1	count
 a	17	2	Local	0	1
 a	17	3	7	7
+a	15	written	i64
 n	15	init	Initialized
 n	18	1	Number
 a	19	1	0000000000000000

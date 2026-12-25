@@ -18,6 +18,7 @@ n	10	1	FunctionDefinition
 a	11	name	get
 a	11	parameters	this
 n	11	binding	Plain
+a	11	result	i32
 a	11	names	this
 n	11	statements	Return
 n	13	1	Number
@@ -129,6 +130,7 @@ n	58	1	FunctionDefinition
 a	59	name	get
 a	59	parameters	this
 n	59	binding	Plain
+a	59	result	number
 a	59	names	this
 n	59	statements	Return
 n	61	1	Number
@@ -257,6 +259,8 @@ n	110	1	FunctionDefinition
 a	111	name	f
 a	111	parameters	a
 n	111	binding	Plain
+a	111	parameter_type	0	A
+a	111	result	i32
 a	111	names	a
 n	111	statements	Return
 n	113	1	Call

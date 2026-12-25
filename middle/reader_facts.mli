@@ -99,11 +99,13 @@ type typed_field = { class_name : string option; name_index : Tokens.index; shap
 
 type tree_cut = { start : int; stop : int }
 
+type cut = Cut_for_both of Edits.span | Cut_for_vm of Edits.span
+
 type t = {
   file : string;
   tokens : Tokens.t;
   text : string;
-  strip_cuts : Edits.span list;
+  strip_cuts : cut list;
   uses : use list;
   constants : Tokens.index list;
   ghost_names : string list;
@@ -135,3 +137,7 @@ val drafted_text : drafted_addition -> string
 
 val tree_cut_spans : t -> Edits.span list
 
+
+val vm_spans : t -> Edits.span list
+
+val parser_spans : t -> Edits.span list

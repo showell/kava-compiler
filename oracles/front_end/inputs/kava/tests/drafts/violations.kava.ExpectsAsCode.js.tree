@@ -87,6 +87,9 @@ a	34	name	withdraw
 a	34	parameters	balance
 a	34	parameters	amount
 n	34	binding	Plain
+a	34	parameter_type	0	number
+a	34	parameter_type	1	number
+a	34	result	number
 a	34	names	balance
 a	34	names	amount
 n	34	statements	If
@@ -140,6 +143,8 @@ n	51	1	FunctionDefinition
 a	52	name	steps
 a	52	parameters	n
 n	52	binding	Plain
+a	52	parameter_type	0	number
+a	52	result	number
 a	52	names	n
 a	52	names	i
 n	52	statements	Declare
@@ -331,6 +336,8 @@ n	127	1	FunctionDefinition
 a	128	name	half
 a	128	parameters	n
 n	128	binding	Plain
+a	128	parameter_type	0	i32
+a	128	result	i32
 a	128	names	n
 n	128	statements	Return
 n	130	1	Binary
@@ -352,6 +359,8 @@ n	134	1	FunctionDefinition
 a	135	name	named
 a	135	parameters	who
 n	135	binding	Plain
+a	135	parameter_type	0	{ first: string, last: string }
+a	135	result	string
 a	135	names	who
 n	135	statements	Return
 n	137	1	Binary
@@ -811,6 +820,7 @@ n	356	1	ToName
 a	357	1	big
 a	357	2	Local	0	0
 a	357	3	61	9
+a	355	written	i32
 n	355	init	Initialized
 n	358	1	Number
 a	359	1	4270000000000000

@@ -6,6 +6,9 @@ a	3	name	digits
 a	3	parameters	n
 a	3	parameters	places
 n	3	binding	Plain
+a	3	parameter_type	0	i64
+a	3	parameter_type	1	i64[]
+a	3	result	string
 a	3	names	n
 a	3	names	places
 a	3	names	out
@@ -17,6 +20,7 @@ n	7	1	ToName
 a	8	1	out
 a	8	2	Local	0	2
 a	8	3	9	7
+a	6	written	string
 n	6	init	Initialized
 n	9	1	Text
 a	10	1	
@@ -93,6 +97,9 @@ a	34	name	floors
 a	34	parameters	n
 a	34	parameters	d
 n	34	binding	Plain
+a	34	parameter_type	0	i64
+a	34	parameter_type	1	i64
+a	34	result	i64
 a	34	names	n
 a	34	names	d
 n	34	statements	Return
@@ -164,6 +171,9 @@ a	60	name	halves
 a	60	parameters	n
 a	60	parameters	d
 n	60	binding	Plain
+a	60	parameter_type	0	i64
+a	60	parameter_type	1	i64
+a	60	result	i64
 a	60	names	n
 a	60	names	d
 n	60	statements	Return
@@ -191,6 +201,7 @@ n	1	statements	FunctionDeclaration
 n	69	1	FunctionDefinition
 a	70	name	main
 n	70	binding	Plain
+a	70	result	void
 a	70	names	places
 a	70	names	d
 n	70	statements	Declare
@@ -201,6 +212,7 @@ n	74	1	ToName
 a	75	1	places
 a	75	2	Local	0	0
 a	75	3	20	9
+a	73	written	i64[]
 n	73	init	Initialized
 n	76	1	ArrayLit
 n	77	1	Single
@@ -464,6 +476,7 @@ n	179	1	ToName
 a	180	1	d
 a	180	2	Local	0	1
 a	180	3	24	9
+a	178	written	number
 n	178	init	Initialized
 n	181	1	Number
 a	182	1	4004000000000000

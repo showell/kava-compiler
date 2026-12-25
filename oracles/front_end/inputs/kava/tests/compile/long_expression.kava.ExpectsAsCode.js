@@ -14,7 +14,7 @@
 //@ n 8
 //@ bound 2.15
 //@ known 3.35: still 3.07 at 8n after trap messages stopped quoting the operation (2026-11-29), so another walk is quadratic: not yet found
-function score(a     , b     )      {
+function score(a: i32, b: i32): i32 {
   return a
 //@ repeat
     + b * 2 - a
@@ -22,7 +22,7 @@ function score(a     , b     )      {
     ;
 }
 
-function label(word        , count     )         {
+function label(word: string, count: i32): string {
   return word
 //@ repeat
     + "-" + count

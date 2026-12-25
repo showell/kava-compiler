@@ -11,8 +11,8 @@
 //
 //@ n 4
 //@ bound 2.15
-function chain_0(xs       )                             {
-  let hits      = 0;
+function chain_0(xs: i32[]): i32                        {
+  let hits: i32 = 0;
   for (const x of xs) {
     if (x > 3) hits = hits + 1;
   }
@@ -26,8 +26,8 @@ function chain_0(xs       )                             {
  
 
 //@ repeat
-function chain_K(xs       )                             {
-  let hits      = 0;
+function chain_K(xs: i32[]): i32                        {
+  let hits: i32 = 0;
   for (const x of xs) {
     if (x > 3) hits = hits + 1;
   }

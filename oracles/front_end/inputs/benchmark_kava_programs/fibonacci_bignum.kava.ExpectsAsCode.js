@@ -38,26 +38,26 @@
 // js-x86 makes with no jump, so the loop has no branch the limbs' values
 // decide. benchmark_races/fib/README.md has what each choice measured.
 
-const N      = 740000; // at least 1000
-const BASE      = 10000000; // 10^7: a limb, and the sum of two limbs and a carry, stay exact
+const N: i32 = 740000; // at least 1000
+const BASE: i64 = 10000000; // 10^7: a limb, and the sum of two limbs and a carry, stay exact
 
 // a += b, in place; a and b are limb arrays, b at least as long as a and
 // no longer than a + 1 (b is the larger number). The lengths are read once,
 // and the common part, where both have a limb, is a loop of its own, apart
 // from b's one limb past a's end and the carry's tail.
-function addInto(a       , b       )       {
-  const aLength      = a.length;
-  const bLength      = b.length;
-  let carry      = 0;
-  let i      = 0;
+function addInto(a: i64[], b: i64[]): void {
+  const aLength: i64 = a.length;
+  const bLength: i64 = b.length;
+  let carry: i64 = 0;
+  let i: i64 = 0;
   while (i < aLength) {
-    const s      = a[i] + b[i] + carry;
+    const s: i64 = a[i] + b[i] + carry;
     carry = s >= BASE ? 1 : 0;
     a[i] = s - carry * BASE;
     i = i + 1;
   }
   while (i < bLength) {
-    const s      = b[i] + carry;
+    const s: i64 = b[i] + carry;
     carry = s >= BASE ? 1 : 0;
     a.push(s - carry * BASE);
     i = i + 1;
@@ -66,17 +66,17 @@ function addInto(a       , b       )       {
 }
 
 // A limb as exactly 7 digits, zeros in front.
-function seven(limb     )         {
-  let s         = "" + limb;
+function seven(limb: i64): string {
+  let s: string = "" + limb;
   while (s.length < 7) s = "0" + s;
   return s;
 }
 
 // The number's decimal digits: each limb's digits, top limb first, joined
 // once at the end, so the work is linear in the number's length.
-function digitsOf(limbs       )         {
-  const parts           = ["" + limbs[limbs.length - 1]];
-  let i      = limbs.length - 2;
+function digitsOf(limbs: i64[]): string {
+  const parts: string[] = ["" + limbs[limbs.length - 1]];
+  let i: i64 = limbs.length - 2;
   while (i >= 0) {
     parts.push(seven(limbs[i]));
     i = i - 1;
@@ -84,15 +84,15 @@ function digitsOf(limbs       )         {
   return parts.join("");
 }
 
-function digitCount(limbs       )      {
+function digitCount(limbs: i64[]): i64 {
   return (limbs.length - 1) * 7 + ("" + limbs[limbs.length - 1]).length;
 }
 
 // k steps from lo = F(n - 1) and hi = F(n). A step adds the smaller into
 // the larger's place, so the arrays swap roles every step: they take them
 // two at a time, and after an odd k the caller swaps its names for them.
-function steps(lo       , hi       , k     )       {
-  let j      = 0;
+function steps(lo: i64[], hi: i64[], k: i64): void {
+  let j: i64 = 0;
   while (j + 1 < k) {
     addInto(lo, hi); // lo = F(n - 1) + F(n) = F(n + 1)
     addInto(hi, lo); // hi = F(n) + F(n + 1) = F(n + 2)
@@ -108,23 +108,23 @@ const F100 = "354224848179261915075";
 // N as given, read whole, as squares_race.kava reads its own: `toI32` traps
 // on a fraction or NaN, and `| 0` is the ToInt32 js-x86 proves an integer from.
 // Below every other const: js-x86 stops treating consts as constants after a statement that can run code.
-const n      = process.argv.length > 2 ? to_i32(Number(process.argv[2])) | 0 : N;
+const n: i64 = process.argv.length > 2 ? to_i32(Number(process.argv[2])) | 0 : N;
 
 // The race, all in one function, so that its state is the function's own
 // variables: js-x86 keeps a variable no function literal can capture in the
 // frame, its kind known (lo and hi are arrays), where a top-level variable
 // lives in a cell on the heap and is a value of unknown kind at each use.
-function race(n     )       {
-  let lo        = [0]; // F(0)
-  let hi        = [1]; // F(1)
+function race(n: i64): void {
+  let lo: i64[] = [0]; // F(0)
+  let hi: i64[] = [1]; // F(1)
   steps(lo, hi, 99); // F(100)
-  let t        = lo; // 99 steps is odd: swap
+  let t: i64[] = lo; // 99 steps is odd: swap
   lo = hi;
   hi = t;
-  const f100         = digitsOf(hi);
+  const f100: string = digitsOf(hi);
   steps(lo, hi, 900); // F(1000), an even count: no swap
-  const f1000         = digitsOf(hi);
-  const rest      = n - 1000;
+  const f1000: string = digitsOf(hi);
+  const rest: i64 = n - 1000;
   steps(lo, hi, rest); // F(N)
   if (rest % 2 === 1) {
     t = lo;
@@ -132,7 +132,7 @@ function race(n     )       {
     hi = t;
   }
 
-  const digits         = digitsOf(hi);
+  const digits: string = digitsOf(hi);
   print_line(f100 === F100 ? "F(100) is " + F100 + ", as expected" : "F(100) is " + f100 + ", not " + F100);
   print_line("F(1000) ends " + f1000.slice(f1000.length - 12, f1000.length));
   print_line("F(" + n + "): " + digitCount(hi) + " digits");

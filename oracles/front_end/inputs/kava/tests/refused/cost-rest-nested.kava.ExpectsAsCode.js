@@ -1,6 +1,6 @@
 // Adversarial pass 13: a rest nested in the pattern, `[[...r]] = words`,
 // copies the first word, whose size no claim names.
-function main(words          )                                {
+function main(words: string[]): i64                           {
   const [[...r]] = words;
   return words.length;
 }

@@ -3,16 +3,16 @@
 // grown and walked, and `xs` stays as it was. In a loop's head it copies
 // each row the same way. The near miss, a single item taken apart, which
 // is `undefined` past the array's end, is refused/rest-item-unknown.kava.
-function tail(xs       )      {
+function tail(xs: i64[]): i64 {
   const [first, ...rest] = xs;
   rest.push(10);
-  let t      = 0;
+  let t: i64 = 0;
   for (const r of rest) t += r;
   return t + xs.length;
 }
 
-function widths(grid         )      {
-  let t      = 0;
+function widths(grid: i64[][]): i64 {
+  let t: i64 = 0;
   for (const [...row] of grid) t += row.length;
   return t;
 }

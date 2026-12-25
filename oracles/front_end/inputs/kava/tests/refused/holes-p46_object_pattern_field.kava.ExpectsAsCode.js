@@ -1,5 +1,5 @@
-function g()      {
-  const r             = { a: 0 };
+function g(): i64 {
+  const r: { a: i64 } = { a: 0 };
   ({ b: r.a } = { b: "s" });
   return r.a;
 }

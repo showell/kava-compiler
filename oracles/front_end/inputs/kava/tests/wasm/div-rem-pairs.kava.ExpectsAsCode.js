@@ -3,47 +3,47 @@
 // division first and the `%` first, a floored division, every sign, a
 // dividend near 2^53, an i32 pair, a pair in a loop, and two that aren't
 // paired: a write between and the operands crossed.
-function forward(a     , b     )      {
-  const q      = div_trunc(a, b);
-  const r      = a % b;
+function forward(a: i64, b: i64): i64 {
+  const q: i64 = div_trunc(a, b);
+  const r: i64 = a % b;
   return q * 1000 + r;
 }
-function reverse(a     , b     )      {
-  const r      = a % b;
-  const q      = div_trunc(a, b);
+function reverse(a: i64, b: i64): i64 {
+  const r: i64 = a % b;
+  const q: i64 = div_trunc(a, b);
   return q * 1000 + r;
 }
-function floored(a     , b     )      {
-  const q      = div_floor(a, b);
-  const r      = a % b;
+function floored(a: i64, b: i64): i64 {
+  const q: i64 = div_floor(a, b);
+  const r: i64 = a % b;
   return q * 1000 + r;
 }
-function flooredAfter(a     , b     )      {
-  const r      = a % b;
-  const q      = div_floor(a, b);
+function flooredAfter(a: i64, b: i64): i64 {
+  const r: i64 = a % b;
+  const q: i64 = div_floor(a, b);
   return q * 1000 + r;
 }
-function narrow(a     , b     )      {
-  const q      = div_trunc(a, b);
-  const r      = a % b;
+function narrow(a: i32, b: i32): i32 {
+  const q: i32 = div_trunc(a, b);
+  const r: i32 = a % b;
   return q * 1000 + r;
 }
-function written(a     , b     )      {
-  const q      = div_trunc(a, b);
+function written(a: i64, b: i64): i64 {
+  const q: i64 = div_trunc(a, b);
   a = a + 1;
-  const r      = a % b;
+  const r: i64 = a % b;
   return q * 1000 + r;
 }
-function crossed(a     , b     )      {
-  const q      = div_trunc(a, b);
-  const r      = b % a;
+function crossed(a: i64, b: i64): i64 {
+  const q: i64 = div_trunc(a, b);
+  const r: i64 = b % a;
   return q * 1000 + r;
 }
-function walk(n     , w     )      {
-  let sum      = 0;
-  for (let i      = -n; i < n; ++i) {
-    const row      = div_trunc(i, w);
-    const column      = i % w;
+function walk(n: i64, w: i64): i64 {
+  let sum: i64 = 0;
+  for (let i: i64 = -n; i < n; ++i) {
+    const row: i64 = div_trunc(i, w);
+    const column: i64 = i % w;
     sum = sum + row * 1000 + column;
   }
   return sum;

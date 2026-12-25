@@ -8,6 +8,7 @@ n	4	1	ToName
 a	5	1	MAPS
 a	5	2	Local	0	0
 a	5	3	6	7
+a	3	written	string[]
 n	3	init	Initialized
 n	6	1	Call
 n	7	1	Member
@@ -42,6 +43,8 @@ n	17	1	FunctionDefinition
 a	18	name	cells_of
 a	18	parameters	text
 n	18	binding	Plain
+a	18	parameter_type	0	string
+a	18	result	boolean[]
 a	18	names	text
 a	18	names	cells
 n	18	statements	Declare
@@ -52,6 +55,7 @@ n	22	1	ToName
 a	23	1	cells
 a	23	2	Local	0	1
 a	23	3	10	9
+a	21	written	boolean[]
 n	21	init	Initialized
 n	24	1	ArrayLit
 a	25	2	10	28
@@ -67,6 +71,7 @@ n	30	1	ToName
 a	31	1	i
 a	31	2	Local	0	0
 a	31	3	11	12
+a	29	written	i64
 n	29	init	Initialized
 n	32	1	Number
 a	33	1	0000000000000000
@@ -210,6 +215,8 @@ n	89	1	FunctionDefinition
 a	90	name	width_of
 a	90	parameters	text
 n	90	binding	Plain
+a	90	parameter_type	0	string
+a	90	result	i64
 a	90	names	text
 a	90	names	end
 n	90	statements	Declare
@@ -220,6 +227,7 @@ n	94	1	ToName
 a	95	1	end
 a	95	2	Local	0	1
 a	95	3	24	9
+a	93	written	i64
 n	93	init	Initialized
 n	96	1	Call
 n	97	1	Member
@@ -283,6 +291,8 @@ n	117	1	FunctionDefinition
 a	118	name	squares_in
 a	118	parameters	text
 n	118	binding	Plain
+a	118	parameter_type	0	string
+a	118	result	i64
 a	118	names	text
 n	118	statements	Return
 n	120	1	Call

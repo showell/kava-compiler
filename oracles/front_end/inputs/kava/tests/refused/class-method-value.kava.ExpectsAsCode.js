@@ -1,9 +1,9 @@
 class C {
                 
-  add(k        )       {
+  add(k: number): void {
     this.n += k;
   }
 }
-const c    = new C();
+const c: C = new C();
 const f = c.add;
 print_line(`${f}`);

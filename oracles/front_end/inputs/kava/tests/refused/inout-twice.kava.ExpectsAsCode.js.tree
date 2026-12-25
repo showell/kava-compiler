@@ -6,6 +6,9 @@ a	3	name	append
 a	3	parameters	xs
 a	3	parameters	ys
 n	3	binding	Plain
+a	3	parameter_type	0	number[]
+a	3	parameter_type	1	number[]
+a	3	result	void
 a	3	names	xs
 a	3	names	ys
 n	3	statements	ForOf
@@ -50,6 +53,7 @@ n	18	1	ToName
 a	19	1	items
 a	19	2	Local	0	1
 a	19	3	4	9
+a	17	written	number[]
 n	17	init	Initialized
 n	20	1	ArrayLit
 n	21	1	Single

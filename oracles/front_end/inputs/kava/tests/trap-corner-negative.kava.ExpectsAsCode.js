@@ -5,16 +5,16 @@
 // under the length, which traps with the product's message. The negative
 // values are made in the function: a parameter some call passes a negative
 // literal to reaches it a double, which keeps its tests in line.
-function below(xs           , k     , w     , c     , d     )      {
-  const n      = k - 1000000000;
-  const a      = c - 5;
-  const b      = d - 5;
-  const s      = n * w + a;
-  const t      = s + b;
+function below(xs: boolean[], k: i64, w: i64, c: i64, d: i64): i64 {
+  const n: i64 = k - 1000000000;
+  const a: i64 = c - 5;
+  const b: i64 = d - 5;
+  const s: i64 = n * w + a;
+  const t: i64 = s + b;
   if (t < xs.length) return t;
   return -1;
 }
-const xs            = [true, false, true];
+const xs: boolean[] = [true, false, true];
 print_line(`${below(xs, 1000000002, 1, 4, 4)}`);
 print_line(`${below(xs, 999999997, 1, 7, 4)}`);
 print_line(`${below(xs, 0, 10000000, 10, 0)}`);

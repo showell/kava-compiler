@@ -4,39 +4,39 @@
 // captured variable's read and a typed Map's `get`. Each is taken to its
 // type's edge and used where an Integer's arithmetic decides the answer
 // (a product past int64 traps by `jo`, so the near misses sit beside it).
-function kept(x     )      {
+function kept(x: i64): i64 {
   return x;
 }
-function kept32(x     )      {
+function kept32(x: i32): i32 {
   return x;
 }
-const top      = 9007199254740991;
+const top: i64 = 9007199254740991;
 
 // A call's result.
 print_line(`${kept(top) - kept(1)} ${kept(-top) + kept(1)} ${kept(94906265) * kept(94906265)}`);
 print_line(`${kept32(46340) * kept32(46340)} ${kept32(-2147483648) % kept32(-1)} ${div_trunc(kept(-7), kept(2))}`);
 
 // Item reads, at both edges, and a sum that stays inside.
-const wide        = [top, -top, 0, 1, -1];
+const wide: i64[] = [top, -top, 0, 1, -1];
 print_line(`${wide[0] - wide[3]} ${wide[1] + wide[3]} ${wide[2] * wide[4]} ${wide[0] % wide[4]} ${div_floor(wide[1], 2)}`);
-const narrow        = [2147483647, -2147483648, 46340];
+const narrow: i32[] = [2147483647, -2147483648, 46340];
 print_line(`${narrow[0] - narrow[0]} ${narrow[2] * narrow[2]} ${div_trunc(narrow[1], 1)} ${narrow[1] % 7}`);
 
 // A walked item.
-let total      = 0;
+let total: i64 = 0;
 for (const item of wide) {
   total = total + item % 3;
 }
-let small      = 0;
+let small: i32 = 0;
 for (const item of narrow) {
   small = small + div_floor(item, 65536);
 }
 print_line(`${total} ${small}`);
 
 // A captured variable's read.
-function counted()      {
-  let count      = kept(top - 2);
-  const bump = ()       => {
+function counted(): i64 {
+  let count: i64 = kept(top - 2);
+  const bump = (): void => {
     count = count + 1;
   };
   bump();
@@ -45,13 +45,13 @@ function counted()      {
 print_line(`${counted()}`);
 
 // A typed Map's `get`.
-const sizes                   = new Map();
+const sizes: Map<string, i64> = new Map();
 sizes.set("big", top);
 sizes.set("small", -3);
 print_line(`${sizes.get("big") - 1} ${sizes.get("small") % 2} ${div_floor(sizes.get("small"), 2)}`);
 
 // Copied back into arrays, an untyped one among them, and printed.
-const copied        = [wide[0], wide[1], kept(0) * kept(-1)];
+const copied: i64[] = [wide[0], wide[1], kept(0) * kept(-1)];
 const loose = [wide[0], narrow[1], kept(0)];
 print_untyped(copied.join(","), loose, copied[2]);
 function print_untyped(...values) {

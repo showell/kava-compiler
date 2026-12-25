@@ -81,6 +81,7 @@ n	1	statements	FunctionDeclaration
 n	36	1	FunctionDefinition
 a	37	name	g
 n	37	binding	Plain
+a	37	result	i64
 a	37	names	c
 n	37	statements	Declare
 a	39	1	Const
@@ -90,6 +91,7 @@ n	41	1	ToName
 a	42	1	c
 a	42	2	Local	0	0
 a	42	3	5	9
+a	40	written	C
 n	40	init	Initialized
 n	43	1	Call
 n	44	1	Name

@@ -1,4 +1,4 @@
-const XS        = [];
+const XS: i64[] = [];
 function u() {
   const m = new Map();
   m.set("a", XS);

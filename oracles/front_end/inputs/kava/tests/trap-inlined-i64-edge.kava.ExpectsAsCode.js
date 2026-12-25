@@ -2,15 +2,15 @@
 // `inlined_integers`), nested in one expression, at the i64's edge: the
 // first call stays within the range (the near miss, 2^53 - 1 at most), the
 // second makes 2^53 and stops the program with checked mode's message.
-function inner(x     )      {
+function inner(x: i32): i32 {
   return x + 1;
 }
-function mid(y     )      {
+function mid(y: i64): i64 {
   return y * 2;
 }
-function go(n     , top     )      {
-  let last      = 0;
-  for (let i      = 0; i < n; ++i) {
+function go(n: i64, top: i64): i64 {
+  let last: i64 = 0;
+  for (let i: i64 = 0; i < n; ++i) {
     last = mid(top - i) + to_i64(inner(to_i32(i)));
     print_line(`${last}`);
   }

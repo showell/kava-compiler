@@ -5,6 +5,8 @@ n	2	1	FunctionDefinition
 a	3	name	firsts
 a	3	parameters	grid
 n	3	binding	Plain
+a	3	parameter_type	0	i64[][]
+a	3	result	i64
 a	3	names	grid
 a	3	names	t
 n	3	statements	Declare
@@ -15,6 +17,7 @@ n	7	1	ToName
 a	8	1	t
 a	8	2	Local	0	1
 a	8	3	12	7
+a	6	written	i64
 n	6	init	Initialized
 n	9	1	Number
 a	10	1	0000000000000000
@@ -86,6 +89,8 @@ n	34	1	FunctionDefinition
 a	35	name	labels
 a	35	parameters	rows
 n	35	binding	Plain
+a	35	parameter_type	0	string[][]
+a	35	result	string
 a	35	names	rows
 a	35	names	out
 n	35	statements	Declare
@@ -96,6 +101,7 @@ n	39	1	ToName
 a	40	1	out
 a	40	2	Local	0	1
 a	40	3	18	7
+a	38	written	string
 n	38	init	Initialized
 n	41	1	Text
 a	42	1	

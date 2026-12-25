@@ -5,12 +5,12 @@
 // `rs[i].f = 2`, lost the same check; here strip mode runs on cleanly).
 // The near misses: field-compound-item-trap.kava (`+=`, never lost) and
 // field-logical-item-trap.kava (`||=`, lost as `=` was).
-const rs               = [{ f: 1 }];
-const xs        = [0];
-function pick(ys              , k     )             {
+const rs: { f: i32 }[] = [{ f: 1 }];
+const xs: i32[] = [0];
+function pick(ys: { f: i32 }[], k: i32): { f: i32 } {
   print_line(`pick ${k}`);
   return ys[0];
 }
-let i      = 3;
+let i: i32 = 3;
 pick(rs, xs[i]).f = 2;
 print_line(`${rs[0].f}`);

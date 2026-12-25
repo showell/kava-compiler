@@ -5,5 +5,5 @@ function made() {
   return [1, 2, 3];
 }
 const arr = made();
-const n      = arr.index_of(2);
+const n: i32 = arr.index_of(2);
 print_line(`${n}`);

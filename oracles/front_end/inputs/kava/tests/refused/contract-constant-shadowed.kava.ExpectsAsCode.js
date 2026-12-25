@@ -1,9 +1,9 @@
-const K      = 16;
-function positive(n     )                     {
+const K: i64 = 16;
+function positive(n: i64): i64                {
   return n;
 }
-function shadowed(xs       )      {
-  const K      = xs[0];
+function shadowed(xs: i64[]): i64 {
+  const K: i64 = xs[0];
   return positive(K);
 }
 print_line(`${positive(K)} ${shadowed([3])}`);

@@ -1,6 +1,6 @@
-function g(c         )      {
-  const xs        = [];
-  const ys        = [];
+function g(c: boolean): i64 {
+  const xs: i64[] = [];
+  const ys: i64[] = [];
   (c ? xs : ys)[3] = 1;
   (xs || ys)[5] = 1;
   return xs.length;

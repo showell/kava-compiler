@@ -20,6 +20,8 @@ n	7	1	FunctionDefinition
 a	8	name	f
 a	8	parameters	n
 n	8	binding	Plain
+a	8	parameter_type	0	i64
+a	8	result	i64
 a	8	names	n
 a	8	names	u
 a	8	names	v

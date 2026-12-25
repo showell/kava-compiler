@@ -1,5 +1,5 @@
 function load() {
   return 5;
 }
-const rows         = load();
+const rows: number = load();
 print_line(`${rows}`);

@@ -5,6 +5,8 @@ n	2	1	FunctionDefinition
 a	3	name	isVowel
 a	3	parameters	c
 n	3	binding	Plain
+a	3	parameter_type	0	string
+a	3	result	boolean
 a	3	names	c
 n	3	statements	Return
 n	5	1	Call
@@ -28,6 +30,8 @@ n	11	1	FunctionDefinition
 a	12	name	vowels
 a	12	parameters	s
 n	12	binding	Plain
+a	12	parameter_type	0	string
+a	12	result	i64
 a	12	names	s
 a	12	names	count
 n	12	statements	Declare
@@ -38,6 +42,7 @@ n	16	1	ToName
 a	17	1	count
 a	17	2	Local	0	1
 a	17	3	12	7
+a	15	written	i64
 n	15	init	Initialized
 n	18	1	Number
 a	19	1	0000000000000000
@@ -97,6 +102,8 @@ n	39	1	FunctionDefinition
 a	40	name	firstThree
 a	40	parameters	xs
 n	40	binding	Plain
+a	40	parameter_type	0	i64[]
+a	40	result	i64
 a	40	names	xs
 a	40	names	t
 n	40	statements	Declare
@@ -107,6 +114,7 @@ n	44	1	ToName
 a	45	1	t
 a	45	2	Local	0	1
 a	45	3	26	7
+a	43	written	i64
 n	43	init	Initialized
 n	46	1	Number
 a	47	1	0000000000000000
@@ -123,6 +131,7 @@ n	52	1	ToName
 a	53	1	i
 a	53	2	Local	0	0
 a	53	3	27	12
+a	51	written	i64
 n	51	init	Initialized
 n	54	1	Number
 a	55	1	0000000000000000
@@ -180,6 +189,8 @@ n	71	1	FunctionDefinition
 a	72	name	sum
 a	72	parameters	xs
 n	72	binding	Plain
+a	72	parameter_type	0	i64[]
+a	72	result	i64
 a	72	names	xs
 a	72	names	s
 n	72	statements	Declare
@@ -190,6 +201,7 @@ n	76	1	ToName
 a	77	1	s
 a	77	2	Local	0	1
 a	77	3	36	7
+a	75	written	i64
 n	75	init	Initialized
 n	78	1	Number
 a	79	1	0000000000000000
@@ -236,6 +248,8 @@ n	91	1	FunctionDefinition
 a	92	name	weighted
 a	92	parameters	xs
 n	92	binding	Plain
+a	92	parameter_type	0	i64[]
+a	92	result	i64
 a	92	names	xs
 a	92	names	count
 n	92	statements	Declare
@@ -246,6 +260,7 @@ n	96	1	ToName
 a	97	1	count
 a	97	2	Local	0	1
 a	97	3	46	7
+a	95	written	i64
 n	95	init	Initialized
 n	98	1	Number
 a	99	1	0000000000000000

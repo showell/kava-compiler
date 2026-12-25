@@ -12,7 +12,9 @@ type test_placement = Test_first | Test_after
 
 type span = { start_offset : int; end_offset : int }
 
-type 'w source_expression = Number of float * Lexer.spelling * Source_position.t | Text of string | Template of string list * 'w source_expression list * Source_position.t list | Boolean of bool | Null | Undefined | Name of string * slot * Source_position.t | Array_lit of 'w source_element list * Source_position.t | Object_lit of 'w source_object_part list * Source_position.t | Unary of { operator : Operators.unary_operator; operand : 'w source_expression; position : Source_position.t; span : span } | Binary of { operator : Operators.binary_operator; left : 'w source_expression; right : 'w source_expression; position : Source_position.t; span : span } | Logical of Operators.logical_operator * 'w source_expression * 'w source_expression | Conditional of 'w source_expression * 'w source_expression * 'w source_expression | Written of 'w | Member of { receiver : 'w source_expression; key : string; position : Source_position.t; span : span } | Index of { receiver : 'w source_expression; key : 'w source_expression; position : Source_position.t; span : span } | Call of { callee : 'w source_expression; arguments : 'w source_element list; position : Source_position.t; span : span } | Optional_member of { receiver : 'w source_expression; key : string; position : Source_position.t; span : span } | Optional_index of { receiver : 'w source_expression; key : 'w source_expression; position : Source_position.t; span : span } | Optional_call of { callee : 'w source_expression; arguments : 'w source_element list; position : Source_position.t; span : span } | Chain of 'w source_expression | Function of 'w source_function_definition | New of 'w source_expression * 'w source_element list * Source_position.t | Instance of string list * 'w source_expression | Instance_of of 'w source_expression * 'w source_expression * string * Source_position.t
+type result_type = Unsaid | Void_said | Typed_said of Written_type.t
+
+type 'w source_expression = Number of float * Lexer.spelling * Source_position.t | Text of string | Template of string list * 'w source_expression list * Source_position.t list | Boolean of bool | Null | Undefined | Name of string * slot * Source_position.t | Array_lit of 'w source_element list * Source_position.t | Object_lit of 'w source_object_part list * Source_position.t | Unary of { operator : Operators.unary_operator; operand : 'w source_expression; position : Source_position.t; span : span } | Binary of { operator : Operators.binary_operator; left : 'w source_expression; right : 'w source_expression; position : Source_position.t; span : span } | Logical of Operators.logical_operator * 'w source_expression * 'w source_expression | Conditional of 'w source_expression * 'w source_expression * 'w source_expression | Written of 'w | Member of { receiver : 'w source_expression; key : string; position : Source_position.t; span : span } | Index of { receiver : 'w source_expression; key : 'w source_expression; position : Source_position.t; span : span } | Call of { callee : 'w source_expression; arguments : 'w source_element list; position : Source_position.t; span : span } | Optional_member of { receiver : 'w source_expression; key : string; position : Source_position.t; span : span } | Optional_index of { receiver : 'w source_expression; key : 'w source_expression; position : Source_position.t; span : span } | Optional_call of { callee : 'w source_expression; arguments : 'w source_element list; position : Source_position.t; span : span } | Chain of 'w source_expression | Function of 'w source_function_definition | New of 'w source_expression * 'w source_element list * Written_type.made option * Source_position.t | Instance of string list * 'w source_expression | Instance_of of 'w source_expression * 'w source_expression * string * Source_position.t
 
 and 'w source_write = Assign of { target : 'w source_target; operator : assignment_operator; value : 'w source_expression; position : Source_position.t; operator_position : Source_position.t; span : span } | Update of { target : 'w source_target; step : Operators.step; position : Source_position.t; operator_position : Source_position.t; span : span } | Destructure of 'w source_pattern * 'w source_expression * Source_position.t
 
@@ -20,7 +22,7 @@ and js = Nested of js source_write [@@unboxed]
 
 and 'w source_element = Single of 'w source_expression | Spread of 'w source_expression * Source_position.t
 
-and ('w, 'name) source_function_shape = { name : 'name; parameters : 'w source_parameters; locals : string list; base : Binding.t; statements : 'w source_statement list; captures : bool; form : form; position : Source_position.t; number : function_number }
+and ('w, 'name) source_function_shape = { name : 'name; parameters : 'w source_parameters; result : result_type; locals : string list; base : Binding.t; statements : 'w source_statement list; captures : bool; form : form; position : Source_position.t; number : function_number }
 
 and 'w source_function_definition = ('w, string option) source_function_shape
 
@@ -29,10 +31,10 @@ and 'w source_declared_function = ('w, string) source_function_shape
 and 'w source_parameters = { each : 'w source_parameter list; rest : 'w source_rest option }
 
 and 'w source_parameter =
-  | Named_parameter of { name : string; slot : slot; position : Source_position.t; default : 'w source_expression option }
-  | Destructured_parameter of { pattern : 'w source_pattern; default : 'w source_expression option }
+  | Named_parameter of { name : string; slot : slot; position : Source_position.t; written : Written_type.t option; default : 'w source_expression option }
+  | Destructured_parameter of { pattern : 'w source_pattern; written : Written_type.t option; default : 'w source_expression option }
 
-and 'w source_rest = Named_rest of { name : string; slot : slot; position : Source_position.t } | Destructured_rest of 'w source_pattern
+and 'w source_rest = Named_rest of { name : string; slot : slot; position : Source_position.t; written : Written_type.t option } | Destructured_rest of { pattern : 'w source_pattern; written : Written_type.t option }
 
 and parameter_name = { name : string; position : Source_position.t }
 
@@ -60,11 +62,11 @@ and scope = { names : string list; base : Binding.t }
 
 and 'w source_block = { statements : 'w source_statement list; scope : scope option; captures : bool }
 
-and 'w source_declarator = { pattern : 'w source_pattern; init : 'w source_expression option; position : Source_position.t }
+and 'w source_declarator = { pattern : 'w source_pattern; written : Written_type.t option; init : 'w source_expression option; position : Source_position.t }
 
 and 'w source_for_loop = { labels : int list; names : string list; base : Binding.t; init : 'w source_statement; test : 'w source_expression option; update : 'w source_loop_update option; body : 'w source_statement; captures : bool }
 
-and 'w source_for_of_loop = { labels : int list; binding : binding; pattern : 'w source_pattern; names : string list; base : Binding.t; iterable : 'w source_expression; body : 'w source_statement; captures : bool; position : Source_position.t }
+and 'w source_for_of_loop = { labels : int list; binding : binding; pattern : 'w source_pattern; written : Written_type.t option; names : string list; base : Binding.t; iterable : 'w source_expression; body : 'w source_statement; captures : bool; position : Source_position.t }
 
 and 'w source_switch_statement = { discriminant : 'w source_expression; cases : 'w source_case list; scope : scope option; captures : bool }
 
@@ -80,15 +82,18 @@ and 'w source_object_part = Field of 'w source_property | Object_spread of 'w so
 
 and 'w source_property = { key : string; value : 'w source_expression }
 
-type 'w source_item = Statement of 'w source_statement | Expect of { condition : 'w source_expression; position : Source_position.t; span : span }
+type 'w source_item =
+  | Statement of 'w source_statement
+  | Expect of { condition : 'w source_expression; position : Source_position.t; span : span }
+  | Type_alias of { name : string; body : Written_type.alias_body; position : Source_position.t }
 
 type 'w source_written_program = { items : 'w source_item list; scope : scope option; captures : bool }
 
 let program_statements (program : 'w source_written_program) : 'w source_statement list =
-  Long_lists.map (function Statement statement -> statement | Expect { condition; _ } -> Expression condition) program.items
+  List.filter_map (function Statement statement -> Some statement | Expect { condition; _ } -> Some (Expression condition) | Type_alias _ -> None) program.items
 
 let statements_without_expects (program : 'w source_written_program) : 'w source_statement list =
-  List.filter_map (function Statement statement -> Some statement | Expect _ -> None) program.items
+  List.filter_map (function Statement statement -> Some statement | Expect _ | Type_alias _ -> None) program.items
 
 let as_block (program : 'w source_written_program) : 'w source_block = { statements = program_statements program; scope = program.scope; captures = program.captures }
 
@@ -195,7 +200,7 @@ let parameter_bindings (parameters : 'w source_parameters) : parameter_name list
     | Named_parameter { name; position; _ } -> [ ({ name; position } : parameter_name) ]
     | Destructured_parameter { pattern; _ } -> pattern_bindings pattern
   in
-  let rest_bound = match parameters.rest with Some (Named_rest { name; position; _ }) -> [ ({ name; position } : parameter_name) ] | Some (Destructured_rest pattern) -> pattern_bindings pattern | None -> [] in
+  let rest_bound = match parameters.rest with Some (Named_rest { name; position; _ }) -> [ ({ name; position } : parameter_name) ] | Some (Destructured_rest { pattern; _ }) -> pattern_bindings pattern | None -> [] in
   Long_lists.append (Long_lists.concat_map each_bound parameters.each) rest_bound
 
 let parameter_binding (parameters : 'w source_parameters) : 'w source_parameter_binding =
@@ -204,10 +209,10 @@ let parameter_binding (parameters : 'w source_parameters) : 'w source_parameter_
   else
     let item (parameter : 'w source_parameter) : 'w source_defaulted_pattern =
       match parameter with
-      | Named_parameter { name; slot; position; default } -> { pattern = Leaf (To_name (name, slot, position)); default }
-      | Destructured_parameter { pattern; default } -> { pattern; default }
+      | Named_parameter { name; slot; position; default; _ } -> { pattern = Leaf (To_name (name, slot, position)); default }
+      | Destructured_parameter { pattern; default; _ } -> { pattern; default }
     in
-    let rest = match parameters.rest with Some (Named_rest { name; slot; position }) -> Some (Leaf (To_name (name, slot, position))) | Some (Destructured_rest pattern) -> Some pattern | None -> None in
+    let rest = match parameters.rest with Some (Named_rest { name; slot; position; _ }) -> Some (Leaf (To_name (name, slot, position))) | Some (Destructured_rest { pattern; _ }) -> Some pattern | None -> None in
     Patterned { items = Long_lists.map item parameters.each; rest }
 
 let parameter_names (parameters : 'w source_parameters) : string list = Long_lists.map (fun (bound : parameter_name) -> bound.name) (parameter_bindings parameters)
@@ -261,7 +266,7 @@ let children (e : expression) : expression list =
   | Member { receiver; _ } | Optional_member { receiver; _ } -> [ receiver ]
   | Index { receiver; key; _ } | Optional_index { receiver; key; _ } -> [ receiver; key ]
   | Call { callee; arguments; _ } | Optional_call { callee; arguments; _ } -> callee :: elements arguments
-  | New (callee, arguments, _) -> callee :: elements arguments
+  | New (callee, arguments, _, _) -> callee :: elements arguments
   | Chain x | Instance (_, x) -> [ x ]
   | Instance_of (a, b, _, _) -> [ a; b ]
   | Written _ -> .

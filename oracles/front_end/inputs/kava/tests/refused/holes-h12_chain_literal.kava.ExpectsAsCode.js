@@ -1,4 +1,4 @@
-const R                = { xs: [] };
+const R: { xs: i64[] } = { xs: [] };
 function u() {
   const box = [R?.xs];
   box[0].length = 9;

@@ -325,7 +325,7 @@ let rec is_pure (expression : Ast.js_expression) : bool =
 | Ast.Written _ -> (false)
 | Ast.Call _ -> (false)
 | Ast.Function (_) -> (false)
-| Ast.New (_, _, _) -> (false)
+| Ast.New (_, _, _, _) -> (false)
 | Ast.Instance (_, _) -> (false)
 | Ast.Instance_of (_, _, _, _) -> (false)
 | Ast.Optional_member { receiver = left; _ } -> ((is_pure (left)))
@@ -713,7 +713,7 @@ end)
 let made = (function_made (state) (definition)) in
 (compiled ((made : function_made_result).state) ((Emitted_ops.of_list [ Do ((made).op) ])))
 end)
-| Ast.New (callee, arguments, site) -> (begin
+| Ast.New (callee, arguments, _, site) -> (begin
 (if (List.exists is_spread arguments) then (begin
 (refusal (("spread in `new`'s arguments" ^ ((Value_rules.line_note (site))))))
 end)
@@ -803,7 +803,7 @@ let spreads = (List.exists is_spread arguments) in
 (match callee with
 | Ast.Member { receiver = object_; key = name; _ } -> (begin
 let holder = (match object_ with
-| Ast.New ((Ast.Name ("Array", (Ast.Global _ | Ast.Undeclared | Ast.Unresolved), _)), [Ast.Single (length)], made_at) when ((name = "fill")) -> (begin
+| Ast.New ((Ast.Name ("Array", (Ast.Global _ | Ast.Undeclared | Ast.Unresolved), _)), [Ast.Single (length)], _, made_at) when ((name = "fill")) -> (begin
 let sized = (expression_compiled (state) (length)) in
 (compiled ((sized : compiled).state) ((Emitted_ops.append ((sized : compiled).ops) (Do (Bytecode.Array_of_length (made_at))))))
 end)

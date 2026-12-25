@@ -6,6 +6,9 @@ a	3	name	count_below
 a	3	parameters	items
 a	3	parameters	limit
 n	3	binding	Plain
+a	3	parameter_type	0	i64[]
+a	3	parameter_type	1	i64
+a	3	result	i64
 a	3	names	items
 a	3	names	limit
 a	3	names	n
@@ -17,6 +20,7 @@ n	7	1	ToName
 a	8	1	n
 a	8	2	Local	0	2
 a	8	3	10	7
+a	6	written	i64
 n	6	init	Initialized
 n	9	1	Number
 a	10	1	0000000000000000
@@ -85,6 +89,7 @@ n	1	statements	FunctionDeclaration
 n	32	1	FunctionDefinition
 a	33	name	main
 n	33	binding	Plain
+a	33	result	void
 a	33	names	grown
 a	33	names	seen
 a	33	names	values
@@ -99,6 +104,7 @@ n	37	1	ToName
 a	38	1	grown
 a	38	2	Local	0	0
 a	38	3	17	9
+a	36	written	i64[]
 n	36	init	Initialized
 n	39	1	ArrayLit
 n	40	1	Single
@@ -123,6 +129,7 @@ n	49	1	ToName
 a	50	1	seen
 a	50	2	Local	0	1
 a	50	3	18	7
+a	48	written	i64
 n	48	init	Initialized
 n	51	1	Number
 a	52	1	0000000000000000
@@ -254,6 +261,7 @@ n	96	1	ToName
 a	97	1	values
 a	97	2	Local	0	2
 a	97	3	24	9
+a	95	written	i64[]
 n	95	init	Initialized
 n	98	1	ArrayLit
 n	99	1	Single
@@ -285,6 +293,7 @@ n	111	1	ToName
 a	112	1	below
 a	112	2	Local	0	3
 a	112	3	25	7
+a	110	written	i64
 n	110	init	Initialized
 n	113	1	Number
 a	114	1	0000000000000000
@@ -369,6 +378,7 @@ n	141	1	ToName
 a	142	1	flags
 a	142	2	Local	0	4
 a	142	3	28	9
+a	140	written	boolean[]
 n	140	init	Initialized
 n	143	1	ArrayLit
 n	144	1	Single
@@ -393,6 +403,7 @@ n	155	1	ToName
 a	156	1	on
 a	156	2	Local	0	5
 a	156	3	29	7
+a	154	written	i64
 n	154	init	Initialized
 n	157	1	Number
 a	158	1	0000000000000000

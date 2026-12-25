@@ -34,6 +34,9 @@ a	16	name	main
 a	16	parameters	xs
 a	16	parameters	ys
 n	16	binding	Plain
+a	16	parameter_type	0	string
+a	16	parameter_type	1	i64[]
+a	16	result	i64
 a	16	names	xs
 a	16	names	ys
 n	16	statements	Expression

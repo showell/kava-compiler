@@ -8,6 +8,7 @@ n	4	1	ToName
 a	5	1	two
 a	5	2	Local	0	0
 a	5	3	4	7
+a	3	written	string
 n	3	init	Initialized
 n	6	1	Text
 a	7	1	é
@@ -20,6 +21,7 @@ n	10	1	ToName
 a	11	1	three
 a	11	2	Local	0	1
 a	11	3	5	7
+a	9	written	string
 n	9	init	Initialized
 n	12	1	Text
 a	13	1	日
@@ -32,6 +34,7 @@ n	16	1	ToName
 a	17	1	four
 a	17	2	Local	0	2
 a	17	3	6	7
+a	15	written	string
 n	15	init	Initialized
 n	18	1	Text
 a	19	1	😀
@@ -147,6 +150,7 @@ n	54	1	ToName
 a	55	1	mixed
 a	55	2	Local	0	3
 a	55	3	12	7
+a	53	written	string
 n	53	init	Initialized
 n	56	1	Binary
 a	57	1	Add
@@ -334,6 +338,8 @@ n	112	1	FunctionDefinition
 a	113	name	grown
 a	113	parameters	rounds
 n	113	binding	Plain
+a	113	parameter_type	0	i32
+a	113	result	string
 a	113	names	rounds
 a	113	names	s
 n	113	statements	Declare
@@ -344,6 +350,7 @@ n	117	1	ToName
 a	118	1	s
 a	118	2	Local	0	1
 a	118	3	19	7
+a	116	written	string
 n	116	init	Initialized
 n	119	1	Text
 a	120	1	
@@ -359,6 +366,7 @@ n	125	1	ToName
 a	126	1	i
 a	126	2	Local	0	0
 a	126	3	20	12
+a	124	written	i32
 n	124	init	Initialized
 n	127	1	Number
 a	128	1	0000000000000000
@@ -504,6 +512,7 @@ n	177	1	ToName
 a	178	1	n
 a	178	2	Local	0	5
 a	178	3	29	7
+a	176	written	i32
 n	176	init	Initialized
 n	179	1	Number
 a	180	1	4045000000000000
@@ -517,6 +526,7 @@ n	183	1	ToName
 a	184	1	flag
 a	184	2	Local	0	6
 a	184	3	30	7
+a	182	written	boolean
 n	182	init	Initialized
 n	185	1	Boolean
 a	186	1	True
@@ -529,6 +539,7 @@ n	189	1	ToName
 a	190	1	t
 a	190	2	Local	0	7
 a	190	3	31	7
+a	188	written	string
 n	188	init	Initialized
 n	191	1	Template
 a	192	1	
@@ -775,6 +786,8 @@ n	259	1	FunctionDefinition
 a	260	name	kind
 a	260	parameters	s
 n	260	binding	Plain
+a	260	parameter_type	0	string
+a	260	result	string
 a	260	names	s
 n	260	statements	Switch
 n	262	1	SwitchStatement
@@ -910,6 +923,9 @@ a	314	name	wrapped
 a	314	parameters	s
 a	314	parameters	depth
 n	314	binding	Plain
+a	314	parameter_type	0	string
+a	314	parameter_type	1	i32
+a	314	result	string
 a	314	names	s
 a	314	names	depth
 n	314	statements	If
@@ -981,6 +997,7 @@ n	340	1	ToName
 a	341	1	w
 a	341	2	Local	0	10
 a	341	3	53	7
+a	339	written	string
 n	339	init	Initialized
 n	342	1	Call
 n	343	1	Name

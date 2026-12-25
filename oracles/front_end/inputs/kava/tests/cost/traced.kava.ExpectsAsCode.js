@@ -3,8 +3,8 @@
 // a `requires` bound beside a nested function that binds another name, and a
 // counter built in the body and used as a bound, fresh as any local built
 // there. Each walks only what its claim names.
-function total(vs       )                             {
-  let s      = 0;
+function total(vs: i64[]): i64                        {
+  let s: i64 = 0;
   for (const v of vs) s += v;
   return s;
 }
@@ -13,8 +13,8 @@ function total(vs       )                             {
                     
  
 
-function wrapped(xs       )                             {
-  let s      = 0;
+function wrapped(xs: i64[]): i64                        {
+  let s: i64 = 0;
   for (const x of (xs)) s += x;
   return s + (xs).index_of(3) + total((xs));
 }
@@ -23,10 +23,10 @@ function wrapped(xs       )                             {
                     
  
 
-function reassigned(xs       )                             {
+function reassigned(xs: i64[]): i64                        {
   let zs = xs;
   zs = xs.slice(1, xs.length);
-  let s      = 0;
+  let s: i64 = 0;
   for (const z of zs) s += z;
   return s;
 }
@@ -35,11 +35,11 @@ function reassigned(xs       )                             {
                     
  
 
-function counted(xs       )                             {
-  let n      = 0;
+function counted(xs: i64[]): i64                        {
+  let n: i64 = 0;
   for (const x of xs) ++n;
-  let s      = 0;
-  for (let i      = 0; i < n; ++i) s += xs[i];
+  let s: i64 = 0;
+  for (let i: i64 = 0; i < n; ++i) s += xs[i];
   return s;
 }
 
@@ -47,9 +47,9 @@ function counted(xs       )                             {
                     
  
 
-function scan(k     )                                     {
-  let t      = 0;
-  for (let i      = 0; i < k; ++i) ++t;
+function scan(k: i32): i32                                {
+  let t: i32 = 0;
+  for (let i: i32 = 0; i < k; ++i) ++t;
   return t;
 }
 
@@ -57,12 +57,12 @@ function scan(k     )                                     {
              
  
 
-function rows(k     , n     )                                                  {
-  function twice(j     )      {
+function rows(k: i32, n: i32): i32                                             {
+  function twice(j: i32): i32 {
     return j + j;
   }
-  let t      = 0;
-  for (let j      = 0; j < n; ++j) t += scan(k);
+  let t: i32 = 0;
+  for (let j: i32 = 0; j < n; ++j) t += scan(k);
   return twice(t);
 }
 

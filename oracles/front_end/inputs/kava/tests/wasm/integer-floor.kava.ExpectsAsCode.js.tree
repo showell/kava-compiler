@@ -7,6 +7,10 @@ a	3	parameters	from
 a	3	parameters	to
 a	3	parameters	by
 n	3	binding	Plain
+a	3	parameter_type	0	i32
+a	3	parameter_type	1	i32
+a	3	parameter_type	2	i32
+a	3	result	number
 a	3	names	from
 a	3	names	to
 a	3	names	by
@@ -19,6 +23,7 @@ n	7	1	ToName
 a	8	1	s
 a	8	2	Local	0	3
 a	8	3	14	7
+a	6	written	number
 n	6	init	Initialized
 n	9	1	Number
 a	10	1	0000000000000000
@@ -35,6 +40,7 @@ n	15	1	ToName
 a	16	1	i
 a	16	2	Local	0	0
 a	16	3	15	12
+a	14	written	i32
 n	14	init	Initialized
 n	17	1	Name
 a	18	1	from
@@ -132,6 +138,7 @@ n	49	1	ToName
 a	50	1	down
 a	50	2	Local	0	1
 a	50	3	18	5
+a	48	written	number
 n	48	init	Initialized
 n	51	1	Number
 a	52	1	0000000000000000
@@ -148,6 +155,7 @@ n	57	1	ToName
 a	58	1	i
 a	58	2	Local	0	0
 a	58	3	19	10
+a	56	written	i32
 n	56	init	Initialized
 n	59	1	Number
 a	60	1	0000000000000000
@@ -302,6 +310,7 @@ n	116	1	ToName
 a	117	1	exact
 a	117	2	Local	0	2
 a	117	3	21	5
+a	115	written	number
 n	115	init	Initialized
 n	118	1	Number
 a	119	1	0000000000000000
@@ -318,6 +327,7 @@ n	124	1	ToName
 a	125	1	i
 a	125	2	Local	0	0
 a	125	3	22	10
+a	123	written	i32
 n	123	init	Initialized
 n	126	1	Number
 a	127	1	0000000000000000
@@ -415,6 +425,7 @@ n	160	1	ToName
 a	161	1	odd
 a	161	2	Local	0	3
 a	161	3	24	5
+a	159	written	number
 n	159	init	Initialized
 n	162	1	Number
 a	163	1	0000000000000000
@@ -431,6 +442,7 @@ n	168	1	ToName
 a	169	1	i
 a	169	2	Local	0	0
 a	169	3	25	10
+a	167	written	i32
 n	167	init	Initialized
 n	170	1	Number
 a	171	1	0000000000000000
@@ -564,6 +576,7 @@ n	217	1	ToName
 a	218	1	big
 a	218	2	Local	0	4
 a	218	3	27	5
+a	216	written	number
 n	216	init	Initialized
 n	219	1	Number
 a	220	1	0000000000000000
@@ -580,6 +593,7 @@ n	225	1	ToName
 a	226	1	i
 a	226	2	Local	0	0
 a	226	3	28	10
+a	224	written	i32
 n	224	init	Initialized
 n	227	1	Number
 a	228	1	0000000000000000
@@ -674,6 +688,7 @@ n	260	1	ToName
 a	261	1	wide
 a	261	2	Local	0	5
 a	261	3	30	5
+a	259	written	number
 n	259	init	Initialized
 n	262	1	Number
 a	263	1	0000000000000000
@@ -690,6 +705,7 @@ n	268	1	ToName
 a	269	1	i
 a	269	2	Local	0	0
 a	269	3	31	10
+a	267	written	i32
 n	267	init	Initialized
 n	270	1	Number
 a	271	1	0000000000000000
@@ -784,6 +800,7 @@ n	303	1	ToName
 a	304	1	by
 a	304	2	Local	0	6
 a	304	3	33	5
+a	302	written	number
 n	302	init	Initialized
 n	305	1	Number
 a	306	1	0000000000000000
@@ -800,6 +817,7 @@ n	311	1	ToName
 a	312	1	i
 a	312	2	Local	0	0
 a	312	3	34	10
+a	310	written	i32
 n	310	init	Initialized
 n	313	1	Number
 a	314	1	0000000000000000
@@ -897,6 +915,7 @@ n	348	1	ToName
 a	349	1	d
 a	349	2	Local	0	0
 a	349	3	36	10
+a	347	written	i32
 n	347	init	Initialized
 n	350	1	Number
 a	351	1	0000000000000000
@@ -1061,6 +1080,7 @@ n	409	1	ToName
 a	410	1	i
 a	410	2	Local	0	0
 a	410	3	39	10
+a	408	written	i32
 n	408	init	Initialized
 n	411	1	Number
 a	412	1	0000000000000000
@@ -1098,6 +1118,7 @@ n	425	1	ToName
 a	426	1	n
 a	426	2	Local	0	0
 a	426	3	40	9
+a	424	written	i32
 n	424	init	Initialized
 n	427	1	Binary
 a	428	1	Subtract
@@ -1232,6 +1253,7 @@ n	469	1	ToName
 a	470	1	rem
 a	470	2	Local	0	7
 a	470	3	43	5
+a	468	written	i32
 n	468	init	Initialized
 n	471	1	Number
 a	472	1	0000000000000000
@@ -1248,6 +1270,7 @@ n	477	1	ToName
 a	478	1	i
 a	478	2	Local	0	0
 a	478	3	44	10
+a	476	written	i32
 n	476	init	Initialized
 n	479	1	Number
 a	480	1	0000000000000000

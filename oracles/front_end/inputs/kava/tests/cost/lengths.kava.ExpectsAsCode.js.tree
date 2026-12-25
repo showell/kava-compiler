@@ -6,6 +6,9 @@ a	3	name	typed_array
 a	3	parameters	n
 a	3	parameters	xs
 n	3	binding	Plain
+a	3	parameter_type	0	i64
+a	3	parameter_type	1	i64[]
+a	3	result	i64
 a	3	names	n
 a	3	names	xs
 a	3	names	count
@@ -17,6 +20,7 @@ n	7	1	ToName
 a	8	1	count
 a	8	2	Local	0	2
 a	8	3	7	7
+a	6	written	i64
 n	6	init	Initialized
 n	9	1	Number
 a	10	1	0000000000000000
@@ -33,6 +37,7 @@ n	15	1	ToName
 a	16	1	j
 a	16	2	Local	0	0
 a	16	3	8	12
+a	14	written	i64
 n	14	init	Initialized
 n	17	1	Member
 n	18	1	Name
@@ -86,6 +91,9 @@ a	33	name	typed_string
 a	33	parameters	n
 a	33	parameters	s
 n	33	binding	Plain
+a	33	parameter_type	0	i64
+a	33	parameter_type	1	string
+a	33	result	i64
 a	33	names	n
 a	33	names	s
 a	33	names	count
@@ -97,6 +105,7 @@ n	37	1	ToName
 a	38	1	count
 a	38	2	Local	0	2
 a	38	3	17	7
+a	36	written	i64
 n	36	init	Initialized
 n	39	1	Number
 a	40	1	0000000000000000
@@ -113,6 +122,7 @@ n	45	1	ToName
 a	46	1	j
 a	46	2	Local	0	0
 a	46	3	18	12
+a	44	written	i64
 n	44	init	Initialized
 n	47	1	Member
 n	48	1	Name
@@ -165,6 +175,8 @@ n	62	1	FunctionDefinition
 a	63	name	literal
 a	63	parameters	n
 n	63	binding	Plain
+a	63	parameter_type	0	i64
+a	63	result	i64
 a	63	names	n
 a	63	names	count
 a	63	names	xs
@@ -176,6 +188,7 @@ n	67	1	ToName
 a	68	1	count
 a	68	2	Local	0	1
 a	68	3	27	7
+a	66	written	i64
 n	66	init	Initialized
 n	69	1	Number
 a	70	1	0000000000000000
@@ -213,6 +226,7 @@ n	87	1	ToName
 a	88	1	j
 a	88	2	Local	0	0
 a	88	3	29	12
+a	86	written	i64
 n	86	init	Initialized
 n	89	1	Member
 n	90	1	Name
@@ -266,6 +280,9 @@ a	105	name	down_to_length
 a	105	parameters	n
 a	105	parameters	xs
 n	105	binding	Plain
+a	105	parameter_type	0	i64
+a	105	parameter_type	1	i64[]
+a	105	result	i64
 a	105	names	n
 a	105	names	xs
 a	105	names	count
@@ -277,6 +294,7 @@ n	109	1	ToName
 a	110	1	count
 a	110	2	Local	0	2
 a	110	3	38	7
+a	108	written	i64
 n	108	init	Initialized
 n	111	1	Number
 a	112	1	0000000000000000
@@ -293,6 +311,7 @@ n	117	1	ToName
 a	118	1	i
 a	118	2	Local	0	0
 a	118	3	39	12
+a	116	written	i64
 n	116	init	Initialized
 n	119	1	Name
 a	120	1	n
@@ -346,6 +365,9 @@ a	135	name	down_plus
 a	135	parameters	n
 a	135	parameters	k
 n	135	binding	Plain
+a	135	parameter_type	0	i64
+a	135	parameter_type	1	i64
+a	135	result	i64
 a	135	names	n
 a	135	names	k
 a	135	names	count
@@ -357,6 +379,7 @@ n	139	1	ToName
 a	140	1	count
 a	140	2	Local	0	2
 a	140	3	48	7
+a	138	written	i64
 n	138	init	Initialized
 n	141	1	Number
 a	142	1	0000000000000000
@@ -373,6 +396,7 @@ n	147	1	ToName
 a	148	1	i
 a	148	2	Local	0	0
 a	148	3	49	12
+a	146	written	i64
 n	146	init	Initialized
 n	149	1	Name
 a	150	1	n

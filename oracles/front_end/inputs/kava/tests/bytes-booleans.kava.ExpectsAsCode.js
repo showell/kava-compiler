@@ -5,38 +5,38 @@
 // (node's columns), passed to a function and returned, and tested in an
 // `if` and an `&&`, the read and its jump as one (slice B2). Every array
 // stays in functions' locals, so the program lays them out.
-function grown(n     )            {
-  const flags            = [];
-  for (let i      = 0; i < n; ++i) flags.push(i % 3 === 0);
+function grown(n: i64): boolean[] {
+  const flags: boolean[] = [];
+  for (let i: i64 = 0; i < n; ++i) flags.push(i % 3 === 0);
   return flags;
 }
-function ones(flags           )      {
-  let count      = 0;
-  const n      = flags.length;
-  for (let i      = 0; i < n; ++i) {
+function ones(flags: boolean[]): i64 {
+  let count: i64 = 0;
+  const n: i64 = flags.length;
+  for (let i: i64 = 0; i < n; ++i) {
     if (flags[i]) ++count;
   }
   return count;
 }
-function pairs(flags           )      {
-  let count      = 0;
-  for (let i      = 0; i + 1 < flags.length; ++i) {
+function pairs(flags: boolean[]): i64 {
+  let count: i64 = 0;
+  for (let i: i64 = 0; i + 1 < flags.length; ++i) {
     if (flags[i] && !flags[i + 1]) ++count;
   }
   return count;
 }
-function main()       {
-  const empty            = [];
+function main(): void {
+  const empty: boolean[] = [];
   print_line(`${empty.length} ${empty.join(",")}`);
-  const few            = [true, false, true];
+  const few: boolean[] = [true, false, true];
   print_line(`${few.join(",")} ${few.length} ${few[0]} ${few[1]} ${few[2]}`);
   few[1] = true;
   few[3] = false;
   few[few.length] = true;
   print_line(`${few.join(",")} ${few.length} ${few.join("-")}`);
-  const sizes        = [7, 8, 9, 16, 17, 64, 65];
+  const sizes: i64[] = [7, 8, 9, 16, 17, 64, 65];
   for (const n of sizes) {
-    const g            = grown(n);
+    const g: boolean[] = grown(n);
     print_line(`${n} ${g.length} ${ones(g)} ${pairs(g)} ${g.push(true)} ${g.length} ${g[n]}`);
   }
   print_line(grown(40).join(","));

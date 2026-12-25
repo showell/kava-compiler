@@ -2,11 +2,11 @@
 // `i64[]`: x86/roc/LaidOut.roc follows no function value but a direct
 // call's, so it misses here, and js-x86 keeps the program's `i64[]`s boxed
 // and prints what node prints.
-function main()       {
-  const g = ()        => [3, 5];
-  const a        = g();
+function main(): void {
+  const g = (): i64[] => [3, 5];
+  const a: i64[] = g();
   a.push(8);
-  const b        = [1, 2];
+  const b: i64[] = [1, 2];
   print_line(`${a[0]} ${a[1]} ${a[2]} ${a.length} ${b[1]}`);
 }
 main();

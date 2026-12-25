@@ -4,6 +4,7 @@ n	1	statements	FunctionDeclaration
 n	2	1	FunctionDefinition
 a	3	name	sized
 n	3	binding	Plain
+a	3	result	i64
 a	3	names	v
 n	3	statements	Declare
 a	5	1	Const

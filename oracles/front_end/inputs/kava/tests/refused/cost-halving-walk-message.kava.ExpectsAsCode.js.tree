@@ -6,6 +6,9 @@ a	3	name	searched
 a	3	parameters	xs
 a	3	parameters	x
 n	3	binding	Plain
+a	3	parameter_type	0	number[]
+a	3	parameter_type	1	number
+a	3	result	i32
 a	3	names	xs
 a	3	names	x
 a	3	names	lo
@@ -18,6 +21,7 @@ n	7	1	ToName
 a	8	1	lo
 a	8	2	Local	0	2
 a	8	3	4	7
+a	6	written	i32
 n	6	init	Initialized
 n	9	1	Number
 a	10	1	0000000000000000
@@ -31,6 +35,7 @@ n	13	1	ToName
 a	14	1	hi
 a	14	2	Local	0	3
 a	14	3	5	7
+a	12	written	i32
 n	12	init	Initialized
 n	15	1	Call
 n	16	1	Name
@@ -70,6 +75,7 @@ n	30	1	ToName
 a	31	1	mid
 a	31	2	Local	0	0
 a	31	3	7	11
+a	29	written	i32
 n	29	init	Initialized
 n	32	1	Call
 n	33	1	Name

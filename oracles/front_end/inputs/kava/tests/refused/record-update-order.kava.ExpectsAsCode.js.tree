@@ -1,68 +1,74 @@
 kava-tree 1
 n	0	program	Block
+n	1	statements	TypeAlias
+a	2	name	P
+a	2	body	{ x: i64, y: i64 }
+a	2	at	2	1
 n	1	statements	Declare
-a	2	1	Const
-n	2	2	Declarator
-n	3	pattern	Leaf
-n	4	1	ToName
-a	5	1	p
-a	5	2	Local	0	0
-a	5	3	3	7
-n	3	init	Initialized
-n	6	1	ObjectLit
-n	7	1	Field
-n	8	1	Property
-a	9	key	x
-n	9	value	Number
-a	10	1	3ff0000000000000
-a	10	2	Integer
-n	7	1	Field
-n	11	1	Property
-a	12	key	y
-n	12	value	Number
-a	13	1	4000000000000000
-a	13	2	Integer
-a	3	at	3	7
+a	3	1	Const
+n	3	2	Declarator
+n	4	pattern	Leaf
+n	5	1	ToName
+a	6	1	p
+a	6	2	Local	0	0
+a	6	3	3	7
+a	4	written	P
+n	4	init	Initialized
+n	7	1	ObjectLit
+n	8	1	Field
+n	9	1	Property
+a	10	key	x
+n	10	value	Number
+a	11	1	3ff0000000000000
+a	11	2	Integer
+n	8	1	Field
+n	12	1	Property
+a	13	key	y
+n	13	value	Number
+a	14	1	4000000000000000
+a	14	2	Integer
+a	4	at	3	7
 n	1	statements	Declare
-a	14	1	Const
-n	14	2	Declarator
-n	15	pattern	Leaf
-n	16	1	ToName
-a	17	1	q
-a	17	2	Local	0	1
-a	17	3	4	7
-n	15	init	Initialized
-n	18	1	ObjectLit
-n	19	1	Field
-n	20	1	Property
-a	21	key	x
-n	21	value	Number
-a	22	1	4008000000000000
-a	22	2	Integer
-n	19	1	Spread
-n	23	1	Name
-a	24	1	p
-a	24	2	Local	0	0
-a	24	3	4	25
-a	23	2	4	22
-a	15	at	4	7
+a	15	1	Const
+n	15	2	Declarator
+n	16	pattern	Leaf
+n	17	1	ToName
+a	18	1	q
+a	18	2	Local	0	1
+a	18	3	4	7
+a	16	written	P
+n	16	init	Initialized
+n	19	1	ObjectLit
+n	20	1	Field
+n	21	1	Property
+a	22	key	x
+n	22	value	Number
+a	23	1	4008000000000000
+a	23	2	Integer
+n	20	1	Spread
+n	24	1	Name
+a	25	1	p
+a	25	2	Local	0	0
+a	25	3	4	25
+a	24	2	4	22
+a	16	at	4	7
 n	1	statements	Expression
-n	25	1	Call
-n	26	1	Name
-a	27	1	print_line
-a	27	2	Global	19
-a	27	3	5	1
-n	26	2	Single
-n	28	1	Template
-a	29	1	
-a	29	1	
-n	29	2	Name
-a	30	1	q
-a	30	2	Local	0	1
-a	30	3	5	15
-a	29	3	5	13
-a	26	3	5	11
-n	1	scoping	Scoped
-a	31	1	p
+n	26	1	Call
+n	27	1	Name
+a	28	1	print_line
+a	28	2	Global	19
+a	28	3	5	1
+n	27	2	Single
+n	29	1	Template
+a	30	1	
+a	30	1	
+n	30	2	Name
 a	31	1	q
+a	31	2	Local	0	1
+a	31	3	5	15
+a	30	3	5	13
+a	27	3	5	11
+n	1	scoping	Scoped
+a	32	1	p
+a	32	1	q
 a	1	capture	CapturesNothing

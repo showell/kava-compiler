@@ -8,6 +8,7 @@ n	4	1	ToName
 a	5	1	N
 a	5	2	Local	0	0
 a	5	3	41	7
+a	3	written	i32
 n	3	init	Initialized
 n	6	1	Number
 a	7	1	4126954000000000
@@ -21,6 +22,7 @@ n	10	1	ToName
 a	11	1	BASE
 a	11	2	Local	0	1
 a	11	3	42	7
+a	9	written	i64
 n	9	init	Initialized
 n	12	1	Number
 a	13	1	416312d000000000
@@ -32,6 +34,9 @@ a	15	name	addInto
 a	15	parameters	a
 a	15	parameters	b
 n	15	binding	Plain
+a	15	parameter_type	0	i64[]
+a	15	parameter_type	1	i64[]
+a	15	result	void
 a	15	names	a
 a	15	names	b
 a	15	names	aLength
@@ -46,6 +51,7 @@ n	19	1	ToName
 a	20	1	aLength
 a	20	2	Local	0	2
 a	20	3	49	9
+a	18	written	i64
 n	18	init	Initialized
 n	21	1	Member
 n	22	1	Name
@@ -63,6 +69,7 @@ n	26	1	ToName
 a	27	1	bLength
 a	27	2	Local	0	3
 a	27	3	50	9
+a	25	written	i64
 n	25	init	Initialized
 n	28	1	Member
 n	29	1	Name
@@ -80,6 +87,7 @@ n	33	1	ToName
 a	34	1	carry
 a	34	2	Local	0	4
 a	34	3	51	7
+a	32	written	i64
 n	32	init	Initialized
 n	35	1	Number
 a	36	1	0000000000000000
@@ -93,6 +101,7 @@ n	39	1	ToName
 a	40	1	i
 a	40	2	Local	0	5
 a	40	3	52	7
+a	38	written	i64
 n	38	init	Initialized
 n	41	1	Number
 a	42	1	0000000000000000
@@ -121,6 +130,7 @@ n	52	1	ToName
 a	53	1	s
 a	53	2	Local	0	0
 a	53	3	54	11
+a	51	written	i64
 n	51	init	Initialized
 n	54	1	Binary
 a	55	1	Add
@@ -255,6 +265,7 @@ n	99	1	ToName
 a	100	1	s
 a	100	2	Local	0	0
 a	100	3	60	11
+a	98	written	i64
 n	98	init	Initialized
 n	101	1	Binary
 a	102	1	Add
@@ -387,6 +398,8 @@ n	144	1	FunctionDefinition
 a	145	name	seven
 a	145	parameters	limb
 n	145	binding	Plain
+a	145	parameter_type	0	i64
+a	145	result	string
 a	145	names	limb
 a	145	names	s
 n	145	statements	Declare
@@ -397,6 +410,7 @@ n	149	1	ToName
 a	150	1	s
 a	150	2	Local	0	1
 a	150	3	70	7
+a	148	written	string
 n	148	init	Initialized
 n	151	1	Binary
 a	152	1	Add
@@ -455,6 +469,8 @@ n	169	1	FunctionDefinition
 a	170	name	digitsOf
 a	170	parameters	limbs
 n	170	binding	Plain
+a	170	parameter_type	0	i64[]
+a	170	result	string
 a	170	names	limbs
 a	170	names	parts
 a	170	names	i
@@ -466,6 +482,7 @@ n	174	1	ToName
 a	175	1	parts
 a	175	2	Local	0	1
 a	175	3	78	9
+a	173	written	string[]
 n	173	init	Initialized
 n	176	1	ArrayLit
 n	177	1	Single
@@ -503,6 +520,7 @@ n	189	1	ToName
 a	190	1	i
 a	190	2	Local	0	2
 a	190	3	79	7
+a	188	written	i64
 n	188	init	Initialized
 n	191	1	Binary
 a	192	1	Subtract
@@ -603,6 +621,8 @@ n	227	1	FunctionDefinition
 a	228	name	digitCount
 a	228	parameters	limbs
 n	228	binding	Plain
+a	228	parameter_type	0	i64[]
+a	228	result	i64
 a	228	names	limbs
 n	228	statements	Return
 n	230	1	Binary
@@ -665,6 +685,10 @@ a	248	parameters	lo
 a	248	parameters	hi
 a	248	parameters	k
 n	248	binding	Plain
+a	248	parameter_type	0	i64[]
+a	248	parameter_type	1	i64[]
+a	248	parameter_type	2	i64
+a	248	result	void
 a	248	names	lo
 a	248	names	hi
 a	248	names	k
@@ -677,6 +701,7 @@ n	252	1	ToName
 a	253	1	j
 a	253	2	Local	0	3
 a	253	3	95	7
+a	251	written	i64
 n	251	init	Initialized
 n	254	1	Number
 a	255	1	0000000000000000
@@ -812,6 +837,7 @@ n	306	1	ToName
 a	307	1	n
 a	307	2	Local	0	8
 a	307	3	111	7
+a	305	written	i64
 n	305	init	Initialized
 n	308	1	Conditional
 n	309	1	Binary
@@ -872,6 +898,8 @@ n	328	1	FunctionDefinition
 a	329	name	race
 a	329	parameters	n
 n	329	binding	Plain
+a	329	parameter_type	0	i64
+a	329	result	void
 a	329	names	n
 a	329	names	lo
 a	329	names	hi
@@ -888,6 +916,7 @@ n	333	1	ToName
 a	334	1	lo
 a	334	2	Local	0	1
 a	334	3	118	7
+a	332	written	i64[]
 n	332	init	Initialized
 n	335	1	ArrayLit
 n	336	1	Single
@@ -904,6 +933,7 @@ n	341	1	ToName
 a	342	1	hi
 a	342	2	Local	0	2
 a	342	3	119	7
+a	340	written	i64[]
 n	340	init	Initialized
 n	343	1	ArrayLit
 n	344	1	Single
@@ -941,6 +971,7 @@ n	358	1	ToName
 a	359	1	t
 a	359	2	Local	0	3
 a	359	3	121	7
+a	357	written	i64[]
 n	357	init	Initialized
 n	360	1	Name
 a	361	1	lo
@@ -979,6 +1010,7 @@ n	372	1	ToName
 a	373	1	f100
 a	373	2	Local	0	4
 a	373	3	124	9
+a	371	written	string
 n	371	init	Initialized
 n	374	1	Call
 n	375	1	Name
@@ -1021,6 +1053,7 @@ n	390	1	ToName
 a	391	1	f1000
 a	391	2	Local	0	5
 a	391	3	126	9
+a	389	written	string
 n	389	init	Initialized
 n	392	1	Call
 n	393	1	Name
@@ -1042,6 +1075,7 @@ n	399	1	ToName
 a	400	1	rest
 a	400	2	Local	0	6
 a	400	3	127	9
+a	398	written	i64
 n	398	init	Initialized
 n	401	1	Binary
 a	402	1	Subtract
@@ -1142,6 +1176,7 @@ n	438	1	ToName
 a	439	1	digits
 a	439	2	Local	0	7
 a	439	3	135	9
+a	437	written	string
 n	437	init	Initialized
 n	440	1	Call
 n	441	1	Name

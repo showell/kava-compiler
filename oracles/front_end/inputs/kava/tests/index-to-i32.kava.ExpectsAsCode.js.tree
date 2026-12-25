@@ -20,6 +20,7 @@ n	10	1	ToName
 a	11	1	n
 a	11	2	Local	0	1
 a	11	3	4	7
+a	9	written	number
 n	9	init	Initialized
 n	12	1	Number
 a	13	1	4000000000000000
@@ -33,6 +34,7 @@ n	16	1	ToName
 a	17	1	xs
 a	17	2	Local	0	2
 a	17	3	5	7
+a	15	written	i64[]
 n	15	init	Initialized
 n	18	1	ArrayLit
 n	19	1	Single

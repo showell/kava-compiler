@@ -5,6 +5,8 @@ n	2	1	FunctionDefinition
 a	3	name	spin
 a	3	parameters	n
 n	3	binding	Plain
+a	3	parameter_type	0	i64
+a	3	result	i64
 a	3	names	n
 a	3	names	count
 a	3	names	v_0
@@ -17,6 +19,7 @@ n	7	1	ToName
 a	8	1	count
 a	8	2	Local	0	1
 a	8	3	23	7
+a	6	written	i64
 n	6	init	Initialized
 n	9	1	Number
 a	10	1	0000000000000000
@@ -30,6 +33,7 @@ n	13	1	ToName
 a	14	1	v_0
 a	14	2	Local	0	2
 a	14	3	24	7
+a	12	written	i64[]
 n	12	init	Initialized
 n	15	1	ArrayLit
 a	16	2	24	20
@@ -71,6 +75,7 @@ n	31	1	ToName
 a	32	1	i
 a	32	2	Local	0	0
 a	32	3	29	12
+a	30	written	i64
 n	30	init	Initialized
 n	33	1	Member
 n	34	1	Name

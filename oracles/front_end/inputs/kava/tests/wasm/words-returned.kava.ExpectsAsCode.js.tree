@@ -4,6 +4,7 @@ n	1	statements	FunctionDeclaration
 n	2	1	FunctionDefinition
 a	3	name	mk
 n	3	binding	Plain
+a	3	result	i64[]
 n	3	statements	Return
 n	5	1	ArrayLit
 n	6	1	Single
@@ -24,6 +25,8 @@ n	11	1	FunctionDefinition
 a	12	name	id
 a	12	parameters	a
 n	12	binding	Plain
+a	12	parameter_type	0	i64[]
+a	12	result	i64[]
 a	12	names	a
 n	12	statements	Return
 n	14	1	Name
@@ -47,6 +50,7 @@ n	20	1	Function
 n	21	1	FunctionDefinition
 a	22	name	made
 n	22	binding	Plain
+a	22	result	i64[]
 n	22	statements	Return
 n	24	1	ArrayLit
 n	25	1	Single
@@ -71,6 +75,8 @@ n	32	1	FunctionDefinition
 a	33	name	build
 a	33	parameters	n
 n	33	binding	Plain
+a	33	parameter_type	0	i64
+a	33	result	i64[]
 a	33	names	n
 a	33	names	r
 n	33	statements	If
@@ -94,6 +100,7 @@ n	43	1	ToName
 a	44	1	e
 a	44	2	Local	0	0
 a	44	3	14	11
+a	42	written	i64[]
 n	42	init	Initialized
 n	45	1	ArrayLit
 a	46	2	14	22
@@ -115,6 +122,7 @@ n	53	1	ToName
 a	54	1	r
 a	54	2	Local	0	1
 a	54	3	17	9
+a	52	written	i64[]
 n	52	init	Initialized
 n	55	1	Call
 n	56	1	Name
@@ -171,6 +179,10 @@ a	73	parameters	c
 a	73	parameters	a
 a	73	parameters	b
 n	73	binding	Plain
+a	73	parameter_type	0	boolean
+a	73	parameter_type	1	i64[]
+a	73	parameter_type	2	i64[]
+a	73	result	i64[]
 a	73	names	c
 a	73	names	a
 a	73	names	b
@@ -196,6 +208,7 @@ n	1	statements	FunctionDeclaration
 n	80	1	FunctionDefinition
 a	81	name	main
 n	81	binding	Plain
+a	81	result	void
 a	81	names	xs
 a	81	names	ys
 a	81	names	zs
@@ -209,6 +222,7 @@ n	85	1	ToName
 a	86	1	xs
 a	86	2	Local	0	0
 a	86	3	25	9
+a	84	written	i64[]
 n	84	init	Initialized
 n	87	1	Call
 n	88	1	Name
@@ -255,6 +269,7 @@ n	102	1	ToName
 a	103	1	ys
 a	103	2	Local	0	1
 a	103	3	27	9
+a	101	written	i64[]
 n	101	init	Initialized
 n	104	1	Call
 n	105	1	Name
@@ -320,6 +335,7 @@ n	127	1	ToName
 a	128	1	zs
 a	128	2	Local	0	2
 a	128	3	30	9
+a	126	written	i64[]
 n	126	init	Initialized
 n	129	1	Call
 n	130	1	Name
@@ -366,6 +382,7 @@ n	144	1	ToName
 a	145	1	b
 a	145	2	Local	0	3
 a	145	3	32	9
+a	143	written	i64[]
 n	143	init	Initialized
 n	146	1	Call
 n	147	1	Name
@@ -427,6 +444,7 @@ n	166	1	ToName
 a	167	1	h
 a	167	2	Local	0	4
 a	167	3	34	9
+a	165	written	i64[]
 n	165	init	Initialized
 n	168	1	Call
 n	169	1	Name

@@ -2,29 +2,29 @@
 // range tests move to the compare's cold way (x86/roc/TypedLowering.roc,
 // `chain_moved`): the sums that pass and both ways of the compare
 // (trap-corner-negative.kava holds a negative sum).
-function corner(cells           , width     , row     , left     , side     )      {
-  const bottom_left      = (row + side) * width + left;
-  const bottom_right      = bottom_left + side;
+function corner(cells: boolean[], width: i64, row: i64, left: i64, side: i64): i64 {
+  const bottom_left: i64 = (row + side) * width + left;
+  const bottom_right: i64 = bottom_left + side;
   if (bottom_right < cells.length && cells[bottom_left] && cells[bottom_right]) return 1;
   return 0;
 }
-function below(xs           , n     , w     , a     , b     )      {
-  const s      = n * w + a;
-  const t      = s + b;
+function below(xs: boolean[], n: i64, w: i64, a: i64, b: i64): i64 {
+  const s: i64 = n * w + a;
+  const t: i64 = s + b;
   if (t < xs.length) return t;
   return -1;
 }
-function squares(cells           , width     )      {
-  let count      = 0;
-  for (let i      = 0; i < cells.length; ++i) {
+function squares(cells: boolean[], width: i64): i64 {
+  let count: i64 = 0;
+  for (let i: i64 = 0; i < cells.length; ++i) {
     if (cells[i]) {
-      const row      = div_trunc(i, width);
-      const left      = i % width;
-      for (let right      = left + 1; right < width; ++right) {
-        const side      = right - left;
+      const row: i64 = div_trunc(i, width);
+      const left: i64 = i % width;
+      for (let right: i64 = left + 1; right < width; ++right) {
+        const side: i64 = right - left;
         if (cells[row * width + right]) {
-          const bottom_left      = (row + side) * width + left;
-          const bottom_right      = bottom_left + side;
+          const bottom_left: i64 = (row + side) * width + left;
+          const bottom_right: i64 = bottom_left + side;
           if (bottom_right < cells.length && cells[bottom_left] && cells[bottom_right]) ++count;
         }
       }
@@ -32,7 +32,7 @@ function squares(cells           , width     )      {
   }
   return count;
 }
-const map            = [true, true, true, true, true, true, true, true, true];
+const map: boolean[] = [true, true, true, true, true, true, true, true, true];
 print_line(`${corner(map, 3, 0, 0, 1)}`);
 print_line(`${corner(map, 3, 1, 1, 1)}`);
 print_line(`${corner(map, 3, 1, 0, 2)}`);

@@ -8,6 +8,7 @@ n	4	1	ToName
 a	5	1	shelves
 a	5	2	Local	0	0
 a	5	3	5	11
+a	3	written	Map<string, number[]>
 n	3	init	Initialized
 n	6	1	New
 n	7	1	Name
@@ -24,6 +25,7 @@ n	11	1	ToName
 a	12	1	a
 a	12	2	Local	0	1
 a	12	3	6	9
+a	10	written	number[]
 n	10	init	Initialized
 n	13	1	ArrayLit
 n	14	1	Single
@@ -44,6 +46,7 @@ n	21	1	ToName
 a	22	1	b
 a	22	2	Local	0	2
 a	22	3	7	9
+a	20	written	number[]
 n	20	init	Initialized
 n	23	1	ArrayLit
 n	24	1	Single
@@ -104,6 +107,7 @@ n	49	1	ToName
 a	50	1	total
 a	50	2	Local	0	3
 a	50	3	10	5
+a	48	written	i64
 n	48	init	Initialized
 n	51	1	Number
 a	52	1	0000000000000000
@@ -169,6 +173,7 @@ n	76	1	ToName
 a	77	1	widest
 a	77	2	Local	0	4
 a	77	3	12	5
+a	75	written	i64
 n	75	init	Initialized
 n	78	1	Number
 a	79	1	0000000000000000
@@ -214,6 +219,7 @@ n	99	1	ToName
 a	100	1	width
 a	100	2	Local	0	0
 a	100	3	14	9
+a	98	written	i64
 n	98	init	Initialized
 n	101	1	Binary
 a	102	1	Multiply
@@ -271,6 +277,7 @@ n	119	1	ToName
 a	120	1	taken
 a	120	2	Local	0	5
 a	120	3	17	7
+a	118	written	number[]
 n	118	init	Initialized
 n	121	1	Call
 n	122	1	Member

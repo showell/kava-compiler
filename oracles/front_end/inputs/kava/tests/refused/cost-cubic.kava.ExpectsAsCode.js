@@ -1,5 +1,5 @@
-function triples(xs       )                                {
-  let count      = 0;
+function triples(xs: i64[]): i64                           {
+  let count: i64 = 0;
   for (const x of xs) {
     for (const y of xs) {
       if (xs.includes(x + y)) ++count;

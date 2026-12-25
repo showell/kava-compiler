@@ -1,8 +1,8 @@
-function g()      {
-  const xs        = [0];
-  const k      = -1;
+function g(): i64 {
+  const xs: i64[] = [0];
+  const k: i64 = -1;
   xs[k] = 1;
-  const v      = xs.length;
+  const v: i64 = xs.length;
   return v;
 }
 print_line(`${g()}`);

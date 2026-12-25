@@ -6,6 +6,9 @@ a	3	name	all
 a	3	parameters	a
 a	3	parameters	b
 n	3	binding	Plain
+a	3	parameter_type	0	string
+a	3	parameter_type	1	string
+a	3	result	string
 a	3	names	a
 a	3	names	b
 n	3	statements	Return
@@ -621,6 +624,9 @@ a	262	name	least
 a	262	parameters	a
 a	262	parameters	b
 n	262	binding	Plain
+a	262	parameter_type	0	string
+a	262	parameter_type	1	string
+a	262	result	string
 a	262	names	a
 a	262	names	b
 n	262	statements	Return
@@ -654,6 +660,9 @@ a	272	name	most
 a	272	parameters	a
 a	272	parameters	b
 n	272	binding	Plain
+a	272	parameter_type	0	string
+a	272	parameter_type	1	string
+a	272	result	string
 a	272	names	a
 a	272	names	b
 n	272	statements	Return
@@ -689,6 +698,7 @@ n	283	1	ToName
 a	284	1	low
 a	284	2	Local	0	3
 a	284	3	30	5
+a	282	written	string
 n	282	init	Initialized
 n	285	1	Call
 n	286	1	Name
@@ -751,6 +761,7 @@ n	314	1	ToName
 a	315	1	high
 a	315	2	Local	0	4
 a	315	3	31	5
+a	313	written	string
 n	313	init	Initialized
 n	316	1	Call
 n	317	1	Name

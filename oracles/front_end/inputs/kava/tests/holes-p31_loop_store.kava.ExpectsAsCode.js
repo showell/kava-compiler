@@ -1,7 +1,7 @@
-function g(n     )      {
-  const xs        = [];
-  for (let i      = n; i >= 0; --i) xs[i] = i;
-  const v      = xs[0];
+function g(n: i64): i64 {
+  const xs: i64[] = [];
+  for (let i: i64 = n; i >= 0; --i) xs[i] = i;
+  const v: i64 = xs[0];
   return v;
 }
 print_line(`${g(3)}`);

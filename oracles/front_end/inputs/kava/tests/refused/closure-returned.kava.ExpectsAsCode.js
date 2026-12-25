@@ -12,6 +12,6 @@ function makeChecksum() {
 
 const checksum = makeChecksum();
 checksum.add("harbor");
-const sums        = [];
+const sums: i32[] = [];
 sums.push(checksum.value());
 print_line(`${sums.join(",")}`);

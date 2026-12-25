@@ -28,8 +28,8 @@
 class Gauge {
                  
 //@ repeat
-  moved_K(a     , b     , c     , d     , e     , f     )       {}
-  kept_K(a     , b     , c     , d     , e     , f     )       {}
+  moved_K(a: i64, b: i64, c: i64, d: i64, e: i64, f: i64): void {}
+  kept_K(a: i64, b: i64, c: i64, d: i64, e: i64, f: i64): void {}
 //@ end
 }
 print_line(`${1}`);

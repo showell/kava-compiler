@@ -5,6 +5,8 @@ n	2	1	FunctionDefinition
 a	3	name	grown
 a	3	parameters	n
 n	3	binding	Plain
+a	3	parameter_type	0	i64
+a	3	result	boolean[]
 a	3	names	n
 a	3	names	flags
 n	3	statements	Declare
@@ -15,6 +17,7 @@ n	7	1	ToName
 a	8	1	flags
 a	8	2	Local	0	1
 a	8	3	6	9
+a	6	written	boolean[]
 n	6	init	Initialized
 n	9	1	ArrayLit
 n	10	1	Single
@@ -33,6 +36,7 @@ n	17	1	ToName
 a	18	1	i
 a	18	2	Local	0	0
 a	18	3	7	12
+a	16	written	i64
 n	16	init	Initialized
 n	19	1	Number
 a	20	1	0000000000000000
@@ -99,6 +103,7 @@ n	1	statements	FunctionDeclaration
 n	40	1	FunctionDefinition
 a	41	name	main
 n	41	binding	Plain
+a	41	result	void
 a	41	names	a
 a	41	names	count
 n	41	statements	Declare
@@ -109,6 +114,7 @@ n	45	1	ToName
 a	46	1	a
 a	46	2	Local	0	0
 a	46	3	11	9
+a	44	written	boolean[]
 n	44	init	Initialized
 n	47	1	Call
 n	48	1	Name
@@ -129,6 +135,7 @@ n	54	1	ToName
 a	55	1	count
 a	55	2	Local	0	1
 a	55	3	12	7
+a	53	written	i64
 n	53	init	Initialized
 n	56	1	Number
 a	57	1	0000000000000000

@@ -2,11 +2,11 @@
 // `this`: taken as a value and called as `o.g()`, its `this` is `o`, whose
 // `get` gives 2.5 where `x: i32` was proved.
 class A {
-  get()      {
+  get(): i32 {
     return 1;
   }
   h() {
-    const x      = this.get();
+    const x: i32 = this.get();
     return x * 2;
   }
 }

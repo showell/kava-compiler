@@ -8,6 +8,7 @@ n	4	1	ToName
 a	5	1	XS
 a	5	2	Local	0	0
 a	5	3	4	7
+a	3	written	i64[]
 n	3	init	Initialized
 n	6	1	ArrayLit
 n	7	1	Single
@@ -29,6 +30,8 @@ n	14	1	FunctionDefinition
 a	15	name	first
 a	15	parameters	xs
 n	15	binding	Plain
+a	15	parameter_type	0	i64[]
+a	15	result	i64
 a	15	names	xs
 n	15	statements	Return
 n	17	1	Index
@@ -386,6 +389,8 @@ n	155	1	FunctionDefinition
 a	156	name	chained
 a	156	parameters	xs
 n	156	binding	Plain
+a	156	parameter_type	0	i64[]
+a	156	result	i64
 a	156	names	xs
 n	156	statements	Expression
 n	158	1	Chain
@@ -423,6 +428,7 @@ n	171	1	ToName
 a	172	1	YS
 a	172	2	Local	0	8
 a	172	3	61	7
+a	170	written	i64[]
 n	170	init	Initialized
 n	173	1	ArrayLit
 n	174	1	Single
@@ -435,6 +441,7 @@ n	1	statements	FunctionDeclaration
 n	177	1	FunctionDefinition
 a	178	name	joined
 n	178	binding	Plain
+a	178	result	i64
 a	178	names	a
 n	178	statements	Declare
 a	180	1	Let

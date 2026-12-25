@@ -5,6 +5,8 @@ n	2	1	FunctionDefinition
 a	3	name	show
 a	3	parameters	draw
 n	3	binding	Plain
+a	3	parameter_type	0	i32
+a	3	result	i32
 a	3	names	draw
 n	3	statements	Return
 n	5	1	Binary
@@ -29,6 +31,7 @@ n	11	1	ToName
 a	12	1	SHOWN
 a	12	2	Local	0	1
 a	12	3	9	7
+a	10	written	i32
 n	10	init	Initialized
 n	13	1	Call
 n	14	1	Name
@@ -49,6 +52,7 @@ n	20	1	ToName
 a	21	1	LIMIT
 a	21	2	Local	0	2
 a	21	3	10	7
+a	19	written	i32
 n	19	init	Initialized
 n	22	1	Number
 a	23	1	4008000000000000
@@ -58,6 +62,7 @@ n	1	statements	FunctionDeclaration
 n	24	1	FunctionDefinition
 a	25	name	draw
 n	25	binding	Plain
+a	25	result	i32
 n	25	statements	Return
 n	27	1	Name
 a	28	1	LIMIT

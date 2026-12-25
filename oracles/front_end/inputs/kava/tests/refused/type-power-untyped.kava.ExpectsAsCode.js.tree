@@ -8,6 +8,7 @@ n	4	1	ToName
 a	5	1	k
 a	5	2	Local	0	0
 a	5	3	2	7
+a	3	written	i32
 n	3	init	Initialized
 n	6	1	Number
 a	7	1	3ff0000000000000

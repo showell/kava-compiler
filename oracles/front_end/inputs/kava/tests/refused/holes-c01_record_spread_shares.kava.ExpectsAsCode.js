@@ -1,4 +1,4 @@
-const R                = { xs: [] };
+const R: { xs: i64[] } = { xs: [] };
 function u() {
   const o = { ...R };
   o.xs[3] = 1;

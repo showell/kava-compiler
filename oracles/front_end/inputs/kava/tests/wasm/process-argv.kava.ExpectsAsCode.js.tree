@@ -8,6 +8,7 @@ n	4	1	ToName
 a	5	1	args
 a	5	2	Local	0	0
 a	5	3	5	7
+a	3	written	string[]
 n	3	init	Initialized
 n	6	1	Member
 n	7	1	Name
@@ -47,6 +48,7 @@ n	20	1	ToName
 a	21	1	i
 a	21	2	Local	0	0
 a	21	3	7	10
+a	19	written	i64
 n	19	init	Initialized
 n	22	1	Number
 a	23	1	4000000000000000
@@ -102,6 +104,7 @@ n	41	1	ToName
 a	42	1	total
 a	42	2	Local	0	1
 a	42	3	8	5
+a	40	written	number
 n	40	init	Initialized
 n	43	1	Number
 a	44	1	0000000000000000
@@ -118,6 +121,7 @@ n	49	1	ToName
 a	50	1	i
 a	50	2	Local	0	0
 a	50	3	9	10
+a	48	written	i64
 n	48	init	Initialized
 n	51	1	Number
 a	52	1	4008000000000000

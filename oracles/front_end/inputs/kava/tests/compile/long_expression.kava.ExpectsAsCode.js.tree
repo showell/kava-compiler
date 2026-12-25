@@ -6,6 +6,9 @@ a	3	name	score
 a	3	parameters	a
 a	3	parameters	b
 n	3	binding	Plain
+a	3	parameter_type	0	i32
+a	3	parameter_type	1	i32
+a	3	result	i32
 a	3	names	a
 a	3	names	b
 n	3	statements	Return
@@ -43,6 +46,9 @@ a	14	name	label
 a	14	parameters	word
 a	14	parameters	count
 n	14	binding	Plain
+a	14	parameter_type	0	string
+a	14	parameter_type	1	i32
+a	14	result	string
 a	14	names	word
 a	14	names	count
 n	14	statements	Return

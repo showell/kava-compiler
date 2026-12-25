@@ -1,10 +1,10 @@
 class C {
                  
 }
-function g()      {
-  const c    = new C();
+function g(): i64 {
+  const c: C = new C();
   c.xs[3] = 1;
-  const v      = c.xs[0];
+  const v: i64 = c.xs[0];
   return v;
 }
 print_line(`${g()}`);

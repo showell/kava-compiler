@@ -1,5 +1,5 @@
-function g()      {
-  const s           = new Set();
+function g(): i64 {
+  const s: Set<i64> = new Set();
   s.add(1);
   s.for_each((v, w, set) => {
     set.add("x");

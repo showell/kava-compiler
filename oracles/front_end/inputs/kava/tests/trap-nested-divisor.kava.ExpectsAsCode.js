@@ -2,7 +2,7 @@
 // `2 - i`, traps at the division once `i` reaches 2, and its message names
 // `divTrunc` at its own place, not the `-` inside it (QUEUE.md, the nested
 // trap's labels). The near misses before it print.
-function quotient(a     , i     )      {
+function quotient(a: i64, i: i64): i64 {
   return div_trunc(a, 2 - i);
 }
 print_line(`${quotient(10, 0)}`);

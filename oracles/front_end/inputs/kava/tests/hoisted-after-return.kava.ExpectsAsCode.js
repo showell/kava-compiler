@@ -3,20 +3,20 @@
 // statement that runs and the function can't reach its end. The near miss,
 // refused/type-reaches-end-hoisted.kava, declares one after an `if` that
 // can fall through.
-function measured(xs       )      {
+function measured(xs: i64[]): i64 {
   return xs.length + peek();
-  function peek()      {
+  function peek(): i64 {
     return xs[0];
   }
 }
 
-function chosen(x     )      {
+function chosen(x: i32): i32 {
   if (x > 0) return x;
   return twice(x);
-  function twice(y     )      {
+  function twice(y: i32): i32 {
     return y * 2;
   }
-  function unused()      {
+  function unused(): i32 {
     return 0;
   }
 }

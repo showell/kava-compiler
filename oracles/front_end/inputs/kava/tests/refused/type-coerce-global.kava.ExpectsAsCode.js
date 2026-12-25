@@ -1,4 +1,4 @@
-function f(xs          )          {
+function f(xs: number[]): boolean {
   const z = is_nan(xs);
   return true;
 }

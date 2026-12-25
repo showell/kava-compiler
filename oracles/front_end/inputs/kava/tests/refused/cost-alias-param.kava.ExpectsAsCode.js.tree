@@ -6,6 +6,9 @@ a	3	name	work
 a	3	parameters	xs
 a	3	parameters	ys
 n	3	binding	Plain
+a	3	parameter_type	0	i64[]
+a	3	parameter_type	1	i64[]
+a	3	result	i64
 a	3	names	xs
 a	3	names	ys
 a	3	names	zs
@@ -32,6 +35,7 @@ n	13	1	ToName
 a	14	1	count
 a	14	2	Local	0	3
 a	14	3	3	7
+a	12	written	i64
 n	12	init	Initialized
 n	15	1	Member
 n	16	1	Name

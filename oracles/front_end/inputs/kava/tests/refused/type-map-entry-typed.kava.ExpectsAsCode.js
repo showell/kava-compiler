@@ -1,5 +1,5 @@
-    const m                        = new Map();
+    const m: Map<string, number[]> = new Map();
 for (const [key, row] of m) {
-  const n      = key;
+  const n: i64 = key;
 }
 print_line(`${m.size}`);

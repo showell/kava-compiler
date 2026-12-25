@@ -12,10 +12,10 @@
 //
 //@ n 4
 //@ bound 2.15
-function blend(scale        , limit        , weight        )         {
-  let total         = 0;
+function blend(scale: number, limit: number, weight: number): number {
+  let total: number = 0;
 //@ repeat
-  const step_K         = weight * scale + total;
+  const step_K: number = weight * scale + total;
   total = total + step_K * 0.5;
   if (total > limit) {
     total = total - limit;

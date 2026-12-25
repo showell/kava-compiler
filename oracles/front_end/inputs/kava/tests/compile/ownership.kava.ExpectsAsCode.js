@@ -13,12 +13,12 @@
 //
 //@ n 2
 //@ bound 2.15
-function written(    text        )      {
+function written(    text: string): i64 {
   return text.length;
 }
 
-function report(flag         )      {
-  let total      = 0;
+function report(flag: boolean): i64 {
+  let total: i64 = 0;
 //@ repeat
       let part_K = "";
   part_K = part_K + "ab";

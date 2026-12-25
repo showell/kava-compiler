@@ -6,6 +6,9 @@ a	3	name	quartered
 a	3	parameters	places
 a	3	parameters	program
 n	3	binding	Plain
+a	3	parameter_type	0	i64[]
+a	3	parameter_type	1	i64
+a	3	result	i64
 a	3	names	places
 a	3	names	program
 a	3	names	total
@@ -17,6 +20,7 @@ n	7	1	ToName
 a	8	1	total
 a	8	2	Local	0	2
 a	8	3	5	7
+a	6	written	i64
 n	6	init	Initialized
 n	9	1	Number
 a	10	1	0000000000000000

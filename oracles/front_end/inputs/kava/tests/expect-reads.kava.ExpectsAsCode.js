@@ -8,9 +8,9 @@ function measured(xs) {
   return xs.length;
 }
 
-let x      = 1;
-let total      = 0;
-let n      = 1;
+let x: i32 = 1;
+let total: i32 = 0;
+let n: i32 = 1;
     let s = "a";
 let xs = [1, 2];
 const m = new Map();

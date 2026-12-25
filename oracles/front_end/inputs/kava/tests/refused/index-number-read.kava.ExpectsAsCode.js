@@ -1,3 +1,3 @@
-const t         = "abc";
-const c         = 1;
+const t: string = "abc";
+const c: number = 1;
 print_line(`${t[c]}`);

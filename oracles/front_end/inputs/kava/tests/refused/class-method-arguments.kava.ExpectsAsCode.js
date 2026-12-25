@@ -1,8 +1,8 @@
 class C {
                 
-  add(k        )       {
+  add(k: number): void {
     this.n += k;
   }
 }
-const c    = new C();
+const c: C = new C();
 c.add("x");

@@ -4,46 +4,46 @@
 // beside one or three, a typed parameter before it, i64 and number
 // items, an override whose rest keeps its parent's type, and an untyped
 // caller, whose checked build guards the arguments from the rest's place on.
-function doubled(...xs       )      {
+function doubled(...xs: i32[]): i32 {
   return xs[0] * 2 + to_i32(xs.length);
 }
 print_line(`${doubled(3)} ${doubled(3, 4, 5)}`);
 
-function counted(...xs       )      {
+function counted(...xs: i32[]): i32 {
   return to_i32(xs.length);
 }
 print_line(`${counted()} ${counted(7)}`);
 
-function after(n     , ...xs       )      {
+function after(n: i32, ...xs: i32[]): i32 {
   return n + to_i32(xs.length);
 }
 print_line(`${after(2)} ${after(2, 3, 4)}`);
 
-function total(...xs       )      {
-  let s      = 0;
+function total(...xs: i64[]): i64 {
+  let s: i64 = 0;
   for (const x of xs) s += x;
   return s;
 }
 print_line(`${total(1, 2, 3)} ${total()} ${total(9007199254740991, -9007199254740991)}`);
 
-function sum(...xs          )         {
-  let s         = 0;
+function sum(...xs: number[]): number {
+  let s: number = 0;
   for (const x of xs) s += x;
   return s;
 }
 print_line(`${sum(1.5, 2)} ${sum()}`);
 
 class A {
-  f(...xs       )      {
+  f(...xs: i32[]): i32 {
     return xs[0] * 2;
   }
 }
 class B extends A {
-  f(...ys       )      {
+  f(...ys: i32[]): i32 {
     return ys[0] * 3;
   }
 }
-function k(a   )      {
+function k(a: A): i32 {
   return a.f(3, 4);
 }
 print_line(`${k(new A())} ${k(new B())}`);

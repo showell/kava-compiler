@@ -1,4 +1,4 @@
-function q(x     )                      {
+function q(x: i64): i64                 {
   return x % 4;
 }
 let a = 0;

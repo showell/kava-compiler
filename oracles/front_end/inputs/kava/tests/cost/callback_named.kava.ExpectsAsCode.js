@@ -6,11 +6,11 @@ function bump(x) {
   return x + 1;
 }
 
-function main(xs       )                             {
+function main(xs: i64[]): i64                        {
   const joined = xs.join(",");
   const ws = [1, 2];
   ws.map(bump);
-  let s      = 0;
+  let s: i64 = 0;
   for (const x of xs) {
     s += x;
   }

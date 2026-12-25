@@ -1,11 +1,11 @@
 // The near misses of refused/holes-*.kava's flows: each place a value
 // reaches a name, written so a typed array, record or Map never reaches an
 // untyped one (LANGUAGE.md 2.6).
-const XS        = [1, 2, 3];
+const XS: i64[] = [1, 2, 3];
 
 // F6: a parameter takes no default value (refused/holes-b07_*.kava and
 // the others are refused so now): each call passes it.
-function first(xs       )      {
+function first(xs: i64[]): i64 {
   return xs[0];
 }
 function scaled(k) {
@@ -51,15 +51,15 @@ function thrown() {
 
 // F25: an optional chain is its plain form: a typed array's method and
 // its length.
-function chained(xs       )      {
+function chained(xs: i64[]): i64 {
   xs?.push(4);
   return xs?.length;
 }
 
 // P2-N1: the logical assignments into an untyped local keep its type, so
 // the local is typed and its stores are seen.
-const YS        = [7];
-function joined()      {
+const YS: i64[] = [7];
+function joined(): i64 {
   let a = XS;
   a ||= YS;
   a &&= XS;

@@ -10,6 +10,8 @@ let or_fault = function Ok value -> value | Error fault -> raise (Fault fault)
 
 let refuse_here parser why = raise (Fault (fault_here parser why))
 
+let written_fault parser (fault : Written_type.fault) = raise (Fault (fault_at (Written_type.position_at parser.tokens fault.at) fault.why))
+
 let nested parser step =
   if parser.depth >= nesting_limit then
     refuse_here parser ("unsupported: nesting deeper than " ^ string_of_int nesting_limit ^ " levels (each statement or expression inside another is a level; `function () { return x; }` is two)");
@@ -185,6 +187,7 @@ let rec statement parser : Ast.js_statement * state = nested parser statement_fo
 
 and statement_form parser : Ast.js_statement * state =
   if is_word parser "class" then class_declaration parser
+  else if is_alias_start parser then refuse_here parser (Shared_refusal.refusal_text (Alias_in_block (alias_name parser)))
   else begin
     or_fault (refuse_unsupported_word parser);
     let current = current_token parser in
@@ -301,9 +304,10 @@ and class_body parser parent : Class_desugaring.class_body * state =
       let code : Class_desugaring.class_code = { parent; this_used = false; super_called = false; supers = [] } in
       let receiver = if is_static then In_static else if key = "constructor" then Constructing code else In_method code in
       let after_key = next_state key_at in
-      let parameters, after_parameters = parameter_list { after_key with receiver } in
+      let parameters, after_list = parameter_list { after_key with receiver } in
+      let result, after_parameters = result_after after_list in
       let written, after_member =
-        function_body after_parameters ~name:(Some key) ~parameters ~position:(current_position key_at) ~functions_before:after_key.functions
+        function_body after_parameters ~name:(Some key) ~parameters ~result ~position:(current_position key_at) ~functions_before:after_key.functions
       in
       let state = { after_member with receiver = parser.receiver } in
       match after_member.receiver with
@@ -321,22 +325,41 @@ and class_body parser parent : Class_desugaring.class_body * state =
   in
   more parser ~constructor:Class_desugaring.Default ~methods:[] ~statics:[] ~supers:[]
 
-and function_body parser ~name ~parameters ~position ~functions_before : Ast.js_function_definition * state =
+and function_body parser ~name ~parameters ~result ~position ~functions_before : Ast.js_function_definition * state =
   let body, after = block { parser with enclosing = [] } in
   let locals = or_fault (Scope_layout.scope_names (Ast.parameter_names parameters) body.statements) in
   let definition : Ast.js_function_definition =
-    { name = name; parameters = parameters; locals; base = Binding.unminted;
+    { name = name; parameters = parameters; result; locals; base = Binding.unminted;
       statements = body.statements; captures = capture_since after functions_before; form = Ordinary;
       position = position; number = after.next_number }
   in
   (definition, { after with functions = after.functions + 1; next_number = after.next_number + 1; enclosing = parser.enclosing })
+
+and written_type parser : Written_type.t * state =
+  match Written_type.read parser.tokens parser.token_index with
+  | Ok reading -> (reading.read, { parser with token_index = reading.next })
+  | Error fault -> written_fault parser fault
+
+and written_after parser : Written_type.t option * state =
+  if is_punct parser ":" then
+    let written, after = written_type (next_state parser) in
+    (Some written, after)
+  else (None, parser)
+
+and result_after parser : Ast.result_type * state =
+  if is_punct parser ":" && (next_token parser).kind = Name "void" then (Ast.Void_said, next_state (next_state parser))
+  else
+    match written_after parser with
+    | Some written, after -> (Ast.Typed_said written, after)
+    | None, after -> (Ast.Unsaid, after)
 
 and parameter_list parser : Ast.js_parameters * state =
   let rec more state ~seen ~each ~rest =
     if is_punct state ")" then (({ each = List.rev each; rest } : Ast.js_parameters), next_state state)
     else begin
       let rests = is_punct state "..." in
-      let bound, after_pattern = pattern (if rests then next_state state else state) Declaring in
+      let bound, after_bound = pattern (if rests then next_state state else state) Declaring in
+      let written, after_pattern = written_after after_bound in
       let add seen (bound : Ast.parameter_name) =
         if Name_set.mem bound.name seen then refuse_here state ("unsupported: two parameters named `" ^ bound.name ^ "`")
         else Name_set.add bound.name seen
@@ -345,7 +368,7 @@ and parameter_list parser : Ast.js_parameters * state =
       if rests then begin
         if not (is_punct after_pattern ")") then refuse_here after_pattern "SyntaxError: Rest parameter must be last formal parameter";
         let rest : Ast.js_rest =
-          match bound with Leaf (To_name (name, slot, position)) -> Named_rest { name; slot; position } | _ -> Destructured_rest bound
+          match bound with Leaf (To_name (name, slot, position)) -> Named_rest { name; slot; position; written } | _ -> Destructured_rest { pattern = bound; written }
         in
         more after_pattern ~seen ~each ~rest:(Some rest)
       end
@@ -353,8 +376,8 @@ and parameter_list parser : Ast.js_parameters * state =
         let default, after_default = default_after after_pattern bound in
         let parameter : Ast.js_parameter =
           match bound with
-          | Leaf (To_name (name, slot, position)) -> Named_parameter { name; slot; position; default }
-          | _ -> Destructured_parameter { pattern = bound; default }
+          | Leaf (To_name (name, slot, position)) -> Named_parameter { name; slot; position; written; default }
+          | _ -> Destructured_parameter { pattern = bound; written; default }
         in
         more (or_fault (after_part after_default ")" "the parameters")) ~seen ~each:(parameter :: each) ~rest
     end
@@ -397,17 +420,18 @@ and arrow parser : Ast.js_expression * state =
     match (current_token parser).kind with
     | Name _ ->
       let name, after = or_fault (name_here parser "a parameter's name") in
-      (({ each = [ Named_parameter { name; slot = Unresolved; position = site; default = None } ]; rest = None } : Ast.js_parameters), after)
+      (({ each = [ Named_parameter { name; slot = Unresolved; position = site; written = None; default = None } ]; rest = None } : Ast.js_parameters), after)
     | _ -> parameter_list parser
   in
-  let onward = or_fault (expect_punct after_parameters "=>") in
+  let result, after_result = result_after after_parameters in
+  let onward = or_fault (expect_punct after_result "=>") in
   if is_punct onward "{" then
-    let definition, after = function_body onward ~name:None ~parameters ~position:site ~functions_before in
+    let definition, after = function_body onward ~name:None ~parameters ~result ~position:site ~functions_before in
     (Ast.Function definition, after)
   else
     let value, after = assignment onward in
     let definition : Ast.js_function_definition =
-      { name = None; parameters = parameters; locals = Ast.parameter_names parameters; base = Binding.unminted;
+      { name = None; parameters = parameters; result; locals = Ast.parameter_names parameters; base = Binding.unminted;
         statements = [ Ast.Return value ]; captures = capture_since after functions_before; form = Ordinary;
         position = site; number = after.next_number }
     in
@@ -594,12 +618,20 @@ and primary parser : Ast.js_expression * state =
   | Name "undefined" -> (Ast.Undefined, after)
   | Name "new" -> (
     if is_punct after "." then refuse_here after "unsupported: `new.target`";
-    let callee, after_callee = nested after new_callee in
-    (match callee with Ast.Name _ when is_punct after_callee "<" -> refuse_here after_callee (Shared_refusal.refusal_text New_type_arguments) | _ -> ());
+    let callee, after_name = nested after new_callee in
+    let made, after_callee =
+      match callee with
+      | Ast.Name (("Map" | "Set"), _, _) when is_punct after_name "<" && (is_word after "Map" || is_word after "Set") -> (
+        match Written_type.read_made after.tokens after.token_index with
+        | Ok reading -> (Some reading.read, { after_name with token_index = reading.next })
+        | Error fault -> written_fault after fault)
+      | Ast.Name _ when is_punct after_name "<" -> refuse_here after_name (Shared_refusal.refusal_text New_type_arguments)
+      | _ -> (None, after_name)
+    in
     let given, after_given = if is_punct after_callee "(" then arguments after_callee else ([], after_callee) in
     match callee with
     | Ast.Name (name, _, _) when is_class_name after_callee name -> (Ast.Call { callee; arguments = given; position = site; span = node_span parser after_given }, after_given)
-    | _ -> (Ast.New (callee, given, site), after_given))
+    | _ -> (Ast.New (callee, given, made, site), after_given))
   | Name "function" -> function_expression after site
   | Name text -> if is_reserved text then refuse_here parser ("`" ^ text ^ "` can't start an expression") else (Ast.Name (text, Unresolved, site), after)
   | Punct "(" ->
@@ -633,10 +665,10 @@ and function_expression parser site : Ast.js_expression * state =
   | Some name ->
     let desugared_site = { site with origin = Desugared } in
     let self : Ast.js_declarator =
-      { pattern = Leaf (To_name (name, Unresolved, desugared_site)); init = Some (Function definition); position = site }
+      { pattern = Leaf (To_name (name, Unresolved, desugared_site)); written = None; init = Some (Function definition); position = site }
     in
     let wrapper : Ast.js_function_definition =
-      { name = None; parameters = { each = []; rest = None }; locals = [ name ]; base = Binding.unminted;
+      { name = None; parameters = { each = []; rest = None }; result = Ast.Unsaid; locals = [ name ]; base = Binding.unminted;
         statements = [ Ast.Declare (Self_name, [ self ]); Ast.Return (Ast.Name (name, Unresolved, desugared_site)) ];
         captures = true; form = Ordinary; position = desugared_site; number = after.next_number }
     in
@@ -652,8 +684,9 @@ and function_name parser : string option * state =
     | _ -> (None, parser)
 
 and function_rest parser ~receiver ~name ~position : Ast.js_function_definition * state =
-  let parameters, after_parameters = parameter_list { parser with receiver = Outside_class_members } in
-  let definition, after = function_body after_parameters ~name ~parameters ~position ~functions_before:parser.functions in
+  let parameters, after_list = parameter_list { parser with receiver = Outside_class_members } in
+  let result, after_parameters = result_after after_list in
+  let definition, after = function_body after_parameters ~name ~parameters ~result ~position ~functions_before:parser.functions in
   (definition, { after with receiver })
 
 and new_callee parser : Ast.js_expression * state =
@@ -709,8 +742,9 @@ and property parser : Ast.js_property * state =
     let value, after = assignment (next_state after_key) in
     ({ key = key; value = with_name_given value key }, after)
   else if is_punct after_key "(" then
-    let parameters, after_parameters = parameter_list { after_key with receiver = Outside_class_members } in
-    let definition, after = function_body after_parameters ~name:(Some key) ~parameters ~position:site ~functions_before:after_key.functions in
+    let parameters, after_list = parameter_list { after_key with receiver = Outside_class_members } in
+    let result, after_parameters = result_after after_list in
+    let definition, after = function_body after_parameters ~name:(Some key) ~parameters ~result ~position:site ~functions_before:after_key.functions in
     ({ key = key; value = Ast.Function definition }, { after with receiver = parser.receiver })
   else
     match current.kind with
@@ -830,14 +864,15 @@ and declaration parser binding : Ast.js_statement * state =
 and declarators parser binding : Ast.js_declarator list * state =
   let rec more parser declared =
     let site = current_position parser in
-    let bound, after_pattern = pattern parser Declaring in
+    let bound, after_bound = pattern parser Declaring in
+    let written, after_pattern = written_after after_bound in
     let declarator, after =
       if is_punct after_pattern "=" then
         let value, after = assignment (next_state after_pattern) in
-        ({ Ast.pattern = bound; init = Some (with_pattern_name value bound); position = site }, after)
+        ({ Ast.pattern = bound; written; init = Some (with_pattern_name value bound); position = site }, after)
       else if not (is_leaf bound) then refuse_here after_pattern "SyntaxError: Missing initializer in destructuring declaration"
       else if binding = Ast.Const then refuse_here after_pattern "a `const` without a value"
-      else ({ Ast.pattern = bound; init = None; position = site }, after_pattern)
+      else ({ Ast.pattern = bound; written; init = None; position = site }, after_pattern)
     in
     let declared = declarator :: declared in
     if is_punct after "," then more (next_state after) declared else (List.rev declared, after)
@@ -913,7 +948,8 @@ and loop_statement parser : Ast.js_statement * state =
 
 and iteration_rest parser binding : Ast.js_statement * state =
   let site = current_position parser in
-  let bound, after_pattern = pattern parser Declaring in
+  let bound, after_bound = pattern parser Declaring in
+  let written, after_pattern = written_after after_bound in
   let names = Ast.pattern_names bound in
   Option.iter (fun name -> raise (Fault (Scope_layout.redeclaration site name))) (Scope_layout.repeated_name names);
   let iterable, after_iterable = assignment (next_state after_pattern) in
@@ -923,7 +959,7 @@ and iteration_rest parser binding : Ast.js_statement * state =
   let after = state_outside ~inner:after_body ~outer:closed in
   let capture = after_pattern.functions > parser.functions || capture_since after functions_before in
   let loop : Ast.js_for_of_loop =
-    { labels = []; binding = binding; pattern = bound; names = names; base = Binding.unminted; iterable = iterable;
+    { labels = []; binding = binding; pattern = bound; written; names = names; base = Binding.unminted; iterable = iterable;
       body = body; captures = capture; position = site }
   in
   (Ast.For_of loop, after)
@@ -1009,7 +1045,7 @@ let is_expect_start parser : bool =
   is_word parser "expect"
   &&
   match (next_token parser).kind with
-  | Name ("in" | "of" | "instanceof") -> false
+  | Name word when is_infix_word word -> false
   | Name _ | Number _ | Text _ | Template_whole _ | Template_head _ | Punct ("!" | "~" | "(" | "[" | "-") -> true
   | _ -> false
 
@@ -1020,11 +1056,24 @@ let expect_item parser : Ast.js_item * state =
   let span : Ast.span = { start_offset = keyword.position.offset; end_offset = (current_token after).end_offset } in
   (Ast.Expect { condition; position = keyword.position; span }, next_state after)
 
+let alias_item parser : Ast.js_item * state =
+  let keyword = current_token parser in
+  let name = alias_name parser in
+  match Written_type.read_alias parser.tokens (parser.token_index + 3) ~name with
+  | Error fault -> written_fault parser fault
+  | Ok reading ->
+    let after = { parser with token_index = reading.next } in
+    if not (is_punct after ";") then refuse_here after (Shared_refusal.refusal_text (Alias_unended name));
+    (Ast.Type_alias { name; body = reading.read; position = keyword.position }, next_state after)
+
 let program parser : parsed_program =
   let rec more parser items =
     if is_end parser then (List.rev items, parser)
     else if is_expect_start parser then
       let each, after = expect_item parser in
+      more after (each :: items)
+    else if is_alias_start parser then
+      let each, after = alias_item parser in
       more after (each :: items)
     else
       let each, after = statement parser in

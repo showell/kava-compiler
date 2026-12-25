@@ -6,6 +6,9 @@ a	3	name	withdraw
 a	3	parameters	account
 a	3	parameters	amount
 n	3	binding	Plain
+a	3	parameter_type	0	{ owner: string, balance: i64 }
+a	3	parameter_type	1	i64
+a	3	result	{ owner: string, balance: i64 }
 a	3	names	account
 a	3	names	amount
 n	3	statements	Return
@@ -46,6 +49,8 @@ n	17	1	FunctionDefinition
 a	18	name	sumTo
 a	18	parameters	n
 n	18	binding	Plain
+a	18	parameter_type	0	i32
+a	18	result	i32
 a	18	names	n
 a	18	names	total
 a	18	names	i
@@ -140,6 +145,7 @@ n	57	1	FunctionDefinition
 a	58	name	up
 a	58	parameters	this
 n	58	binding	Plain
+a	58	result	number
 a	58	names	this
 n	58	statements	Expression
 n	60	1	Assign
@@ -204,6 +210,7 @@ a	83	name
 a	83	parameters	this
 a	83	parameters	start
 n	83	binding	Plain
+a	83	parameter_type	1	number
 a	83	names	this
 a	83	names	start
 n	83	statements	Expression
@@ -236,6 +243,7 @@ n	94	1	FunctionDefinition
 a	95	name	Counter
 a	95	parameters	start
 n	95	binding	Plain
+a	95	parameter_type	0	number
 a	95	names	start
 a	95	names	this
 n	95	statements	Declare
@@ -286,6 +294,9 @@ a	114	name	push
 a	114	parameters	xs
 a	114	parameters	x
 n	114	binding	Plain
+a	114	parameter_type	0	number[]
+a	114	parameter_type	1	number
+a	114	result	own number[]
 a	114	names	xs
 a	114	names	x
 n	114	statements	Expression
@@ -317,6 +328,8 @@ n	124	1	FunctionDefinition
 a	125	name	total
 a	125	parameters	xs
 n	125	binding	Plain
+a	125	parameter_type	0	number[]
+a	125	result	number
 a	125	names	xs
 a	125	names	s
 n	125	statements	Declare
@@ -373,6 +386,8 @@ n	144	1	FunctionDefinition
 a	145	name	countEvens
 a	145	parameters	xs
 n	145	binding	Plain
+a	145	parameter_type	0	number[]
+a	145	result	number
 a	145	names	xs
 a	145	names	evens
 n	145	statements	Declare
@@ -742,6 +757,8 @@ n	299	1	FunctionDefinition
 a	300	name	half
 a	300	parameters	x
 n	300	binding	Plain
+a	300	parameter_type	0	number
+a	300	result	number
 a	300	names	x
 n	300	statements	Return
 n	302	1	Binary
@@ -788,6 +805,7 @@ n	317	1	ToName
 a	318	1	limit
 a	318	2	Local	0	13
 a	318	3	75	5
+a	316	written	i32
 n	316	init	Initialized
 n	319	1	Number
 a	320	1	41dfffffffc00000
@@ -801,6 +819,7 @@ n	323	1	ToName
 a	324	1	name
 a	324	2	Local	0	14
 a	324	3	76	7
+a	322	written	string
 n	322	init	Initialized
 n	325	1	Text
 a	326	1	kava
@@ -811,6 +830,7 @@ n	328	1	ToName
 a	329	1	flags
 a	329	2	Local	0	15
 a	329	3	76	30
+a	327	written	boolean[]
 n	327	init	Initialized
 n	330	1	ArrayLit
 n	331	1	Single

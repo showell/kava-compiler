@@ -1,4 +1,4 @@
-function f(xs          , ys          )      {
+function f(xs: number[], ys: number[]): i64 {
   const z = ys[xs];
   return 1;
 }

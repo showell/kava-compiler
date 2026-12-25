@@ -6,7 +6,7 @@ let is_clause_word (kind : Lexer.token_kind) : bool = match kind with Name ("req
 
 let is_clause_start (kind : Lexer.token_kind) : bool =
   match kind with
-  | Name word -> not (Reader_words.is_infix_word word)
+  | Name word -> not (Parser_basics.is_infix_word word)
   | Number _ | Text _ | Template_whole _ | Template_head _ | Punct ("!" | "~") -> true
   | _ -> false
 
@@ -27,7 +27,7 @@ let is_continued (previous : Lexer.token_kind) (next : Lexer.token_kind) : bool 
     | _ -> false)
 
 let is_ghost_start (kind : Lexer.token_kind) : bool =
-  match kind with Name word -> not (Reader_words.is_infix_word word) | Punct "{" -> true | _ -> false
+  match kind with Name word -> not (Parser_basics.is_infix_word word) | Punct "{" -> true | _ -> false
 
 let is_callee_end (before : Lexer.token_kind) : bool =
   match before with

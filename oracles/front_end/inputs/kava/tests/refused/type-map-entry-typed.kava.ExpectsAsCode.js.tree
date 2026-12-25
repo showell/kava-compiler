@@ -8,6 +8,7 @@ n	4	1	ToName
 a	5	1	m
 a	5	2	Local	0	0
 a	5	3	1	11
+a	3	written	Map<string, number[]>
 n	3	init	Initialized
 n	6	1	New
 n	7	1	Name
@@ -51,6 +52,7 @@ n	26	1	ToName
 a	27	1	n
 a	27	2	Local	0	0
 a	27	3	3	9
+a	25	written	i64
 n	25	init	Initialized
 n	28	1	Name
 a	29	1	key

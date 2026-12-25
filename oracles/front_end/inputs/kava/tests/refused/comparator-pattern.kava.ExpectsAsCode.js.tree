@@ -1,121 +1,126 @@
 kava-tree 1
 n	0	program	Block
+n	1	statements	TypeAlias
+a	2	name	Person
+a	2	body	{ id: i64, age: i32 }
+a	2	at	4	1
 n	1	statements	Declare
-a	2	1	Const
-n	2	2	Declarator
-n	3	pattern	Leaf
-n	4	1	ToName
-a	5	1	people
-a	5	2	Local	0	0
-a	5	3	6	7
-n	3	init	Initialized
-n	6	1	ArrayLit
-n	7	1	Single
-n	8	1	ObjectLit
-n	9	1	Field
-n	10	1	Property
-a	11	key	id
-n	11	value	Number
-a	12	1	4000000000000000
-a	12	2	Integer
-n	9	1	Field
-n	13	1	Property
-a	14	key	age
-n	14	value	Number
-a	15	1	403e000000000000
-a	15	2	Integer
-n	7	1	Single
-n	16	1	ObjectLit
-n	17	1	Field
-n	18	1	Property
-a	19	key	id
-n	19	value	Number
-a	20	1	3ff0000000000000
-a	20	2	Integer
-n	17	1	Field
-n	21	1	Property
-a	22	key	age
-n	22	value	Number
-a	23	1	4044000000000000
-a	23	2	Integer
-a	7	2	6	26
-a	3	at	6	7
+a	3	1	Const
+n	3	2	Declarator
+n	4	pattern	Leaf
+n	5	1	ToName
+a	6	1	people
+a	6	2	Local	0	0
+a	6	3	6	7
+a	4	written	Person[]
+n	4	init	Initialized
+n	7	1	ArrayLit
+n	8	1	Single
+n	9	1	ObjectLit
+n	10	1	Field
+n	11	1	Property
+a	12	key	id
+n	12	value	Number
+a	13	1	4000000000000000
+a	13	2	Integer
+n	10	1	Field
+n	14	1	Property
+a	15	key	age
+n	15	value	Number
+a	16	1	403e000000000000
+a	16	2	Integer
+n	8	1	Single
+n	17	1	ObjectLit
+n	18	1	Field
+n	19	1	Property
+a	20	key	id
+n	20	value	Number
+a	21	1	3ff0000000000000
+a	21	2	Integer
+n	18	1	Field
+n	22	1	Property
+a	23	key	age
+n	23	value	Number
+a	24	1	4044000000000000
+a	24	2	Integer
+a	8	2	6	26
+a	4	at	6	7
 n	1	statements	Expression
-n	24	1	Call
-n	25	1	Member
-n	26	1	Name
-a	27	1	people
-a	27	2	Local	0	0
-a	27	3	7	1
-a	26	2	sort
-a	26	3	7	7
-n	25	2	Single
-n	28	1	Function
-n	29	1	FunctionDefinition
-a	30	name	
-a	30	parameters	age
-a	30	parameters	b
-n	30	binding	Patterned
-n	31	items	Parameter
-n	32	pattern	ObjectPattern
-n	33	1	PropertyPattern
-a	34	key	age
-n	34	pattern	Leaf
-n	35	1	ToName
-a	36	1	age
-a	36	2	Local	0	0
-a	36	3	7	16
-n	34	default	NoDefault
-n	33	2	NoRest
-n	32	default	NoDefault
-n	31	items	Parameter
-n	40	pattern	Leaf
-n	41	1	ToName
-a	42	1	b
-a	42	2	Local	0	1
-a	42	3	7	23
-n	40	default	NoDefault
-n	31	rest	NoRest
-a	30	names	age
-a	30	names	b
-n	30	statements	Return
-n	45	1	Binary
-a	46	1	Subtract
-n	46	2	Name
-a	47	1	age
-a	47	2	Local	0	0
-a	47	3	7	29
-n	46	3	Member
-n	48	1	Name
-a	49	1	b
-a	49	2	Local	0	1
-a	49	3	7	35
-a	48	2	age
-a	48	3	7	36
-a	46	4	7	33
-a	30	capture	CapturesNothing
-a	30	form	Ordinary
-a	30	at	7	13
-a	25	3	7	12
+n	25	1	Call
+n	26	1	Member
+n	27	1	Name
+a	28	1	people
+a	28	2	Local	0	0
+a	28	3	7	1
+a	27	2	sort
+a	27	3	7	7
+n	26	2	Single
+n	29	1	Function
+n	30	1	FunctionDefinition
+a	31	name	
+a	31	parameters	age
+a	31	parameters	b
+n	31	binding	Patterned
+n	32	items	Parameter
+n	33	pattern	ObjectPattern
+n	34	1	PropertyPattern
+a	35	key	age
+n	35	pattern	Leaf
+n	36	1	ToName
+a	37	1	age
+a	37	2	Local	0	0
+a	37	3	7	16
+n	35	default	NoDefault
+n	34	2	NoRest
+n	33	default	NoDefault
+n	32	items	Parameter
+n	41	pattern	Leaf
+n	42	1	ToName
+a	43	1	b
+a	43	2	Local	0	1
+a	43	3	7	23
+n	41	default	NoDefault
+n	32	rest	NoRest
+a	31	names	age
+a	31	names	b
+n	31	statements	Return
+n	46	1	Binary
+a	47	1	Subtract
+n	47	2	Name
+a	48	1	age
+a	48	2	Local	0	0
+a	48	3	7	29
+n	47	3	Member
+n	49	1	Name
+a	50	1	b
+a	50	2	Local	0	1
+a	50	3	7	35
+a	49	2	age
+a	49	3	7	36
+a	47	4	7	33
+a	31	capture	CapturesNothing
+a	31	form	Ordinary
+a	31	at	7	13
+a	26	3	7	12
 n	1	statements	Expression
-n	50	1	Call
-n	51	1	Name
-a	52	1	print_line
-a	52	2	Global	19
-a	52	3	8	1
-n	51	2	Single
-n	53	1	Template
-a	54	1	
-a	54	1	
-n	54	2	Member
-n	55	1	Name
-a	56	1	people
-a	56	2	Local	0	0
-a	56	3	8	15
-a	55	2	length
-a	55	3	8	21
-a	54	3	8	13
-a	51	3	8	11
-n	1	scoping	Scoped
+n	51	1	Call
+n	52	1	Name
+a	53	1	print_line
+a	53	2	Global	19
+a	53	3	8	1
+n	52	2	Single
+n	54	1	Template
+a	55	1	
+a	55	1	
+n	55	2	Member
+n	56	1	Name
 a	57	1	people
+a	57	2	Local	0	0
+a	57	3	8	15
+a	56	2	length
+a	56	3	8	21
+a	55	3	8	13
+a	52	3	8	11
+n	1	scoping	Scoped
+a	58	1	people
 a	1	capture	Captures

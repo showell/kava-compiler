@@ -8,6 +8,7 @@ n	4	1	ToName
 a	5	1	xs
 a	5	2	Local	0	0
 a	5	3	7	7
+a	3	written	i64[]
 n	3	init	Initialized
 n	6	1	ArrayLit
 n	7	1	Single
@@ -32,6 +33,7 @@ n	16	1	ToName
 a	17	1	copy
 a	17	2	Local	0	1
 a	17	3	8	7
+a	15	written	i64[]
 n	15	init	Initialized
 n	18	1	ArrayLit
 n	19	1	Spread
@@ -117,6 +119,7 @@ n	51	1	ToName
 a	52	1	a
 a	52	2	Local	0	2
 a	52	3	12	7
+a	50	written	i64[]
 n	50	init	Initialized
 n	53	1	ArrayLit
 n	54	1	Single
@@ -137,6 +140,7 @@ n	61	1	ToName
 a	62	1	b
 a	62	2	Local	0	3
 a	62	3	13	7
+a	60	written	i64[]
 n	60	init	Initialized
 n	63	1	ArrayLit
 n	64	1	Single
@@ -153,6 +157,7 @@ n	69	1	ToName
 a	70	1	none
 a	70	2	Local	0	4
 a	70	3	14	7
+a	68	written	i64[]
 n	68	init	Initialized
 n	71	1	ArrayLit
 a	72	2	14	21
@@ -165,6 +170,7 @@ n	75	1	ToName
 a	76	1	both
 a	76	2	Local	0	5
 a	76	3	15	7
+a	74	written	i64[]
 n	74	init	Initialized
 n	77	1	ArrayLit
 n	78	1	Spread
@@ -189,6 +195,7 @@ n	85	1	ToName
 a	86	1	after
 a	86	2	Local	0	6
 a	86	3	16	7
+a	84	written	i64[]
 n	84	init	Initialized
 n	87	1	ArrayLit
 n	88	1	Spread
@@ -211,6 +218,7 @@ n	95	1	ToName
 a	96	1	before
 a	96	2	Local	0	7
 a	96	3	17	7
+a	94	written	i64[]
 n	94	init	Initialized
 n	97	1	ArrayLit
 n	98	1	Single
@@ -285,6 +293,7 @@ n	125	1	ToName
 a	126	1	empty
 a	126	2	Local	0	8
 a	126	3	19	7
+a	124	written	i64[]
 n	124	init	Initialized
 n	127	1	ArrayLit
 n	128	1	Spread
@@ -303,6 +312,7 @@ n	133	1	ToName
 a	134	1	padded
 a	134	2	Local	0	9
 a	134	3	20	7
+a	132	written	i64[]
 n	132	init	Initialized
 n	135	1	ArrayLit
 n	136	1	Spread
@@ -333,6 +343,7 @@ n	145	1	ToName
 a	146	1	again
 a	146	2	Local	0	10
 a	146	3	21	7
+a	144	written	i64[]
 n	144	init	Initialized
 n	147	1	ArrayLit
 n	148	1	Spread
@@ -357,6 +368,7 @@ n	155	1	ToName
 a	156	1	twice
 a	156	2	Local	0	11
 a	156	3	22	7
+a	154	written	i64[]
 n	154	init	Initialized
 n	157	1	ArrayLit
 n	158	1	Spread
@@ -459,6 +471,7 @@ n	193	1	ToName
 a	194	1	rows
 a	194	2	Local	0	12
 a	194	3	24	7
+a	192	written	i64[][]
 n	192	init	Initialized
 n	195	1	ArrayLit
 n	196	1	Single
@@ -489,6 +502,7 @@ n	209	1	ToName
 a	210	1	shallow
 a	210	2	Local	0	13
 a	210	3	25	7
+a	208	written	i64[][]
 n	208	init	Initialized
 n	211	1	ArrayLit
 n	212	1	Spread
@@ -552,6 +566,7 @@ n	234	1	ToName
 a	235	1	words
 a	235	2	Local	0	14
 a	235	3	28	7
+a	233	written	string[]
 n	233	init	Initialized
 n	236	1	ArrayLit
 n	237	1	Single
@@ -570,6 +585,7 @@ n	244	1	ToName
 a	245	1	sorted
 a	245	2	Local	0	15
 a	245	3	29	7
+a	243	written	string[]
 n	243	init	Initialized
 n	246	1	ArrayLit
 n	247	1	Spread

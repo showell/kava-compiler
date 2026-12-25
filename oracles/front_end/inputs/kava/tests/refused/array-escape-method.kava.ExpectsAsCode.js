@@ -1,5 +1,5 @@
 function f(o) {
-  const xs           = [1];
+  const xs: number[] = [1];
   o.keep(xs);
 }
 f({ keep: (v) => v });

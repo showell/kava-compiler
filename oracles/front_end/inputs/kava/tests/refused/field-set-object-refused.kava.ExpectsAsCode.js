@@ -2,10 +2,10 @@
 // string where `at` takes an i32. kava once dropped the object's walk on a
 // plain `=` and accepted this. The near miss, `at(pair, 0).x = 9`, is
 // field-set-object.kava, accepted.
-const pair               = [{ x: 1 }];
-function at(xs              , k     )             {
+const pair: { x: i32 }[] = [{ x: 1 }];
+function at(xs: { x: i32 }[], k: i32): { x: i32 } {
   return xs[k];
 }
-const s         = "0";
+const s: string = "0";
 at(pair, s).x = 9;
 print_line(`${pair[0].x}`);

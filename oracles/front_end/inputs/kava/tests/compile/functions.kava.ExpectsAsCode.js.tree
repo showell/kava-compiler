@@ -5,6 +5,8 @@ n	2	1	FunctionDefinition
 a	3	name	rounded_0
 a	3	parameters	amount
 n	3	binding	Plain
+a	3	parameter_type	0	i64
+a	3	result	i64
 a	3	names	amount
 n	3	statements	Return
 n	5	1	Binary
@@ -44,6 +46,9 @@ a	17	name	fee_K
 a	17	parameters	amount
 a	17	parameters	rate
 n	17	binding	Plain
+a	17	parameter_type	0	i64
+a	17	parameter_type	1	i64
+a	17	result	i64
 a	17	names	amount
 a	17	names	rate
 a	17	names	scaled
@@ -56,6 +61,7 @@ n	21	1	ToName
 a	22	1	scaled
 a	22	2	Local	0	2
 a	22	3	22	9
+a	20	written	i64
 n	20	init	Initialized
 n	23	1	Binary
 a	24	1	Multiply
@@ -77,6 +83,7 @@ n	29	1	ToName
 a	30	1	kept
 a	30	2	Local	0	3
 a	30	3	23	9
+a	28	written	i64
 n	28	init	Initialized
 n	31	1	Call
 n	32	1	Name

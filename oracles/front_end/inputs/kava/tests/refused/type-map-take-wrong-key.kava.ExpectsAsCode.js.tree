@@ -8,6 +8,7 @@ n	4	1	ToName
 a	5	1	m
 a	5	2	Local	0	0
 a	5	3	1	11
+a	3	written	Map<string, number[]>
 n	3	init	Initialized
 n	6	1	New
 n	7	1	Name
@@ -24,6 +25,7 @@ n	11	1	ToName
 a	12	1	row
 a	12	2	Local	0	1
 a	12	3	2	7
+a	10	written	number[]
 n	10	init	Initialized
 n	13	1	Call
 n	14	1	Member

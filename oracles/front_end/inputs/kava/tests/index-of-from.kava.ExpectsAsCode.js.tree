@@ -8,6 +8,7 @@ n	4	1	ToName
 a	5	1	s
 a	5	2	Local	0	0
 a	5	3	6	7
+a	3	written	string
 n	3	init	Initialized
 n	6	1	Text
 a	7	1	abcabc
@@ -200,6 +201,7 @@ n	84	1	ToName
 a	85	1	line
 a	85	2	Local	0	1
 a	85	3	9	5
+a	83	written	string
 n	83	init	Initialized
 n	86	1	Text
 a	87	1	
@@ -215,6 +217,7 @@ n	92	1	ToName
 a	93	1	i
 a	93	2	Local	0	0
 a	93	3	10	10
+a	91	written	i64
 n	91	init	Initialized
 n	94	1	Unary
 a	95	1	Negate

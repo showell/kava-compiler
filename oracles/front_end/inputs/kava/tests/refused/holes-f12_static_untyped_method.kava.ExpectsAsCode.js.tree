@@ -115,6 +115,7 @@ n	50	1	ToName
 a	51	1	XS
 a	51	2	Local	0	4
 a	51	3	7	7
+a	49	written	i64[]
 n	49	init	Initialized
 n	52	1	ArrayLit
 a	53	2	7	19

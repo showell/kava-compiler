@@ -6,6 +6,9 @@ a	3	name	g
 a	3	parameters	a
 a	3	parameters	b
 n	3	binding	Plain
+a	3	parameter_type	0	i64[]
+a	3	parameter_type	1	{ length: i64 }
+a	3	result	i64
 a	3	names	a
 a	3	names	b
 a	3	names	n0
@@ -35,6 +38,7 @@ n	14	1	ToName
 a	15	1	s
 a	15	2	Local	0	3
 a	15	3	3	7
+a	13	written	i64
 n	13	init	Initialized
 n	16	1	Number
 a	17	1	0000000000000000
@@ -51,6 +55,7 @@ n	22	1	ToName
 a	23	1	i
 a	23	2	Local	0	0
 a	23	3	4	12
+a	21	written	i64
 n	21	init	Initialized
 n	24	1	Number
 a	25	1	0000000000000000
@@ -142,6 +147,8 @@ n	55	1	FunctionDefinition
 a	56	name	f
 a	56	parameters	xs
 n	56	binding	Plain
+a	56	parameter_type	0	i64[]
+a	56	result	i64
 a	56	names	xs
 n	56	statements	Return
 n	58	1	Call

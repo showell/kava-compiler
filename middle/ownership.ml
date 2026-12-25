@@ -1,8 +1,8 @@
 let subset_refusal = "the program without its additions is not in the JavaScript subset"
 
-let blanked_text (reader : Reader_facts.t) = Edits.blanked reader.text (Long_lists.append reader.strip_cuts (Reader_facts.tree_cut_spans reader))
+let blanked_text (reader : Reader_facts.t) = Edits.blanked reader.text (Long_lists.append (Reader_facts.parser_spans reader) (Reader_facts.tree_cut_spans reader))
 
-let vm_text (reader : Reader_facts.t) = Edits.blanked reader.text reader.strip_cuts
+let vm_text (reader : Reader_facts.t) = Edits.blanked reader.text (Reader_facts.vm_spans reader)
 
 let parsed_blanked reader =
   match Front_end.resolved_program (blanked_text reader) Ast.Core with
@@ -26,7 +26,7 @@ let declared_shapes_noted (resolved : Resolve.resolved_program) walk =
       match (Ownership_facts.declared_type_at facts at.offset, init) with
       | Some shape, _ -> Some shape
       | None, Some (Array_lit (items, _)) -> literal_items items
-      | None, Some (New (Name ("Map", Global _, _), [ Single (Array_lit (entries, _)) ], _)) -> (
+      | None, Some (New (Name ("Map", Global _, _), [ Single (Array_lit (entries, _)) ], _, _)) -> (
         let pair (entry : Ast.element) : (Kava_types.shape * Kava_types.shape) option =
           let scalar (code : Ast.expression) : Kava_types.shape option = match code with Number _ -> Some Number | Text _ -> Some Text | _ -> None in
           match entry with
@@ -40,7 +40,7 @@ let declared_shapes_noted (resolved : Resolve.resolved_program) walk =
       | None, _ -> None
     in
     (match (shape, init) with
-     | None, Some (New (Name ("Map", Global _, _), _, _)) -> Ownership_paths.add_untyped_map walk binding
+     | None, Some (New (Name ("Map", Global _, _), _, _, _)) -> Ownership_paths.add_untyped_map walk binding
      | _ -> ());
     if Ownership_facts.declared_type_at facts at.offset <> None then Ownership_paths.add_declared_typed walk binding;
     match shape with Some shape -> Ownership_paths.add_declared_shape walk binding shape | None -> ()

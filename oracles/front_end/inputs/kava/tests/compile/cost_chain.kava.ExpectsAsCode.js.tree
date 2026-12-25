@@ -5,6 +5,8 @@ n	2	1	FunctionDefinition
 a	3	name	chain_0
 a	3	parameters	xs
 n	3	binding	Plain
+a	3	parameter_type	0	i32[]
+a	3	result	i32
 a	3	names	xs
 a	3	names	hits
 n	3	statements	Declare
@@ -15,6 +17,7 @@ n	7	1	ToName
 a	8	1	hits
 a	8	2	Local	0	1
 a	8	3	15	7
+a	6	written	i32
 n	6	init	Initialized
 n	9	1	Number
 a	10	1	0000000000000000
@@ -83,6 +86,8 @@ n	32	1	FunctionDefinition
 a	33	name	chain_K
 a	33	parameters	xs
 n	33	binding	Plain
+a	33	parameter_type	0	i32[]
+a	33	result	i32
 a	33	names	xs
 a	33	names	hits
 n	33	statements	Declare
@@ -93,6 +98,7 @@ n	37	1	ToName
 a	38	1	hits
 a	38	2	Local	0	1
 a	38	3	30	7
+a	36	written	i32
 n	36	init	Initialized
 n	39	1	Number
 a	40	1	0000000000000000

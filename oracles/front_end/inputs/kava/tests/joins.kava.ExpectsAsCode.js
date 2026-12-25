@@ -3,21 +3,21 @@
 // held: the near misses of refused/join-*.kava. A place's type is given to
 // a fresh `[]` on a side of `?:` and of `||`, and a local typed where it is
 // declared joins.
-const xs            = [true, false];
-const none            = [];
+const xs: boolean[] = [true, false];
+const none: boolean[] = [];
 const ys = xs || none;
 ys[0] = false;
-const zs            = xs.length > 1 ? xs : [];
+const zs: boolean[] = xs.length > 1 ? xs : [];
 zs[1] = true;
-const ws            = xs || [];
-let u            = [];
+const ws: boolean[] = xs || [];
+let u: boolean[] = [];
 const vs = xs.length > 5 ? u : xs;
 print_line(`${ws.length} ${vs.length}`);
-const rs               = [{ a: 1 }];
-const others               = [{ a: 5 }];
+const rs: { a: i64 }[] = [{ a: 1 }];
+const others: { a: i64 }[] = [{ a: 5 }];
 const qs = rs ?? others;
 qs[0] = { a: 2 };
-const n      = 3;
+const n: i64 = 3;
 const k = xs[1] ? n : 4;
 for (const c of xs) {
   if (c) print_line("yes"); else print_line("no");

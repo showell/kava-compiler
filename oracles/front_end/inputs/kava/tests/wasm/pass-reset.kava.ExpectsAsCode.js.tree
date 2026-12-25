@@ -5,6 +5,8 @@ n	2	1	FunctionDefinition
 a	3	name	safeSum
 a	3	parameters	n
 n	3	binding	Plain
+a	3	parameter_type	0	number
+a	3	result	number
 a	3	names	n
 a	3	names	t
 n	3	statements	Declare
@@ -15,6 +17,7 @@ n	7	1	ToName
 a	8	1	t
 a	8	2	Local	0	1
 a	8	3	7	7
+a	6	written	number
 n	6	init	Initialized
 n	9	1	Number
 a	10	1	0000000000000000
@@ -31,6 +34,7 @@ n	15	1	ToName
 a	16	1	i
 a	16	2	Local	0	0
 a	16	3	8	12
+a	14	written	number
 n	14	init	Initialized
 n	17	1	Number
 a	18	1	0000000000000000
@@ -66,6 +70,7 @@ n	30	1	ToName
 a	31	1	a
 a	31	2	Local	0	0
 a	31	3	9	11
+a	29	written	number[]
 n	29	init	Initialized
 n	32	1	ArrayLit
 n	33	1	Single
@@ -151,6 +156,8 @@ n	59	1	FunctionDefinition
 a	60	name	keptOut
 a	60	parameters	n
 n	60	binding	Plain
+a	60	parameter_type	0	number
+a	60	result	number[]
 a	60	names	n
 a	60	names	last
 a	60	names	after
@@ -162,6 +169,7 @@ n	64	1	ToName
 a	65	1	last
 a	65	2	Local	0	1
 a	65	3	18	7
+a	63	written	number[]
 n	63	init	Initialized
 n	66	1	ArrayLit
 n	67	1	Single
@@ -185,6 +193,7 @@ n	76	1	ToName
 a	77	1	i
 a	77	2	Local	0	0
 a	77	3	19	12
+a	75	written	number
 n	75	init	Initialized
 n	78	1	Number
 a	79	1	0000000000000000
@@ -246,6 +255,7 @@ n	101	1	ToName
 a	102	1	junk
 a	102	2	Local	0	0
 a	102	3	21	11
+a	100	written	number[]
 n	100	init	Initialized
 n	103	1	ArrayLit
 n	104	1	Single
@@ -317,6 +327,7 @@ n	129	1	ToName
 a	130	1	after
 a	130	2	Local	0	2
 a	130	3	24	9
+a	128	written	number[]
 n	128	init	Initialized
 n	131	1	ArrayLit
 n	132	1	Single
@@ -401,6 +412,8 @@ n	158	1	FunctionDefinition
 a	159	name	outer
 a	159	parameters	n
 n	159	binding	Plain
+a	159	parameter_type	0	number
+a	159	result	number
 a	159	names	n
 a	159	names	keep
 a	159	names	s
@@ -412,6 +425,7 @@ n	163	1	ToName
 a	164	1	keep
 a	164	2	Local	0	1
 a	164	3	31	9
+a	162	written	number[][]
 n	162	init	Initialized
 n	165	1	ArrayLit
 a	166	2	31	28
@@ -427,6 +441,7 @@ n	171	1	ToName
 a	172	1	i
 a	172	2	Local	0	0
 a	172	3	32	12
+a	170	written	number
 n	170	init	Initialized
 n	173	1	Number
 a	174	1	0000000000000000
@@ -462,6 +477,7 @@ n	186	1	ToName
 a	187	1	a
 a	187	2	Local	0	0
 a	187	3	33	11
+a	185	written	number[]
 n	185	init	Initialized
 n	188	1	ArrayLit
 n	189	1	Single
@@ -505,6 +521,7 @@ n	204	1	ToName
 a	205	1	pad
 a	205	2	Local	0	1
 a	205	3	35	11
+a	203	written	number[]
 n	203	init	Initialized
 n	206	1	ArrayLit
 n	207	1	Single
@@ -566,6 +583,7 @@ n	230	1	ToName
 a	231	1	s
 a	231	2	Local	0	2
 a	231	3	38	7
+a	229	written	number
 n	229	init	Initialized
 n	232	1	Number
 a	233	1	0000000000000000
@@ -642,6 +660,8 @@ n	255	1	FunctionDefinition
 a	256	name	found
 a	256	parameters	n
 n	256	binding	Plain
+a	256	parameter_type	0	number
+a	256	result	number[]
 a	256	names	n
 n	256	statements	For
 n	258	1	ForLoop
@@ -654,6 +674,7 @@ n	262	1	ToName
 a	263	1	i
 a	263	2	Local	0	0
 a	263	3	45	12
+a	261	written	number
 n	261	init	Initialized
 n	264	1	Number
 a	265	1	0000000000000000
@@ -689,6 +710,7 @@ n	277	1	ToName
 a	278	1	a
 a	278	2	Local	0	0
 a	278	3	46	11
+a	276	written	number[]
 n	276	init	Initialized
 n	279	1	ArrayLit
 n	280	1	Single
@@ -735,6 +757,7 @@ n	296	1	ToName
 a	297	1	pad
 a	297	2	Local	0	1
 a	297	3	48	11
+a	295	written	number[]
 n	295	init	Initialized
 n	298	1	ArrayLit
 n	299	1	Single
@@ -802,6 +825,8 @@ n	324	1	FunctionDefinition
 a	325	name	nested
 a	325	parameters	n
 n	325	binding	Plain
+a	325	parameter_type	0	number
+a	325	result	number
 a	325	names	n
 a	325	names	t
 n	325	statements	Declare
@@ -812,6 +837,7 @@ n	329	1	ToName
 a	330	1	t
 a	330	2	Local	0	1
 a	330	3	56	7
+a	328	written	number
 n	328	init	Initialized
 n	331	1	Number
 a	332	1	0000000000000000
@@ -828,6 +854,7 @@ n	337	1	ToName
 a	338	1	i
 a	338	2	Local	0	0
 a	338	3	57	12
+a	336	written	number
 n	336	init	Initialized
 n	339	1	Number
 a	340	1	0000000000000000
@@ -863,6 +890,7 @@ n	352	1	ToName
 a	353	1	row
 a	353	2	Local	0	0
 a	353	3	58	11
+a	351	written	number[]
 n	351	init	Initialized
 n	354	1	ArrayLit
 n	355	1	Single
@@ -894,6 +922,7 @@ n	366	1	ToName
 a	367	1	j
 a	367	2	Local	0	0
 a	367	3	59	14
+a	365	written	number
 n	365	init	Initialized
 n	368	1	Number
 a	369	1	0000000000000000
@@ -929,6 +958,7 @@ n	381	1	ToName
 a	382	1	cell
 a	382	2	Local	0	0
 a	382	3	60	13
+a	380	written	number[]
 n	380	init	Initialized
 n	383	1	ArrayLit
 n	384	1	Single
@@ -1033,6 +1063,7 @@ n	417	1	ToName
 a	418	1	kept
 a	418	2	Local	0	5
 a	418	3	69	7
+a	416	written	number[][]
 n	416	init	Initialized
 n	419	1	ArrayLit
 n	420	1	Single
@@ -1053,6 +1084,8 @@ n	427	1	FunctionDefinition
 a	428	name	keepIt
 a	428	parameters	a
 n	428	binding	Plain
+a	428	parameter_type	0	number[]
+a	428	result	number
 a	428	names	a
 n	428	statements	Expression
 n	430	1	Call
@@ -1093,6 +1126,8 @@ n	442	1	FunctionDefinition
 a	443	name	keeper
 a	443	parameters	n
 n	443	binding	Plain
+a	443	parameter_type	0	number
+a	443	result	number
 a	443	names	n
 a	443	names	t
 a	443	names	s
@@ -1104,6 +1139,7 @@ n	447	1	ToName
 a	448	1	t
 a	448	2	Local	0	1
 a	448	3	75	7
+a	446	written	number
 n	446	init	Initialized
 n	449	1	Number
 a	450	1	0000000000000000
@@ -1120,6 +1156,7 @@ n	455	1	ToName
 a	456	1	i
 a	456	2	Local	0	0
 a	456	3	76	12
+a	454	written	number
 n	454	init	Initialized
 n	457	1	Number
 a	458	1	0000000000000000
@@ -1195,6 +1232,7 @@ n	485	1	ToName
 a	486	1	pad
 a	486	2	Local	0	0
 a	486	3	78	11
+a	484	written	number[]
 n	484	init	Initialized
 n	487	1	ArrayLit
 n	488	1	Single
@@ -1247,6 +1285,7 @@ n	506	1	ToName
 a	507	1	s
 a	507	2	Local	0	2
 a	507	3	81	7
+a	505	written	number
 n	505	init	Initialized
 n	508	1	Number
 a	509	1	0000000000000000
@@ -1312,6 +1351,8 @@ n	527	1	FunctionDefinition
 a	528	name	joined
 a	528	parameters	n
 n	528	binding	Plain
+a	528	parameter_type	0	number
+a	528	result	string
 a	528	names	n
 a	528	names	s
 n	528	statements	Declare
@@ -1322,6 +1363,7 @@ n	532	1	ToName
 a	533	1	s
 a	533	2	Local	0	1
 a	533	3	89	7
+a	531	written	string
 n	531	init	Initialized
 n	534	1	Text
 a	535	1	
@@ -1337,6 +1379,7 @@ n	540	1	ToName
 a	541	1	i
 a	541	2	Local	0	0
 a	541	3	90	12
+a	539	written	number
 n	539	init	Initialized
 n	542	1	Number
 a	543	1	0000000000000000
@@ -1372,6 +1415,7 @@ n	555	1	ToName
 a	556	1	w
 a	556	2	Local	0	0
 a	556	3	91	11
+a	554	written	string
 n	554	init	Initialized
 n	557	1	Binary
 a	558	1	Add
@@ -1425,6 +1469,8 @@ n	572	1	FunctionDefinition
 a	573	name	lengths
 a	573	parameters	n
 n	573	binding	Plain
+a	573	parameter_type	0	number
+a	573	result	number
 a	573	names	n
 a	573	names	t
 n	573	statements	Declare
@@ -1435,6 +1481,7 @@ n	577	1	ToName
 a	578	1	t
 a	578	2	Local	0	1
 a	578	3	97	7
+a	576	written	number
 n	576	init	Initialized
 n	579	1	Number
 a	580	1	0000000000000000
@@ -1451,6 +1498,7 @@ n	585	1	ToName
 a	586	1	i
 a	586	2	Local	0	0
 a	586	3	98	12
+a	584	written	number
 n	584	init	Initialized
 n	587	1	Number
 a	588	1	0000000000000000
@@ -1486,6 +1534,7 @@ n	600	1	ToName
 a	601	1	w
 a	601	2	Local	0	0
 a	601	3	99	11
+a	599	written	string
 n	599	init	Initialized
 n	602	1	Binary
 a	603	1	Add
@@ -1546,6 +1595,10 @@ a	620	parameters	px
 a	620	parameters	from
 a	620	parameters	to
 n	620	binding	Plain
+a	620	parameter_type	0	i32[]
+a	620	parameter_type	1	i64
+a	620	parameter_type	2	i64
+a	620	result	i32
 a	620	names	px
 a	620	names	from
 a	620	names	to
@@ -1558,6 +1611,7 @@ n	624	1	ToName
 a	625	1	t
 a	625	2	Local	0	3
 a	625	3	108	7
+a	623	written	i32
 n	623	init	Initialized
 n	626	1	Number
 a	627	1	0000000000000000
@@ -1574,6 +1628,7 @@ n	632	1	ToName
 a	633	1	x
 a	633	2	Local	0	0
 a	633	3	109	12
+a	631	written	i64
 n	631	init	Initialized
 n	634	1	Name
 a	635	1	from
@@ -1610,6 +1665,7 @@ n	647	1	ToName
 a	648	1	pair
 a	648	2	Local	0	0
 a	648	3	110	11
+a	646	written	i32[]
 n	646	init	Initialized
 n	649	1	ArrayLit
 n	650	1	Single
@@ -1708,6 +1764,7 @@ n	683	1	ToName
 a	684	1	k
 a	684	2	Local	0	11
 a	684	3	117	7
+a	682	written	number[]
 n	682	init	Initialized
 n	685	1	Call
 n	686	1	Name
@@ -1728,6 +1785,7 @@ n	692	1	ToName
 a	693	1	k2
 a	693	2	Local	0	12
 a	693	3	118	7
+a	691	written	number[]
 n	691	init	Initialized
 n	694	1	ArrayLit
 n	695	1	Single
@@ -1813,6 +1871,7 @@ n	725	1	ToName
 a	726	1	f
 a	726	2	Local	0	13
 a	726	3	121	7
+a	724	written	number[]
 n	724	init	Initialized
 n	727	1	Call
 n	728	1	Name
@@ -1833,6 +1892,7 @@ n	734	1	ToName
 a	735	1	g
 a	735	2	Local	0	14
 a	735	3	122	7
+a	733	written	number[]
 n	733	init	Initialized
 n	736	1	ArrayLit
 n	737	1	Single
@@ -1988,6 +2048,7 @@ n	797	1	ToName
 a	798	1	px
 a	798	2	Local	0	15
 a	798	3	128	7
+a	796	written	i32[]
 n	796	init	Initialized
 n	799	1	ArrayLit
 n	800	1	Single

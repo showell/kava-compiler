@@ -8,6 +8,7 @@ n	4	1	ToName
 a	5	1	BASE
 a	5	2	Local	0	0
 a	5	3	11	7
+a	3	written	i64
 n	3	init	Initialized
 n	6	1	Number
 a	7	1	416312d000000000
@@ -18,6 +19,8 @@ n	8	1	FunctionDefinition
 a	9	name	carry
 a	9	parameters	s
 n	9	binding	Plain
+a	9	parameter_type	0	i64
+a	9	result	i64
 a	9	names	s
 n	9	statements	Return
 n	11	1	Conditional
@@ -47,6 +50,8 @@ n	18	1	FunctionDefinition
 a	19	name	notCarry
 a	19	parameters	s
 n	19	binding	Plain
+a	19	parameter_type	0	i64
+a	19	result	i64
 a	19	names	s
 n	19	statements	Return
 n	21	1	Conditional
@@ -77,6 +82,9 @@ a	29	name	pick
 a	29	parameters	a
 a	29	parameters	b
 n	29	binding	Plain
+a	29	parameter_type	0	i64
+a	29	parameter_type	1	i64
+a	29	result	i64
 a	29	names	a
 a	29	names	b
 n	29	statements	Return
@@ -113,6 +121,11 @@ a	40	parameters	b
 a	40	parameters	x
 a	40	parameters	y
 n	40	binding	Plain
+a	40	parameter_type	0	i64
+a	40	parameter_type	1	i64
+a	40	parameter_type	2	i64
+a	40	parameter_type	3	i64
+a	40	result	i64
 a	40	names	a
 a	40	names	b
 a	40	names	x
@@ -126,6 +139,7 @@ n	44	1	ToName
 a	45	1	r
 a	45	2	Local	0	4
 a	45	3	23	7
+a	43	written	i64
 n	43	init	Initialized
 n	46	1	Number
 a	47	1	0000000000000000
@@ -176,6 +190,11 @@ a	60	parameters	b
 a	60	parameters	x
 a	60	parameters	y
 n	60	binding	Plain
+a	60	parameter_type	0	i64
+a	60	parameter_type	1	i64
+a	60	parameter_type	2	i64
+a	60	parameter_type	3	i64
+a	60	result	i64
 a	60	names	a
 a	60	names	b
 a	60	names	x
@@ -189,6 +208,7 @@ n	64	1	ToName
 a	65	1	r
 a	65	2	Local	0	4
 a	65	3	28	9
+a	63	written	i64
 n	63	init	Initialized
 n	66	1	Conditional
 n	67	1	Binary
@@ -227,6 +247,10 @@ a	76	parameters	a
 a	76	parameters	b
 a	76	parameters	x
 n	76	binding	Plain
+a	76	parameter_type	0	i64
+a	76	parameter_type	1	i64
+a	76	parameter_type	2	i64
+a	76	result	i64
 a	76	names	a
 a	76	names	b
 a	76	names	x
@@ -239,6 +263,7 @@ n	80	1	ToName
 a	81	1	r
 a	81	2	Local	0	3
 a	81	3	32	7
+a	79	written	i64
 n	79	init	Initialized
 n	82	1	Number
 a	83	1	3ff0000000000000
@@ -292,6 +317,9 @@ a	98	name	small
 a	98	parameters	a
 a	98	parameters	b
 n	98	binding	Plain
+a	98	parameter_type	0	i32
+a	98	parameter_type	1	i32
+a	98	result	i32
 a	98	names	a
 a	98	names	b
 a	98	names	r
@@ -303,6 +331,7 @@ n	102	1	ToName
 a	103	1	r
 a	103	2	Local	0	2
 a	103	3	37	9
+a	101	written	i32
 n	101	init	Initialized
 n	104	1	Conditional
 n	105	1	Binary
@@ -341,6 +370,9 @@ a	115	name	halved
 a	115	parameters	a
 a	115	parameters	b
 n	115	binding	Plain
+a	115	parameter_type	0	i64
+a	115	parameter_type	1	i64
+a	115	result	number
 a	115	names	a
 a	115	names	b
 n	115	statements	Return
@@ -384,6 +416,8 @@ n	129	1	FunctionDefinition
 a	130	name	twice
 a	130	parameters	x
 n	130	binding	Plain
+a	130	parameter_type	0	i64
+a	130	result	i64
 a	130	names	x
 n	130	statements	Return
 n	132	1	Binary
@@ -406,6 +440,9 @@ a	137	name	called
 a	137	parameters	a
 a	137	parameters	b
 n	137	binding	Plain
+a	137	parameter_type	0	i64
+a	137	parameter_type	1	i64
+a	137	result	i64
 a	137	names	a
 a	137	names	b
 n	137	statements	Return
@@ -445,6 +482,9 @@ a	150	name	fraction
 a	150	parameters	a
 a	150	parameters	b
 n	150	binding	Plain
+a	150	parameter_type	0	i64
+a	150	parameter_type	1	i64
+a	150	result	number
 a	150	names	a
 a	150	names	b
 n	150	statements	Return
@@ -477,6 +517,10 @@ a	160	parameters	a
 a	160	parameters	b
 a	160	parameters	d
 n	160	binding	Plain
+a	160	parameter_type	0	i64
+a	160	parameter_type	1	i64
+a	160	parameter_type	2	number
+a	160	result	number
 a	160	names	a
 a	160	names	b
 a	160	names	d
@@ -510,6 +554,9 @@ a	170	name	past
 a	170	parameters	a
 a	170	parameters	b
 n	170	binding	Plain
+a	170	parameter_type	0	i64
+a	170	parameter_type	1	i64
+a	170	result	number
 a	170	names	a
 a	170	names	b
 n	170	statements	Return
@@ -541,6 +588,9 @@ a	180	name	upTo
 a	180	parameters	a
 a	180	parameters	b
 n	180	binding	Plain
+a	180	parameter_type	0	i64
+a	180	parameter_type	1	i64
+a	180	result	i64
 a	180	names	a
 a	180	names	b
 n	180	statements	Return
@@ -576,6 +626,9 @@ a	191	name	negativeZero
 a	191	parameters	a
 a	191	parameters	b
 n	191	binding	Plain
+a	191	parameter_type	0	i64
+a	191	parameter_type	1	i64
+a	191	result	number
 a	191	names	a
 a	191	names	b
 n	191	statements	Return
@@ -610,6 +663,9 @@ a	202	name	addInto
 a	202	parameters	a
 a	202	parameters	b
 n	202	binding	Plain
+a	202	parameter_type	0	i64[]
+a	202	parameter_type	1	i64[]
+a	202	result	void
 a	202	names	a
 a	202	names	b
 a	202	names	c
@@ -622,6 +678,7 @@ n	206	1	ToName
 a	207	1	c
 a	207	2	Local	0	2
 a	207	3	66	7
+a	205	written	i64
 n	205	init	Initialized
 n	208	1	Number
 a	209	1	0000000000000000
@@ -635,6 +692,7 @@ n	212	1	ToName
 a	213	1	i
 a	213	2	Local	0	3
 a	213	3	67	7
+a	211	written	i64
 n	211	init	Initialized
 n	214	1	Number
 a	215	1	0000000000000000
@@ -666,6 +724,7 @@ n	226	1	ToName
 a	227	1	s
 a	227	2	Local	0	0
 a	227	3	69	11
+a	225	written	i64
 n	225	init	Initialized
 n	228	1	Binary
 a	229	1	Add
@@ -813,6 +872,8 @@ n	275	1	FunctionDefinition
 a	276	name	limbs
 a	276	parameters	a
 n	276	binding	Plain
+a	276	parameter_type	0	i64[]
+a	276	result	string
 a	276	names	a
 a	276	names	out
 n	276	statements	Declare
@@ -823,6 +884,7 @@ n	280	1	ToName
 a	281	1	out
 a	281	2	Local	0	1
 a	281	3	77	7
+a	279	written	string
 n	279	init	Initialized
 n	282	1	Text
 a	283	1	
@@ -838,6 +900,7 @@ n	288	1	ToName
 a	289	1	i
 a	289	2	Local	0	0
 a	289	3	78	12
+a	287	written	i64
 n	287	init	Initialized
 n	290	1	Number
 a	291	1	0000000000000000
@@ -910,6 +973,7 @@ n	1	statements	FunctionDeclaration
 n	312	1	FunctionDefinition
 a	313	name	sums
 n	313	binding	Plain
+a	313	result	void
 a	313	names	x
 a	313	names	z
 n	313	statements	Declare
@@ -920,6 +984,7 @@ n	317	1	ToName
 a	318	1	x
 a	318	2	Local	0	0
 a	318	3	82	9
+a	316	written	i64[]
 n	316	init	Initialized
 n	319	1	ArrayLit
 n	320	1	Single
@@ -971,6 +1036,7 @@ n	342	1	ToName
 a	343	1	z
 a	343	2	Local	0	1
 a	343	3	84	9
+a	341	written	i64[]
 n	341	init	Initialized
 n	344	1	ArrayLit
 n	345	1	Single
@@ -1052,6 +1118,9 @@ a	375	name	scaled
 a	375	parameters	k
 a	375	parameters	n
 n	375	binding	Plain
+a	375	parameter_type	0	i64
+a	375	parameter_type	1	i64
+a	375	result	i64
 a	375	names	k
 a	375	names	n
 a	375	names	c
@@ -1064,6 +1133,7 @@ n	379	1	ToName
 a	380	1	c
 a	380	2	Local	0	2
 a	380	3	91	7
+a	378	written	i64
 n	378	init	Initialized
 n	381	1	Number
 a	382	1	0000000000000000
@@ -1077,6 +1147,7 @@ n	385	1	ToName
 a	386	1	total
 a	386	2	Local	0	3
 a	386	3	92	7
+a	384	written	i64
 n	384	init	Initialized
 n	387	1	Number
 a	388	1	0000000000000000
@@ -1093,6 +1164,7 @@ n	393	1	ToName
 a	394	1	i
 a	394	2	Local	0	0
 a	394	3	93	12
+a	392	written	i64
 n	392	init	Initialized
 n	395	1	Number
 a	396	1	0000000000000000

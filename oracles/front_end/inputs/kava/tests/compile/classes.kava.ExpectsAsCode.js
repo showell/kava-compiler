@@ -26,7 +26,7 @@
 //@ repeat
 class Box_K {
                  
-  bump()       { this.level = this.level + 1; }
+  bump(): void { this.level = this.level + 1; }
 }
 //@ end
 print_line(`${1}`);

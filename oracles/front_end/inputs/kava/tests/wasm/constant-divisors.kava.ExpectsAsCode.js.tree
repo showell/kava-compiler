@@ -5,6 +5,8 @@ n	2	1	FunctionDefinition
 a	3	name	rests
 a	3	parameters	x
 n	3	binding	Plain
+a	3	parameter_type	0	i64
+a	3	result	string
 a	3	names	x
 n	3	statements	Return
 n	5	1	Binary
@@ -98,6 +100,8 @@ n	33	1	FunctionDefinition
 a	34	name	quotients
 a	34	parameters	x
 n	34	binding	Plain
+a	34	parameter_type	0	i64
+a	34	result	string
 a	34	names	x
 n	34	statements	Return
 n	36	1	Binary
@@ -217,6 +221,9 @@ a	80	name	step
 a	80	parameters	run
 a	80	parameters	op
 n	80	binding	Plain
+a	80	parameter_type	0	i64
+a	80	parameter_type	1	i64
+a	80	result	i64
 a	80	names	run
 a	80	names	op
 n	80	statements	If
@@ -325,6 +332,9 @@ a	121	name	machine
 a	121	parameters	bits
 a	121	parameters	places
 n	121	binding	Plain
+a	121	parameter_type	0	i64
+a	121	parameter_type	1	i64[]
+a	121	result	i64
 a	121	names	bits
 a	121	names	places
 a	121	names	run
@@ -337,6 +347,7 @@ n	125	1	ToName
 a	126	1	run
 a	126	2	Local	0	2
 a	126	3	22	7
+a	124	written	i64
 n	124	init	Initialized
 n	127	1	Call
 n	128	1	Name
@@ -362,6 +373,7 @@ n	136	1	ToName
 a	137	1	program
 a	137	2	Local	0	3
 a	137	3	23	9
+a	135	written	i64
 n	135	init	Initialized
 n	138	1	Binary
 a	139	1	Remainder
@@ -448,6 +460,7 @@ n	167	1	ToName
 a	168	1	near
 a	168	2	Local	0	4
 a	168	3	27	7
+a	166	written	i64[]
 n	166	init	Initialized
 n	169	1	ArrayLit
 n	170	1	Single
@@ -585,6 +598,7 @@ n	230	1	ToName
 a	231	1	parts
 a	231	2	Local	0	5
 a	231	3	28	7
+a	229	written	string[]
 n	229	init	Initialized
 n	232	1	ArrayLit
 a	233	2	28	25
@@ -673,6 +687,7 @@ n	266	1	ToName
 a	267	1	edge
 a	267	2	Local	0	6
 a	267	3	31	7
+a	265	written	i64
 n	265	init	Initialized
 n	268	1	Number
 a	269	1	433fffffffffffff
@@ -754,6 +769,7 @@ n	295	1	ToName
 a	296	1	places
 a	296	2	Local	0	7
 a	296	3	33	7
+a	294	written	i64[]
 n	294	init	Initialized
 n	297	1	ArrayLit
 n	298	1	Single
@@ -774,6 +790,7 @@ n	305	1	ToName
 a	306	1	total
 a	306	2	Local	0	8
 a	306	3	34	5
+a	304	written	i64
 n	304	init	Initialized
 n	307	1	Number
 a	308	1	0000000000000000
@@ -790,6 +807,7 @@ n	313	1	ToName
 a	314	1	bits
 a	314	2	Local	0	0
 a	314	3	35	10
+a	312	written	i64
 n	312	init	Initialized
 n	315	1	Unary
 a	316	1	Negate

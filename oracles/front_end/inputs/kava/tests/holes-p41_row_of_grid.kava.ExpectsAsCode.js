@@ -1,7 +1,7 @@
-function g()      {
-  const grid          = [[0]];
+function g(): i64 {
+  const grid: i64[][] = [[0]];
   for (const row of grid) row[3] = 1;
-  let total      = 0;
+  let total: i64 = 0;
   for (const row of grid) total = total + row.length;
   return total;
 }

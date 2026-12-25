@@ -1,6 +1,6 @@
-function work(xs       , ys       )                             {
+function work(xs: i64[], ys: i64[]): i64                        {
   const zs = ys;
-  let count      = xs.length;
+  let count: i64 = xs.length;
   for (const z of zs) ++count;
   return count;
 }

@@ -1,7 +1,7 @@
 // An item read at a negative sum traps with the read's message: a negative
 // index is past every length, and the sum is in range.
-function at(cells           , i     , j     )      {
-  let count      = 0;
+function at(cells: boolean[], i: i64, j: i64): i64 {
+  let count: i64 = 0;
   if (cells[i + j]) ++count;
   return count;
 }

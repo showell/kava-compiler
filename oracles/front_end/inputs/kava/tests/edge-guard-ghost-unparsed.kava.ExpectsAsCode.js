@@ -3,7 +3,7 @@
 // strip and checked accept it, and its call of `half` stays unguarded, a
 // known gap (KavaProgram.edge_callees_of). The fix once parsed the ghost
 // for its bindings in every mode, so strip refused this program.
-function half(n     )      { return div_trunc(n, 2); }
+function half(n: i32): i32 { return div_trunc(n, 2); }
 function u(x) {
                                 
   return 1;

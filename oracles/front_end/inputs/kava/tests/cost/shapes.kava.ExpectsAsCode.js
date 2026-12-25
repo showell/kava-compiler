@@ -6,7 +6,7 @@
 // (passed at every call). Adversarial pass 14's: a literal default in a
 // loop's head, and the port of any other default (read, then tested in the
 // body).
-function rest_of(xs       )                             {
+function rest_of(xs: i64[]): i64                        {
   const [...r] = xs;
   return r.length + xs.length;
 }
@@ -15,7 +15,7 @@ function rest_of(xs       )                             {
                                  
  
 
-function rows_by_name(xs       )                             {
+function rows_by_name(xs: i64[]): i64                        {
   let t = 0;
   xs.for_each((r) => {
     t = r;
@@ -27,12 +27,12 @@ function rows_by_name(xs       )                             {
                                  
  
 
-function copied(g       )      {
+function copied(g: i64[]): i64 {
   const [...r] = g;
   return r.length;
 }
 
-function copies(xs       )                             {
+function copies(xs: i64[]): i64                        {
   return copied(xs) + xs.length;
 }
 
@@ -40,11 +40,11 @@ function copies(xs       )                             {
                                  
  
 
-function nested_first(grid         )                               {
-  function first(r       )      {
+function nested_first(grid: i64[][]): i64                          {
+  function first(r: i64[]): i64 {
     return r[0];
   }
-  let t      = 0;
+  let t: i64 = 0;
   for (const row of grid) t += first(row);
   return t;
 }
@@ -53,9 +53,9 @@ function nested_first(grid         )                               {
                                       
  
 
-function object_named(xs       )                             {
+function object_named(xs: i64[]): i64                        {
   const { 0: a } = xs;
-  const c        = [...xs];
+  const c: i64[] = [...xs];
   return c.length;
 }
 
@@ -76,13 +76,13 @@ function first_item(xs)               {
                                  
  
 
-function passed(a       , c     )      {
+function passed(a: i64[], c: i64): i64 {
   return c + a.length;
 }
 
-function passes(xs       )                             {
-  let t      = 0;
-  for (let i      = 0; i < xs.length; ++i) t += passed(xs, xs.length);
+function passes(xs: i64[]): i64                        {
+  let t: i64 = 0;
+  for (let i: i64 = 0; i < xs.length; ++i) t += passed(xs, xs.length);
   return t;
 }
 
@@ -98,8 +98,8 @@ function given(xs, c)               {
                                     
  
 
-function literal_default(grid         )                               {
-  let t      = 0;
+function literal_default(grid: i64[][]): i64                          {
+  let t: i64 = 0;
   for (const [a = 0] of grid) t += a;
   return t;
 }
@@ -108,9 +108,9 @@ function literal_default(grid         )                               {
                                   
  
 
-function tested_default(grid         )                               {
-  const fallback      = 0;
-  let t      = 0;
+function tested_default(grid: i64[][]): i64                          {
+  const fallback: i64 = 0;
+  let t: i64 = 0;
   for (const inner of grid) t += inner.length > 0 ? inner[0] : fallback;
   return t;
 }
@@ -121,8 +121,8 @@ function tested_default(grid         )                               {
 
 // A literal default on a pattern that binds no name: the near miss of
 // refused/cost-pattern-default-unnamed.kava.
-function unnamed_default(grid         )                               {
-  let t      = 0;
+function unnamed_default(grid: i64[][]): i64                          {
+  let t: i64 = 0;
   for (const [[] = ""] of grid) t += 1;
   return t;
 }
@@ -133,7 +133,7 @@ function unnamed_default(grid         )                               {
 
 // A rest at the top of `const [...] = name` that binds no name: the near
 // miss of refused/cost-rest-unnamed-nested.kava.
-function unnamed_rest(xs       )                             {
+function unnamed_rest(xs: i64[]): i64                        {
   const [a, ...[]] = xs;
   return xs.length;
 }

@@ -5,6 +5,8 @@ n	2	1	FunctionDefinition
 a	3	name	main
 a	3	parameters	xs
 n	3	binding	Plain
+a	3	parameter_type	0	i64[]
+a	3	result	i64
 a	3	names	xs
 a	3	names	lo
 a	3	names	hi
@@ -18,6 +20,7 @@ n	7	1	ToName
 a	8	1	lo
 a	8	2	Local	0	1
 a	8	3	2	7
+a	6	written	i64
 n	6	init	Initialized
 n	9	1	Number
 a	10	1	0000000000000000
@@ -31,6 +34,7 @@ n	13	1	ToName
 a	14	1	hi
 a	14	2	Local	0	2
 a	14	3	3	7
+a	12	written	i64
 n	12	init	Initialized
 n	15	1	Member
 n	16	1	Name
@@ -48,6 +52,7 @@ n	20	1	ToName
 a	21	1	end
 a	21	2	Local	0	3
 a	21	3	4	9
+a	19	written	i64
 n	19	init	Initialized
 n	22	1	Member
 n	23	1	Name
@@ -155,6 +160,7 @@ n	3	statements	FunctionDeclaration
 n	61	1	FunctionDefinition
 a	62	name	squeeze
 n	62	binding	Plain
+a	62	result	boolean
 a	62	names	m
 n	62	statements	Declare
 a	64	1	Const
@@ -164,6 +170,7 @@ n	66	1	ToName
 a	67	1	m
 a	67	2	Local	0	0
 a	67	3	10	11
+a	65	written	i64
 n	65	init	Initialized
 n	68	1	Call
 n	69	1	Name

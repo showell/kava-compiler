@@ -6,6 +6,9 @@ a	3	name	print_digest
 a	3	parameters	t
 a	3	parameters	polys
 n	3	binding	Plain
+a	3	parameter_type	0	number
+a	3	parameter_type	1	Polygon[]
+a	3	result	void
 a	3	names	t
 a	3	names	polys
 a	3	names	coords
@@ -20,6 +23,7 @@ n	7	1	ToName
 a	8	1	coords
 a	8	2	Local	0	2
 a	8	3	9	6
+a	6	written	number
 n	6	init	Initialized
 n	9	1	Number
 a	10	1	0000000000000000
@@ -33,6 +37,7 @@ n	13	1	ToName
 a	14	1	colours
 a	14	2	Local	0	3
 a	14	3	10	6
+a	12	written	number
 n	12	init	Initialized
 n	15	1	Number
 a	16	1	0000000000000000
@@ -46,6 +51,7 @@ n	19	1	ToName
 a	20	1	order
 a	20	2	Local	0	4
 a	20	3	11	6
+a	18	written	number
 n	18	init	Initialized
 n	21	1	Number
 a	22	1	0000000000000000
@@ -59,6 +65,7 @@ n	25	1	ToName
 a	26	1	at
 a	26	2	Local	0	5
 a	26	3	12	6
+a	24	written	number
 n	24	init	Initialized
 n	27	1	Number
 a	28	1	0000000000000000

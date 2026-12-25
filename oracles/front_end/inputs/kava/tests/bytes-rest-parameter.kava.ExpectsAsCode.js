@@ -5,14 +5,14 @@
 // `typed_parameters_of`, LaidOut's one home of them). The program's own
 // `boolean[]`, made by a literal, keeps its bytes, and the rest array is
 // pushed to, printed and read as a boxed array.
-function first(...xs           )          {
+function first(...xs: boolean[]): boolean {
   xs.push(false);
   xs.push(true);
   print_line(xs.join(","));
   return xs[1];
 }
-function main()       {
-  const flags            = [true, false];
+function main(): void {
+  const flags: boolean[] = [true, false];
   print_line(`${flags[0]} ${flags.length} ${first()}`);
 }
 main();

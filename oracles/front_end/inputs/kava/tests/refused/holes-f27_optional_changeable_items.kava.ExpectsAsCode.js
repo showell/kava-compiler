@@ -1,5 +1,5 @@
-function g()      {
-  const grid          = [[1]];
+function g(): i64 {
+  const grid: i64[][] = [[1]];
   grid?.for_each((row) => {
     row.length = 9;
   });

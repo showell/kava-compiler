@@ -6,7 +6,7 @@ type visiting = { numbers : int list; container : container; shape : Kava_types.
 
 let rec first_place (tree : Ast.expression) =
   match tree with
-  | Name (_, _, at) | New (_, _, at) -> Some at
+  | Name (_, _, at) | New (_, _, _, at) -> Some at
   | Member { receiver; _ } | Index { receiver; _ } -> first_place receiver
   | Call { callee; _ } -> first_place callee
   | _ -> None
@@ -100,7 +100,7 @@ let reaching (tree : Ast.expression) ~(below : reaching option) (flow : flow) : 
   let held = match tree with Name _ -> held_name tree flow | _ -> Option.map fst part in
   let place =
     match tree with
-    | Name (_, _, at) | New (_, _, at) -> Some at
+    | Name (_, _, at) | New (_, _, _, at) -> Some at
     | Call { callee = Optional_member _; _ } -> None
     | Member _ | Index _ | Call _ -> Option.bind below (fun (child : reaching) -> child.place)
     | _ -> None

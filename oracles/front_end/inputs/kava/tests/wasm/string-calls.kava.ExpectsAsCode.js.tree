@@ -5,6 +5,8 @@ n	2	1	FunctionDefinition
 a	3	name	greet
 a	3	parameters	name
 n	3	binding	Plain
+a	3	parameter_type	0	string
+a	3	result	string
 a	3	names	name
 n	3	statements	Return
 n	5	1	Binary
@@ -25,6 +27,8 @@ n	9	1	FunctionDefinition
 a	10	name	twice
 a	10	parameters	s
 n	10	binding	Plain
+a	10	parameter_type	0	string
+a	10	result	string
 a	10	names	s
 n	10	statements	Return
 n	12	1	Binary
@@ -48,6 +52,9 @@ a	17	name	repeat
 a	17	parameters	s
 a	17	parameters	n
 n	17	binding	Plain
+a	17	parameter_type	0	string
+a	17	parameter_type	1	i32
+a	17	result	string
 a	17	names	s
 a	17	names	n
 n	17	statements	If
@@ -105,6 +112,9 @@ a	38	name	shout
 a	38	parameters	s
 a	38	parameters	n
 n	38	binding	Plain
+a	38	parameter_type	0	string
+a	38	parameter_type	1	i32
+a	38	result	string
 a	38	names	s
 a	38	names	n
 a	38	names	out
@@ -116,6 +126,7 @@ n	42	1	ToName
 a	43	1	out
 a	43	2	Local	0	2
 a	43	3	15	7
+a	41	written	string
 n	41	init	Initialized
 n	44	1	Name
 a	45	1	s
@@ -133,6 +144,7 @@ n	50	1	ToName
 a	51	1	i
 a	51	2	Local	0	0
 a	51	3	16	12
+a	49	written	i32
 n	49	init	Initialized
 n	52	1	Number
 a	53	1	0000000000000000
@@ -184,6 +196,9 @@ a	68	name	longer
 a	68	parameters	a
 a	68	parameters	b
 n	68	binding	Plain
+a	68	parameter_type	0	string
+a	68	parameter_type	1	string
+a	68	result	string
 a	68	names	a
 a	68	names	b
 n	68	statements	Return
@@ -222,6 +237,8 @@ n	79	1	FunctionDefinition
 a	80	name	countdown
 a	80	parameters	n
 n	80	binding	Plain
+a	80	parameter_type	0	i32
+a	80	result	string
 a	80	names	n
 n	80	statements	If
 n	82	1	Binary
@@ -280,6 +297,7 @@ n	102	1	ToName
 a	103	1	w
 a	103	2	Local	0	6
 a	103	3	26	5
+a	101	written	string
 n	101	init	Initialized
 n	104	1	Call
 n	105	1	Name
@@ -490,6 +508,7 @@ n	190	1	ToName
 a	191	1	acc
 a	191	2	Local	0	7
 a	191	3	32	5
+a	189	written	string
 n	189	init	Initialized
 n	192	1	Text
 a	193	1	
@@ -505,6 +524,7 @@ n	198	1	ToName
 a	199	1	i
 a	199	2	Local	0	0
 a	199	3	33	10
+a	197	written	i32
 n	197	init	Initialized
 n	200	1	Number
 a	201	1	0000000000000000

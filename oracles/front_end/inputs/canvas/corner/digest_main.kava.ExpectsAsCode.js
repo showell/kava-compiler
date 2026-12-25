@@ -4,8 +4,8 @@
 // canvas/corner/digest.mjs prints the same of corner.js. No page's module
 // holds it.
 
-function main()       {
-	const times           = [0, 0.9, 2.55, 4.2, 5.6, 6.4, 7.1, 9.5, 14, 20, 26.3, 28.6, 31.22, 31.5, 36, 44];
+function main(): void {
+	const times: number[] = [0, 0.9, 2.55, 4.2, 5.6, 6.4, 7.1, 9.5, 14, 20, 26.3, 28.6, 31.22, 31.5, 36, 44];
 	for (const t of times) print_digest(t, frame(t));
 }
 

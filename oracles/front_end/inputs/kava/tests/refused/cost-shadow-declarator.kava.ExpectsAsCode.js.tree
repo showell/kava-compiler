@@ -5,6 +5,8 @@ n	2	1	FunctionDefinition
 a	3	name	total
 a	3	parameters	vs
 n	3	binding	Plain
+a	3	parameter_type	0	i64[]
+a	3	result	i64
 a	3	names	vs
 a	3	names	s
 n	3	statements	Declare
@@ -15,6 +17,7 @@ n	7	1	ToName
 a	8	1	s
 a	8	2	Local	0	1
 a	8	3	2	7
+a	6	written	i64
 n	6	init	Initialized
 n	9	1	Number
 a	10	1	0000000000000000
@@ -62,6 +65,9 @@ a	23	name	work
 a	23	parameters	xs
 a	23	parameters	ys
 n	23	binding	Plain
+a	23	parameter_type	0	i64[]
+a	23	parameter_type	1	i64[]
+a	23	result	i64
 a	23	names	xs
 a	23	names	ys
 a	23	names	s
@@ -73,6 +79,7 @@ n	27	1	ToName
 a	28	1	s
 a	28	2	Local	0	2
 a	28	3	10	7
+a	26	written	i64
 n	26	init	Initialized
 n	29	1	Number
 a	30	1	0000000000000000

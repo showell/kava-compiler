@@ -5,6 +5,8 @@ n	2	1	FunctionDefinition
 a	3	name	f
 a	3	parameters	xs
 n	3	binding	Plain
+a	3	parameter_type	0	i64[]
+a	3	result	i64
 a	3	names	xs
 a	3	names	b
 a	3	names	k
@@ -17,6 +19,7 @@ n	7	1	ToName
 a	8	1	b
 a	8	2	Local	0	1
 a	8	3	3	9
+a	6	written	i64[]
 n	6	init	Initialized
 n	9	1	ArrayLit
 a	10	2	3	20
@@ -97,6 +100,7 @@ n	41	1	ToName
 a	42	1	k
 a	42	2	Local	0	2
 a	42	3	10	7
+a	40	written	i64
 n	40	init	Initialized
 n	43	1	Number
 a	44	1	0000000000000000
@@ -133,6 +137,7 @@ n	55	1	ToName
 a	56	1	t
 a	56	2	Local	0	3
 a	56	3	12	7
+a	54	written	i64
 n	54	init	Initialized
 n	57	1	Number
 a	58	1	0000000000000000
@@ -149,6 +154,7 @@ n	63	1	ToName
 a	64	1	i
 a	64	2	Local	0	0
 a	64	3	13	12
+a	62	written	i64
 n	62	init	Initialized
 n	65	1	Number
 a	66	1	0000000000000000

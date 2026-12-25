@@ -5,6 +5,8 @@ n	2	1	FunctionDefinition
 a	3	name	main
 a	3	parameters	grid
 n	3	binding	Plain
+a	3	parameter_type	0	i64[][]
+a	3	result	i64
 a	3	names	grid
 a	3	names	t
 a	3	names	g2
@@ -16,6 +18,7 @@ n	7	1	ToName
 a	8	1	t
 a	8	2	Local	0	1
 a	8	3	2	7
+a	6	written	i64
 n	6	init	Initialized
 n	9	1	Number
 a	10	1	0000000000000000
@@ -29,6 +32,7 @@ n	13	1	ToName
 a	14	1	g2
 a	14	2	Local	0	2
 a	14	3	3	9
+a	12	written	i64[][]
 n	12	init	Initialized
 n	15	1	ArrayLit
 a	16	2	3	23

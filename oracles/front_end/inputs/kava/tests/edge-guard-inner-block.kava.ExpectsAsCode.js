@@ -1,7 +1,7 @@
 // A near miss of edge-guard-shadow-local.kava: an inner block declares its
 // own `half`, but the call after the block is the typed `half`'s, so it
 // stays guarded in checked mode.
-function half(n     )      { return div_trunc(n, 2); }
+function half(n: i32): i32 { return div_trunc(n, 2); }
 function untyped() {
   {
     const half = (s) => s + "!";

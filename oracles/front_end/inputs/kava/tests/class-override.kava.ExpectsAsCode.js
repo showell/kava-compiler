@@ -5,23 +5,23 @@
 // child's code.
 class A {
              
-  get()      {
+  get(): i32 {
     return this.n;
   }
-  scaled(by     )      {
+  scaled(by: i64): i64 {
     return by * 2;
   }
 }
 class B extends A {
              
-  get()      {
+  get(): i32 {
     return this.n + 1;
   }
-  scaled(factor     )      {
+  scaled(factor: i64): i64 {
     return factor * 3;
   }
 }
-function f(a   )      {
+function f(a: A): i64 {
   return to_i64(a.get()) + a.scaled(5);
 }
 print_line(`${f(new A())} ${f(new B())}`);

@@ -4,6 +4,7 @@ n	1	statements	FunctionDeclaration
 n	2	1	FunctionDefinition
 a	3	name	g
 n	3	binding	Plain
+a	3	result	i64
 a	3	names	u
 a	3	names	xs
 a	3	names	v
@@ -42,6 +43,7 @@ n	19	1	ToName
 a	20	1	xs
 a	20	2	Local	0	1
 a	20	3	4	9
+a	18	written	i64[]
 n	18	init	Initialized
 n	21	1	ArrayLit
 a	22	2	4	21
@@ -70,6 +72,7 @@ n	31	1	ToName
 a	32	1	v
 a	32	2	Local	0	2
 a	32	3	6	9
+a	30	written	i64
 n	30	init	Initialized
 n	33	1	Index
 n	34	1	Name

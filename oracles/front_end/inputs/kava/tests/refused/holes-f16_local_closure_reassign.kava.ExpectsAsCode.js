@@ -1,4 +1,4 @@
-const XS        = [];
+const XS: i64[] = [];
 function u() {
   let a = XS;
   const f = () => {

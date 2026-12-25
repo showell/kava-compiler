@@ -1,9 +1,9 @@
 // A claimed array's length walked by name: in a difference, in a sum held
 // by a local, alone, and passed to a callee, each traced to the claim's
 // `ys.length`.
-function difference(ys       )                             {
-  let count      = 0;
-  for (let j      = 0; j < ys.length - 0; ++j) ++count;
+function difference(ys: i64[]): i64                        {
+  let count: i64 = 0;
+  for (let j: i64 = 0; j < ys.length - 0; ++j) ++count;
   return count;
 }
 
@@ -11,10 +11,10 @@ function difference(ys       )                             {
                     
  
 
-function sum(ys       )                             {
-  let count      = 0;
+function sum(ys: i64[]): i64                        {
+  let count: i64 = 0;
   const k = 1 + ys.length;
-  for (let j      = 0; j < k; ++j) ++count;
+  for (let j: i64 = 0; j < k; ++j) ++count;
   return count;
 }
 
@@ -22,9 +22,9 @@ function sum(ys       )                             {
                     
  
 
-function bound(ys       )                             {
-  let count      = 0;
-  for (let j      = 0; j < ys.length; ++j) ++count;
+function bound(ys: i64[]): i64                        {
+  let count: i64 = 0;
+  for (let j: i64 = 0; j < ys.length; ++j) ++count;
   return count;
 }
 
@@ -32,9 +32,9 @@ function bound(ys       )                             {
                     
  
 
-function scan(k     )                     {
-  let count      = 0;
-  for (let j      = 0; j < k; ++j) ++count;
+function scan(k: i64): i64                {
+  let count: i64 = 0;
+  for (let j: i64 = 0; j < k; ++j) ++count;
   return count;
 }
 
@@ -42,7 +42,7 @@ function scan(k     )                     {
              
  
 
-function passed(ys       )                             {
+function passed(ys: i64[]): i64                        {
   return scan(ys.length);
 }
 

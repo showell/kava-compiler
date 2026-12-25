@@ -19,6 +19,8 @@ a	11	name	put
 a	11	parameters	this
 a	11	parameters	x
 n	11	binding	Plain
+a	11	parameter_type	1	number
+a	11	result	number
 a	11	names	this
 a	11	names	x
 n	11	statements	Return
@@ -133,6 +135,8 @@ a	59	name	put
 a	59	parameters	this
 a	59	parameters	x
 n	59	binding	Plain
+a	59	parameter_type	1	i32
+a	59	result	number
 a	59	names	this
 a	59	names	x
 n	59	statements	Return
@@ -269,6 +273,8 @@ n	112	1	FunctionDefinition
 a	113	name	f
 a	113	parameters	a
 n	113	binding	Plain
+a	113	parameter_type	0	A
+a	113	result	number
 a	113	names	a
 n	113	statements	Return
 n	115	1	Call

@@ -5,6 +5,8 @@ n	2	1	FunctionDefinition
 a	3	name	same
 a	3	parameters	n
 n	3	binding	Plain
+a	3	parameter_type	0	i32
+a	3	result	i32
 a	3	names	n
 a	3	names	a
 a	3	names	b
@@ -18,6 +20,7 @@ n	7	1	ToName
 a	8	1	a
 a	8	2	Local	0	1
 a	8	3	5	9
+a	6	written	{ v: i32 }
 n	6	init	Initialized
 n	9	1	ObjectLit
 n	10	1	Field
@@ -36,6 +39,7 @@ n	16	1	ToName
 a	17	1	b
 a	17	2	Local	0	2
 a	17	3	6	9
+a	15	written	{ v: i32 }
 n	15	init	Initialized
 n	18	1	Name
 a	19	1	a
@@ -50,6 +54,7 @@ n	22	1	ToName
 a	23	1	c
 a	23	2	Local	0	3
 a	23	3	7	9
+a	21	written	{ v: i32 }
 n	21	init	Initialized
 n	24	1	ObjectLit
 n	25	1	Field
@@ -68,6 +73,7 @@ n	31	1	ToName
 a	32	1	found
 a	32	2	Local	0	4
 a	32	3	8	7
+a	30	written	i32
 n	30	init	Initialized
 n	33	1	Number
 a	34	1	0000000000000000
@@ -182,6 +188,7 @@ n	70	1	ToName
 a	71	1	t
 a	71	2	Local	0	1
 a	71	3	14	5
+a	69	written	i32
 n	69	init	Initialized
 n	72	1	Number
 a	73	1	0000000000000000
@@ -198,6 +205,7 @@ n	78	1	ToName
 a	79	1	i
 a	79	2	Local	0	0
 a	79	3	15	10
+a	77	written	i32
 n	77	init	Initialized
 n	80	1	Number
 a	81	1	0000000000000000

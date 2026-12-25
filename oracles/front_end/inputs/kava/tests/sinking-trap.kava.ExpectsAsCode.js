@@ -5,18 +5,18 @@
 // last map's empty cells overflow `count`, and the program ends with checked
 // mode's trap.
 // x86/remarks.shale holds its `sinking` remark, the sink's proof.
-function count_squares(cells           , width     , step     )      {
-  let count      = 0;
-  const cell_count      = cells.length;
-  for (let i      = 0; i < cell_count; ++i) {
+function count_squares(cells: boolean[], width: i64, step: i64): i64 {
+  let count: i64 = 0;
+  const cell_count: i64 = cells.length;
+  for (let i: i64 = 0; i < cell_count; ++i) {
     if (cells[i]) {
-      const row      = div_trunc(i, width);
-      const left      = i % width;
-      for (let right      = left + 1; right < width; ++right) {
-        const side      = right - left;
+      const row: i64 = div_trunc(i, width);
+      const left: i64 = i % width;
+      for (let right: i64 = left + 1; right < width; ++right) {
+        const side: i64 = right - left;
         if (cells[row * width + right]) {
-          const bottom_left      = (row + side) * width + left;
-          const bottom_right      = bottom_left + side;
+          const bottom_left: i64 = (row + side) * width + left;
+          const bottom_right: i64 = bottom_left + side;
           if (bottom_right < cells.length && cells[bottom_left] && cells[bottom_right]) ++count;
         } else { count = count + step; }
       }
@@ -25,7 +25,7 @@ function count_squares(cells           , width     , step     )      {
   return count;
 }
 
-const step      = 4000000000000000;
+const step: i64 = 4000000000000000;
 print_line(`${count_squares([true, true, true, true, true, true, true, true, true], 3, step)}`);
 print_line(`${count_squares([true, true, true, true, true, true], 3, step)}`);
 print_line(`${count_squares([true, false, false, false, false, false, false, false, false, false, false, false], 12, step)}`);

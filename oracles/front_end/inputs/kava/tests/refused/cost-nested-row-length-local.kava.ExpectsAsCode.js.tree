@@ -5,6 +5,8 @@ n	2	1	FunctionDefinition
 a	3	name	widest
 a	3	parameters	grid
 n	3	binding	Plain
+a	3	parameter_type	0	i64[][]
+a	3	result	i64
 a	3	names	grid
 a	3	names	w
 a	3	names	t
@@ -16,6 +18,7 @@ n	7	1	ToName
 a	8	1	w
 a	8	2	Local	0	1
 a	8	3	2	7
+a	6	written	i64
 n	6	init	Initialized
 n	9	1	Number
 a	10	1	0000000000000000
@@ -59,6 +62,7 @@ n	23	1	ToName
 a	24	1	t
 a	24	2	Local	0	2
 a	24	3	4	7
+a	22	written	i64
 n	22	init	Initialized
 n	25	1	Number
 a	26	1	0000000000000000
@@ -75,6 +79,7 @@ n	31	1	ToName
 a	32	1	i
 a	32	2	Local	0	0
 a	32	3	5	12
+a	30	written	i64
 n	30	init	Initialized
 n	33	1	Number
 a	34	1	0000000000000000

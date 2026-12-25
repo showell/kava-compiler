@@ -305,7 +305,8 @@ let () =
   check_outcome "extends of a class declared earlier in the same scope" "function f() { class A {} class B extends A {} }" "parsed";
   check_outcome "extends of a class declared earlier in an enclosing scope" "class A {} function f() { class B extends A {} }" "parsed";
   let type_argument = "a type argument on `new` is kava's, read in a .kava file; JavaScript reads `new Set<i64>(xs)` as the comparisons `(new Set < i64) > (xs)`" in
-  check_outcome "a type argument on new" "const s = new Set<i64>([1]);" ("1:18 " ^ type_argument);
+  check_outcome "a Set's type argument on new, read as TypeScript reads it (Steve 12-17: \"We generally want to match TypeScript more than JavaScript\")" "const s = new Set<i64>([1]);" "parsed";
+  check_outcome "a type argument on a class's new" "const s = new Foo<i64>([1]);" ("1:18 " ^ type_argument);
   check_outcome "new's instance compared, in parentheses" "const b = (new Set) < 3;" "parsed";
   check_outcome "new's instance compared, after its arguments" "const b = new Set() < 3;" "parsed";
   check_outcome "a function as an if's lone body" "if (x) function f() {}" "1:8 unsupported: a function declared as the lone body of `if`, `while` or `for` (put it in a block)";

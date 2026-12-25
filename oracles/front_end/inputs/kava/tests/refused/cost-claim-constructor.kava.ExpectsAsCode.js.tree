@@ -35,6 +35,7 @@ n	17	1	ToName
 a	18	1	s
 a	18	2	Local	0	2
 a	18	3	4	9
+a	16	written	i64
 n	16	init	Initialized
 n	19	1	Number
 a	20	1	0000000000000000

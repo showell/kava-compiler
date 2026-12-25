@@ -1,12 +1,12 @@
 // An item read at a typed record's field: the near miss of
 // refused/object-untyped-index.kava.
-                                         
-                               
+type Person = { name: string, age: i32 };
+type Stats = { oldestAt: i32 };
 
-function greet(name        )         {
+function greet(name: string): string {
   return `hello ${name}`;
 }
 
-const people           = [{ name: "ada", age: 40 }];
-const stats        = { oldestAt: 0 };
+const people: Person[] = [{ name: "ada", age: 40 }];
+const stats: Stats = { oldestAt: 0 };
 print_line(greet(people[stats.oldestAt].name));

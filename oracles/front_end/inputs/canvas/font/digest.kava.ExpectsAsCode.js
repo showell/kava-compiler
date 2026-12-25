@@ -5,13 +5,13 @@
 // canvas/font/demo.kava in front of this, runs it checked and stripped, and
 // holds both to digest.mjs's lines.
 
-function digest_demo()       {
-	const polys                = font_demo();
-	let coords         = 0;
-	let points         = 0;
-	let colours         = 0;
-	let order         = 0;
-	let at         = 0;
+function digest_demo(): void {
+	const polys: FontPolygon[] = font_demo();
+	let coords: number = 0;
+	let points: number = 0;
+	let colours: number = 0;
+	let order: number = 0;
+	let at: number = 0;
 	for (const p of polys) {
 		for (const v of p.pts) {
 			coords += v;
@@ -25,7 +25,7 @@ function digest_demo()       {
 	print_line(`${"width ROC=" + math_round(font_width("ROC", 11, 0.055) * 1000) + " 91:23=" + math_round(font_width("91:23", 11, 0.055) * 1000) + " GOAL=" + math_round(font_width("GOALLLLLL!", 60, 0.03) * 1000)}`);
 }
 
-function main()       {
+function main(): void {
 	digest_demo();
 }
 

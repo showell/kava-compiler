@@ -1,8 +1,8 @@
-const XS        = [];
+const XS: i64[] = [];
 function u(a = XS) {
   a[3] = 1;
 }
-function g()      {
+function g(): i64 {
   u();
   return XS.length;
 }

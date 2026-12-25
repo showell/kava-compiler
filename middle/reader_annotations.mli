@@ -1,5 +1,7 @@
 val annotation : Reader_state.t -> is_proved:bool -> Reader_facts.typed
 
+val member_annotation : Reader_state.t -> is_proved:bool -> Reader_facts.typed
+
 val made_type : Reader_state.t -> made:string -> unit
 
 val class_type_argument_refusal : string -> string

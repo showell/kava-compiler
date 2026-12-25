@@ -68,7 +68,7 @@ let compilers_tree (resolved : Resolve.resolved_program) : Ast.program =
 let expect_spans (resolved : Resolve.resolved_program) : Edits.span array =
   Array.of_list
     (List.filter_map
-       (fun (item : Ast.item) -> match item with Expect { span; _ } -> Some { Edits.start = span.start_offset; stop = span.end_offset } | Statement _ -> None)
+       (fun (item : Ast.item) -> match item with Expect { span; _ } -> Some { Edits.start = span.start_offset; stop = span.end_offset } | Statement _ | Type_alias _ -> None)
        resolved.tree.items)
 
 let is_inside_any (spans : Edits.span array) offset : bool =

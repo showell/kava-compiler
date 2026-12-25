@@ -8,6 +8,7 @@ n	4	1	ToName
 a	5	1	STASH
 a	5	2	Local	0	0
 a	5	3	1	5
+a	3	written	i32[][]
 n	3	init	Initialized
 n	6	1	ArrayLit
 a	7	2	1	22
@@ -18,6 +19,9 @@ a	9	name	main
 a	9	parameters	xs
 a	9	parameters	from
 n	9	binding	Plain
+a	9	parameter_type	0	i32[]
+a	9	parameter_type	1	i32
+a	9	result	i32
 a	9	names	xs
 a	9	names	from
 a	9	names	t
@@ -44,6 +48,7 @@ n	19	1	ToName
 a	20	1	t
 a	20	2	Local	0	2
 a	20	3	4	7
+a	18	written	i32
 n	18	init	Initialized
 n	21	1	Number
 a	22	1	0000000000000000

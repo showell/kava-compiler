@@ -3,20 +3,20 @@
 // local, the object never allocated. `point` is small enough to be put in
 // line, so its literal is the loop's own; `area`'s and `q`'s are local to
 // begin with. Fields of numbers, booleans and strings.
-function area(w     , h     )      {
-  const r                     = { w: w, h: h };
+function area(w: i32, h: i32): i32 {
+  const r: { w: i32, h: i32 } = { w: w, h: h };
   return r.w * r.h;
 }
 
-function point(x     , y     )                     {
+function point(x: i32, y: i32): { x: i32, y: i32 } {
   return { x: x, y: y };
 }
 
-let total         = 0;
-let names         = "";
-for (let i      = 0; i < 100; ++i) {
-  const p                     = point(i, i + 1);
-  const q                                                   = { x: p.x * 2, y: to_number(p.y) - 0.5, on: i % 2 === 0, name: "q" };
+let total: number = 0;
+let names: string = "";
+for (let i: i32 = 0; i < 100; ++i) {
+  const p: { x: i32, y: i32 } = point(i, i + 1);
+  const q: { x: i32, y: number, on: boolean, name: string } = { x: p.x * 2, y: to_number(p.y) - 0.5, on: i % 2 === 0, name: "q" };
   if (q.on) {
     total = total + to_number(q.x);
   } else {

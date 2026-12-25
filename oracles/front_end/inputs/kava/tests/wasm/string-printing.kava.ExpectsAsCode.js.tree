@@ -107,6 +107,7 @@ n	45	1	ToName
 a	46	1	total
 a	46	2	Local	0	0
 a	46	3	10	5
+a	44	written	i32
 n	44	init	Initialized
 n	47	1	Number
 a	48	1	0000000000000000
@@ -123,6 +124,7 @@ n	53	1	ToName
 a	54	1	i
 a	54	2	Local	0	0
 a	54	3	11	10
+a	52	written	i32
 n	52	init	Initialized
 n	55	1	Number
 a	56	1	3ff0000000000000

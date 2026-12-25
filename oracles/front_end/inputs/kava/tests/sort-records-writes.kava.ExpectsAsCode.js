@@ -2,9 +2,9 @@
 // a record it holds: this one writes an item it compares, as JavaScript
 // allows, and kava accepts it (the items aren't lent read-only to a
 // comparator). The sort's order is then JavaScript's own.
-                                    
+type Person = { id: i64, age: i32 };
 
-const people           = [{ id: 2, age: 30 }, { id: 1, age: 40 }];
+const people: Person[] = [{ id: 2, age: 30 }, { id: 1, age: 40 }];
 people.sort((a, b) => {
   a.age = 0;
   return a.age - b.age;

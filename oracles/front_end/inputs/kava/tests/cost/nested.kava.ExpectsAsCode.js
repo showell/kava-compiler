@@ -4,8 +4,8 @@
 // length no claim names. Rows stored into a holder that is walked but
 // whose rows are only indexed, a fresh row stored and walked, and an unclaimed
 // helper that walks its parameter but no item.
-function firsts(grid         )                               {
-  let t      = 0;
+function firsts(grid: i64[][]): i64                          {
+  let t: i64 = 0;
   for (const row of grid) t += row[0];
   return t;
 }
@@ -14,10 +14,10 @@ function firsts(grid         )                               {
                                       
  
 
-function pairs(grid         )                               {
-  let t      = 0;
+function pairs(grid: i64[][]): i64                          {
+  let t: i64 = 0;
   for (const row of grid) {
-    const first      = 0;
+    const first: i32 = 0;
     for (const d of [first, 1]) t += row[d];
   }
   return t;
@@ -27,12 +27,12 @@ function pairs(grid         )                               {
                                       
  
 
-function stacked(grid         )                               {
-  let t      = 0;
-  const g2          = [];
+function stacked(grid: i64[][]): i64                          {
+  let t: i64 = 0;
+  const g2: i64[][] = [];
   for (const row of grid) g2.push(row);
   for (const r of g2) t += r[0];
-  const h                  = new Map();
+  const h: Map<i64, i64[]> = new Map();
   h.set(0, [1, 2]);
   const first = h.get(0);
   for (const c of first) t += c;
@@ -43,13 +43,13 @@ function stacked(grid         )                               {
                                       
  
 
-function count(g         )      {
-  let t      = 0;
+function count(g: i64[][]): i64 {
+  let t: i64 = 0;
   for (const r of g) t += r[0];
   return t;
 }
 
-function counted(grid         )                               {
+function counted(grid: i64[][]): i64                          {
   return count(grid);
 }
 

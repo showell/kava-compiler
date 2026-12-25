@@ -233,6 +233,7 @@ n	90	1	ToName
 a	91	1	shelves
 a	91	2	Local	0	4
 a	91	3	31	11
+a	89	written	Map<string, number[]>
 n	89	init	Initialized
 n	92	1	New
 n	93	1	Name
@@ -249,6 +250,7 @@ n	97	1	ToName
 a	98	1	a
 a	98	2	Local	0	5
 a	98	3	32	9
+a	96	written	number[]
 n	96	init	Initialized
 n	99	1	ArrayLit
 n	100	1	Single
@@ -269,6 +271,7 @@ n	107	1	ToName
 a	108	1	b
 a	108	2	Local	0	6
 a	108	3	33	9
+a	106	written	number[]
 n	106	init	Initialized
 n	109	1	ArrayLit
 n	110	1	Single
@@ -512,6 +515,7 @@ n	209	1	ToName
 a	210	1	c
 a	210	2	Local	0	8
 a	210	3	41	9
+a	208	written	number[]
 n	208	init	Initialized
 n	211	1	ArrayLit
 n	212	1	Single
@@ -546,6 +550,7 @@ n	225	1	ToName
 a	226	1	total
 a	226	2	Local	0	9
 a	226	3	43	5
+a	224	written	i64
 n	224	init	Initialized
 n	227	1	Number
 a	228	1	0000000000000000
@@ -890,6 +895,7 @@ n	377	1	ToName
 a	378	1	point
 a	378	2	Local	0	15
 a	378	3	61	11
+a	376	written	{ x: number, y: number }
 n	376	init	Initialized
 n	379	1	ObjectLit
 n	380	1	Field
@@ -930,6 +936,7 @@ n	396	1	ToName
 a	397	1	counts
 a	397	2	Local	0	17
 a	397	3	63	11
+a	395	written	number[]
 n	395	init	Initialized
 n	398	1	ArrayLit
 n	399	1	Single
@@ -973,6 +980,7 @@ n	416	1	ToName
 a	417	1	sum
 a	417	2	Local	0	19
 a	417	3	65	5
+a	415	written	number
 n	415	init	Initialized
 n	418	1	Number
 a	419	1	0000000000000000

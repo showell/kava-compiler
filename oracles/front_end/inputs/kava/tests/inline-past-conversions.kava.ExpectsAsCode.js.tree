@@ -6,6 +6,9 @@ a	3	name	step
 a	3	parameters	run
 a	3	parameters	op
 n	3	binding	Plain
+a	3	parameter_type	0	i64
+a	3	parameter_type	1	i64
+a	3	result	i64
 a	3	names	run
 a	3	names	op
 n	3	statements	If
@@ -53,6 +56,9 @@ a	19	name	quarters
 a	19	parameters	places
 a	19	parameters	program
 n	19	binding	Plain
+a	19	parameter_type	0	i64[]
+a	19	parameter_type	1	i64
+a	19	result	i64
 a	19	names	places
 a	19	names	program
 a	19	names	run
@@ -64,6 +70,7 @@ n	23	1	ToName
 a	24	1	run
 a	24	2	Local	0	2
 a	24	3	17	7
+a	22	written	i64
 n	22	init	Initialized
 n	25	1	Number
 a	26	1	3ff0000000000000
@@ -140,6 +147,8 @@ n	50	1	FunctionDefinition
 a	51	name	widened
 a	51	parameters	n
 n	51	binding	Plain
+a	51	parameter_type	0	i32
+a	51	result	i64
 a	51	names	n
 a	51	names	run
 n	51	statements	Declare
@@ -150,6 +159,7 @@ n	55	1	ToName
 a	56	1	run
 a	56	2	Local	0	1
 a	56	3	23	7
+a	54	written	i64
 n	54	init	Initialized
 n	57	1	Number
 a	58	1	0000000000000000
@@ -166,6 +176,7 @@ n	63	1	ToName
 a	64	1	i
 a	64	2	Local	0	0
 a	64	3	24	12
+a	62	written	i32
 n	62	init	Initialized
 n	65	1	Number
 a	66	1	0000000000000000
@@ -242,6 +253,7 @@ n	1	statements	FunctionDeclaration
 n	90	1	FunctionDefinition
 a	91	name	three
 n	91	binding	Plain
+a	91	result	i64
 n	91	statements	Return
 n	93	1	Number
 a	94	1	4008000000000000
@@ -255,6 +267,8 @@ n	95	1	FunctionDefinition
 a	96	name	threes
 a	96	parameters	n
 n	96	binding	Plain
+a	96	parameter_type	0	i64
+a	96	result	i64
 a	96	names	n
 a	96	names	total
 n	96	statements	Declare
@@ -265,6 +279,7 @@ n	100	1	ToName
 a	101	1	total
 a	101	2	Local	0	1
 a	101	3	33	7
+a	99	written	i64
 n	99	init	Initialized
 n	102	1	Number
 a	103	1	0000000000000000
@@ -281,6 +296,7 @@ n	108	1	ToName
 a	109	1	i
 a	109	2	Local	0	0
 a	109	3	34	12
+a	107	written	i64
 n	107	init	Initialized
 n	110	1	Number
 a	111	1	0000000000000000
@@ -342,6 +358,8 @@ n	128	1	FunctionDefinition
 a	129	name	chosen
 a	129	parameters	n
 n	129	binding	Plain
+a	129	parameter_type	0	i64
+a	129	result	i64
 a	129	names	n
 a	129	names	run
 n	129	statements	Declare
@@ -352,6 +370,7 @@ n	133	1	ToName
 a	134	1	run
 a	134	2	Local	0	1
 a	134	3	40	7
+a	132	written	i64
 n	132	init	Initialized
 n	135	1	Number
 a	136	1	0000000000000000
@@ -368,6 +387,7 @@ n	141	1	ToName
 a	142	1	i
 a	142	2	Local	0	0
 a	142	3	41	12
+a	140	written	i64
 n	140	init	Initialized
 n	143	1	Number
 a	144	1	0000000000000000
@@ -561,6 +581,8 @@ n	210	1	FunctionDefinition
 a	211	name	divided
 a	211	parameters	n
 n	211	binding	Plain
+a	211	parameter_type	0	i64
+a	211	result	i64
 a	211	names	n
 a	211	names	total
 n	211	statements	Declare
@@ -571,6 +593,7 @@ n	215	1	ToName
 a	216	1	total
 a	216	2	Local	0	1
 a	216	3	56	7
+a	214	written	i64
 n	214	init	Initialized
 n	217	1	Number
 a	218	1	0000000000000000
@@ -587,6 +610,7 @@ n	223	1	ToName
 a	224	1	i
 a	224	2	Local	0	0
 a	224	3	57	12
+a	222	written	i64
 n	222	init	Initialized
 n	225	1	Number
 a	226	1	3ff0000000000000

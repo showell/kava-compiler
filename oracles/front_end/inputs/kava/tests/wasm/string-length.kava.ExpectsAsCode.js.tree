@@ -92,6 +92,7 @@ n	35	1	ToName
 a	36	1	s
 a	36	2	Local	0	0
 a	36	3	6	5
+a	34	written	string
 n	34	init	Initialized
 n	37	1	Text
 a	38	1	

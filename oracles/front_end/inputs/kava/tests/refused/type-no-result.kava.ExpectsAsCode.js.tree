@@ -20,6 +20,7 @@ n	9	1	ToName
 a	10	1	rows
 a	10	2	Local	0	1
 a	10	3	4	7
+a	8	written	number
 n	8	init	Initialized
 n	11	1	Call
 n	12	1	Name

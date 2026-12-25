@@ -7,6 +7,10 @@ a	3	parameters	scale
 a	3	parameters	limit
 a	3	parameters	weight
 n	3	binding	Plain
+a	3	parameter_type	0	number
+a	3	parameter_type	1	number
+a	3	parameter_type	2	number
+a	3	result	number
 a	3	names	scale
 a	3	names	limit
 a	3	names	weight
@@ -20,6 +24,7 @@ n	7	1	ToName
 a	8	1	total
 a	8	2	Local	0	3
 a	8	3	16	7
+a	6	written	number
 n	6	init	Initialized
 n	9	1	Number
 a	10	1	0000000000000000
@@ -33,6 +38,7 @@ n	13	1	ToName
 a	14	1	step_K
 a	14	2	Local	0	4
 a	14	3	18	9
+a	12	written	number
 n	12	init	Initialized
 n	15	1	Binary
 a	16	1	Add

@@ -1,5 +1,5 @@
-function g()      {
-  const xs        = [1];
+function g(): i64 {
+  const xs: i64[] = [1];
   xs?.fill(0)[7] = 1;
   return xs.length;
 }

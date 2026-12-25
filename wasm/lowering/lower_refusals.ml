@@ -356,8 +356,8 @@ and plain_expression facts own ~at (e : expression) =
   | Function f -> refuse "a function value (closures come later)" (Some f.position)
   | Written _ -> .
   | New _ when Map_forms.is_made e -> ()
-  | New (_, _, position) when Map_forms.is_made_with_source e -> refuse "a Map or a Set made from items (`new Set(xs)`)" (Some position)
-  | New (_, _, position) -> refuse "`new` (classes come at W9)" (Some position)
+  | New (_, _, _, position) when Map_forms.is_made_with_source e -> refuse "a Map or a Set made from items (`new Set(xs)`)" (Some position)
+  | New (_, _, _, position) -> refuse "`new` (classes come at W9)" (Some position)
   | Instance _ -> refuse "a class instance (classes come at W9)" at
   | Instance_of (_, _, _, position) -> refuse "`instanceof`" (Some position)
 
@@ -420,7 +420,7 @@ let statement_expression facts own ~at (e : expression) =
       match arguments with
       | [ Single e ] -> expression facts own ~at:(Some position) e
       | _ -> refuse "print_line of other than one string" (Some position))
-  | New (_, _, position) when Map_forms.is_made e -> refuse "a Map or a Set made and dropped" (Some position)
+  | New (_, _, _, position) when Map_forms.is_made e -> refuse "a Map or a Set made and dropped" (Some position)
   | _ -> expression facts own ~at e
 
 let rec statement facts own ~result ~top ~at (s : statement) =
@@ -600,7 +600,7 @@ and comparator_checked facts (comparator : declared_function) =
       | Template (_, _, []) -> refused "writes a template (it allocates)" (Some f.position)
       | Array_lit (_, position) -> refused "writes an array (it allocates)" (Some position)
       | Object_lit (_, position) -> refused "writes an object (it allocates)" (Some position)
-      | New (_, _, position) -> refused "calls `new` (it allocates)" (Some position)
+      | New (_, _, _, position) -> refused "calls `new` (it allocates)" (Some position)
       | Function definition -> refused "writes a function" (Some definition.position)
       | Null | Undefined -> refused "reads null or undefined" (Some f.position)
       | Optional_member { position; _ } | Optional_index { position; _ } | Optional_call { position; _ } -> refused "reads an optional form" (Some position)

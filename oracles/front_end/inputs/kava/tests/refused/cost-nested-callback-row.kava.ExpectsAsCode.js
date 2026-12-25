@@ -1,5 +1,5 @@
-function main(grid          )                                  {
-  let t      = 0;
+function main(grid: string[]): i64                             {
+  let t: i64 = 0;
   grid.for_each((row) => {
     for (const c of row) ++t;
   });

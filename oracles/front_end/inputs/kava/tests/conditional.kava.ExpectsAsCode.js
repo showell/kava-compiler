@@ -1,13 +1,13 @@
 // A conditional gives each side the type of the place it goes to, so a
 // fresh `[]` or record on either side fits it, as it would standing alone.
 // queens.kava's `focus >= 0 ? e.before.slice(0, focus) : []` motivated it.
-                            
+type P = { x: i32, y: i32 };
 
-function below(cols       , focus     )        {
+function below(cols: i32[], focus: i32): i32[] {
   return focus >= 0 ? cols.slice(0, focus) : [];
 }
 
-function origin(p   , keep         )    {
+function origin(p: P, keep: boolean): P {
   return keep ? p : { x: 0, y: 0 };
 }
 

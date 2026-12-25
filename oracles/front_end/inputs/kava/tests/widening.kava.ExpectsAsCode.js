@@ -3,29 +3,29 @@
 // port (canvas/campfire/campfire.kava) typed 17 loop counters `number` to
 // dodge a `toNumber` at every use (canvas/campfire/FRICTION.md), and the
 // wasm ports (kava/tests/wasm/) wrote the same conversions by hand.
-function scale(x        , k        )         {
+function scale(x: number, k: number): number {
   return x * k;
 }
 
-function next(n     )      {
+function next(n: i64): i64 {
   return n + 1;
 }
 
-const words           = ["a", "b", "c"];
-let seen      = 0;
-for (let i      = 0; i < words.length; ++i) {
+const words: string[] = ["a", "b", "c"];
+let seen: i32 = 0;
+for (let i: i32 = 0; i < words.length; ++i) {
   seen += 1;
 }
 print_line(`${seen}`);
 
-const i      = 7;
-const half         = i / 2;
+const i: i32 = 7;
+const half: number = i / 2;
 print_line(`${half} ${i ** 2}`);
-const mixed         = i + 0.5;
+const mixed: number = i + 0.5;
 print_line(`${mixed} ${scale(i, 1.5)} ${next(i)}`);
-const wide      = i;
-const sum      = wide + i;
+const wide: i64 = i;
+const sum: i64 = wide + i;
 print_line(`${wide} ${sum}`);
-const big      = 2147483647;
-const past      = big + words.length;
+const big: i32 = 2147483647;
+const past: i64 = big + words.length;
 print_line(`${past}`);

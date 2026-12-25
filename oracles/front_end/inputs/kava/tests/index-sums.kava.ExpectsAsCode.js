@@ -3,21 +3,21 @@
 // the edges that pass: the first item, the last (a sum one below the
 // length), and a difference; and the shapes left as they were: a sum
 // whose operand is added after the read's array, `j + a * b`.
-function sums(cells           , n     )      {
-  let count      = 0;
-  for (let i      = 0; i < n; ++i) {
-    for (let j      = 0; j < n; ++j) {
+function sums(cells: boolean[], n: i64): i64 {
+  let count: i64 = 0;
+  for (let i: i64 = 0; i < n; ++i) {
+    for (let j: i64 = 0; j < n; ++j) {
       if (cells[i + j]) ++count;
       if (cells[cells.length - 1 - j]) ++count;
     }
   }
   return count;
 }
-function swapped(cells           , x     , y     , n     )      {
-  const a      = x % 1073741824;
-  const b      = y % 1073741824;
-  let count      = 0;
-  for (let j      = 0; j < n; ++j) {
+function swapped(cells: boolean[], x: i64, y: i64, n: i64): i64 {
+  const a: i64 = x % 1073741824;
+  const b: i64 = y % 1073741824;
+  let count: i64 = 0;
+  for (let j: i64 = 0; j < n; ++j) {
     if (cells[j + a * b]) ++count;
   }
   return count;

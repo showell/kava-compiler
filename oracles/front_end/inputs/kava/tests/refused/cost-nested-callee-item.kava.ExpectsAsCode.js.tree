@@ -5,6 +5,8 @@ n	2	1	FunctionDefinition
 a	3	name	walk
 a	3	parameters	g
 n	3	binding	Plain
+a	3	parameter_type	0	i64[][]
+a	3	result	i64
 a	3	names	g
 a	3	names	t
 n	3	statements	Declare
@@ -15,6 +17,7 @@ n	7	1	ToName
 a	8	1	t
 a	8	2	Local	0	1
 a	8	3	2	7
+a	6	written	i64
 n	6	init	Initialized
 n	9	1	Number
 a	10	1	0000000000000000
@@ -76,6 +79,8 @@ n	29	1	FunctionDefinition
 a	30	name	main
 a	30	parameters	grid
 n	30	binding	Plain
+a	30	parameter_type	0	i64[][]
+a	30	result	i64
 a	30	names	grid
 n	30	statements	Return
 n	32	1	Call

@@ -1,7 +1,7 @@
-function spans(xs       )                                {
-  let t      = 0;
+function spans(xs: i32[]): i32                           {
+  let t: i32 = 0;
   for (const x of xs) {
-    for (let i      = 0; i < x; ++i) ++t;
+    for (let i: i32 = 0; i < x; ++i) ++t;
   }
   return t;
 }

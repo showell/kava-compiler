@@ -7,6 +7,10 @@ a	3	parameters	xs
 a	3	parameters	k
 a	3	parameters	rs
 n	3	binding	Plain
+a	3	parameter_type	0	i64[]
+a	3	parameter_type	1	i64
+a	3	parameter_type	2	{ length: i64 }
+a	3	result	i64
 a	3	names	xs
 a	3	names	k
 a	3	names	rs
@@ -48,6 +52,7 @@ n	18	1	ToName
 a	19	1	c
 a	19	2	Local	0	4
 a	19	3	4	7
+a	17	written	i64
 n	17	init	Initialized
 n	20	1	Number
 a	21	1	0000000000000000

@@ -5,6 +5,8 @@ n	2	1	FunctionDefinition
 a	3	name	kept
 a	3	parameters	x
 n	3	binding	Plain
+a	3	parameter_type	0	i64
+a	3	result	i64
 a	3	names	x
 n	3	statements	Return
 n	5	1	Name
@@ -23,6 +25,7 @@ n	9	1	ToName
 a	10	1	bottom
 a	10	2	Local	0	1
 a	10	3	6	7
+a	8	written	i64
 n	8	init	Initialized
 n	11	1	Call
 n	12	1	Name
@@ -46,6 +49,7 @@ n	19	1	ToName
 a	20	1	one
 a	20	2	Local	0	2
 a	20	3	7	7
+a	18	written	i64
 n	18	init	Initialized
 n	21	1	Call
 n	22	1	Name

@@ -30,7 +30,7 @@ function main() {
   print_line(`${s.length} ${s[s.length - 2]} ${s[s.length - 1]} ${"s ends " + s[s.length - 1]}`);
   print_line(`${seen["a"]} ${seen[s] === undefined} ${counts.size}`);
   const literal = "kept";
-      let t         = literal;
+      let t: string = literal;
   t = t + "s";
   print_line(`${literal} ${t}`);
   const n = keep(    s);

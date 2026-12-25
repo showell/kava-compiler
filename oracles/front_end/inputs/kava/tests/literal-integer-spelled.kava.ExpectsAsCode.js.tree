@@ -8,6 +8,7 @@ n	4	1	ToName
 a	5	1	i
 a	5	2	Local	0	0
 a	5	3	3	7
+a	3	written	i32
 n	3	init	Initialized
 n	6	1	Number
 a	7	1	4000000000000000
@@ -21,6 +22,7 @@ n	10	1	ToName
 a	11	1	j
 a	11	2	Local	0	1
 a	11	3	4	5
+a	9	written	i64
 n	9	init	Initialized
 n	12	1	Number
 a	13	1	4000000000000000
@@ -49,6 +51,8 @@ n	20	1	FunctionDefinition
 a	21	name	f
 a	21	parameters	n
 n	21	binding	Plain
+a	21	parameter_type	0	i32
+a	21	result	i32
 a	21	names	n
 n	21	statements	Return
 n	23	1	Name
@@ -140,6 +144,7 @@ n	1	statements	FunctionDeclaration
 n	59	1	FunctionDefinition
 a	60	name	g
 n	60	binding	Plain
+a	60	result	i32
 n	60	statements	Return
 n	62	1	Number
 a	63	1	4000000000000000
@@ -156,6 +161,7 @@ n	66	1	ToName
 a	67	1	xs
 a	67	2	Local	0	7
 a	67	3	15	7
+a	65	written	i32[]
 n	65	init	Initialized
 n	68	1	ArrayLit
 n	69	1	Single
@@ -176,6 +182,7 @@ n	76	1	ToName
 a	77	1	k
 a	77	2	Local	0	8
 a	77	3	16	7
+a	75	written	i32
 n	75	init	Initialized
 n	78	1	Number
 a	79	1	4008000000000000

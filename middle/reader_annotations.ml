@@ -3,17 +3,21 @@ module S = Reader_state
 let class_type_argument_refusal made =
   "a type argument on `new` is read for `Map`, `Set` and `Array`; an instance of `" ^ made ^ "` has its class's type, so write `new " ^ made ^ "(...)`"
 
-let annotation st ~is_proved : Reader_facts.typed =
+let annotated st ~is_proved ~delete : Reader_facts.typed =
   let at = S.at st in
   let read = match Written_shapes.shape_at (S.tokens st) (Tokens.next at) with Ok read -> read | Error fault -> S.refuse_at st fault.at fault.why in
   let shape = Type_aliases.resolved (S.aliases st) read.shape in
   let written = S.one_line st { first = Tokens.next at; past = read.next } in
-  S.delete_stretch st { first = at; past = read.next };
+  delete st { Reader_facts.first = at; past = read.next };
   let is_fact : bool = is_proved && S.code st = Ordinary in
   if not is_fact then
     S.record st (fun b -> { b with drafted = { addition = Type_annotation { written }; index = at } :: b.drafted });
   S.set_place st read.next;
   ({ shape; written } : Reader_facts.typed)
+
+let annotation st ~is_proved = annotated st ~is_proved ~delete:S.delete_type
+
+let member_annotation st ~is_proved = annotated st ~is_proved ~delete:S.delete_stretch
 
 let made_type st ~made =
   let at = S.at st in
@@ -30,7 +34,7 @@ let made_type st ~made =
   | Some read ->
     let shape = Type_aliases.resolved (S.aliases st) read.shape in
     let written = S.one_line st { first = at; past = read.next } in
-    S.delete_stretch st { first = Tokens.next at; past = read.next };
+    S.delete_type st { first = Tokens.next at; past = read.next };
     if S.code st = Ordinary then
       S.record st (fun b -> { b with typed_makes = { made_offset = Tokens.start_offset (S.tokens st) at; shape; written } :: b.typed_makes })
     else S.record st (fun b -> { b with drafted = { addition = Type_annotation { written }; index = at } :: b.drafted });
@@ -67,7 +71,7 @@ let add_signature st ~site ~(parameters : Reader_facts.parameter list) ~(result 
 let result_type st : Reader_facts.result_type =
   if S.is_punct st ":" && (S.next_token st).kind = Name "void" then begin
     let past = Tokens.plus (S.at st) 2 in
-    S.delete_stretch st { first = S.at st; past };
+    S.delete_type st { first = S.at st; past };
     S.set_place st past;
     Void_result
   end

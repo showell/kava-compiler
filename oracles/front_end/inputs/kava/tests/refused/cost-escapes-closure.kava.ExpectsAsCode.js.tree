@@ -5,6 +5,8 @@ n	2	1	FunctionDefinition
 a	3	name	f
 a	3	parameters	xs
 n	3	binding	Plain
+a	3	parameter_type	0	i64[]
+a	3	result	i64
 a	3	names	xs
 a	3	names	n0
 a	3	names	keep
@@ -36,6 +38,7 @@ n	14	1	ToName
 a	15	1	keep
 a	15	2	Local	0	2
 a	15	3	3	7
+a	13	written	i64[]
 n	13	init	Initialized
 n	16	1	ArrayLit
 a	17	2	3	21
@@ -60,6 +63,7 @@ n	25	1	ToName
 a	26	1	s
 a	26	2	Local	0	3
 a	26	3	5	7
+a	24	written	i64
 n	24	init	Initialized
 n	27	1	Number
 a	28	1	0000000000000000
@@ -76,6 +80,7 @@ n	33	1	ToName
 a	34	1	i
 a	34	2	Local	0	0
 a	34	3	6	12
+a	32	written	i64
 n	32	init	Initialized
 n	35	1	Number
 a	36	1	0000000000000000
@@ -160,6 +165,8 @@ n	65	1	FunctionDefinition
 a	66	name	stash
 a	66	parameters	a
 n	66	binding	Plain
+a	66	parameter_type	0	i64[]
+a	66	result	void
 a	66	names	a
 n	66	statements	Expression
 n	68	1	Assign
@@ -181,6 +188,7 @@ n	3	statements	FunctionDeclaration
 n	72	1	FunctionDefinition
 a	73	name	grow
 n	73	binding	Plain
+a	73	result	void
 n	73	statements	Expression
 n	75	1	Call
 n	76	1	Member

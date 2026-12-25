@@ -1,10 +1,10 @@
 // One trap: an i64 record field's `+=` past 2^53 - 1 ends the program, after the near miss
 // beside it. A trap can't be caught (kava/LANGUAGE.md, 2.4; general policy).
-function credit(account                                 , amount     )       {
+function credit(account: { owner: string, balance: i64 }, amount: i64): void {
   account.balance += amount;
 }
 
-const account                                  = { owner: "ada", balance: 0 };
+const account: { owner: string, balance: i64 } = { owner: "ada", balance: 0 };
 credit(account, 9007199254740991);
 print_line(`${account.balance}`);
 credit(account, 1);

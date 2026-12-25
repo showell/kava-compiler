@@ -1,6 +1,6 @@
 // One trap: `toI32` of an i64 no i32 holds ends the program, after the near miss
 // beside it. A trap can't be caught (kava/LANGUAGE.md, 2.4; general policy).
-function narrow(v     )      {
+function narrow(v: i64): i32 {
   return to_i32(v);
 }
 

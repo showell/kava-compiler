@@ -1,6 +1,6 @@
 class C {
                 
-  constructor(n        ) {
+  constructor(n: number) {
     this.n = n;
   }
 }

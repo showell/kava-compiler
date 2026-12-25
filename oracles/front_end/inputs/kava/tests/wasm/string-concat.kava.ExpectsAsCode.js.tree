@@ -8,6 +8,7 @@ n	4	1	ToName
 a	5	1	s
 a	5	2	Local	0	0
 a	5	3	3	5
+a	3	written	string
 n	3	init	Initialized
 n	6	1	Text
 a	7	1	
@@ -23,6 +24,7 @@ n	12	1	ToName
 a	13	1	i
 a	13	2	Local	0	0
 a	13	3	4	10
+a	11	written	i32
 n	11	init	Initialized
 n	14	1	Number
 a	15	1	0000000000000000
@@ -91,6 +93,7 @@ n	39	1	ToName
 a	40	1	t
 a	40	2	Local	0	1
 a	40	3	8	5
+a	38	written	string
 n	38	init	Initialized
 n	41	1	Text
 a	42	1	x
@@ -106,6 +109,7 @@ n	47	1	ToName
 a	48	1	i
 a	48	2	Local	0	0
 a	48	3	9	10
+a	46	written	i32
 n	46	init	Initialized
 n	49	1	Number
 a	50	1	0000000000000000
@@ -172,6 +176,7 @@ n	74	1	ToName
 a	75	1	u
 a	75	2	Local	0	2
 a	75	3	13	5
+a	73	written	string
 n	73	init	Initialized
 n	76	1	Text
 a	77	1	
@@ -184,6 +189,7 @@ n	80	1	ToName
 a	81	1	n
 a	81	2	Local	0	3
 a	81	3	14	5
+a	79	written	i32
 n	79	init	Initialized
 n	82	1	Number
 a	83	1	0000000000000000

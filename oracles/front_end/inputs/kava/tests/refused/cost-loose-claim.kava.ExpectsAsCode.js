@@ -1,9 +1,9 @@
 // A claim is exact, not an upper bound: the sketch's good dedupe, a Set's
 // `has` and `add` in one loop, claimed quadratic. kava/tests/cost/dedupe.kava
 // is the same function claimed linear, which holds.
-function dedupe(xs          )                                     {
-  const seen              = new Set();
-  const out           = [];
+function dedupe(xs: string[]): string[]                           {
+  const seen: Set<string> = new Set();
+  const out: string[] = [];
   for (const x of xs) {
     if (!seen.has(x)) { seen.add(x); out.push(x); }
   }

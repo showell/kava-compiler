@@ -1,8 +1,8 @@
-function g(a       , b       )                            {
+function g(a: i64[], b: i64[]): i64                       {
   const n0 = a.length;
   const c = b;
-  let s      = 0;
-  for (let i      = 0; i < a.length; ++i) {
+  let s: i64 = 0;
+  for (let i: i64 = 0; i < a.length; ++i) {
     s += 1;
     if (c.length < n0 * n0) c.push(0);
   }
@@ -11,7 +11,7 @@ function g(a       , b       )                            {
            
                         
  
-function f(xs       )                             {
+function f(xs: i64[]): i64                        {
   return g(xs, xs);
 }
            

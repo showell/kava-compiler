@@ -5,6 +5,8 @@ n	2	1	FunctionDefinition
 a	3	name	keep
 a	3	parameters	text
 n	3	binding	Plain
+a	3	parameter_type	0	string[]
+a	3	result	number
 a	3	names	text
 n	3	statements	Return
 n	5	1	Call
@@ -33,6 +35,7 @@ n	13	1	ToName
 a	14	1	x
 a	14	2	Local	0	1
 a	14	3	9	9
+a	12	written	string[]
 n	12	init	Initialized
 n	15	1	ArrayLit
 n	16	1	Single
@@ -50,6 +53,7 @@ n	23	1	ToName
 a	24	1	x
 a	24	2	Local	0	0
 a	24	3	11	9
+a	22	written	string[]
 n	22	init	Initialized
 n	25	1	ArrayLit
 n	26	1	Single
@@ -106,6 +110,7 @@ n	1	statements	FunctionDeclaration
 n	46	1	FunctionDefinition
 a	47	name	f
 n	47	binding	Plain
+a	47	result	number
 n	47	statements	Return
 n	49	1	Name
 a	50	1	K
@@ -130,6 +135,7 @@ n	57	1	Function
 n	58	1	FunctionDefinition
 a	59	name	f
 n	59	binding	Plain
+a	59	result	number
 n	59	statements	Return
 n	61	1	Number
 a	62	1	3ff0000000000000
@@ -167,6 +173,7 @@ n	73	1	ToName
 a	74	1	K
 a	74	2	Local	0	3
 a	74	3	24	7
+a	72	written	number
 n	72	init	Initialized
 n	75	1	Number
 a	76	1	4014000000000000
@@ -195,6 +202,8 @@ n	84	1	FunctionDefinition
 a	85	name	g
 a	85	parameters	n
 n	85	binding	Plain
+a	85	parameter_type	0	i32
+a	85	result	i32
 a	85	names	n
 n	85	statements	BlockStatement
 n	87	1	Block
@@ -206,6 +215,7 @@ n	91	1	ToName
 a	92	1	m
 a	92	2	Local	0	0
 a	92	3	30	11
+a	90	written	i32
 n	90	init	Initialized
 n	93	1	Number
 a	94	1	408f400000000000

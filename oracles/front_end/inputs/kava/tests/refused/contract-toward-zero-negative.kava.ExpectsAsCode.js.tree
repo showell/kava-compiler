@@ -5,6 +5,8 @@ n	2	1	FunctionDefinition
 a	3	name	digit16
 a	3	parameters	d
 n	3	binding	Plain
+a	3	parameter_type	0	i32
+a	3	result	i32
 a	3	names	d
 n	3	statements	Return
 n	5	1	Name
@@ -20,6 +22,8 @@ n	7	1	FunctionDefinition
 a	8	name	digit_sum
 a	8	parameters	n
 n	8	binding	Plain
+a	8	parameter_type	0	i32
+a	8	result	i32
 a	8	names	n
 a	8	names	v
 a	8	names	sum
@@ -31,6 +35,7 @@ n	12	1	ToName
 a	13	1	v
 a	13	2	Local	0	1
 a	13	3	5	7
+a	11	written	i32
 n	11	init	Initialized
 n	14	1	Name
 a	15	1	n
@@ -45,6 +50,7 @@ n	18	1	ToName
 a	19	1	sum
 a	19	2	Local	0	2
 a	19	3	6	7
+a	17	written	i32
 n	17	init	Initialized
 n	20	1	Number
 a	21	1	0000000000000000

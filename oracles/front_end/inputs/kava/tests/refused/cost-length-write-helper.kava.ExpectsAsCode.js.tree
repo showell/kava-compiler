@@ -6,6 +6,9 @@ a	3	name	setlen
 a	3	parameters	a
 a	3	parameters	k
 n	3	binding	Plain
+a	3	parameter_type	0	{ length: i64 }
+a	3	parameter_type	1	i64
+a	3	result	i64
 a	3	names	a
 a	3	names	k
 n	3	statements	Expression
@@ -37,6 +40,10 @@ a	13	parameters	xs
 a	13	parameters	k
 a	13	parameters	rs
 n	13	binding	Plain
+a	13	parameter_type	0	i64[]
+a	13	parameter_type	1	i64
+a	13	parameter_type	2	{ length: i64 }
+a	13	result	i64
 a	13	names	xs
 a	13	names	k
 a	13	names	rs
@@ -66,6 +73,7 @@ n	24	1	ToName
 a	25	1	c
 a	25	2	Local	0	3
 a	25	3	4	7
+a	23	written	i64
 n	23	init	Initialized
 n	26	1	Number
 a	27	1	0000000000000000
@@ -82,6 +90,7 @@ n	32	1	ToName
 a	33	1	i
 a	33	2	Local	0	0
 a	33	3	5	12
+a	31	written	i64
 n	31	init	Initialized
 n	34	1	Number
 a	35	1	0000000000000000

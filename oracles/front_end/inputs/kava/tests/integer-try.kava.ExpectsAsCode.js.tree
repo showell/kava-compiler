@@ -5,6 +5,8 @@ n	2	1	FunctionDefinition
 a	3	name	squared
 a	3	parameters	x
 n	3	binding	Plain
+a	3	parameter_type	0	i64
+a	3	result	i64
 a	3	names	x
 a	3	names	y
 n	3	statements	Declare
@@ -15,6 +17,7 @@ n	7	1	ToName
 a	8	1	y
 a	8	2	Local	0	1
 a	8	3	5	7
+a	6	written	i64
 n	6	init	Initialized
 n	9	1	Binary
 a	10	1	Multiply
@@ -123,6 +126,7 @@ n	52	1	ToName
 a	53	1	sum
 a	53	2	Local	0	2
 a	53	3	17	5
+a	51	written	i64
 n	51	init	Initialized
 n	54	1	Number
 a	55	1	0000000000000000
@@ -139,6 +143,7 @@ n	60	1	ToName
 a	61	1	i
 a	61	2	Local	0	0
 a	61	3	18	10
+a	59	written	i64
 n	59	init	Initialized
 n	62	1	Number
 a	63	1	0000000000000000

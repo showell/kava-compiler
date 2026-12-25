@@ -8,6 +8,7 @@ n	4	1	ToName
 a	5	1	XS
 a	5	2	Local	0	0
 a	5	3	1	7
+a	3	written	i64[]
 n	3	init	Initialized
 n	6	1	ArrayLit
 a	7	2	1	19
@@ -16,6 +17,7 @@ n	1	statements	FunctionDeclaration
 n	8	1	FunctionDefinition
 a	9	name	t
 n	9	binding	Plain
+a	9	result	void
 n	9	statements	Throw
 n	11	1	Name
 a	12	1	XS

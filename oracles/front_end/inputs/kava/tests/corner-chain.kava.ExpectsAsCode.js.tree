@@ -9,6 +9,12 @@ a	3	parameters	row
 a	3	parameters	left
 a	3	parameters	side
 n	3	binding	Plain
+a	3	parameter_type	0	boolean[]
+a	3	parameter_type	1	i64
+a	3	parameter_type	2	i64
+a	3	parameter_type	3	i64
+a	3	parameter_type	4	i64
+a	3	result	i64
 a	3	names	cells
 a	3	names	width
 a	3	names	row
@@ -24,6 +30,7 @@ n	7	1	ToName
 a	8	1	bottom_left
 a	8	2	Local	0	5
 a	8	3	6	9
+a	6	written	i64
 n	6	init	Initialized
 n	9	1	Binary
 a	10	1	Add
@@ -59,6 +66,7 @@ n	19	1	ToName
 a	20	1	bottom_right
 a	20	2	Local	0	6
 a	20	3	7	9
+a	18	written	i64
 n	18	init	Initialized
 n	21	1	Binary
 a	22	1	Add
@@ -133,6 +141,12 @@ a	44	parameters	w
 a	44	parameters	a
 a	44	parameters	b
 n	44	binding	Plain
+a	44	parameter_type	0	boolean[]
+a	44	parameter_type	1	i64
+a	44	parameter_type	2	i64
+a	44	parameter_type	3	i64
+a	44	parameter_type	4	i64
+a	44	result	i64
 a	44	names	xs
 a	44	names	n
 a	44	names	w
@@ -148,6 +162,7 @@ n	48	1	ToName
 a	49	1	s
 a	49	2	Local	0	5
 a	49	3	12	9
+a	47	written	i64
 n	47	init	Initialized
 n	50	1	Binary
 a	51	1	Add
@@ -176,6 +191,7 @@ n	58	1	ToName
 a	59	1	t
 a	59	2	Local	0	6
 a	59	3	13	9
+a	57	written	i64
 n	57	init	Initialized
 n	60	1	Binary
 a	61	1	Add
@@ -227,6 +243,9 @@ a	76	name	squares
 a	76	parameters	cells
 a	76	parameters	width
 n	76	binding	Plain
+a	76	parameter_type	0	boolean[]
+a	76	parameter_type	1	i64
+a	76	result	i64
 a	76	names	cells
 a	76	names	width
 a	76	names	count
@@ -238,6 +257,7 @@ n	80	1	ToName
 a	81	1	count
 a	81	2	Local	0	2
 a	81	3	18	7
+a	79	written	i64
 n	79	init	Initialized
 n	82	1	Number
 a	83	1	0000000000000000
@@ -254,6 +274,7 @@ n	88	1	ToName
 a	89	1	i
 a	89	2	Local	0	0
 a	89	3	19	12
+a	87	written	i64
 n	87	init	Initialized
 n	90	1	Number
 a	91	1	0000000000000000
@@ -305,6 +326,7 @@ n	110	1	ToName
 a	111	1	row
 a	111	2	Local	0	0
 a	111	3	21	13
+a	109	written	i64
 n	109	init	Initialized
 n	112	1	Call
 n	113	1	Name
@@ -331,6 +353,7 @@ n	121	1	ToName
 a	122	1	left
 a	122	2	Local	0	1
 a	122	3	22	13
+a	120	written	i64
 n	120	init	Initialized
 n	123	1	Binary
 a	124	1	Remainder
@@ -355,6 +378,7 @@ n	131	1	ToName
 a	132	1	right
 a	132	2	Local	0	0
 a	132	3	23	16
+a	130	written	i64
 n	130	init	Initialized
 n	133	1	Binary
 a	134	1	Add
@@ -397,6 +421,7 @@ n	148	1	ToName
 a	149	1	side
 a	149	2	Local	0	0
 a	149	3	24	15
+a	147	written	i64
 n	147	init	Initialized
 n	150	1	Binary
 a	151	1	Subtract
@@ -445,6 +470,7 @@ n	166	1	ToName
 a	167	1	bottom_left
 a	167	2	Local	0	0
 a	167	3	26	17
+a	165	written	i64
 n	165	init	Initialized
 n	168	1	Binary
 a	169	1	Add
@@ -480,6 +506,7 @@ n	178	1	ToName
 a	179	1	bottom_right
 a	179	2	Local	0	1
 a	179	3	27	17
+a	177	written	i64
 n	177	init	Initialized
 n	180	1	Binary
 a	181	1	Add
@@ -575,6 +602,7 @@ n	211	1	ToName
 a	212	1	map
 a	212	2	Local	0	3
 a	212	3	35	7
+a	210	written	boolean[]
 n	210	init	Initialized
 n	213	1	ArrayLit
 n	214	1	Single

@@ -8,6 +8,7 @@ n	4	1	ToName
 a	5	1	whole
 a	5	2	Local	0	0
 a	5	3	4	7
+a	3	written	number[]
 n	3	init	Initialized
 n	6	1	ArrayLit
 n	7	1	Single
@@ -76,6 +77,7 @@ n	32	1	ToName
 a	33	1	fresh
 a	33	2	Local	0	1
 a	33	3	7	7
+a	31	written	number[]
 n	31	init	Initialized
 n	34	1	ArrayLit
 a	35	2	7	25
@@ -107,6 +109,7 @@ n	45	1	ToName
 a	46	1	texts
 a	46	2	Local	0	2
 a	46	3	9	7
+a	44	written	string[]
 n	44	init	Initialized
 n	47	1	ArrayLit
 a	48	2	9	25
@@ -206,6 +209,7 @@ n	84	1	ToName
 a	85	1	numbers
 a	85	2	Local	0	3
 a	85	3	14	7
+a	83	written	number[]
 n	83	init	Initialized
 n	86	1	ArrayLit
 a	87	2	14	27
@@ -221,6 +225,7 @@ n	92	1	ToName
 a	93	1	i
 a	93	2	Local	0	0
 a	93	3	15	10
+a	91	written	i32
 n	91	init	Initialized
 n	94	1	Number
 a	95	1	0000000000000000

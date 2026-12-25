@@ -6,6 +6,9 @@ a	3	name	got
 a	3	parameters	m
 a	3	parameters	k
 n	3	binding	Plain
+a	3	parameter_type	0	Map<string, i64>
+a	3	parameter_type	1	string
+a	3	result	i64
 a	3	names	m
 a	3	names	k
 n	3	statements	Return
@@ -36,6 +39,7 @@ n	14	1	ToName
 a	15	1	m
 a	15	2	Local	0	1
 a	15	3	4	7
+a	13	written	Map<string, i64>
 n	13	init	Initialized
 n	16	1	New
 n	17	1	Name

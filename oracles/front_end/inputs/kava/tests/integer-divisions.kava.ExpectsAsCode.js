@@ -6,33 +6,33 @@
 // their type's range, inline on item reads, and with a literal divisor.
 // The traps have programs of their own (trap-remainder.kava,
 // trap-quotient-zero.kava, trap-quotient-past.kava, trap-floor-past.kava).
-function rem(a     , b     )      {
+function rem(a: i64, b: i64): i64 {
   return a % b;
 }
-function quotient(a     , b     )      {
+function quotient(a: i64, b: i64): i64 {
   return div_trunc(a, b);
 }
-function floor(a     , b     )      {
+function floor(a: i64, b: i64): i64 {
   return div_floor(a, b);
 }
-function rem32(a     , b     )      {
+function rem32(a: i32, b: i32): i32 {
   return a % b;
 }
-function quotient32(a     , b     )      {
+function quotient32(a: i32, b: i32): i32 {
   return div_trunc(a, b);
 }
-function floor32(a     , b     )      {
+function floor32(a: i32, b: i32): i32 {
   return div_floor(a, b);
 }
-function row(a     , b     )       {
+function row(a: i64, b: i64): void {
   print_line(`${a} ${b} ${rem(a, b)} ${quotient(a, b)} ${floor(a, b)}`);
 }
-function row32(a     , b     )       {
+function row32(a: i32, b: i32): void {
   print_line(`${a} ${b} ${rem32(a, b)} ${quotient32(a, b)} ${floor32(a, b)}`);
 }
 
-const pairs        = [7, 2, -7, 2, 7, -2, -7, -2, 6, 3, -6, 3, 6, -3, -6, -3, 0, 5, 0, -5, 1, 2, -1, 2, 1, -2, -1, -2];
-let k      = 0;
+const pairs: i64[] = [7, 2, -7, 2, 7, -2, -7, -2, 6, 3, -6, 3, 6, -3, -6, -3, 0, 5, 0, -5, 1, 2, -1, 2, 1, -2, -1, -2];
+let k: i64 = 0;
 while (k + 1 < pairs.length) {
   row(pairs[k], pairs[k + 1]);
   row32(to_i32(pairs[k]), to_i32(pairs[k + 1]));
@@ -41,7 +41,7 @@ while (k + 1 < pairs.length) {
 }
 
 // i64's edge, ±(2^53 - 1), and its divisors of size 1, 2 and itself.
-const top      = 9007199254740991;
+const top: i64 = 9007199254740991;
 row(top, -1);
 row(-top, -1);
 row(-top, 1);
@@ -57,8 +57,8 @@ row(-top + 1, -top);
 
 // i32's edge: -2^31 by -1 traps for the quotients (trap-quotient-past.kava,
 // trap-floor-past.kava); its remainder is 0. One inside it on either side.
-const least      = -2147483648;
-const most      = 2147483647;
+const least: i32 = -2147483648;
+const most: i32 = 2147483647;
 print_line(`${rem32(least, -1)} ${rem32(least, 1)} ${rem32(least, most)} ${rem32(most, least)}`);
 row32(least + 1, -1);
 row32(least, 1);
@@ -70,15 +70,15 @@ row32(most, least);
 row32(least, most);
 
 // A literal divisor, the dividend of either sign.
-let walked      = 0;
-for (let i      = -9; i < 10; ++i) {
+let walked: i64 = 0;
+for (let i: i64 = -9; i < 10; ++i) {
   walked = walked * 3 + i % 4 + div_trunc(i, 4) * 5 + div_floor(i, -4) * 7;
 }
 print_line(`${walked}`);
 
 // `%=` of an integer slot.
-let left      = -17;
+let left: i64 = -17;
 left %= 5;
-let right      = 17;
+let right: i64 = 17;
 right %= -5;
 print_line(`${left} ${right}`);

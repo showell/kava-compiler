@@ -8,6 +8,7 @@ n	4	1	ToName
 a	5	1	kept
 a	5	2	Local	0	0
 a	5	3	4	7
+a	3	written	{ v: i32, w: i32 }[]
 n	3	init	Initialized
 n	6	1	ArrayLit
 a	7	2	4	36
@@ -17,6 +18,8 @@ n	8	1	FunctionDefinition
 a	9	name	maybe
 a	9	parameters	i
 n	9	binding	Plain
+a	9	parameter_type	0	i32
+a	9	result	i32
 a	9	names	i
 a	9	names	o
 n	9	statements	Declare
@@ -27,6 +30,7 @@ n	13	1	ToName
 a	14	1	o
 a	14	2	Local	0	1
 a	14	3	7	9
+a	12	written	{ v: i32, w: i32 }
 n	12	init	Initialized
 n	15	1	ObjectLit
 n	16	1	Field
@@ -110,6 +114,8 @@ n	44	1	FunctionDefinition
 a	45	name	chosen
 a	45	parameters	i
 n	45	binding	Plain
+a	45	parameter_type	0	i32
+a	45	result	{ v: i32 }
 a	45	names	i
 a	45	names	o
 n	45	statements	Declare
@@ -120,6 +126,7 @@ n	49	1	ToName
 a	50	1	o
 a	50	2	Local	0	1
 a	50	3	13	9
+a	48	written	{ v: i32 }
 n	48	init	Initialized
 n	51	1	ObjectLit
 n	52	1	Field
@@ -171,6 +178,7 @@ n	71	1	ToName
 a	72	1	t
 a	72	2	Local	0	3
 a	72	3	18	5
+a	70	written	i32
 n	70	init	Initialized
 n	73	1	Number
 a	74	1	0000000000000000
@@ -187,6 +195,7 @@ n	79	1	ToName
 a	80	1	i
 a	80	2	Local	0	0
 a	80	3	19	10
+a	78	written	i32
 n	78	init	Initialized
 n	81	1	Number
 a	82	1	0000000000000000
@@ -263,6 +272,7 @@ n	107	1	ToName
 a	108	1	w
 a	108	2	Local	0	4
 a	108	3	20	5
+a	106	written	i32
 n	106	init	Initialized
 n	109	1	Number
 a	110	1	0000000000000000

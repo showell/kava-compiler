@@ -5,6 +5,8 @@ n	2	1	FunctionDefinition
 a	3	name	main
 a	3	parameters	words
 n	3	binding	Plain
+a	3	parameter_type	0	string[]
+a	3	result	i64
 a	3	names	words
 a	3	names	len
 a	3	names	t
@@ -44,6 +46,7 @@ n	20	1	ToName
 a	21	1	t
 a	21	2	Local	0	2
 a	21	3	7	7
+a	19	written	i64
 n	19	init	Initialized
 n	22	1	Number
 a	23	1	0000000000000000

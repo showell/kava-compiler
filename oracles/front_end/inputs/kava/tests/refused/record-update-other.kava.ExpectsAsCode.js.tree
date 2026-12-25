@@ -1,62 +1,72 @@
 kava-tree 1
 n	0	program	Block
+n	1	statements	TypeAlias
+a	2	name	A
+a	2	body	{ x: i64, y: i64 }
+a	2	at	2	1
+n	1	statements	TypeAlias
+a	3	name	B
+a	3	body	{ x: i64 }
+a	3	at	3	1
 n	1	statements	Declare
-a	2	1	Const
-n	2	2	Declarator
-n	3	pattern	Leaf
-n	4	1	ToName
-a	5	1	b
-a	5	2	Local	0	0
-a	5	3	4	7
-n	3	init	Initialized
-n	6	1	ObjectLit
-n	7	1	Field
-n	8	1	Property
-a	9	key	x
-n	9	value	Number
-a	10	1	3ff0000000000000
-a	10	2	Integer
-a	3	at	4	7
+a	4	1	Const
+n	4	2	Declarator
+n	5	pattern	Leaf
+n	6	1	ToName
+a	7	1	b
+a	7	2	Local	0	0
+a	7	3	4	7
+a	5	written	B
+n	5	init	Initialized
+n	8	1	ObjectLit
+n	9	1	Field
+n	10	1	Property
+a	11	key	x
+n	11	value	Number
+a	12	1	3ff0000000000000
+a	12	2	Integer
+a	5	at	4	7
 n	1	statements	Declare
-a	11	1	Const
-n	11	2	Declarator
-n	12	pattern	Leaf
-n	13	1	ToName
-a	14	1	a
-a	14	2	Local	0	1
-a	14	3	5	7
-n	12	init	Initialized
-n	15	1	ObjectLit
-n	16	1	Spread
-n	17	1	Name
-a	18	1	b
-a	18	2	Local	0	0
-a	18	3	5	19
-a	17	2	5	16
-n	16	1	Field
-n	19	1	Property
-a	20	key	y
-n	20	value	Number
-a	21	1	4000000000000000
-a	21	2	Integer
-a	12	at	5	7
+a	13	1	Const
+n	13	2	Declarator
+n	14	pattern	Leaf
+n	15	1	ToName
+a	16	1	a
+a	16	2	Local	0	1
+a	16	3	5	7
+a	14	written	A
+n	14	init	Initialized
+n	17	1	ObjectLit
+n	18	1	Spread
+n	19	1	Name
+a	20	1	b
+a	20	2	Local	0	0
+a	20	3	5	19
+a	19	2	5	16
+n	18	1	Field
+n	21	1	Property
+a	22	key	y
+n	22	value	Number
+a	23	1	4000000000000000
+a	23	2	Integer
+a	14	at	5	7
 n	1	statements	Expression
-n	22	1	Call
-n	23	1	Name
-a	24	1	print_line
-a	24	2	Global	19
-a	24	3	6	1
-n	23	2	Single
-n	25	1	Template
-a	26	1	
-a	26	1	
-n	26	2	Name
-a	27	1	a
-a	27	2	Local	0	1
-a	27	3	6	15
-a	26	3	6	13
-a	23	3	6	11
+n	24	1	Call
+n	25	1	Name
+a	26	1	print_line
+a	26	2	Global	19
+a	26	3	6	1
+n	25	2	Single
+n	27	1	Template
+a	28	1	
+a	28	1	
+n	28	2	Name
+a	29	1	a
+a	29	2	Local	0	1
+a	29	3	6	15
+a	28	3	6	13
+a	25	3	6	11
 n	1	scoping	Scoped
-a	28	1	b
-a	28	1	a
+a	30	1	b
+a	30	1	a
 a	1	capture	CapturesNothing

@@ -4,45 +4,45 @@
 // computes the new records, and writes them back by index. Nothing is
 // shared and nothing is changed in place but the owned array's items.
 
-const TRANSFERS      = 110000000;
-const COUNT      = 500;
-const SEED      = 20261126;
-const MULTIPLIER      = 48271;
-const MODULUS      = 2147483647;
-const MAX_AMOUNT      = 50000;
-const AUDIT_EVERY      = 10000;
-const CHECK_AT      = 100000;
-const CHECKSUM_AT      = 401234543;
-const PRIME      = 1000000007;
+const TRANSFERS: i64 = 110000000;
+const COUNT: i64 = 500;
+const SEED: i64 = 20261126;
+const MULTIPLIER: i64 = 48271;
+const MODULUS: i64 = 2147483647;
+const MAX_AMOUNT: i64 = 50000;
+const AUDIT_EVERY: i64 = 10000;
+const CHECK_AT: i64 = 100000;
+const CHECKSUM_AT: i64 = 401234543;
+const PRIME: i64 = 1000000007;
 
 class Random {
                 
 
-  constructor(seed     ) {
+  constructor(seed: i64) {
     this.seed = seed;
   }
 
-  next()      {
+  next(): i64 {
     this.seed = (this.seed * MULTIPLIER) % MODULUS;
     return this.seed;
   }
 }
 
-                                                                                
-                                                           
+type Account = { balance: i64, deposits: i64, withdrawals: i64, declined: i64 };
+type Ledger = { total: i64, audits: i64, unbalanced: i64 };
 
-function opening(i     )      {
+function opening(i: i64): i64 {
   return 10000 + (i * 7919) % 90000;
 }
 
-function audit(     accounts           )      {
-  let total      = 0;
+function audit(     accounts: Account[]): i64 {
+  let total: i64 = 0;
   for (const account of accounts) total += account.balance;
   return total;
 }
 
-function checksum(     accounts           )      {
-  let h      = 0;
+function checksum(     accounts: Account[]): i64 {
+  let h: i64 = 0;
   for (const account of accounts) {
     h = (h * 31 + account.balance) % PRIME;
     h = (h * 31 + account.deposits) % PRIME;
@@ -52,19 +52,19 @@ function checksum(     accounts           )      {
   return h;
 }
 
-function transfers(    accounts           ,       ledger        ,       random        , from     , to     )                {
-  let step      = from;
+function transfers(    accounts: Account[],       ledger: Ledger,       random: Random, from: i64, to: i64): own Account[] {
+  let step: i64 = from;
   while (step < to) {
-    const payer      = random.next() % COUNT;
-    const payee      = random.next() % COUNT;
-    const amount      = random.next() % MAX_AMOUNT + 1;
+    const payer: i64 = random.next() % COUNT;
+    const payee: i64 = random.next() % COUNT;
+    const amount: i64 = random.next() % MAX_AMOUNT + 1;
     if (payer !== payee) {
       // Copies of the two accounts, by one walk: an item read
       // `accounts[k]` isn't proved yet, and a helper would take `lent
       // accounts`, whose checked view is too slow to call per transfer.
-      let payerAccount          = { balance: 0, deposits: 0, withdrawals: 0, declined: 0 };
-      let payeeAccount          = { balance: 0, deposits: 0, withdrawals: 0, declined: 0 };
-      let k      = 0;
+      let payerAccount: Account = { balance: 0, deposits: 0, withdrawals: 0, declined: 0 };
+      let payeeAccount: Account = { balance: 0, deposits: 0, withdrawals: 0, declined: 0 };
+      let k: i64 = 0;
       for (const a of accounts) {
         if (k === payer) payerAccount = { balance: a.balance, deposits: a.deposits, withdrawals: a.withdrawals, declined: a.declined };
         if (k === payee) payeeAccount = { balance: a.balance, deposits: a.deposits, withdrawals: a.withdrawals, declined: a.declined };
@@ -87,16 +87,16 @@ function transfers(    accounts           ,       ledger        ,       random  
 }
 
 function race() {
-      let accounts            = [];
-  let i      = 0;
+      let accounts: Account[] = [];
+  let i: i64 = 0;
   while (i < COUNT) {
     accounts.push({ balance: opening(i), deposits: 0, withdrawals: 0, declined: 0 });
     i = i + 1;
   }
-      let ledger         = { total: audit(     accounts), audits: 0, unbalanced: 0 };
-      let random         = new Random(SEED);
+      let ledger: Ledger = { total: audit(     accounts), audits: 0, unbalanced: 0 };
+      let random: Random = new Random(SEED);
   accounts = transfers(    accounts,       ledger,       random, 0, CHECK_AT);
-  const early      = checksum(     accounts);
+  const early: i64 = checksum(     accounts);
   accounts = transfers(    accounts,       ledger,       random, CHECK_AT, TRANSFERS);
 
   print_line(early === CHECKSUM_AT ? "checksum after " + CHECK_AT + " transfers " + early + ", as expected" : "checksum after " + CHECK_AT + " transfers " + early + ", not " + CHECKSUM_AT);

@@ -6,6 +6,9 @@ a	3	name	f
 a	3	parameters	xs
 a	3	parameters	n
 n	3	binding	Plain
+a	3	parameter_type	0	boolean[]
+a	3	parameter_type	1	i64
+a	3	result	i64
 a	3	names	xs
 a	3	names	n
 a	3	names	cells
@@ -21,6 +24,7 @@ n	7	1	ToName
 a	8	1	cells
 a	8	2	Local	0	2
 a	8	3	5	7
+a	6	written	boolean[]
 n	6	init	Initialized
 n	9	1	Name
 a	10	1	xs
@@ -35,6 +39,7 @@ n	13	1	ToName
 a	14	1	a
 a	14	2	Local	0	3
 a	14	3	6	7
+a	12	written	i64
 n	12	init	Initialized
 n	15	1	Number
 a	16	1	3ff0000000000000
@@ -48,6 +53,7 @@ n	19	1	ToName
 a	20	1	b
 a	20	2	Local	0	4
 a	20	3	7	9
+a	18	written	i64
 n	18	init	Initialized
 n	21	1	Number
 a	22	1	408f400000000000
@@ -61,6 +67,7 @@ n	25	1	ToName
 a	26	1	count
 a	26	2	Local	0	5
 a	26	3	8	7
+a	24	written	i64
 n	24	init	Initialized
 n	27	1	Number
 a	28	1	0000000000000000
@@ -74,6 +81,7 @@ n	31	1	ToName
 a	32	1	j
 a	32	2	Local	0	6
 a	32	3	9	7
+a	30	written	i64
 n	30	init	Initialized
 n	33	1	Number
 a	34	1	0000000000000000
@@ -242,6 +250,7 @@ n	97	1	ToName
 a	98	1	cells
 a	98	2	Local	0	1
 a	98	3	23	7
+a	96	written	boolean[]
 n	96	init	Initialized
 n	99	1	ArrayLit
 a	100	2	23	26
@@ -257,6 +266,7 @@ n	105	1	ToName
 a	106	1	i
 a	106	2	Local	0	0
 a	106	3	24	10
+a	104	written	i64
 n	104	init	Initialized
 n	107	1	Number
 a	108	1	0000000000000000

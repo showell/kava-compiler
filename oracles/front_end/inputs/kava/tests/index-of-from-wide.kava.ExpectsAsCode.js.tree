@@ -8,6 +8,7 @@ n	4	1	ToName
 a	5	1	t
 a	5	2	Local	0	0
 a	5	3	5	7
+a	3	written	string
 n	3	init	Initialized
 n	6	1	Text
 a	7	1	aé日😀b日
@@ -188,6 +189,7 @@ n	78	1	ToName
 a	79	1	line
 a	79	2	Local	0	1
 a	79	3	8	5
+a	77	written	string
 n	77	init	Initialized
 n	80	1	Text
 a	81	1	
@@ -203,6 +205,7 @@ n	86	1	ToName
 a	87	1	i
 a	87	2	Local	0	0
 a	87	3	9	10
+a	85	written	i64
 n	85	init	Initialized
 n	88	1	Unary
 a	89	1	Negate

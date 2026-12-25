@@ -1,8 +1,8 @@
 // A program with a `try` keeps no typed integer as an integer in js-x86
 // (x86/INTEGERS.md, §2): a throw lands with every variable a value. The
 // typed functions run as they would without it.
-function squared(x     )      {
-  let y      = x * x;
+function squared(x: i64): i64 {
+  let y: i64 = x * x;
   y = y + 1;
   return y;
 }
@@ -14,8 +14,8 @@ function guarded(text) {
     return "caught";
   }
 }
-let sum      = 0;
-for (let i      = 0; i < 5; ++i) sum = sum + squared(i);
+let sum: i64 = 0;
+for (let i: i64 = 0; i < 5; ++i) sum = sum + squared(i);
 print_untyped(sum, guarded(""), guarded("x"));
 function print_untyped(...values) {
   print_line(values.join(" "));

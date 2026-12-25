@@ -4,12 +4,12 @@
 // character. `firstThree` loops a counted three times, and so is constant.
 // `weighted` calls `sum`, claimed linear, inside a loop over n: quadratic, as
 // claimed.
-function isVowel(c        )          {
+function isVowel(c: string): boolean {
   return "aeiou".includes(c);
 }
 
-function vowels(s        )                            {
-  let count      = 0;
+function vowels(s: string): i64                       {
+  let count: i64 = 0;
   for (const c of s) {
     if (isVowel(c)) ++count;
   }
@@ -22,9 +22,9 @@ function vowels(s        )                            {
              
  
 
-function firstThree(xs       )                    {
-  let t      = 0;
-  for (let i      = 0; i < 3; ++i) t += xs[i];
+function firstThree(xs: i64[]): i64               {
+  let t: i64 = 0;
+  for (let i: i64 = 0; i < 3; ++i) t += xs[i];
   return t;
 }
 
@@ -32,8 +32,8 @@ function firstThree(xs       )                    {
                     
  
 
-function sum(xs       )                             {
-  let s      = 0;
+function sum(xs: i64[]): i64                        {
+  let s: i64 = 0;
   for (const x of xs) s += x;
   return s;
 }
@@ -42,8 +42,8 @@ function sum(xs       )                             {
                     
  
 
-function weighted(xs       )                                {
-  let count      = 0;
+function weighted(xs: i64[]): i64                           {
+  let count: i64 = 0;
   for (const x of xs) count += x * sum(xs);
   return count;
 }

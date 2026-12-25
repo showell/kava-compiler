@@ -10,17 +10,17 @@
 // squares_race.kava reads its own: `toI32` traps on a fraction or NaN, and `| 0` is
 // the ToInt32 js-x86 proves an integer from.
 
-const ROUNDS      = 21000; // about a minute compiled
-const ACCEPTED      = 4;
-const REJECTED      = 5;
-const POINTS      = 16384;
-const WANT      = 5596;
+const ROUNDS: i32 = 21000; // about a minute compiled
+const ACCEPTED: i64 = 4;
+const REJECTED: i64 = 5;
+const POINTS: i64 = 16384;
+const WANT: i64 = 5596;
 // Below every other const: js-x86 stops treating consts as constants after a statement that can run code.
-const rounds      = process.argv.length > 2 ? to_i32(Number(process.argv[2])) | 0 : ROUNDS;
+const rounds: i64 = process.argv.length > 2 ? to_i32(Number(process.argv[2])) | 0 : ROUNDS;
 
 // One line: zero accepts at 0, decr rejects at 0 or takes 1 from AX, mod2
 // keeps AX's low bit, nada does nothing. A run that is done stays done.
-function step(run     , op     )      {
+function step(run: i64, op: i64): i64 {
   if (run > 3) return run;
   if (op === 1 && run === 0) return ACCEPTED;
   if (op === 2 && run === 0) return REJECTED;
@@ -32,22 +32,22 @@ function step(run     , op     )      {
 // f itself: true when the program accepts the input. A run that gets past
 // line 6 still going rejects. `places` is each line's place, line 1 first:
 // 4^5, 4^4, ... 4^0.
-function f(bits     , places       )          {
-  const input      = div_trunc(bits, 4096);
-  const program      = bits % 4096;
-  let run      = input;
+function f(bits: i64, places: i64[]): boolean {
+  const input: i64 = div_trunc(bits, 4096);
+  const program: i64 = bits % 4096;
+  let run: i64 = input;
   for (const place of places) run = step(run, div_trunc(program, place) % 4);
   return run === ACCEPTED;
 }
 
-function main(rounds     )       {
-  const places        = [1024, 256, 64, 16, 4, 1];
-  let total      = 0;
-  let wrong      = 0;
-  let first      = 0;
-  for (let r      = 0; r < rounds; ++r) {
-    let count      = 0;
-    for (let bits      = 0; bits < POINTS; ++bits) {
+function main(rounds: i64): void {
+  const places: i64[] = [1024, 256, 64, 16, 4, 1];
+  let total: i64 = 0;
+  let wrong: i64 = 0;
+  let first: i64 = 0;
+  for (let r: i64 = 0; r < rounds; ++r) {
+    let count: i64 = 0;
+    for (let bits: i64 = 0; bits < POINTS; ++bits) {
       if (f(bits, places)) count = count + 1;
     }
     if (r === 0) first = count;

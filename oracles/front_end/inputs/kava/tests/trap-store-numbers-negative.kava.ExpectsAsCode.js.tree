@@ -7,6 +7,10 @@ a	3	parameters	xs
 a	3	parameters	i
 a	3	parameters	v
 n	3	binding	Plain
+a	3	parameter_type	0	i64[]
+a	3	parameter_type	1	i64
+a	3	parameter_type	2	i64
+a	3	result	i64
 a	3	names	xs
 a	3	names	i
 a	3	names	v
@@ -44,6 +48,8 @@ n	14	1	FunctionDefinition
 a	15	name	doubled
 a	15	parameters	xs
 n	15	binding	Plain
+a	15	parameter_type	0	i64[]
+a	15	result	void
 a	15	names	xs
 a	15	names	i
 n	15	statements	Declare
@@ -54,6 +60,7 @@ n	19	1	ToName
 a	20	1	i
 a	20	2	Local	0	1
 a	20	3	10	7
+a	18	written	i64
 n	18	init	Initialized
 n	21	1	Number
 a	22	1	0000000000000000
@@ -135,6 +142,7 @@ n	1	statements	FunctionDeclaration
 n	48	1	FunctionDefinition
 a	49	name	main
 n	49	binding	Plain
+a	49	result	void
 a	49	names	xs
 n	49	statements	Declare
 a	51	1	Const
@@ -144,6 +152,7 @@ n	53	1	ToName
 a	54	1	xs
 a	54	2	Local	0	0
 a	54	3	18	9
+a	52	written	i64[]
 n	52	init	Initialized
 n	55	1	ArrayLit
 n	56	1	Single

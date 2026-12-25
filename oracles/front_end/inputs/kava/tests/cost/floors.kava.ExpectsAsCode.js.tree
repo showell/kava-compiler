@@ -6,6 +6,9 @@ a	3	name	remainder
 a	3	parameters	cells
 a	3	parameters	width
 n	3	binding	Plain
+a	3	parameter_type	0	boolean[]
+a	3	parameter_type	1	i64
+a	3	result	i64
 a	3	names	cells
 a	3	names	width
 a	3	names	count
@@ -18,6 +21,7 @@ n	7	1	ToName
 a	8	1	count
 a	8	2	Local	0	2
 a	8	3	7	7
+a	6	written	i64
 n	6	init	Initialized
 n	9	1	Number
 a	10	1	0000000000000000
@@ -31,6 +35,7 @@ n	13	1	ToName
 a	14	1	cell_count
 a	14	2	Local	0	3
 a	14	3	8	9
+a	12	written	i64
 n	12	init	Initialized
 n	15	1	Member
 n	16	1	Name
@@ -51,6 +56,7 @@ n	22	1	ToName
 a	23	1	i
 a	23	2	Local	0	0
 a	23	3	9	12
+a	21	written	i64
 n	21	init	Initialized
 n	24	1	Number
 a	25	1	0000000000000000
@@ -86,6 +92,7 @@ n	37	1	ToName
 a	38	1	left
 a	38	2	Local	0	0
 a	38	3	10	11
+a	36	written	i64
 n	36	init	Initialized
 n	39	1	Binary
 a	40	1	Remainder
@@ -110,6 +117,7 @@ n	47	1	ToName
 a	48	1	right
 a	48	2	Local	0	0
 a	48	3	11	14
+a	46	written	i64
 n	46	init	Initialized
 n	49	1	Binary
 a	50	1	Add
@@ -170,6 +178,9 @@ a	67	name	required
 a	67	parameters	xs
 a	67	parameters	k
 n	67	binding	Plain
+a	67	parameter_type	0	i64[]
+a	67	parameter_type	1	i64
+a	67	result	i64
 a	67	names	xs
 a	67	names	k
 a	67	names	count
@@ -181,6 +192,7 @@ n	71	1	ToName
 a	72	1	count
 a	72	2	Local	0	2
 a	72	3	24	7
+a	70	written	i64
 n	70	init	Initialized
 n	73	1	Number
 a	74	1	0000000000000000
@@ -197,6 +209,7 @@ n	79	1	ToName
 a	80	1	j
 a	80	2	Local	0	0
 a	80	3	25	12
+a	78	written	i64
 n	78	init	Initialized
 n	81	1	Binary
 a	82	1	Add
@@ -255,6 +268,8 @@ n	98	1	FunctionDefinition
 a	99	name	held
 a	99	parameters	xs
 n	99	binding	Plain
+a	99	parameter_type	0	i64[]
+a	99	result	i64
 a	99	names	xs
 a	99	names	count
 a	99	names	n
@@ -266,6 +281,7 @@ n	103	1	ToName
 a	104	1	count
 a	104	2	Local	0	1
 a	104	3	34	7
+a	102	written	i64
 n	102	init	Initialized
 n	105	1	Number
 a	106	1	0000000000000000
@@ -279,6 +295,7 @@ n	109	1	ToName
 a	110	1	n
 a	110	2	Local	0	2
 a	110	3	35	9
+a	108	written	i64
 n	108	init	Initialized
 n	111	1	Member
 n	112	1	Name
@@ -299,6 +316,7 @@ n	118	1	ToName
 a	119	1	i
 a	119	2	Local	0	0
 a	119	3	36	12
+a	117	written	i64
 n	117	init	Initialized
 n	120	1	Number
 a	121	1	0000000000000000
@@ -334,6 +352,7 @@ n	133	1	ToName
 a	134	1	left
 a	134	2	Local	0	0
 a	134	3	37	11
+a	132	written	i64
 n	132	init	Initialized
 n	135	1	Name
 a	136	1	i
@@ -351,6 +370,7 @@ n	141	1	ToName
 a	142	1	j
 a	142	2	Local	0	0
 a	142	3	38	14
+a	140	written	i64
 n	140	init	Initialized
 n	143	1	Name
 a	144	1	left
@@ -405,6 +425,9 @@ a	159	name	divisor
 a	159	parameters	cells
 a	159	parameters	width
 n	159	binding	Plain
+a	159	parameter_type	0	boolean[]
+a	159	parameter_type	1	i64
+a	159	result	i64
 a	159	names	cells
 a	159	names	width
 a	159	names	count
@@ -417,6 +440,7 @@ n	163	1	ToName
 a	164	1	count
 a	164	2	Local	0	2
 a	164	3	48	7
+a	162	written	i64
 n	162	init	Initialized
 n	165	1	Number
 a	166	1	0000000000000000
@@ -430,6 +454,7 @@ n	169	1	ToName
 a	170	1	cell_count
 a	170	2	Local	0	3
 a	170	3	49	9
+a	168	written	i64
 n	168	init	Initialized
 n	171	1	Member
 n	172	1	Name
@@ -450,6 +475,7 @@ n	178	1	ToName
 a	179	1	i
 a	179	2	Local	0	0
 a	179	3	50	12
+a	177	written	i64
 n	177	init	Initialized
 n	180	1	Number
 a	181	1	0000000000000000
@@ -485,6 +511,7 @@ n	193	1	ToName
 a	194	1	left
 a	194	2	Local	0	0
 a	194	3	51	11
+a	192	written	i64
 n	192	init	Initialized
 n	195	1	Binary
 a	196	1	Remainder
@@ -515,6 +542,7 @@ n	205	1	ToName
 a	206	1	right
 a	206	2	Local	0	0
 a	206	3	52	14
+a	204	written	i64
 n	204	init	Initialized
 n	207	1	Binary
 a	208	1	Add
@@ -576,6 +604,10 @@ a	225	parameters	n
 a	225	parameters	x
 a	225	parameters	w
 n	225	binding	Plain
+a	225	parameter_type	0	number
+a	225	parameter_type	1	number
+a	225	parameter_type	2	number
+a	225	result	number
 a	225	names	n
 a	225	names	x
 a	225	names	w
@@ -589,6 +621,7 @@ n	229	1	ToName
 a	230	1	count
 a	230	2	Local	0	3
 a	230	3	65	7
+a	228	written	number
 n	228	init	Initialized
 n	231	1	Number
 a	232	1	0000000000000000
@@ -602,6 +635,7 @@ n	235	1	ToName
 a	236	1	start
 a	236	2	Local	0	4
 a	236	3	66	9
+a	234	written	number
 n	234	init	Initialized
 n	237	1	Binary
 a	238	1	Remainder
@@ -626,6 +660,7 @@ n	245	1	ToName
 a	246	1	j
 a	246	2	Local	0	0
 a	246	3	67	12
+a	244	written	number
 n	244	init	Initialized
 n	247	1	Name
 a	248	1	start
@@ -675,6 +710,8 @@ n	261	1	FunctionDefinition
 a	262	name	chained
 a	262	parameters	n
 n	262	binding	Plain
+a	262	parameter_type	0	i64
+a	262	result	i64
 a	262	names	n
 a	262	names	count
 a	262	names	b
@@ -687,6 +724,7 @@ n	266	1	ToName
 a	267	1	count
 a	267	2	Local	0	1
 a	267	3	76	7
+a	265	written	i64
 n	265	init	Initialized
 n	268	1	Number
 a	269	1	0000000000000000
@@ -700,6 +738,7 @@ n	272	1	ToName
 a	273	1	b
 a	273	2	Local	0	2
 a	273	3	77	9
+a	271	written	i64
 n	271	init	Initialized
 n	274	1	Number
 a	275	1	3ff0000000000000
@@ -713,6 +752,7 @@ n	278	1	ToName
 a	279	1	a
 a	279	2	Local	0	3
 a	279	3	78	9
+a	277	written	i64
 n	277	init	Initialized
 n	280	1	Binary
 a	281	1	Add
@@ -736,6 +776,7 @@ n	288	1	ToName
 a	289	1	j
 a	289	2	Local	0	0
 a	289	3	79	12
+a	287	written	i64
 n	287	init	Initialized
 n	290	1	Name
 a	291	1	a
@@ -785,6 +826,8 @@ n	304	1	FunctionDefinition
 a	305	name	stepped
 a	305	parameters	n
 n	305	binding	Plain
+a	305	parameter_type	0	i64
+a	305	result	i64
 a	305	names	n
 a	305	names	count
 n	305	statements	Declare
@@ -795,6 +838,7 @@ n	309	1	ToName
 a	310	1	count
 a	310	2	Local	0	1
 a	310	3	88	7
+a	308	written	i64
 n	308	init	Initialized
 n	311	1	Number
 a	312	1	0000000000000000
@@ -811,6 +855,7 @@ n	317	1	ToName
 a	318	1	i
 a	318	2	Local	0	0
 a	318	3	89	12
+a	316	written	i64
 n	316	init	Initialized
 n	319	1	Number
 a	320	1	0000000000000000
@@ -852,6 +897,7 @@ n	335	1	ToName
 a	336	1	j
 a	336	2	Local	0	0
 a	336	3	90	14
+a	334	written	i64
 n	334	init	Initialized
 n	337	1	Name
 a	338	1	i
@@ -904,6 +950,8 @@ n	352	1	FunctionDefinition
 a	353	name	down
 a	353	parameters	n
 n	353	binding	Plain
+a	353	parameter_type	0	i64
+a	353	result	i64
 a	353	names	n
 a	353	names	count
 a	353	names	low
@@ -915,6 +963,7 @@ n	357	1	ToName
 a	358	1	count
 a	358	2	Local	0	1
 a	358	3	100	7
+a	356	written	i64
 n	356	init	Initialized
 n	359	1	Number
 a	360	1	0000000000000000
@@ -928,6 +977,7 @@ n	363	1	ToName
 a	364	1	low
 a	364	2	Local	0	2
 a	364	3	101	9
+a	362	written	i64
 n	362	init	Initialized
 n	365	1	Binary
 a	366	1	Remainder
@@ -951,6 +1001,7 @@ n	373	1	ToName
 a	374	1	i
 a	374	2	Local	0	0
 a	374	3	102	12
+a	372	written	i64
 n	372	init	Initialized
 n	375	1	Name
 a	376	1	n

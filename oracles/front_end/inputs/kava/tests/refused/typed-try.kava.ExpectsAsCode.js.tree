@@ -6,6 +6,9 @@ a	3	name	add
 a	3	parameters	a
 a	3	parameters	b
 n	3	binding	Plain
+a	3	parameter_type	0	i32
+a	3	parameter_type	1	i32
+a	3	result	i32
 a	3	names	a
 a	3	names	b
 n	3	statements	Try

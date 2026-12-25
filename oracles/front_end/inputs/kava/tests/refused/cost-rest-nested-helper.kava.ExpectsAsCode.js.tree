@@ -5,6 +5,8 @@ n	2	1	FunctionDefinition
 a	3	name	h
 a	3	parameters	g
 n	3	binding	Plain
+a	3	parameter_type	0	string[]
+a	3	result	i64
 a	3	names	g
 a	3	names	r
 n	3	statements	Declare
@@ -44,6 +46,8 @@ n	20	1	FunctionDefinition
 a	21	name	main
 a	21	parameters	words
 n	21	binding	Plain
+a	21	parameter_type	0	string[]
+a	21	result	i64
 a	21	names	words
 n	21	statements	Return
 n	23	1	Binary

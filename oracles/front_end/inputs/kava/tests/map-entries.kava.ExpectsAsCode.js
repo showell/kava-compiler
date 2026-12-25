@@ -2,17 +2,17 @@
 // (`[key, row]` of a Map<string, number[]> is a string and a number[]), the
 // same by `entries()`, and `take`, which moves a value out as `get` then
 // `delete` does.
-    const shelves                        = new Map();
-    let a           = [1, 2];
-    let b           = [3, 4, 5];
+    const shelves: Map<string, number[]> = new Map();
+    let a: number[] = [1, 2];
+    let b: number[] = [3, 4, 5];
 shelves.set("a",     a);
 shelves.set("bb",     b);
-let total      = 0;
+let total: i64 = 0;
 for (const [key, row] of shelves) total += row.length + key.length;
-let widest      = 0;
+let widest: i64 = 0;
 for (const [key, row] of shelves.entries()) {
-  const width      = key.length * row.length;
+  const width: i64 = key.length * row.length;
   if (width > widest) widest = width;
 }
-const taken           = shelves.take("a");
+const taken: number[] = shelves.take("a");
 print_line(`${total} ${widest} ${taken.join(",")} ${shelves.has("a")} ${shelves.size}`);

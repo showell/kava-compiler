@@ -12,6 +12,8 @@ type variant = { tag : string; payload : field list; position : Source_position.
 
 type alias_body = Plain of t | Variants of variant list
 
+type made = Map_arguments of { key : t; value : t } | Set_arguments of t
+
 type fault = { at : int; why : string }
 
 type 'a reading = { read : 'a; next : int }
@@ -142,6 +144,15 @@ and record_at tokens at =
   in
   fields [] at
 
+
+let read_made tokens at =
+  let* primary, owed = primary_at tokens at in
+  if owed > 0 then refused primary.next "a `>` too many: this `>` closes more type lists than are open"
+  else
+    match primary.read.form with
+    | Map_type { key; value } -> Ok { read = Map_arguments { key; value }; next = primary.next }
+    | Set_type item -> Ok { read = Set_arguments item; next = primary.next }
+    | Builtin _ | Named _ | Array_of _ | Record _ -> invalid_arg "Written_type.read_made: read at a name other than Map or Set followed by `<`"
 
 let is_variant_start tokens at : bool =
   is_punct tokens at "{"

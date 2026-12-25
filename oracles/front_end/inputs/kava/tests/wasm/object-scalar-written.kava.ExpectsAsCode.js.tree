@@ -5,6 +5,8 @@ n	2	1	FunctionDefinition
 a	3	name	walk
 a	3	parameters	n
 n	3	binding	Plain
+a	3	parameter_type	0	i32
+a	3	result	i32
 a	3	names	n
 a	3	names	s
 n	3	statements	Declare
@@ -15,6 +17,7 @@ n	7	1	ToName
 a	8	1	s
 a	8	2	Local	0	1
 a	8	3	6	9
+a	6	written	{ x: i32, y: i32, done: boolean }
 n	6	init	Initialized
 n	9	1	ObjectLit
 n	10	1	Field
@@ -46,6 +49,7 @@ n	24	1	ToName
 a	25	1	i
 a	25	2	Local	0	0
 a	25	3	7	12
+a	23	written	i32
 n	23	init	Initialized
 n	26	1	Number
 a	27	1	0000000000000000
@@ -122,6 +126,7 @@ n	53	1	ToName
 a	54	1	was
 a	54	2	Local	0	0
 a	54	3	10	11
+a	52	written	i32
 n	52	init	Initialized
 n	55	1	Member
 n	56	1	Name
@@ -263,6 +268,7 @@ n	102	1	ToName
 a	103	1	t
 a	103	2	Local	0	1
 a	103	3	20	5
+a	101	written	i32
 n	101	init	Initialized
 n	104	1	Number
 a	105	1	0000000000000000
@@ -279,6 +285,7 @@ n	110	1	ToName
 a	111	1	k
 a	111	2	Local	0	0
 a	111	3	21	10
+a	109	written	i32
 n	109	init	Initialized
 n	112	1	Number
 a	113	1	0000000000000000
@@ -313,6 +320,7 @@ n	125	1	ToName
 a	126	1	c
 a	126	2	Local	0	0
 a	126	3	22	9
+a	124	written	{ n: i32, twice: i32 }
 n	124	init	Initialized
 n	127	1	ObjectLit
 n	128	1	Field
@@ -360,6 +368,7 @@ n	145	1	ToName
 a	146	1	d
 a	146	2	Local	0	1
 a	146	3	24	9
+a	144	written	{ a: i32, b: i32 }
 n	144	init	Initialized
 n	147	1	ObjectLit
 n	148	1	Field
@@ -391,6 +400,7 @@ n	159	1	ToName
 a	160	1	e
 a	160	2	Local	0	2
 a	160	3	25	9
+a	158	written	{ a: i32, b: i32 }
 n	158	init	Initialized
 n	161	1	ObjectLit
 n	162	1	Field

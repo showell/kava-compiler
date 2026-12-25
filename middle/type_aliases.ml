@@ -17,7 +17,7 @@ let alias_name_at tokens at =
   let is_typed : bool = match kind_at tokens at with Lexer.Name "type" -> true | _ -> false in
   match kind_at tokens (Tokens.next at) with
   | Lexer.Name word when is_typed && is_assigned && is_on_line tokens (Tokens.next at) ->
-    if Reader_words.is_infix_word word then None else Some word
+    if Parser_basics.is_infix_word word then None else Some word
   | _ -> None
 
 let depth_after (kind : Lexer.token_kind) depth =
@@ -114,7 +114,7 @@ let scanned tokens =
         let* read = Written_shapes.alias_type_at tokens (Tokens.plus at 3) ~name in
         let name_index = Tokens.next at in
         if not (is_punct tokens read.next ";") then
-          refused read.next ("expected `;` to end the alias `" ^ name ^ "`: write `type " ^ name ^ " = <type>;`")
+          refused read.next (Shared_refusal.refusal_text (Alias_unended name))
         else if Written_type.builtin_word name <> None then
           refused name_index ("type: `" ^ name ^ "` is a builtin type, so an alias can't be named it: name the alias otherwise")
         else if Hashtbl.mem written_by_name name then

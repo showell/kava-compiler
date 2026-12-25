@@ -1,4 +1,4 @@
-const XS        = [];
+const XS: i64[] = [];
 function u() {
   let f = null;
   outer: for (const v of [1]) {

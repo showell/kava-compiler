@@ -1,4 +1,4 @@
-function f(...xs       )      {
+function f(...xs: i64[]): i64 {
   return xs.length;
 }
 function u() {

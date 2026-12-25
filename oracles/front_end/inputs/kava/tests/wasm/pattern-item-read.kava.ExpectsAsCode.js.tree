@@ -8,6 +8,7 @@ n	4	1	ToName
 a	5	1	rows
 a	5	2	Local	0	0
 a	5	3	3	7
+a	3	written	number[][]
 n	3	init	Initialized
 n	6	1	ArrayLit
 n	7	1	Single
@@ -71,6 +72,7 @@ n	36	1	ToName
 a	37	1	a
 a	37	2	Local	0	0
 a	37	3	5	9
+a	35	written	number
 n	35	init	Initialized
 n	38	1	Index
 n	39	1	Name
@@ -90,6 +92,7 @@ n	44	1	ToName
 a	45	1	b
 a	45	2	Local	0	1
 a	45	3	6	9
+a	43	written	number
 n	43	init	Initialized
 n	46	1	Index
 n	47	1	Name

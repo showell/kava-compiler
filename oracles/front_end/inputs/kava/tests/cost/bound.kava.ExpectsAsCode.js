@@ -5,12 +5,12 @@
 // argument under a literal bound, a step and a start the function's own
 // `requires` bounds, and a `requires` beside a nested function of the same
 // name. Each walks only what its claim names.
-function shadowed(xs       )                             {
-  function inner()      {
-    const xs        = [];
+function shadowed(xs: i64[]): i64                        {
+  function inner(): i64 {
+    const xs: i64[] = [];
     return xs.length;
   }
-  let s      = 0;
+  let s: i64 = 0;
   for (const x of xs) s += x;
   return s + inner();
 }
@@ -19,8 +19,8 @@ function shadowed(xs       )                             {
                     
  
 
-function declarators(xs       )                             {
-  let a      = 0, zs = xs;
+function declarators(xs: i64[]): i64                        {
+  let a: i64 = 0, zs = xs;
   for (const z of zs) a += z;
   return a;
 }
@@ -29,10 +29,10 @@ function declarators(xs       )                             {
                     
  
 
-function countdown(xs       )                             {
-  let s      = 0;
-  for (let i      = xs.length; i > 0; --i) s += i;
-  for (let j      = 0; xs.length > j; ++j) s += j;
+function countdown(xs: i64[]): i64                        {
+  let s: i64 = 0;
+  for (let i: i64 = xs.length; i > 0; --i) s += i;
+  for (let j: i64 = 0; xs.length > j; ++j) s += j;
   return s;
 }
 
@@ -40,13 +40,13 @@ function countdown(xs       )                             {
                     
  
 
-function chained(xs       )                             {
-  let zs        = [];
-  let a        = [];
+function chained(xs: i64[]): i64                        {
+  let zs: i64[] = [];
+  let a: i64[] = [];
   zs = (xs);
   a = zs;
   zs &&= xs;
-  let s      = 0;
+  let s: i64 = 0;
   for (const z of a) s += z;
   for (const z of zs) s += z;
   return s;
@@ -56,10 +56,10 @@ function chained(xs       )                             {
                     
  
 
-function joined(xs       )                             {
-  let t      = 0;
-  for (let k      = 0; k < 3; ++k) {
-    const ks        = [k];
+function joined(xs: i64[]): i64                        {
+  let t: i64 = 0;
+  for (let k: i64 = 0; k < 3; ++k) {
+    const ks: i64[] = [k];
     t += ks.concat(xs).length;
   }
   return t;
@@ -69,9 +69,9 @@ function joined(xs       )                             {
                     
  
 
-function stepped(n     , step     )                                                  {
-  let t      = 0;
-  for (let i      = 0; i < n; i += step) ++t;
+function stepped(n: i32, step: i32): i32                                             {
+  let t: i32 = 0;
+  for (let i: i32 = 0; i < n; i += step) ++t;
   return t;
 }
 
@@ -79,9 +79,9 @@ function stepped(n     , step     )                                             
                 
  
 
-function floored(n     , from     )                                                     {
-  let t      = 0;
-  for (let i      = from; i < n; ++i) ++t;
+function floored(n: i32, from: i32): i32                                                {
+  let t: i32 = 0;
+  for (let i: i32 = from; i < n; ++i) ++t;
   return t;
 }
 
@@ -89,9 +89,9 @@ function floored(n     , from     )                                             
                 
  
 
-function scan(k     )                                     {
-  let t      = 0;
-  for (let i      = 0; i < k; ++i) ++t;
+function scan(k: i32): i32                                {
+  let t: i32 = 0;
+  for (let i: i32 = 0; i < k; ++i) ++t;
   return t;
 }
 
@@ -99,14 +99,14 @@ function scan(k     )                                     {
              
  
 
-function helper()      {
-  function rows(k     , n     )                                {
+function helper(): i32 {
+  function rows(k: i32, n: i32): i32                           {
     return k + n;
   }
   return rows(1, 2);
 }
 
-function rows(k     , n     )                                               {
+function rows(k: i32, n: i32): i32                                          {
   return scan(k);
 }
 

@@ -8,6 +8,7 @@ n	4	1	ToName
 a	5	1	s
 a	5	2	Local	0	0
 a	5	3	5	7
+a	3	written	string
 n	3	init	Initialized
 n	6	1	Text
 a	7	1	abcdef
@@ -20,6 +21,7 @@ n	10	1	ToName
 a	11	1	t
 a	11	2	Local	0	1
 a	11	3	6	7
+a	9	written	string
 n	9	init	Initialized
 n	12	1	Text
 a	13	1	aé日😀b
@@ -546,6 +548,7 @@ n	205	1	ToName
 a	206	1	line
 a	206	2	Local	0	2
 a	206	3	11	5
+a	204	written	string
 n	204	init	Initialized
 n	207	1	Text
 a	208	1	
@@ -561,6 +564,7 @@ n	213	1	ToName
 a	214	1	i
 a	214	2	Local	0	0
 a	214	3	12	10
+a	212	written	i64
 n	212	init	Initialized
 n	215	1	Unary
 a	216	1	Negate

@@ -199,7 +199,7 @@ let () =
     "`random(10)` has no known type (it comes from `random`, a function value: `makeRandom` returns a closure, and Kava has no function type yet), and `drawn` is i32: keep the closure's state in a record and pass it to named functions, as `type State = { n: i32 }` with `function step(inout state: State): i32`";
   same_text "a call of an untyped function, its subject unnamed" (refusal ~text:"load()" (Known.unknown Unnamed (Call_untyped "load")) "`rows`" Number)
     "`load()` has no known type (it is a call of `load`, which has no result type), and `rows` is number: give `load` the result type `number`, declared by name: `function load(...): number`";
-  let new_map : Ast.expression = New (name "Map", [], written_at 0) in
+  let new_map : Ast.expression = New (name "Map", [], None, written_at 0) in
   same_text "a Map made with no type" (refusal ~text:"m" (Known.unknown (Written new_map) (Made_untyped Made_map)) "`made`'s result" (Map_of (Text, Whole I32)))
     "`m` has no known type (`new Map()` is a Map made with no declared type), and `made`'s result is Map<string, i32>: declare it with its type where it is made: `const m: Map<string, i32> = new Map()`";
   same_text "an untyped parameter" (refusal ~text:"n" (Known.unknown (Named "n") Untyped_parameter) "`post`'s parameter `amount`" (Whole I32))

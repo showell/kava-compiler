@@ -5,6 +5,8 @@ n	2	1	FunctionDefinition
 a	3	name	inner
 a	3	parameters	x
 n	3	binding	Plain
+a	3	parameter_type	0	i32
+a	3	result	i32
 a	3	names	x
 n	3	statements	Return
 n	5	1	Binary
@@ -26,6 +28,8 @@ n	9	1	FunctionDefinition
 a	10	name	mid
 a	10	parameters	y
 n	10	binding	Plain
+a	10	parameter_type	0	i64
+a	10	result	i64
 a	10	names	y
 n	10	statements	Return
 n	12	1	Binary
@@ -48,6 +52,9 @@ a	17	name	go
 a	17	parameters	n
 a	17	parameters	top
 n	17	binding	Plain
+a	17	parameter_type	0	i64
+a	17	parameter_type	1	i64
+a	17	result	i64
 a	17	names	n
 a	17	names	top
 a	17	names	last
@@ -59,6 +66,7 @@ n	21	1	ToName
 a	22	1	last
 a	22	2	Local	0	2
 a	22	3	12	7
+a	20	written	i64
 n	20	init	Initialized
 n	23	1	Number
 a	24	1	0000000000000000
@@ -75,6 +83,7 @@ n	29	1	ToName
 a	30	1	i
 a	30	2	Local	0	0
 a	30	3	13	12
+a	28	written	i64
 n	28	init	Initialized
 n	31	1	Number
 a	32	1	0000000000000000

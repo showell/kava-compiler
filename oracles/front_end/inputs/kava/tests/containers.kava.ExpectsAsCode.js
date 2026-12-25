@@ -28,9 +28,9 @@ function peek(m) {
   return m.take("a");
 }
 
-    const shelves                        = new Map();
-    let a           = [1, 2];
-    let b           = [3, 4, 5];
+    const shelves: Map<string, number[]> = new Map();
+    let a: number[] = [1, 2];
+    let b: number[] = [3, 4, 5];
 shelves.set("a",     a);
 shelves.set("b",     b);
 print_line(`${shelves.get("a").length} ${shelves.get("b")[2]} ${shelves.has("a")}`);
@@ -38,9 +38,9 @@ shelves.get("a").push(9);
 print_line(`${shelves.get("a").join(",")}`);
 const taken = shelves.take("a");
 print_line(`${taken.join(",")} ${shelves.has("a")} ${shelves.size}`);
-    let c           = [7];
+    let c: number[] = [7];
 shelves.set("c",     c);
-let total      = 0;
+let total: i64 = 0;
 for (const [key, row] of shelves) total += row.length + key.length;
 print_line(`${total}`);
 
@@ -58,11 +58,11 @@ box.items =     more;
 print_untyped(box.items.length, box.label.length);
 attempt("a use after `= own`", () => more.length);
 
-    const point                           = { x: 1, y: 2 };
+    const point: { x: number, y: number } = { x: 1, y: 2 };
 const px = point.x;
-    const counts           = [3, 1, 2];
+    const counts: number[] = [3, 1, 2];
 const smallest = counts[1];
-let sum         = 0;
+let sum: number = 0;
 for (const n of counts) sum += n;
 print_line(`${px} ${smallest} ${sum}`);
 

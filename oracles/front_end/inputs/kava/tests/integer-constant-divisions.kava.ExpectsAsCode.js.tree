@@ -5,6 +5,8 @@ n	2	1	FunctionDefinition
 a	3	name	by1
 a	3	parameters	n
 n	3	binding	Plain
+a	3	parameter_type	0	i64
+a	3	result	string
 a	3	names	n
 n	3	statements	Return
 n	5	1	Binary
@@ -49,6 +51,8 @@ n	18	1	FunctionDefinition
 a	19	name	byMinus1
 a	19	parameters	n
 n	19	binding	Plain
+a	19	parameter_type	0	i64
+a	19	result	string
 a	19	names	n
 n	19	statements	Return
 n	21	1	Binary
@@ -99,6 +103,8 @@ n	36	1	FunctionDefinition
 a	37	name	by2
 a	37	parameters	n
 n	37	binding	Plain
+a	37	parameter_type	0	i64
+a	37	result	string
 a	37	names	n
 n	37	statements	Return
 n	39	1	Binary
@@ -143,6 +149,8 @@ n	52	1	FunctionDefinition
 a	53	name	by3
 a	53	parameters	n
 n	53	binding	Plain
+a	53	parameter_type	0	i64
+a	53	result	string
 a	53	names	n
 n	53	statements	Return
 n	55	1	Binary
@@ -187,6 +195,8 @@ n	68	1	FunctionDefinition
 a	69	name	by7
 a	69	parameters	n
 n	69	binding	Plain
+a	69	parameter_type	0	i64
+a	69	result	string
 a	69	names	n
 n	69	statements	Return
 n	71	1	Binary
@@ -231,6 +241,8 @@ n	84	1	FunctionDefinition
 a	85	name	byMinus7
 a	85	parameters	n
 n	85	binding	Plain
+a	85	parameter_type	0	i64
+a	85	result	string
 a	85	names	n
 n	85	statements	Return
 n	87	1	Binary
@@ -281,6 +293,8 @@ n	102	1	FunctionDefinition
 a	103	name	by10
 a	103	parameters	n
 n	103	binding	Plain
+a	103	parameter_type	0	i64
+a	103	result	string
 a	103	names	n
 n	103	statements	Return
 n	105	1	Binary
@@ -325,6 +339,8 @@ n	118	1	FunctionDefinition
 a	119	name	by100
 a	119	parameters	n
 n	119	binding	Plain
+a	119	parameter_type	0	i64
+a	119	result	string
 a	119	names	n
 n	119	statements	Return
 n	121	1	Binary
@@ -369,6 +385,8 @@ n	134	1	FunctionDefinition
 a	135	name	by1024
 a	135	parameters	n
 n	135	binding	Plain
+a	135	parameter_type	0	i64
+a	135	result	string
 a	135	names	n
 n	135	statements	Return
 n	137	1	Binary
@@ -413,6 +431,8 @@ n	150	1	FunctionDefinition
 a	151	name	byMinus1024
 a	151	parameters	n
 n	151	binding	Plain
+a	151	parameter_type	0	i64
+a	151	result	string
 a	151	names	n
 n	151	statements	Return
 n	153	1	Binary
@@ -463,6 +483,8 @@ n	168	1	FunctionDefinition
 a	169	name	byPrime
 a	169	parameters	n
 n	169	binding	Plain
+a	169	parameter_type	0	i64
+a	169	result	string
 a	169	names	n
 n	169	statements	Return
 n	171	1	Binary
@@ -507,6 +529,8 @@ n	184	1	FunctionDefinition
 a	185	name	byMost
 a	185	parameters	n
 n	185	binding	Plain
+a	185	parameter_type	0	i64
+a	185	result	string
 a	185	names	n
 n	185	statements	Return
 n	187	1	Binary
@@ -554,6 +578,7 @@ n	202	1	ToName
 a	203	1	dividends
 a	203	2	Local	0	12
 a	203	3	20	7
+a	201	written	i64[]
 n	201	init	Initialized
 n	204	1	ArrayLit
 n	205	1	Single

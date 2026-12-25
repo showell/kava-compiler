@@ -1,10 +1,10 @@
 // The near misses of refused/cost-spread-unnamed-* and cost-rest-*: a
 // spread and a rest of the walked array, whose size the claim names.
-function main(xs       )                             {
-  const c        = [...xs];
+function main(xs: i64[]): i64                        {
+  const c: i64[] = [...xs];
   const [first, ...rest] = xs;
   c.push(xs.length);
-  let s      = 0;
+  let s: i64 = 0;
   for (const x of c) {
     s += x;
   }

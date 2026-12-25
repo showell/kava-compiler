@@ -5,6 +5,8 @@ n	2	1	FunctionDefinition
 a	3	name	quarter
 a	3	parameters	x
 n	3	binding	Plain
+a	3	parameter_type	0	i64
+a	3	result	i64
 a	3	names	x
 n	3	statements	Return
 n	5	1	Binary
@@ -26,6 +28,8 @@ n	9	1	FunctionDefinition
 a	10	name	quarterUnproved
 a	10	parameters	x
 n	10	binding	Plain
+a	10	parameter_type	0	i64
+a	10	result	i64
 a	10	names	x
 n	10	statements	Return
 n	12	1	Binary
@@ -48,6 +52,9 @@ a	17	name	narrow
 a	17	parameters	x
 a	17	parameters	y
 n	17	binding	Plain
+a	17	parameter_type	0	i64
+a	17	parameter_type	1	i64
+a	17	result	i64
 a	17	names	x
 a	17	names	y
 n	17	statements	Return
@@ -72,6 +79,9 @@ a	24	name	narrowHalf
 a	24	parameters	x
 a	24	parameters	y
 n	24	binding	Plain
+a	24	parameter_type	0	i64
+a	24	parameter_type	1	i64
+a	24	result	i64
 a	24	names	x
 a	24	names	y
 n	24	statements	Return
@@ -95,6 +105,8 @@ n	30	1	FunctionDefinition
 a	31	name	either
 a	31	parameters	x
 n	31	binding	Plain
+a	31	parameter_type	0	i64
+a	31	result	i64
 a	31	names	x
 n	31	statements	Return
 n	33	1	Binary
@@ -117,6 +129,9 @@ a	38	name	below
 a	38	parameters	x
 a	38	parameters	y
 n	38	binding	Plain
+a	38	parameter_type	0	i64
+a	38	parameter_type	1	i64
+a	38	result	i64
 a	38	names	x
 a	38	names	y
 n	38	statements	Return
@@ -139,6 +154,8 @@ n	44	1	FunctionDefinition
 a	45	name	rewritten
 a	45	parameters	x
 n	45	binding	Plain
+a	45	parameter_type	0	i64
+a	45	result	i64
 a	45	names	x
 n	45	statements	Expression
 n	47	1	Assign
@@ -178,6 +195,8 @@ n	57	1	FunctionDefinition
 a	58	name	atLeastZero
 a	58	parameters	a
 n	58	binding	Plain
+a	58	parameter_type	0	i64
+a	58	result	i64
 a	58	names	a
 a	58	names	b
 n	58	statements	Declare
@@ -188,6 +207,7 @@ n	62	1	ToName
 a	63	1	b
 a	63	2	Local	0	1
 a	63	3	42	7
+a	61	written	i64
 n	61	init	Initialized
 n	64	1	Name
 a	65	1	a
@@ -239,6 +259,8 @@ n	79	1	FunctionDefinition
 a	80	name	leaf
 a	80	parameters	x
 n	80	binding	Plain
+a	80	parameter_type	0	i64
+a	80	result	i64
 a	80	names	x
 n	80	statements	Return
 n	82	1	Binary
@@ -260,6 +282,8 @@ n	86	1	FunctionDefinition
 a	87	name	leaves
 a	87	parameters	n
 n	87	binding	Plain
+a	87	parameter_type	0	i64
+a	87	result	i64
 a	87	names	n
 a	87	names	total
 n	87	statements	Declare
@@ -270,6 +294,7 @@ n	91	1	ToName
 a	92	1	total
 a	92	2	Local	0	1
 a	92	3	50	7
+a	90	written	i64
 n	90	init	Initialized
 n	93	1	Number
 a	94	1	0000000000000000
@@ -286,6 +311,7 @@ n	99	1	ToName
 a	100	1	i
 a	100	2	Local	0	0
 a	100	3	51	12
+a	98	written	i64
 n	98	init	Initialized
 n	101	1	Number
 a	102	1	0000000000000000

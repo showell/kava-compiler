@@ -14,8 +14,8 @@
 //
 //@ n 16
 //@ bound 2.15
-function tally(seed     )      {
-  const v_0      = seed;
+function tally(seed: i32): i32 {
+  const v_0: i32 = seed;
 //@ repeat
   let v_K = seed;
 //@ end

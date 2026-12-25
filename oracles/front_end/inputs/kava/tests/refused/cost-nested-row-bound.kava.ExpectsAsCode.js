@@ -1,7 +1,7 @@
-function cells(grid         )                                  {
-  let t      = 0;
+function cells(grid: i64[][]): i64                             {
+  let t: i64 = 0;
   for (const row of grid) {
-    for (let j      = 0; j < row.length; ++j) t += row[j];
+    for (let j: i64 = 0; j < row.length; ++j) t += row[j];
   }
   return t;
 }

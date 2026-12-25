@@ -3,12 +3,12 @@
 // each map's rows apart by newlines, as squares_examples.roc does. Its expects hold
 // the ten example maps to the counts the puzzle states for them.
 
-const MAPS           = process.argv.slice(2, process.argv.length);
+const MAPS: string[] = process.argv.slice(2, process.argv.length);
 
 // A map's cells, row by row, each whether it is a tree.
-function cells_of(text        )            {
-  const cells            = [];
-  for (let i      = 0; i < text.length; ++i) {
+function cells_of(text: string): boolean[] {
+  const cells: boolean[] = [];
+  for (let i: i64 = 0; i < text.length; ++i) {
     const c = text.char_at(i);
     if (c === "#") cells.push(true);
     else if (c === ".") cells.push(false);
@@ -20,8 +20,8 @@ function cells_of(text        )            {
 expect cells_of("#.\n.#").join(",") === "true,false,false,true";
 
 // A map's width: the length of its first row.
-function width_of(text        )      {
-  const end      = text.index_of("\n");
+function width_of(text: string): i64 {
+  const end: i64 = text.index_of("\n");
   return end < 0 ? text.length : end;
 }
 
@@ -29,7 +29,7 @@ function width_of(text        )      {
 expect width_of("#..\n.") === 3;
 
 // The squares in a map's text.
-function squares_in(text        )      {
+function squares_in(text: string): i64 {
   return count_squares(cells_of(text), width_of(text));
 }
 

@@ -8,6 +8,7 @@ n	4	1	ToName
 a	5	1	total
 a	5	2	Local	0	0
 a	5	3	5	5
+a	3	written	i32
 n	3	init	Initialized
 n	6	1	Number
 a	7	1	0000000000000000
@@ -25,6 +26,7 @@ n	12	1	ToName
 a	13	1	i
 a	13	2	Local	0	0
 a	13	3	6	17
+a	11	written	i32
 n	11	init	Initialized
 n	14	1	Number
 a	15	1	0000000000000000
@@ -62,6 +64,7 @@ n	29	1	ToName
 a	30	1	j
 a	30	2	Local	0	0
 a	30	3	7	12
+a	28	written	i32
 n	28	init	Initialized
 n	31	1	Number
 a	32	1	0000000000000000
@@ -200,6 +203,7 @@ n	82	1	ToName
 a	83	1	k
 a	83	2	Local	0	1
 a	83	3	15	5
+a	81	written	i32
 n	81	init	Initialized
 n	84	1	Number
 a	85	1	0000000000000000
@@ -213,6 +217,7 @@ n	88	1	ToName
 a	89	1	steps
 a	89	2	Local	0	2
 a	89	3	16	5
+a	87	written	i32
 n	87	init	Initialized
 n	90	1	Number
 a	91	1	0000000000000000
@@ -311,6 +316,7 @@ n	126	1	ToName
 a	127	1	d
 a	127	2	Local	0	3
 a	127	3	23	5
+a	125	written	i32
 n	125	init	Initialized
 n	128	1	Number
 a	129	1	4024000000000000
@@ -368,6 +374,7 @@ n	150	1	ToName
 a	151	1	count
 a	151	2	Local	0	4
 a	151	3	28	5
+a	149	written	i32
 n	149	init	Initialized
 n	152	1	Number
 a	153	1	0000000000000000
@@ -384,6 +391,7 @@ n	158	1	ToName
 a	159	1	i
 a	159	2	Local	0	0
 a	159	3	29	10
+a	157	written	i32
 n	157	init	Initialized
 n	160	1	Number
 a	161	1	0000000000000000

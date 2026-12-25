@@ -3,9 +3,9 @@
 // spread into one), and x86/roc/LaidOut.roc's allow-list holds no spread,
 // so js-x86 keeps the program's `i64[]`s boxed (ReadOffList) and prints
 // what node prints.
-function main()       {
-  const a        = [-4, 9];
-  const b        = [...a, 10];
+function main(): void {
+  const a: i64[] = [-4, 9];
+  const b: i64[] = [...a, 10];
   b.push(11);
   print_line(`${b[0]} ${b[1]} ${b[2]} ${b[3]} ${b.length} ${a.length}`);
 }

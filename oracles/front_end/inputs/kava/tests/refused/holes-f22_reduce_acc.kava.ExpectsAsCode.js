@@ -1,5 +1,5 @@
-const XS        = [1];
-const YS        = [];
+const XS: i64[] = [1];
+const YS: i64[] = [];
 function u() {
   XS.reduce((acc, v) => {
     acc.length = 9;

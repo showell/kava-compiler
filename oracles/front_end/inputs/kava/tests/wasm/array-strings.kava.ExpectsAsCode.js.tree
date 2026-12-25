@@ -6,6 +6,9 @@ a	3	name	joined
 a	3	parameters	words
 a	3	parameters	gap
 n	3	binding	Plain
+a	3	parameter_type	0	string[]
+a	3	parameter_type	1	string
+a	3	result	string
 a	3	names	words
 a	3	names	gap
 a	3	names	s
@@ -17,6 +20,7 @@ n	7	1	ToName
 a	8	1	s
 a	8	2	Local	0	2
 a	8	3	4	7
+a	6	written	string
 n	6	init	Initialized
 n	9	1	Text
 a	10	1	
@@ -32,6 +36,7 @@ n	15	1	ToName
 a	16	1	i
 a	16	2	Local	0	0
 a	16	3	5	12
+a	14	written	i64
 n	14	init	Initialized
 n	17	1	Number
 a	18	1	0000000000000000
@@ -135,6 +140,8 @@ n	51	1	FunctionDefinition
 a	52	name	upto
 a	52	parameters	n
 n	52	binding	Plain
+a	52	parameter_type	0	i32
+a	52	result	string[]
 a	52	names	n
 a	52	names	out
 n	52	statements	Declare
@@ -145,6 +152,7 @@ n	56	1	ToName
 a	57	1	out
 a	57	2	Local	0	1
 a	57	3	13	9
+a	55	written	string[]
 n	55	init	Initialized
 n	58	1	ArrayLit
 a	59	2	13	25
@@ -160,6 +168,7 @@ n	64	1	ToName
 a	65	1	i
 a	65	2	Local	0	0
 a	65	3	14	12
+a	63	written	i32
 n	63	init	Initialized
 n	66	1	Number
 a	67	1	0000000000000000
@@ -223,6 +232,7 @@ n	87	1	ToName
 a	88	1	words
 a	88	2	Local	0	2
 a	88	3	18	7
+a	86	written	string[]
 n	86	init	Initialized
 n	89	1	ArrayLit
 n	90	1	Single
@@ -413,6 +423,7 @@ n	160	1	ToName
 a	161	1	n
 a	161	2	Local	0	3
 a	161	3	24	5
+a	159	written	i64
 n	159	init	Initialized
 n	162	1	Number
 a	163	1	0000000000000000
@@ -479,6 +490,7 @@ n	184	1	ToName
 a	185	1	many
 a	185	2	Local	0	4
 a	185	3	27	7
+a	183	written	string[]
 n	183	init	Initialized
 n	186	1	Call
 n	187	1	Name
@@ -534,6 +546,7 @@ n	206	1	ToName
 a	207	1	odd
 a	207	2	Local	0	5
 a	207	3	29	7
+a	205	written	string[]
 n	205	init	Initialized
 n	208	1	ArrayLit
 n	209	1	Single

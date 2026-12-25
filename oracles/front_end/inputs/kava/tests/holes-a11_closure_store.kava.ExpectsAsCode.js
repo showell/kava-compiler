@@ -1,6 +1,6 @@
-function g()      {
-  const xs        = [];
-  const put = (k     )       => {
+function g(): i64 {
+  const xs: i64[] = [];
+  const put = (k: i64): void => {
     xs[k] = 1;
   };
   put(3);

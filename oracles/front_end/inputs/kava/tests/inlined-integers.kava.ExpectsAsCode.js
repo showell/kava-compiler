@@ -6,7 +6,7 @@
 // a `number` parameter given fractions, and one given whole numbers, which
 // stays a double. x86/remarks.shale holds the facts
 // (`inlined-integers.kava.facts`).
-function step(run     , op     )      {
+function step(run: i64, op: i64): i64 {
   if (run > 3) return run;
   if (op === 1 && run === 0) return 4;
   if (op === 2) return run - 1;
@@ -14,54 +14,54 @@ function step(run     , op     )      {
   return run;
 }
 
-function walked(places       , program     , start     )      {
-  let run      = start;
+function walked(places: i64[], program: i64, start: i64): i64 {
+  let run: i64 = start;
   for (const place of places) run = step(run, div_trunc(program, place) % 4);
   return run;
 }
 
-function narrow(x     , y     )      {
+function narrow(x: i32, y: i32): i32 {
   return x * y - x;
 }
 
-function narrowed(n     )      {
-  let total      = 0;
-  for (let i      = 0; i < n; ++i) total = narrow(total, 1) + narrow(i, 2);
+function narrowed(n: i32): i32 {
+  let total: i32 = 0;
+  for (let i: i32 = 0; i < n; ++i) total = narrow(total, 1) + narrow(i, 2);
   return total;
 }
 
-function edge(x     )      {
+function edge(x: i64): i64 {
   return x - 1;
 }
 
-function edges(n     , top     )      {
-  let last      = 0;
-  for (let i      = 0; i < n; ++i) last = edge(top - i) + edge(-top + 1);
+function edges(n: i64, top: i64): i64 {
+  let last: i64 = 0;
+  for (let i: i64 = 0; i < n; ++i) last = edge(top - i) + edge(-top + 1);
   return last;
 }
 
 // Near misses.
-function half(x        )         {
+function half(x: number): number {
   return x / 2;
 }
 
-function halves(n     )         {
-  let total         = 0.5;
-  for (let i      = 0; i < n; ++i) total = half(total) + 0.25;
+function halves(n: i64): number {
+  let total: number = 0.5;
+  for (let i: i64 = 0; i < n; ++i) total = half(total) + 0.25;
   return total;
 }
 
-function scaled(x        )         {
+function scaled(x: number): number {
   return x * 3;
 }
 
-function wholes(n     )         {
-  let total         = 0;
-  for (let i      = 0; i < n; ++i) total = scaled(to_number(i)) + total;
+function wholes(n: i64): number {
+  let total: number = 0;
+  for (let i: i64 = 0; i < n; ++i) total = scaled(to_number(i)) + total;
   return total;
 }
 
-const places        = [1024, 256, 64, 16, 4, 1];
+const places: i64[] = [1024, 256, 64, 16, 4, 1];
 print_line(`${walked(places, 2730, 0)} ${walked(places, 4095, 3)} ${walked(places, 1365, 9)} ${walked([], 5, -2)}`);
 print_line(`${narrowed(0)} ${narrowed(3)} ${narrowed(46340)}`);
 print_line(`${edges(0, 9007199254740991)} ${edges(2, 9007199254740991)} ${edges(1, -9007199254740990)}`);

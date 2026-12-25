@@ -6,6 +6,9 @@ a	3	name	f
 a	3	parameters	from
 a	3	parameters	to
 n	3	binding	Plain
+a	3	parameter_type	0	i32
+a	3	parameter_type	1	i32
+a	3	result	i32
 a	3	names	from
 a	3	names	to
 a	3	names	t
@@ -17,6 +20,7 @@ n	7	1	ToName
 a	8	1	t
 a	8	2	Local	0	2
 a	8	3	2	7
+a	6	written	i32
 n	6	init	Initialized
 n	9	1	Number
 a	10	1	0000000000000000
@@ -33,6 +37,7 @@ n	15	1	ToName
 a	16	1	i
 a	16	2	Local	0	0
 a	16	3	3	12
+a	14	written	i32
 n	14	init	Initialized
 n	17	1	Number
 a	18	1	0000000000000000

@@ -2,7 +2,7 @@
 // every call, an `ensures` at every `return`, over integer intervals and the
 // differences of pairs of variables. Strip and checked modes print the same,
 // and neither writes a check of them: the proof is the enforcement.
-function clamp(x     , lo     , hi     )                                                             {
+function clamp(x: i32, lo: i32, hi: i32): i32                                                        {
   if (x < lo) return lo;
   if (x > hi) return hi;
   return x;
@@ -10,59 +10,59 @@ function clamp(x     , lo     , hi     )                                        
 
 // A span of a row, `0 <= from <= to <= width`, as the rasterizer's fill
 // will take it.
-function fill(from     , to     , width     )     
+function fill(from: i32, to: i32, width: i32): i32
                                                  
                      
 {
-  let count      = 0;
-  for (let x      = from; x < to; ++x) ++count;
+  let count: i32 = 0;
+  for (let x: i32 = from; x < to; ++x) ++count;
   return count;
 }
 
 // Each end clipped to the row: the `if`s prove the span's order and bounds.
-function span(a     , b     , width     )                                             {
-  let from      = a;
+function span(a: i32, b: i32, width: i32): i32                                        {
+  let from: i32 = a;
   if (from < 0) from = 0;
-  let to      = b;
+  let to: i32 = b;
   if (to > width) to = width;
   if (from <= to) return fill(from, to, width);
   return 0;
 }
 
 // `from = to - 1` relates the two: an interval alone can't prove the order.
-function before(to     , width     )                                                          {
-  let from      = to - 1;
+function before(to: i32, width: i32): i32                                                     {
+  let from: i32 = to - 1;
   if (from < 0) from = 0;
   return fill(from, to, width);
 }
 
 // `math_min` and `math_max` relate their value to each argument.
-function clipped(a     , b     , width     )                                              {
-  const from      = math_max(0, math_min(a, b));
-  const to      = math_min(width, math_max(a, b));
+function clipped(a: i32, b: i32, width: i32): i32                                         {
+  const from: i32 = math_max(0, math_min(a, b));
+  const to: i32 = math_min(width, math_max(a, b));
   if (from <= to) return fill(from, to, width);
   return 0;
 }
 
-function next(n     )                                                     {
+function next(n: i32): i32                                                {
   return n + 1;
 }
 
 // A loop's counter keeps its lower bound, and its test its upper one.
-function total(n     )                                  {
-  let sum      = 0;
-  for (let i      = 0; i < n; ++i) sum += next(i);
+function total(n: i32): i32                             {
+  let sum: i32 = 0;
+  for (let i: i32 = 0; i < n; ++i) sum += next(i);
   return sum;
 }
 
 // A value the loop only moves toward zero (`divTrunc` or `%` by a literal
 // at least 1) keeps the 0 it starts at or above.
-function digit16(d     )                                {
+function digit16(d: i32): i32                           {
   return d;
 }
-function digit_sum(n     )                      {
-  let v      = n;
-  let sum      = 0;
+function digit_sum(n: i32): i32                 {
+  let v: i32 = n;
+  let sum: i32 = 0;
   while (v > 0) {
     sum += digit16(v % 16);
     v = div_trunc(v, 16);

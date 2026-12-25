@@ -5,6 +5,8 @@ n	2	1	FunctionDefinition
 a	3	name	f
 a	3	parameters	a
 n	3	binding	Plain
+a	3	parameter_type	0	i64[]
+a	3	result	i64
 a	3	names	a
 a	3	names	g
 n	3	statements	Declare
@@ -20,6 +22,7 @@ n	9	1	Function
 n	10	1	FunctionDefinition
 a	11	name	g
 n	11	binding	Plain
+a	11	result	i64
 n	11	statements	Return
 n	13	1	Index
 n	14	1	Name
@@ -49,6 +52,7 @@ n	1	statements	FunctionDeclaration
 n	20	1	FunctionDefinition
 a	21	name	main
 n	21	binding	Plain
+a	21	result	void
 n	21	statements	Expression
 n	23	1	Call
 n	24	1	Name

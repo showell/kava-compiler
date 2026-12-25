@@ -5,6 +5,8 @@ n	2	1	FunctionDefinition
 a	3	name	rest_of
 a	3	parameters	xs
 n	3	binding	Plain
+a	3	parameter_type	0	i64[]
+a	3	result	i64
 a	3	names	xs
 a	3	names	r
 n	3	statements	Declare
@@ -50,6 +52,8 @@ n	19	1	FunctionDefinition
 a	20	name	rows_by_name
 a	20	parameters	xs
 n	20	binding	Plain
+a	20	parameter_type	0	i64[]
+a	20	result	i64
 a	20	names	xs
 a	20	names	t
 n	20	statements	Declare
@@ -114,6 +118,8 @@ n	43	1	FunctionDefinition
 a	44	name	copied
 a	44	parameters	g
 n	44	binding	Plain
+a	44	parameter_type	0	i64[]
+a	44	result	i64
 a	44	names	g
 a	44	names	r
 n	44	statements	Declare
@@ -149,6 +155,8 @@ n	57	1	FunctionDefinition
 a	58	name	copies
 a	58	parameters	xs
 n	58	binding	Plain
+a	58	parameter_type	0	i64[]
+a	58	result	i64
 a	58	names	xs
 n	58	statements	Return
 n	60	1	Binary
@@ -181,6 +189,8 @@ n	68	1	FunctionDefinition
 a	69	name	nested_first
 a	69	parameters	grid
 n	69	binding	Plain
+a	69	parameter_type	0	i64[][]
+a	69	result	i64
 a	69	names	grid
 a	69	names	first
 a	69	names	t
@@ -189,6 +199,8 @@ n	71	1	FunctionDefinition
 a	72	name	first
 a	72	parameters	r
 n	72	binding	Plain
+a	72	parameter_type	0	i64[]
+a	72	result	i64
 a	72	names	r
 n	72	statements	Return
 n	74	1	Index
@@ -212,6 +224,7 @@ n	80	1	ToName
 a	81	1	t
 a	81	2	Local	0	2
 a	81	3	47	7
+a	79	written	i64
 n	79	init	Initialized
 n	82	1	Number
 a	83	1	0000000000000000
@@ -265,6 +278,8 @@ n	98	1	FunctionDefinition
 a	99	name	object_named
 a	99	parameters	xs
 n	99	binding	Plain
+a	99	parameter_type	0	i64[]
+a	99	result	i64
 a	99	names	xs
 a	99	names	a
 a	99	names	c
@@ -295,6 +310,7 @@ n	113	1	ToName
 a	114	1	c
 a	114	2	Local	0	2
 a	114	3	58	9
+a	112	written	i64[]
 n	112	init	Initialized
 n	115	1	ArrayLit
 n	116	1	Spread
@@ -379,6 +395,9 @@ a	146	name	passed
 a	146	parameters	a
 a	146	parameters	c
 n	146	binding	Plain
+a	146	parameter_type	0	i64[]
+a	146	parameter_type	1	i64
+a	146	result	i64
 a	146	names	a
 a	146	names	c
 n	146	statements	Return
@@ -405,6 +424,8 @@ n	153	1	FunctionDefinition
 a	154	name	passes
 a	154	parameters	xs
 n	154	binding	Plain
+a	154	parameter_type	0	i64[]
+a	154	result	i64
 a	154	names	xs
 a	154	names	t
 n	154	statements	Declare
@@ -415,6 +436,7 @@ n	158	1	ToName
 a	159	1	t
 a	159	2	Local	0	1
 a	159	3	84	7
+a	157	written	i64
 n	157	init	Initialized
 n	160	1	Number
 a	161	1	0000000000000000
@@ -431,6 +453,7 @@ n	166	1	ToName
 a	167	1	i
 a	167	2	Local	0	0
 a	167	3	85	12
+a	165	written	i64
 n	165	init	Initialized
 n	168	1	Number
 a	169	1	0000000000000000
@@ -528,6 +551,8 @@ n	198	1	FunctionDefinition
 a	199	name	literal_default
 a	199	parameters	grid
 n	199	binding	Plain
+a	199	parameter_type	0	i64[][]
+a	199	result	i64
 a	199	names	grid
 a	199	names	t
 n	199	statements	Declare
@@ -538,6 +563,7 @@ n	203	1	ToName
 a	204	1	t
 a	204	2	Local	0	1
 a	204	3	102	7
+a	202	written	i64
 n	202	init	Initialized
 n	205	1	Number
 a	206	1	0000000000000000
@@ -591,6 +617,8 @@ n	223	1	FunctionDefinition
 a	224	name	tested_default
 a	224	parameters	grid
 n	224	binding	Plain
+a	224	parameter_type	0	i64[][]
+a	224	result	i64
 a	224	names	grid
 a	224	names	fallback
 a	224	names	t
@@ -602,6 +630,7 @@ n	228	1	ToName
 a	229	1	fallback
 a	229	2	Local	0	1
 a	229	3	112	9
+a	227	written	i64
 n	227	init	Initialized
 n	230	1	Number
 a	231	1	0000000000000000
@@ -615,6 +644,7 @@ n	234	1	ToName
 a	235	1	t
 a	235	2	Local	0	2
 a	235	3	113	7
+a	233	written	i64
 n	233	init	Initialized
 n	236	1	Number
 a	237	1	0000000000000000
@@ -684,6 +714,8 @@ n	257	1	FunctionDefinition
 a	258	name	unnamed_default
 a	258	parameters	grid
 n	258	binding	Plain
+a	258	parameter_type	0	i64[][]
+a	258	result	i64
 a	258	names	grid
 a	258	names	t
 n	258	statements	Declare
@@ -694,6 +726,7 @@ n	262	1	ToName
 a	263	1	t
 a	263	2	Local	0	1
 a	263	3	125	7
+a	261	written	i64
 n	261	init	Initialized
 n	264	1	Number
 a	265	1	0000000000000000
@@ -741,6 +774,8 @@ n	282	1	FunctionDefinition
 a	283	name	unnamed_rest
 a	283	parameters	xs
 n	283	binding	Plain
+a	283	parameter_type	0	i64[]
+a	283	result	i64
 a	283	names	xs
 a	283	names	a
 n	283	statements	Declare

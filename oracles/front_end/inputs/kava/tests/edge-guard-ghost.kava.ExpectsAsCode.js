@@ -3,7 +3,7 @@
 // every ghost statement blanked out, as strip mode deletes it, so the call
 // had no binding and lost its guard. The near miss:
 // edge-guard-ghost-shadow.kava.
-function half(n     )      { return div_trunc(n, 2); }
+function half(n: i32): i32 { return div_trunc(n, 2); }
 function untyped() {
          
                                                         

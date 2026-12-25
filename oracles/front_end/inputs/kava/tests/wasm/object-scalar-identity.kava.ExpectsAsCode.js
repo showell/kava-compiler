@@ -1,16 +1,16 @@
 // An object whose identity is asked (`===`) keeps its allocation: its
 // literal is `Local` in js-x86's facts, since a comparison hands the value
 // to nothing, but two names of one object are one only on the heap.
-function same(n     )      {
-  const a             = { v: n };
-  const b             = a;
-  const c             = { v: n };
-  let found      = 0;
+function same(n: i32): i32 {
+  const a: { v: i32 } = { v: n };
+  const b: { v: i32 } = a;
+  const c: { v: i32 } = { v: n };
+  let found: i32 = 0;
   if (a === b) found = found + 1;
   if (a === c) found = found + 10;
   return a.v + b.v + c.v + found;
 }
 
-let t      = 0;
-for (let i      = 0; i < 4; ++i) t = t + same(i);
+let t: i32 = 0;
+for (let i: i32 = 0; i < 4; ++i) t = t + same(i);
 print_line(`${t}`);

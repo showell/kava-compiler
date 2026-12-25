@@ -1,25 +1,25 @@
 // Booleans passed to functions and returned from them, and kept in a
 // top-level constant a function reads.
-function is_even(n     )          {
+function is_even(n: i32): boolean {
   return n % 2 === 0;
 }
-function choose(flag         , a     , b     )      {
+function choose(flag: boolean, a: i32, b: i32): i32 {
   if (flag) return a;
   return b;
 }
-function both(x         , y         )          {
+function both(x: boolean, y: boolean): boolean {
   return x && y;
 }
-function negate(b         )          {
+function negate(b: boolean): boolean {
   return !b;
 }
-const DEBUG          = 3 > 4;
-function debugging()          {
+const DEBUG: boolean = 3 > 4;
+function debugging(): boolean {
   return DEBUG;
 }
-let evens      = 0;
-for (let i      = 0; i < 10; ++i) {
-  const even          = is_even(i);
+let evens: i32 = 0;
+for (let i: i32 = 0; i < 10; ++i) {
+  const even: boolean = is_even(i);
   if (even) ++evens;
 }
 print_line(`${evens} ${is_even(4)} ${is_even(7)}`);

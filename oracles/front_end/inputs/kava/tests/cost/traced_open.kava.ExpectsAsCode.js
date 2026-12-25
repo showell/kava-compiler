@@ -7,9 +7,9 @@
 // one that reaches a parameter is refused, and an item of one walked in a
 // loop's head is as long as its items), and a binary search's gap runs from
 // `lo`'s first value to `hi`'s, a length the claim names, and a binary search's `while` halves its gap.
-function copied(xs       )                             {
-  const zs        = [...xs];
-  let s      = 0;
+function copied(xs: i64[]): i64                        {
+  const zs: i64[] = [...xs];
+  let s: i64 = 0;
   for (const z of zs) s += z;
   return s;
 }
@@ -18,9 +18,9 @@ function copied(xs       )                             {
                     
  
 
-function chosen(xs       , ys       )                                         {
+function chosen(xs: i64[], ys: i64[]): i64                                    {
   const zs = xs.length > ys.length ? xs : ys;
-  let s      = 0;
+  let s: i64 = 0;
   for (const z of zs) s += z;
   return s;
 }
@@ -29,10 +29,10 @@ function chosen(xs       , ys       )                                         {
                                       
  
 
-function halved(xs       )                             {
+function halved(xs: i64[]): i64                        {
   const half = div_trunc(xs.length, 2);
-  let s      = 0;
-  for (let i      = 0; i < half; ++i) s += xs[i];
+  let s: i64 = 0;
+  for (let i: i64 = 0; i < half; ++i) s += xs[i];
   return s;
 }
 
@@ -40,11 +40,11 @@ function halved(xs       )                             {
                     
  
 
-function counted(xs       )                             {
-  let n      = 0;
-  for (let i      = 0; i < xs.length; ++i) ++n;
-  let s      = 0;
-  for (let j      = 0; j < n; ++j) s += xs[j];
+function counted(xs: i64[]): i64                        {
+  let n: i64 = 0;
+  for (let i: i64 = 0; i < xs.length; ++i) ++n;
+  let s: i64 = 0;
+  for (let j: i64 = 0; j < n; ++j) s += xs[j];
   return s;
 }
 
@@ -52,9 +52,9 @@ function counted(xs       )                             {
                     
  
 
-function span(from     , to     )                                                              {
-  let t      = 0;
-  for (let i      = from; i < to; ++i) ++t;
+function span(from: i32, to: i32): i32                                                         {
+  let t: i32 = 0;
+  for (let i: i32 = from; i < to; ++i) ++t;
   return t;
 }
 
@@ -62,8 +62,8 @@ function span(from     , to     )                                               
                 
  
 
-function sliced(xs       , from     , to     )                                                              {
-  const ys        = xs.slice(from, to);
+function sliced(xs: i32[], from: i32, to: i32): i32                                                         {
+  const ys: i32[] = xs.slice(from, to);
   return to_i32(ys.length);
 }
 
@@ -71,9 +71,9 @@ function sliced(xs       , from     , to     )                                  
                           
  
 
-function boxed(xs       )                             {
-  const box        = [xs.length];
-  let s      = 0;
+function boxed(xs: i64[]): i64                        {
+  const box: i64[] = [xs.length];
+  let s: i64 = 0;
   for (const b of box) s += b;
   return s;
 }
@@ -82,10 +82,10 @@ function boxed(xs       )                             {
                     
  
 
-function listed(xs       )                             {
-  let s      = 0;
+function listed(xs: i64[]): i64                        {
+  let s: i64 = 0;
   for (const k of [xs.length]) {
-    for (let i      = 0; i < k; ++i) s += xs[i];
+    for (let i: i64 = 0; i < k; ++i) s += xs[i];
   }
   return s;
 }
@@ -94,9 +94,9 @@ function listed(xs       )                             {
                     
  
 
-function searched(xs       )                                  {
-  let lo      = 0;
-  let hi      = xs.length;
+function searched(xs: i64[]): i64                             {
+  let lo: i64 = 0;
+  let hi: i64 = xs.length;
   while (lo < hi) {
     const mid = div_trunc(lo + hi + 1, 2);
     if (mid > 0) lo = mid; else hi = mid - 1;

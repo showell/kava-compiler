@@ -87,7 +87,7 @@ let rec expression_form (e : Ast.expression) : string =
   | Optional_member _ | Optional_index _ | Optional_call _ -> "an optional chain (`?.`)"
   | Chain inner -> expression_form inner
   | Function _ -> "a function value"
-  | New (Name (name, _, _), _, _) -> "a `new " ^ name ^ "`"
+  | New (Name (name, _, _), _, _, _) -> "a `new " ^ name ^ "`"
   | New _ -> "a `new`"
   | Instance _ -> "a class instance"
   | Instance_of _ -> "an `instanceof`"
@@ -126,7 +126,7 @@ let pieces ~(nested : 'w -> 'w Ast.source_write) (code : 'w Ast.source_expressio
     match Class_desugaring.super_method key with Some method_name -> [ Spelled ("super." ^ method_name) ] | None -> [ Inner receiver; Spelled ("." ^ key) ])
   | Index { receiver; key; _ } -> [ Inner receiver; Spelled "["; Whole key; Spelled "]" ]
   | Call { callee; arguments; _ } -> [ Inner callee; Listed arguments ]
-  | New (callee, arguments, _) -> [ Spelled "new "; Inner callee; Listed arguments ]
+  | New (callee, arguments, _, _) -> [ Spelled "new "; Inner callee; Listed arguments ]
   | Optional_member { receiver; key; _ } -> [ Inner receiver; Spelled ("?." ^ key) ]
   | Optional_index { receiver; key; _ } -> [ Inner receiver; Spelled "?.["; Whole key; Spelled "]" ]
   | Optional_call { callee; arguments; _ } -> [ Inner callee; Spelled "?."; Listed arguments ]

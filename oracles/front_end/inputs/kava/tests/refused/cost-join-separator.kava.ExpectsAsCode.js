@@ -1,4 +1,4 @@
-function main(xs       , s        )                             {
+function main(xs: i64[], s: string): i64                        {
   return xs.join(s).length;
 }
 

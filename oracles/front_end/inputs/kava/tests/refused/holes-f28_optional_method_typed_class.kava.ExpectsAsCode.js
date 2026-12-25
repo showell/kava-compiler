@@ -4,9 +4,9 @@ class Box {
     a.length = 9;
   }
 }
-const XS        = [];
-function g()      {
-  const b      = new Box();
+const XS: i64[] = [];
+function g(): i64 {
+  const b: Box = new Box();
   b?.put(XS);
   return XS.length;
 }

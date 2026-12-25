@@ -8,6 +8,7 @@ n	4	1	ToName
 a	5	1	KINDS
 a	5	2	Local	0	0
 a	5	3	32	7
+a	3	written	string[]
 n	3	init	Initialized
 n	6	1	ArrayLit
 n	7	1	Single
@@ -39,6 +40,9 @@ a	23	name	code_of
 a	23	parameters	names
 a	23	parameters	name
 n	23	binding	Plain
+a	23	parameter_type	0	string[]
+a	23	parameter_type	1	string
+a	23	result	number
 a	23	names	names
 a	23	names	name
 a	23	names	i
@@ -50,6 +54,7 @@ n	27	1	ToName
 a	28	1	i
 a	28	2	Local	0	2
 a	28	3	35	6
+a	26	written	number
 n	26	init	Initialized
 n	29	1	Number
 a	30	1	0000000000000000
@@ -126,6 +131,8 @@ n	55	1	FunctionDefinition
 a	56	name	flag
 a	56	parameters	b
 n	56	binding	Plain
+a	56	parameter_type	0	boolean
+a	56	result	number
 a	56	names	b
 n	56	statements	Return
 n	58	1	Conditional
@@ -149,6 +156,9 @@ a	64	name	counted_into
 a	64	parameters	out
 a	64	parameters	xs
 n	64	binding	Plain
+a	64	parameter_type	0	number[]
+a	64	parameter_type	1	i32[]
+a	64	result	void
 a	64	names	out
 a	64	names	xs
 n	64	statements	Expression
@@ -215,6 +225,8 @@ n	87	1	FunctionDefinition
 a	88	name	state_numbers
 a	88	parameters	t
 n	88	binding	Plain
+a	88	parameter_type	0	number
+a	88	result	own number[]
 a	88	names	t
 a	88	names	B
 a	88	names	at
@@ -228,6 +240,7 @@ n	92	1	ToName
 a	93	1	B
 a	93	2	Local	0	1
 a	93	3	53	8
+a	91	written	Board
 n	91	init	Initialized
 n	94	1	Call
 n	95	1	Name
@@ -249,6 +262,7 @@ n	101	1	ToName
 a	102	1	at
 a	102	2	Local	0	2
 a	102	3	54	8
+a	100	written	At
 n	100	init	Initialized
 n	103	1	Member
 n	104	1	Name
@@ -266,6 +280,7 @@ n	108	1	ToName
 a	109	1	e
 a	109	2	Local	0	3
 a	109	3	55	8
+a	107	written	Timed
 n	107	init	Initialized
 n	110	1	Member
 n	111	1	Name
@@ -283,6 +298,7 @@ n	115	1	ToName
 a	116	1	out
 a	116	2	Local	0	4
 a	116	3	56	10
+a	114	written	number[]
 n	114	init	Initialized
 n	117	1	ArrayLit
 a	118	2	56	26
@@ -944,6 +960,7 @@ n	1	statements	FunctionDeclaration
 n	373	1	FunctionDefinition
 a	374	name	plan_numbers
 n	374	binding	Plain
+a	374	result	own number[]
 a	374	names	P
 a	374	names	out
 n	374	statements	Declare
@@ -954,6 +971,7 @@ n	378	1	ToName
 a	379	1	P
 a	379	2	Local	0	0
 a	379	3	94	8
+a	377	written	Plan
 n	377	init	Initialized
 n	380	1	Call
 n	381	1	Name
@@ -970,6 +988,7 @@ n	385	1	ToName
 a	386	1	out
 a	386	2	Local	0	1
 a	386	3	95	10
+a	384	written	number[]
 n	384	init	Initialized
 n	387	1	ArrayLit
 a	388	2	95	26
@@ -1089,6 +1108,7 @@ n	431	1	ToName
 a	432	1	warm_state
 a	432	2	Local	0	6
 a	432	3	107	7
+a	430	written	number[]
 n	430	init	Initialized
 n	433	1	Call
 n	434	1	Name
@@ -1109,6 +1129,7 @@ n	440	1	ToName
 a	441	1	warm_plan
 a	441	2	Local	0	7
 a	441	3	108	7
+a	439	written	number[]
 n	439	init	Initialized
 n	442	1	Call
 n	443	1	Name

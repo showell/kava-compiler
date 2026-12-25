@@ -1,10 +1,10 @@
-function put(xs       , k     )       {
+function put(xs: i64[], k: i64): void {
   xs[k] = 1;
 }
-function g()      {
-  const xs        = [];
+function g(): i64 {
+  const xs: i64[] = [];
   put(xs, 3);
-  const v      = xs[0];
+  const v: i64 = xs[0];
   return v;
 }
 print_line(`${g()}`);

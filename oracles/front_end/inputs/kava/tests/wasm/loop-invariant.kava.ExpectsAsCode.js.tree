@@ -6,6 +6,9 @@ a	3	name	grid
 a	3	parameters	rows
 a	3	parameters	width
 n	3	binding	Plain
+a	3	parameter_type	0	i64
+a	3	parameter_type	1	i64
+a	3	result	i64
 a	3	names	rows
 a	3	names	width
 a	3	names	sum
@@ -17,6 +20,7 @@ n	7	1	ToName
 a	8	1	sum
 a	8	2	Local	0	2
 a	8	3	6	7
+a	6	written	i64
 n	6	init	Initialized
 n	9	1	Number
 a	10	1	0000000000000000
@@ -33,6 +37,7 @@ n	15	1	ToName
 a	16	1	r
 a	16	2	Local	0	0
 a	16	3	7	12
+a	14	written	i64
 n	14	init	Initialized
 n	17	1	Number
 a	18	1	0000000000000000
@@ -71,6 +76,7 @@ n	32	1	ToName
 a	33	1	c
 a	33	2	Local	0	0
 a	33	3	8	14
+a	31	written	i64
 n	31	init	Initialized
 n	34	1	Number
 a	35	1	0000000000000000
@@ -148,6 +154,9 @@ a	57	name	sevens
 a	57	parameters	k
 a	57	parameters	n
 n	57	binding	Plain
+a	57	parameter_type	0	i64
+a	57	parameter_type	1	i64
+a	57	result	i64
 a	57	names	k
 a	57	names	n
 a	57	names	sum
@@ -160,6 +169,7 @@ n	61	1	ToName
 a	62	1	sum
 a	62	2	Local	0	2
 a	62	3	13	7
+a	60	written	i64
 n	60	init	Initialized
 n	63	1	Number
 a	64	1	0000000000000000
@@ -173,6 +183,7 @@ n	67	1	ToName
 a	68	1	j
 a	68	2	Local	0	3
 a	68	3	14	7
+a	66	written	i64
 n	66	init	Initialized
 n	69	1	Number
 a	70	1	0000000000000000
@@ -252,6 +263,10 @@ a	95	parameters	a
 a	95	parameters	b
 a	95	parameters	n
 n	95	binding	Plain
+a	95	parameter_type	0	i64
+a	95	parameter_type	1	i64
+a	95	parameter_type	2	i64
+a	95	result	i64
 a	95	names	a
 a	95	names	b
 a	95	names	n
@@ -264,6 +279,7 @@ n	99	1	ToName
 a	100	1	sum
 a	100	2	Local	0	3
 a	100	3	22	7
+a	98	written	i64
 n	98	init	Initialized
 n	101	1	Number
 a	102	1	0000000000000000
@@ -280,6 +296,7 @@ n	107	1	ToName
 a	108	1	i
 a	108	2	Local	0	0
 a	108	3	23	12
+a	106	written	i64
 n	106	init	Initialized
 n	109	1	Number
 a	110	1	0000000000000000
@@ -354,6 +371,9 @@ a	131	name	changing
 a	131	parameters	a
 a	131	parameters	n
 n	131	binding	Plain
+a	131	parameter_type	0	i64
+a	131	parameter_type	1	i64
+a	131	result	i64
 a	131	names	a
 a	131	names	n
 a	131	names	sum
@@ -365,6 +385,7 @@ n	135	1	ToName
 a	136	1	sum
 a	136	2	Local	0	2
 a	136	3	27	7
+a	134	written	i64
 n	134	init	Initialized
 n	137	1	Number
 a	138	1	0000000000000000
@@ -381,6 +402,7 @@ n	143	1	ToName
 a	144	1	i
 a	144	2	Local	0	0
 a	144	3	28	12
+a	142	written	i64
 n	142	init	Initialized
 n	145	1	Number
 a	146	1	0000000000000000

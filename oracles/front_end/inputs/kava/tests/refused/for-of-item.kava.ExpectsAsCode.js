@@ -1,5 +1,5 @@
-const xs           = ["a"];
+const xs: string[] = ["a"];
 for (const x of xs) {
-  const n         = x;
+  const n: number = x;
   print_line(`${n}`);
 }

@@ -1,4 +1,4 @@
 let count = 1.5;
 count = "a";
-const limit      = count;
+const limit: i32 = count;
 print_line(`${limit}`);

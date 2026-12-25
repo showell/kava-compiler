@@ -1,5 +1,5 @@
-function g()      {
-  const xs        = [];
+function g(): i64 {
+  const xs: i64[] = [];
   try {
     throw xs;
   } catch (e) {

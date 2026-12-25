@@ -8,6 +8,7 @@ n	4	1	ToName
 a	5	1	a
 a	5	2	Local	0	0
 a	5	3	3	7
+a	3	written	number[]
 n	3	init	Initialized
 n	6	1	ArrayLit
 n	7	1	Single
@@ -152,6 +153,7 @@ n	58	1	ToName
 a	59	1	e
 a	59	2	Local	0	1
 a	59	3	8	7
+a	57	written	number[]
 n	57	init	Initialized
 n	60	1	ArrayLit
 a	61	2	8	21
@@ -245,6 +247,7 @@ n	92	1	ToName
 a	93	1	b
 a	93	2	Local	0	2
 a	93	3	12	7
+a	91	written	number[]
 n	91	init	Initialized
 n	94	1	ArrayLit
 n	95	1	Single
@@ -369,6 +372,7 @@ n	137	1	ToName
 a	138	1	i
 a	138	2	Local	0	3
 a	138	3	14	5
+a	136	written	i64
 n	136	init	Initialized
 n	139	1	Number
 a	140	1	3ff0000000000000

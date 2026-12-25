@@ -5,6 +5,8 @@ n	2	1	FunctionDefinition
 a	3	name	wrap
 a	3	parameters	x
 n	3	binding	Plain
+a	3	parameter_type	0	number
+a	3	result	i32
 a	3	names	x
 a	3	names	whole
 a	3	names	u
@@ -62,6 +64,7 @@ n	23	1	ToName
 a	24	1	whole
 a	24	2	Local	0	1
 a	24	3	12	9
+a	22	written	number
 n	22	init	Initialized
 n	25	1	Call
 n	26	1	Name
@@ -83,6 +86,7 @@ n	32	1	ToName
 a	33	1	u
 a	33	2	Local	0	2
 a	33	3	13	9
+a	31	written	number
 n	31	init	Initialized
 n	34	1	Binary
 a	35	1	Subtract
@@ -158,6 +162,9 @@ a	58	name	show
 a	58	parameters	x
 a	58	parameters	y
 n	58	binding	Plain
+a	58	parameter_type	0	number
+a	58	parameter_type	1	number
+a	58	result	void
 a	58	names	x
 a	58	names	y
 a	58	names	a
@@ -170,6 +177,7 @@ n	62	1	ToName
 a	63	1	a
 a	63	2	Local	0	2
 a	63	3	18	9
+a	61	written	i32
 n	61	init	Initialized
 n	64	1	Call
 n	65	1	Name
@@ -191,6 +199,7 @@ n	71	1	ToName
 a	72	1	b
 a	72	2	Local	0	3
 a	72	3	19	9
+a	70	written	i32
 n	70	init	Initialized
 n	73	1	Call
 n	74	1	Name
@@ -592,6 +601,8 @@ n	226	1	FunctionDefinition
 a	227	name	hash
 a	227	parameters	n
 n	227	binding	Plain
+a	227	parameter_type	0	i32
+a	227	result	number
 a	227	names	n
 a	227	names	h
 a	227	names	i
@@ -603,6 +614,7 @@ n	231	1	ToName
 a	232	1	h
 a	232	2	Local	0	1
 a	232	3	41	7
+a	230	written	number
 n	230	init	Initialized
 n	233	1	Number
 a	234	1	41e02393b8a00000
@@ -616,6 +628,7 @@ n	237	1	ToName
 a	238	1	i
 a	238	2	Local	0	2
 a	238	3	42	7
+a	236	written	i32
 n	236	init	Initialized
 n	239	1	Number
 a	240	1	0000000000000000
@@ -782,6 +795,8 @@ n	298	1	FunctionDefinition
 a	299	name	bits
 a	299	parameters	x
 n	299	binding	Plain
+a	299	parameter_type	0	number
+a	299	result	i32
 a	299	names	x
 a	299	names	count
 a	299	names	v
@@ -793,6 +808,7 @@ n	303	1	ToName
 a	304	1	count
 a	304	2	Local	0	1
 a	304	3	53	7
+a	302	written	i32
 n	302	init	Initialized
 n	305	1	Number
 a	306	1	0000000000000000
@@ -806,6 +822,7 @@ n	309	1	ToName
 a	310	1	v
 a	310	2	Local	0	2
 a	310	3	54	7
+a	308	written	i32
 n	308	init	Initialized
 n	311	1	Call
 n	312	1	Name
@@ -964,6 +981,7 @@ n	367	1	ToName
 a	368	1	flags
 a	368	2	Local	0	4
 a	368	3	62	5
+a	366	written	i32
 n	366	init	Initialized
 n	369	1	Number
 a	370	1	0000000000000000

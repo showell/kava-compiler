@@ -1,8 +1,8 @@
-function f(xs       )                                {
+function f(xs: i64[]): i64                           {
   // `unshift` grows it at the front: only `push(e)` grows a walked array.
-  const b        = [];
+  const b: i64[] = [];
   for (const x of xs) b.unshift(x);
-  let t      = 0;
+  let t: i64 = 0;
   for (const v of b) t += v;
   return t;
 }

@@ -6,6 +6,9 @@ a	3	name	window_sums
 a	3	parameters	xs
 a	3	parameters	runs
 n	3	binding	Plain
+a	3	parameter_type	0	number[]
+a	3	parameter_type	1	number[]
+a	3	result	number
 a	3	names	xs
 a	3	names	runs
 a	3	names	total
@@ -17,6 +20,7 @@ n	7	1	ToName
 a	8	1	total
 a	8	2	Local	0	2
 a	8	3	5	7
+a	6	written	number
 n	6	init	Initialized
 n	9	1	Number
 a	10	1	0000000000000000
@@ -48,6 +52,7 @@ n	22	1	ToName
 a	23	1	j
 a	23	2	Local	0	0
 a	23	3	7	14
+a	21	written	i64
 n	21	init	Initialized
 n	24	1	Number
 a	25	1	0000000000000000

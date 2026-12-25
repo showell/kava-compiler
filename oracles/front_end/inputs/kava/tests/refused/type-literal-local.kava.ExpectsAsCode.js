@@ -4,5 +4,5 @@
 // `let i = 0; ++i; const n: i32 = i;`, is accepted (test_middle).
 let i = 0;
 i += 0.5;
-const n      = i;
+const n: i32 = i;
 print_line(`${n}`);

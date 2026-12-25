@@ -6,6 +6,9 @@ a	3	name	from
 a	3	parameters	n
 a	3	parameters	k
 n	3	binding	Plain
+a	3	parameter_type	0	i64
+a	3	parameter_type	1	i64
+a	3	result	i64
 a	3	names	n
 a	3	names	k
 a	3	names	count
@@ -17,6 +20,7 @@ n	7	1	ToName
 a	8	1	count
 a	8	2	Local	0	2
 a	8	3	6	7
+a	6	written	i64
 n	6	init	Initialized
 n	9	1	Number
 a	10	1	0000000000000000
@@ -33,6 +37,7 @@ n	15	1	ToName
 a	16	1	j
 a	16	2	Local	0	0
 a	16	3	7	12
+a	14	written	i64
 n	14	init	Initialized
 n	17	1	Name
 a	18	1	k
@@ -82,6 +87,8 @@ n	31	1	FunctionDefinition
 a	32	name	passed
 a	32	parameters	xs
 n	32	binding	Plain
+a	32	parameter_type	0	i64[]
+a	32	result	i64
 a	32	names	xs
 n	32	statements	Return
 n	34	1	Call
@@ -114,6 +121,7 @@ n	44	1	ToName
 a	45	1	ys
 a	45	2	Local	0	2
 a	45	3	15	7
+a	43	written	i64[]
 n	43	init	Initialized
 n	46	1	ArrayLit
 n	47	1	Single
@@ -138,6 +146,7 @@ n	56	1	ToName
 a	57	1	s
 a	57	2	Local	0	3
 a	57	3	16	7
+a	55	written	string
 n	55	init	Initialized
 n	58	1	Text
 a	59	1	ab

@@ -19,6 +19,8 @@ a	11	name	deposit
 a	11	parameters	this
 a	11	parameters	amount
 n	11	binding	Plain
+a	11	parameter_type	1	i32
+a	11	result	void
 a	11	names	this
 a	11	names	amount
 n	11	statements	Expression
@@ -60,6 +62,8 @@ a	26	name	withdraw
 a	26	parameters	this
 a	26	parameters	amount
 n	26	binding	Plain
+a	26	parameter_type	1	i32
+a	26	result	boolean
 a	26	names	this
 a	26	names	amount
 n	26	statements	If
@@ -139,6 +143,7 @@ n	58	1	FunctionDefinition
 a	59	name	label
 a	59	parameters	this
 n	59	binding	Plain
+a	59	result	string
 a	59	names	this
 n	59	statements	Return
 n	61	1	Binary
@@ -181,6 +186,8 @@ a	74	parameters	this
 a	74	parameters	name
 a	74	parameters	balance
 n	74	binding	Plain
+a	74	parameter_type	1	string
+a	74	parameter_type	2	i32
 a	74	names	this
 a	74	names	name
 a	74	names	balance
@@ -280,6 +287,8 @@ a	111	name	Account
 a	111	parameters	name
 a	111	parameters	balance
 n	111	binding	Plain
+a	111	parameter_type	0	string
+a	111	parameter_type	1	i32
 a	111	names	name
 a	111	names	balance
 a	111	names	this
@@ -348,6 +357,7 @@ n	139	1	FunctionDefinition
 a	140	name	next
 a	140	parameters	this
 n	140	binding	Plain
+a	140	result	i64
 a	140	names	this
 n	140	statements	Expression
 n	142	1	Assign
@@ -403,6 +413,7 @@ a	160	name
 a	160	parameters	this
 a	160	parameters	start
 n	160	binding	Plain
+a	160	parameter_type	1	i64
 a	160	names	this
 a	160	names	start
 n	160	statements	Expression
@@ -435,6 +446,7 @@ n	171	1	FunctionDefinition
 a	172	name	Counter
 a	172	parameters	start
 n	172	binding	Plain
+a	172	parameter_type	0	i64
 a	172	names	start
 a	172	names	this
 n	172	statements	Declare
@@ -486,6 +498,10 @@ a	191	parameters	from
 a	191	parameters	to
 a	191	parameters	amount
 n	191	binding	Plain
+a	191	parameter_type	0	Account
+a	191	parameter_type	1	Account
+a	191	parameter_type	2	i32
+a	191	result	boolean
 a	191	names	from
 a	191	names	to
 a	191	names	amount
@@ -563,6 +579,7 @@ n	222	1	ToName
 a	223	1	a
 a	223	2	Local	0	0
 a	223	3	65	9
+a	221	written	Account
 n	221	init	Initialized
 n	224	1	Call
 n	225	1	Name
@@ -586,6 +603,7 @@ n	233	1	ToName
 a	234	1	b
 a	234	2	Local	0	1
 a	234	3	66	9
+a	232	written	Account
 n	232	init	Initialized
 n	235	1	Call
 n	236	1	Name
@@ -813,6 +831,7 @@ n	312	1	ToName
 a	313	1	c
 a	313	2	Local	0	2
 a	313	3	71	9
+a	311	written	Counter
 n	311	init	Initialized
 n	314	1	Call
 n	315	1	Name
@@ -833,6 +852,7 @@ n	321	1	ToName
 a	322	1	total
 a	322	2	Local	0	3
 a	322	3	72	7
+a	320	written	i64
 n	320	init	Initialized
 n	323	1	Number
 a	324	1	0000000000000000
@@ -849,6 +869,7 @@ n	329	1	ToName
 a	330	1	i
 a	330	2	Local	0	0
 a	330	3	73	12
+a	328	written	i32
 n	328	init	Initialized
 n	331	1	Number
 a	332	1	0000000000000000

@@ -1,17 +1,17 @@
-function f(xs       )                             {
+function f(xs: i64[]): i64                        {
   const n0 = xs.length;
-  let keep        = [];
+  let keep: i64[] = [];
   stash(xs);
-  let s      = 0;
-  for (let i      = 0; i < xs.length; ++i) {
+  let s: i64 = 0;
+  for (let i: i64 = 0; i < xs.length; ++i) {
     s += 1;
     if (xs.length < n0 * n0) grow();
   }
   return s;
-  function stash(a       )       {
+  function stash(a: i64[]): void {
     keep = a;
   }
-  function grow()       {
+  function grow(): void {
     keep.push(0);
   }
 }

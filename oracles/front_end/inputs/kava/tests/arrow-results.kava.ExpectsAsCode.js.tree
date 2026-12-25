@@ -8,6 +8,7 @@ n	4	1	ToName
 a	5	1	a
 a	5	2	Local	0	0
 a	5	3	4	7
+a	3	written	number[]
 n	3	init	Initialized
 n	6	1	ArrayLit
 n	7	1	Single
@@ -37,6 +38,7 @@ n	18	1	Function
 n	19	1	FunctionDefinition
 a	20	name	f
 n	20	binding	Plain
+a	20	result	boolean
 n	20	statements	Return
 n	22	1	Binary
 a	23	1	Greater
@@ -71,6 +73,8 @@ n	33	1	FunctionDefinition
 a	34	name	at
 a	34	parameters	i
 n	34	binding	Plain
+a	34	parameter_type	0	i32
+a	34	result	number
 a	34	names	i
 n	34	statements	Return
 n	36	1	Index
@@ -102,6 +106,9 @@ a	46	name	pair
 a	46	parameters	i
 a	46	parameters	j
 n	46	binding	Plain
+a	46	parameter_type	0	i32
+a	46	parameter_type	1	i32
+a	46	result	number
 a	46	names	i
 a	46	names	j
 n	46	statements	Return
@@ -146,6 +153,8 @@ n	61	1	FunctionDefinition
 a	62	name	boxed
 a	62	parameters	i
 n	62	binding	Plain
+a	62	parameter_type	0	i32
+a	62	result	{ v: number }
 a	62	names	i
 n	62	statements	Return
 n	64	1	ObjectLit
@@ -180,6 +189,8 @@ n	76	1	FunctionDefinition
 a	77	name	outer
 a	77	parameters	i
 n	77	binding	Plain
+a	77	parameter_type	0	i32
+a	77	result	number
 a	77	names	i
 n	77	statements	Return
 n	79	1	Binary
@@ -217,6 +228,7 @@ n	90	1	ToName
 a	91	1	counts
 a	91	2	Local	0	6
 a	91	3	10	7
+a	89	written	Map<string, number>
 n	89	init	Initialized
 n	92	1	New
 n	93	1	Name
@@ -255,6 +267,7 @@ n	107	1	Function
 n	108	1	FunctionDefinition
 a	109	name	held
 n	109	binding	Plain
+a	109	result	number
 n	109	statements	Return
 n	111	1	Call
 n	112	1	Member
@@ -367,6 +380,8 @@ n	150	1	FunctionDefinition
 a	151	name	k
 a	151	parameters	x
 n	151	binding	Plain
+a	151	parameter_type	0	i32
+a	151	result	number
 a	151	names	x
 a	151	names	inner
 n	151	statements	Declare
@@ -382,6 +397,7 @@ n	157	1	Function
 n	158	1	FunctionDefinition
 a	159	name	inner
 n	159	binding	Plain
+a	159	result	number
 n	159	statements	Return
 n	161	1	Index
 n	162	1	Name

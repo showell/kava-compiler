@@ -1,9 +1,9 @@
 // An item read of a typed array in a loop, at each edge its trap tests:
 // the first item, the last, an item pushed in the loop that reads it, and
 // an index a call gives; then one at the length, which stops the program.
-function edges(cells           , n     )      {
-  let count      = 0;
-  for (let i      = 0; i < n; ++i) {
+function edges(cells: boolean[], n: i64): i64 {
+  let count: i64 = 0;
+  for (let i: i64 = 0; i < n; ++i) {
     if (cells[0]) ++count;
     if (cells[cells.length - 1]) ++count;
     cells.push(true);
@@ -12,12 +12,12 @@ function edges(cells           , n     )      {
   }
   return count;
 }
-function last(cells           )      {
+function last(cells: boolean[]): i64 {
   return cells.length - 1;
 }
-function upto(cells           , n     )      {
-  let count      = 0;
-  for (let i      = 0; i <= n; ++i) {
+function upto(cells: boolean[], n: i64): i64 {
+  let count: i64 = 0;
+  for (let i: i64 = 0; i <= n; ++i) {
     if (cells[i]) ++count;
   }
   return count;

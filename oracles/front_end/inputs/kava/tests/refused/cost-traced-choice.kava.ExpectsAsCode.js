@@ -1,6 +1,6 @@
-function f(xs       , ys       )                             {
+function f(xs: i64[], ys: i64[]): i64                        {
   const zs = xs.length > 0 ? ys : xs;
-  let s      = 0;
+  let s: i64 = 0;
   for (const z of zs) s += z;
   return s;
 }

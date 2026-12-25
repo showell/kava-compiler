@@ -109,7 +109,7 @@ let facts_lines (facts : Reader_facts.t) =
     List.iteri (fun i item -> Buffer.add_string out (Printf.sprintf "%s\t%d\t%s\n" field i item)) items
   in
   Buffer.add_string out ("file\t" ^ quoted facts.file ^ "\n");
-  section "strip_edits" (Long_lists.map span_text facts.strip_cuts);
+  section "strip_edits" (Long_lists.map span_text (Reader_facts.vm_spans facts));
   section "uses"
     (Long_lists.map
        (fun (met : Reader_facts.use) ->

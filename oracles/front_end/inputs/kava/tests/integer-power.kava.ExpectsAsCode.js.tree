@@ -6,6 +6,9 @@ a	3	name	powI32
 a	3	parameters	b
 a	3	parameters	e
 n	3	binding	Plain
+a	3	parameter_type	0	i32
+a	3	parameter_type	1	i32
+a	3	result	i32
 a	3	names	b
 a	3	names	e
 n	3	statements	Return
@@ -30,6 +33,9 @@ a	10	name	powI64
 a	10	parameters	b
 a	10	parameters	e
 n	10	binding	Plain
+a	10	parameter_type	0	i64
+a	10	parameter_type	1	i64
+a	10	result	i64
 a	10	names	b
 a	10	names	e
 n	10	statements	Return
@@ -442,6 +448,7 @@ n	166	1	ToName
 a	167	1	two
 a	167	2	Local	0	2
 a	167	3	21	7
+a	165	written	i32
 n	165	init	Initialized
 n	168	1	Number
 a	169	1	4000000000000000
@@ -455,6 +462,7 @@ n	172	1	ToName
 a	173	1	three
 a	173	2	Local	0	3
 a	173	3	22	7
+a	171	written	i64
 n	171	init	Initialized
 n	174	1	Number
 a	175	1	4008000000000000
@@ -468,6 +476,7 @@ n	178	1	ToName
 a	179	1	literal
 a	179	2	Local	0	4
 a	179	3	23	7
+a	177	written	i32
 n	177	init	Initialized
 n	180	1	Binary
 a	181	1	Power

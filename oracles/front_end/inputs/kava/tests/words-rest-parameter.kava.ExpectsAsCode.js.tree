@@ -11,6 +11,8 @@ n	6	1	ToName
 a	7	1	xs
 a	7	2	Local	0	0
 a	7	3	6	19
+a	3	rest_type	i64[]
+a	3	result	i64
 a	3	names	xs
 n	3	statements	Expression
 n	8	1	Call
@@ -73,6 +75,7 @@ n	1	statements	FunctionDeclaration
 n	29	1	FunctionDefinition
 a	30	name	main
 n	30	binding	Plain
+a	30	result	void
 a	30	names	items
 n	30	statements	Declare
 a	32	1	Const
@@ -82,6 +85,7 @@ n	34	1	ToName
 a	35	1	items
 a	35	2	Local	0	0
 a	35	3	12	9
+a	33	written	i64[]
 n	33	init	Initialized
 n	36	1	ArrayLit
 n	37	1	Single

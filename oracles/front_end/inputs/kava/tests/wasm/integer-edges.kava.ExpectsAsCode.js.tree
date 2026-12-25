@@ -8,6 +8,7 @@ n	4	1	ToName
 a	5	1	big
 a	5	2	Local	0	0
 a	5	3	12	5
+a	3	written	i64
 n	3	init	Initialized
 n	6	1	Number
 a	7	1	41dfffffffc00000
@@ -85,6 +86,7 @@ n	29	1	ToName
 a	30	1	edge
 a	30	2	Local	0	1
 a	30	3	14	5
+a	28	written	number
 n	28	init	Initialized
 n	31	1	Number
 a	32	1	433fffffffffffff
@@ -162,6 +164,7 @@ n	54	1	ToName
 a	55	1	zero
 a	55	2	Local	0	2
 a	55	3	16	5
+a	53	written	i64
 n	53	init	Initialized
 n	56	1	Number
 a	57	1	0000000000000000
@@ -417,6 +420,7 @@ n	137	1	ToName
 a	138	1	i
 a	138	2	Local	0	3
 a	138	3	20	5
+a	136	written	i64
 n	136	init	Initialized
 n	139	1	Number
 a	140	1	41dffffffe000000
@@ -430,6 +434,7 @@ n	143	1	ToName
 a	144	1	steps
 a	144	2	Local	0	4
 a	144	3	21	5
+a	142	written	i32
 n	142	init	Initialized
 n	145	1	Number
 a	146	1	0000000000000000
@@ -498,6 +503,7 @@ n	170	1	ToName
 a	171	1	j
 a	171	2	Local	0	5
 a	171	3	27	5
+a	169	written	i64
 n	169	init	Initialized
 n	172	1	Unary
 a	173	1	Negate
@@ -561,6 +567,7 @@ n	196	1	ToName
 a	197	1	k
 a	197	2	Local	0	6
 a	197	3	33	5
+a	195	written	number
 n	195	init	Initialized
 n	198	1	Number
 a	199	1	433ffffffffffff4
@@ -574,6 +581,7 @@ n	202	1	ToName
 a	203	1	n
 a	203	2	Local	0	7
 a	203	3	34	5
+a	201	written	i32
 n	201	init	Initialized
 n	204	1	Number
 a	205	1	0000000000000000
@@ -652,6 +660,7 @@ n	232	1	ToName
 a	233	1	p
 a	233	2	Local	0	8
 a	233	3	40	5
+a	231	written	number
 n	231	init	Initialized
 n	234	1	Number
 a	235	1	3ff0000000000000
@@ -668,6 +677,7 @@ n	240	1	ToName
 a	241	1	q
 a	241	2	Local	0	0
 a	241	3	41	10
+a	239	written	i32
 n	239	init	Initialized
 n	242	1	Number
 a	243	1	0000000000000000
@@ -739,6 +749,7 @@ n	268	1	ToName
 a	269	1	m
 a	269	2	Local	0	9
 a	269	3	45	5
+a	267	written	i32
 n	267	init	Initialized
 n	270	1	Number
 a	271	1	0000000000000000
@@ -755,6 +766,7 @@ n	276	1	ToName
 a	277	1	r
 a	277	2	Local	0	0
 a	277	3	46	10
+a	275	written	i32
 n	275	init	Initialized
 n	278	1	Number
 a	279	1	0000000000000000
@@ -839,6 +851,7 @@ n	308	1	ToName
 a	309	1	down
 a	309	2	Local	0	10
 a	309	3	50	5
+a	307	written	i32
 n	307	init	Initialized
 n	310	1	Number
 a	311	1	0000000000000000
@@ -855,6 +868,7 @@ n	316	1	ToName
 a	317	1	s
 a	317	2	Local	0	0
 a	317	3	51	10
+a	315	written	i32
 n	315	init	Initialized
 n	318	1	Number
 a	319	1	0000000000000000

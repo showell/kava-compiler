@@ -3,7 +3,7 @@
 // traps/slice-inside-pair.kava, whose cut falls between its units. An
 // empty piece whose places fall inside the pair is "", as node gives, and
 // `slice()` is the whole string.
-const t         = "a😀b";
+const t: string = "a😀b";
 print_line(`${t.slice(0, 1)} ${t.slice(1, 3)} ${t.slice(3, t.length)} ${t.slice(-1, t.length)} ${t.slice(-3, -1)} ${t.slice(1, 3).length}`);
 print_line(`${t.slice(0, 3)} ${t.slice(1, t.length)} ${t.slice(4, t.length)} ${t.slice(3, 1)} ${t.slice(1, 3) === "😀"}`);
 print_line(`${"[" + t.slice(2, 2) + "]"} ${"[" + t.slice(2, 1) + "]"} ${t.slice(-2, 2).length} ${t.slice(0, t.length)} ${t.slice(0, t.length).length} ${"[" + "".slice(0, "".length) + "]"}`);

@@ -8,6 +8,7 @@ n	4	1	ToName
 a	5	1	K
 a	5	2	Local	0	0
 a	5	3	1	7
+a	3	written	i64
 n	3	init	Initialized
 n	6	1	Number
 a	7	1	4030000000000000
@@ -18,6 +19,8 @@ n	8	1	FunctionDefinition
 a	9	name	positive
 a	9	parameters	n
 n	9	binding	Plain
+a	9	parameter_type	0	i64
+a	9	result	i64
 a	9	names	n
 n	9	statements	Return
 n	11	1	Name
@@ -33,6 +36,8 @@ n	13	1	FunctionDefinition
 a	14	name	shadowed
 a	14	parameters	xs
 n	14	binding	Plain
+a	14	parameter_type	0	i64[]
+a	14	result	i64
 a	14	names	xs
 a	14	names	K
 n	14	statements	Declare
@@ -43,6 +48,7 @@ n	18	1	ToName
 a	19	1	K
 a	19	2	Local	0	1
 a	19	3	6	9
+a	17	written	i64
 n	17	init	Initialized
 n	20	1	Index
 n	21	1	Name

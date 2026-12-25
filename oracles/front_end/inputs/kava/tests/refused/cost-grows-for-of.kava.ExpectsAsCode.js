@@ -1,6 +1,6 @@
-function f(xs       )                             {
+function f(xs: i64[]): i64                        {
   const n0 = xs.length;
-  let s      = 0;
+  let s: i64 = 0;
   for (const x of xs) {
     s += 1;
     if (xs.length < n0 * n0) xs.push(x);

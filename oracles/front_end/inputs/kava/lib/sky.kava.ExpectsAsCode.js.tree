@@ -6,6 +6,9 @@ a	3	name	emit_sky
 a	3	parameters	cam
 a	3	parameters	out
 n	3	binding	Plain
+a	3	parameter_type	0	Cam
+a	3	parameter_type	1	Polygon[]
+a	3	result	void
 a	3	names	cam
 a	3	names	out
 a	3	names	ahead
@@ -21,6 +24,7 @@ n	7	1	ToName
 a	8	1	ahead
 a	8	2	Local	0	2
 a	8	3	10	8
+a	6	written	V3
 n	6	init	Initialized
 n	9	1	Call
 n	10	1	Name
@@ -70,6 +74,7 @@ n	27	1	ToName
 a	28	1	far
 a	28	2	Local	0	3
 a	28	3	11	8
+a	26	written	V3
 n	26	init	Initialized
 n	29	1	Call
 n	30	1	Name
@@ -122,6 +127,7 @@ n	49	1	ToName
 a	50	1	horizon
 a	50	2	Local	0	4
 a	50	3	12	8
+a	48	written	number
 n	48	init	Initialized
 n	51	1	Binary
 a	52	1	Subtract
@@ -175,6 +181,7 @@ n	67	1	ToName
 a	68	1	top
 a	68	2	Local	0	5
 a	68	3	13	8
+a	66	written	number
 n	66	init	Initialized
 n	69	1	Call
 n	70	1	Name
@@ -209,6 +216,7 @@ n	81	1	ToName
 a	82	1	count
 a	82	2	Local	0	6
 a	82	3	14	8
+a	80	written	number
 n	80	init	Initialized
 n	83	1	Number
 a	84	1	4038000000000000
@@ -225,6 +233,7 @@ n	89	1	ToName
 a	90	1	i
 a	90	2	Local	0	0
 a	90	3	15	11
+a	88	written	number
 n	88	init	Initialized
 n	91	1	Number
 a	92	1	0000000000000000
@@ -260,6 +269,7 @@ n	104	1	ToName
 a	105	1	y0
 a	105	2	Local	0	0
 a	105	3	16	9
+a	103	written	number
 n	103	init	Initialized
 n	106	1	Binary
 a	107	1	Add
@@ -308,6 +318,7 @@ n	120	1	ToName
 a	121	1	y1
 a	121	2	Local	0	1
 a	121	3	17	9
+a	119	written	number
 n	119	init	Initialized
 n	122	1	Binary
 a	123	1	Add
@@ -362,6 +373,7 @@ n	138	1	ToName
 a	139	1	c
 a	139	2	Local	0	2
 a	139	3	18	9
+a	137	written	Rgb
 n	137	init	Initialized
 n	140	1	Call
 n	141	1	Name

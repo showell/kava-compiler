@@ -3,14 +3,14 @@
 // either side of each place the layout changes form (1e21, 1e-6, 1e-7), 2^53
 // and its neighbours, -0, NaN and the infinities, printed in a template,
 // which writes -0 as "0", as a string's `+` does.
-const tiny         = 5e-324;
+const tiny: number = 5e-324;
 print_line(`${tiny} ${2 * tiny} ${3 * tiny} ${1e-323} ${2.2250738585072014e-308} ${2.225073858507201e-308}`);
 print_line(`${1.7976931348623157e308} ${1.7976931348623155e308} ${8.98846567431158e307}`);
 print_line(`${0.1 + 0.2} ${0.3} ${0.1 * 3} ${1 / 3} ${2 / 3} ${100 / 3}`);
-const big         = 1e21;
+const big: number = 1e21;
 print_line(`${big} ${big - 65536} ${big + 131072} ${999999999999999900000} ${1e22} ${1e23}`);
 print_line(`${0.000001} ${0.000001 - 1e-22} ${0.000001 + 1e-22} ${0.0000001} ${1e-7 - 1e-23} ${1e-7 + 1e-23}`);
-const two53         = 9007199254740992;
+const two53: number = 9007199254740992;
 print_line(`${two53} ${two53 - 1} ${two53 + 1} ${two53 + 2} ${-two53} ${-two53 + 1} ${-two53 - 2}`);
 print_line(`${123456789012345680000} ${12345678901234567} ${1234567890123456.7} ${5e-7} ${1.5e300}`);
 print_line(`${-0} ${0} ${NaN} ${Infinity} ${-Infinity} ${-1e-300} ${-123.456}`);

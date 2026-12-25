@@ -5,6 +5,8 @@ n	2	1	FunctionDefinition
 a	3	name	depth
 a	3	parameters	n
 n	3	binding	Plain
+a	3	parameter_type	0	i64
+a	3	result	i64
 a	3	names	n
 n	3	statements	Return
 n	5	1	Conditional
@@ -53,6 +55,8 @@ n	19	1	FunctionDefinition
 a	20	name	deepest
 a	20	parameters	xs
 n	20	binding	Plain
+a	20	parameter_type	0	i64[]
+a	20	result	i64
 a	20	names	xs
 a	20	names	most
 n	20	statements	Declare
@@ -63,6 +67,7 @@ n	24	1	ToName
 a	25	1	most
 a	25	2	Local	0	1
 a	25	3	6	7
+a	23	written	i64
 n	23	init	Initialized
 n	26	1	Number
 a	27	1	0000000000000000

@@ -3,9 +3,9 @@
 // to, the length of a parameter typed as an array or a `string`, or of a
 // local made from an array literal; and a down-loop's floor is judged as
 // an up-loop's start is, so `k + 1` with `requires 0 <= k` holds.
-function typed_array(n     , xs       )                     {
-  let count      = 0;
-  for (let j      = xs.length; j < n; ++j) ++count;
+function typed_array(n: i64, xs: i64[]): i64                {
+  let count: i64 = 0;
+  for (let j: i64 = xs.length; j < n; ++j) ++count;
   return count;
 }
 
@@ -13,9 +13,9 @@ function typed_array(n     , xs       )                     {
                         
  
 
-function typed_string(n     , s        )                     {
-  let count      = 0;
-  for (let j      = s.length; j < n; ++j) ++count;
+function typed_string(n: i64, s: string): i64                {
+  let count: i64 = 0;
+  for (let j: i64 = s.length; j < n; ++j) ++count;
   return count;
 }
 
@@ -23,10 +23,10 @@ function typed_string(n     , s        )                     {
                     
  
 
-function literal(n     )                     {
-  let count      = 0;
+function literal(n: i64): i64                {
+  let count: i64 = 0;
   const xs = ["a", "b", "c"];
-  for (let j      = xs.length; j < n; ++j) ++count;
+  for (let j: i64 = xs.length; j < n; ++j) ++count;
   return count;
 }
 
@@ -34,9 +34,9 @@ function literal(n     )                     {
              
  
 
-function down_to_length(n     , xs       )                     {
-  let count      = 0;
-  for (let i      = n; i > xs.length; --i) ++count;
+function down_to_length(n: i64, xs: i64[]): i64                {
+  let count: i64 = 0;
+  for (let i: i64 = n; i > xs.length; --i) ++count;
   return count;
 }
 
@@ -44,9 +44,9 @@ function down_to_length(n     , xs       )                     {
                         
  
 
-function down_plus(n     , k     )                                     {
-  let count      = 0;
-  for (let i      = n; i > k + 1; --i) ++count;
+function down_plus(n: i64, k: i64): i64                                {
+  let count: i64 = 0;
+  for (let i: i64 = n; i > k + 1; --i) ++count;
   return count;
 }
 

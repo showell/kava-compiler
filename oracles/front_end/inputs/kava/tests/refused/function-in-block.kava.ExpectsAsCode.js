@@ -2,17 +2,17 @@
 // past the block, so the later `small()` would run the block's `small` (99),
 // not the top-level one whose `ensures` kava trusts there.
 // kava/tests/block-const-function.kava is the near miss.
-function digit16(d     )                                {
+function digit16(d: i32): i32                           {
   return d;
 }
 
-function small()                                          {
+function small(): i32                                     {
   return 3;
 }
 
-function outer(n     )      {
+function outer(n: i32): i32 {
   if (n > 0) {
-    function small()      {
+    function small(): i32 {
       return 99;
     }
     print_line(`${small()}`);

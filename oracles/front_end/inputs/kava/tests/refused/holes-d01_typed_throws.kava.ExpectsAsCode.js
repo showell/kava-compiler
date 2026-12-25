@@ -1,5 +1,5 @@
-const XS        = [];
-function t()       {
+const XS: i64[] = [];
+function t(): void {
   throw XS;
 }
 function u() {

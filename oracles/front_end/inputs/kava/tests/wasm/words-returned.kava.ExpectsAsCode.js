@@ -2,36 +2,36 @@
 // of 2026-12-08): a literal returned, a typed parameter returned, a
 // top-level arrow's answer, a recursive builder, and one of two arrays
 // chosen by a conditional and returned.
-function mk()        {
+function mk(): i64[] {
   return [4, 5];
 }
-function id(a       )        {
+function id(a: i64[]): i64[] {
   return a;
 }
-const made = ()        => [8, 9, 10];
-function build(n     )        {
+const made = (): i64[] => [8, 9, 10];
+function build(n: i64): i64[] {
   if (n === 0) {
-    const e        = [];
+    const e: i64[] = [];
     return e;
   }
-  const r        = build(n - 1);
+  const r: i64[] = build(n - 1);
   r.push(n * 1000000000000);
   return r;
 }
-function pick(c         , a       , b       )        {
+function pick(c: boolean, a: i64[], b: i64[]): i64[] {
   return c ? a : b;
 }
-function main()       {
-  const xs        = mk();
+function main(): void {
+  const xs: i64[] = mk();
   print_line(`${xs[1]} ${xs.length}`);
-  const ys        = id(xs);
+  const ys: i64[] = id(xs);
   ys.push(6);
   print_line(`${ys[2]} ${xs.length}`);
-  const zs        = made();
+  const zs: i64[] = made();
   print_line(`${zs[2]} ${zs.length}`);
-  const b        = build(40);
+  const b: i64[] = build(40);
   print_line(`${b.length} ${b[0]} ${b[39]}`);
-  const h        = pick(b.length > 100, b, id([7, 8, 9]));
+  const h: i64[] = pick(b.length > 100, b, id([7, 8, 9]));
   h.push(10);
   print_line(`${h[3]} ${h.length}`);
 }

@@ -7,41 +7,41 @@
 // function (not inlined: it calls another), and a walk whose conversion's
 // argument is made with a jump, which lands between the conversion's name
 // and its call. x86/remarks.shale holds the plans (`conversion-walks.kava.facts`).
-function quartered(places       , program     )      {
-  let total      = 0;
+function quartered(places: i64[], program: i64): i64 {
+  let total: i64 = 0;
   for (const place of places) total = total + (div_trunc(program, place) % 4);
   return total;
 }
 
-function widened(places       )      {
-  let total      = 0;
+function widened(places: i32[]): i64 {
+  let total: i64 = 0;
   for (const place of places) total = total + to_i64(place) * 3;
   return total;
 }
 
 // Near misses.
-function inner(x     )      {
+function inner(x: i64): i64 {
   return x + 1;
 }
 
-function outer(x     )      {
+function outer(x: i64): i64 {
   return inner(x) * 2;
 }
 
-function called(places       )      {
-  let total      = 0;
+function called(places: i64[]): i64 {
+  let total: i64 = 0;
   for (const place of places) total = total + outer(place);
   return total;
 }
 
-function chosen(places       , k     )      {
-  let total      = 0;
+function chosen(places: i64[], k: i64): i64 {
+  let total: i64 = 0;
   for (const place of places) total = total + div_trunc(place, k > 0 ? k : 1);
   return total;
 }
 
-const places        = [1024, 256, 64, 16, 4, 1];
-const empty        = [];
+const places: i64[] = [1024, 256, 64, 16, 4, 1];
+const empty: i64[] = [];
 print_line(`${quartered(places, 2730)} ${quartered(places, 4095)} ${quartered(empty, 7)}`);
 print_line(`${quartered([-7, 3, -1], -9007199254740991)} ${quartered([9007199254740991], 9007199254740991)}`);
 print_line(`${widened([2147483647, -2147483648, 0])} ${widened([])}`);

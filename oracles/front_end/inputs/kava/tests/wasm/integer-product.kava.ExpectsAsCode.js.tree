@@ -7,6 +7,10 @@ a	3	parameters	s
 a	3	parameters	d
 a	3	parameters	keep
 n	3	binding	Plain
+a	3	parameter_type	0	i32
+a	3	parameter_type	1	i32
+a	3	parameter_type	2	i32
+a	3	result	i32
 a	3	names	s
 a	3	names	d
 a	3	names	keep
@@ -40,6 +44,10 @@ a	12	parameters	s
 a	12	parameters	d
 a	12	parameters	keep
 n	12	binding	Plain
+a	12	parameter_type	0	i32
+a	12	parameter_type	1	i32
+a	12	parameter_type	2	i32
+a	12	result	i32
 a	12	names	s
 a	12	names	d
 a	12	names	keep
@@ -73,6 +81,10 @@ a	21	parameters	s
 a	21	parameters	d
 a	21	parameters	k
 n	21	binding	Plain
+a	21	parameter_type	0	i64
+a	21	parameter_type	1	i64
+a	21	parameter_type	2	i64
+a	21	result	i64
 a	21	names	s
 a	21	names	d
 a	21	names	k
@@ -107,6 +119,7 @@ n	31	1	ToName
 a	32	1	ds
 a	32	2	Local	0	3
 a	32	3	18	7
+a	30	written	i32[]
 n	30	init	Initialized
 n	33	1	ArrayLit
 n	34	1	Single
@@ -156,6 +169,7 @@ n	54	1	ToName
 a	55	1	sum
 a	55	2	Local	0	4
 a	55	3	19	5
+a	53	written	number
 n	53	init	Initialized
 n	56	1	Number
 a	57	1	0000000000000000
@@ -576,6 +590,7 @@ n	217	1	ToName
 a	218	1	z
 a	218	2	Local	0	5
 a	218	3	27	5
+a	216	written	number
 n	216	init	Initialized
 n	219	1	Number
 a	220	1	0000000000000000
@@ -592,6 +607,7 @@ n	225	1	ToName
 a	226	1	i
 a	226	2	Local	0	0
 a	226	3	28	10
+a	224	written	i32
 n	224	init	Initialized
 n	227	1	Unary
 a	228	1	Negate

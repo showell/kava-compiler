@@ -7,13 +7,13 @@
 // check takes `sum(row)` as linear in a row's length, which it bounds by n
 // alone, so `total` claims quadratic. `joined` grows a string in a loop,
 // quadratic, and claims as much.
-function seenBefore(xs       , i     )          {
+function seenBefore(xs: i64[], i: i64): boolean {
   return xs.index_of(xs[i]) < i;
 }
 
-function uniqueCount(xs       )                             {
-  let count      = 0;
-  for (let i      = 0; i < xs.length; ++i) {
+function uniqueCount(xs: i64[]): i64                        {
+  let count: i64 = 0;
+  for (let i: i64 = 0; i < xs.length; ++i) {
     if (!seenBefore(xs, i)) ++count;
   }
   return count;
@@ -25,8 +25,8 @@ function uniqueCount(xs       )                             {
               
  
 
-function sum(xs       )                             {
-  let s      = 0;
+function sum(xs: i64[]): i64                        {
+  let s: i64 = 0;
   for (const x of xs) s += x;
   return s;
 }
@@ -35,8 +35,8 @@ function sum(xs       )                             {
                     
  
 
-function total(rows         )                                  {
-  let t      = 0;
+function total(rows: i64[][]): i64                             {
+  let t: i64 = 0;
   for (const row of rows) t += sum(row);
   return t;
 }
@@ -45,7 +45,7 @@ function total(rows         )                                  {
                                          
  
 
-function joined(words          )                                      {
+function joined(words: string[]): string                              {
   let s = "";
   for (const w of words) s += w;
   return s;

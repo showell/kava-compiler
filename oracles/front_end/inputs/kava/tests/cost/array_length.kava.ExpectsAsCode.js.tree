@@ -5,6 +5,8 @@ n	2	1	FunctionDefinition
 a	3	name	difference
 a	3	parameters	ys
 n	3	binding	Plain
+a	3	parameter_type	0	i64[]
+a	3	result	i64
 a	3	names	ys
 a	3	names	count
 n	3	statements	Declare
@@ -15,6 +17,7 @@ n	7	1	ToName
 a	8	1	count
 a	8	2	Local	0	1
 a	8	3	5	7
+a	6	written	i64
 n	6	init	Initialized
 n	9	1	Number
 a	10	1	0000000000000000
@@ -31,6 +34,7 @@ n	15	1	ToName
 a	16	1	j
 a	16	2	Local	0	0
 a	16	3	6	12
+a	14	written	i64
 n	14	init	Initialized
 n	17	1	Number
 a	18	1	0000000000000000
@@ -88,6 +92,8 @@ n	34	1	FunctionDefinition
 a	35	name	sum
 a	35	parameters	ys
 n	35	binding	Plain
+a	35	parameter_type	0	i64[]
+a	35	result	i64
 a	35	names	ys
 a	35	names	count
 a	35	names	k
@@ -99,6 +105,7 @@ n	39	1	ToName
 a	40	1	count
 a	40	2	Local	0	1
 a	40	3	15	7
+a	38	written	i64
 n	38	init	Initialized
 n	41	1	Number
 a	42	1	0000000000000000
@@ -138,6 +145,7 @@ n	56	1	ToName
 a	57	1	j
 a	57	2	Local	0	0
 a	57	3	17	12
+a	55	written	i64
 n	55	init	Initialized
 n	58	1	Number
 a	59	1	0000000000000000
@@ -186,6 +194,8 @@ n	72	1	FunctionDefinition
 a	73	name	bound
 a	73	parameters	ys
 n	73	binding	Plain
+a	73	parameter_type	0	i64[]
+a	73	result	i64
 a	73	names	ys
 a	73	names	count
 n	73	statements	Declare
@@ -196,6 +206,7 @@ n	77	1	ToName
 a	78	1	count
 a	78	2	Local	0	1
 a	78	3	26	7
+a	76	written	i64
 n	76	init	Initialized
 n	79	1	Number
 a	80	1	0000000000000000
@@ -212,6 +223,7 @@ n	85	1	ToName
 a	86	1	j
 a	86	2	Local	0	0
 a	86	3	27	12
+a	84	written	i64
 n	84	init	Initialized
 n	87	1	Number
 a	88	1	0000000000000000
@@ -263,6 +275,8 @@ n	102	1	FunctionDefinition
 a	103	name	scan
 a	103	parameters	k
 n	103	binding	Plain
+a	103	parameter_type	0	i64
+a	103	result	i64
 a	103	names	k
 a	103	names	count
 n	103	statements	Declare
@@ -273,6 +287,7 @@ n	107	1	ToName
 a	108	1	count
 a	108	2	Local	0	1
 a	108	3	36	7
+a	106	written	i64
 n	106	init	Initialized
 n	109	1	Number
 a	110	1	0000000000000000
@@ -289,6 +304,7 @@ n	115	1	ToName
 a	116	1	j
 a	116	2	Local	0	0
 a	116	3	37	12
+a	114	written	i64
 n	114	init	Initialized
 n	117	1	Number
 a	118	1	0000000000000000
@@ -337,6 +353,8 @@ n	131	1	FunctionDefinition
 a	132	name	passed
 a	132	parameters	ys
 n	132	binding	Plain
+a	132	parameter_type	0	i64[]
+a	132	result	i64
 a	132	names	ys
 n	132	statements	Return
 n	134	1	Call

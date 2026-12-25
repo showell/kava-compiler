@@ -1,6 +1,6 @@
-function from_start(n     , from     )                                        {
-  let t      = 0;
-  for (let i      = from; i < n; ++i) ++t;
+function from_start(n: i32, from: i32): i32                                   {
+  let t: i32 = 0;
+  for (let i: i32 = from; i < n; ++i) ++t;
   return t;
 }
 

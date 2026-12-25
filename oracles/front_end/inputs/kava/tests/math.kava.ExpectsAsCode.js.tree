@@ -7,6 +7,10 @@ a	3	parameters	x
 a	3	parameters	low
 a	3	parameters	high
 n	3	binding	Plain
+a	3	parameter_type	0	i32
+a	3	parameter_type	1	i32
+a	3	parameter_type	2	i32
+a	3	result	i32
 a	3	names	x
 a	3	names	low
 a	3	names	high
@@ -48,6 +52,8 @@ n	17	1	FunctionDefinition
 a	18	name	rounded
 a	18	parameters	x
 n	18	binding	Plain
+a	18	parameter_type	0	i32
+a	18	result	i32
 a	18	names	x
 n	18	statements	Return
 n	20	1	Binary
@@ -115,6 +121,7 @@ n	42	1	ToName
 a	43	1	n
 a	43	2	Local	0	2
 a	43	3	13	7
+a	41	written	i64
 n	41	init	Initialized
 n	44	1	Unary
 a	45	1	Negate
@@ -131,6 +138,7 @@ n	49	1	ToName
 a	50	1	far
 a	50	2	Local	0	3
 a	50	3	14	7
+a	48	written	i64
 n	48	init	Initialized
 n	51	1	Call
 n	52	1	Name
@@ -152,6 +160,7 @@ n	58	1	ToName
 a	59	1	high
 a	59	2	Local	0	4
 a	59	3	15	7
+a	57	written	i64
 n	57	init	Initialized
 n	60	1	Call
 n	61	1	Name
@@ -254,6 +263,7 @@ n	97	1	ToName
 a	98	1	root
 a	98	2	Local	0	5
 a	98	3	17	7
+a	96	written	number
 n	96	init	Initialized
 n	99	1	Call
 n	100	1	Name
@@ -289,6 +299,7 @@ n	113	1	ToName
 a	114	1	least
 a	114	2	Local	0	6
 a	114	3	18	7
+a	112	written	number
 n	112	init	Initialized
 n	115	1	Call
 n	116	1	Name

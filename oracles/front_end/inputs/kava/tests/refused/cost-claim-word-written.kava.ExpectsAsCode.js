@@ -1,7 +1,7 @@
-function f(n     )                                                  {
-  let t      = 0;
+function f(n: i32): i32                                             {
+  let t: i32 = 0;
   n = n * n;
-  for (let i      = 0; i < n; ++i) ++t;
+  for (let i: i32 = 0; i < n; ++i) ++t;
   return t;
 }
            

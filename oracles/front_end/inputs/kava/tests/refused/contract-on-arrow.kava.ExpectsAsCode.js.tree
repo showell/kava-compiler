@@ -14,6 +14,8 @@ n	7	1	FunctionDefinition
 a	8	name	half
 a	8	parameters	x
 n	8	binding	Plain
+a	8	parameter_type	0	i32
+a	8	result	i32
 a	8	names	x
 n	8	statements	Return
 n	10	1	Name

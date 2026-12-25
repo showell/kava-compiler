@@ -3,12 +3,12 @@
 // parameter, not a call of the function: `show`'s `draw` is no `draw()`,
 // which reads LIMIT. The campfire's all-Kava page met this, its
 // `emit_draw(cam, draw, ...)` beside kava_scene.kava's `draw`.
-function show(draw     )      {
+function show(draw: i32): i32 {
   return draw + 1;
 }
-const SHOWN      = show(1);
-const LIMIT      = 3;
-function draw()      {
+const SHOWN: i32 = show(1);
+const LIMIT: i32 = 3;
+function draw(): i32 {
   return LIMIT;
 }
 print_line(`${SHOWN} ${draw()}`);

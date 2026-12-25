@@ -6,6 +6,9 @@ a	3	name	point
 a	3	parameters	x
 a	3	parameters	y
 n	3	binding	Plain
+a	3	parameter_type	0	number
+a	3	parameter_type	1	number
+a	3	result	{ x: number, y: number }
 a	3	names	x
 a	3	names	y
 n	3	statements	Return
@@ -34,6 +37,9 @@ a	14	name	moved
 a	14	parameters	p
 a	14	parameters	d
 n	14	binding	Plain
+a	14	parameter_type	0	{ x: number, y: number }
+a	14	parameter_type	1	number
+a	14	result	{ x: number, y: number }
 a	14	names	p
 a	14	names	d
 n	14	statements	Return
@@ -81,6 +87,8 @@ n	30	1	FunctionDefinition
 a	31	name	total
 a	31	parameters	ps
 n	31	binding	Plain
+a	31	parameter_type	0	{ x: number, y: number }[]
+a	31	result	number
 a	31	names	ps
 a	31	names	s
 n	31	statements	Declare
@@ -91,6 +99,7 @@ n	35	1	ToName
 a	36	1	s
 a	36	2	Local	0	1
 a	36	3	16	7
+a	34	written	number
 n	34	init	Initialized
 n	37	1	Number
 a	38	1	0000000000000000
@@ -164,6 +173,9 @@ a	59	name	shifted
 a	59	parameters	ps
 a	59	parameters	d
 n	59	binding	Plain
+a	59	parameter_type	0	{ x: number, y: number }[]
+a	59	parameter_type	1	number
+a	59	result	{ x: number, y: number }[]
 a	59	names	ps
 a	59	names	d
 a	59	names	out
@@ -175,6 +187,7 @@ n	63	1	ToName
 a	64	1	out
 a	64	2	Local	0	2
 a	64	3	22	9
+a	62	written	{ x: number, y: number }[]
 n	62	init	Initialized
 n	65	1	ArrayLit
 a	66	2	22	43
@@ -236,6 +249,9 @@ a	86	name	at
 a	86	parameters	ps
 a	86	parameters	k
 n	86	binding	Plain
+a	86	parameter_type	0	{ x: number, y: number }[]
+a	86	parameter_type	1	i64
+a	86	result	{ x: number, y: number }
 a	86	names	ps
 a	86	names	k
 a	86	names	i
@@ -247,6 +263,7 @@ n	90	1	ToName
 a	91	1	i
 a	91	2	Local	0	2
 a	91	3	28	7
+a	89	written	i64
 n	89	init	Initialized
 n	92	1	Number
 a	93	1	0000000000000000
@@ -323,6 +340,7 @@ n	122	1	ToName
 a	123	1	ps
 a	123	2	Local	0	5
 a	123	3	36	7
+a	121	written	{ x: number, y: number }[]
 n	121	init	Initialized
 n	124	1	ArrayLit
 a	125	2	36	40
@@ -338,6 +356,7 @@ n	130	1	ToName
 a	131	1	i
 a	131	2	Local	0	0
 a	131	3	37	10
+a	129	written	i32
 n	129	init	Initialized
 n	132	1	Number
 a	133	1	0000000000000000
@@ -645,6 +664,7 @@ n	244	1	ToName
 a	245	1	qs
 a	245	2	Local	0	6
 a	245	3	42	7
+a	243	written	{ x: number, y: number }[]
 n	243	init	Initialized
 n	246	1	Call
 n	247	1	Name
@@ -742,6 +762,7 @@ n	280	1	ToName
 a	281	1	pair
 a	281	2	Local	0	7
 a	281	3	44	7
+a	279	written	{ x: number, y: number }[]
 n	279	init	Initialized
 n	282	1	ArrayLit
 n	283	1	Single
@@ -928,6 +949,7 @@ n	355	1	ToName
 a	356	1	scene
 a	356	2	Local	0	8
 a	356	3	47	7
+a	354	written	{ name: string, points: { x: number, y: number }[], count: i32 }
 n	354	init	Initialized
 n	357	1	ObjectLit
 n	358	1	Field
@@ -1039,6 +1061,7 @@ n	400	1	ToName
 a	401	1	last
 a	401	2	Local	0	9
 a	401	3	50	5
+a	399	written	number
 n	399	init	Initialized
 n	402	1	Number
 a	403	1	0000000000000000

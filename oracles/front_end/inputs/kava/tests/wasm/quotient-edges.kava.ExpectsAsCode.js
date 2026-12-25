@@ -4,10 +4,10 @@
 // These reach the edges, truncated and floored, and pass with no trap; the
 // i32 quotient that does leave its range traps (traps/div-trunc-i32.kava,
 // traps/div-floor-i32.kava).
-function truncated(a     , b     )      {
+function truncated(a: i64, b: i64): i64 {
   return div_trunc(a, b);
 }
-function floored(a     , b     )      {
+function floored(a: i64, b: i64): i64 {
   return div_floor(a, b);
 }
 print_line(`${truncated(9007199254740991, -1)} ${truncated(-9007199254740991, -1)} ${truncated(-9007199254740991, 1)}`);

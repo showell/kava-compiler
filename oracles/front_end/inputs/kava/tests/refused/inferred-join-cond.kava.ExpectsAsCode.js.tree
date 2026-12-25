@@ -30,6 +30,9 @@ a	12	name	g
 a	12	parameters	ys
 a	12	parameters	c
 n	12	binding	Plain
+a	12	parameter_type	0	string[]
+a	12	parameter_type	1	boolean
+a	12	result	string
 a	12	names	ys
 a	12	names	c
 a	12	names	tmp
@@ -72,6 +75,7 @@ n	31	1	ToName
 a	32	1	out
 a	32	2	Local	0	3
 a	32	3	7	9
+a	30	written	string[]
 n	30	init	Initialized
 n	33	1	Conditional
 n	34	1	Name

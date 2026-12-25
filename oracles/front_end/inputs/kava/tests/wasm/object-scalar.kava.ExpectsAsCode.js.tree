@@ -6,6 +6,9 @@ a	3	name	area
 a	3	parameters	w
 a	3	parameters	h
 n	3	binding	Plain
+a	3	parameter_type	0	i32
+a	3	parameter_type	1	i32
+a	3	result	i32
 a	3	names	w
 a	3	names	h
 a	3	names	r
@@ -17,6 +20,7 @@ n	7	1	ToName
 a	8	1	r
 a	8	2	Local	0	2
 a	8	3	7	9
+a	6	written	{ w: i32, h: i32 }
 n	6	init	Initialized
 n	9	1	ObjectLit
 n	10	1	Field
@@ -62,6 +66,9 @@ a	24	name	point
 a	24	parameters	x
 a	24	parameters	y
 n	24	binding	Plain
+a	24	parameter_type	0	i32
+a	24	parameter_type	1	i32
+a	24	result	{ x: i32, y: i32 }
 a	24	names	x
 a	24	names	y
 n	24	statements	Return
@@ -92,6 +99,7 @@ n	36	1	ToName
 a	37	1	total
 a	37	2	Local	0	2
 a	37	3	15	5
+a	35	written	number
 n	35	init	Initialized
 n	38	1	Number
 a	39	1	0000000000000000
@@ -105,6 +113,7 @@ n	42	1	ToName
 a	43	1	names
 a	43	2	Local	0	3
 a	43	3	16	5
+a	41	written	string
 n	41	init	Initialized
 n	44	1	Text
 a	45	1	
@@ -120,6 +129,7 @@ n	50	1	ToName
 a	51	1	i
 a	51	2	Local	0	0
 a	51	3	17	10
+a	49	written	i32
 n	49	init	Initialized
 n	52	1	Number
 a	53	1	0000000000000000
@@ -154,6 +164,7 @@ n	65	1	ToName
 a	66	1	p
 a	66	2	Local	0	0
 a	66	3	18	9
+a	64	written	{ x: i32, y: i32 }
 n	64	init	Initialized
 n	67	1	Call
 n	68	1	Name
@@ -186,6 +197,7 @@ n	78	1	ToName
 a	79	1	q
 a	79	2	Local	0	1
 a	79	3	19	9
+a	77	written	{ x: i32, y: number, on: boolean, name: string }
 n	77	init	Initialized
 n	80	1	ObjectLit
 n	81	1	Field

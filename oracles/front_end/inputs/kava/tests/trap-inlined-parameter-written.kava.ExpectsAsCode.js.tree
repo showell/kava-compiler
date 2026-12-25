@@ -5,6 +5,8 @@ n	2	1	FunctionDefinition
 a	3	name	twice
 a	3	parameters	x
 n	3	binding	Plain
+a	3	parameter_type	0	i32
+a	3	result	i32
 a	3	names	x
 n	3	statements	Expression
 n	5	1	Assign
@@ -39,6 +41,8 @@ n	13	1	FunctionDefinition
 a	14	name	twice64
 a	14	parameters	x
 n	14	binding	Plain
+a	14	parameter_type	0	i64
+a	14	result	i64
 a	14	names	x
 n	14	statements	Expression
 n	16	1	Assign
@@ -73,6 +77,8 @@ n	24	1	FunctionDefinition
 a	25	name	wide
 a	25	parameters	n
 n	25	binding	Plain
+a	25	parameter_type	0	i64
+a	25	result	i64
 a	25	names	n
 a	25	names	last
 n	25	statements	Declare
@@ -83,6 +89,7 @@ n	29	1	ToName
 a	30	1	last
 a	30	2	Local	0	1
 a	30	3	15	7
+a	28	written	i64
 n	28	init	Initialized
 n	31	1	Number
 a	32	1	0000000000000000
@@ -99,6 +106,7 @@ n	37	1	ToName
 a	38	1	i
 a	38	2	Local	0	0
 a	38	3	16	12
+a	36	written	i64
 n	36	init	Initialized
 n	39	1	Number
 a	40	1	0000000000000000
@@ -164,6 +172,8 @@ n	59	1	FunctionDefinition
 a	60	name	go
 a	60	parameters	n
 n	60	binding	Plain
+a	60	parameter_type	0	i32
+a	60	result	i32
 a	60	names	n
 a	60	names	last
 n	60	statements	Declare
@@ -174,6 +184,7 @@ n	64	1	ToName
 a	65	1	last
 a	65	2	Local	0	1
 a	65	3	20	7
+a	63	written	i32
 n	63	init	Initialized
 n	66	1	Number
 a	67	1	0000000000000000
@@ -190,6 +201,7 @@ n	72	1	ToName
 a	73	1	i
 a	73	2	Local	0	0
 a	73	3	21	12
+a	71	written	i32
 n	71	init	Initialized
 n	74	1	Number
 a	75	1	0000000000000000

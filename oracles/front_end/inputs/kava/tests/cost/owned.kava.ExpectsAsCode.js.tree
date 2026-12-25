@@ -5,6 +5,8 @@ n	2	1	FunctionDefinition
 a	3	name	owned
 a	3	parameters	n
 n	3	binding	Plain
+a	3	parameter_type	0	i64
+a	3	result	i64
 a	3	names	n
 a	3	names	s
 n	3	statements	Declare
@@ -30,6 +32,7 @@ n	15	1	ToName
 a	16	1	i
 a	16	2	Local	0	0
 a	16	3	7	12
+a	14	written	i64
 n	14	init	Initialized
 n	17	1	Number
 a	18	1	0000000000000000
@@ -90,6 +93,8 @@ n	35	1	FunctionDefinition
 a	36	name	copied
 a	36	parameters	n
 n	36	binding	Plain
+a	36	parameter_type	0	i64
+a	36	result	i64
 a	36	names	n
 a	36	names	s
 n	36	statements	Declare
@@ -115,6 +120,7 @@ n	48	1	ToName
 a	49	1	i
 a	49	2	Local	0	0
 a	49	3	17	12
+a	47	written	i64
 n	47	init	Initialized
 n	50	1	Number
 a	51	1	0000000000000000

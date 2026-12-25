@@ -8,6 +8,7 @@ n	4	1	ToName
 a	5	1	t
 a	5	2	Local	0	0
 a	5	3	5	7
+a	3	written	boolean[]
 n	3	init	Initialized
 n	6	1	ArrayLit
 n	7	1	Single
@@ -26,6 +27,8 @@ n	14	1	FunctionDefinition
 a	15	name	flip
 a	15	parameters	i
 n	15	binding	Plain
+a	15	parameter_type	0	i64
+a	15	result	boolean
 a	15	names	i
 n	15	statements	Expression
 n	17	1	Assign
@@ -72,6 +75,7 @@ n	1	statements	FunctionDeclaration
 n	30	1	FunctionDefinition
 a	31	name	main
 n	31	binding	Plain
+a	31	result	void
 n	31	statements	Expression
 n	33	1	Call
 n	34	1	Name

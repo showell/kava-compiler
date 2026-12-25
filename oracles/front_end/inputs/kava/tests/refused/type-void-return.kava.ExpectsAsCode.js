@@ -1,5 +1,5 @@
 // Motivated by the campfire port (canvas/campfire/campfire.kava): a `: void` function gives nothing, on every path.
-function show(n     )       {
+function show(n: i32): void {
   if (n > 0) return;
   return n;
 }

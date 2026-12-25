@@ -5,6 +5,8 @@ n	2	1	FunctionDefinition
 a	3	name	dedupe
 a	3	parameters	xs
 n	3	binding	Plain
+a	3	parameter_type	0	string[]
+a	3	result	string[]
 a	3	names	xs
 a	3	names	seen
 a	3	names	out
@@ -16,6 +18,7 @@ n	7	1	ToName
 a	8	1	seen
 a	8	2	Local	0	1
 a	8	3	10	9
+a	6	written	Set<string>
 n	6	init	Initialized
 n	9	1	New
 n	10	1	Name
@@ -32,6 +35,7 @@ n	14	1	ToName
 a	15	1	out
 a	15	2	Local	0	2
 a	15	3	11	9
+a	13	written	string[]
 n	13	init	Initialized
 n	16	1	ArrayLit
 a	17	2	11	25
@@ -122,6 +126,8 @@ n	51	1	FunctionDefinition
 a	52	name	dedupeSlowly
 a	52	parameters	xs
 n	52	binding	Plain
+a	52	parameter_type	0	string[]
+a	52	result	string[]
 a	52	names	xs
 a	52	names	out
 n	52	statements	Declare
@@ -132,6 +138,7 @@ n	56	1	ToName
 a	57	1	out
 a	57	2	Local	0	1
 a	57	3	19	9
+a	55	written	string[]
 n	55	init	Initialized
 n	58	1	ArrayLit
 a	59	2	19	25
@@ -206,6 +213,7 @@ n	86	1	ToName
 a	87	1	words
 a	87	2	Local	0	2
 a	87	3	38	7
+a	85	written	string[]
 n	85	init	Initialized
 n	88	1	ArrayLit
 n	89	1	Single

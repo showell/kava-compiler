@@ -11,6 +11,8 @@ n	6	1	ToName
 a	7	1	xs
 a	7	2	Local	0	0
 a	7	3	5	15
+a	3	rest_type	i32[]
+a	3	result	i32
 a	3	names	xs
 n	3	statements	Return
 n	8	1	Binary
@@ -40,6 +42,7 @@ n	16	1	ToName
 a	17	1	a
 a	17	2	Local	0	1
 a	17	3	8	7
+a	15	written	i32[]
 n	15	init	Initialized
 n	18	1	ArrayLit
 n	19	1	Single

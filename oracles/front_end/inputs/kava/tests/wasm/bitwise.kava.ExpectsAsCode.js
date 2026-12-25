@@ -7,16 +7,16 @@
 // Typed, the bitwise operators take i32s alone, and kava has no conversion
 // that wraps as ToInt32 does (`toI32` traps on a fraction or a value out of
 // range), so `wrap` is ToInt32 written out.
-function wrap(x        )      {
+function wrap(x: number): i32 {
   if (x !== x || x === Infinity || x === -Infinity) return 0;
-  const whole         = math_trunc(x);
-  const u         = whole - math_floor(whole / 4294967296) * 4294967296;
+  const whole: number = math_trunc(x);
+  const u: number = whole - math_floor(whole / 4294967296) * 4294967296;
   return to_i32(u >= 2147483648 ? u - 4294967296 : u);
 }
 
-function show(x        , y        )       {
-  const a      = wrap(x);
-  const b      = wrap(y);
+function show(x: number, y: number): void {
+  const a: i32 = wrap(x);
+  const b: i32 = wrap(y);
   print_line(`${a & b} ${a | b} ${a ^ b} ${a << b} ${a >> b} ${a >>> b} ${~a} ${~b}`);
 }
 
@@ -37,9 +37,9 @@ show(9223372036854775808, 4);
 show(-9223372036854777856, 6);
 
 // In loops: a hash folded with `^` and `>>>`, and bits counted.
-function hash(n     )         {
-  let h         = 2166136261;
-  let i      = 0;
+function hash(n: i32): number {
+  let h: number = 2166136261;
+  let i: i32 = 0;
   while (i < n) {
     h = to_number(wrap(h) ^ (i & 255));
     h = to_number(wrap(h * 16777619) >>> 0);
@@ -49,9 +49,9 @@ function hash(n     )         {
 }
 print_line(`${hash(10)} ${hash(1000)}`);
 
-function bits(x        )      {
-  let count      = 0;
-  let v      = wrap(x);
+function bits(x: number): i32 {
+  let count: i32 = 0;
+  let v: i32 = wrap(x);
   while (v !== 0) {
     count = count + (v & 1);
     v = to_i32(v >>> 1);
@@ -59,7 +59,7 @@ function bits(x        )      {
   return count;
 }
 print_line(`${bits(0)} ${bits(255)} ${bits(-1)} ${bits(2863311530)}`);
-let flags      = 0;
+let flags: i32 = 0;
 flags |= 4;
 flags |= 1;
 flags &= ~4;

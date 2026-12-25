@@ -31,7 +31,7 @@ and statement (given : js_statement) : statement =
     let pattern = pattern loop.pattern in
     let iterable = expression loop.iterable in
     let body = statement loop.body in
-    For_of { labels = loop.labels; binding = loop.binding; pattern; names = loop.names; base = loop.base; iterable; body; captures = loop.captures; position = loop.position }
+    For_of { labels = loop.labels; binding = loop.binding; pattern; written = loop.written; names = loop.names; base = loop.base; iterable; body; captures = loop.captures; position = loop.position }
   | Block_statement inner -> Block_statement (block inner)
   | Return tree -> Return (expression tree)
   | Throw (tree, site) -> Throw (expression tree, site)
@@ -74,22 +74,22 @@ and write (given : js_write) : write =
 
 and declarator (given : js_declarator) : declarator =
   let pattern = pattern given.pattern in
-  { pattern; init = Option.map expression given.init; position = given.position }
+  { pattern; written = given.written; init = Option.map expression given.init; position = given.position }
 
 and function_shape : 'name. 'name js_function_shape -> 'name function_shape =
  fun given ->
   let parameters = parameters given.parameters in
-  { name = given.name; parameters; locals = given.locals; base = given.base; statements = Long_lists.map statement given.statements;
+  { name = given.name; parameters; result = given.result; locals = given.locals; base = given.base; statements = Long_lists.map statement given.statements;
     captures = given.captures; form = given.form; position = given.position; number = given.number }
 
 and parameters (given : js_parameters) : parameters =
   let each (parameter : js_parameter) : parameter =
     match parameter with
-    | Named_parameter { name; slot; position; default } -> Named_parameter { name; slot; position; default = Option.map expression default }
-    | Destructured_parameter { pattern = bound; default } -> Destructured_parameter { pattern = pattern bound; default = Option.map expression default }
+    | Named_parameter { name; slot; position; written; default } -> Named_parameter { name; slot; position; written; default = Option.map expression default }
+    | Destructured_parameter { pattern = bound; written; default } -> Destructured_parameter { pattern = pattern bound; written; default = Option.map expression default }
   in
   let rest (given : js_rest) : rest =
-    match given with Named_rest { name; slot; position } -> Named_rest { name; slot; position } | Destructured_rest bound -> Destructured_rest (pattern bound)
+    match given with Named_rest { name; slot; position; written } -> Named_rest { name; slot; position; written } | Destructured_rest { pattern = bound; written } -> Destructured_rest { pattern = pattern bound; written }
   in
   { each = Long_lists.map each given.each; rest = Option.map rest given.rest }
 
@@ -154,9 +154,9 @@ and expression (tree : js_expression) : expression =
       up (Conditional (test, yes, expression no))
     | Written (Nested w) -> found w
     | Function definition -> up (Function (function_shape definition))
-    | New (callee, arguments, site) ->
+    | New (callee, arguments, made, site) ->
       let callee = expression callee in
-      up (New (callee, Long_lists.map element arguments, site))
+      up (New (callee, Long_lists.map element arguments, made, site))
     | Instance (classes, methods) -> up (Instance (classes, expression methods))
     | Instance_of (value, class_expression, name, site) ->
       let value = expression value in
@@ -168,6 +168,7 @@ let item (given : js_item) : item =
   match given with
   | Statement each -> Statement (statement each)
   | Expect expected -> Expect { condition = expression expected.condition; position = expected.position; span = expected.span }
+  | Type_alias { name; body; position } -> Type_alias { name; body; position }
 
 let written_program (given : js_written_program) : written_program = { items = Long_lists.map item given.items; scope = given.scope; captures = given.captures }
 

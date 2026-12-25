@@ -1,11 +1,11 @@
 // One trap: a `%` by zero that a way reaches without the `divTrunc` before
 // it traps with its own message: the `idiv` is shared only where no other
 // way reaches the `%` (x86/roc/TypedLowering.roc, `shared_remainder`).
-function rest(a     , b     , both         )      {
+function rest(a: i64, b: i64, both: boolean): i64 {
   if (both) {
-    const q      = div_trunc(a, b);
+    const q: i64 = div_trunc(a, b);
   }
-  const r      = a % b;
+  const r: i64 = a % b;
   return r;
 }
 

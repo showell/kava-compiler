@@ -2,10 +2,10 @@
 // or one of them with an integer literal, by Roc's square and multiply,
 // each product checked. Each answer here fits; the trap-power-*.kava
 // programs hold the boundaries' other sides.
-function powI32(b     , e     )      {
+function powI32(b: i32, e: i32): i32 {
 	return b ** e;
 }
-function powI64(b     , e     )      {
+function powI64(b: i64, e: i64): i64 {
 	return b ** e;
 }
 // Exponents 0 and 1, a large one that fits, and the i32 boundary from
@@ -18,7 +18,7 @@ print_line(`${powI32(1, -5)} ${powI32(-1, -3)} ${powI32(-1, -4)} ${powI64(1, -7)
 print_line(`${powI64(2, 52)} ${powI64(3, 33)} ${powI64(-2, 52)} ${powI64(10, 15)} ${powI64(-3, 33)}`);
 // A literal on either side takes the other side's type, and two literals
 // take a typed place's.
-const two      = 2;
-const three      = 3;
-const literal      = 2 ** 10;
+const two: i32 = 2;
+const three: i64 = 3;
+const literal: i32 = 2 ** 10;
 print_line(`${two ** 3} ${3 ** two} ${three ** 2} ${2 ** three} ${literal} ${2 ** 3 ** two}`);

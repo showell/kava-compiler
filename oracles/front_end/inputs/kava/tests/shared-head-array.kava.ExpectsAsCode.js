@@ -1,11 +1,11 @@
 // x86/roc/LoopInvariants.roc's plan: an outer `for (;;)`'s back jump lands on
 // the inner loop's head, so the inner loop keeps nothing.
 // The pre-existing kept-array fact under a shared head: the outer swaps the array.
-function f(xs           , ys           , n     )      {
-  let cells            = xs;
-  let count      = 0;
-  let j      = 0;
-  let k      = 0;
+function f(xs: boolean[], ys: boolean[], n: i64): i64 {
+  let cells: boolean[] = xs;
+  let count: i64 = 0;
+  let j: i64 = 0;
+  let k: i64 = 0;
   for (;;) {
     while (j < n) {
       if (cells[j]) count = count + 1;

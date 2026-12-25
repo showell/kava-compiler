@@ -1,7 +1,7 @@
 // The item stays unknown, a nested pattern: a near miss of
 // loop-head-default.kava.
-function firsts(grid         )      {
-  let t      = 0;
+function firsts(grid: i64[][]): i64 {
+  let t: i64 = 0;
   for (const [[a] = [0]] of grid) t += a;
   return t;
 }

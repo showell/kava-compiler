@@ -4,42 +4,42 @@
 // JavaScript, so node prints -0 there. The near misses: 0 and -1 written
 // where an integer is wanted, and -0 in a `number` or an untyped place,
 // which keep their -0.
-function times(a     , b     )      {
+function times(a: i64, b: i64): i64 {
   return a * b;
 }
-function rem(a     , b     )      {
+function rem(a: i64, b: i64): i64 {
   return a % b;
 }
-function negated(a     )      {
+function negated(a: i64): i64 {
   return -a;
 }
-function negated32(a     )      {
+function negated32(a: i32): i32 {
   return -a;
 }
-function rem32(a     , b     )      {
+function rem32(a: i32, b: i32): i32 {
   return a % b;
 }
-const zero      = 0;
-const one      = -1;
+const zero: i64 = 0;
+const one: i64 = -1;
 print_line(`${times(0, -1)} ${times(-5, 0)} ${rem(-4, 2)} ${rem(-9007199254740991, -1)}`);
 print_line(`${negated(0)} ${negated32(0)} ${rem32(-2147483648, -1)}`);
 print_line(`${div_trunc(one, 2)} ${div_trunc(zero, -3)} ${div_floor(zero, -3)} ${div_trunc(one, -3)} ${div_floor(one, 3)}`);
-let x      = 0;
+let x: i64 = 0;
 x = -x;
 print_line(`${x} ${1 / to_number(x)}`);
-let m      = -5;
+let m: i64 = -5;
 m *= 0;
 print_line(`${m}`);
-let r      = -6;
+let r: i64 = -6;
 r %= 3;
 print_line(`${r}`);
-const n         = -0;
+const n: number = -0;
 print_line(`${to_i64(n)} ${to_i32(n)} ${to_i64(-0)}`);
 print_line(`${math_min(0, times(0, -1))} ${math_max(rem(-4, 2), 0)}`);
-const items        = [times(0, -7), rem(-8, 4), negated(0)];
+const items: i64[] = [times(0, -7), rem(-8, 4), negated(0)];
 print_line(`${items.join(",")} ${items[0] + items[1]}`);
-const small      = 0;
-const near      = 0;
+const small: i32 = 0;
+const near: i64 = 0;
 print_line(`${small} ${near} ${-1} ${n} ${-0}`);
 const u = -0;
 print_untyped(u, 1 / n);

@@ -9,5 +9,5 @@ function makeRandom(seed) {
 }
 
 const random = makeRandom(2026);
-const drawn      = random(10);
+const drawn: i32 = random(10);
 print_line(`${drawn}`);

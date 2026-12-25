@@ -6,6 +6,9 @@ a	3	name	at
 a	3	parameters	xs
 a	3	parameters	i
 n	3	binding	Plain
+a	3	parameter_type	0	i32[]
+a	3	parameter_type	1	i32
+a	3	result	i32
 a	3	names	xs
 a	3	names	i
 n	3	statements	Return

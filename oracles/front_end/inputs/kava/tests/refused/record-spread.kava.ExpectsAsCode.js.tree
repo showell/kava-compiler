@@ -25,6 +25,7 @@ n	13	1	ToName
 a	14	1	r
 a	14	2	Local	0	1
 a	14	3	2	7
+a	12	written	{ a: number }
 n	12	init	Initialized
 n	15	1	ObjectLit
 n	16	1	Spread

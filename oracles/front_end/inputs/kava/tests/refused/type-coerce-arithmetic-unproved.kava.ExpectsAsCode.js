@@ -1,7 +1,7 @@
 function g(a) {
   return a;
 }
-function f(n     )      {
+function f(n: i64): i64 {
   const u = g(n);
   const v = g(n);
   const w = u * v;

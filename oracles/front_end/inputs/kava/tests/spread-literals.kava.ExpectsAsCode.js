@@ -4,28 +4,28 @@
 // copy of nested arrays, grown without growing the original (kava refuses
 // an item read of one, which would share the row).
 // kava holds a spread literal only in a typed place, so each is named.
-const xs        = [1, 2, 3];
-const copy        = [...xs];
+const xs: i64[] = [1, 2, 3];
+const copy: i64[] = [...xs];
 copy.push(4);
 copy[0] = 9;
 print_line(`${xs.join(",")} ${copy.join(",")}`);
-const a        = [1, 2];
-const b        = [3];
-const none        = [];
-const both        = [...a, ...b];
-const after        = [...a, 7];
-const before        = [0, ...a];
+const a: i64[] = [1, 2];
+const b: i64[] = [3];
+const none: i64[] = [];
+const both: i64[] = [...a, ...b];
+const after: i64[] = [...a, 7];
+const before: i64[] = [0, ...a];
 print_line(`${both.join(",")} ${after.join(",")} ${before.join(",")}`);
-const empty        = [...none];
-const padded        = [...none, ...a, ...none];
-const again        = [...both, ...a];
-const twice        = [...[...a, ...b], 4];
+const empty: i64[] = [...none];
+const padded: i64[] = [...none, ...a, ...none];
+const again: i64[] = [...both, ...a];
+const twice: i64[] = [...[...a, ...b], 4];
 print_line(`${empty.length} ${padded.join(",")} ${again.join(",")} ${twice.join(",")} ${both.length}`);
-const rows          = [[1, 2], [3]];
-const shallow          = [...rows];
+const rows: i64[][] = [[1, 2], [3]];
+const shallow: i64[][] = [...rows];
 shallow.push([5]);
 print_line(`${rows.length} ${shallow.length}`);
-const words           = ["b", "a"];
-const sorted           = [...words];
+const words: string[] = ["b", "a"];
+const sorted: string[] = [...words];
 sorted.sort((p, q) => (p < q ? -1 : p > q ? 1 : 0));
 print_line(`${words.join(",")} ${sorted.join(",")}`);

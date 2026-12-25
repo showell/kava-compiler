@@ -1,8 +1,8 @@
 // An item read of a typed array at -1 traps, a negative index being past
 // every length: the loop reads down from the last item, to 0, then to -1.
-function down(cells           , from     , low     )      {
-  let count      = 0;
-  for (let i      = from; i >= low; --i) {
+function down(cells: boolean[], from: i64, low: i64): i64 {
+  let count: i64 = 0;
+  for (let i: i64 = from; i >= low; --i) {
     if (cells[i]) ++count;
   }
   return count;

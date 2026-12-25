@@ -24,6 +24,7 @@ n	12	1	ToName
 a	13	1	n
 a	13	2	Local	0	1
 a	13	3	2	7
+a	11	written	number
 n	11	init	Initialized
 n	14	1	Index
 n	15	1	Name

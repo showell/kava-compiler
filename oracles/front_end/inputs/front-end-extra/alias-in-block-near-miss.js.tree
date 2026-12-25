@@ -1,0 +1,30 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	TypeAlias
+a	2	name	Count
+a	2	body	i64
+a	2	at	1	1
+n	1	statements	If
+n	3	1	Boolean
+a	4	1	True
+n	3	2	BlockStatement
+n	5	1	Block
+n	6	statements	Declare
+a	7	1	Const
+n	7	2	Declarator
+n	8	pattern	Leaf
+n	9	1	ToName
+a	10	1	type
+a	10	2	Local	0	0
+a	10	3	3	9
+n	8	init	Initialized
+n	11	1	Number
+a	12	1	3ff0000000000000
+a	12	2	Integer
+a	8	at	3	9
+n	6	scoping	Scoped
+a	13	1	type
+a	6	capture	CapturesNothing
+n	3	3	Empty
+n	1	scoping	Scoped
+a	1	capture	CapturesNothing

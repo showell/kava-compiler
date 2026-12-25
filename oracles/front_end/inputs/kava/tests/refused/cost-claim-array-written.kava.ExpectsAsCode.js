@@ -1,5 +1,5 @@
-function f(xs       , ys       )                             {
-  let s      = 0;
+function f(xs: i64[], ys: i64[]): i64                        {
+  let s: i64 = 0;
   xs = ys;
   for (const x of xs) s += x;
   return s;

@@ -10,6 +10,8 @@ n	5	1	FunctionDefinition
 a	6	name	half
 a	6	parameters	n
 n	6	binding	Plain
+a	6	parameter_type	0	i32
+a	6	result	i32
 a	6	names	n
 n	6	statements	Return
 n	8	1	Name
@@ -40,6 +42,8 @@ n	15	1	FunctionDefinition
 a	16	name	half
 a	16	parameters	n
 n	16	binding	Plain
+a	16	parameter_type	0	i32
+a	16	result	i32
 a	16	names	n
 n	16	statements	Return
 n	18	1	Call

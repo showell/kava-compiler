@@ -1,4 +1,4 @@
-const XS        = [];
+const XS: i64[] = [];
 class U {
   a = XS;
 }

@@ -5,6 +5,8 @@ n	2	1	FunctionDefinition
 a	3	name	grown
 a	3	parameters	n
 n	3	binding	Plain
+a	3	parameter_type	0	i64
+a	3	result	boolean[]
 a	3	names	n
 a	3	names	flags
 n	3	statements	Declare
@@ -15,6 +17,7 @@ n	7	1	ToName
 a	8	1	flags
 a	8	2	Local	0	1
 a	8	3	9	9
+a	6	written	boolean[]
 n	6	init	Initialized
 n	9	1	ArrayLit
 a	10	2	9	28
@@ -30,6 +33,7 @@ n	15	1	ToName
 a	16	1	i
 a	16	2	Local	0	0
 a	16	3	10	12
+a	14	written	i64
 n	14	init	Initialized
 n	17	1	Number
 a	18	1	0000000000000000
@@ -97,6 +101,8 @@ n	38	1	FunctionDefinition
 a	39	name	ones
 a	39	parameters	flags
 n	39	binding	Plain
+a	39	parameter_type	0	boolean[]
+a	39	result	i64
 a	39	names	flags
 a	39	names	count
 a	39	names	n
@@ -108,6 +114,7 @@ n	43	1	ToName
 a	44	1	count
 a	44	2	Local	0	1
 a	44	3	14	7
+a	42	written	i64
 n	42	init	Initialized
 n	45	1	Number
 a	46	1	0000000000000000
@@ -121,6 +128,7 @@ n	49	1	ToName
 a	50	1	n
 a	50	2	Local	0	2
 a	50	3	15	9
+a	48	written	i64
 n	48	init	Initialized
 n	51	1	Member
 n	52	1	Name
@@ -141,6 +149,7 @@ n	58	1	ToName
 a	59	1	i
 a	59	2	Local	0	0
 a	59	3	16	12
+a	57	written	i64
 n	57	init	Initialized
 n	60	1	Number
 a	61	1	0000000000000000
@@ -205,6 +214,8 @@ n	82	1	FunctionDefinition
 a	83	name	pairs
 a	83	parameters	flags
 n	83	binding	Plain
+a	83	parameter_type	0	boolean[]
+a	83	result	i64
 a	83	names	flags
 a	83	names	count
 n	83	statements	Declare
@@ -215,6 +226,7 @@ n	87	1	ToName
 a	88	1	count
 a	88	2	Local	0	1
 a	88	3	22	7
+a	86	written	i64
 n	86	init	Initialized
 n	89	1	Number
 a	90	1	0000000000000000
@@ -231,6 +243,7 @@ n	95	1	ToName
 a	96	1	i
 a	96	2	Local	0	0
 a	96	3	23	12
+a	94	written	i64
 n	94	init	Initialized
 n	97	1	Number
 a	98	1	0000000000000000
@@ -324,6 +337,7 @@ n	1	statements	FunctionDeclaration
 n	129	1	FunctionDefinition
 a	130	name	main
 n	130	binding	Plain
+a	130	result	void
 a	130	names	empty
 a	130	names	few
 a	130	names	sizes
@@ -335,6 +349,7 @@ n	134	1	ToName
 a	135	1	empty
 a	135	2	Local	0	0
 a	135	3	29	9
+a	133	written	boolean[]
 n	133	init	Initialized
 n	136	1	ArrayLit
 a	137	2	29	28
@@ -380,6 +395,7 @@ n	152	1	ToName
 a	153	1	few
 a	153	2	Local	0	1
 a	153	3	31	9
+a	151	written	boolean[]
 n	151	init	Initialized
 n	154	1	ArrayLit
 n	155	1	Single
@@ -560,6 +576,7 @@ n	221	1	ToName
 a	222	1	sizes
 a	222	2	Local	0	2
 a	222	3	37	9
+a	220	written	i64[]
 n	220	init	Initialized
 n	223	1	ArrayLit
 n	224	1	Single
@@ -615,6 +632,7 @@ n	248	1	ToName
 a	249	1	g
 a	249	2	Local	0	0
 a	249	3	39	11
+a	247	written	boolean[]
 n	247	init	Initialized
 n	250	1	Call
 n	251	1	Name

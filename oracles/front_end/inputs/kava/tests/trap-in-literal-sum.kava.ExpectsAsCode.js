@@ -3,12 +3,12 @@
 // build once wrote two overlapping edits for it and stopped. Each trap is
 // written once now. The sum counts the even numbers below n; the near miss,
 // `*` in the same place, wrote its check twice but ran.
-function evens(n     )      {
-  let picked      = 0;
-  for (let i      = 0; i < n; ++i) picked = picked + (i % 2 === 0 ? 1 : 0);
+function evens(n: i64): i64 {
+  let picked: i64 = 0;
+  for (let i: i64 = 0; i < n; ++i) picked = picked + (i % 2 === 0 ? 1 : 0);
   return picked;
 }
-function doubled(i     )      {
+function doubled(i: i64): i64 {
   return 1 + (i * 2 === 0 ? 1 : 0);
 }
 print_line(`${evens(5)}`);

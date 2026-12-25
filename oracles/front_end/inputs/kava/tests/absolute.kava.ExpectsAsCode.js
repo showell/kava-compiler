@@ -2,7 +2,7 @@
 // 2^31 (kava/LANGUAGE.md, 2.4); an i64's range is symmetric, so its `abs`
 // never traps. From the campfire port's typed `Math` (canvas/campfire/
 // FRICTION.md). js-x86 refuses it until it compiles a trap on a call.
-function size(x     )      {
+function size(x: i32): i32 {
   return math_abs(x);
 }
 

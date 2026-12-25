@@ -5,6 +5,8 @@ n	2	1	FunctionDefinition
 a	3	name	less
 a	3	parameters	w
 n	3	binding	Plain
+a	3	parameter_type	0	i64
+a	3	result	i64
 a	3	names	w
 n	3	statements	Return
 n	5	1	Name
@@ -20,6 +22,8 @@ n	7	1	FunctionDefinition
 a	8	name	greater
 a	8	parameters	w
 n	8	binding	Plain
+a	8	parameter_type	0	i64
+a	8	result	i64
 a	8	names	w
 n	8	statements	Return
 n	10	1	Name
@@ -35,6 +39,8 @@ n	12	1	FunctionDefinition
 a	13	name	atMost
 a	13	parameters	w
 n	13	binding	Plain
+a	13	parameter_type	0	i64
+a	13	result	i64
 a	13	names	w
 n	13	statements	Return
 n	15	1	Name
@@ -50,6 +56,8 @@ n	17	1	FunctionDefinition
 a	18	name	caller
 a	18	parameters	v
 n	18	binding	Plain
+a	18	parameter_type	0	i64
+a	18	result	i64
 a	18	names	v
 n	18	statements	Return
 n	20	1	Binary

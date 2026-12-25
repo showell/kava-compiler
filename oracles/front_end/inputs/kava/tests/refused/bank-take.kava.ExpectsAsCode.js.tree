@@ -24,6 +24,7 @@ a	13	name
 a	13	parameters	this
 a	13	parameters	balance
 n	13	binding	Plain
+a	13	parameter_type	1	i64
 a	13	names	this
 a	13	names	balance
 n	13	statements	Expression
@@ -56,6 +57,7 @@ n	24	1	FunctionDefinition
 a	25	name	Account
 a	25	parameters	balance
 n	25	binding	Plain
+a	25	parameter_type	0	i64
 a	25	names	balance
 a	25	names	this
 n	25	statements	Declare
@@ -108,6 +110,7 @@ n	45	1	ToName
 a	46	1	accounts
 a	46	2	Local	0	3
 a	46	3	13	9
+a	44	written	Account[]
 n	44	init	Initialized
 n	47	1	ArrayLit
 n	48	1	Single
@@ -142,6 +145,7 @@ n	61	1	ToName
 a	62	1	payee
 a	62	2	Local	0	4
 a	62	3	14	9
+a	60	written	Account
 n	60	init	Initialized
 n	63	1	Call
 n	64	1	Member
@@ -165,6 +169,7 @@ n	71	1	ToName
 a	72	1	payer
 a	72	2	Local	0	5
 a	72	3	15	9
+a	70	written	Account
 n	70	init	Initialized
 n	73	1	Call
 n	74	1	Member

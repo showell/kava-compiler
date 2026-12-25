@@ -1,5 +1,5 @@
-function append(      xs          , ys          )       {
+function append(      xs: number[], ys: number[]): void {
   for (const y of ys) xs.push(y);
 }
-    let items           = [1];
+    let items: number[] = [1];
 append(      items, items);

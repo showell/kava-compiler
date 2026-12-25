@@ -31,6 +31,7 @@ n	14	1	ToName
 a	15	1	limit
 a	15	2	Local	0	1
 a	15	3	3	7
+a	13	written	i32
 n	13	init	Initialized
 n	16	1	Name
 a	17	1	count
