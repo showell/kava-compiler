@@ -159,6 +159,21 @@ Gates and commits stay with the session. Each brief fills these slots:
 9. **How to report:** most severe first, each finding as the paragraph
    above says.
 
+## What works, kept on purpose
+
+Steve 12-22: "We need to reinforce the positive as well as correcting
+things that still aren't working right." These practices are working, and
+each stays standing practice. Each has one home, and this table points
+to it.
+
+| Practice | Its home | The commit that showed it |
+|---|---|---|
+| A review lane that asks about simplicity first | The review brief, slot 1 | 808c0202, the review of e236bc71: a total match in place of a list |
+| A commit that deletes more than it adds | The review brief, slot 1 | 1ed5ba93 (q337): 41,224 lines out, 39,511 in |
+| A builtin family as one closed variant | "Strings should be easy", above | 308f0733: the string methods as one variant |
+| A program's frozen outputs as its one verdict | oracles/README.md | 1ed5ba93 (q337) |
+| A tidy commit after each feature commit, refactoring earlier work as smells show | This row | 3bb0ec6b: the band's Text_number conversion goes |
+
 ## Day to day
 
 From a kava-compiler checkout, all through Shale:
