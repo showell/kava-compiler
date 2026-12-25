@@ -407,6 +407,14 @@ let () =
   same_text "two top-level classes of one name are the front end's refusal" (class_outcome "class A {}\nclass A {}\nprint_line(`${new A()}`);\n")
     (parse_refused ^ "two classes named `A`");
   same_text "near miss: two names" (class_outcome "class A {}\nclass B {}\nprint_line(`${new A()} ${new B()}`);\n") "ok";
+  let held_refusal path =
+    match String.split_on_char '\n' (read_file (path ^ ".proved")) with
+    | _ :: second :: _ -> (
+      match String.split_on_char '\t' second with
+      | [ "refused"; _; line; column; why ] -> Some (Printf.sprintf "kava: %s (line %s, column %s)" why line column)
+      | _ -> None)
+    | _ -> None
+  in
   let compared = ref 0 and differing = ref [] in
   List.iter
     (fun path ->
@@ -415,21 +423,21 @@ let () =
       | Ok owned -> (
         match Class_checks.checked_classes owned.reader owned.tree with
         | Ok _ ->
-          let roc = match read_file (path ^ ".strip.refusal") with text -> String.trim text | exception Sys_error _ -> "" in
+          let held = Option.value (held_refusal path) ~default:"" in
           let words =
             [ "names no class of this program"; "is TypeScript's, and Kava has no such type"; "`void` is only a function's result";
               "` has no value: write `"; "a declared field's value is a literal of its type"; "a subclass's member keeps its parent's types" ]
           in
-          if List.exists (fun word -> contains roc word) words then differing := (path ^ ": passed / Roc: " ^ roc) :: !differing
+          if List.exists (fun word -> contains held word) words then differing := (path ^ ": passed / its .proved: " ^ held) :: !differing
         | Error refusal ->
           incr compared;
           let printed = Printf.sprintf "kava: %s (line %d, column %d)" refusal.why refusal.position.line refusal.position.column in
-          let roc = match read_file (path ^ ".strip.refusal") with text -> String.trim text | exception Sys_error _ -> "(accepted)" in
-          if roc <> printed then differing := (path ^ ": " ^ printed ^ " / Roc: " ^ roc) :: !differing))
+          let held = Option.value (held_refusal path) ~default:"(accepted)" in
+          if held <> printed then differing := (path ^ ": " ^ printed ^ " / its .proved: " ^ held) :: !differing))
     (Corpus.programs "../oracles/middle/programs" ~marker:".proved");
-  Printf.printf "class checks: %d corpus refusals compared to the Roc's\n" !compared;
+  Printf.printf "class checks: %d corpus refusals compared to their .proved\n" !compared;
   check
-    (Printf.sprintf "every corpus refusal of the class checks is the Roc's (%d compared; first differing: %s)" !compared
+    (Printf.sprintf "every corpus refusal of the class checks is its .proved's (%d compared; first differing: %s)" !compared
        (match List.rev !differing with first :: _ -> first | [] -> "none"))
     (!compared >= 10 && !differing = [])
 

@@ -76,13 +76,13 @@ function program(loan, change_body, is_swap_first, title)
   return head .. DECLARED .. swap .. USERS .. loan[2]
 end
 
-function strip_of(root, name, text)
+function judged_of(root, name, text)
   create(root .. "/" .. name, text)
-  return run({dune_exe(), "exec", "--root", ".", "--no-build", "commands/kava_strip.exe", "--", real(root .. "/" .. name)}, {timeout_ms = 60000, whole = 1000000})
+  return run({dune_exe(), "exec", "--root", ".", "--no-build", "commands/kava_to_wasm.exe", "--", real(root .. "/" .. name), "/dev/null"}, {timeout_ms = 60000, whole = 1000000})
 end
 
 function main()
-  must(run({dune_exe(), "build", "--root", ".", "./commands/kava_strip.exe", "./" .. checks_dir() .. "/compare_wasm_programs.exe"}, {timeout_ms = 600000, tail = 30}))
+  must(run({dune_exe(), "build", "--root", ".", "./commands/kava_to_wasm.exe", "./" .. checks_dir() .. "/compare_wasm_programs.exe"}, {timeout_ms = 600000, tail = 30}))
   local corpus = scratch_wasm_corpus("global-loan-class")
   local root = corpus.root
   local pins = corpus.pins
@@ -96,19 +96,19 @@ function main()
       for change in CHANGES do
         pairs = pairs + 1
         local name = "global-loan-" .. loan[1] .. "-" .. change[1] .. "-" .. order .. ".kava"
-        local strip = strip_of(pins, name, program(loan, change[2], is_swap_first, loan[1] .. " across " .. change[1] .. ", " .. order))
-        if strip.code == 1 and contains(strip.out, LOAN_TEXT) then
+        local judged = judged_of(pins, name, program(loan, change[2], is_swap_first, loan[1] .. " across " .. change[1] .. ", " .. order))
+        if judged.code == 1 and contains(judged.out, LOAN_TEXT) then
           refused = refused + 1
         else
-          push(wrong, name .. ": " .. trim(sub(strip.out, 1, 200)))
+          push(wrong, name .. ": " .. trim(sub(judged.out, 1, 200)))
         end
       end
       for near in NEAR do
         local name = "global-loan-" .. loan[1] .. "-" .. near[1] .. "-" .. order .. ".kava"
         local text = program(loan, near[2], is_swap_first, loan[1] .. " across " .. near[1] .. ", " .. order .. " (a near miss)")
-        local strip = strip_of(pins, name, text)
-        if strip.code ~= 0 then
-          push(wrong, name .. " (a near miss) is refused: " .. trim(sub(strip.out, 1, 200)))
+        local judged = judged_of(pins, name, text)
+        if judged.code ~= 0 then
+          push(wrong, name .. " (a near miss) is refused: " .. trim(sub(judged.out, 1, 200)))
         else
           push(accepted, name)
         end

@@ -6,8 +6,8 @@
 --
 -- It compares oracles/programs-extra/PROGRAMS' `fast` programs through the
 -- middle and the VM (scripts/programs_tiers.shale says how) and
--- prints one line, `programs: N of M match (...); R refused as expected
--- (...); F fail`, which gates.shale holds exactly, then each failing
+-- prints one line, `programs: N of M match (...); F fail`, which
+-- gates.shale holds exactly, then each failing
 -- program and the time. The `slow` programs are
 -- scripts/programs_compare_slow.shale's, on demand.
 

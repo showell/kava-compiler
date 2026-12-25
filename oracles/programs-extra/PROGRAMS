@@ -16,23 +16,19 @@
 #   js-canvas at oracles/vm/goldens.txt's frames, keys and clicks);
 # - verdict: `accepted`; `accepted:load-only`, a program that prints
 #   nothing, its expected file `[exit 0]` alone (a page's module or a
-#   library, whose run only defines what it declares); or
-#   `refused:<step>`, the middle's step that refuses it
-#   (Middle.Refusal.step_word). The compare refuses an expected file that is
-#   `[exit 0]` alone unless the program is load-only, and a load-only
-#   program's that is anything else;
+#   library, whose run only defines what it declares). The compare refuses
+#   an expected file that is `[exit 0]` alone unless the program is
+#   load-only, and a load-only program's that is anything else. A refused
+#   program is held by its middle oracle, its `.proved`;
 # - expected: kava's own frozen output (node is in no gate, Steve 12-21):
 #   for a console program, what the VM prints, then `[exit <code>]`, the
 #   program's .wasm-run when it has one; for a canvas one, its js-canvas log, in oracles/vm
 #   for a `.kava` source (the Roc's js-canvas golden), and for a `.program`
 #   `<expected>/<path>.program.log`, named as the source is;
-#   for a refused one, its refusal line, the middle oracles' own;
 # - arguments: a JSON array of the strings the program finds from
-#   `process.argv[2]` on, for a program that reads them: the VM has no
-#   process arguments, so the compare puts
-#   the array in place of `process.argv` in the VM's text
-#   (compare_programs.ml's `with_arguments`). Each is smaller than its
-#   race's size, so the whole compare stays fast.
+#   `process.argv[2]` on, for a program that reads them, given to the VM as
+#   its arguments. Each is smaller than its race's size, so the whole
+#   compare stays fast.
 
 # The benchmark races' contestants and the squares compositions.
 benchmark_kava_programs/city.kava fast console accepted oracles/wasm/programs/benchmark_kava_programs/city.kava.wasm-run ["2", "10"]
@@ -59,9 +55,7 @@ test_programs/canvas/queens/page.program fast console accepted oracles/programs-
 test_programs/kava/lib/scene.kava fast console accepted:load-only oracles/programs-extra/expected/kava/lib/scene.kava.out
 
 # The playground's programs.
-test_programs/playground_kava_programs/all_features_city_day.kava fast console refused:typing oracles/middle/programs/playground_kava_programs/all_features_city_day.kava.strip.refusal
 test_programs/playground_kava_programs/arrow_keys_coin_game.kava fast canvas accepted oracles/vm/programs/playground_kava_programs/arrow_keys_coin_game.kava.log
-test_programs/playground_kava_programs/bank_morning_with_classes.kava fast console refused:defaults oracles/middle/programs/playground_kava_programs/bank_morning_with_classes.kava.strip.refusal
 test_programs/playground_kava_programs/bouncing_ball.kava fast canvas accepted oracles/vm/programs/playground_kava_programs/bouncing_ball.kava.log
 test_programs/playground_kava_programs/click_to_place_dots.kava fast canvas accepted oracles/vm/programs/playground_kava_programs/click_to_place_dots.kava.log
 test_programs/playground_kava_programs/closures.kava fast console accepted oracles/programs-extra/expected/playground_kava_programs/closures.kava.out

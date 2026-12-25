@@ -2,7 +2,7 @@
 
 This is the reference for Kava as a language. Its main readers are agents porting code into it, so it says what a program may write, what the compiler proves, and what each refusal asks for. It describes Kava as kava-compiler implements it, or as decided. How the compiler is built is in [ARCHITECTURE.md](ARCHITECTURE.md), and [oracles/README.md](../oracles/README.md) for the oracles.
 
-Where a rule names a test, the test is one of the middle oracles' programs. `refused/x.kava` means the program `kava/tests/refused/x.kava` under `test_programs/`, its exact refusal held as its `.strip.refusal` under `oracles/middle/programs/` (a Held rule's, as its line of `oracles/middle/held_refusals.txt`). Every other program path (`kava/tests/...`, `kava/lib/...`, `canvas/...`, `wasm/tests/...`) is under `test_programs/`, its outputs under `oracles/middle/programs/`. A path under `test/` is one of kava-compiler's own OCaml tests.
+Where a rule names a test, the test is one of the middle oracles' programs. `refused/x.kava` means the program `kava/tests/refused/x.kava` under `test_programs/`, its exact refusal held by its `.proved` under `oracles/middle/programs/` (a Held rule's, as its line of `oracles/middle/held_refusals.txt`). Every other program path (`kava/tests/...`, `kava/lib/...`, `canvas/...`, `wasm/tests/...`) is under `test_programs/`, its outputs under `oracles/middle/programs/`. A path under `test/` is one of kava-compiler's own OCaml tests.
 
 ## How to read this document
 
@@ -321,7 +321,7 @@ A closure that takes an owned value owns it and may run again, so it can't hand 
 
 ### 2.11 Cost claims
 
-A function may claim a cost class after its parameters (and its result type). **[Status: Built]** The claim's spelling is the reader's, and what a claim may measure is the claims rule's: the refusals below at a claim itself. **[Status: Held]** Everything a claim is judged against, the static cost check, isn't written; its refusals are held by each program's `.strip.refusal`.
+A function may claim a cost class after its parameters (and its result type). **[Status: Built]** The claim's spelling is the reader's, and what a claim may measure is the claims rule's: the refusals below at a claim itself. **[Status: Held]** Everything a claim is judged against, the static cost check, isn't written; its refusals are held in `oracles/middle/held_refusals.txt`.
 
 | Claim | Meaning |
 |---|---|

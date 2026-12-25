@@ -117,7 +117,7 @@ function program(form, k)
 end
 
 function main()
-  must(run({dune_exe(), "build", "--root", ".", "./commands/kava_strip.exe", "./" .. checks_dir() .. "/compare_wasm_programs.exe"}, {timeout_ms = 600000, tail = 30}))
+  must(run({dune_exe(), "build", "--root", ".", "./commands/kava_to_wasm.exe", "./" .. checks_dir() .. "/compare_wasm_programs.exe"}, {timeout_ms = 600000, tail = 30}))
   local corpus = scratch_wasm_corpus("walk-owner-class")
   local root = corpus.root
   local pins = corpus.pins
@@ -131,16 +131,16 @@ function main()
       local name = "walk-class-" .. form[1] .. "-" .. WRITES[k] .. ".kava"
       local text = program(form, k)
       create(pins .. "/" .. name, text)
-      local strip = run({dune_exe(), "exec", "--root", ".", "--no-build", "commands/kava_strip.exe", "--", real(pins .. "/" .. name)}, {timeout_ms = 60000, whole = 1000000})
-      local is_refused = strip.code == 1 and starts_with(strip.out, "refused: ")
+      local judged = run({dune_exe(), "exec", "--root", ".", "--no-build", "commands/kava_to_wasm.exe", "--", real(pins .. "/" .. name), "/dev/null"}, {timeout_ms = 60000, whole = 1000000})
+      local is_refused = judged.code == 1 and starts_with(judged.out, "refused: ")
       if is_refused ~= (holds(UNFOLLOWED, form[1]) or holds(FROZEN_WRITES, WRITES[k])) then
         push(broken, form[1] .. " " .. WRITES[k] .. (is_refused and ": refused, the rule accepts it" or ": accepted, the rule refuses it"))
       end
       if is_refused then
         refused = refused + 1
-        print("refused " .. form[1] .. " " .. WRITES[k] .. ": " .. trim(sub(strip.out, 10, 150)))
+        print("refused " .. form[1] .. " " .. WRITES[k] .. ": " .. trim(sub(judged.out, 10, 150)))
       else
-        must(strip)
+        must(judged)
         push(accepted, name)
       end
     end

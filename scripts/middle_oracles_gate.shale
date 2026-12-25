@@ -11,8 +11,8 @@
 -- see. Each check that fails stops the run; it prints one
 -- `ok   3 middle ...` line a check:
 --
--- - refusals: each kava/tests/refused program is refused in every mode (its
---   `.strip.refusal` is the frozen refusal), or held in HELD_REFUSALS while
+-- - refusals: each kava/tests/refused program is refused (its `.proved`
+--   holds the refusal), or held in HELD_REFUSALS while
 --   the port reads past its rule; a held program kava refuses itself fails;
 -- - outputs: every program has exactly one strip output, one `.found`, one `.reader` and one `.proved`, and every output
 --   its program; each is read by its format's reader
@@ -59,6 +59,14 @@ const EXTRAS = oracles_found_extra()
 const EXTRAS_COPIED = "found-extra"
 const NEAR_MISS = "-near-miss"
 
+-- A program's refusal as its `.proved` holds it, `kava: <why> (line <n>,
+-- column <n>)`, or nil when the program reads.
+function proved_refusal(stem)
+  local f = split(get(lines(read(stem .. ".proved")), 2, ""), "\t")
+  if f[1] ~= "refused" or #f ~= 5 then return nil end
+  return "kava: " .. f[5] .. " (line " .. f[3] .. ", column " .. f[4] .. ")"
+end
+
 function check_refusals()
   local programs = program_stems(PROGRAMS .. "/" .. REFUSED)
   if #programs == 0 then fail(WHO .. ": 3 middle refusals: " .. PROGRAMS .. "/" .. REFUSED .. " holds no program") end
@@ -70,26 +78,26 @@ function check_refusals()
   end
   local wrong = {}
   for key in keys(held) do
-    if not exists(PROGRAMS .. "/" .. key .. ".proved") then push(wrong, HELD_REFUSALS .. ": " .. key .. " is no program of the middle's") end
-    for mode in MODES do
-      local made = PROGRAMS .. "/" .. key .. "." .. mode .. ".refusal"
-      if exists(made) then
-        local same = trim(read(made)) == held[key] and "the held text" or ("`" .. trim(read(made)) .. "`, not the held `" .. held[key] .. "`")
-        push(wrong, HELD_REFUSALS .. ": kava " .. mode .. " now refuses " .. key .. " itself, with " .. same .. ": drop its line")
+    local stem = PROGRAMS .. "/" .. key
+    if not exists(stem .. ".proved") then
+      push(wrong, HELD_REFUSALS .. ": " .. key .. " is no program of the middle's")
+    else
+      local refusal = proved_refusal(stem)
+      if refusal ~= nil then
+        local same = refusal == held[key] and "the held text" or ("`" .. refusal .. "`, not the held `" .. held[key] .. "`")
+        push(wrong, HELD_REFUSALS .. ": kava now refuses " .. key .. " itself, with " .. same .. ": drop its line")
       end
     end
   end
   for p in programs do
     local key = sub(p, #PROGRAMS + 2)
-    for mode in MODES do
-      if not exists(p .. "." .. mode .. ".refusal") and not has_key(held, key) then push(wrong, p .. ": kava " .. mode .. " accepted it (no ." .. mode .. ".refusal, and no line in " .. HELD_REFUSALS .. ")") end
-    end
+    if proved_refusal(p) == nil and not has_key(held, key) then push(wrong, p .. ": kava accepted it (its .proved reads, and no line in " .. HELD_REFUSALS .. ")") end
   end
   if #wrong > 0 then
     for w in take(wrong, 10) do print(w) end
     fail(WHO .. ": 3 middle refusals: " .. #wrong .. " refused programs or held refusals are wrong")
   end
-  print("ok   3 middle refusals: " .. #programs .. " programs of " .. REFUSED .. ", each refused by kava " .. join(MODES, " and ") .. " or held in " .. HELD_REFUSALS .. " (" .. #keys(held) .. ")")
+  print("ok   3 middle refusals: " .. #programs .. " programs of " .. REFUSED .. ", each refused by kava (its .proved) or held in " .. HELD_REFUSALS .. " (" .. #keys(held) .. ")")
   return nil
 end
 

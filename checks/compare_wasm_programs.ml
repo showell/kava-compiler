@@ -236,7 +236,7 @@ let () =
             match Wasm_lowering.Program_module.compiled ~file:(Filename.basename source) ~exports:[] ~keep:[] ~free_body:Listing text with
             | exception (Failure why | Invalid_argument why) -> incr kava_bugs; "crashed: " ^ why
             | Compiled _ -> "compiled"
-            | Kava_refused _ -> "refused by kava (its .strip.refusal)"
+            | Kava_refused _ -> "refused by kava (its .proved)"
             | Lowering_refused r ->
                 let place = match r.position with Some p -> Printf.sprintf " (line %d, column %d)" p.line p.column | None -> "" in
                 (match r.kind with Lowering_gap -> "not compiled yet: " | Page_contract -> "breaks the page contract: ") ^ r.what ^ place

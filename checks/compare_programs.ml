@@ -16,7 +16,6 @@ type listed = {
   source : string;
   tier : string;
   kind : [ `Console | `Canvas ];
-  refused_at : string option;
   is_load_only : bool;
   expected : string;
   arguments : string option;
@@ -42,13 +41,9 @@ let listed_programs text =
       if tier <> "fast" && tier <> "slow" then failwith ("PROGRAMS: no tier `" ^ tier ^ "`: " ^ line);
       let kind = match kind with "console" -> `Console | "canvas" -> `Canvas | other -> failwith ("PROGRAMS: no kind `" ^ other ^ "`: " ^ line) in
       let is_load_only : bool = verdict = "accepted:load-only" in
-      let refused_at =
-        if verdict = "accepted" || is_load_only then None
-        else if String.starts_with ~prefix:"refused:" verdict then Some (String.sub verdict 8 (String.length verdict - 8))
-        else failwith ("PROGRAMS: no verdict `" ^ verdict ^ "`: " ^ line)
-      in
+      if verdict <> "accepted" && not is_load_only then failwith ("PROGRAMS: no verdict `" ^ verdict ^ "`: " ^ line);
       let arguments = if rest = "" then None else Some rest in
-      { source; tier; kind; refused_at; is_load_only; expected; arguments }
+      { source; tier; kind; is_load_only; expected; arguments }
     | _ -> failwith ("PROGRAMS: `" ^ line ^ "` is not `<source> <tier> <kind> <verdict> <expected> [<arguments>]`")
   in
   String.split_on_char '\n' text
@@ -107,16 +102,9 @@ let outcome ~inputs ~goldens ~out_folder ~index (p : listed) =
   let started = Sys.time () in
   let read_program = Middle.Kava_program.typed ~file:name text in
   middle_ms := int_of_float ((Sys.time () -. started) *. 1000.);
-  match (read_program, p.refused_at) with
-  | Error (r : Middle.Refusal.t), Some step ->
-    let line = Printf.sprintf "kava: %s (line %d, column %d)\n" r.why r.position.line r.position.column in
-    let said = Middle.Refusal.step_word r.rule in
-    if said <> step then Printf.sprintf "fail refused at %s, not %s: %s" said step (one_line r.why)
-    else if line <> read p.expected then "fail " ^ difference ~what:"refusal" (read p.expected) line
-    else "refused " ^ step
-  | Error r, None -> Printf.sprintf "fail refused at %s: %s" (Middle.Refusal.step_word r.rule) (one_line r.why)
-  | Ok _, Some step -> "fail accepted, where it is refused at " ^ step
-  | Ok typed, None ->
+  match read_program with
+  | Error (r : Middle.Refusal.t) -> Printf.sprintf "fail refused at %s: %s" (Middle.Refusal.step_word r.rule) (one_line r.why)
+  | Ok typed ->
     let vm_text = Middle.Ownership.vm_text typed.ruled.owned.reader in
     let given = match p.arguments with None -> [] | Some json -> Program_arguments.texts_of_json json in
     if p.kind = `Canvas && given <> [] then failwith "a canvas program takes no arguments";
@@ -163,8 +151,7 @@ let () =
         let started = Sys.time () in
         let said = try outcome ~inputs ~goldens ~out_folder ~index p with e -> "fail raised " ^ one_line (Printexc.to_string e) in
         let kind = match p.kind with `Console -> "console" | `Canvas -> "canvas" in
-        let verdict = match p.refused_at with None -> "accepted" | Some step -> "refused:" ^ step in
-        Printf.printf "program\t%s\t%s\t%s\t%s\t%d\t%d\n%!" p.source kind verdict said (int_of_float ((Sys.time () -. started) *. 1000.)) !middle_ms)
+        Printf.printf "program\t%s\t%s\t%s\t%d\t%d\n%!" p.source kind said (int_of_float ((Sys.time () -. started) *. 1000.)) !middle_ms)
       listed
   | _ ->
     prerr_endline "usage: compare_programs.exe <PROGRAMS> <fast|slow> <composition inputs> <goldens.txt> <out folder>";

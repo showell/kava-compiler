@@ -5,13 +5,13 @@
 --
 -- compare_tier(who, tier, head) builds checks/compare_programs.exe and runs
 -- it on oracles/programs-extra/PROGRAMS' programs of [tier] (its header
--- says the fields): each program through the middle, accepted or refused
--- exactly as listed, and an accepted one on the VM, its output
+-- says the fields): each program through the middle, which accepts it,
+-- and then on the VM, its output
 -- held to the expected file, kava's own frozen output (node is in no gate,
 -- Steve 12-21).
 --
 -- It prints one line,
---   <head>: N of M match (A console, B canvas); R refused as expected (by step); F fail
+--   <head>: N of M match (A console, B canvas); F fail
 -- then each failing program and why, then the times: each program's in
 -- the check (the middle and the VM, CPU), when [each_time], else the
 -- slowest. It fails nothing itself; it stops only when the check can't
@@ -28,12 +28,8 @@ function compare_tier(who, tier, head, each_time)
     fail(who .. ": " .. checks_dir() .. "/compare_programs.exe stopped (above)")
   end
   -- The outcomes, counted.
-  local accepted = 0
   local console = 0
   local canvas = 0
-  local refused = 0
-  local by_step = {}
-  local steps = {}
   local fails = {}
   local times = {}
   local programs = 0
@@ -44,32 +40,19 @@ function compare_tier(who, tier, head, each_time)
       programs = programs + 1
       local source = f[2]
       local kind = f[3]
-      local said = f[5]
-      local ms = parse_int(f[6])
+      local said = f[4]
+      local ms = parse_int(f[5])
       if ms > slowest.ms then slowest = {source = source, ms = ms} end
-      push(times, "--   " .. source .. ": the check " .. ms .. " ms (the middle " .. f[7] .. " ms)")
-      if f[4] == "accepted" then accepted = accepted + 1 end
+      push(times, "--   " .. source .. ": the check " .. ms .. " ms (the middle " .. f[6] .. " ms)")
       if said == "match" then
         if kind == "canvas" then canvas = canvas + 1 else console = console + 1 end
-      elseif starts_with(said, "refused ") then
-        local step = sub(said, 9)
-        refused = refused + 1
-        if not has_key(by_step, step) then
-          by_step[step] = 0
-          push(steps, step)
-        end
-        by_step[step] = by_step[step] + 1
       else
         push(fails, source .. ": " .. sub(said, 6))
       end
     end
   end
   if programs == 0 then fail(who .. ": the check compared no program of the " .. tier .. " tier") end
-  local causes = {}
-  for s in steps do push(causes, by_step[s] .. " " .. s) end
-  local refusals = refused .. " refused as expected"
-  if refused > 0 then refusals = refusals .. " (" .. join(causes, ", ") .. ")" end
-  print(head .. ": " .. (console + canvas) .. " of " .. accepted .. " match (" .. console .. " console, " .. canvas .. " canvas); " .. refusals .. "; " .. #fails .. " fail")
+  print(head .. ": " .. (console + canvas) .. " of " .. programs .. " match (" .. console .. " console, " .. canvas .. " canvas); " .. #fails .. " fail")
   for f in fails do print("  fail " .. f) end
   if each_time then
     for t in times do print(t) end

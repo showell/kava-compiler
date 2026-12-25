@@ -145,7 +145,7 @@ function program(kind)
 end
 
 function main()
-  must(run({dune_exe(), "build", "--root", ".", "./commands/kava_strip.exe", "./" .. checks_dir() .. "/compare_wasm_programs.exe"}, {timeout_ms = 600000, tail = 30}))
+  must(run({dune_exe(), "build", "--root", ".", "./" .. checks_dir() .. "/compare_wasm_programs.exe"}, {timeout_ms = 600000, tail = 30}))
   local corpus = scratch_wasm_corpus("string-drop-class")
   local root = corpus.root
   local pins = corpus.pins
