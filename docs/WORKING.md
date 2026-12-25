@@ -73,6 +73,16 @@ fast by construction. Fast in all senses--we want ocaml itself to compile
 quickly, ocaml to compile kava quickly, and the kava targets to run fast.
 Correctness is table stakes too."
 
+**A principle decision gets its inventory the same day** (Steve agreed
+12-22). A decision applied only to the code in front of us leaves its
+opposite alive everywhere else: "kava is its own language" (12-21) became
+renames while LANGUAGE.md still called kava a JavaScript subset. So when
+Steve decides a principle, a short note the same day lists every place its
+opposite lives (code, docs, gates, tests), found by search, each with a
+proposed fate, and proposes a grep gate wherever one can hold the
+principle. Nothing moves before his ack; then each fate becomes a queue
+item.
+
 **Rows, not columns** (12-19). The compiler is a grid: each row is a layer
 (parsing, the middle, the band), each column a family of the language
 (scalars, strings, records). Growing one feature down every layer at a time
