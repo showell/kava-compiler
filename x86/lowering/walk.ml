@@ -158,17 +158,6 @@ let rec item_layout (item : Classes.t) : (Ir.item_layout * Ir.register_class) op
   | Array inner -> Option.map (fun _ -> (Ir.Word, Ir.Reference_class)) (item_layout inner)
   | Integer I32 | Record _ | Map _ | Set _ -> None
 
-let lays_out (shape : Kava_types.shape) : bool = match Classes.of_shape shape with Some c -> item_layout c <> None | None -> false
-
-let class_of_kind (k : Value_kind.t option) : Ir.register_class option =
-  match k with
-  | Some Value_kind.Integer -> Some Integer_class
-  | Some Value_kind.Boolean -> Some Boolean_class
-  | Some Value_kind.Text -> Some Reference_class
-  | Some Value_kind.Number -> Some Double_class
-  | Some (Value_kind.Array item) when lays_out item -> Some Reference_class
-  | _ -> None
-
 let class_of_class (c : Classes.t) : Ir.register_class option =
   match c with
   | Integer _ -> Some Integer_class
