@@ -83,6 +83,18 @@ proposed fate, and proposes a grep gate wherever one can hold the
 principle. Nothing moves before his ack; then each fate becomes a queue
 item.
 
+**The code's shape is not intent** (Steve 12-22: "The remedy here is to
+ask questions and be skeptical of the code."). A session starts from the
+code as it is, and a structure inherited from the Roc port reads as a
+decision when it may be an accident. Before building on a structure, ask
+whether we would write it today. Two moments get a note before any code:
+
+- **A change to a type's shape:** the type now, the type proposed, and the
+  illegal states each allows (Steve agreed 12-22). Shapes are where copies
+  start.
+- **A new tool or check:** the moment an agent needs it, and what answers
+  that moment today.
+
 **Rows, not columns** (12-19). The compiler is a grid: each row is a layer
 (parsing, the middle, the band), each column a family of the language
 (scalars, strings, records). Growing one feature down every layer at a time
@@ -126,21 +138,25 @@ Gates and commits stay with the session. Each brief fills these slots:
    - Is there a simpler shape that meets the same obligation? A type in
      place of a list a caller must remember; a match with no fallback arm in
      place of an "anything else" case.
-2. **The fact behind it:** the queue item and the fact that drove the
+2. **The premise** (Steve agreed 12-22): for each module the diff
+   touches, would we write it today, and does it contradict
+   ARCHITECTURE.md or LANGUAGE.md? A module that fails is a finding even
+   when the diff is clean.
+3. **The fact behind it:** the queue item and the fact that drove the
    change (a bug, a measured cost, a stated rule). A part of the diff with
    no fact behind it is a finding.
-3. **Read first:** the commit (`git show <hash>`), then the files and
+4. **Read first:** the commit (`git show <hash>`), then the files and
    functions to open, in order, and the scripts to reuse.
-4. **What should hold:** the invariants the change claims, each with where
+5. **What should hold:** the invariants the change claims, each with where
    it is enforced (a type, a gate, an oracle) or "taste".
-5. **Known unknowns:** written before the code, revised after it with the
+6. **Known unknowns:** written before the code, revised after it with the
    surprises.
-6. **Repeated mistakes to look for:** a comment or doc restating code; a
+7. **Repeated mistakes to look for:** a comment or doc restating code; a
    stale comment left by a codemod; a rename or delete by substring; a
    change made for symmetry; a special case beside a list instead of in it;
    docs describing mechanism (LANGUAGE.md holds rules, never mechanism).
-7. **Out of scope:** what not to report, and why.
-8. **How to report:** most severe first, each finding as the paragraph
+8. **Out of scope:** what not to report, and why.
+9. **How to report:** most severe first, each finding as the paragraph
    above says.
 
 ## Day to day
