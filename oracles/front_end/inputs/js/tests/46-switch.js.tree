@@ -48,7 +48,6 @@ a	29	1	other
 n	6	scoping	Unscoped
 a	6	capture	CapturesNothing
 a	3	capture	CapturesNothing
-a	3	form	Ordinary
 a	3	at	3	1
 a	2	2	Local	0	0
 n	1	statements	Expression
@@ -221,7 +220,6 @@ n	115	1	Text
 a	116	1	,
 a	112	3	33	19
 a	54	capture	CapturesNothing
-a	54	form	Ordinary
 a	54	at	18	1
 a	53	2	Local	0	1
 n	1	statements	Expression
@@ -323,7 +321,6 @@ a	162	1	v
 a	162	2	Local	0	0
 a	162	3	40	10
 a	153	capture	CapturesNothing
-a	153	form	Ordinary
 a	153	at	38	1
 a	152	2	Local	0	3
 n	1	statements	Switch
@@ -611,7 +608,6 @@ n	271	statements	Return
 n	297	1	Text
 a	298	1	neither
 a	271	capture	CapturesNothing
-a	271	form	Ordinary
 a	271	at	68	1
 a	270	2	Local	0	4
 n	1	statements	Expression

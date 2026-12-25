@@ -23,7 +23,6 @@ a	10	1	4014000000000000
 a	10	2	Integer
 a	6	3	4	19
 a	3	capture	CapturesNothing
-a	3	form	Ordinary
 a	3	at	3	1
 a	2	2	Local	0	0
 n	1	statements	Expression

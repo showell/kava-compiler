@@ -64,7 +64,6 @@ a	33	1	XS
 a	33	2	Local	3	0
 a	33	3	5	15
 a	30	capture	CapturesNothing
-a	30	form	Ordinary
 a	30	at	5	9
 a	27	4	5	5
 n	25	statements	Break
@@ -89,7 +88,6 @@ a	41	1	4022000000000000
 a	41	2	Integer
 a	37	4	8	3
 a	9	capture	Captures
-a	9	form	Ordinary
 a	9	at	2	1
 a	8	2	Local	0	1
 n	1	statements	Expression

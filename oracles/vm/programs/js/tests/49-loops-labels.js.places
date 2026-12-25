@@ -1,10 +1,10 @@
-code 0: form Ordinary
+code 0
 declaration 2 82:7
 declaration 5 84:16
 1  Unary 82:16
 4  IterStart 84:16
 12  Binary 85:16
-code 1 (main): form Ordinary
+code 1 (main)
 declaration 0 2:5
 declaration 1 8:5
 declaration 2 13:5

@@ -1,4 +1,4 @@
-code 0: form Ordinary
+code 0
 declaration 1 2:9
 declaration 2 3:12
 declaration 3 4:11
@@ -19,7 +19,7 @@ declaration 4 5:9
 44  Binary 10:9
 46  SetIndex 10:5
 48  UpdateLocal 3:33
-code 1 (main): form Ordinary
+code 1 (main)
 declaration 1 14:7
 0  MakeClosure 1:1
 12  MakeArray 14:14

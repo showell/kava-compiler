@@ -1,4 +1,4 @@
-code 0: form Ordinary
+code 0
 0  LoadBoxed 19:14
 2  Binary 19:20
 4  Binary 19:25
@@ -6,11 +6,11 @@ code 0: form Ordinary
 7  StoreBoxed 19:5
 9  LoadBoxed 20:12
 11  Binary 20:18
-code 1: form Ordinary
+code 1
 declaration 1 15:7
 0  LoadBoxed 15:15
 2  MakeClosure 17:10
-code 2: form Ordinary
+code 2
 declaration 0 32:12
 declaration 4 34:18
 declaration 7 36:20
@@ -24,14 +24,14 @@ declaration 7 36:20
 26  Binary 36:54
 28  Binary 36:76
 29  StoreBoxed 36:38
-code 3: form Ordinary
+code 3
 0  LoadBoxed 39:18
-code 4: form Ordinary
+code 4
 declaration 1 28:7
 0  LoadBoxed 28:13
 3  MakeClosure 32:5
 5  MakeClosure 39:12
-code 5: form Ordinary
+code 5
 declaration 1 71:7
 declaration 4 72:14
 3  IterStart 72:14
@@ -40,24 +40,24 @@ declaration 4 72:14
 15  CallMethod 72:61
 17  Binary 72:65
 18  Binary 72:40
-code 6: form Ordinary
-code 7: form Ordinary
+code 6
+code 7
 declaration 1 115:7
 12  AppendLocal 118:7
 15  AppendLocal 120:7
-code 8: form Ordinary
+code 8
 declaration 1 164:9
 0  LoadBoxed 164:18
 1  MethodLookup 164:30
 3  CallMethod 164:30
 8  GetProperty 166:16
-code 9: form Ordinary
+code 9
 2  Binary 171:11
 6  Binary 171:22
 11  TemplatePart 171:61
 12  Construct 171:35
 13  Throw 171:29
-code 10: form Ordinary
+code 10
 1  GetProperty 205:8
 3  GetProperty 205:23
 4  Binary 205:18
@@ -74,7 +74,7 @@ code 10: form Ordinary
 30  GetProperty 207:11
 32  GetProperty 207:18
 33  Binary 207:15
-code 11: form Ordinary
+code 11
 declaration 2 213:9
 declaration 3 214:9
 declaration 4 215:9
@@ -118,7 +118,7 @@ declaration 7 218:7
 87  MethodLookup 230:54
 89  CallMethod 230:54
 90  AppendSpread 230:40
-code 12: form Ordinary
+code 12
 declaration 6 259:15
 declaration 7 259:21
 0  LoadBoxed 258:7
@@ -145,7 +145,7 @@ declaration 7 259:21
 47  CallMethod 261:16
 48  MethodLookup 261:27
 54  CallMethod 261:27
-code 13: form Ordinary
+code 13
 declaration 1 274:9
 declaration 2 275:9
 declaration 3 276:9
@@ -193,44 +193,44 @@ declaration 16 286:13
 105  CallMethod 288:21
 108  MethodLookup 289:21
 111  CallMethod 289:21
-code 14: form Ordinary
+code 14
 1  MethodLookup 81:106
 2  CallMethod 81:106
-code 15: form Ordinary
+code 15
 declaration 0 155:43
 declaration 1 155:46
 2  DestructureItems 155:41
 12  TemplatePart 155:54
 14  TemplatePart 155:59
-code 16: form Ordinary
+code 16
 1  GetProperty 161:49
 3  MakeArray 161:47
-code 17: form Ordinary
+code 17
 1  LoadBoxed 236:46
 3  GetIndex 236:54
 4  Binary 236:42
-code 18: form Ordinary
+code 18
 1  GetProperty 239:58
 2  LoadBoxed 239:72
 3  Binary 239:68
-code 19: form Ordinary
+code 19
 0  LoadBoxed 239:37
 1  MethodLookup 239:49
 2  MakeClosure 239:50
 3  CallMethod 239:49
 5  GetProperty 239:74
-code 20: form Ordinary
+code 20
 2  TemplatePart 246:27
 4  TemplatePart 246:32
-code 21: form Ordinary
+code 21
 2  Binary 334:47
-code 22: form Ordinary
+code 22
 declaration 0 343:35
 2  CheckDestructurable 343:32
 5  GetProperty 343:32
 7  LoadBoxed 343:47
 9  GetIndex 343:54
-code 23: form Ordinary
+code 23
 declaration 0 370:35
 declaration 1 370:38
 declaration 2 370:43
@@ -240,31 +240,31 @@ declaration 3 370:46
 22  Binary 370:55
 26  Binary 370:65
 29  Unary 370:71
-code 24: form Ordinary
+code 24
 1  GetProperty 372:67
 3  GetProperty 372:81
 4  Binary 372:75
-code 25: form Ordinary
+code 25
 declaration 0 375:51
 declaration 1 375:54
 2  DestructureItems 375:49
 12  TemplatePart 375:62
 14  TemplatePart 375:67
-code 26: form Ordinary
+code 26
 2  GetProperty 381:54
 4  Binary 381:61
 5  Binary 381:50
 6  LoadBoxed 381:69
 7  Binary 381:66
-code 27: form Ordinary
+code 27
 0  LoadBoxed 381:23
 1  MethodLookup 381:39
 2  MakeClosure 381:40
 3  CallMethod 381:39
 4  GetProperty 381:74
-code 28: form Ordinary
+code 28
 2  Call 383:46
-code 29: form Ordinary
+code 29
 0  UpdateBoxed 389:3
 2  LoadBoxed 390:3
 3  MethodLookup 390:15
@@ -284,7 +284,7 @@ code 29: form Ordinary
 22  Binary 392:12
 25  LoadBoxed 392:34
 26  Call 392:33
-code 30: form Ordinary
+code 30
 declaration 0 396:9
 1  LoadBoxed 396:20
 3  LoadBoxed 396:39
@@ -301,7 +301,7 @@ declaration 0 396:9
 23  GetProperty 397:63
 24  TemplatePart 397:55
 25  Call 397:13
-code 31 (main): form Ordinary
+code 31 (main)
 declaration 0 8:7
 declaration 3 43:7
 declaration 4 44:7

@@ -119,7 +119,6 @@ a	45	1	count
 a	45	2	Local	0	3
 a	45	3	13	10
 a	3	capture	CapturesNothing
-a	3	form	Ordinary
 a	3	at	8	1
 a	2	2	Local	0	0
 n	1	statements	FunctionDeclaration
@@ -241,7 +240,6 @@ a	90	1	left
 a	90	2	Local	0	2
 a	90	3	20	10
 a	47	capture	CapturesNothing
-a	47	form	Ordinary
 a	47	at	15	1
 a	46	2	Local	0	1
 n	1	statements	FunctionDeclaration
@@ -334,7 +332,6 @@ a	125	1	n
 a	125	2	Local	0	1
 a	125	3	25	10
 a	92	capture	CapturesNothing
-a	92	form	Ordinary
 a	92	at	22	1
 a	91	2	Local	0	2
 n	1	statements	FunctionDeclaration
@@ -363,7 +360,6 @@ a	134	1	3ff0000000000000
 a	134	2	Integer
 a	130	4	28	16
 a	127	capture	CapturesNothing
-a	127	form	Ordinary
 a	127	at	27	1
 a	126	2	Local	0	3
 n	1	statements	FunctionDeclaration
@@ -600,7 +596,6 @@ a	223	2	Local	0	3
 a	223	3	39	40
 a	215	4	39	38
 a	136	capture	CapturesNothing
-a	136	form	Ordinary
 a	136	at	30	1
 a	135	2	Local	0	4
 n	1	statements	Declare
@@ -933,7 +928,6 @@ a	356	1	count
 a	356	2	Local	0	4
 a	356	3	53	10
 a	317	capture	CapturesNothing
-a	317	form	Ordinary
 a	317	at	48	1
 a	316	2	Local	0	6
 n	1	statements	FunctionDeclaration
@@ -1045,7 +1039,6 @@ a	397	1	count
 a	397	2	Local	0	3
 a	397	3	60	10
 a	358	capture	CapturesNothing
-a	358	form	Ordinary
 a	358	at	55	1
 a	357	2	Local	0	7
 n	1	statements	Declare

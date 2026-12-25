@@ -31,7 +31,6 @@ a	10	2	age
 a	10	3	7	19
 a	7	4	7	16
 a	4	capture	CapturesNothing
-a	4	form	Ordinary
 a	4	at	6	1
 a	3	2	Local	0	0
 n	1	statements	FunctionDeclaration
@@ -105,7 +104,6 @@ a	36	3	12	16
 a	35	2	name
 a	35	3	12	19
 a	13	capture	CapturesNothing
-a	13	form	Ordinary
 a	13	at	10	1
 a	12	2	Local	0	1
 n	1	statements	Declare

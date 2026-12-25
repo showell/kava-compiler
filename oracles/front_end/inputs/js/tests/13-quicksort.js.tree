@@ -109,7 +109,6 @@ a	46	2	Local	1	1
 a	46	3	5	39
 a	44	4	5	37
 a	41	capture	CapturesNothing
-a	41	form	Ordinary
 a	41	at	5	28
 a	36	3	5	27
 a	32	at	5	9
@@ -150,7 +149,6 @@ a	62	2	Local	1	1
 a	62	3	6	40
 a	60	4	6	37
 a	57	capture	CapturesNothing
-a	57	form	Ordinary
 a	57	at	6	28
 a	52	3	6	27
 a	48	at	6	9
@@ -192,7 +190,6 @@ a	78	3	7	52
 a	75	3	7	51
 a	64	3	7	32
 a	3	capture	Captures
-a	3	form	Ordinary
 a	3	at	1	1
 a	2	2	Local	0	0
 n	1	statements	Declare
@@ -248,7 +245,6 @@ a	99	1	seed
 a	99	2	Local	1	1
 a	99	3	12	10
 a	86	capture	CapturesNothing
-a	86	form	Ordinary
 a	86	at	10	1
 a	85	2	Local	0	2
 n	1	statements	Declare

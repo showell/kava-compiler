@@ -1,19 +1,19 @@
-code 0: form Ordinary
+code 0
 0  LoadBoxed 3:10
 2  Call 3:15
-code 1: form Ordinary
+code 1
 2  Binary 6:12
-code 2: form Ordinary
+code 2
 2  Binary 9:12
 6  LoadBoxed 9:27
 9  Binary 9:35
 10  Call 9:32
-code 3: form Ordinary
+code 3
 2  Binary 12:12
 6  LoadBoxed 12:28
 9  Binary 12:37
 10  Call 12:34
-code 4 (main): form Ordinary
+code 4 (main)
 0  MakeClosure 2:1
 2  MakeClosure 5:1
 4  MakeClosure 8:1

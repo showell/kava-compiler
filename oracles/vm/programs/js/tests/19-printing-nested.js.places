@@ -1,4 +1,4 @@
-code 0 (main): form Ordinary
+code 0 (main)
 declaration 0 5:7
 1  MethodLookup 1:12
 11  CallMethod 1:12

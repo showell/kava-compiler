@@ -11,7 +11,6 @@ n	5	1	Number
 a	6	1	0000000000000000
 a	6	2	Integer
 a	3	capture	CapturesNothing
-a	3	form	Ordinary
 a	3	at	1	1
 a	2	2	Local	0	0
 n	1	statements	Declare

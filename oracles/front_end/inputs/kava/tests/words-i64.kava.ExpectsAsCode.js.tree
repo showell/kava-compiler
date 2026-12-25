@@ -94,7 +94,6 @@ a	37	1	items
 a	37	2	Local	0	1
 a	37	3	11	10
 a	3	capture	CapturesNothing
-a	3	form	Ordinary
 a	3	at	8	1
 a	2	2	Local	0	0
 n	1	statements	FunctionDeclaration
@@ -208,7 +207,6 @@ a	78	1	sum
 a	78	2	Local	0	1
 a	78	3	17	10
 a	39	capture	CapturesNothing
-a	39	form	Ordinary
 a	39	at	13	1
 a	38	2	Local	0	1
 n	1	statements	FunctionDeclaration
@@ -693,7 +691,6 @@ a	250	1	g
 a	199	capture	CapturesNothing
 a	193	order	TestFirst
 a	80	capture	CapturesNothing
-a	80	form	Ordinary
 a	80	at	19	1
 a	79	2	Local	0	2
 n	1	statements	Expression

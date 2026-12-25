@@ -1,5 +1,5 @@
-code 0: form Ordinary
-code 1: form Ordinary
+code 0
+code 1
 declaration 1 7:9
 0  MakeArray 7:15
 4  Binary 8:12
@@ -7,14 +7,14 @@ declaration 1 7:9
 9  GetProperty 9:15
 10  CallMethod 9:13
 13  GetProperty 10:10
-code 2: form Ordinary
+code 2
 declaration 1 17:7
 4  Binary 18:12
 6  LoadBoxed 19:11
 8  GetProperty 19:17
 10  Call 19:15
 14  GetProperty 20:10
-code 3 (main): form Ordinary
+code 3 (main)
 declaration 1 4:5
 declaration 4 5:10
 0  MakeClosure 1:1

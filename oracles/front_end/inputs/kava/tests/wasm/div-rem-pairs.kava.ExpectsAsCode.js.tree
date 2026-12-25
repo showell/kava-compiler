@@ -81,7 +81,6 @@ a	29	2	Local	0	3
 a	29	3	9	21
 a	25	4	9	19
 a	3	capture	CapturesNothing
-a	3	form	Ordinary
 a	3	at	6	1
 a	2	2	Local	0	0
 n	1	statements	FunctionDeclaration
@@ -165,7 +164,6 @@ a	57	2	Local	0	2
 a	57	3	14	21
 a	53	4	14	19
 a	31	capture	CapturesNothing
-a	31	form	Ordinary
 a	31	at	11	1
 a	30	2	Local	0	1
 n	1	statements	FunctionDeclaration
@@ -249,7 +247,6 @@ a	85	2	Local	0	3
 a	85	3	19	21
 a	81	4	19	19
 a	59	capture	CapturesNothing
-a	59	form	Ordinary
 a	59	at	16	1
 a	58	2	Local	0	2
 n	1	statements	FunctionDeclaration
@@ -333,7 +330,6 @@ a	113	2	Local	0	2
 a	113	3	24	21
 a	109	4	24	19
 a	87	capture	CapturesNothing
-a	87	form	Ordinary
 a	87	at	21	1
 a	86	2	Local	0	3
 n	1	statements	FunctionDeclaration
@@ -417,7 +413,6 @@ a	141	2	Local	0	3
 a	141	3	29	21
 a	137	4	29	19
 a	115	capture	CapturesNothing
-a	115	form	Ordinary
 a	115	at	26	1
 a	114	2	Local	0	4
 n	1	statements	FunctionDeclaration
@@ -519,7 +514,6 @@ a	175	2	Local	0	3
 a	175	3	35	21
 a	171	4	35	19
 a	143	capture	CapturesNothing
-a	143	form	Ordinary
 a	143	at	31	1
 a	142	2	Local	0	5
 n	1	statements	FunctionDeclaration
@@ -603,7 +597,6 @@ a	203	2	Local	0	3
 a	203	3	40	21
 a	199	4	40	19
 a	177	capture	CapturesNothing
-a	177	form	Ordinary
 a	177	at	37	1
 a	176	2	Local	0	6
 n	1	statements	FunctionDeclaration
@@ -767,7 +760,6 @@ a	262	1	sum
 a	262	2	Local	0	2
 a	262	3	49	10
 a	205	capture	CapturesNothing
-a	205	form	Ordinary
 a	205	at	42	1
 a	204	2	Local	0	7
 n	1	statements	Expression

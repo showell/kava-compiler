@@ -67,7 +67,6 @@ a	30	3	6	10
 a	29	2	length
 a	29	3	6	12
 a	11	capture	CapturesNothing
-a	11	form	Ordinary
 a	11	at	2	1
 a	10	2	Local	0	1
 n	1	statements	Expression

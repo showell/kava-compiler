@@ -1,18 +1,18 @@
-code 0: form Ordinary
+code 0
 1  LoadBoxed 2:21
 2  Binary 2:19
-code 1: form Ordinary
+code 1
 0  MakeClosure 2:10
-code 2: form Ordinary
+code 2
 0  LoadBoxed 9:17
 1  LoadBoxed 9:21
 2  Binary 9:19
-code 3: form Ordinary
+code 3
 1  Call 11:28
-code 4: form Ordinary
+code 4
 0  UpdateBoxed 13:21
 2  LoadBoxed 13:38
-code 5 (main): form Ordinary
+code 5 (main)
 declaration 1 4:7
 declaration 2 5:7
 declaration 3 7:7

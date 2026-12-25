@@ -15,7 +15,6 @@ a	7	3	1	34
 a	6	2	length
 a	6	3	1	38
 a	3	capture	CapturesNothing
-a	3	form	Ordinary
 a	3	at	1	1
 a	2	2	Local	0	0
 n	1	statements	Declare

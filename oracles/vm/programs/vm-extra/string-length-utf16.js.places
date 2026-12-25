@@ -1,6 +1,6 @@
-code 0: form Ordinary
+code 0
 1  GetProperty 19:58
-code 1 (main): form Ordinary
+code 1 (main)
 declaration 0 9:5
 declaration 1 10:7
 declaration 6 11:10

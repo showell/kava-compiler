@@ -997,7 +997,6 @@ n	423	scoping	Unscoped
 a	423	capture	CapturesNothing
 n	418	3	Empty
 a	407	capture	CapturesNothing
-a	407	form	Ordinary
 a	407	at	51	14
 a	402	3	51	13
 n	1	statements	Expression

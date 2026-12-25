@@ -192,7 +192,6 @@ a	78	3	22	10
 a	77	2	seed
 a	77	3	22	16
 a	64	capture	CapturesNothing
-a	64	form	Ordinary
 a	64	at	20	1
 a	63	2	Local	0	10
 n	1	statements	TypeAlias
@@ -235,7 +234,6 @@ a	91	2	Integer
 a	87	4	29	29
 a	85	4	29	16
 a	82	capture	CapturesNothing
-a	82	form	Ordinary
 a	82	at	28	1
 a	81	2	Local	0	11
 n	1	statements	FunctionDeclaration
@@ -297,7 +295,6 @@ a	112	1	total
 a	112	2	Local	0	1
 a	112	3	35	10
 a	93	capture	CapturesNothing
-a	93	form	Ordinary
 a	93	at	32	1
 a	92	2	Local	0	12
 n	1	statements	FunctionDeclaration
@@ -488,7 +485,6 @@ a	175	1	h
 a	175	2	Local	0	1
 a	175	3	46	10
 a	114	capture	CapturesNothing
-a	114	form	Ordinary
 a	114	at	38	1
 a	113	2	Local	0	13
 n	1	statements	FunctionDeclaration
@@ -1211,7 +1207,6 @@ a	462	1	accounts
 a	462	2	Local	0	0
 a	462	3	80	10
 a	177	capture	CapturesNothing
-a	177	form	Ordinary
 a	177	at	49	1
 a	176	2	Local	0	14
 n	1	statements	FunctionDeclaration
@@ -1637,7 +1632,6 @@ a	630	3	98	76
 a	624	4	98	66
 a	621	3	98	13
 a	464	capture	CapturesNothing
-a	464	form	Ordinary
 a	464	at	83	1
 a	463	2	Local	0	15
 n	1	statements	Expression

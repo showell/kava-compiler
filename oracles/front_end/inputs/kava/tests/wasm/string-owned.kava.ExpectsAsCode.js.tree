@@ -71,7 +71,6 @@ a	26	1	out
 a	26	2	Local	0	1
 a	26	3	16	10
 a	4	capture	CapturesNothing
-a	4	form	Ordinary
 a	4	at	13	1
 a	3	2	Local	0	0
 n	1	statements	FunctionDeclaration
@@ -147,7 +146,6 @@ a	53	1	kept
 a	53	2	Local	0	2
 a	53	3	23	10
 a	28	capture	CapturesNothing
-a	28	form	Ordinary
 a	28	at	20	1
 a	27	2	Local	0	1
 n	1	statements	FunctionDeclaration
@@ -360,7 +358,6 @@ a	132	1	t
 a	132	2	Local	0	4
 a	132	3	37	10
 a	55	capture	CapturesNothing
-a	55	form	Ordinary
 a	55	at	27	1
 a	54	2	Local	0	2
 n	1	statements	FunctionDeclaration
@@ -377,7 +374,6 @@ a	137	1	s
 a	137	2	Local	0	0
 a	137	3	42	10
 a	134	capture	CapturesNothing
-a	134	form	Ordinary
 a	134	at	41	1
 a	133	2	Local	0	3
 n	1	statements	FunctionDeclaration
@@ -404,7 +400,6 @@ a	145	2	length
 a	145	3	45	21
 a	142	3	45	19
 a	139	capture	CapturesNothing
-a	139	form	Ordinary
 a	139	at	44	1
 a	138	2	Local	0	4
 n	1	statements	FunctionDeclaration
@@ -596,7 +591,6 @@ a	220	2	Local	0	2
 a	220	3	56	24
 a	215	4	56	22
 a	148	capture	CapturesNothing
-a	148	form	Ordinary
 a	148	at	47	1
 a	147	2	Local	0	5
 n	1	statements	FunctionDeclaration
@@ -776,7 +770,6 @@ a	290	2	Local	0	2
 a	290	3	69	24
 a	285	4	69	22
 a	222	capture	CapturesNothing
-a	222	form	Ordinary
 a	222	at	60	1
 a	221	2	Local	0	6
 n	1	statements	FunctionDeclaration
@@ -937,7 +930,6 @@ n	351	3	Text
 a	353	1	.
 a	351	4	82	12
 a	292	capture	CapturesNothing
-a	292	form	Ordinary
 a	292	at	75	1
 a	291	2	Local	0	7
 n	1	statements	FunctionDeclaration
@@ -1093,7 +1085,6 @@ a	414	1	s
 a	414	2	Local	0	1
 a	414	3	94	10
 a	355	capture	CapturesNothing
-a	355	form	Ordinary
 a	355	at	87	1
 a	354	2	Local	0	8
 n	1	statements	FunctionDeclaration
@@ -1273,7 +1264,6 @@ a	485	2	Local	0	2
 a	485	3	105	24
 a	480	4	105	22
 a	416	capture	CapturesNothing
-a	416	form	Ordinary
 a	416	at	96	1
 a	415	2	Local	0	9
 n	1	statements	FunctionDeclaration
@@ -1453,7 +1443,6 @@ a	557	2	Local	0	1
 a	557	3	116	17
 a	554	3	116	16
 a	487	capture	CapturesNothing
-a	487	form	Ordinary
 a	487	at	107	1
 a	486	2	Local	0	10
 n	1	statements	FunctionDeclaration
@@ -1629,7 +1618,6 @@ a	627	2	Local	0	1
 a	627	3	129	17
 a	624	3	129	16
 a	559	capture	CapturesNothing
-a	559	form	Ordinary
 a	559	at	120	1
 a	558	2	Local	0	11
 n	1	statements	FunctionDeclaration
@@ -1859,7 +1847,6 @@ a	711	2	Local	0	3
 a	711	3	143	23
 a	707	4	143	21
 a	629	capture	CapturesNothing
-a	629	form	Ordinary
 a	629	at	133	1
 a	628	2	Local	0	12
 n	1	statements	FunctionDeclaration
@@ -2030,7 +2017,6 @@ a	776	2	length
 a	776	3	155	21
 a	774	4	155	15
 a	713	capture	CapturesNothing
-a	713	form	Ordinary
 a	713	at	147	1
 a	712	2	Local	0	13
 n	1	statements	Declare

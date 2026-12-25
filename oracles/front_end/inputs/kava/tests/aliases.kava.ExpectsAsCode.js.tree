@@ -54,7 +54,6 @@ a	19	2	dy
 a	19	3	8	39
 a	16	4	8	35
 a	3	capture	CapturesNothing
-a	3	form	Ordinary
 a	3	at	7	1
 a	2	2	Local	0	0
 n	1	statements	TypeAlias
@@ -187,7 +186,6 @@ a	67	1	out
 a	67	2	Local	0	2
 a	67	3	24	10
 a	27	capture	CapturesNothing
-a	27	form	Ordinary
 a	27	at	17	1
 a	26	2	Local	0	1
 n	1	statements	FunctionDeclaration
@@ -334,7 +332,6 @@ a	126	1	last
 a	126	2	Local	0	2
 a	126	3	36	29
 a	69	capture	CapturesNothing
-a	69	form	Ordinary
 a	69	at	27	1
 a	68	2	Local	0	2
 n	1	statements	FunctionDeclaration
@@ -389,7 +386,6 @@ a	145	1	n
 a	145	2	Local	0	1
 a	145	3	42	10
 a	128	capture	CapturesNothing
-a	128	form	Ordinary
 a	128	at	39	1
 a	127	2	Local	0	3
 n	1	statements	Declare

@@ -71,7 +71,6 @@ a	33	1	acc
 a	33	2	Local	0	0
 a	33	3	6	12
 a	25	capture	CapturesNothing
-a	25	form	Ordinary
 a	25	at	4	13
 n	20	2	Single
 n	34	1	Name
@@ -80,7 +79,6 @@ a	35	2	Local	1	1
 a	35	3	7	6
 a	20	3	4	12
 a	17	capture	Captures
-a	17	form	Ordinary
 a	17	at	3	1
 a	16	2	Local	0	2
 n	1	statements	Expression

@@ -20,7 +20,6 @@ n	10	1	FunctionDefinition
 a	11	name	
 n	11	binding	Plain
 a	11	capture	CapturesNothing
-a	11	form	Ordinary
 a	11	at	1	22
 n	7	2	Single
 n	13	1	Number

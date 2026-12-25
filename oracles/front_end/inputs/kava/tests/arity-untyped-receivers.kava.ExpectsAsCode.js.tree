@@ -21,7 +21,6 @@ a	10	1	3ff0000000000000
 a	10	2	Integer
 a	6	3	5	17
 a	3	capture	CapturesNothing
-a	3	form	Ordinary
 a	3	at	4	1
 a	2	2	Local	0	0
 n	1	statements	Expression
@@ -62,7 +61,6 @@ a	28	1	3ff0000000000000
 a	28	2	Integer
 a	26	4	7	38
 a	23	capture	CapturesNothing
-a	23	form	Ordinary
 a	23	at	7	29
 a	16	3	7	19
 a	15	3	7	13
@@ -92,7 +90,6 @@ a	41	1	a
 a	41	2	Local	0	0
 a	41	3	8	27
 a	38	capture	CapturesNothing
-a	38	form	Ordinary
 a	38	at	8	20
 a	30	at	8	7
 n	1	statements	Expression
@@ -122,7 +119,6 @@ a	52	1	4000000000000000
 a	52	2	Integer
 a	50	4	10	12
 a	47	capture	CapturesNothing
-a	47	form	Ordinary
 a	47	at	9	11
 a	43	4	9	1
 n	1	statements	Expression

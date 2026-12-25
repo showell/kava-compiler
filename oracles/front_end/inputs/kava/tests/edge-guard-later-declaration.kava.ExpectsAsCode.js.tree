@@ -19,7 +19,6 @@ a	9	1	n
 a	9	2	Local	0	0
 a	9	3	7	58
 a	6	capture	CapturesNothing
-a	6	form	Ordinary
 a	6	at	7	22
 a	5	2	Local	0	0
 n	3	statements	Return
@@ -34,7 +33,6 @@ a	14	1	3ff0000000000000
 a	14	2	Integer
 a	11	3	7	74
 a	3	capture	Captures
-a	3	form	Ordinary
 a	3	at	7	1
 a	2	2	Local	0	0
 n	1	statements	FunctionDeclaration
@@ -62,7 +60,6 @@ a	24	1	4000000000000000
 a	24	2	Integer
 a	19	3	8	46
 a	16	capture	CapturesNothing
-a	16	form	Ordinary
 a	16	at	8	1
 a	15	2	Local	0	1
 n	1	statements	FunctionDeclaration
@@ -81,7 +78,6 @@ a	32	1	4020000000000000
 a	32	2	Integer
 a	29	3	9	31
 a	26	capture	CapturesNothing
-a	26	form	Ordinary
 a	26	at	9	1
 a	25	2	Local	0	2
 n	1	statements	Expression
@@ -138,7 +134,6 @@ a	56	1
 a	52	3	12	25
 a	49	3	12	13
 a	43	capture	CapturesNothing
-a	43	form	Ordinary
 a	43	at	11	1
 a	42	2	Local	0	3
 n	1	scoping	Scoped

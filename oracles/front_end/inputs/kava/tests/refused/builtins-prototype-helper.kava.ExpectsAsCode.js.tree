@@ -21,7 +21,6 @@ n	10	1	Number
 a	11	1	3ff0000000000000
 a	11	2	Integer
 a	8	capture	CapturesNothing
-a	8	form	Ordinary
 a	8	at	3	28
 a	3	4	3	1
 n	1	statements	Expression

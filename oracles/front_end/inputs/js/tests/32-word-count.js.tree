@@ -178,7 +178,6 @@ n	62	3	Number
 a	72	1	3ff0000000000000
 a	72	2	Integer
 a	51	capture	CapturesNothing
-a	51	form	Ordinary
 a	51	at	5	14
 a	46	3	5	13
 n	1	statements	Expression
@@ -264,7 +263,6 @@ a	108	2	Integer
 a	106	3	7	46
 a	100	4	7	43
 a	97	capture	CapturesNothing
-a	97	form	Ordinary
 a	97	at	7	25
 a	92	3	7	24
 a	91	2	join

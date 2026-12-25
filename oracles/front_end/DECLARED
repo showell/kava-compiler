@@ -21,6 +21,7 @@ node	Declare
 node	Defaulted
 node	Destructure
 node	Empty
+node	Expect
 node	Expression
 node	Field
 node	Finally
@@ -35,8 +36,6 @@ node	Hole
 node	If
 node	Index
 node	Initialized
-node	Instance
-node	InstanceOf
 node	Item
 node	Labelled
 node	Leaf
@@ -78,6 +77,7 @@ node	ToMember
 node	ToName
 node	Try
 node	TryStatement
+node	TypeAlias
 node	Unary
 node	Unbound
 node	Uncaught
@@ -112,19 +112,14 @@ tag	LessOrEqual
 tag	Let
 tag	Local
 tag	Logically
-tag	MakesInstances
-tag	Method
 tag	Multiply
 tag	Named
 tag	Negate
 tag	Not
 tag	Nullish
 tag	Or
-tag	Ordinary
 tag	Plus
-tag	Postfix
 tag	Power
-tag	Prefix
 tag	Remainder
 tag	SelfName
 tag	Set

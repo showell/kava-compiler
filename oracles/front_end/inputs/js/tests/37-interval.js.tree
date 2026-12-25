@@ -108,7 +108,6 @@ n	35	scoping	Unscoped
 a	35	capture	CapturesNothing
 n	30	3	Empty
 a	17	capture	CapturesNothing
-a	17	form	Ordinary
 a	17	at	4	24
 n	13	2	Single
 n	53	1	Number
@@ -141,7 +140,6 @@ n	66	1	Text
 a	67	1	between ticks 2 and 3
 a	63	3	12	29
 a	60	capture	CapturesNothing
-a	60	form	Ordinary
 a	60	at	12	12
 n	56	2	Single
 n	68	1	Number
@@ -178,7 +176,6 @@ a	84	2	Local	1	0
 a	84	3	13	59
 a	78	3	13	29
 a	75	capture	CapturesNothing
-a	75	form	Ordinary
 a	75	at	13	12
 n	71	2	Single
 n	85	1	Number

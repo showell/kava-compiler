@@ -1,4 +1,4 @@
-code 0: form Ordinary
+code 0
 declaration 2 13:12
 declaration 4 17:12
 1  LoadBoxed 11:14
@@ -55,7 +55,7 @@ declaration 4 17:12
 101  Binary 22:82
 106  TemplatePart 22:68
 110  Call 22:7
-code 1: form Ordinary
+code 1
 0  LoadBoxed 26:3
 1  MethodLookup 26:12
 4  Call 26:24
@@ -72,7 +72,7 @@ code 1: form Ordinary
 24  Call 27:13
 26  LoadBoxed 28:3
 27  Call 28:7
-code 2 (main): form Ordinary
+code 2 (main)
 declaration 0 3:7
 declaration 1 4:7
 declaration 2 5:7

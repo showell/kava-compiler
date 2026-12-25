@@ -193,7 +193,7 @@ and function_body parser ~name ~parameters ~result ~position ~functions_before :
   let locals = or_fault (Scope_layout.scope_names (Ast.parameter_names parameters) body.statements) in
   let definition : Ast.js_function_definition =
     { name = name; parameters = parameters; result; locals; base = Binding.unminted;
-      statements = body.statements; captures = capture_since after functions_before; form = Ordinary;
+      statements = body.statements; captures = capture_since after functions_before;
       position = position; number = after.next_number }
   in
   (definition, { after with functions = after.functions + 1; next_number = after.next_number + 1; enclosing = parser.enclosing })
@@ -295,7 +295,7 @@ and arrow parser : Ast.js_expression * state =
     let value, after = assignment onward in
     let definition : Ast.js_function_definition =
       { name = None; parameters = parameters; result; locals = Ast.parameter_names parameters; base = Binding.unminted;
-        statements = [ Ast.Return value ]; captures = capture_since after functions_before; form = Ordinary;
+        statements = [ Ast.Return value ]; captures = capture_since after functions_before;
         position = site; number = after.next_number }
     in
     (Ast.Function definition, { after with functions = after.functions + 1; next_number = after.next_number + 1 })
@@ -522,7 +522,7 @@ and function_expression parser site : Ast.js_expression * state =
     let wrapper : Ast.js_function_definition =
       { name = None; parameters = { each = []; rest = None }; result = Ast.Unsaid; locals = [ name ]; base = Binding.unminted;
         statements = [ Ast.Declare (Self_name, [ self ]); Ast.Return (Ast.Name (name, Unresolved, desugared_site)) ];
-        captures = true; form = Ordinary; position = desugared_site; number = after.next_number }
+        captures = true; position = desugared_site; number = after.next_number }
     in
     (Ast.Call { callee = Ast.Function wrapper; arguments = []; position = site; span = { start_offset = site.offset; end_offset = consumed_end after } }, { after with functions = after.functions + 1; next_number = after.next_number + 1 })
 

@@ -1,4 +1,4 @@
-code 0: form Ordinary
+code 0
 declaration 0 5:7
 declaration 1 6:12
 declaration 2 7:11
@@ -7,29 +7,29 @@ declaration 2 7:11
 14  GetIndex 8:14
 15  Binary 8:11
 18  UpdateLocal 6:29
-code 1: form Ordinary
+code 1
 2  Binary 15:9
 5  MethodLookup 16:14
 6  CallMethod 16:14
 11  LoadBoxed 19:3
 12  Call 19:8
-code 2: form Ordinary
+code 2
 1  GetProperty 22:30
-code 3: form Ordinary
+code 3
 1  MethodLookup 26:10
 2  CallMethod 26:10
 7  LoadBoxed 28:3
 8  Call 28:8
 12  Binary 29:12
-code 4: form Ordinary
+code 4
 0  LoadBoxed 35:3
 1  Call 35:8
 4  GetProperty 36:11
 6  GetProperty 36:17
 7  Binary 36:14
-code 5: form Ordinary
+code 5
 1  GetProperty 38:32
-code 6: form Ordinary
+code 6
 declaration 0 41:29
 declaration 1 41:32
 2  DestructureItems 41:27
@@ -37,18 +37,18 @@ declaration 1 41:32
 11  Call 42:8
 15  GetProperty 43:15
 16  Binary 43:12
-code 7: form Ordinary
+code 7
 0  LoadBoxed 47:3
 1  Call 47:8
-code 8: form Ordinary
+code 8
 1  GetProperty 49:16
-code 9: form Ordinary
+code 9
 0  LoadBoxed 52:3
 1  Call 52:8
 5  GetProperty 53:18
 7  GetProperty 53:24
 8  Binary 53:21
-code 10 (main): form Ordinary
+code 10 (main)
 declaration 1 13:7
 declaration 2 14:7
 declaration 3 24:7

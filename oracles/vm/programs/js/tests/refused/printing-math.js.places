@@ -1,4 +1,4 @@
-code 0 (main): form Ordinary
+code 0 (main)
 1  MethodLookup 1:12
 3  CallMethod 1:12
 frame none

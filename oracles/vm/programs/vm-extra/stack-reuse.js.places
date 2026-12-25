@@ -1,10 +1,10 @@
-code 0: form Ordinary
+code 0
 declaration 0 10:17
 declaration 1 10:27
 declaration 5 10:45
 6  IterStart 10:45
 13  AppendLocal 10:54
-code 1: form Ordinary
+code 1
 declaration 1 13:25
 declaration 2 13:32
 declaration 3 13:43
@@ -20,7 +20,7 @@ declaration 3 13:43
 29  Call 13:107
 30  Binary 13:102
 32  Binary 13:115
-code 2: form Ordinary
+code 2
 declaration 1 19:29
 3  MakeArray 19:33
 5  LoadBoxed 19:44
@@ -31,11 +31,11 @@ declaration 1 19:29
 16  LoadBoxed 19:87
 19  Binary 19:97
 20  Call 19:94
-code 3: form Ordinary
+code 3
 0  LoadBoxed 28:85
 3  Binary 28:99
 4  Call 28:96
-code 4: form Ordinary
+code 4
 0  LoadBoxed 28:31
 2  Binary 28:33
 5  Throw 28:40
@@ -45,7 +45,7 @@ code 4: form Ordinary
 9  MakeClosure 28:80
 10  CallMethod 28:79
 12  GetIndex 28:104
-code 5 (main): form Ordinary
+code 5 (main)
 declaration 0 8:7
 declaration 6 9:10
 declaration 3 18:7

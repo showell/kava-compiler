@@ -1,10 +1,10 @@
-code 0: form Ordinary
+code 0
 0  LoadBoxed 10:35
 2  Call 10:38
 3  LoadBoxed 10:44
 5  Call 10:47
 6  Binary 10:42
-code 1: form Ordinary
+code 1
 declaration 0 9:16
 declaration 1 9:26
 declaration 2 9:33
@@ -14,10 +14,10 @@ declaration 2 9:33
 15  MakeClosure 10:22
 16  LoadBoxed 10:65
 17  CallMethod 10:21
-code 2: form Ordinary
+code 2
 declaration 0 12:34
 2  DestructureItems 12:30
-code 3 (main): form Ordinary
+code 3 (main)
 declaration 0 2:7
 declaration 7 4:13
 declaration 8 4:19

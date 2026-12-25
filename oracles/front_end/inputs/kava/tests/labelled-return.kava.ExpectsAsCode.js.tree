@@ -88,7 +88,6 @@ a	41	2	Integer
 n	7	scoping	Unscoped
 a	7	capture	CapturesNothing
 a	3	capture	CapturesNothing
-a	3	form	Ordinary
 a	3	at	5	1
 a	2	2	Local	0	0
 n	1	statements	FunctionDeclaration
@@ -122,7 +121,6 @@ n	56	1	Number
 a	57	1	4000000000000000
 a	57	2	Integer
 a	44	capture	CapturesNothing
-a	44	form	Ordinary
 a	44	at	17	1
 a	43	2	Local	0	1
 n	1	statements	Expression

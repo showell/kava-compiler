@@ -8,7 +8,6 @@ a	3	result	number
 n	3	statements	Return
 n	5	1	Undefined
 a	3	capture	CapturesNothing
-a	3	form	Ordinary
 a	3	at	1	1
 a	2	2	Local	0	0
 n	1	statements	Expression

@@ -48,13 +48,11 @@ n	23	statements	Return
 n	25	1	Text
 a	26	1	Y
 a	23	capture	CapturesNothing
-a	23	form	Ordinary
 a	23	at	5	36
 a	16	3	5	30
 a	15	3	5	15
 a	12	3	5	13
 a	9	capture	Captures
-a	9	form	Ordinary
 a	9	at	4	1
 a	8	2	Local	0	1
 n	1	statements	Expression

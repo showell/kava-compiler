@@ -1,4 +1,4 @@
-code 0: form Ordinary
+code 0
 declaration 1 6:12
 3  Call 5:19
 4  TemplatePart 5:16
@@ -6,7 +6,7 @@ declaration 1 6:12
 13  TemplatePart 7:20
 16  Call 7:40
 17  TemplatePart 7:32
-code 1: form Ordinary
+code 1
 declaration 2 52:12
 1  LoadBoxed 48:5
 2  MethodLookup 48:15
@@ -41,8 +41,8 @@ declaration 2 52:12
 79  MethodLookup 56:15
 82  TemplatePart 56:25
 83  CallMethod 56:15
-code 2: form Ordinary
-code 3: form Ordinary
+code 2
+code 3
 declaration 0 72:12
 4  Binary 72:21
 10  TemplatePart 74:29
@@ -51,7 +51,7 @@ declaration 0 72:12
 20  Binary 76:13
 30  Binary 76:13
 34  UpdateLocal 72:26
-code 4: form Ordinary
+code 4
 declaration 0 88:14
 declaration 4 93:12
 4  Construct 87:13
@@ -65,7 +65,7 @@ declaration 4 93:12
 32  MethodLookup 91:18
 34  CallMethod 91:18
 40  GetProperty 94:13
-code 5: form Ordinary
+code 5
 2  Binary 100:9
 6  Construct 100:22
 7  Throw 100:16
@@ -73,34 +73,34 @@ code 5: form Ordinary
 11  Binary 101:17
 12  Call 101:14
 14  Binary 101:22
-code 6: form Ordinary
-code 7: form Ordinary
+code 6
+code 7
 1  Throw 12:3
-code 8: form Ordinary
+code 8
 1  Throw 15:3
-code 9: form Ordinary
+code 9
 1  Throw 18:3
-code 10: form Ordinary
+code 10
 2  Construct 21:9
 3  Throw 21:3
-code 11: form Ordinary
+code 11
 2  Construct 24:9
 3  Throw 24:3
-code 12: form Ordinary
+code 12
 declaration 2 113:12
 3  Binary 111:11
 6  Throw 111:18
 9  Binary 112:16
 18  Binary 114:22
 19  Binary 114:16
-code 13: form Ordinary
+code 13
 2  Binary 121:11
 7  TemplatePart 121:46
 8  Construct 121:24
 9  Throw 121:18
 11  MethodLookup 122:16
 14  CallMethod 122:16
-code 14 (main): form Ordinary
+code 14 (main)
 declaration 9 29:12
 declaration 10 29:18
 declaration 12 35:10

@@ -190,7 +190,6 @@ n	81	value	Number
 a	82	1	0000000000000000
 a	82	2	Integer
 a	64	capture	CapturesNothing
-a	64	form	Ordinary
 a	64	at	19	1
 a	63	2	Local	0	10
 n	1	statements	FunctionDeclaration
@@ -232,7 +231,6 @@ a	95	1	3ff0000000000000
 a	95	2	Integer
 a	92	4	25	3
 a	84	capture	CapturesNothing
-a	84	form	Ordinary
 a	84	at	23	1
 a	83	2	Local	0	11
 n	1	statements	FunctionDeclaration
@@ -313,7 +311,6 @@ n	97	statements	Return
 n	125	1	Boolean
 a	126	1	True
 a	97	capture	CapturesNothing
-a	97	form	Ordinary
 a	97	at	30	1
 a	96	2	Local	0	12
 n	1	statements	TypeAlias
@@ -368,7 +365,6 @@ a	143	3	44	10
 a	142	2	seed
 a	142	3	44	16
 a	129	capture	CapturesNothing
-a	129	form	Ordinary
 a	129	at	42	1
 a	128	2	Local	0	13
 n	1	statements	TypeAlias
@@ -407,7 +403,6 @@ a	155	2	Integer
 a	151	4	50	29
 a	149	4	50	16
 a	146	capture	CapturesNothing
-a	146	form	Ordinary
 a	146	at	49	1
 a	145	2	Local	0	14
 n	1	statements	FunctionDeclaration
@@ -469,7 +464,6 @@ a	176	1	total
 a	176	2	Local	0	1
 a	176	3	56	10
 a	157	capture	CapturesNothing
-a	157	form	Ordinary
 a	157	at	53	1
 a	156	2	Local	0	15
 n	1	statements	FunctionDeclaration
@@ -660,7 +654,6 @@ a	239	1	h
 a	239	2	Local	0	1
 a	239	3	67	10
 a	178	capture	CapturesNothing
-a	178	form	Ordinary
 a	178	at	59	1
 a	177	2	Local	0	16
 n	1	statements	FunctionDeclaration
@@ -749,7 +742,6 @@ a	273	1	0000000000000000
 a	273	2	Integer
 a	268	3	78	23
 a	241	capture	CapturesNothing
-a	241	form	Ordinary
 a	241	at	72	1
 a	240	2	Local	0	17
 n	1	statements	FunctionDeclaration
@@ -1065,7 +1057,6 @@ a	389	1	amount
 a	289	capture	CapturesNothing
 a	284	order	TestFirst
 a	275	capture	CapturesNothing
-a	275	form	Ordinary
 a	275	at	81	1
 a	274	2	Local	0	18
 n	1	statements	FunctionDeclaration
@@ -1472,7 +1463,6 @@ a	548	3	111	76
 a	542	4	111	66
 a	539	3	111	13
 a	391	capture	CapturesNothing
-a	391	form	Ordinary
 a	391	at	96	1
 a	390	2	Local	0	19
 n	1	statements	Expression

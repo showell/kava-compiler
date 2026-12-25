@@ -395,7 +395,6 @@ n	136	3	Number
 a	141	1	0000000000000000
 a	141	2	Integer
 a	127	capture	CapturesNothing
-a	127	form	Ordinary
 a	127	at	12	67
 a	115	3	12	66
 a	114	2	join
@@ -463,7 +462,6 @@ a	167	2	Local	0	1
 a	167	3	13	56
 a	165	4	13	54
 a	162	capture	CapturesNothing
-a	162	form	Ordinary
 a	162	at	13	42
 a	150	3	13	41
 a	149	2	join
@@ -474,7 +472,6 @@ a	169	1	,
 a	148	3	13	63
 a	145	3	13	13
 a	3	capture	Captures
-a	3	form	Ordinary
 a	3	at	3	1
 a	2	2	Local	0	0
 n	1	statements	Expression
@@ -560,7 +557,6 @@ a	212	1
 a	208	3	17	25
 a	205	3	17	13
 a	199	capture	CapturesNothing
-a	199	form	Ordinary
 a	199	at	16	1
 a	198	2	Local	0	1
 n	1	scoping	Scoped

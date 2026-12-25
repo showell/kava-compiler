@@ -25,7 +25,6 @@ a	12	1	tail
 a	12	2	Local	0	1
 a	12	3	2	18
 a	3	capture	CapturesNothing
-a	3	form	Ordinary
 a	3	at	1	1
 a	2	2	Local	0	0
 n	1	statements	Declare
@@ -172,7 +171,6 @@ a	73	1	out
 a	73	2	Local	0	1
 a	73	3	12	10
 a	44	capture	CapturesNothing
-a	44	form	Ordinary
 a	44	at	6	1
 a	43	2	Local	0	2
 n	1	statements	Expression
@@ -293,7 +291,6 @@ a	122	1	acc
 a	122	2	Local	0	1
 a	122	3	22	10
 a	90	capture	CapturesNothing
-a	90	form	Ordinary
 a	90	at	16	1
 a	89	2	Local	0	3
 n	1	statements	Expression

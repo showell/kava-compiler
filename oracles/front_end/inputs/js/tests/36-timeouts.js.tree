@@ -25,7 +25,6 @@ n	13	1	Text
 a	14	1	at 300
 a	10	3	3	29
 a	7	capture	CapturesNothing
-a	7	form	Ordinary
 a	7	at	3	12
 n	3	2	Single
 n	15	1	Number
@@ -57,7 +56,6 @@ n	28	1	Text
 a	29	1	at 100
 a	25	3	4	29
 a	22	capture	CapturesNothing
-a	22	form	Ordinary
 a	22	at	4	12
 n	18	2	Single
 n	30	1	Number
@@ -89,7 +87,6 @@ n	43	1	Text
 a	44	1	at 200, set first
 a	40	3	5	29
 a	37	capture	CapturesNothing
-a	37	form	Ordinary
 a	37	at	5	12
 n	33	2	Single
 n	45	1	Number
@@ -121,7 +118,6 @@ n	58	1	Text
 a	59	1	at 200, set second
 a	55	3	6	29
 a	52	capture	CapturesNothing
-a	52	form	Ordinary
 a	52	at	6	12
 n	48	2	Single
 n	60	1	Number
@@ -153,7 +149,6 @@ n	73	1	Text
 a	74	1	at 1, its delay 0
 a	70	3	7	29
 a	67	capture	CapturesNothing
-a	67	form	Ordinary
 a	67	at	7	12
 n	63	2	Single
 n	75	1	Number
@@ -185,7 +180,6 @@ n	88	1	Text
 a	89	1	at 1, its delay left out
 a	85	3	8	29
 a	82	capture	CapturesNothing
-a	82	form	Ordinary
 a	82	at	8	12
 a	78	3	8	11
 n	1	statements	Declare
@@ -221,7 +215,6 @@ n	105	1	Text
 a	106	1	never: cleared
 a	102	3	9	43
 a	99	capture	CapturesNothing
-a	99	form	Ordinary
 a	99	at	9	26
 n	95	2	Single
 n	107	1	Number

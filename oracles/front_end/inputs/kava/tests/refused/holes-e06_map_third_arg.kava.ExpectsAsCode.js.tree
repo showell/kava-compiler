@@ -62,7 +62,6 @@ a	28	1	v
 a	28	2	Local	0	0
 a	28	3	5	12
 a	19	capture	CapturesNothing
-a	19	form	Ordinary
 a	19	at	3	10
 a	14	3	3	9
 n	3	statements	Return
@@ -74,7 +73,6 @@ a	31	3	7	10
 a	30	2	length
 a	30	3	7	12
 a	3	capture	Captures
-a	3	form	Ordinary
 a	3	at	1	1
 a	2	2	Local	0	0
 n	1	statements	Expression

@@ -125,7 +125,6 @@ a	52	1	out
 a	52	2	Local	0	1
 a	52	3	13	10
 a	3	capture	CapturesNothing
-a	3	form	Ordinary
 a	3	at	6	1
 a	2	2	Local	0	0
 n	1	statements	ForOf
@@ -201,7 +200,6 @@ n	87	statements	Return
 n	89	1	Boolean
 a	90	1	True
 a	87	capture	CapturesNothing
-a	87	form	Ordinary
 a	87	at	16	39
 a	79	3	16	38
 a	78	2	join
@@ -256,7 +254,6 @@ n	114	1	Number
 a	115	1	3ff0000000000000
 a	115	2	Integer
 a	112	capture	CapturesNothing
-a	112	form	Ordinary
 a	112	at	17	36
 a	104	3	17	35
 a	103	2	join
@@ -314,7 +311,6 @@ a	141	1	3ff0000000000000
 a	141	2	Integer
 a	140	3	18	43
 a	137	capture	CapturesNothing
-a	137	form	Ordinary
 a	137	at	18	37
 a	129	3	18	36
 a	128	2	join
@@ -369,7 +365,6 @@ n	165	1	Number
 a	166	1	0000000000000000
 a	166	2	Integer
 a	163	capture	CapturesNothing
-a	163	form	Ordinary
 a	163	at	19	36
 a	155	3	19	35
 a	154	2	join
@@ -493,7 +488,6 @@ a	217	2	Local	0	1
 a	217	3	25	16
 a	215	4	25	14
 a	202	capture	CapturesNothing
-a	202	form	Ordinary
 a	202	at	23	31
 a	194	3	23	30
 a	190	at	23	9
@@ -646,7 +640,6 @@ a	279	2	Local	0	1
 a	279	3	32	67
 a	277	4	32	65
 a	264	capture	CapturesNothing
-a	264	form	Ordinary
 a	264	at	32	19
 a	251	3	32	18
 n	1	statements	Expression
@@ -721,7 +714,6 @@ a	309	2	Local	0	1
 a	309	3	33	67
 a	307	4	33	65
 a	294	capture	CapturesNothing
-a	294	form	Ordinary
 a	294	at	33	19
 a	281	3	33	18
 n	1	statements	Expression
@@ -839,7 +831,6 @@ a	361	2	Local	0	1
 a	361	3	37	99
 a	359	4	37	97
 a	346	capture	CapturesNothing
-a	346	form	Ordinary
 a	346	at	37	52
 a	331	3	37	51
 a	327	at	37	7

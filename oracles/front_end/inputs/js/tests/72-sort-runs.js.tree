@@ -88,7 +88,6 @@ a	36	2	Local	0	1
 a	36	3	11	16
 a	34	4	11	14
 a	21	capture	CapturesNothing
-a	21	form	Ordinary
 a	21	at	9	26
 a	16	3	9	25
 a	12	at	9	9
@@ -236,7 +235,6 @@ a	98	1	,
 a	89	3	14	60
 a	73	3	14	14
 a	3	capture	Captures
-a	3	form	Ordinary
 a	3	at	7	1
 a	2	2	Local	0	0
 n	1	statements	ForOf
@@ -602,7 +600,6 @@ a	254	2	Local	0	1
 a	254	3	35	38
 a	252	4	35	36
 a	249	capture	CapturesNothing
-a	249	form	Ordinary
 a	249	at	35	24
 a	244	3	35	23
 a	243	2	join
@@ -748,7 +745,6 @@ a	314	2	k
 a	314	3	39	41
 a	311	4	39	38
 a	308	capture	CapturesNothing
-a	308	form	Ordinary
 a	308	at	39	24
 a	303	3	39	23
 a	302	2	map
@@ -769,7 +765,6 @@ a	322	3	39	56
 a	321	2	i
 a	321	3	39	57
 a	318	capture	CapturesNothing
-a	318	form	Ordinary
 a	318	at	39	49
 a	301	3	39	48
 a	300	2	join

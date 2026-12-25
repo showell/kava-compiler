@@ -1,9 +1,9 @@
-code 0: form Ordinary
+code 0
 2  GetIndex 14:56
 4  Binary 14:60
 7  GetIndex 14:72
 8  Binary 14:66
-code 1 (main): form Ordinary
+code 1 (main)
 declaration 0 10:7
 declaration 1 14:7
 3  MakeArray 10:15

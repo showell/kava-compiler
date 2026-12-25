@@ -888,7 +888,6 @@ a	397	1	result
 a	397	2	Local	0	2
 a	397	3	92	10
 a	358	capture	CapturesNothing
-a	358	form	Ordinary
 a	358	at	81	1
 a	357	2	Local	0	8
 n	1	statements	Expression

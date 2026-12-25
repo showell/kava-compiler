@@ -1,8 +1,5 @@
 open Roc
 
-let form_text : Ast.form -> string = function
-  | Ordinary -> "Ordinary"
-
 let where_text (at : Source_position.t) = Printf.sprintf "%d:%d" at.line at.column
 
 let instruction_place (op : Bytecode.op) : (string * Source_position.t) option =
@@ -55,7 +52,7 @@ let program_text (program : Bytecode.program) : string =
   List.iteri
     (fun index (code : Bytecode.code) ->
       let name = if index = program.main then Printf.sprintf "code %d (main)" index else Printf.sprintf "code %d" index in
-      Printf.bprintf out "%s: form %s\n" name (form_text code.form);
+      Printf.bprintf out "%s\n" name;
       List.iter
         (fun (declaration : Bytecode.declaration) -> Printf.bprintf out "declaration %d %s\n" declaration.slot (where_text declaration.at))
         (Rlist.to_list code.declarations);

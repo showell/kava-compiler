@@ -250,7 +250,6 @@ a	95	2	Local	0	1
 a	95	3	7	69
 a	93	4	7	67
 a	90	capture	CapturesNothing
-a	90	form	Ordinary
 a	90	at	7	55
 a	78	3	7	54
 a	77	2	join
@@ -317,7 +316,6 @@ a	118	3	9	48
 a	116	4	9	39
 a	113	3	9	31
 a	110	capture	CapturesNothing
-a	110	form	Ordinary
 a	110	at	9	15
 a	105	3	9	14
 n	3	statements	Declare
@@ -425,7 +423,6 @@ a	169	2	Local	0	0
 a	169	3	12	57
 a	167	4	12	55
 a	164	capture	CapturesNothing
-a	164	form	Ordinary
 a	164	at	12	43
 a	152	3	12	42
 a	151	2	join
@@ -508,7 +505,6 @@ n	195	3	Number
 a	200	1	0000000000000000
 a	200	2	Integer
 a	186	capture	CapturesNothing
-a	186	form	Ordinary
 a	186	at	12	107
 a	174	3	12	106
 a	173	2	join
@@ -531,7 +527,6 @@ a	149	3	12	71
 a	149	3	12	157
 a	146	3	12	13
 a	3	capture	Captures
-a	3	form	Ordinary
 a	3	at	4	1
 a	2	2	Local	0	0
 n	1	statements	Expression

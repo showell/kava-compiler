@@ -1,4 +1,4 @@
-code 0: form Ordinary
+code 0
 2  Binary 70:13
 5  Binary 70:20
 8  Binary 70:27
@@ -7,13 +7,13 @@ code 0: form Ordinary
 17  Binary 70:50
 19  Unary 70:57
 20  MakeArray 70:10
-code 1: form Ordinary
+code 1
 2  Binary 74:32
-code 2: form Ordinary
+code 2
 2  Binary 74:57
-code 3: form Ordinary
+code 3
 2  Binary 74:85
-code 4 (main): form Ordinary
+code 4 (main)
 declaration 0 13:7
 declaration 9 18:12
 declaration 1 39:5

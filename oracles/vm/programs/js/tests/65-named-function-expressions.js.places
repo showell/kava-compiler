@@ -1,30 +1,30 @@
-code 0: form Ordinary
+code 0
 2  Binary 4:40
 6  LoadBoxed 4:56
 9  Binary 4:64
 10  Call 4:61
-code 1: form Ordinary
+code 1
 declaration 0 4:11
 0  MakeClosure 4:11
 2  LoadBoxed 4:11
-code 2: form Ordinary
+code 2
 0  LoadBoxed 7:44
 1  Unary 7:37
-code 3: form Ordinary
+code 3
 declaration 0 7:11
 0  MakeClosure 7:11
 2  LoadBoxed 7:11
-code 4: form Ordinary
+code 4
 2  Binary 9:61
 7  LoadBoxed 9:76
 10  Binary 9:83
 11  Call 9:80
 12  Binary 9:74
-code 5: form Ordinary
+code 5
 declaration 0 9:33
 0  MakeClosure 9:33
 2  LoadBoxed 9:33
-code 6: form Ordinary
+code 6
 1  LoadBoxed 13:46
 2  Binary 13:37
 3  StoreBoxed 13:37
@@ -33,32 +33,32 @@ code 6: form Ordinary
 12  Binary 13:72
 13  Call 13:69
 15  LoadBoxed 13:79
-code 7: form Ordinary
+code 7
 declaration 0 13:17
 0  MakeClosure 13:17
 2  LoadBoxed 13:17
-code 8: form Ordinary
+code 8
 2  Call 15:34
-code 9: form Ordinary
+code 9
 2  Binary 16:50
 4  MakeArray 16:58
 9  LoadBoxed 16:70
 12  Binary 16:77
 13  Call 16:74
 14  AppendSpread 16:67
-code 10: form Ordinary
+code 10
 declaration 0 16:22
 0  MakeClosure 16:22
 2  LoadBoxed 16:22
-code 11: form Ordinary
-code 12: form Ordinary
+code 11
+code 12
 declaration 0 23:29
 0  LoadBoxed 23:36
 3  AppendLocal 23:39
 7  Binary 23:65
 8  MakeArray 23:59
 10  DestructureItems 23:50
-code 13: form Ordinary
+code 13
 declaration 1 23:9
 0  MakeClosure 23:17
 2  LoadBoxed 24:11
@@ -66,17 +66,17 @@ declaration 1 23:9
 4  LoadBoxed 24:27
 5  Unary 24:20
 6  MakeArray 24:10
-code 14: form Ordinary
+code 14
 declaration 0 22:16
 0  MakeClosure 22:16
 2  LoadBoxed 22:16
-code 15: form Ordinary
+code 15
 2  Binary 27:49
-code 16: form Ordinary
+code 16
 declaration 0 27:15
 0  MakeClosure 27:15
 2  LoadBoxed 27:15
-code 17 (main): form Ordinary
+code 17 (main)
 declaration 0 4:7
 declaration 1 7:7
 declaration 2 10:5

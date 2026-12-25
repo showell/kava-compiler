@@ -28,7 +28,6 @@ n	12	1	Number
 a	13	1	0000000000000000
 a	13	2	Integer
 a	3	capture	CapturesNothing
-a	3	form	Ordinary
 a	3	at	1	1
 a	2	2	Local	0	0
 n	1	statements	FunctionDeclaration
@@ -169,7 +168,6 @@ a	67	1	s
 a	67	2	Local	0	2
 a	67	3	12	10
 a	15	capture	CapturesNothing
-a	15	form	Ordinary
 a	15	at	5	1
 a	14	2	Local	0	1
 n	1	statements	Expression

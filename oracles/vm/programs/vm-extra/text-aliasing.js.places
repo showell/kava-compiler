@@ -1,7 +1,7 @@
-code 0: form Ordinary
+code 0
 2  Binary 57:22
 3  StoreBoxed 57:22
-code 1 (main): form Ordinary
+code 1 (main)
 declaration 0 7:5
 declaration 1 10:5
 declaration 2 11:5

@@ -34,7 +34,6 @@ a	16	1	3ff0000000000000
 a	16	2	Integer
 a	14	3	6	25
 a	11	capture	CapturesNothing
-a	11	form	Ordinary
 a	11	at	6	13
 a	6	at	6	9
 n	3	statements	Return
@@ -45,7 +44,6 @@ a	19	2	Local	0	1
 a	19	3	7	10
 a	18	3	7	11
 a	3	capture	Captures
-a	3	form	Ordinary
 a	3	at	5	1
 a	2	2	Local	0	0
 n	1	statements	FunctionDeclaration
@@ -86,7 +84,6 @@ a	28	3	10	18
 a	27	3	10	15
 a	24	3	10	13
 a	21	capture	CapturesNothing
-a	21	form	Ordinary
 a	21	at	9	1
 a	20	2	Local	0	1
 n	1	statements	Expression

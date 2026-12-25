@@ -115,7 +115,6 @@ a	45	2	Local	0	1
 a	45	3	6	25
 a	43	4	6	23
 a	40	capture	CapturesNothing
-a	40	form	Ordinary
 a	40	at	6	11
 a	35	3	6	10
 n	3	statements	Return
@@ -129,7 +128,6 @@ a	49	1	0000000000000000
 a	49	2	Integer
 a	47	3	7	12
 a	3	capture	Captures
-a	3	form	Ordinary
 a	3	at	1	1
 a	2	2	Local	0	0
 n	1	statements	Expression

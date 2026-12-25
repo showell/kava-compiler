@@ -1,5 +1,5 @@
-code 0: form Ordinary
-code 1 (main): form Ordinary
+code 0
+code 1 (main)
 declaration 1 2:7
 0  MakeClosure 1:1
 2  LoadBoxed 2:15

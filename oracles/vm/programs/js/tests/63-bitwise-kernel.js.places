@@ -1,11 +1,11 @@
-code 0: form Ordinary
+code 0
 2  Binary 12:20
 8  Binary 12:26
-code 1: form Ordinary
+code 1
 1  LoadBoxed 16:18
 2  Binary 16:16
 4  Binary 16:29
-code 2: form Ordinary
+code 2
 declaration 1 20:9
 2  Binary 20:25
 6  LoadBoxed 21:25
@@ -24,7 +24,7 @@ declaration 1 20:9
 25  Binary 21:128
 26  TemplatePart 21:112
 28  TemplatePart 21:141
-code 3: form Ordinary
+code 3
 0  LoadBoxed 46:3
 3  Binary 46:11
 5  GetIndex 46:3
@@ -32,7 +32,7 @@ code 3: form Ordinary
 10  Binary 46:22
 11  Binary 46:3
 12  SetIndex 46:3
-code 4: form Ordinary
+code 4
 0  LoadBoxed 49:11
 3  Binary 49:19
 4  GetIndex 49:16
@@ -40,7 +40,7 @@ code 4: form Ordinary
 8  Binary 49:26
 10  Binary 49:39
 12  Binary 49:44
-code 5: form Ordinary
+code 5
 0  LoadBoxed 52:3
 3  Binary 52:11
 5  GetIndex 52:3
@@ -49,7 +49,7 @@ code 5: form Ordinary
 11  Unary 52:20
 12  Binary 52:3
 13  SetIndex 52:3
-code 6: form Ordinary
+code 6
 declaration 1 69:9
 0  LoadBoxed 69:13
 3  Binary 69:24
@@ -57,7 +57,7 @@ declaration 1 69:9
 8  Binary 70:12
 15  Binary 70:33
 16  Binary 70:26
-code 7: form Ordinary
+code 7
 declaration 1 84:7
 declaration 2 85:7
 4  Binary 85:13
@@ -65,22 +65,22 @@ declaration 2 85:7
 13  Binary 87:12
 14  Binary 87:5
 17  UpdateLocal 88:5
-code 8: form Ordinary
+code 8
 2  Binary 29:37
-code 9: form Ordinary
+code 9
 2  Binary 29:61
-code 10: form Ordinary
+code 10
 2  Binary 29:86
-code 11: form Ordinary
+code 11
 2  Binary 58:39
-code 12: form Ordinary
+code 12
 0  LoadBoxed 72:46
 3  Binary 72:54
 4  Call 72:51
-code 13: form Ordinary
+code 13
 2  Unary 92:96
 3  Binary 92:94
-code 14 (main): form Ordinary
+code 14 (main)
 declaration 0 6:7
 declaration 1 7:7
 declaration 2 8:7

@@ -59,7 +59,6 @@ a	18	capture	CapturesNothing
 a	18	at	5	5
 n	12	finalizer	NoFinally
 a	9	capture	CapturesNothing
-a	9	form	Ordinary
 a	9	at	2	1
 a	8	2	Local	0	1
 n	1	statements	Expression

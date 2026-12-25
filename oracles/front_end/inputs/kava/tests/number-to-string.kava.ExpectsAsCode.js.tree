@@ -572,7 +572,6 @@ a	214	1	4030000000000000
 a	214	2	Integer
 a	210	3	21	21
 a	207	capture	CapturesNothing
-a	207	form	Ordinary
 a	207	at	20	1
 a	206	2	Local	0	9
 n	1	statements	Expression

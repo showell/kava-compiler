@@ -64,11 +64,9 @@ n	21	statements	Return
 n	28	1	Boolean
 a	29	1	False
 a	21	capture	CapturesNothing
-a	21	form	Ordinary
 a	21	at	3	18
 a	16	3	3	17
 a	3	capture	Captures
-a	3	form	Ordinary
 a	3	at	1	1
 a	2	2	Local	0	0
 n	1	statements	Expression

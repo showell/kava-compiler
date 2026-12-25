@@ -1,4 +1,4 @@
-code 0 (main): form Ordinary
+code 0 (main)
 declaration 0 1:12
 2  MakeArray 1:18
 3  CheckDestructurable 1:7

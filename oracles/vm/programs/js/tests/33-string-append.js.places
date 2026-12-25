@@ -1,11 +1,11 @@
-code 0: form Ordinary
+code 0
 0  UpdateBoxed 9:3
 3  StoreBoxed 10:3
-code 1: form Ordinary
+code 1
 2  Binary 31:24
 3  StoreBoxed 31:24
 5  LoadBoxed 31:39
-code 2: form Ordinary
+code 2
 declaration 0 30:7
 declaration 1 31:9
 2  MakeClosure 31:15
@@ -15,7 +15,7 @@ declaration 1 31:9
 10  Call 32:16
 12  LoadBoxed 33:10
 14  Call 33:13
-code 3 (main): form Ordinary
+code 3 (main)
 declaration 0 1:5
 declaration 1 7:5
 declaration 3 15:5

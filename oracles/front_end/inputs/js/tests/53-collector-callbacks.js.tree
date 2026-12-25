@@ -106,7 +106,6 @@ a	46	1	n
 a	46	2	Local	0	0
 a	46	3	10	10
 a	3	capture	CapturesNothing
-a	3	form	Ordinary
 a	3	at	4	1
 a	2	2	Local	0	0
 n	1	statements	Declare
@@ -219,7 +218,6 @@ n	78	statements	Return
 n	99	1	Boolean
 a	100	1	True
 a	78	capture	CapturesNothing
-a	78	form	Ordinary
 a	78	at	14	23
 a	73	3	14	22
 a	69	at	14	7
@@ -257,7 +255,6 @@ a	115	3	22	29
 a	114	2	n
 a	114	3	22	30
 a	111	capture	CapturesNothing
-a	111	form	Ordinary
 a	111	at	22	22
 a	106	3	22	21
 a	102	3	22	12
@@ -347,7 +344,6 @@ a	153	1	0000000000000000
 a	153	2	Integer
 a	151	4	29	12
 a	137	capture	CapturesNothing
-a	137	form	Ordinary
 a	137	at	25	22
 a	132	3	25	21
 a	128	at	25	7
@@ -462,7 +458,6 @@ a	203	2	n
 a	203	3	36	17
 a	200	4	36	14
 a	194	capture	CapturesNothing
-a	194	form	Ordinary
 a	194	at	34	31
 a	187	3	34	30
 a	183	at	34	7
@@ -500,7 +495,6 @@ a	219	3	38	31
 a	218	2	n
 a	218	3	38	32
 a	215	capture	CapturesNothing
-a	215	form	Ordinary
 a	215	at	38	24
 a	210	3	38	23
 a	206	3	38	12
@@ -625,7 +619,6 @@ a	280	2	v
 a	280	3	43	15
 a	278	4	43	12
 a	259	capture	CapturesNothing
-a	259	form	Ordinary
 a	259	at	41	27
 a	252	3	41	23
 a	248	3	41	12
@@ -683,7 +676,6 @@ a	309	1	x
 a	309	2	Local	0	0
 a	309	3	48	12
 a	300	capture	CapturesNothing
-a	300	form	Ordinary
 a	300	at	46	27
 a	289	3	46	26
 a	288	2	map
@@ -704,7 +696,6 @@ a	316	3	49	15
 a	315	2	x
 a	315	3	49	16
 a	312	capture	CapturesNothing
-a	312	form	Ordinary
 a	312	at	49	8
 a	287	3	49	7
 a	283	3	46	12
@@ -780,7 +771,6 @@ a	350	2	n
 a	350	3	53	24
 a	347	4	53	21
 a	338	capture	CapturesNothing
-a	338	form	Ordinary
 a	338	at	51	41
 n	323	2	Single
 n	352	1	ObjectLit

@@ -96,7 +96,6 @@ a	39	1	flags
 a	39	2	Local	0	1
 a	39	3	8	10
 a	3	capture	CapturesNothing
-a	3	form	Ordinary
 a	3	at	5	1
 a	2	2	Local	0	0
 n	1	statements	FunctionDeclaration
@@ -248,7 +247,6 @@ a	73	3	14	49
 a	73	3	14	65
 a	70	3	14	13
 a	41	capture	CapturesNothing
-a	41	form	Ordinary
 a	41	at	10	1
 a	40	2	Local	0	1
 n	1	statements	Expression

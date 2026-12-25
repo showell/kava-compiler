@@ -115,7 +115,6 @@ a	43	1	t
 a	43	2	Local	0	1
 a	43	3	11	10
 a	3	capture	CapturesNothing
-a	3	form	Ordinary
 a	3	at	8	1
 a	2	2	Local	0	0
 n	1	statements	FunctionDeclaration
@@ -359,7 +358,6 @@ a	138	2	Integer
 a	133	4	25	51
 a	121	4	25	38
 a	45	capture	CapturesNothing
-a	45	form	Ordinary
 a	45	at	16	1
 a	44	2	Local	0	1
 n	1	statements	FunctionDeclaration
@@ -659,7 +657,6 @@ a	252	3	36	93
 a	249	3	36	89
 a	227	4	36	78
 a	140	capture	CapturesNothing
-a	140	form	Ordinary
 a	140	at	29	1
 a	139	2	Local	0	2
 n	1	statements	FunctionDeclaration
@@ -982,7 +979,6 @@ a	378	1	t
 a	378	2	Local	0	5
 a	378	3	53	10
 a	255	capture	CapturesNothing
-a	255	form	Ordinary
 a	255	at	41	1
 a	254	2	Local	0	3
 n	1	statements	FunctionDeclaration
@@ -1072,7 +1068,6 @@ a	409	2	length
 a	409	3	59	21
 a	406	3	59	19
 a	380	capture	CapturesNothing
-a	380	form	Ordinary
 a	380	at	57	1
 a	379	2	Local	0	4
 n	1	statements	FunctionDeclaration
@@ -1194,7 +1189,6 @@ a	457	2	Local	0	2
 a	457	3	66	36
 a	447	4	66	34
 a	412	capture	CapturesNothing
-a	412	form	Ordinary
 a	412	at	61	1
 a	411	2	Local	0	5
 n	1	statements	FunctionDeclaration
@@ -1460,7 +1454,6 @@ a	557	1	t
 a	557	2	Local	0	3
 a	557	3	78	10
 a	459	capture	CapturesNothing
-a	459	form	Ordinary
 a	459	at	70	1
 a	458	2	Local	0	6
 n	1	statements	FunctionDeclaration
@@ -1659,7 +1652,6 @@ a	634	1	t
 a	634	2	Local	0	2
 a	634	3	92	10
 a	559	capture	CapturesNothing
-a	559	form	Ordinary
 a	559	at	83	1
 a	558	2	Local	0	7
 n	1	statements	TypeAlias
@@ -1801,7 +1793,6 @@ a	688	1	4022000000000000
 a	688	2	Integer
 a	686	4	99	113
 a	637	capture	CapturesNothing
-a	637	form	Ordinary
 a	637	at	98	1
 a	636	2	Local	0	8
 n	1	statements	FunctionDeclaration
@@ -1992,7 +1983,6 @@ a	756	1	t
 a	756	2	Local	0	2
 a	756	3	106	10
 a	690	capture	CapturesNothing
-a	690	form	Ordinary
 a	690	at	101	1
 a	689	2	Local	0	9
 n	1	statements	FunctionDeclaration
@@ -2422,7 +2412,6 @@ a	924	3	125	40
 a	921	3	125	39
 a	914	4	125	30
 a	758	capture	CapturesNothing
-a	758	form	Ordinary
 a	758	at	112	1
 a	757	2	Local	0	10
 n	1	statements	Expression

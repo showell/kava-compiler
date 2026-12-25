@@ -152,11 +152,9 @@ a	62	1	0000000000000000
 a	62	2	Integer
 a	58	3	10	12
 a	55	capture	CapturesNothing
-a	55	form	Ordinary
 a	55	at	9	3
 a	54	2	Local	0	3
 a	3	capture	Captures
-a	3	form	Ordinary
 a	3	at	1	1
 a	2	2	Local	0	0
 n	1	statements	Expression

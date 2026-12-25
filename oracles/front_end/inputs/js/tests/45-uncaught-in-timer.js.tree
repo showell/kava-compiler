@@ -25,7 +25,6 @@ n	13	1	Text
 a	14	1	first
 a	10	3	3	29
 a	7	capture	CapturesNothing
-a	7	form	Ordinary
 a	7	at	3	12
 n	3	2	Single
 n	15	1	Number
@@ -93,7 +92,6 @@ a	34	capture	CapturesNothing
 a	34	at	7	5
 n	25	finalizer	NoFinally
 a	22	capture	CapturesNothing
-a	22	form	Ordinary
 a	22	at	4	12
 n	18	2	Single
 n	48	1	Number
@@ -136,7 +134,6 @@ a	67	1	not caught
 a	64	3	13	9
 a	63	2	13	3
 a	55	capture	CapturesNothing
-a	55	form	Ordinary
 a	55	at	11	12
 n	51	2	Single
 n	68	1	Number
@@ -168,7 +165,6 @@ n	81	1	Text
 a	82	1	never
 a	78	3	15	29
 a	75	capture	CapturesNothing
-a	75	form	Ordinary
 a	75	at	15	12
 n	71	2	Single
 n	83	1	Number

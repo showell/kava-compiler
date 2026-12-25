@@ -1,22 +1,22 @@
-code 0: form Ordinary
+code 0
 1  MethodLookup 3:29
 3  CallMethod 3:29
-code 1: form Ordinary
+code 1
 declaration 0 7:12
 3  Construct 6:11
 4  Throw 6:5
 9  MethodLookup 8:16
 11  GetProperty 8:18
 12  CallMethod 8:16
-code 2: form Ordinary
+code 2
 1  MethodLookup 12:14
 3  CallMethod 12:14
 7  Construct 13:9
 8  Throw 13:3
-code 3: form Ordinary
+code 3
 1  MethodLookup 15:29
 3  CallMethod 15:29
-code 4 (main): form Ordinary
+code 4 (main)
 1  MakeClosure 3:12
 3  Call 3:11
 6  MakeClosure 4:12

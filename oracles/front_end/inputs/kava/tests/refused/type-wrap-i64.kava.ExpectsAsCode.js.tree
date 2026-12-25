@@ -27,7 +27,6 @@ a	11	2	Integer
 a	9	4	3	27
 a	6	3	3	24
 a	3	capture	CapturesNothing
-a	3	form	Ordinary
 a	3	at	2	1
 a	2	2	Local	0	0
 n	1	statements	Expression

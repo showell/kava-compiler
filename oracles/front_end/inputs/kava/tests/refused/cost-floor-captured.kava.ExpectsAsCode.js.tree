@@ -144,7 +144,6 @@ a	58	1	left
 a	58	2	Local	1	0
 a	58	3	6	57
 a	49	capture	CapturesNothing
-a	49	form	Ordinary
 a	49	at	6	19
 a	44	at	6	11
 n	34	statements	For
@@ -219,7 +218,6 @@ a	84	1	count
 a	84	2	Local	0	2
 a	84	3	10	10
 a	3	capture	Captures
-a	3	form	Ordinary
 a	3	at	1	1
 a	2	2	Local	0	0
 n	1	statements	Expression

@@ -89,7 +89,6 @@ a	43	1	4000000000000000
 a	43	2	Integer
 a	41	4	2	29
 a	38	capture	CapturesNothing
-a	38	form	Ordinary
 a	38	at	2	20
 a	33	3	2	19
 a	29	3	2	12
@@ -136,7 +135,6 @@ a	61	1	0000000000000000
 a	61	2	Integer
 a	57	4	3	36
 a	54	capture	CapturesNothing
-a	54	form	Ordinary
 a	54	at	3	23
 a	49	3	3	22
 a	45	3	3	12
@@ -180,7 +178,6 @@ a	77	2	Local	0	1
 a	77	3	4	37
 a	75	4	4	35
 a	72	capture	CapturesNothing
-a	72	form	Ordinary
 a	72	at	4	23
 n	67	2	Single
 n	78	1	Number
@@ -218,7 +215,6 @@ a	91	2	Local	0	1
 a	91	3	4	68
 a	89	4	4	66
 a	86	capture	CapturesNothing
-a	86	form	Ordinary
 a	86	at	4	54
 a	81	3	4	53
 a	63	3	4	12
@@ -259,7 +255,6 @@ a	107	1	4022000000000000
 a	107	2	Integer
 a	105	4	5	30
 a	102	capture	CapturesNothing
-a	102	form	Ordinary
 a	102	at	5	21
 a	97	3	5	20
 n	93	2	Single
@@ -290,7 +285,6 @@ a	119	1	0000000000000000
 a	119	2	Integer
 a	117	4	5	54
 a	114	capture	CapturesNothing
-a	114	form	Ordinary
 a	114	at	5	45
 a	109	3	5	44
 n	93	2	Single
@@ -321,7 +315,6 @@ a	131	1	4010000000000000
 a	131	2	Integer
 a	129	4	5	77
 a	126	capture	CapturesNothing
-a	126	form	Ordinary
 a	126	at	5	68
 a	121	3	5	67
 n	93	2	Single
@@ -352,7 +345,6 @@ a	143	1	4010000000000000
 a	143	2	Integer
 a	141	4	5	105
 a	138	capture	CapturesNothing
-a	138	form	Ordinary
 a	138	at	5	96
 a	133	3	5	95
 a	93	3	5	12
@@ -410,7 +402,6 @@ a	165	3	6	58
 a	157	3	6	46
 n	152	3	Empty
 a	150	capture	CapturesNothing
-a	150	form	Ordinary
 a	150	at	6	12
 a	145	3	6	11
 n	1	statements	Expression
@@ -545,10 +536,8 @@ a	224	3	8	38
 a	221	3	8	37
 a	218	3	8	35
 a	215	capture	CapturesNothing
-a	215	form	Ordinary
 a	215	at	8	27
 a	211	capture	Captures
-a	211	form	Ordinary
 a	211	at	8	17
 a	206	at	8	7
 n	1	statements	Expression
@@ -586,7 +575,6 @@ a	240	1	3ff0000000000000
 a	240	2	Integer
 a	238	4	9	30
 a	235	capture	CapturesNothing
-a	235	form	Ordinary
 a	235	at	9	21
 n	231	2	Single
 n	241	1	Function
@@ -607,7 +595,6 @@ a	248	1	4024000000000000
 a	248	2	Integer
 a	246	4	9	44
 a	243	capture	CapturesNothing
-a	243	form	Ordinary
 a	243	at	9	35
 a	231	3	9	20
 n	230	2	Single

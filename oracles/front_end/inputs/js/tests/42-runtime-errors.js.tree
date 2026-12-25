@@ -36,7 +36,6 @@ a	20	3	6	12
 a	19	2	x
 a	19	3	6	13
 a	10	capture	CapturesNothing
-a	10	form	Ordinary
 a	10	at	4	3
 n	7	1	Single
 n	21	1	Function
@@ -67,7 +66,6 @@ a	33	3	10	13
 a	32	2	y
 a	32	3	10	15
 a	23	capture	CapturesNothing
-a	23	form	Ordinary
 a	23	at	8	3
 n	7	1	Single
 n	35	1	Function
@@ -100,7 +98,6 @@ a	49	1	3ff0000000000000
 a	49	2	Integer
 a	46	4	14	5
 a	37	capture	CapturesNothing
-a	37	form	Ordinary
 a	37	at	12	3
 n	7	1	Single
 n	50	1	Function
@@ -134,7 +131,6 @@ a	64	1	3ff0000000000000
 a	64	2	Integer
 a	60	4	18	5
 a	52	capture	CapturesNothing
-a	52	form	Ordinary
 a	52	at	16	3
 n	7	1	Single
 n	65	1	Function
@@ -163,7 +159,6 @@ a	77	2	Local	0	0
 a	77	3	22	5
 a	76	3	22	6
 a	67	capture	CapturesNothing
-a	67	form	Ordinary
 a	67	at	20	3
 n	7	1	Single
 n	78	1	Function
@@ -193,7 +188,6 @@ a	90	2	f
 a	90	3	26	6
 a	89	3	26	8
 a	80	capture	CapturesNothing
-a	80	form	Ordinary
 a	80	at	24	3
 n	7	1	Single
 n	92	1	Function
@@ -230,7 +224,6 @@ a	107	2	b
 a	107	3	30	8
 a	106	3	30	10
 a	94	capture	CapturesNothing
-a	94	form	Ordinary
 a	94	at	28	3
 n	7	1	Single
 n	110	1	Function
@@ -267,7 +260,6 @@ a	126	2	Integer
 a	124	3	34	6
 a	123	3	34	9
 a	112	capture	CapturesNothing
-a	112	form	Ordinary
 a	112	at	32	3
 n	7	1	Single
 n	127	1	Function
@@ -293,7 +285,6 @@ n	139	1	Number
 a	140	1	3ff0000000000000
 a	140	2	Integer
 a	137	capture	CapturesNothing
-a	137	form	Ordinary
 a	137	at	37	15
 a	132	at	37	11
 n	129	statements	Expression
@@ -306,7 +297,6 @@ a	144	3	38	5
 a	143	3	38	6
 a	142	3	38	8
 a	129	capture	Captures
-a	129	form	Ordinary
 a	129	at	36	3
 n	7	1	Single
 n	145	1	Function
@@ -319,7 +309,6 @@ a	150	1	notDeclared
 a	150	2	Undeclared
 a	150	3	40	9
 a	147	capture	CapturesNothing
-a	147	form	Ordinary
 a	147	at	40	3
 n	7	1	Single
 n	151	1	Function
@@ -352,7 +341,6 @@ a	164	1	4000000000000000
 a	164	2	Integer
 a	162	4	43	5
 a	153	capture	CapturesNothing
-a	153	form	Ordinary
 a	153	at	41	3
 n	7	1	Single
 n	165	1	Function
@@ -381,7 +369,6 @@ a	176	2	Integer
 a	174	4	46	15
 a	170	at	46	9
 a	167	capture	CapturesNothing
-a	167	form	Ordinary
 a	167	at	45	3
 n	7	1	Single
 n	177	1	Function
@@ -417,7 +404,6 @@ n	183	rest	NoRest
 a	182	names	a
 a	182	names	b
 a	182	capture	CapturesNothing
-a	182	form	Ordinary
 a	182	at	49	5
 a	181	2	Local	0	0
 n	179	statements	Expression
@@ -428,7 +414,6 @@ a	196	2	Local	0	0
 a	196	3	50	5
 a	195	3	50	6
 a	179	capture	Captures
-a	179	form	Ordinary
 a	179	at	48	3
 n	7	1	Single
 n	197	1	Function
@@ -465,7 +450,6 @@ a	212	1	3ff0000000000000
 a	212	2	Integer
 a	208	at	54	9
 a	199	capture	CapturesNothing
-a	199	form	Ordinary
 a	199	at	52	3
 n	7	1	Single
 n	213	1	Function
@@ -534,7 +518,6 @@ n	241	scoping	Unscoped
 a	241	capture	CapturesNothing
 a	224	capture	CapturesNothing
 a	215	capture	CapturesNothing
-a	215	form	Ordinary
 a	215	at	56	3
 n	7	1	Single
 n	243	1	Function
@@ -585,7 +568,6 @@ n	254	scoping	Scoped
 a	265	1	x
 a	254	capture	CapturesNothing
 a	245	capture	CapturesNothing
-a	245	form	Ordinary
 a	245	at	61	3
 n	7	1	Single
 n	266	1	Function
@@ -601,7 +583,6 @@ a	273	2	Integer
 a	272	2	68	10
 a	271	2	68	9
 a	268	capture	CapturesNothing
-a	268	form	Ordinary
 a	268	at	68	3
 n	7	1	Single
 n	274	1	Function
@@ -642,7 +623,6 @@ a	290	capture	CapturesNothing
 a	285	capture	CapturesNothing
 a	285	at	71	16
 a	276	capture	CapturesNothing
-a	276	form	Ordinary
 a	276	at	69	3
 n	7	1	Single
 n	292	1	Function
@@ -683,7 +663,6 @@ a	311	2	Local	0	0
 a	311	3	76	17
 a	303	at	76	11
 a	294	capture	CapturesNothing
-a	294	form	Ordinary
 a	294	at	74	3
 n	7	1	Single
 n	312	1	Function
@@ -723,7 +702,6 @@ a	331	2	Local	0	0
 a	331	3	80	19
 a	323	at	80	11
 a	314	capture	CapturesNothing
-a	314	form	Ordinary
 a	314	at	78	3
 n	7	1	Single
 n	332	1	Function
@@ -770,7 +748,6 @@ a	354	2	p
 a	354	3	84	20
 a	346	at	84	11
 a	334	capture	CapturesNothing
-a	334	form	Ordinary
 a	334	at	82	3
 n	7	1	Single
 n	356	1	Function
@@ -798,7 +775,6 @@ n	363	default	NoDefault
 n	362	rest	NoRest
 a	361	names	a
 a	361	capture	CapturesNothing
-a	361	form	Ordinary
 a	361	at	87	5
 a	360	2	Local	0	0
 n	358	statements	Expression
@@ -811,7 +787,6 @@ n	373	2	Single
 n	375	1	Null
 a	373	3	88	6
 a	358	capture	Captures
-a	358	form	Ordinary
 a	358	at	86	3
 n	7	1	Single
 n	377	1	Function
@@ -838,7 +813,6 @@ n	384	default	NoDefault
 n	383	rest	NoRest
 a	382	names	a
 a	382	capture	CapturesNothing
-a	382	form	Ordinary
 a	382	at	91	5
 a	381	2	Local	0	0
 n	379	statements	Expression
@@ -853,7 +827,6 @@ a	397	1	4014000000000000
 a	397	2	Integer
 a	394	3	92	6
 a	379	capture	Captures
-a	379	form	Ordinary
 a	379	at	90	3
 n	7	1	Single
 n	398	1	Function
@@ -883,7 +856,6 @@ n	403	init	Initialized
 n	414	1	ObjectLit
 a	403	at	95	11
 a	400	capture	CapturesNothing
-a	400	form	Ordinary
 a	400	at	94	3
 n	7	1	Single
 n	416	1	Function
@@ -912,11 +884,9 @@ a	429	1	a
 a	429	2	Local	0	0
 a	429	3	97	29
 a	426	capture	CapturesNothing
-a	426	form	Ordinary
 a	426	at	97	19
 a	421	3	97	18
 a	418	capture	Captures
-a	418	form	Ordinary
 a	418	at	97	3
 n	7	1	Single
 n	430	1	Function
@@ -949,7 +919,6 @@ a	443	2	Local	0	0
 a	443	3	100	9
 a	442	3	100	5
 a	432	capture	CapturesNothing
-a	432	form	Ordinary
 a	432	at	98	3
 n	7	1	Single
 n	444	1	Function
@@ -982,7 +951,6 @@ a	457	2	Integer
 a	455	4	104	18
 a	452	3	104	15
 a	449	capture	CapturesNothing
-a	449	form	Ordinary
 a	449	at	103	5
 a	448	2	Local	0	0
 n	446	statements	Expression
@@ -997,7 +965,6 @@ a	462	1	0000000000000000
 a	462	2	Integer
 a	459	3	106	6
 a	446	capture	Captures
-a	446	form	Ordinary
 a	446	at	102	3
 a	7	2	3	15
 a	3	at	3	7

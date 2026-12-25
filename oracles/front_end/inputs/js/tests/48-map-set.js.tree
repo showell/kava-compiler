@@ -1000,7 +1000,6 @@ a	445	3	40	53
 a	445	3	40	58
 a	441	3	40	43
 a	438	capture	CapturesNothing
-a	438	form	Ordinary
 a	438	at	40	16
 a	433	3	40	15
 n	1	statements	Expression
@@ -1102,7 +1101,6 @@ a	491	3	43	68
 a	487	4	43	63
 a	483	3	43	56
 a	480	capture	CapturesNothing
-a	480	form	Ordinary
 a	480	at	43	29
 a	468	3	43	28
 n	1	statements	Expression

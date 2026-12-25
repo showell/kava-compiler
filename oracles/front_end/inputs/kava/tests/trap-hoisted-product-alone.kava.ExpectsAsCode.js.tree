@@ -147,7 +147,6 @@ a	54	1	total
 a	54	2	Local	0	5
 a	54	3	10	10
 a	3	capture	CapturesNothing
-a	3	form	Ordinary
 a	3	at	3	1
 a	2	2	Local	0	0
 n	1	statements	Expression

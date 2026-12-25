@@ -176,11 +176,9 @@ a	72	1	0000000000000000
 a	72	2	Integer
 a	68	3	11	12
 a	65	capture	CapturesNothing
-a	65	form	Ordinary
 a	65	at	10	3
 a	64	2	Local	0	4
 a	3	capture	Captures
-a	3	form	Ordinary
 a	3	at	1	1
 a	2	2	Local	0	0
 n	1	statements	Expression

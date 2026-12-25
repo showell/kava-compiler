@@ -47,7 +47,6 @@ a	18	4	5	7
 n	12	scoping	Unscoped
 a	12	capture	CapturesNothing
 a	9	capture	CapturesNothing
-a	9	form	Ordinary
 a	9	at	2	1
 a	8	2	Local	0	1
 n	1	statements	Expression

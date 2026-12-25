@@ -1,4 +1,4 @@
-code 0: form Ordinary
+code 0
 0  LoadBoxed 24:24
 1  GetProperty 24:29
 2  LoadBoxed 24:34
@@ -8,7 +8,7 @@ code 0: form Ordinary
 6  GetProperty 24:49
 7  GetProperty 24:52
 8  Binary 24:42
-code 1: form Ordinary
+code 1
 declaration 2 20:9
 declaration 3 22:9
 declaration 4 24:9
@@ -25,7 +25,7 @@ declaration 4 24:9
 17  MakeClosure 24:18
 20  LoadBoxed 25:12
 22  LoadBoxed 25:19
-code 2: form Ordinary
+code 2
 declaration 1 31:9
 declaration 2 33:9
 0  LoadBoxed 31:19
@@ -39,11 +39,11 @@ declaration 2 33:9
 23  Binary 34:57
 25  Binary 34:80
 26  Call 34:45
-code 3: form Ordinary
+code 3
 2  MethodLookup 60:62
 3  CallMethod 60:62
 4  Binary 60:52
-code 4 (main): form Ordinary
+code 4 (main)
 declaration 0 11:7
 declaration 1 12:7
 declaration 2 13:7

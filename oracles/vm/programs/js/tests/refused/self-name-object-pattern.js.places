@@ -1,13 +1,13 @@
-code 0: form Ordinary
+code 0
 4  CheckDestructurable 1:30
 7  GetProperty 1:30
 10  LoadBoxed 1:69
 11  Unary 1:62
-code 1: form Ordinary
+code 1
 declaration 0 1:11
 0  MakeClosure 1:11
 2  LoadBoxed 1:11
-code 2 (main): form Ordinary
+code 2 (main)
 declaration 0 1:7
 0  MakeClosure 1:11
 1  Call 1:11

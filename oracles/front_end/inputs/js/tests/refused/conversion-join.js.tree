@@ -34,7 +34,6 @@ n	17	statements	Return
 n	19	1	Text
 a	20	1	O!
 a	17	capture	CapturesNothing
-a	17	form	Ordinary
 a	17	at	3	13
 a	9	at	3	7
 n	1	statements	Expression

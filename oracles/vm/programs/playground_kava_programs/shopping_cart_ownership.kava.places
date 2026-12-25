@@ -1,19 +1,19 @@
-code 0: form Ordinary
+code 0
 1  MethodLookup 12:12
 3  CallMethod 12:12
-code 1: form Ordinary
+code 1
 declaration 2 17:7
 declaration 5 20:14
 3  IterStart 20:14
 11  Binary 20:31
 13  UpdateLocal 20:41
-code 2: form Ordinary
+code 2
 declaration 1 26:11
 declaration 4 27:14
 3  IterStart 27:14
 11  Binary 27:38
 12  AppendLocal 27:25
-code 3 (main): form Ordinary
+code 3 (main)
 declaration 3 31:9
 declaration 4 39:7
 0  MakeClosure 11:1

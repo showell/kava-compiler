@@ -1,15 +1,15 @@
-code 0: form Ordinary
+code 0
 0  UpdateBoxed 4:15
-code 1: form Ordinary
+code 1
 0  UpdateBoxed 5:17
-code 2: form Ordinary
+code 2
 0  LoadBoxed 6:16
-code 3: form Ordinary
+code 3
 declaration 0 2:7
 3  MakeClosure 4:9
 5  MakeClosure 5:11
 7  MakeClosure 6:10
-code 4 (main): form Ordinary
+code 4 (main)
 declaration 1 9:7
 declaration 2 10:7
 0  MakeClosure 1:1

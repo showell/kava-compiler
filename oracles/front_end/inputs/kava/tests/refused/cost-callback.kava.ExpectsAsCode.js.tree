@@ -43,11 +43,9 @@ a	18	2	Local	0	0
 a	18	3	2	39
 a	14	3	2	38
 a	11	capture	CapturesNothing
-a	11	form	Ordinary
 a	11	at	2	20
 a	6	3	2	19
 a	3	capture	Captures
-a	3	form	Ordinary
 a	3	at	1	1
 a	2	2	Local	0	0
 n	1	scoping	Scoped

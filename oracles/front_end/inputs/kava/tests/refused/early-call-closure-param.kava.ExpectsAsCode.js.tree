@@ -35,7 +35,6 @@ a	16	1	3ff0000000000000
 a	16	2	Integer
 a	14	4	3	38
 a	11	capture	CapturesNothing
-a	11	form	Ordinary
 a	11	at	3	13
 a	6	at	3	9
 n	3	statements	Return
@@ -57,7 +56,6 @@ a	23	2	Local	1	1
 a	23	3	4	17
 a	18	4	4	15
 a	3	capture	Captures
-a	3	form	Ordinary
 a	3	at	2	1
 a	2	2	Local	0	0
 n	1	statements	Expression

@@ -71,7 +71,6 @@ a	28	1	t
 a	28	2	Local	0	1
 a	28	3	6	10
 a	3	capture	CapturesNothing
-a	3	form	Ordinary
 a	3	at	1	1
 a	2	2	Local	0	0
 n	1	statements	FunctionDeclaration
@@ -95,7 +94,6 @@ a	36	2	Local	0	0
 a	36	3	9	15
 a	33	3	9	14
 a	30	capture	CapturesNothing
-a	30	form	Ordinary
 a	30	at	8	1
 a	29	2	Local	0	1
 n	1	statements	Expression

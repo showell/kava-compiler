@@ -104,7 +104,6 @@ a	43	1	0000000000000000
 a	43	2	Integer
 a	36	4	12	26
 a	33	capture	CapturesNothing
-a	33	form	Ordinary
 a	33	at	11	1
 a	32	2	Local	0	4
 n	1	statements	FunctionDeclaration
@@ -135,7 +134,6 @@ a	52	2	Local	0	1
 a	52	3	16	31
 a	48	4	16	29
 a	45	capture	CapturesNothing
-a	45	form	Ordinary
 a	45	at	15	1
 a	44	2	Local	0	5
 n	1	statements	FunctionDeclaration
@@ -245,7 +243,6 @@ a	65	3	21	78
 a	65	3	21	112
 a	65	3	21	141
 a	54	capture	CapturesNothing
-a	54	form	Ordinary
 a	54	at	19	1
 a	53	2	Local	0	6
 n	1	statements	Declare
@@ -381,7 +378,6 @@ a	141	1	3ff0000000000000
 a	141	2	Integer
 a	139	4	29	37
 a	136	capture	CapturesNothing
-a	136	form	Ordinary
 a	136	at	29	28
 a	131	3	29	27
 n	125	2	Single
@@ -412,7 +408,6 @@ a	153	1	3ff0000000000000
 a	153	2	Integer
 a	151	4	29	61
 a	148	capture	CapturesNothing
-a	148	form	Ordinary
 a	148	at	29	52
 a	143	3	29	51
 n	125	2	Single
@@ -443,7 +438,6 @@ a	165	1	3ff0000000000000
 a	165	2	Integer
 a	163	4	29	86
 a	160	capture	CapturesNothing
-a	160	form	Ordinary
 a	160	at	29	77
 a	155	3	29	76
 a	125	3	29	12
@@ -771,7 +765,6 @@ a	296	4	46	28
 a	294	4	46	22
 a	288	4	46	3
 a	285	capture	CapturesNothing
-a	285	form	Ordinary
 a	285	at	45	1
 a	284	2	Local	0	10
 n	1	statements	FunctionDeclaration
@@ -823,7 +816,6 @@ a	315	1	3ff0000000000000
 a	315	2	Integer
 a	303	4	49	44
 a	300	capture	CapturesNothing
-a	300	form	Ordinary
 a	300	at	48	1
 a	299	2	Local	0	11
 n	1	statements	FunctionDeclaration
@@ -871,7 +863,6 @@ a	327	4	52	24
 a	326	3	52	20
 a	320	4	52	3
 a	317	capture	CapturesNothing
-a	317	form	Ordinary
 a	317	at	51	1
 a	316	2	Local	0	12
 n	1	statements	ForOf
@@ -984,7 +975,6 @@ a	381	1	0000000000000000
 a	381	2	Integer
 a	379	4	58	39
 a	376	capture	CapturesNothing
-a	376	form	Ordinary
 a	376	at	58	30
 a	371	3	58	29
 a	365	3	58	12
@@ -1185,7 +1175,6 @@ a	465	2	Integer
 a	463	4	70	33
 a	461	4	70	26
 a	443	capture	CapturesNothing
-a	443	form	Ordinary
 a	443	at	68	1
 a	442	2	Local	0	15
 n	1	statements	Expression
@@ -1247,7 +1236,6 @@ a	490	2	Integer
 a	488	4	72	54
 a	485	3	72	51
 a	482	capture	CapturesNothing
-a	482	form	Ordinary
 a	482	at	72	39
 a	477	3	72	38
 a	467	3	72	12
@@ -1464,7 +1452,6 @@ a	572	1	n
 a	572	2	Local	0	1
 a	572	3	90	10
 a	538	capture	CapturesNothing
-a	538	form	Ordinary
 a	538	at	83	1
 a	537	2	Local	0	17
 n	1	statements	Expression
@@ -1567,7 +1554,6 @@ a	617	3	92	97
 a	616	3	92	96
 a	614	4	92	94
 a	611	capture	CapturesNothing
-a	611	form	Ordinary
 a	611	at	92	85
 a	597	3	92	84
 a	574	3	92	12

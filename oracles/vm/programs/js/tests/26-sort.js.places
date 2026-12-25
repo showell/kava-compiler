@@ -1,14 +1,14 @@
-code 0: form Ordinary
+code 0
 2  Binary 2:60
-code 1: form Ordinary
+code 1
 2  Binary 2:94
-code 2: form Ordinary
+code 2
 1  GetProperty 9:24
 3  GetProperty 9:32
 4  Binary 9:29
-code 3: form Ordinary
+code 3
 1  GetProperty 10:32
-code 4 (main): form Ordinary
+code 4 (main)
 declaration 0 1:7
 declaration 1 3:7
 6  MakeArray 1:12

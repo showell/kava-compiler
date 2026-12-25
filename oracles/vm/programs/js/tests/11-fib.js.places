@@ -1,4 +1,4 @@
-code 0: form Ordinary
+code 0
 2  Binary 2:9
 6  LoadBoxed 3:10
 9  Binary 3:16
@@ -7,7 +7,7 @@ code 0: form Ordinary
 14  Binary 3:29
 15  Call 3:26
 16  Binary 3:21
-code 1 (main): form Ordinary
+code 1 (main)
 declaration 1 5:7
 declaration 2 6:10
 0  MakeClosure 1:1

@@ -99,7 +99,6 @@ a	40	1	t
 a	40	2	Local	0	2
 a	40	3	7	10
 a	3	capture	CapturesNothing
-a	3	form	Ordinary
 a	3	at	1	1
 a	2	2	Local	0	0
 n	1	scoping	Scoped

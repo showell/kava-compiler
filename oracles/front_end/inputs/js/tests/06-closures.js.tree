@@ -26,10 +26,8 @@ a	12	2	Local	1	0
 a	12	3	2	21
 a	10	4	2	19
 a	7	capture	CapturesNothing
-a	7	form	Ordinary
 a	7	at	2	10
 a	3	capture	Captures
-a	3	form	Ordinary
 a	3	at	1	1
 a	2	2	Local	0	0
 n	1	statements	Declare
@@ -198,7 +196,6 @@ a	87	2	Local	1	0
 a	87	3	9	21
 a	85	4	9	19
 a	82	capture	CapturesNothing
-a	82	form	Ordinary
 a	82	at	9	11
 a	77	3	9	10
 n	75	scoping	Unscoped
@@ -237,7 +234,6 @@ a	103	2	Local	0	0
 a	103	3	11	27
 a	102	3	11	28
 a	99	capture	CapturesNothing
-a	99	form	Ordinary
 a	99	at	11	20
 a	94	3	11	19
 a	90	3	11	12
@@ -281,7 +277,6 @@ a	122	1	shared
 a	122	2	Local	1	4
 a	122	3	13	38
 a	116	capture	CapturesNothing
-a	116	form	Ordinary
 a	116	at	13	13
 a	111	at	13	7
 n	1	statements	Expression

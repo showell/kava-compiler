@@ -1,7 +1,7 @@
-code 0: form Ordinary
+code 0
 2  Binary 11:12
 4  Binary 11:16
-code 1 (main): form Ordinary
+code 1 (main)
 declaration 0 4:7
 declaration 1 5:7
 declaration 3 14:7

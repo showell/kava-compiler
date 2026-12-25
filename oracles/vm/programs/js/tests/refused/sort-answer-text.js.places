@@ -1,7 +1,7 @@
-code 0: form Ordinary
+code 0
 3  Binary 2:44
 4  Call 2:41
-code 1 (main): form Ordinary
+code 1 (main)
 1  MethodLookup 2:12
 4  MakeArray 2:13
 5  MethodLookup 2:24

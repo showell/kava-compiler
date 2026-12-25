@@ -239,7 +239,6 @@ a	83	4	15	62
 a	73	4	15	56
 a	70	3	15	23
 a	3	capture	CapturesNothing
-a	3	form	Ordinary
 a	3	at	8	1
 a	2	2	Local	0	0
 n	1	statements	Declare
@@ -491,7 +490,6 @@ a	178	1	41f0000000000000
 a	178	2	Integer
 a	171	4	30	28
 a	111	capture	CapturesNothing
-a	111	form	Ordinary
 a	111	at	23	1
 a	110	2	Local	0	4
 n	1	scoping	Scoped

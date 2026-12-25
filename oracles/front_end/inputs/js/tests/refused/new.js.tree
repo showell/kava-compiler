@@ -7,7 +7,6 @@ a	3	parameters	x
 n	3	binding	Plain
 a	3	names	x
 a	3	capture	CapturesNothing
-a	3	form	Ordinary
 a	3	at	1	1
 a	2	2	Local	0	0
 n	1	statements	Declare

@@ -1,8 +1,8 @@
-code 0: form Ordinary
+code 0
 0  LoadBoxed 5:20
 2  SetProperty 5:20
 6  Binary 5:43
-code 1 (main): form Ordinary
+code 1 (main)
 declaration 0 4:7
 1  MethodLookup 3:12
 3  CallMethod 3:12

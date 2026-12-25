@@ -1,4 +1,4 @@
-code 0: form Ordinary
+code 0
 declaration 1 5:11
 0  LoadBoxed 4:9
 2  GetIndex 4:14
@@ -9,10 +9,10 @@ declaration 1 5:11
 12  Call 5:16
 14  LoadBoxed 6:5
 17  SetIndex 6:5
-code 1: form Ordinary
+code 1
 declaration 1 2:9
 2  MakeClosure 3:10
-code 2: form Ordinary
+code 2
 declaration 1 17:9
 2  Binary 15:9
 6  LoadBoxed 16:7
@@ -29,9 +29,9 @@ declaration 1 17:9
 26  Binary 17:24
 28  LoadBoxed 18:3
 31  SetIndex 18:3
-code 3: form Ordinary
+code 3
 2  Binary 10:29
-code 4 (main): form Ordinary
+code 4 (main)
 declaration 1 10:7
 declaration 2 11:7
 declaration 3 13:7

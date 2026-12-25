@@ -425,7 +425,7 @@ and print_expressions printer ~parent ~field expressions =
 
 and print_function : 'name. printer -> parent:int -> field:string -> name_text:('name -> string) -> 'name Ast.js_function_shape -> unit =
  fun printer ~parent ~field ~name_text
-    ({ name = function_name; parameters = function_parameters; result = function_result; locals = function_locals; statements = function_statements; captures = function_captures; form = function_form; position = function_position } :
+    ({ name = function_name; parameters = function_parameters; result = function_result; locals = function_locals; statements = function_statements; captures = function_captures; position = function_position } :
       _ Ast.js_function_shape) ->
   let id = print_node printer ~parent ~field "FunctionDefinition" in
   print_text printer ~parent:id ~field:"name" (name_text function_name);
@@ -443,8 +443,6 @@ and print_function : 'name. printer -> parent:int -> field:string -> name_text:(
   print_texts printer ~parent:id ~field:"names" function_locals;
   print_statements printer ~parent:id ~field:"statements" function_statements;
   print_attribute printer ~parent:id ~field:"capture" [ capture_text function_captures ];
-  let form_text = match function_form with Ordinary -> "Ordinary" in
-  print_attribute printer ~parent:id ~field:"form" [ form_text ];
   print_place printer ~parent:id ~field:"at" function_position
 
 and print_parameter_binding printer ~parent ~field (binding : Ast.js_parameter_binding) =

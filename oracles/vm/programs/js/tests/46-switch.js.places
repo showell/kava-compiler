@@ -1,5 +1,5 @@
-code 0: form Ordinary
-code 1: form Ordinary
+code 0
+code 1
 declaration 1 19:9
 0  MakeArray 19:16
 18  MethodLookup 22:16
@@ -14,16 +14,16 @@ declaration 1 19:9
 41  CallMethod 31:16
 44  MethodLookup 33:19
 46  CallMethod 33:19
-code 2: form Ordinary
+code 2
 0  LoadBoxed 39:3
 1  MethodLookup 39:14
 3  CallMethod 39:14
-code 3: form Ordinary
+code 3
 declaration 2 71:11
 12  LoadBoxed 72:14
 15  StoreBoxed 74:7
 17  LoadBoxed 75:14
-code 4 (main): form Ordinary
+code 4 (main)
 declaration 2 37:7
 declaration 6 54:10
 declaration 8 59:13

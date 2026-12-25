@@ -1,4 +1,4 @@
-code 0: form Ordinary
+code 0
 declaration 2 2:9
 declaration 3 3:12
 declaration 4 4:11
@@ -27,7 +27,7 @@ declaration 7 7:16
 54  MethodLookup 10:13
 56  CallMethod 10:13
 58  UpdateLocal 3:33
-code 1 (main): form Ordinary
+code 1 (main)
 declaration 1 14:7
 declaration 2 15:5
 declaration 3 16:10

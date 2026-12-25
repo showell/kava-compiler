@@ -27,7 +27,6 @@ n	14	statements	Return
 n	16	1	Text
 a	17	1	P(3)
 a	14	capture	CapturesNothing
-a	14	form	Ordinary
 a	14	at	2	19
 a	3	at	2	7
 n	1	statements	Expression

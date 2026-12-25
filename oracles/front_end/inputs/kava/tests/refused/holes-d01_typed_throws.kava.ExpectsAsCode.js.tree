@@ -25,7 +25,6 @@ a	12	2	Local	1	0
 a	12	3	3	9
 a	11	2	3	3
 a	9	capture	CapturesNothing
-a	9	form	Ordinary
 a	9	at	2	1
 a	8	2	Local	0	1
 n	1	statements	FunctionDeclaration
@@ -73,7 +72,6 @@ a	24	capture	CapturesNothing
 a	24	at	8	5
 n	17	finalizer	NoFinally
 a	14	capture	CapturesNothing
-a	14	form	Ordinary
 a	14	at	5	1
 a	13	2	Local	0	2
 n	1	statements	Expression

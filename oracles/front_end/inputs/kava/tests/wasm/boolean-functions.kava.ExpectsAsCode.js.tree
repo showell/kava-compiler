@@ -26,7 +26,6 @@ a	10	1	0000000000000000
 a	10	2	Integer
 a	6	4	4	16
 a	3	capture	CapturesNothing
-a	3	form	Ordinary
 a	3	at	3	1
 a	2	2	Local	0	0
 n	1	statements	FunctionDeclaration
@@ -60,7 +59,6 @@ a	20	1	b
 a	20	2	Local	0	2
 a	20	3	8	10
 a	12	capture	CapturesNothing
-a	12	form	Ordinary
 a	12	at	6	1
 a	11	2	Local	0	1
 n	1	statements	FunctionDeclaration
@@ -86,7 +84,6 @@ a	27	1	y
 a	27	2	Local	0	1
 a	27	3	11	15
 a	22	capture	CapturesNothing
-a	22	form	Ordinary
 a	22	at	10	1
 a	21	2	Local	0	2
 n	1	statements	FunctionDeclaration
@@ -106,7 +103,6 @@ a	33	2	Local	0	0
 a	33	3	14	11
 a	32	3	14	10
 a	29	capture	CapturesNothing
-a	29	form	Ordinary
 a	29	at	13	1
 a	28	2	Local	0	3
 n	1	statements	Declare
@@ -140,7 +136,6 @@ a	46	1	DEBUG
 a	46	2	Local	1	4
 a	46	3	18	10
 a	43	capture	CapturesNothing
-a	43	form	Ordinary
 a	43	at	17	1
 a	42	2	Local	0	5
 n	1	statements	Declare

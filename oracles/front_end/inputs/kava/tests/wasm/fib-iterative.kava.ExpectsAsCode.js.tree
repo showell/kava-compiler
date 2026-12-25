@@ -133,7 +133,6 @@ a	52	1	a
 a	52	2	Local	0	1
 a	52	3	10	10
 a	3	capture	CapturesNothing
-a	3	form	Ordinary
 a	3	at	2	1
 a	2	2	Local	0	0
 n	1	statements	For

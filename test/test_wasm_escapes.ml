@@ -676,7 +676,7 @@ let () =
       let read, facts, e = analysed "const o: { x: i32 } = { x: 1 };\nprint_line(`${o.x}`);\n" in
       let arrow position statements : Ast.expression =
         Function { name = None; parameters = { each = []; rest = None }; result = Unsaid; locals = []; base = Binding.unminted; statements;
-                   captures = true; form = Ordinary; position; number = 0 }
+                   captures = true; position; number = 0 }
       in
       let decided statements =
         let tree = { read.compilers_tree with statements } in

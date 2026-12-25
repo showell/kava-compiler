@@ -38,7 +38,6 @@ a	16	3	11	12
 a	15	2	length
 a	15	3	11	14
 a	6	capture	CapturesNothing
-a	6	form	Ordinary
 a	6	at	9	3
 a	5	2	Local	0	1
 n	3	statements	Declare
@@ -97,7 +96,6 @@ a	36	3	15	14
 a	35	3	15	19
 a	33	4	15	12
 a	3	capture	Captures
-a	3	form	Ordinary
 a	3	at	8	1
 a	2	2	Local	0	0
 n	1	statements	FunctionDeclaration
@@ -169,7 +167,6 @@ a	61	1	a
 a	61	2	Local	0	1
 a	61	3	25	10
 a	38	capture	CapturesNothing
-a	38	form	Ordinary
 a	38	at	22	1
 a	37	2	Local	0	1
 n	1	statements	FunctionDeclaration
@@ -307,7 +304,6 @@ a	112	1	s
 a	112	2	Local	0	1
 a	112	3	36	10
 a	63	capture	CapturesNothing
-a	63	form	Ordinary
 a	63	at	32	1
 a	62	2	Local	0	2
 n	1	statements	FunctionDeclaration
@@ -457,7 +453,6 @@ a	165	1	s
 a	165	2	Local	0	3
 a	165	3	52	10
 a	114	capture	CapturesNothing
-a	114	form	Ordinary
 a	114	at	43	1
 a	113	2	Local	0	3
 n	1	statements	FunctionDeclaration
@@ -574,7 +569,6 @@ a	211	1	t
 a	211	2	Local	0	1
 a	211	3	65	10
 a	167	capture	CapturesNothing
-a	167	form	Ordinary
 a	167	at	59	1
 a	166	2	Local	0	4
 n	1	statements	FunctionDeclaration
@@ -659,7 +653,6 @@ a	241	1	t
 a	241	2	Local	0	2
 a	241	3	75	10
 a	213	capture	CapturesNothing
-a	213	form	Ordinary
 a	213	at	72	1
 a	212	2	Local	0	5
 n	1	statements	FunctionDeclaration
@@ -741,7 +734,6 @@ a	270	1	t
 a	270	2	Local	0	2
 a	270	3	85	10
 a	243	capture	CapturesNothing
-a	243	form	Ordinary
 a	243	at	82	1
 a	242	2	Local	0	6
 n	1	statements	FunctionDeclaration
@@ -819,7 +811,6 @@ a	299	1	t
 a	299	2	Local	0	1
 a	299	3	95	10
 a	272	capture	CapturesNothing
-a	272	form	Ordinary
 a	272	at	92	1
 a	271	2	Local	0	7
 n	1	statements	FunctionDeclaration
@@ -852,7 +843,6 @@ a	309	2	Local	0	1
 a	309	3	104	16
 a	307	4	104	14
 a	304	capture	CapturesNothing
-a	304	form	Ordinary
 a	304	at	103	3
 a	303	2	Local	0	0
 n	301	statements	Return
@@ -871,7 +861,6 @@ a	316	1	4000000000000000
 a	316	2	Integer
 a	311	3	106	14
 a	301	capture	Captures
-a	301	form	Ordinary
 a	301	at	102	1
 a	300	2	Local	0	8
 n	1	statements	FunctionDeclaration
@@ -898,7 +887,6 @@ a	324	2	Local	0	0
 a	324	3	110	15
 a	321	3	110	14
 a	318	capture	CapturesNothing
-a	318	form	Ordinary
 a	318	at	109	1
 a	317	2	Local	0	9
 n	1	statements	Expression

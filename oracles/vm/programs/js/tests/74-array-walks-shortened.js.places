@@ -1,10 +1,10 @@
-code 0: form Ordinary
+code 0
 2  Binary 9:43
 4  LoadBoxed 9:50
 5  MethodLookup 9:55
 6  CallMethod 9:55
 10  Binary 9:68
-code 1: form Ordinary
+code 1
 2  Binary 12:38
 4  LoadBoxed 12:45
 5  MethodLookup 12:50
@@ -12,7 +12,7 @@ code 1: form Ordinary
 8  LoadBoxed 12:54
 9  MethodLookup 12:63
 11  CallMethod 12:63
-code 2: form Ordinary
+code 2
 2  Binary 15:43
 4  LoadBoxed 15:50
 5  MethodLookup 15:59
@@ -20,13 +20,13 @@ code 2: form Ordinary
 10  LoadBoxed 15:67
 11  MethodLookup 15:80
 13  CallMethod 15:80
-code 3: form Ordinary
+code 3
 2  Binary 17:49
 4  LoadBoxed 17:56
 5  MethodLookup 17:66
 8  CallMethod 17:66
 12  Binary 17:83
-code 4: form Ordinary
+code 4
 2  Binary 21:48
 4  LoadBoxed 21:57
 5  MethodLookup 21:62
@@ -44,7 +44,7 @@ code 4: form Ordinary
 24  Binary 21:110
 26  Binary 21:114
 28  Binary 21:120
-code 5: form Ordinary
+code 5
 2  Binary 23:49
 4  LoadBoxed 23:56
 5  MethodLookup 23:65
@@ -53,7 +53,7 @@ code 5: form Ordinary
 14  Binary 23:88
 16  Binary 23:92
 18  Binary 23:98
-code 6: form Ordinary
+code 6
 2  Binary 25:44
 4  LoadBoxed 25:53
 5  MethodLookup 25:59
@@ -65,12 +65,12 @@ code 6: form Ordinary
 16  Binary 25:90
 18  Binary 25:94
 20  Binary 25:100
-code 7: form Ordinary
+code 7
 0  LoadBoxed 29:28
 1  MethodLookup 29:34
 3  CallMethod 29:34
 7  Binary 29:48
-code 8 (main): form Ordinary
+code 8 (main)
 declaration 0 8:7
 declaration 1 10:7
 declaration 2 11:7

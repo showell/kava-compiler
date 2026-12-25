@@ -1,4 +1,4 @@
-code 0: form Ordinary
+code 0
 declaration 0 2:16
 declaration 1 2:22
 declaration 2 2:42
@@ -6,21 +6,21 @@ declaration 2 2:42
 21  TemplatePart 3:11
 23  TemplatePart 3:24
 25  TemplatePart 3:31
-code 1: form Ordinary
+code 1
 declaration 0 9:14
 declaration 1 9:24
 declaration 2 10:7
 declaration 6 11:14
 9  IterStart 11:14
 16  AppendLocal 11:25
-code 2: form Ordinary
+code 2
 declaration 0 19:17
 declaration 1 19:24
 2  CheckDestructurable 19:1
 5  GetProperty 19:1
 8  GetProperty 19:1
 14  Binary 20:16
-code 3: form Ordinary
+code 3
 declaration 0 24:17
 declaration 1 24:20
 declaration 2 24:35
@@ -31,40 +31,40 @@ declaration 2 24:35
 27  Binary 25:13
 30  Binary 25:24
 31  MakeArray 25:10
-code 4: form Ordinary
+code 4
 0  LoadBoxed 29:29
 2  Binary 29:31
-code 5: form Ordinary
+code 5
 declaration 0 29:16
 declaration 1 29:19
 6  MakeClosure 29:23
 9  StoreBoxed 30:3
 11  LoadBoxed 31:10
 12  Call 31:11
-code 6: form Ordinary
+code 6
 1  LoadBoxed 38:10
 2  Binary 38:5
 3  StoreBoxed 38:5
 5  LoadBoxed 39:12
-code 7: form Ordinary
+code 7
 declaration 0 35:18
 declaration 1 35:29
 declaration 2 36:7
 10  LoadBoxed 36:11
 12  MakeClosure 37:10
-code 8: form Ordinary
+code 8
 declaration 0 49:17
 declaration 1 49:20
 declaration 2 49:31
 8  Binary 49:26
 15  Binary 49:37
 20  MakeArray 50:10
-code 9: form Ordinary
+code 9
 declaration 0 16:18
 4  MethodLookup 16:39
 6  CallMethod 16:39
-code 10: form Ordinary
-code 11 (main): form Ordinary
+code 10
+code 11 (main)
 declaration 2 16:7
 declaration 7 42:7
 declaration 8 46:7

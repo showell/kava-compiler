@@ -57,7 +57,6 @@ a	25	1	4022000000000000
 a	25	2	Integer
 a	22	4	4	5
 a	19	capture	CapturesNothing
-a	19	form	Ordinary
 a	19	at	3	15
 a	14	3	3	14
 n	3	statements	Return
@@ -69,7 +68,6 @@ a	28	3	6	10
 a	27	2	length
 a	27	3	6	12
 a	3	capture	Captures
-a	3	form	Ordinary
 a	3	at	1	1
 a	2	2	Local	0	0
 n	1	statements	Expression

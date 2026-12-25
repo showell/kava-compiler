@@ -1,33 +1,33 @@
-code 0: form Ordinary
+code 0
 0  LoadBoxed 6:10
-code 1: form Ordinary
+code 1
 0  LoadBoxed 23:26
 1  LoadBoxed 23:30
 2  Binary 23:28
 4  Binary 23:32
-code 2: form Ordinary
+code 2
 declaration 1 23:11
 0  MakeClosure 23:19
 2  LoadBoxed 24:12
 4  Call 24:17
-code 3: form Ordinary
+code 3
 declaration 1 22:9
 0  MakeClosure 22:15
 2  LoadBoxed 26:10
 4  Call 26:13
-code 4: form Ordinary
-code 5: form Ordinary
+code 4
+code 5
 0  MakeClosure 29:3
 2  LoadBoxed 32:10
 3  Call 32:11
-code 6: form Ordinary
+code 6
 1  LoadBoxed 17:26
 2  TemplatePart 17:24
 3  LoadBoxed 17:38
 4  Unary 17:31
 5  TemplatePart 17:29
-code 7: form Ordinary
-code 8 (main): form Ordinary
+code 7
+code 8 (main)
 declaration 0 4:7
 declaration 6 9:9
 declaration 7 12:9

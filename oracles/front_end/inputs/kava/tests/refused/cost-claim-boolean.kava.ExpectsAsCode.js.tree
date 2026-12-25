@@ -29,7 +29,6 @@ a	12	1	t
 a	12	2	Local	0	1
 a	12	3	4	10
 a	3	capture	CapturesNothing
-a	3	form	Ordinary
 a	3	at	2	1
 a	2	2	Local	0	0
 n	1	statements	Expression

@@ -62,7 +62,6 @@ a	30	2	Integer
 a	28	4	4	64
 a	25	3	4	61
 a	17	capture	CapturesNothing
-a	17	form	Ordinary
 a	17	at	4	11
 a	12	at	4	11
 n	9	statements	Return
@@ -71,7 +70,6 @@ a	32	1	named
 a	32	2	Local	0	0
 a	32	3	4	11
 a	9	capture	Captures
-a	9	form	Ordinary
 a	9	at	4	11
 a	7	3	4	11
 a	3	at	4	7
@@ -167,7 +165,6 @@ a	76	2	Local	1	0
 a	76	3	7	44
 a	75	3	7	37
 a	72	capture	CapturesNothing
-a	72	form	Ordinary
 a	72	at	7	11
 a	67	at	7	11
 n	64	statements	Return
@@ -176,7 +173,6 @@ a	78	1	inner
 a	78	2	Local	0	0
 a	78	3	7	11
 a	64	capture	Captures
-a	64	form	Ordinary
 a	64	at	7	11
 a	62	3	7	11
 a	58	at	7	7
@@ -303,7 +299,6 @@ a	131	4	9	83
 a	128	3	9	80
 a	126	4	9	74
 a	118	capture	CapturesNothing
-a	118	form	Ordinary
 a	118	at	9	33
 a	113	at	9	33
 n	110	statements	Return
@@ -312,7 +307,6 @@ a	135	1	fact
 a	135	2	Local	0	0
 a	135	3	9	33
 a	110	capture	Captures
-a	110	form	Ordinary
 a	110	at	9	33
 a	108	3	9	33
 a	94	3	9	32
@@ -456,7 +450,6 @@ a	197	1	i
 a	197	2	Local	2	0
 a	197	3	13	79
 a	180	capture	CapturesNothing
-a	180	form	Ordinary
 a	180	at	13	17
 a	175	at	13	17
 n	172	statements	Return
@@ -465,7 +458,6 @@ a	199	1	count
 a	199	2	Local	0	0
 a	199	3	13	17
 a	172	capture	Captures
-a	172	form	Ordinary
 a	172	at	13	17
 a	170	3	13	17
 a	166	3	13	16
@@ -509,7 +501,6 @@ a	217	1	4000000000000000
 a	217	2	Integer
 a	214	3	15	34
 a	211	capture	CapturesNothing
-a	211	form	Ordinary
 a	211	at	15	26
 a	206	3	15	25
 n	202	2	Single
@@ -615,7 +606,6 @@ a	258	3	16	74
 a	257	2	16	67
 a	254	2	16	63
 a	246	capture	CapturesNothing
-a	246	form	Ordinary
 a	246	at	16	22
 a	241	at	16	22
 n	238	statements	Return
@@ -624,7 +614,6 @@ a	265	1	walk
 a	265	2	Local	0	0
 a	265	3	16	22
 a	238	capture	Captures
-a	238	form	Ordinary
 a	238	at	16	22
 a	236	3	16	22
 a	229	at	16	7
@@ -670,7 +659,6 @@ n	284	1	Number
 a	285	1	3ff0000000000000
 a	285	2	Integer
 a	282	capture	CapturesNothing
-a	282	form	Ordinary
 a	282	at	18	19
 a	277	at	18	7
 n	1	statements	Expression
@@ -796,7 +784,6 @@ a	344	1	twin
 a	344	2	Local	0	0
 a	344	3	23	78
 a	318	capture	CapturesNothing
-a	318	form	Ordinary
 a	318	at	23	17
 a	313	at	23	9
 n	310	statements	Return
@@ -818,7 +805,6 @@ a	352	3	24	27
 a	351	3	24	20
 a	346	2	24	10
 a	310	capture	Captures
-a	310	form	Ordinary
 a	310	at	22	16
 a	305	at	22	16
 n	302	statements	Return
@@ -827,7 +813,6 @@ a	354	1	twin
 a	354	2	Local	0	0
 a	354	3	22	16
 a	302	capture	Captures
-a	302	form	Ordinary
 a	302	at	22	16
 a	300	3	22	16
 a	296	at	22	7
@@ -906,7 +891,6 @@ a	388	1	same
 a	388	2	Local	0	0
 a	388	3	27	61
 a	379	capture	CapturesNothing
-a	379	form	Ordinary
 a	379	at	27	15
 a	374	at	27	15
 n	371	statements	Return
@@ -915,7 +899,6 @@ a	390	1	same
 a	390	2	Local	0	0
 a	390	3	27	15
 a	371	capture	Captures
-a	371	form	Ordinary
 a	371	at	27	15
 a	369	3	27	15
 a	365	at	27	7

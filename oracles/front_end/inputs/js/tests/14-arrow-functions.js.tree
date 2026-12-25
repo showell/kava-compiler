@@ -28,7 +28,6 @@ a	13	2	Local	0	0
 a	13	3	1	27
 a	11	4	1	25
 a	8	capture	CapturesNothing
-a	8	form	Ordinary
 a	8	at	1	16
 a	3	at	1	7
 n	1	statements	Declare
@@ -61,7 +60,6 @@ a	25	2	Local	0	1
 a	25	3	2	27
 a	23	4	2	25
 a	20	capture	CapturesNothing
-a	20	form	Ordinary
 a	20	at	2	13
 a	15	at	2	7
 n	1	statements	Declare
@@ -82,7 +80,6 @@ n	34	1	Number
 a	35	1	4045000000000000
 a	35	2	Integer
 a	32	capture	CapturesNothing
-a	32	form	Ordinary
 a	32	at	3	16
 a	27	at	3	7
 n	1	statements	Declare
@@ -133,7 +130,6 @@ a	55	1	3ff0000000000000
 a	55	2	Integer
 a	53	4	6	12
 a	42	capture	CapturesNothing
-a	42	form	Ordinary
 a	42	at	4	15
 a	37	at	4	7
 n	1	statements	Declare
@@ -157,7 +153,6 @@ a	65	1	x
 a	65	2	Local	0	0
 a	65	3	8	18
 a	62	capture	CapturesNothing
-a	62	form	Ordinary
 a	62	at	8	13
 a	57	at	8	7
 n	1	statements	Expression
@@ -253,7 +248,6 @@ n	107	1	Number
 a	108	1	3ff0000000000000
 a	108	2	Integer
 a	105	capture	CapturesNothing
-a	105	form	Ordinary
 a	105	at	10	27
 n	96	2	Single
 n	109	1	Call
@@ -276,7 +270,6 @@ n	119	1	FunctionDefinition
 a	120	name	named
 n	120	binding	Plain
 a	120	capture	CapturesNothing
-a	120	form	Ordinary
 a	120	at	10	37
 a	115	at	10	37
 n	112	statements	Return
@@ -285,7 +278,6 @@ a	123	1	named
 a	123	2	Local	0	0
 a	123	3	10	37
 a	112	capture	Captures
-a	112	form	Ordinary
 a	112	at	10	37
 a	110	3	10	37
 n	96	2	Single
@@ -294,7 +286,6 @@ n	125	1	FunctionDefinition
 a	126	name	
 n	126	binding	Plain
 a	126	capture	CapturesNothing
-a	126	form	Ordinary
 a	126	at	10	58
 a	96	3	10	12
 n	1	statements	Declare
@@ -319,7 +310,6 @@ n	139	1	Number
 a	140	1	3ff0000000000000
 a	140	2	Integer
 a	137	capture	CapturesNothing
-a	137	form	Ordinary
 a	137	at	11	18
 n	133	1	Field
 n	141	1	Property
@@ -333,7 +323,6 @@ n	146	1	Number
 a	147	1	4000000000000000
 a	147	2	Integer
 a	144	capture	CapturesNothing
-a	144	form	Ordinary
 a	144	at	11	27
 n	133	1	Field
 n	148	1	Property
@@ -347,7 +336,6 @@ n	153	1	Number
 a	154	1	4008000000000000
 a	154	2	Integer
 a	151	capture	CapturesNothing
-a	151	form	Ordinary
 a	151	at	11	49
 a	129	at	11	7
 n	1	statements	Expression

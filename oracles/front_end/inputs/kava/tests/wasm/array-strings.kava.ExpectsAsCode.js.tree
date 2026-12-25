@@ -132,7 +132,6 @@ a	50	1	s
 a	50	2	Local	0	2
 a	50	3	9	10
 a	3	capture	CapturesNothing
-a	3	form	Ordinary
 a	3	at	3	1
 a	2	2	Local	0	0
 n	1	statements	FunctionDeclaration
@@ -221,7 +220,6 @@ a	84	1	out
 a	84	2	Local	0	1
 a	84	3	15	10
 a	52	capture	CapturesNothing
-a	52	form	Ordinary
 a	52	at	12	1
 a	51	2	Local	0	1
 n	1	statements	Declare

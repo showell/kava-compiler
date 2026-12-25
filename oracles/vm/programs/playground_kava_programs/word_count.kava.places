@@ -1,20 +1,20 @@
-code 0: form Ordinary
+code 0
 declaration 0 7:30
 declaration 1 7:33
 2  DestructureItems 7:28
 12  TemplatePart 7:41
 14  TemplatePart 7:47
-code 1: form Ordinary
+code 1
 2  GetIndex 8:41
 5  GetIndex 8:48
 6  Binary 8:45
-code 2: form Ordinary
+code 2
 declaration 0 9:36
 declaration 1 9:39
 2  DestructureItems 9:34
 12  TemplatePart 9:47
 14  TemplatePart 9:52
-code 3 (main): form Ordinary
+code 3 (main)
 declaration 0 2:7
 declaration 1 3:7
 declaration 2 5:7

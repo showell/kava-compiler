@@ -272,7 +272,6 @@ a	107	1	run
 a	107	2	Local	0	0
 a	107	3	29	10
 a	57	capture	CapturesNothing
-a	57	form	Ordinary
 a	57	at	23	1
 a	56	2	Local	0	6
 n	1	statements	FunctionDeclaration
@@ -421,7 +420,6 @@ a	160	2	Local	1	1
 a	160	3	40	18
 a	158	4	40	14
 a	109	capture	CapturesNothing
-a	109	form	Ordinary
 a	109	at	35	1
 a	108	2	Local	0	7
 n	1	statements	FunctionDeclaration
@@ -823,7 +821,6 @@ a	319	1	 rounds counted another number
 a	315	4	59	54
 a	307	3	59	13
 a	162	capture	CapturesNothing
-a	162	form	Ordinary
 a	162	at	43	1
 a	161	2	Local	0	8
 n	1	statements	Expression

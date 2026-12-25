@@ -37,7 +37,6 @@ a	20	1	s
 a	20	2	Local	1	0
 a	20	3	3	28
 a	17	capture	CapturesNothing
-a	17	form	Ordinary
 a	17	at	3	13
 a	12	at	3	9
 n	3	statements	Expression
@@ -59,7 +58,6 @@ a	26	3	4	18
 a	25	3	4	15
 a	22	3	4	13
 a	3	capture	Captures
-a	3	form	Ordinary
 a	3	at	1	1
 a	2	2	Local	0	0
 n	1	statements	Expression

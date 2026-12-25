@@ -105,7 +105,6 @@ a	40	1	picked
 a	40	2	Local	0	1
 a	40	3	9	10
 a	3	capture	CapturesNothing
-a	3	form	Ordinary
 a	3	at	6	1
 a	2	2	Local	0	0
 n	1	statements	FunctionDeclaration
@@ -147,7 +146,6 @@ a	54	1	0000000000000000
 a	54	2	Integer
 a	45	4	12	12
 a	42	capture	CapturesNothing
-a	42	form	Ordinary
 a	42	at	11	1
 a	41	2	Local	0	1
 n	1	statements	Expression

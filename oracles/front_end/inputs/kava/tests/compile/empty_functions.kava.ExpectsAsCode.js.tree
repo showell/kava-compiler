@@ -5,7 +5,6 @@ n	2	1	FunctionDefinition
 a	3	name	f_K
 n	3	binding	Plain
 a	3	capture	CapturesNothing
-a	3	form	Ordinary
 a	3	at	18	1
 a	2	2	Local	0	0
 n	1	statements	Expression

@@ -210,7 +210,6 @@ a	78	2	Local	0	1
 a	78	3	33	25
 a	75	4	33	23
 a	60	capture	CapturesNothing
-a	60	form	Ordinary
 a	60	at	31	1
 a	59	2	Local	0	4
 n	1	statements	TypeAlias
@@ -315,7 +314,6 @@ a	89	capture	CapturesNothing
 a	84	capture	CapturesNothing
 a	84	at	41	14
 a	81	capture	CapturesNothing
-a	81	form	Ordinary
 a	81	at	40	1
 a	80	2	Local	0	5
 n	1	statements	Declare
@@ -620,7 +618,6 @@ a	269	1	n
 a	269	2	Local	0	1
 a	269	3	63	10
 a	238	capture	CapturesNothing
-a	238	form	Ordinary
 a	238	at	60	1
 a	237	2	Local	0	13
 n	1	statements	FunctionDeclaration
@@ -737,7 +734,6 @@ a	307	2	id
 a	307	3	69	18
 a	304	4	69	15
 a	271	capture	CapturesNothing
-a	271	form	Ordinary
 a	271	at	66	1
 a	270	2	Local	0	14
 n	1	statements	FunctionDeclaration
@@ -845,7 +841,6 @@ a	344	2	id
 a	344	3	78	69
 a	330	4	78	66
 a	310	capture	CapturesNothing
-a	310	form	Ordinary
 a	310	at	75	1
 a	309	2	Local	0	15
 n	1	statements	FunctionDeclaration
@@ -1246,7 +1241,6 @@ a	495	3	96	67
 a	494	2	96	53
 a	482	2	96	10
 a	347	capture	CapturesNothing
-a	347	form	Ordinary
 a	347	at	84	1
 a	346	2	Local	0	16
 n	1	statements	FunctionDeclaration
@@ -1548,7 +1542,6 @@ a	591	3	112	34
 a	591	3	112	68
 a	591	3	112	82
 a	504	capture	CapturesNothing
-a	504	form	Ordinary
 a	504	at	104	1
 a	503	2	Local	0	17
 n	1	statements	FunctionDeclaration
@@ -1634,7 +1627,6 @@ a	630	1	lit
 a	630	2	Local	0	2
 a	630	3	119	10
 a	603	capture	CapturesNothing
-a	603	form	Ordinary
 a	603	at	116	1
 a	602	2	Local	0	18
 n	1	statements	FunctionDeclaration
@@ -1688,7 +1680,6 @@ a	661	1	schools
 n	635	scoping	Unscoped
 a	635	capture	CapturesNothing
 a	632	capture	CapturesNothing
-a	632	form	Ordinary
 a	632	at	122	1
 a	631	2	Local	0	19
 n	1	statements	FunctionDeclaration
@@ -1773,7 +1764,6 @@ a	698	1	perks
 a	698	2	Local	0	1
 a	698	3	149	10
 a	664	capture	CapturesNothing
-a	664	form	Ordinary
 a	664	at	138	1
 a	663	2	Local	0	20
 n	1	statements	FunctionDeclaration
@@ -1821,7 +1811,6 @@ n	700	statements	Return
 n	714	1	Text
 a	715	1	
 a	700	capture	CapturesNothing
-a	700	form	Ordinary
 a	700	at	153	1
 a	699	2	Local	0	21
 n	1	statements	FunctionDeclaration
@@ -1851,7 +1840,6 @@ a	722	3	160	18
 a	720	3	160	11
 a	720	3	160	16
 a	717	capture	CapturesNothing
-a	717	form	Ordinary
 a	717	at	159	1
 a	716	2	Local	0	22
 n	1	statements	FunctionDeclaration
@@ -2059,7 +2047,6 @@ a	769	capture	CapturesNothing
 a	764	capture	CapturesNothing
 a	764	at	169	14
 a	724	capture	CapturesNothing
-a	724	form	Ordinary
 a	724	at	166	1
 a	723	2	Local	0	23
 n	1	statements	FunctionDeclaration
@@ -2492,7 +2479,6 @@ a	983	1	previous
 a	983	2	Local	0	3
 a	983	3	198	22
 a	808	capture	CapturesNothing
-a	808	form	Ordinary
 a	808	at	177	1
 a	807	2	Local	0	24
 n	1	statements	TypeAlias
@@ -4850,7 +4836,6 @@ n	1899	3	Number
 a	1904	1	0000000000000000
 a	1904	2	Integer
 a	1890	capture	CapturesNothing
-a	1890	form	Ordinary
 a	1890	at	325	17
 a	1885	3	325	16
 n	992	statements	Declare
@@ -7504,7 +7489,6 @@ n	2942	3	Number
 a	2950	1	3ff0000000000000
 a	2950	2	Integer
 a	2928	capture	CapturesNothing
-a	2928	form	Ordinary
 a	2928	at	439	15
 a	2923	3	439	14
 n	992	statements	Declare
@@ -8093,7 +8077,6 @@ a	3187	1	residents
 a	3187	2	Local	0	6
 a	3187	3	458	18
 a	992	capture	Captures
-a	992	form	Ordinary
 a	992	at	226	1
 a	991	2	Local	0	25
 n	1	statements	Declare

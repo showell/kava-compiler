@@ -1,9 +1,9 @@
-code 0: form Ordinary
+code 0
 0  LoadBoxed 8:35
 1  LoadBoxed 8:40
 3  Binary 8:46
 4  Call 8:39
-code 1: form Ordinary
+code 1
 0  LoadBoxed 6:3
 1  MethodLookup 6:12
 2  LoadBoxed 6:13
@@ -18,13 +18,13 @@ code 1: form Ordinary
 22  MethodLookup 9:19
 24  LoadBoxed 9:34
 25  CallMethod 9:19
-code 2: form Ordinary
+code 2
 0  LoadBoxed 11:18
 2  Call 11:22
-code 3: form Ordinary
+code 3
 1  MethodLookup 12:29
 3  CallMethod 12:29
-code 4 (main): form Ordinary
+code 4 (main)
 declaration 0 4:7
 0  MakeClosure 5:1
 2  MakeArray 4:14

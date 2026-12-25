@@ -1678,7 +1678,6 @@ a	663	3	70	58
 a	662	3	70	57
 a	636	2	70	10
 a	633	capture	CapturesNothing
-a	633	form	Ordinary
 a	633	at	69	1
 a	632	2	Local	0	5
 n	1	statements	Expression
@@ -1807,7 +1806,6 @@ a	720	1	0000000000000000
 a	720	2	Integer
 a	718	4	74	32
 a	715	capture	CapturesNothing
-a	715	form	Ordinary
 a	715	at	74	23
 a	710	3	74	22
 n	706	2	Single
@@ -1838,7 +1836,6 @@ a	732	1	4030000000000000
 a	732	2	Integer
 a	730	4	74	57
 a	727	capture	CapturesNothing
-a	727	form	Ordinary
 a	727	at	74	48
 a	722	3	74	47
 n	706	2	Single
@@ -1869,7 +1866,6 @@ a	744	1	40efffe000000000
 a	744	2	Integer
 a	742	4	74	85
 a	739	capture	CapturesNothing
-a	739	form	Ordinary
 a	739	at	74	76
 a	734	3	74	75
 a	706	3	74	12

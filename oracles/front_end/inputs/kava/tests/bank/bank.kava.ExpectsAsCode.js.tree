@@ -190,7 +190,6 @@ n	81	value	Number
 a	82	1	0000000000000000
 a	82	2	Integer
 a	64	capture	CapturesNothing
-a	64	form	Ordinary
 a	64	at	35	1
 a	63	2	Local	0	10
 n	1	statements	FunctionDeclaration
@@ -232,7 +231,6 @@ a	95	1	3ff0000000000000
 a	95	2	Integer
 a	92	4	41	3
 a	84	capture	CapturesNothing
-a	84	form	Ordinary
 a	84	at	39	1
 a	83	2	Local	0	11
 n	1	statements	FunctionDeclaration
@@ -313,7 +311,6 @@ n	97	statements	Return
 n	125	1	Boolean
 a	126	1	True
 a	97	capture	CapturesNothing
-a	97	form	Ordinary
 a	97	at	46	1
 a	96	2	Local	0	12
 n	1	statements	TypeAlias
@@ -385,7 +382,6 @@ a	147	3	64	14
 a	146	2	seed
 a	146	3	64	21
 a	131	capture	CapturesNothing
-a	131	form	Ordinary
 a	131	at	62	1
 a	130	2	Local	0	13
 n	1	statements	FunctionDeclaration
@@ -420,7 +416,6 @@ a	159	2	Integer
 a	155	4	68	29
 a	153	4	68	16
 a	150	capture	CapturesNothing
-a	150	form	Ordinary
 a	150	at	67	1
 a	149	2	Local	0	14
 n	1	statements	FunctionDeclaration
@@ -482,7 +477,6 @@ a	180	1	total
 a	180	2	Local	0	1
 a	180	3	74	10
 a	161	capture	CapturesNothing
-a	161	form	Ordinary
 a	161	at	71	1
 a	160	2	Local	0	15
 n	1	statements	FunctionDeclaration
@@ -673,7 +667,6 @@ a	243	1	h
 a	243	2	Local	0	1
 a	243	3	85	10
 a	182	capture	CapturesNothing
-a	182	form	Ordinary
 a	182	at	77	1
 a	181	2	Local	0	16
 n	1	statements	FunctionDeclaration
@@ -769,7 +762,6 @@ n	245	statements	Return
 n	277	1	Boolean
 a	278	1	False
 a	245	capture	CapturesNothing
-a	245	form	Ordinary
 a	245	at	89	1
 a	244	2	Local	0	17
 n	1	statements	FunctionDeclaration
@@ -872,7 +864,6 @@ n	280	statements	Return
 n	317	1	Boolean
 a	318	1	False
 a	280	capture	CapturesNothing
-a	280	form	Ordinary
 a	280	at	98	1
 a	279	2	Local	0	18
 n	1	statements	FunctionDeclaration
@@ -1185,7 +1176,6 @@ a	434	1	bank
 a	434	2	Local	0	0
 a	434	3	125	10
 a	320	capture	CapturesNothing
-a	320	form	Ordinary
 a	320	at	112	1
 a	319	2	Local	0	19
 n	1	statements	FunctionDeclaration
@@ -1616,7 +1606,6 @@ a	601	3	143	76
 a	595	4	143	66
 a	592	3	143	13
 a	436	capture	CapturesNothing
-a	436	form	Ordinary
 a	436	at	128	1
 a	435	2	Local	0	20
 n	1	statements	Expression

@@ -85,7 +85,6 @@ a	24	4	7	30
 a	19	capture	CapturesNothing
 a	19	at	7	18
 a	16	capture	CapturesNothing
-a	16	form	Ordinary
 a	16	at	6	5
 n	12	1	Field
 n	37	1	Property
@@ -100,10 +99,8 @@ a	43	1	sum
 a	43	2	Local	1	0
 a	43	3	9	18
 a	40	capture	CapturesNothing
-a	40	form	Ordinary
 a	40	at	9	12
 a	3	capture	Captures
-a	3	form	Ordinary
 a	3	at	3	1
 a	2	2	Local	0	0
 n	1	statements	Declare

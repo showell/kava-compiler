@@ -78,7 +78,6 @@ a	18	capture	CapturesNothing
 a	18	at	9	5
 n	6	finalizer	NoFinally
 a	3	capture	CapturesNothing
-a	3	form	Ordinary
 a	3	at	6	1
 a	2	2	Local	0	0
 n	1	statements	FunctionDeclaration
@@ -157,7 +156,6 @@ a	62	1	best
 a	62	2	Local	0	1
 a	62	3	19	10
 a	34	capture	CapturesNothing
-a	34	form	Ordinary
 a	34	at	14	1
 a	33	2	Local	0	1
 n	1	statements	FunctionDeclaration
@@ -199,7 +197,6 @@ a	78	3	24	10
 a	77	2	length
 a	77	3	24	14
 a	64	capture	CapturesNothing
-a	64	form	Ordinary
 a	64	at	22	1
 a	63	2	Local	0	2
 n	1	statements	FunctionDeclaration
@@ -222,7 +219,6 @@ n	86	1	Text
 a	87	1	a
 a	83	3	28	16
 a	80	capture	CapturesNothing
-a	80	form	Ordinary
 a	80	at	27	1
 a	79	2	Local	0	3
 n	1	statements	Declare
@@ -884,7 +880,6 @@ a	374	3	59	38
 a	373	2	length
 a	373	3	59	42
 a	370	capture	CapturesNothing
-a	370	form	Ordinary
 a	370	at	59	32
 a	364	3	59	8
 n	1	statements	Declare
@@ -1129,7 +1124,6 @@ a	472	2	73	57
 a	469	3	73	49
 a	466	3	73	43
 a	463	capture	CapturesNothing
-a	463	form	Ordinary
 a	463	at	73	33
 a	457	3	73	8
 n	1	statements	Expression
@@ -1163,7 +1157,6 @@ n	497	1	Text
 a	498	1	k
 a	491	3	74	53
 a	488	capture	CapturesNothing
-a	488	form	Ordinary
 a	488	at	74	32
 a	482	3	74	8
 n	1	statements	Expression
@@ -1197,7 +1190,6 @@ a	515	1	4008000000000000
 a	515	2	Integer
 a	509	3	75	46
 a	506	capture	CapturesNothing
-a	506	form	Ordinary
 a	506	at	75	32
 a	500	3	75	8
 n	1	statements	FunctionDeclaration
@@ -1233,7 +1225,6 @@ a	531	3	79	28
 a	530	2	length
 a	530	3	79	31
 a	527	capture	CapturesNothing
-a	527	form	Ordinary
 a	527	at	79	19
 a	522	3	79	18
 a	521	2	join
@@ -1243,7 +1234,6 @@ n	532	1	Text
 a	533	1	,
 a	520	3	79	44
 a	517	capture	Captures
-a	517	form	Ordinary
 a	517	at	78	1
 a	516	2	Local	0	22
 n	1	statements	FunctionDeclaration
@@ -1271,7 +1261,6 @@ n	543	1	Text
 a	544	1	
 a	538	3	83	22
 a	535	capture	CapturesNothing
-a	535	form	Ordinary
 a	535	at	82	1
 a	534	2	Local	0	23
 n	1	statements	FunctionDeclaration
@@ -1307,7 +1296,6 @@ a	559	1
 a	555	3	86	25
 a	552	3	86	13
 a	546	capture	CapturesNothing
-a	546	form	Ordinary
 a	546	at	85	1
 a	545	2	Local	0	24
 n	1	scoping	Scoped

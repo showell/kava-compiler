@@ -71,7 +71,6 @@ n	30	1	Text
 a	31	1	x
 a	27	3	5	12
 a	24	capture	CapturesNothing
-a	24	form	Ordinary
 a	24	at	4	14
 a	19	3	4	13
 n	3	statements	Return
@@ -83,7 +82,6 @@ a	34	3	7	10
 a	33	2	size
 a	33	3	7	11
 a	3	capture	Captures
-a	3	form	Ordinary
 a	3	at	1	1
 a	2	2	Local	0	0
 n	1	statements	Expression

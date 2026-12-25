@@ -207,7 +207,6 @@ a	90	1
 a	86	3	10	25
 a	83	3	10	13
 a	77	capture	CapturesNothing
-a	77	form	Ordinary
 a	77	at	9	1
 a	76	2	Local	0	3
 n	1	scoping	Scoped

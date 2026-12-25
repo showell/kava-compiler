@@ -434,7 +434,6 @@ a	150	1	s
 a	150	2	Local	0	1
 a	150	3	24	10
 a	113	capture	CapturesNothing
-a	113	form	Ordinary
 a	113	at	18	1
 a	112	2	Local	0	4
 n	1	statements	Expression
@@ -822,7 +821,6 @@ n	260	statements	Return
 n	281	1	Text
 a	282	1	other
 a	260	capture	CapturesNothing
-a	260	form	Ordinary
 a	260	at	38	1
 a	259	2	Local	0	8
 n	1	statements	Expression
@@ -986,7 +984,6 @@ a	337	2	Integer
 a	335	4	51	46
 a	324	3	51	17
 a	314	capture	CapturesNothing
-a	314	form	Ordinary
 a	314	at	49	1
 a	313	2	Local	0	9
 n	1	statements	Declare

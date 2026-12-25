@@ -83,7 +83,6 @@ a	35	2	Integer
 a	31	3	3	61
 n	23	3	Empty
 a	21	capture	CapturesNothing
-a	21	form	Ordinary
 a	21	at	3	21
 a	13	at	3	9
 n	3	statements	Declare
@@ -172,7 +171,6 @@ a	71	1	s
 a	71	2	Local	0	3
 a	71	3	9	10
 a	3	capture	Captures
-a	3	form	Ordinary
 a	3	at	1	1
 a	2	2	Local	0	0
 n	1	statements	Expression

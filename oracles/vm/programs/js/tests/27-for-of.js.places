@@ -1,6 +1,6 @@
-code 0: form Ordinary
+code 0
 0  LoadBoxed 9:46
-code 1 (main): form Ordinary
+code 1 (main)
 declaration 4 1:12
 declaration 7 2:12
 declaration 0 3:7

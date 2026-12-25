@@ -57,7 +57,6 @@ a	21	1	3ff0000000000000
 a	21	2	Integer
 a	18	4	7	68
 a	4	capture	CapturesNothing
-a	4	form	Ordinary
 a	4	at	6	1
 a	3	2	Local	0	0
 n	1	statements	Declare

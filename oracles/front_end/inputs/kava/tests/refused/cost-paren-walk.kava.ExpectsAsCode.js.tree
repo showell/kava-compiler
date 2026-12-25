@@ -56,7 +56,6 @@ a	21	1	s
 a	21	2	Local	0	1
 a	21	3	4	10
 a	3	capture	CapturesNothing
-a	3	form	Ordinary
 a	3	at	1	1
 a	2	2	Local	0	0
 n	1	statements	FunctionDeclaration
@@ -134,7 +133,6 @@ a	50	1	t
 a	50	2	Local	0	1
 a	50	3	12	10
 a	23	capture	CapturesNothing
-a	23	form	Ordinary
 a	23	at	9	1
 a	22	2	Local	0	1
 n	1	statements	FunctionDeclaration
@@ -206,7 +204,6 @@ a	72	2	length
 a	72	3	20	16
 a	70	4	20	12
 a	52	capture	CapturesNothing
-a	52	form	Ordinary
 a	52	at	17	1
 a	51	2	Local	0	2
 n	1	scoping	Scoped

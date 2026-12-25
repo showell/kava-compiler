@@ -52,7 +52,6 @@ a	21	3	3	26
 a	20	2	Increment
 a	20	3	3	24
 a	17	capture	CapturesNothing
-a	17	form	Ordinary
 a	17	at	3	15
 a	12	3	3	14
 n	3	statements	Declare
@@ -134,7 +133,6 @@ a	50	2	length
 a	50	3	6	16
 a	48	4	6	12
 a	3	capture	Captures
-a	3	form	Ordinary
 a	3	at	1	1
 a	2	2	Local	0	0
 n	1	statements	Expression

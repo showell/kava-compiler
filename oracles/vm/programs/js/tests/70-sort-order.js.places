@@ -1,4 +1,4 @@
-code 0: form Ordinary
+code 0
 declaration 1 7:9
 declaration 2 8:7
 declaration 3 9:12
@@ -10,40 +10,40 @@ declaration 3 9:12
 20  MethodLookup 11:13
 22  CallMethod 11:13
 24  UpdateLocal 9:26
-code 1: form Ordinary
-code 2: form Ordinary
-code 3: form Ordinary
+code 1
+code 2
+code 3
 1  Unary 18:43
-code 4: form Ordinary
-code 5: form Ordinary
+code 4
+code 5
 0  LoadBoxed 24:5
 1  MethodLookup 24:13
 4  Binary 24:16
 6  Binary 24:22
 7  CallMethod 24:13
 11  Binary 25:14
-code 6: form Ordinary
+code 6
 0  LoadBoxed 32:31
 1  MethodLookup 32:41
 4  Binary 32:44
 6  Binary 32:50
 7  CallMethod 32:41
 11  Binary 32:65
-code 7: form Ordinary
+code 7
 0  LoadBoxed 33:31
 1  MethodLookup 33:41
 4  Binary 33:44
 6  Binary 33:50
 7  CallMethod 33:41
 11  Binary 33:65
-code 8: form Ordinary
+code 8
 0  LoadBoxed 37:64
 1  MethodLookup 37:73
 4  Binary 37:76
 6  Binary 37:82
 7  CallMethod 37:73
 11  Binary 37:97
-code 9 (main): form Ordinary
+code 9 (main)
 declaration 6 15:12
 declaration 9 21:12
 declaration 10 22:9

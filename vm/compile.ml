@@ -43,7 +43,7 @@ type program_error =
 Unsupported of Rstr.t
 
 type finished_code_argument = 
-{ ops : Emitted_ops.t; arguments : Bytecode.arguments; form : Ast.form }
+{ ops : Emitted_ops.t; arguments : Bytecode.arguments }
 
 type with_hidden_slots_result = 
 { state : state; slot : int }
@@ -255,12 +255,12 @@ let evaluated_4 = (Rlist.map ((Rlist.from_iter ((U64.until (0) (count))))) ((fun
 ({ state = ({ (grown) with scopes = (Rlist.append ((grown : state).scopes) (scope)) } : state); ops = ops } : compiled)
 end
 
-let finished_code (state : state) ~ops:(ops) ~arguments:(arguments) ~form:(form) : Bytecode.code =
+let finished_code (state : state) ~ops:(ops) ~arguments:(arguments) : Bytecode.code =
 begin
 
 let function_ = 
 (match (Rlist.last ((state).functions)) with Ok value -> value | Error _ -> (Crash.crash "Compile.finished_code: a function is being compiled")) in
-({ ops = Rlist.to_array (Emitted_ops.finished (ops)); frame_size = (function_).slots; arguments = arguments; entry = Rlist.to_array (function_).entry; form = form; declarations = (function_).declarations } : Bytecode.code)
+({ ops = Rlist.to_array (Emitted_ops.finished (ops)); frame_size = (function_).slots; arguments = arguments; entry = Rlist.to_array (function_).entry; declarations = (function_).declarations } : Bytecode.code)
 end
 
 let kind_of_binding (binding : Ast.binding) : Bytecode.kind =
@@ -559,7 +559,7 @@ end)) in
 let body = (block_body ((taken : function_made_arguments_ops_state).state) (definition.statements)) in
 
 let done_ = (body : compiled).state in
-let code = (finished_code (done_) ~ops:((Emitted_ops.append ((Emitted_ops.append ((Emitted_ops.concat ((taken : function_made_arguments_ops_state).ops) ((body : compiled).ops))) (Do (Bytecode.Push_undefined)))) (Do (Bytecode.Return)))) ~arguments:((taken : function_made_arguments_ops_state).arguments) ~form:(definition.form)) in
+let code = (finished_code (done_) ~ops:((Emitted_ops.append ((Emitted_ops.append ((Emitted_ops.concat ((taken : function_made_arguments_ops_state).ops) ((body : compiled).ops))) (Do (Bytecode.Push_undefined)))) (Do (Bytecode.Return)))) ~arguments:((taken : function_made_arguments_ops_state).arguments)) in
 
 let function_ = 
 (match (Rlist.last ((done_).functions)) with Ok value -> value | Error _ -> (Crash.crash "Compile.function_made: the function is being compiled")) in
@@ -1548,6 +1548,6 @@ Some (
 end)
 | Error (No_match) -> (None)) in
 let body = (block_body ((entered : compiled).state) (tree.statements)) in
-let code = (finished_code ((body : compiled).state) ~ops:((Emitted_ops.append ((body : compiled).ops) (Do (Bytecode.Finish)))) ~arguments:(Bytecode.Each (0)) ~form:(Ast.Ordinary)) in
+let code = (finished_code ((body : compiled).state) ~ops:((Emitted_ops.append ((body : compiled).ops) (Do (Bytecode.Finish)))) ~arguments:(Bytecode.Each (0))) in
 ({ codes = Rlist.to_array (Rlist.append (((body : compiled).state).codes) (code)); main = (Rlist.len (((body : compiled).state).codes)); frame = frame } : Bytecode.program)
 end) with value -> Ok value | exception Fault error -> Error error)

@@ -229,7 +229,6 @@ n	62	statements	Return
 n	88	1	Boolean
 a	89	1	False
 a	62	capture	CapturesNothing
-a	62	form	Ordinary
 a	62	at	9	3
 a	61	2	Local	0	4
 n	3	statements	Return
@@ -238,7 +237,6 @@ a	91	1	lo
 a	91	2	Local	0	1
 a	91	3	14	10
 a	3	capture	Captures
-a	3	form	Ordinary
 a	3	at	1	1
 a	2	2	Local	0	0
 n	1	scoping	Scoped

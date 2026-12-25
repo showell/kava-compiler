@@ -1,7 +1,5 @@
 type assignment_operator = Set | Combine of Operators.binary_operator | Logically of Operators.logical_operator
 
-type form = Ordinary
-
 type function_number = int
 
 type slot = Unresolved | Local of { hops : int; index : int; binding : Binding.t } | Global of int | Undeclared
@@ -21,7 +19,7 @@ and js = Nested of js source_write [@@unboxed]
 
 and 'w source_element = Single of 'w source_expression | Spread of 'w source_expression * Source_position.t
 
-and ('w, 'name) source_function_shape = { name : 'name; parameters : 'w source_parameters; result : result_type; locals : string list; base : Binding.t; statements : 'w source_statement list; captures : bool; form : form; position : Source_position.t; number : function_number }
+and ('w, 'name) source_function_shape = { name : 'name; parameters : 'w source_parameters; result : result_type; locals : string list; base : Binding.t; statements : 'w source_statement list; captures : bool; position : Source_position.t; number : function_number }
 
 and 'w source_function_definition = ('w, string option) source_function_shape
 

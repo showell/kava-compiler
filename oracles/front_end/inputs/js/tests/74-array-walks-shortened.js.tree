@@ -83,7 +83,6 @@ a	37	3	9	66
 n	36	3	Undefined
 a	36	4	9	68
 a	24	capture	CapturesNothing
-a	24	form	Ordinary
 a	24	at	9	25
 a	19	3	9	24
 a	15	3	9	12
@@ -191,7 +190,6 @@ n	67	statements	Return
 n	84	1	Boolean
 a	85	1	False
 a	67	capture	CapturesNothing
-a	67	form	Ordinary
 a	67	at	12	20
 a	62	3	12	19
 n	58	2	Single
@@ -316,7 +314,6 @@ n	118	statements	Return
 n	139	1	Boolean
 a	140	1	False
 a	118	capture	CapturesNothing
-a	118	form	Ordinary
 a	118	at	15	25
 a	113	3	15	24
 n	109	2	Single
@@ -420,7 +417,6 @@ a	184	3	17	81
 n	183	3	Undefined
 a	183	4	17	83
 a	167	capture	CapturesNothing
-a	167	form	Ordinary
 a	167	at	17	31
 a	162	3	17	30
 a	158	3	17	12
@@ -571,7 +567,6 @@ a	247	2	Local	0	2
 a	247	3	21	122
 a	239	4	21	120
 a	212	capture	CapturesNothing
-a	212	form	Ordinary
 a	212	at	21	27
 a	207	3	21	26
 a	203	3	21	12
@@ -696,7 +691,6 @@ a	298	2	Local	0	2
 a	298	3	23	100
 a	290	4	23	98
 a	274	capture	CapturesNothing
-a	274	form	Ordinary
 a	274	at	23	28
 n	269	2	Single
 n	299	1	Text
@@ -830,7 +824,6 @@ a	354	2	Local	0	2
 a	354	3	25	102
 a	346	4	25	100
 a	327	capture	CapturesNothing
-a	327	form	Ordinary
 a	327	at	25	23
 n	322	2	Single
 n	355	1	Text
@@ -912,7 +905,6 @@ a	390	1	4000000000000000
 a	390	2	Integer
 a	388	4	29	48
 a	379	capture	CapturesNothing
-a	379	form	Ordinary
 a	379	at	29	19
 a	374	3	29	18
 n	370	2	Single

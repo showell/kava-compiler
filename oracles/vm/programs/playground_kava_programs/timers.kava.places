@@ -1,8 +1,8 @@
-code 0: form Ordinary
+code 0
 2  Call 6:28
-code 1: form Ordinary
+code 1
 2  Call 7:28
-code 2: form Ordinary
+code 2
 0  UpdateBoxed 10:3
 4  LoadBoxed 11:22
 5  TemplatePart 11:20
@@ -12,7 +12,7 @@ code 2: form Ordinary
 10  Binary 12:9
 13  LoadBoxed 12:34
 14  Call 12:33
-code 3 (main): form Ordinary
+code 3 (main)
 declaration 0 3:7
 declaration 1 4:7
 declaration 2 8:5

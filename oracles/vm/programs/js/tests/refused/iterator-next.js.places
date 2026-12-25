@@ -1,4 +1,4 @@
-code 0 (main): form Ordinary
+code 0 (main)
 declaration 0 1:7
 1  MakeArray 1:12
 2  MethodLookup 1:22

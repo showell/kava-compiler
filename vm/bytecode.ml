@@ -36,7 +36,7 @@ at : Source_position.t }
 
 type arguments = Each of int | Packed of int
 
-type code = { ops : op array; frame_size : int; arguments : arguments; entry : entry array; form : Ast.form; declarations : declaration Rlist.t }
+type code = { ops : op array; frame_size : int; arguments : arguments; entry : entry array; declarations : declaration Rlist.t }
 
 type program_frame_declared = 
 Slot of int | Boxed of int

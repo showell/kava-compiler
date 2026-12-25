@@ -48,7 +48,6 @@ a	18	3	7	31
 a	15	3	7	28
 a	9	4	7	20
 a	3	capture	CapturesNothing
-a	3	form	Ordinary
 a	3	at	6	1
 a	2	2	Local	0	0
 n	1	statements	Expression
@@ -123,7 +122,6 @@ a	47	2	length
 a	47	3	12	19
 a	44	3	12	16
 a	38	capture	CapturesNothing
-a	38	form	Ordinary
 a	38	at	11	1
 a	37	2	Local	0	1
 n	1	statements	Expression
@@ -203,7 +201,6 @@ a	76	3	17	23
 a	73	3	17	20
 a	71	4	17	12
 a	61	capture	CapturesNothing
-a	61	form	Ordinary
 a	61	at	16	1
 a	60	2	Local	0	2
 n	1	statements	Expression
@@ -310,7 +307,6 @@ a	117	1	s
 a	117	2	Local	0	1
 a	117	3	24	10
 a	96	capture	CapturesNothing
-a	96	form	Ordinary
 a	96	at	21	1
 a	95	2	Local	0	3
 n	1	statements	Expression
@@ -432,7 +428,6 @@ a	162	1	s
 a	162	2	Local	0	1
 a	162	3	31	10
 a	141	capture	CapturesNothing
-a	141	form	Ordinary
 a	141	at	28	1
 a	140	2	Local	0	4
 n	1	statements	Expression
@@ -489,7 +484,6 @@ a	185	1	4018000000000000
 a	185	2	Integer
 a	180	3	36	17
 a	177	capture	CapturesNothing
-a	177	form	Ordinary
 a	177	at	35	1
 a	176	2	Local	0	5
 n	1	statements	Expression
@@ -539,7 +533,6 @@ a	206	1
 a	202	3	40	25
 a	199	3	40	13
 a	193	capture	CapturesNothing
-a	193	form	Ordinary
 a	193	at	39	1
 a	192	2	Local	0	6
 n	1	scoping	Scoped

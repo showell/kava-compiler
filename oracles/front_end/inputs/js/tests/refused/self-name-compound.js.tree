@@ -48,7 +48,6 @@ a	25	2	Local	1	0
 a	25	3	1	54
 a	24	3	1	47
 a	17	capture	CapturesNothing
-a	17	form	Ordinary
 a	17	at	1	11
 a	12	at	1	11
 n	9	statements	Return
@@ -57,7 +56,6 @@ a	27	1	self
 a	27	2	Local	0	0
 a	27	3	1	11
 a	9	capture	Captures
-a	9	form	Ordinary
 a	9	at	1	11
 a	7	3	1	11
 a	3	at	1	7

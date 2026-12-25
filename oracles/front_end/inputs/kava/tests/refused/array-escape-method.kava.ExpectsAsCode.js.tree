@@ -40,7 +40,6 @@ a	18	2	Local	0	1
 a	18	3	3	10
 a	14	3	3	9
 a	3	capture	CapturesNothing
-a	3	form	Ordinary
 a	3	at	1	1
 a	2	2	Local	0	0
 n	1	statements	Expression
@@ -66,7 +65,6 @@ a	30	1	v
 a	30	2	Local	0	0
 a	30	3	5	18
 a	27	capture	CapturesNothing
-a	27	form	Ordinary
 a	27	at	5	11
 a	20	3	5	2
 n	1	scoping	Scoped

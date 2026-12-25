@@ -1,8 +1,8 @@
-code 0: form Ordinary
+code 0
 0  LoadBoxed 9:20
 3  SetIndex 9:20
 7  Binary 9:40
-code 1: form Ordinary
+code 1
 0  LoadBoxed 13:20
 3  Unary 13:27
 4  SetIndex 13:20
@@ -10,21 +10,21 @@ code 1: form Ordinary
 9  Unary 13:38
 10  SetIndex 13:31
 14  Binary 13:51
-code 2: form Ordinary
+code 2
 2  SetProperty 19:25
 6  SetProperty 19:40
 9  GetProperty 19:63
 11  GetProperty 19:71
 12  Binary 19:68
-code 3: form Ordinary
+code 3
 1  GetProperty 20:30
 3  GetProperty 20:39
 4  Binary 20:36
 6  GetProperty 20:48
 11  Binary 20:44
-code 4: form Ordinary
+code 4
 2  Binary 24:24
-code 5 (main): form Ordinary
+code 5 (main)
 declaration 0 8:7
 declaration 1 12:7
 declaration 2 18:7

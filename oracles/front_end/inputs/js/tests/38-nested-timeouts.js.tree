@@ -92,7 +92,6 @@ a	42	2	Integer
 a	40	4	8	46
 a	37	3	8	39
 a	34	capture	CapturesNothing
-a	34	form	Ordinary
 a	34	at	8	29
 n	30	2	Single
 n	43	1	Number
@@ -118,7 +117,6 @@ a	52	2	Local	1	0
 a	52	3	9	34
 a	46	3	9	19
 a	9	capture	Captures
-a	9	form	Ordinary
 a	9	at	5	1
 a	8	2	Local	0	1
 n	1	statements	Expression
@@ -144,7 +142,6 @@ a	64	1	3ff0000000000000
 a	64	2	Integer
 a	61	3	11	22
 a	58	capture	CapturesNothing
-a	58	form	Ordinary
 a	58	at	11	12
 n	54	2	Single
 n	65	1	Number
@@ -176,7 +173,6 @@ n	78	1	Text
 a	79	1	at 310, between links 2 and 3
 a	75	3	12	29
 a	72	capture	CapturesNothing
-a	72	form	Ordinary
 a	72	at	12	12
 n	68	2	Single
 n	80	1	Number

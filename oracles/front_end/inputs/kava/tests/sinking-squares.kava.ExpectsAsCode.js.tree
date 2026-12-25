@@ -370,7 +370,6 @@ a	141	1	count
 a	141	2	Local	0	2
 a	141	3	23	10
 a	3	capture	CapturesNothing
-a	3	form	Ordinary
 a	3	at	6	1
 a	2	2	Local	0	0
 n	1	statements	Expression

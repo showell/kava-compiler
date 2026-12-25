@@ -21,7 +21,6 @@ n	11	statements	Return
 n	13	1	Text
 a	14	1	b
 a	11	capture	CapturesNothing
-a	11	form	Ordinary
 a	11	at	2	13
 a	3	at	2	7
 n	1	statements	Declare
@@ -45,7 +44,6 @@ n	24	statements	Return
 n	26	1	Text
 a	27	1	a
 a	24	capture	CapturesNothing
-a	24	form	Ordinary
 a	24	at	3	13
 a	16	at	3	7
 n	1	statements	Expression

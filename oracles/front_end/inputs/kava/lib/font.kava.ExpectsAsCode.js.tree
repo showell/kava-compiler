@@ -325,7 +325,6 @@ a	125	1	sum
 a	125	2	Local	0	2
 a	125	3	68	9
 a	41	capture	CapturesNothing
-a	41	form	Ordinary
 a	41	at	61	1
 a	40	2	Local	0	6
 n	1	statements	FunctionDeclaration
@@ -422,7 +421,6 @@ a	159	1	out
 a	159	2	Local	0	3
 a	159	3	75	9
 a	127	capture	CapturesNothing
-a	127	form	Ordinary
 a	127	at	72	1
 a	126	2	Local	0	7
 n	1	statements	FunctionDeclaration
@@ -1620,7 +1618,6 @@ a	604	1	out
 a	604	2	Local	0	10
 a	604	3	122	9
 a	161	capture	CapturesNothing
-a	161	form	Ordinary
 a	161	at	82	1
 a	160	2	Local	0	8
 n	1	statements	FunctionDeclaration
@@ -1698,7 +1695,6 @@ a	629	3	127	38
 a	624	capture	CapturesNothing
 a	624	at	127	13
 a	606	capture	CapturesNothing
-a	606	form	Ordinary
 a	606	at	125	1
 a	605	2	Local	0	9
 n	1	statements	Declare
@@ -2270,7 +2266,6 @@ a	850	3	163	33
 a	847	3	163	32
 n	841	3	Empty
 a	648	capture	CapturesNothing
-a	648	form	Ordinary
 a	648	at	138	1
 a	647	2	Local	0	12
 n	1	statements	FunctionDeclaration
@@ -7843,7 +7838,6 @@ a	3601	2	Integer
 a	3581	2	237	18
 a	3576	3	237	12
 a	853	capture	CapturesNothing
-a	853	form	Ordinary
 a	853	at	167	1
 a	852	2	Local	0	13
 n	1	statements	Expression
@@ -7993,7 +7987,6 @@ n	3657	1	Number
 a	3658	1	0000000000000000
 a	3658	2	Integer
 a	3606	capture	CapturesNothing
-a	3606	form	Ordinary
 a	3606	at	243	1
 a	3605	2	Local	0	14
 n	1	statements	FunctionDeclaration
@@ -8010,7 +8003,6 @@ a	3664	3	255	9
 a	3663	2	length
 a	3663	3	255	20
 a	3660	capture	CapturesNothing
-a	3660	form	Ordinary
 a	3660	at	254	1
 a	3659	2	Local	0	15
 n	1	statements	FunctionDeclaration
@@ -8171,7 +8163,6 @@ a	3711	3	265	74
 a	3707	4	265	63
 a	3699	4	265	46
 a	3666	capture	CapturesNothing
-a	3666	form	Ordinary
 a	3666	at	261	1
 a	3665	2	Local	0	16
 n	1	statements	FunctionDeclaration
@@ -8791,7 +8782,6 @@ a	3742	capture	CapturesNothing
 a	3737	capture	CapturesNothing
 a	3737	at	272	13
 a	3719	capture	CapturesNothing
-a	3719	form	Ordinary
 a	3719	at	269	1
 a	3718	2	Local	0	17
 n	1	statements	FunctionDeclaration
@@ -8895,7 +8885,6 @@ a	3982	1	out
 a	3982	2	Local	0	1
 a	3982	3	296	9
 a	3944	capture	CapturesNothing
-a	3944	form	Ordinary
 a	3944	at	293	1
 a	3943	2	Local	0	18
 n	1	statements	FunctionDeclaration
@@ -8942,7 +8931,6 @@ a	3997	2	Local	0	2
 a	3997	3	300	50
 a	3987	3	300	25
 a	3984	capture	CapturesNothing
-a	3984	form	Ordinary
 a	3984	at	299	1
 a	3983	2	Local	0	19
 n	1	statements	FunctionDeclaration
@@ -9005,7 +8993,6 @@ a	4016	2	Local	0	4
 a	4016	3	304	49
 a	4002	3	304	17
 a	3999	capture	CapturesNothing
-a	3999	form	Ordinary
 a	3999	at	303	1
 a	3998	2	Local	0	20
 n	1	scoping	Scoped

@@ -1,4 +1,4 @@
-code 0: form Ordinary
+code 0
 2  GetIndex 5:25
 5  GetIndex 5:32
 6  Binary 5:29
@@ -6,12 +6,12 @@ code 0: form Ordinary
 13  GetIndex 5:48
 14  Binary 5:45
 17  Unary 5:54
-code 1: form Ordinary
+code 1
 2  GetIndex 7:33
 4  Binary 7:37
 7  GetIndex 7:46
 8  Binary 7:43
-code 2 (main): form Ordinary
+code 2 (main)
 declaration 0 1:7
 declaration 1 2:7
 declaration 5 3:12

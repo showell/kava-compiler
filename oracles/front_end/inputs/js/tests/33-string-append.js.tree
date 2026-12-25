@@ -126,7 +126,6 @@ n	43	statements	Return
 n	52	1	Text
 a	53	1	!
 a	43	capture	CapturesNothing
-a	43	form	Ordinary
 a	43	at	8	1
 a	42	2	Local	0	2
 n	1	statements	Expression
@@ -404,7 +403,6 @@ a	170	1	t
 a	170	2	Local	1	0
 a	170	3	31	39
 a	163	capture	CapturesNothing
-a	163	form	Ordinary
 a	163	at	31	15
 a	158	at	31	9
 n	149	statements	Expression
@@ -438,7 +436,6 @@ n	184	1	Text
 a	185	1	c
 a	182	3	33	13
 a	149	capture	Captures
-a	149	form	Ordinary
 a	149	at	29	1
 a	148	2	Local	0	6
 n	1	statements	Expression

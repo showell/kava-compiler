@@ -1,8 +1,8 @@
-code 0: form Ordinary
+code 0
 0  LoadBoxed 20:69
 3  Binary 20:76
 4  Call 20:73
-code 1: form Ordinary
+code 1
 0  LoadBoxed 20:24
 2  Binary 20:26
 5  Throw 20:33
@@ -12,18 +12,18 @@ code 1: form Ordinary
 9  MakeClosure 20:64
 10  CallMethod 20:63
 12  GetIndex 20:81
-code 2: form Ordinary
+code 2
 0  UpdateBoxed 12:22
 2  LoadBoxed 12:35
 4  Binary 12:41
 8  Construct 12:54
 9  Throw 12:48
 12  Binary 12:81
-code 3: form Ordinary
+code 3
 2  Binary 16:64
-code 4: form Ordinary
+code 4
 2  Binary 22:36
-code 5: form Ordinary
+code 5
 3  Binary 29:17
 6  Throw 29:24
 9  Binary 29:48
@@ -39,7 +39,7 @@ code 5: form Ordinary
 36  MethodLookup 30:23
 39  Binary 30:28
 40  CallMethod 30:23
-code 6: form Ordinary
+code 6
 0  LoadBoxed 40:5
 1  MethodLookup 40:14
 3  CallMethod 40:14
@@ -51,7 +51,7 @@ code 6: form Ordinary
 14  Binary 42:11
 18  Binary 42:36
 19  Throw 42:19
-code 7: form Ordinary
+code 7
 0  LoadBoxed 50:29
 1  MethodLookup 50:34
 5  Binary 50:40
@@ -59,12 +59,12 @@ code 7: form Ordinary
 10  Binary 50:52
 14  Binary 50:72
 15  Throw 50:59
-code 8: form Ordinary
+code 8
 2  Binary 52:39
 5  Throw 52:46
-code 9: form Ordinary
+code 9
 1  Throw 56:46
-code 10: form Ordinary
+code 10
 declaration 0 56:77
 2  MakeArray 56:26
 3  MethodLookup 56:37
@@ -72,7 +72,7 @@ declaration 0 56:77
 5  CallMethod 56:37
 11  MethodLookup 56:93
 14  CallMethod 56:93
-code 11: form Ordinary
+code 11
 1  MethodLookup 57:31
 6  MakeArray 57:48
 7  MethodLookup 57:62
@@ -80,7 +80,7 @@ code 11: form Ordinary
 9  MethodLookup 57:69
 11  CallMethod 57:69
 12  CallMethod 57:31
-code 12 (main): form Ordinary
+code 12 (main)
 declaration 0 9:7
 declaration 1 10:5
 declaration 8 13:10

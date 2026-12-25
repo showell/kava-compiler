@@ -1,16 +1,16 @@
-code 0: form Ordinary
+code 0
 0  LoadBoxed 51:21
-code 1: form Ordinary
+code 1
 1  Call 53:32
-code 2: form Ordinary
-code 3: form Ordinary
-code 4: form Ordinary
-code 5: form Ordinary
+code 2
+code 3
+code 4
+code 5
 declaration 0 59:16
 declaration 1 59:19
 2  DestructureItems 59:14
 12  MakeArray 59:26
-code 6 (main): form Ordinary
+code 6 (main)
 declaration 0 4:8
 declaration 1 4:13
 declaration 2 4:19

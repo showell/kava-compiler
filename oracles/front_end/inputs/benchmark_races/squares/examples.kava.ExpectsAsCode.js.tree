@@ -183,7 +183,6 @@ a	77	1	cells
 a	77	2	Local	0	1
 a	77	3	16	10
 a	18	capture	CapturesNothing
-a	18	form	Ordinary
 a	18	at	9	1
 a	17	2	Local	0	1
 n	1	statements	Expect
@@ -266,7 +265,6 @@ a	109	1	end
 a	109	2	Local	0	1
 a	109	3	25	34
 a	90	capture	CapturesNothing
-a	90	form	Ordinary
 a	90	at	23	1
 a	89	2	Local	0	2
 n	1	statements	Expect
@@ -326,7 +324,6 @@ a	132	3	33	49
 a	129	3	33	48
 a	121	3	33	23
 a	118	capture	CapturesNothing
-a	118	form	Ordinary
 a	118	at	32	1
 a	117	2	Local	0	3
 n	1	statements	Expect

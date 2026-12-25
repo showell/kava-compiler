@@ -63,7 +63,6 @@ a	24	1	v_N
 a	24	2	Undeclared
 a	24	3	25	10
 a	3	capture	CapturesNothing
-a	3	form	Ordinary
 a	3	at	17	1
 a	2	2	Local	0	0
 n	1	statements	Expression

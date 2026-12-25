@@ -51,7 +51,6 @@ a	19	1	4010000000000000
 a	19	2	Integer
 a	6	4	12	57
 a	3	capture	CapturesNothing
-a	3	form	Ordinary
 a	3	at	11	1
 a	2	2	Local	0	0
 n	1	statements	FunctionDeclaration
@@ -151,7 +150,6 @@ a	58	1	n
 a	58	2	Local	0	1
 a	58	3	19	10
 a	21	capture	CapturesNothing
-a	21	form	Ordinary
 a	21	at	14	1
 a	20	2	Local	0	1
 n	1	statements	Declare

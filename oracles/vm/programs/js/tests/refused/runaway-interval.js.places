@@ -1,6 +1,6 @@
-code 0: form Ordinary
+code 0
 0  UpdateBoxed 4:3
-code 1 (main): form Ordinary
+code 1 (main)
 declaration 0 2:5
 3  MakeClosure 3:13
 5  Call 3:12

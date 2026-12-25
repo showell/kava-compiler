@@ -652,7 +652,6 @@ n	265	3	Number
 a	270	1	0000000000000000
 a	270	2	Integer
 a	256	capture	CapturesNothing
-a	256	form	Ordinary
 a	256	at	30	13
 a	251	3	30	12
 n	1	statements	Expression

@@ -167,7 +167,6 @@ a	62	1	cells
 a	62	2	Local	0	3
 a	62	3	18	10
 a	3	capture	CapturesNothing
-a	3	form	Ordinary
 a	3	at	10	1
 a	2	2	Local	0	0
 n	1	statements	Expect
@@ -384,7 +383,6 @@ n	122	3	Text
 a	140	1	 squares
 a	122	4	29	93
 a	80	capture	CapturesNothing
-a	80	form	Ordinary
 a	80	at	26	1
 a	79	2	Local	0	1
 n	1	statements	Expect

@@ -1,40 +1,40 @@
-code 0: form Ordinary
+code 0
 2  Binary 5:12
 7  LoadBoxed 5:28
 10  Binary 5:36
 11  Call 5:33
 12  Binary 5:26
-code 1: form Ordinary
+code 1
 2  Binary 10:12
 6  LoadBoxed 10:27
 9  Binary 10:35
 10  Call 10:32
-code 2: form Ordinary
+code 2
 2  Binary 13:12
 6  LoadBoxed 13:28
 9  Binary 13:37
 10  Call 13:34
-code 3: form Ordinary
+code 3
 2  Binary 19:12
 9  LoadBoxed 19:38
 12  Binary 19:46
 13  Call 19:43
-code 4: form Ordinary
+code 4
 2  Binary 22:15
 7  LoadBoxed 22:34
 9  GetProperty 22:45
 10  Call 22:40
 11  Binary 22:32
-code 5: form Ordinary
+code 5
 0  LoadBoxed 28:10
 3  Binary 28:20
 4  Call 28:17
 6  Binary 28:25
-code 6: form Ordinary
+code 6
 0  LoadBoxed 41:39
 3  Binary 41:52
 4  Call 41:49
-code 7: form Ordinary
+code 7
 0  LoadBoxed 41:10
 2  Binary 41:12
 6  LoadBoxed 41:25
@@ -44,7 +44,7 @@ code 7: form Ordinary
 10  CallMethod 41:31
 12  GetIndex 41:57
 14  Binary 41:61
-code 8 (main): form Ordinary
+code 8 (main)
 declaration 5 24:7
 declaration 8 30:10
 declaration 9 33:12

@@ -1,7 +1,7 @@
-code 0: form Ordinary
+code 0
 1  MethodLookup 1:33
 3  CallMethod 1:33
-code 1 (main): form Ordinary
+code 1 (main)
 1  MakeClosure 1:12
 4  Call 1:11
 frame none

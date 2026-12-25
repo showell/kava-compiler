@@ -21,7 +21,6 @@ a	8	2	Local	0	0
 a	8	3	1	42
 a	6	4	1	40
 a	3	capture	CapturesNothing
-a	3	form	Ordinary
 a	3	at	1	1
 a	2	2	Local	0	0
 n	1	statements	Expect
