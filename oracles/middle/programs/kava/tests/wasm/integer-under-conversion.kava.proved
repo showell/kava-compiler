@@ -30,7 +30,6 @@ trap	26	30	48	Indexed	-
 trap	27	30	56	Indexed	-
 trap	28	33	50	Divided	i64
 trap	29	33	48	Overflow	i64
-declared-fields	0
 bindings	15
 binding	0	7	15	i64
 binding	1	7	25	i64

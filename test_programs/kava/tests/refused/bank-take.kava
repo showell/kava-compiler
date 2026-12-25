@@ -3,14 +3,9 @@
 // ownership rules' own fix for keeping an item is `take`, but the type
 // rules know no `take` on a typed array, so a typed program can't move an
 // item out at all.
-class Account {
-  balance: i64 = 0;
-  constructor(balance: i64) {
-    this.balance = balance;
-  }
-}
+type Account = { balance: i64 };
 
-own let accounts: Account[] = [new Account(5), new Account(7)];
+own let accounts: Account[] = [{ balance: 5 }, { balance: 7 }];
 own let payee: Account = accounts.take(1);
 own let payer: Account = accounts.take(0);
 payer.balance -= 2;

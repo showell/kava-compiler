@@ -1,4 +1,0 @@
-class C {
-  n: number;
-}
-print_line(`${new C()}`);

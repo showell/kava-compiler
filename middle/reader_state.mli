@@ -5,7 +5,6 @@ type building = {
   uses : Reader_facts.use list;
   constants : Tokens.index list;
   ghost_names : string list;
-  ghost_fields : string list;
   loops : Reader_facts.stretch list;
   bodies : Reader_facts.stretch list;
   loop_bodies : Reader_facts.loop_body list;
@@ -24,8 +23,6 @@ type building = {
   typed_names : Reader_facts.typed_name list;
   signatures : Reader_facts.signature list;
   typed_parameters : Reader_facts.typed_parameter list;
-  typed_fields : Reader_facts.typed_field list;
-  tree_cuts : Reader_facts.tree_cut list;
   expect_keywords : Tokens.index list;
 }
 

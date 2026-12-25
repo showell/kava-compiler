@@ -1,7 +1,6 @@
 kava-proved 1
 traps	1
 trap	0	9	19	Overflow	i64
-declared-fields	0
 bindings	2
 binding	0	3	12	Items(string)
 binding	1	8	15	Items(string)

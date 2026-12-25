@@ -52,7 +52,6 @@ trap	48	54	50	Overflow	i64
 trap	49	55	20	Indexed	-
 trap	50	55	31	Indexed	-
 trap	51	56	46	Indexed	-
-declared-fields	0
 bindings	12
 binding	0	7	15	i64
 binding	1	10	17	i32

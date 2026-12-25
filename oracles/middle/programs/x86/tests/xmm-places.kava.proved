@@ -7,7 +7,6 @@ trap	3	110	11	Narrowed	number
 trap	4	112	30	Kept	number
 trap	5	126	11	Narrowed	number
 trap	6	127	17	Narrowed	number
-declared-fields	0
 bindings	39
 binding	0	15	7	number
 binding	1	16	7	number

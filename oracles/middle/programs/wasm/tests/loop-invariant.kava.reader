@@ -70,7 +70,6 @@ uses	64	{name="never", index=209, line=34, column=45, role=Read, code=Ordinary}
 uses	65	{name="changing", index=218, line=34, column=93, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
-ghost_fields	0
 loops	5
 loops	0	{first=28, past=52}
 loops	1	{first=13, past=53}
@@ -116,5 +115,3 @@ contracted_functions	0
 typed_names	0
 signatures	0
 typed_parameters	0
-typed_fields	0
-tree_cuts	0

@@ -3,7 +3,6 @@ traps	3
 trap	0	7	20	Overflow	i64
 trap	1	9	14	Indexed	-
 trap	2	17	14	Overflow	i32
-declared-fields	0
 bindings	3
 binding	0	6	19	Items(i64)
 binding	1	13	17	i32

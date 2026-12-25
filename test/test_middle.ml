@@ -134,23 +134,24 @@ let () =
   same "the texts sort, not the names: `a1: ` before `a: `" (spelling (Record [ ("a", Number); ("a1", Number) ])) "{ a1: number, a: number }";
   same "the empty record" (spelling (Record [])) "{  }";
   same "the other spellings"
-    (String.concat " " (List.map spelling [ Array_of (Whole Kava_integers.I64); Map_of (Text, Set_of Text); Instance "C"; Big; Boolean ]))
-    "i64[] Map<string, Set<string>> C bigint boolean";
+    (String.concat " " (List.map spelling [ Array_of (Whole Kava_integers.I64); Map_of (Text, Set_of Text); Big; Boolean ]))
+    "i64[] Map<string, Set<string>> bigint boolean";
   check "two records of the same fields in two orders are one type"
     (equal (Record [ ("x", Number); ("y", Text) ]) (Record [ ("y", Text); ("x", Number) ]));
   check "near miss: a field of another type is another type" (not (equal (Record [ ("x", Number); ("y", Text) ]) (Record [ ("y", Number); ("x", Number) ])));
   check "near miss: i32 is no i64" (not (equal (Whole Kava_integers.I32) (Whole Kava_integers.I64)))
 
-let any_named word : (Kava_types.shape, string) result = Ok (Kava_types.Instance word)
+let no_names word : (Kava_types.shape, string) result = Error word
 
 let shape_read text n =
   match Written_shapes.written_at (tokens_of text) n with
-  | Ok { written; next } -> ( match Written_shapes.shape ~named:any_named written with Ok shape -> Ok (shape, next) | Error _ -> failwith "unnamed")
+  | Ok { written; next } -> ( match Written_shapes.shape ~named:no_names written with Ok shape -> Ok (Ok shape, next) | Error misnamed -> Ok (Error misnamed.why, next))
   | Error fault -> Error fault
 
 let read_type text n =
   match shape_read text (at n) with
-  | Ok (shape, next) -> Printf.sprintf "%s, next %d" (Kava_types.spelling shape) (next :> int)
+  | Ok (Ok shape, next) -> Printf.sprintf "%s, next %d" (Kava_types.spelling shape) (next :> int)
+  | Ok (Error name, next) -> Printf.sprintf "names `%s`, next %d" name (next :> int)
   | Error { at; why } -> Printf.sprintf "fault at %d: %s" (at :> int) why
 
 let () =
@@ -160,10 +161,10 @@ let () =
   same "a record, a trailing comma" (read_type "{ b: i32, a: string, } x" 0) "{ a: string, b: i32 }, next 10";
   check "the record keeps its written order"
     (match shape_read "{ b: i32, a: string }" Tokens.first with
-     | Ok (Kava_types.Record [ ("b", _); ("a", _) ], _) -> true
+     | Ok (Ok (Kava_types.Record [ ("b", _); ("a", _) ]), _) -> true
      | _ -> false);
   same "a parenthesized type" (read_type "(i32)[]" 0) "i32[], next 5";
-  same "a class's instance; `Map` without `<` is one" (read_type "Map x" 0) "Map, next 1";
+  same "a name; `Map` without `<` is one" (read_type "Map x" 0) "names `Map`, next 1";
   same "a Set of i32" (read_type "Set<i32> x" 0) "Set<i32>, next 4";
   same "a Map's key is no number" (read_type "Map<number, i64>" 0)
     "fault at 2: a Map's key or a Set's item is a string, an i32 or an i64, not number: a number may be NaN or -0, and an object is keyed by its identity: key by a string or an integer id";
@@ -265,9 +266,8 @@ let resolved_spelling text name =
 
 let () =
   same "an alias names one declared after it" (resolved_spelling "type P = { at: Q };\ntype Q = i32[];\n" "P") "{ at: i32[] }";
-  same "near miss: a name no alias or class declares is refused" (resolved_spelling "type P = i32;" "C")
-    "<unnamed: type: `C` names no type of this program: declare `type C = <type>;` or `class C`, or name a type it declares>";
-  same "near miss: a class's name is its instance" (resolved_spelling "class C {}" "C") "C";
+  same "near miss: a name no alias declares is refused" (resolved_spelling "type P = i32;" "C")
+    "<unnamed: type: `C` names no type of this program: declare `type C = <type>;`, or name a type it declares>";
   same "near miss: `void` is a result only" (resolved_spelling "" "void")
     "<unnamed: type: `void` is only a function's result, written `): void`; a value has a type: name it>";
   same "a diamond's shared alias, written out on each arm"
@@ -285,20 +285,18 @@ let () =
      | Error _ -> false);
   same "an alias that names itself, through others"
     (alias_refusal "type A = { b: B };\ntype B = C[];\ntype C = A;\n")
-    "1 type: the alias `A` names itself, through `B` and `C`: an alias is exactly its definition, so it can't hold itself: write the inner type out, or declare a class for it";
+    "1 type: the alias `A` names itself, through `B` and `C`: an alias is exactly its definition, so it can't hold itself: write the inner type out";
   same "near miss: directly" (alias_refusal "type A = A[];")
-    "1 type: the alias `A` names itself: an alias is exactly its definition, so it can't hold itself: write the inner type out, or declare a class for it";
+    "1 type: the alias `A` names itself: an alias is exactly its definition, so it can't hold itself: write the inner type out";
   same "a name no type of the program, by the outermost alias" (alias_refusal "type A = B;\ntype B = { x: Nope };\n")
-    "1 type: the alias `A` names `Nope`, which is no type of this program: declare `type Nope = <type>;` or `class Nope`, or name a type it declares";
-  same "near miss: a class's name is a type" (alias_refusal "class Nope {}\ntype A = B;\ntype B = { x: Nope };\n") "<scanned>";
-  same "an alias named as a class" (alias_refusal "type C = number;\nclass C {}\n") "1 type: `C` names both a class and an alias: rename one";
+    "1 type: the alias `A` names `Nope`, which is no type of this program: declare `type Nope = <type>;`, or name a type it declares";
   same "an alias named as a builtin" (alias_refusal "type i32 = number;")
     "1 type: `i32` is a builtin type, so an alias can't be named it: name the alias otherwise";
   same "a second alias of one name" (alias_refusal "type A = number;\ntype A = string;\n")
     "6 type: a second alias `A`: an alias is declared once: rename this one, or delete it";
   same "no `;` after the type" (alias_refusal "type A = number\nlet x = 1;\n") "4 expected `;` to end the alias `A`: write `type A = <type>;`";
   same "the first refusal in written order wins over a later alias's" (alias_refusal "type A = Nope;\ntype B = B;\n")
-    "1 type: the alias `A` names `Nope`, which is no type of this program: declare `type Nope = <type>;` or `class Nope`, or name a type it declares";
+    "1 type: the alias `A` names `Nope`, which is no type of this program: declare `type Nope = <type>;`, or name a type it declares";
   same "a type it can't read is the type grammar's refusal" (alias_refusal "type A = ;") "3 expected a type";
   check "an alias inside a block is not scanned"
     (match aliases_of "function f() { type A = number; }" with Ok a -> not (Type_aliases.is_declaration_start a (at 5)) | Error _ -> false);
@@ -324,19 +322,17 @@ let read_refusal text = refused_why (Kava_reader.read ~file:"t.kava" text)
 
 let () =
   same "the reader refuses a type naming nothing the program declares, at the name" (read_refusal "function f(p: Nope): i32 {\n  return 1;\n}\n")
-    "1:15 type: `Nope` names no type of this program: declare `type Nope = <type>;` or `class Nope`, or name a type it declares";
+    "1:15 type: `Nope` names no type of this program: declare `type Nope = <type>;`, or name a type it declares";
   same "near miss: TypeScript's `any` gets its own text" (read_refusal "let x: any = 1;\n")
-    "1:8 type: `any` is TypeScript's, and Kava has no such type: write the value's own type, a scalar (`number`, `i64`, `string`, ...), an array, a record or a class";
+    "1:8 type: `any` is TypeScript's, and Kava has no such type: write the value's own type, a scalar (`number`, `i64`, `string`, ...), an array or a record";
   same "near miss: `void` as a value's type" (read_refusal "let x: void[] = [];\n")
     "1:8 type: `void` is only a function's result, written `): void`; a value has a type: name it";
-  same "a name inside a record's field and an array" (read_refusal "class P {}\nlet r: { ps: Q[] } = { ps: [] };\n")
-    "2:14 type: `Q` names no type of this program: declare `type Q = <type>;` or `class Q`, or name a type it declares";
+  same "a name inside a record's field and an array" (read_refusal "let r: { ps: Q[] } = { ps: [] };\n")
+    "1:14 type: `Q` names no type of this program: declare `type Q = <type>;`, or name a type it declares";
   same "a Map's type argument names it" (read_refusal "let m = new Map<string, Nope>();\n")
-    "1:25 type: `Nope` names no type of this program: declare `type Nope = <type>;` or `class Nope`, or name a type it declares";
+    "1:25 type: `Nope` names no type of this program: declare `type Nope = <type>;`, or name a type it declares";
   same "a destructuring's type names it" (read_refusal "const { a }: Nope = o;\n")
-    "1:14 type: `Nope` names no type of this program: declare `type Nope = <type>;` or `class Nope`, or name a type it declares";
-  same "near miss: a class named `object` is still TypeScript's word" (read_refusal "class object {}\nlet o: object = new object();\n")
-    "2:8 type: `object` is TypeScript's, and Kava has no such type: write the value's own type, a scalar (`number`, `i64`, `string`, ...), an array, a record or a class"
+    "1:14 type: `Nope` names no type of this program: declare `type Nope = <type>;`, or name a type it declares"
 
 let () =
   let st = state_of "a  b\n(c)" in
@@ -475,15 +471,10 @@ let () =
   same "a generator inside a function" (reader_refusal "function g() {\n  size f(n) { return [n]; }\n}") "2:3 a `size` generator stands at the top level"
 
 let () =
-  let facts = facts_of "class P {\n  x: i32\n  y: string;\n}" in
-  check "the tree cuts as the Roc records them, one backwards"
-    (List.map (fun (cut : Reader_facts.tree_cut) -> (cut.start, cut.stop)) facts.tree_cuts = [ (12, 13); (21, 18); (21, 22); (30, 31) ]);
-  check "the spans skip the backwards cut" (Reader_facts.tree_cut_spans facts = [ span 12 13; span 21 22; span 30 31 ]);
-  check "near miss: with a `;`, no cut is backwards"
-    (let facts = facts_of "class P {\n  x: i32;\n  y: string;\n}" in
-     List.length (Reader_facts.tree_cut_spans facts) = List.length facts.tree_cuts);
-  same "an unclosed class" (reader_refusal "class C {\n m() {\n return 1;\n") "4:1 expected `}`, found the end of the program";
-  same "near miss: closed, it reads" (reader_refusal "class C {\n m() {\n return 1;\n }\n}\n") "<read>"
+  same "the reader refuses a class, with the parser's text, before it reads a member" (reader_refusal "class C {\n m() {\n return /}/;\n }\n}\n") "1:1 unsupported: classes: Kava has no classes: use a record type and functions that take it, as `benchmark_kava_programs/bank.kava` does";
+  same "near miss: a class expression, the same" (reader_refusal "const C = class {};\n") "1:11 unsupported: classes: Kava has no classes: use a record type and functions that take it, as `benchmark_kava_programs/bank.kava` does";
+  same "near miss: a name `klass` reads" (reader_refusal "const klass = 1;\n") "<read>";
+  same "near miss: a property named `class` reads" (reader_refusal "const o = { class: 1 };\nprint_line(`${o.class} ${o?.class}`);\n") "<read>"
 
 let () =
   let facts = ownership_facts_read ("own let s = \"a\";\nown const t: string = \"b\";\nlet u = 1;\n") in
@@ -530,7 +521,7 @@ let () =
     (match out.falls with Some path -> status_of path 0 = Some (Spent 4) && status_of path 1 = None && status_of path 2 = None | None -> false);
   check "renew makes a variable live again" (status_of (Ownership_paths.renew left (binding 0)) 0 = Some Live);
   check "near miss: renew of a variable not tracked changes nothing" (Ownership_paths.is_same (Ownership_paths.renew left (binding 5)) left);
-  let walk = Ownership_paths.started (ownership_facts_read "") ~classes:Ownership_classes.none ~loan_hooks:Ownership_paths.loanless_hooks ~binding_count:4 in
+  let walk = Ownership_paths.started (ownership_facts_read "") ~literal_methods:(Hashtbl.create 1) ~loan_hooks:Ownership_paths.loanless_hooks ~binding_count:4 in
   let entry : Ownership_paths.flow = { path = path_of [ tracked 0 Live ]; walk } in
   let passes = ref 0 in
   let out =
@@ -544,7 +535,7 @@ let () =
     (match out.falls with Some path -> status_of path 0 = Some (Maybe_spent 3) | None -> false);
   check "loop_out: two passes settle it" (!passes = 2);
   check "the spends are gathered" (Ownership_paths.spent_count walk = 2);
-  let walk = Ownership_paths.started (ownership_facts_read "") ~classes:Ownership_classes.none ~loan_hooks:Ownership_paths.loanless_hooks ~binding_count:4 in
+  let walk = Ownership_paths.started (ownership_facts_read "") ~literal_methods:(Hashtbl.create 1) ~loan_hooks:Ownership_paths.loanless_hooks ~binding_count:4 in
   let empty_open = Ownership_paths.scope_entered walk { base = binding 2; count = 0 } in
   let inner = Ownership_paths.scope_entered empty_open { base = binding 2; count = 1 } in
   let before = Ownership_paths.spent_count inner in
@@ -617,36 +608,12 @@ let () =
   same "a loop's body, walked until its head settles, gives its handover once"
     (handovers_outcome "own let s = \"a\";\nlet t = \"\";\nfor (let i = 0; i < 2; ++i) {\n  t = s;\n  s = \"b\";\n}\nprint_line(`${t}`);\n")
     "held [s#0 Owned top] handovers [s 4:7 Bound #1]";
-  same "a method's `own` parameter handed over twice is refused"
-    (handovers_outcome
-       "class C { constructor() { this.x = [0]; } put(own y) { this.x = y; return y; } }\nconst c = new C();\nown let v = [1];\nprint_line(`${c.put(own v)}`);\n")
-    "found: `y` is spent: it was handed over at line 1";
-  same "near miss: handed over once, it is the method's Owned hold, stored"
-    (handovers_outcome
-       "class C { constructor() { this.x = [0]; } put(own y) { this.x = y; return 1; } }\nconst c = new C();\nown let v = [1];\nprint_line(`${c.put(own v)}`);\n")
-    "held [v#4 Owned top, y#6 Owned function] handovers [y 1:65 Stored, v 4:25 Stored]";
-  same "a constructor's `own` parameter is handed over at `new`"
-    (handovers_outcome "class C { constructor(own y) { this.x = y; } }\nown let v = [1];\nconst c = new C(own v);\nprint_line(`${c.x}`);\n")
-    "held [v#3 Owned top, y#6 Owned function, y#7 Owned function] handovers [y 1:41 Stored, y 1:1 Own_argument #1 1, v 3:21 Own_argument #2 0]";
-  same "near miss: a desugared receiver (`super.m`'s `this`) forwards no hold: a bare one to `inout` is refused"
-    (handovers_outcome
-       "function poke(inout f) { f.q = 5; return 1; }\nclass P { constructor() { this.x = 1; } m() { return 1; } }\nclass D extends P { constructor() { super(); } k() { return poke(super.m); } }\nconst d = new D();\nprint_line(`${d.k()}`);\n")
-    "found: `poke` lends its parameter `f` for change, and `inout` lends only a variable: copy `super.m` to a local, write `inout` before the local, and store it back";
   same "a spread into an `own` parameter is refused at the spread"
     (handovers_outcome "function take(own y) { return y.length; }\nown let v = [1];\nconst args = [v];\nprint_line(`${take(...args)}`);\n")
     "found: `take` holds its parameter `y` (`own`), which a spread can't give: pass each argument by name";
   same "near miss: a spread into a shared parameter is given"
     (handovers_outcome "function look(y) { return y.length; }\nlet v = [1];\nconst args = [v];\nprint_line(`${look(...args)}`);\n")
     "held [] handovers []";
-  same "a derived class's default constructor can't forward an `own` parameter"
-    (handovers_outcome "class P { constructor(own y) { this.x = y; } }\nclass D extends P { }\nown let v = [1];\nconst d = new D(own v);\nprint_line(`${d.x}`);\n")
-    "found: `P`'s constructor holds its parameter `y` (`own`), which a spread can't give: write the constructor out, each of its parameters a name (no pattern), and a derived class's own constructor handing each to `super(...)`";
-  same "near miss: its own constructor forwards it to super"
-    (handovers_outcome "class P { constructor(own y) { this.x = y; } }\nclass D extends P { constructor(own y) { super(own y); } }\nown let v = [1];\nconst d = new D(own v);\nprint_line(`${d.x}`);\n")
-    "held [v#7 Owned top, y#10 Owned function, y#11 Owned function, y#14 Owned function, y#15 Owned function] handovers [y 1:41 Stored, y 1:1 Own_argument #1 1, y 2:52 Own_argument #1 1, y 2:1 Own_argument #5 1, v 4:21 Own_argument #6 0]";
-  same "near miss: given bare, it is refused at the argument, naming the class"
-    (handovers_outcome "class C { constructor(own y) { this.x = y; } }\nown let v = [1];\nconst c = new C(v);\nprint_line(`${c.x}`);\n")
-    "found: `C` takes its parameter `y`: hand `v` over (`own v`)";
   same "a throw hands it out: Thrown" (handovers_outcome "own let s = [1];\nthrow s;\n") "held [s#0 Owned top] handovers [s 2:7 Thrown]";
   same "near miss: a plain value thrown is no handover" (handovers_outcome "let s = [1];\nthrow s;\n") "held [] handovers []";
   same "a pattern's default is bound to its name: Bound, not Unpacked"
@@ -1003,19 +970,10 @@ let () =
   same "a parameter's default is refused" (found_of_outcome "function f(a = 1) {\n  return a;\n}\nprint_line(`${f(2)}`);\n")
     "defaults 1:12 defaults: `f`'s parameter `a` has a default value, but a function takes exactly the parameters it declares: drop the default and pass the value at the call";
   same "near miss: no default" (found_of_outcome "function f(a) {\n  return a;\n}\nprint_line(`${f(2)}`);\n") "found";
-  same "a constructor's parameter's default names its class"
-    (found_of_outcome "class C {\n  constructor(a = 1) {\n    this.a = a;\n  }\n}\nprint_line(`${new C(2).a}`);\n")
-    "defaults 2:15 defaults: class `C`'s constructor's parameter `a` has a default value, but a function takes exactly the parameters it declares: drop the default and pass the value at the call";
   same "an arrow given a name by its declaration is named so" (found_of_outcome "const g = (a = 1) => a;\nprint_line(`${g(2)}`);\n")
     "defaults 1:12 defaults: `g`'s parameter `a` has a default value, but a function takes exactly the parameters it declares: drop the default and pass the value at the call";
   same "an arrow written in place names no function" (found_of_outcome "print_line(`${[1].map((a = 1) => a)}`);\n")
     "defaults 1:24 defaults: a function's parameter `a` has a default value, but a function takes exactly the parameters it declares: drop the default and pass the value at the call";
-  same "an arrow's default inside a constructor is the arrow's, not the constructor's (the Roc names it the constructor's)"
-    (found_of_outcome "class C {\n  constructor() {\n    this.a = [2].map((a = 1) => a);\n  }\n}\nprint_line(`${new C().a}`);\n")
-    "defaults 3:23 defaults: a function's parameter `a` has a default value, but a function takes exactly the parameters it declares: drop the default and pass the value at the call";
-  same "near miss: the constructor's own parameter's default is the constructor's, with a callback in its body"
-    (found_of_outcome "class C {\n  constructor(b = 2) {\n    this.a = [2].map((a) => a);\n  }\n}\nprint_line(`${new C().a}`);\n")
-    "defaults 2:15 defaults: class `C`'s constructor's parameter `b` has a default value, but a function takes exactly the parameters it declares: drop the default and pass the value at the call";
 
   same "a pattern's default that is no literal is refused" (found_of_outcome "function f() {\n  return 1;\n}\nconst [a = f()] = [1];\nprint_line(`${a}`);\n")
     "defaults 4:8 defaults: this default value is no literal, and a pattern's default is a literal (a number, a string, a boolean, `null` or `undefined`) or nothing: read the item, then test it: `const v = a === undefined ? d : a`";
@@ -1104,9 +1062,6 @@ let () =
     ("early-calls 4:22 this call may run `g`, which reads `X`, which is declared at line 5; " ^ throws);
   pair "a method of an object it is stored in" "const o = { g };\no.g();\n" ""
     ("early-calls 5:4 this call may run `g`, which reads `X`, which is declared at line 6; " ^ throws);
-  same "a class's method, on an instance" (ruled_outcome "class C {\n  m() {\n    return X;\n  }\n}\nprint_line(`${new C().m()}`);\nconst X = 1;\n")
-    ("early-calls 6:19 this call may run `m`, which reads `X`, which is declared at line 7; " ^ throws);
-  same "near miss: a class's method, the declaration first" (ruled_outcome "class C {\n  m() {\n    return X;\n  }\n}\nconst X = 1;\nprint_line(`${new C().m()}`);\n") "read";
   same "a `let` counts as a `const` does" (ruled_outcome (g ^ "g();\nlet X = 1;\n")) ("early-calls 4:1 `g` reads `X`, which is declared at line 5; " ^ throws);
   same "near miss: the `let` first" (ruled_outcome (g ^ "let X = 1;\ng();\n")) "read";
   same "a top-level read before the declaration, in an untyped program" (ruled_outcome "print_line(`${X}`);\nconst X = 1;\n")
@@ -1267,7 +1222,6 @@ let () =
       ("near miss: a local named `globalThat`", "const globalThat = 1;\nprint_line(`${globalThat}`);\n", "found");
       ("near miss: a property named `globalThis`", "const o = { globalThis: 1 };\nprint_line(`${o.globalThis}`);\n", "found");
       ("near miss: an object's method named `globalThis`", "const o = { globalThis() { return 1; } };\nprint_line(`${o.globalThis()}`);\n", "found");
-      ("near miss: a class's method named `globalThis`", "class C {\n  globalThis() {\n    return 1;\n  }\n}\nprint_line(`${new C().globalThis()}`);\n", "found");
       ("a function declared as `globalThis`", "function globalThis() {\n  return 1;\n}\n", "builtins 1:1 " ^ global);
       ("a function expression named `globalThis`", "const f = function globalThis() {\n  return 1;\n};\n", "builtins 1:11 " ^ global);
       ("`__proto__` read by a template key", "const o = {};\nprint_line(`${o[`__proto__`]}`);\n", "builtins 2:16 " ^ proto);
@@ -1350,138 +1304,6 @@ let () =
   check "a claim over 30 parameters is measured" (found_of_outcome (claimed 30) = "found");
   ()
 
-let class_table_outcome ?(pin = fun (table : Class_desugaring.class_table) -> table) text =
-  match Parser.parsed_program text with
-  | Error (fault : Lexer.fault) -> "fault: " ^ fault.why
-  | Ok parsed -> (
-    let classes = pin parsed.classes in
-    match Tree_invariants.check_classes (Ast.as_block parsed.tree) classes with
-    | exception Tree_invariants.Broken why -> why
-    | _ ->
-      let method_text (own : Class_desugaring.class_method) = Printf.sprintf "%s%s %d" (if own.is_static then "static " else "") own.method_name own.method_number in
-      let entry_text (key, (entry : Class_desugaring.class_entry)) =
-        Printf.sprintf "%d %s<%s constructor %d maker %d [%s] %d declarators" key entry.class_name
-          (match entry.parent_name with Some parent -> parent | None -> "-")
-          entry.constructor_number entry.maker_number
-          (String.concat ", " (List.map method_text entry.own_methods))
-          (List.length entry.declarator_positions)
-      in
-      String.concat "; " (List.map entry_text (Class_desugaring.Offset_map.bindings classes)))
-
-let () =
-  let base = "class A {\n  constructor(x) {\n    this.x = x;\n  }\n  get() {\n    return this.x;\n  }\n}\n" in
-  same "inheritance: the child's entry names its parent"
-    (class_table_outcome (base ^ "class B extends A {\n  constructor(x) {\n    super(x);\n  }\n  more() {\n    return super.get();\n  }\n}\n"))
-    "0 A<- constructor 0 maker 2 [get 1] 3 declarators; 84 B<A constructor 3 maker 5 [more 4] 4 declarators";
-  same "near miss: a second class that extends nothing has no parent"
-    (class_table_outcome (base ^ "class B {\n  more() {\n    return 1;\n  }\n}\n"))
-    "0 A<- constructor 0 maker 2 [get 1] 3 declarators; 84 B<- constructor 4 maker 5 [more 3] 3 declarators";
-  same "static methods are marked static, after the instance methods"
-    (class_table_outcome "class A {\n  static make() {\n    return new A();\n  }\n  plain() {\n    return 1;\n  }\n}\n")
-    "0 A<- constructor 2 maker 3 [plain 1, static make 0] 4 declarators";
-  same "near miss: without `static`, both are instance methods"
-    (class_table_outcome "class A {\n  make() {\n    return new A();\n  }\n  plain() {\n    return 1;\n  }\n}\n")
-    "0 A<- constructor 2 maker 3 [make 0, plain 1] 3 declarators";
-  same "a class with no constructor: the default constructor's number"
-    (class_table_outcome "class A {\n  f() {\n    return 1;\n  }\n}\n")
-    "0 A<- constructor 1 maker 2 [f 0] 3 declarators";
-  same "near miss: a written constructor's number"
-    (class_table_outcome "class A {\n  constructor() {}\n  f() {\n    return 1;\n  }\n}\n")
-    "0 A<- constructor 0 maker 2 [f 1] 3 declarators";
-  same "a derived class with no constructor"
-    (class_table_outcome "class A {}\nclass B extends A {}\n")
-    "0 A<- constructor 0 maker 1 [] 3 declarators; 11 B<A constructor 2 maker 3 [] 4 declarators";
-  same "nested classes: in a function and in a method, each keyed at its keyword"
-    (class_table_outcome "function f() {\n  class A {}\n  return new A();\n}\nclass B {\n  m() {\n    class C {}\n    return new C();\n  }\n}\n")
-    "17 A<- constructor 0 maker 1 [] 3 declarators; 48 B<- constructor 6 maker 7 [m 5] 3 declarators; 70 C<- constructor 3 maker 4 [] 3 declarators";
-  same "near miss: the same classes at the top level"
-    (class_table_outcome "class A {}\nclass B {\n  m() {\n    return 1;\n  }\n}\nclass C {}\n")
-    "0 A<- constructor 0 maker 1 [] 3 declarators; 11 B<- constructor 3 maker 4 [m 2] 3 declarators; 49 C<- constructor 5 maker 6 [] 3 declarators";
-  same "a class expression is refused, so no table"
-    (class_table_outcome "const A = class {};\n")
-    "fault: unsupported: class expressions";
-  same "near miss: a class declaration has its entry"
-    (class_table_outcome "class A {}\n")
-    "0 A<- constructor 0 maker 1 [] 3 declarators";
-  same "`extends` of a class declared in a function that has ended is refused"
-    (class_table_outcome "function f() {\n  class A {}\n}\nclass B extends A {}\n")
-    "fault: unsupported: `extends A`, a class declared in a block, a switch or a function that has ended (declare it in this scope or one around it)";
-  same "`extends` of a class declared in a block that has ended is refused"
-    (class_table_outcome "{\n  class A {}\n}\nclass B extends A {}\n")
-    "fault: unsupported: `extends A`, a class declared in a block, a switch or a function that has ended (declare it in this scope or one around it)";
-  same "`extends` of a class declared in a switch's case is refused after the switch"
-    (class_table_outcome "switch (1) {\n  case 1:\n    class A {}\n}\nclass B extends A {}\n")
-    "fault: unsupported: `extends A`, a class declared in a block, a switch or a function that has ended (declare it in this scope or one around it)";
-  same "near miss: `extends` of a class declared earlier in the same scope"
-    (class_table_outcome "function f() {\n  class A {}\n  class B extends A {}\n}\n")
-    "17 A<- constructor 0 maker 1 [] 3 declarators; 30 B<A constructor 2 maker 3 [] 4 declarators";
-  same "near miss: `extends` of a class declared earlier in an enclosing scope"
-    (class_table_outcome "class A {}\nfunction f() {\n  class B extends A {}\n}\n")
-    "0 A<- constructor 0 maker 1 [] 3 declarators; 28 B<A constructor 2 maker 3 [] 4 declarators";
-  same "near miss: `extends` of a class declared later keeps its own refusal"
-    (class_table_outcome "class B extends A {}\nclass A {}\n")
-    "fault: unsupported: `extends` of anything but a class declared above";
-  same "no class: an empty table, which holds" (class_table_outcome "const a = 1;\n") "";
-  let renamed table = Class_desugaring.Offset_map.map (fun (entry : Class_desugaring.class_entry) -> { entry with class_name = "Z" }) table in
-  same "a pinned entry with the wrong name breaks F8" (class_table_outcome ~pin:renamed "class A {}\n") "F8: the class at 1:1 (byte 0)'s entry is named `Z`, not its maker's name";
-  let dropped table = Class_desugaring.Offset_map.remove 0 table in
-  same "a class with no entry breaks F8" (class_table_outcome ~pin:dropped "class A {}\n") "F8: the class at 1:1 (byte 0) has no class table entry";
-  let extra table = Class_desugaring.Offset_map.add 99 (Class_desugaring.Offset_map.find 0 table) table in
-  same "an entry with no class breaks F8" (class_table_outcome ~pin:extra "class A {}\n") "F8: the entry for `A` at byte 99 is no class in the tree";
-  let static_flipped table =
-    Class_desugaring.Offset_map.map
-      (fun (entry : Class_desugaring.class_entry) -> { entry with own_methods = List.map (fun (own : Class_desugaring.class_method) -> { own with is_static = not own.is_static }) entry.own_methods })
-      table
-  in
-  same "a method marked static that is not breaks F8" (class_table_outcome ~pin:static_flipped "class A {\n  f() {\n    return 1;\n  }\n}\n") "F8: the class at 1:1 (byte 0)'s static `f` (function 0) is none of the class's own statics in the tree";
-  let four = "class A {\n  a() {\n    return 1;\n  }\n  b() {\n    return 2;\n  }\n  static s() {\n    return 3;\n  }\n  static t() {\n    return 4;\n  }\n}\n" in
-  let methods_pinned change table =
-    Class_desugaring.Offset_map.map (fun (entry : Class_desugaring.class_entry) -> { entry with own_methods = change entry.own_methods }) table
-  in
-  same "near miss: two methods and two statics, as parsed, hold" (class_table_outcome four) "0 A<- constructor 4 maker 5 [a 0, b 1, static s 2, static t 3] 5 declarators";
-  let without_b = List.filter (fun (own : Class_desugaring.class_method) -> own.method_name <> "b") in
-  same "a dropped method breaks F8" (class_table_outcome ~pin:(methods_pinned without_b) four) "F8: the class at 1:1 (byte 0)'s own method `b` (function 1) has no entry";
-  same "an emptied method list breaks F8" (class_table_outcome ~pin:(methods_pinned (fun _ -> [])) four) "F8: the class at 1:1 (byte 0)'s own method `a` (function 0) has no entry";
-  same "a duplicated method breaks F8" (class_table_outcome ~pin:(methods_pinned (fun owns -> Long_lists.append owns [ List.hd owns ])) four) "F8: the class at 1:1 (byte 0)'s method `a` (function 0) has two entries";
-  let numbers_swapped (owns : Class_desugaring.class_method list) =
-    let number_of name = (List.find (fun (own : Class_desugaring.class_method) -> own.method_name = name) owns).method_number in
-    List.map
-      (fun (own : Class_desugaring.class_method) ->
-        match own.method_name with "s" -> { own with method_number = number_of "t" } | "t" -> { own with method_number = number_of "s" } | _ -> own)
-      owns
-  in
-  same "statics with their numbers swapped break F8" (class_table_outcome ~pin:(methods_pinned numbers_swapped) four) "F8: the class at 1:1 (byte 0)'s static `s` (function 3) is none of the class's own statics in the tree";
-  let static_renamed = List.map (fun (own : Class_desugaring.class_method) -> if own.method_name = "s" then { own with method_name = "u" } else own) in
-  same "a renamed static breaks F8" (class_table_outcome ~pin:(methods_pinned static_renamed) four) "F8: the class at 1:1 (byte 0)'s static `u` (function 2) is none of the class's own statics in the tree";
-  let orphaned table = Class_desugaring.Offset_map.map (fun (entry : Class_desugaring.class_entry) -> { entry with parent_name = None }) table in
-  same "a child pinned with no parent breaks F8" (class_table_outcome ~pin:orphaned "class A {}\nclass B extends A {}\n") "F8: the class at 2:1 (byte 11)'s entry names a parent its instances' lineage does not";
-  same "a derived class's constructor's parameter's default names its class"
-    (found_of_outcome "class A {}\nclass B extends A {\n  constructor(a = 1) {\n    super();\n    this.a = a;\n  }\n}\nprint_line(`${new B(2).a}`);\n")
-    "defaults 3:15 defaults: class `B`'s constructor's parameter `a` has a default value, but a function takes exactly the parameters it declares: drop the default and pass the value at the call";
-  same "near miss: a method's parameter's default names the method"
-    (found_of_outcome "class A {}\nclass B extends A {\n  m(a = 1) {\n    return a;\n  }\n}\nprint_line(`${new B().m(2)}`);\n")
-    "defaults 3:5 defaults: `m`'s parameter `a` has a default value, but a function takes exactly the parameters it declares: drop the default and pass the value at the call"
-
-let class_chain length =
-  "class C0 {\n  m0() {\n    return 0;\n  }\n}\n"
-  ^ String.concat "" (List.init (length - 1) (fun i -> Printf.sprintf "class C%d extends C%d {\n  m%d() {\n    return super.m0();\n  }\n}\n" (i + 1) i (i + 1)))
-
-let parse_words text =
-  let before = Gc.minor_words () in
-  (match Parser.parsed_program text with Ok _ -> () | Error (fault : Lexer.fault) -> failwith ("the parser refused a growth program: " ^ fault.why));
-  Gc.minor_words () -. before
-
-let () =
-  same "near miss: a three-class chain parses, its last class the second's child"
-    (match Parser.parsed_program (class_chain 3) with
-     | Ok parsed -> (
-       match List.rev (Class_desugaring.Offset_map.bindings parsed.classes) with
-       | (_, last) :: _ -> last.class_name ^ "<" ^ Option.value last.parent_name ~default:"-"
-       | [] -> "no class")
-     | Error (fault : Lexer.fault) -> fault.why)
-    "C2<C1";
-  let ratio = parse_words (class_chain 2000) /. parse_words (class_chain 500) in
-  check (Printf.sprintf "a class chain parses linearly: words ratio %.2f at 500 against 2000 classes (bound %.1f)" ratio words_ratio_bound) (ratio <= words_ratio_bound)
 
 let () =
   let judged text =
@@ -1568,14 +1390,6 @@ let () =
     "type P = { n: number, tags: string[] };\nconst mk = (): P => ({ n: 1, tags: [] });\nown const ys: P[] = [];\nys.push(mk());\nprint_line(`${ys.length}`);\n"
     "type P = { n: number, tags: string[] };\nconst mk = (): own P => ({ n: 1, tags: [] });\nown const ys: P[] = [];\nys.push(mk());\nprint_line(`${ys.length}`);\n"
     "found 4:9 fact left out: `mk`'s result isn't declared new, so `ys` would share it: declare it `): own P`";
-  pair "an own method's result counts as new, but not under a builtin's name"
-    "type P = { n: number, tags: string[] };\nclass M {\n  k: number = 0;\n  set(): own P {\n    return { n: this.k, tags: [] };\n  }\n}\nconst m: M = new M();\nown const ys: P[] = [];\nys.push(m.set());\nprint_line(`${ys.length}`);\n"
-    "type P = { n: number, tags: string[] };\nclass M {\n  k: number = 0;\n  made(): own P {\n    return { n: this.k, tags: [] };\n  }\n}\nconst m: M = new M();\nown const ys: P[] = [];\nys.push(m.made());\nprint_line(`${ys.length}`);\n"
-    "found 10:9 fact left out: `m.set()` isn't a value kava can see is new, so `ys` could share it: build a new value here, or call a declared function whose result is `own`";
-  pair "a class that may keep what it is given can't be owned"
-    "type P = { n: number, tags: string[] };\nclass Box {\n  items: P[] = [];\n  keep(q: P): void {\n    this.items.push(q);\n  }\n}\nown const boxes: Box[] = [];\nboxes.push(new Box());\nprint_line(`${boxes.length}`);\n"
-    "class Box {\n  count: number = 0;\n  bump(): void {\n    this.count += 1;\n  }\n}\nown const boxes: Box[] = [];\nboxes.push(new Box());\nprint_line(`${boxes.length}`);\n"
-    "found 9:16 not built yet: `new Box(...)` may keep what it is given, since a field of `Box` can change and its constructor or a method may store into it, and an instance can't be declared new yet, so `boxes` can't take it: keep the instance outside it";
   pair "a Map's entries are each new (the orchestrator's 12-17 decision)"
     "const xs: number[] = [1];\nown const m: Map<string, number[]> = new Map([[\"a\", xs]]);\nprint_line(`${m.size}`);\n"
     "own const m: Map<string, number[]> = new Map([[\"a\", [1]]]);\nprint_line(`${m.size}`);\n"
@@ -1948,12 +1762,6 @@ let () =
   same "Q8: an own result stored in a plain parameter's field"
     (outcome (made ^ "function put(w: W): void {\n  w.p = made(1);\n}\n"))
     "found 8:9 fact left out: `made`'s result is `own`, and it is put in `w`, which no `own` name holds, so nothing would free it: hold it, take it as `inout w`";
-  same "Q8: an own result pushed into a class's field from its constructor"
-    (outcome (made ^ "class C {\n  ps: P[] = [];\n  constructor() {\n    this.ps.push(made(1));\n  }\n}\nfunction main(): void {\n  const c = new C();\n  print_line(`${c.ps.length}`);\n}\nmain();\n"))
-    "found 10:18 fact left out: `made`'s result is `own`, and it is put in `this.ps`, which no `own` name holds, so nothing would free it: a class's field can't hold an `own` result: build the value here instead, a literal of its fields";
-  same "near miss: Q8: a class's field given a literal, as the fix says"
-    (outcome (made ^ "class C {\n  ps: P[] = [];\n  constructor() {\n    this.ps.push({ tags: [\"1\"] });\n  }\n}\nfunction main(): void {\n  const c = new C();\n  print_line(`${c.ps.length}`);\n}\nmain();\n"))
-    "accepted";
   same "near miss: Q8: a parameter lent for change holds it"
     (outcome (made ^ "function put(inout w: W): void {\n  w.p = made(1);\n}\n"))
     "accepted";
@@ -2025,14 +1833,10 @@ let () =
     "const es = [[\"a\", [1]]];\nown const m = new Map([...es]);\nprint_line(`${m.size}`);\n"
     "own const m = new Map([[\"a\", [1]]]);\nprint_line(`${m.size}`);\n"
     "found 2:24 wrong: `...es` copies entries that can change, so `m` would share them: write each entry in place";
-  pair "a class field given a value that can change, with no constructor"
-    "const SHARED: number[] = [1];\nclass Box {\n  items: number[] = SHARED;\n}\nown const boxes: Box[] = [];\nboxes.push(new Box());\nprint_line(`${boxes.length}`);\n"
-    "class Box {\n  count: number = 0;\n}\nown const boxes: Box[] = [];\nboxes.push(new Box());\nprint_line(`${boxes.length}`);\n"
-    "found 6:16 not built yet: `new Box(...)` may keep what it is given, since a field of `Box` can change and its constructor or a method may store into it, and an instance can't be declared new yet, so `boxes` can't take it: keep the instance outside it";
-  pair "a program's method named like a builtin's copy is no copy"
-    "class Bag {\n  kept: number[] = [];\n  slice(): number[] {\n    return this.kept;\n  }\n}\nconst b: Bag = new Bag();\nown const ys: number[] = b.slice();\nprint_line(`${ys.length}`);\n"
-    "class Bag {\n  kept: number[] = [];\n  slice(): number[] {\n    return this.kept;\n  }\n}\nconst b: Bag = new Bag();\nconst ks: number[] = b.kept;\nown const ys: number[] = ks.slice(0, ks.length);\nprint_line(`${ys.length}`);\n"
-    "found 8:26 fact left out: `b.slice()` isn't a value kava can see is new, so `ys` could share it: build a new value here, or call a declared function whose result is `own`";
+  pair "an object literal's method named like a builtin's copy is no copy"
+    "const kept: number[] = [1];\nconst b = { slice(): number[] { return kept; } };\nown const ys: number[] = b.slice();\nprint_line(`${ys.length}`);\n"
+    "const kept: number[] = [1];\nconst b = { slice(): number[] { return kept; } };\nown const ys: number[] = kept.slice(0, kept.length);\nprint_line(`${ys.length} ${b.slice().length}`);\n"
+    "found 3:26 fact left out: `b.slice()` isn't a value kava can see is new, so `ys` could share it: build a new value here, or call a declared function whose result is `own`";
   pair "a typed value into an untyped place is held to F8"
     "function keep(own xs) {\n  return xs.length;\n}\nlet ys: number[][] = [[1]];\nprint_line(`${keep(own ys)}`);\n"
     "function keep(own xs) {\n  return xs.length;\n}\nlet ys = [[1]];\nprint_line(`${keep(own ys)}`);\n"
@@ -2176,10 +1980,6 @@ let () =
     "type P = { x: number, tags: string[] };\nfunction show(lent a: P, n: i64): void {\n  print_line(`${a.x} ${n}`);\n}\nown const xs: P[] = [{ x: 1, tags: [] }];\nfor (const p of xs) show(lent p, xs.push({ x: 2, tags: [] }));\n"
     "type P = { x: number, tags: string[] };\nfunction show(lent a: P, n: i64): void {\n  print_line(`${a.x} ${n}`);\n}\nown const xs: P[] = [{ x: 1, tags: [] }];\nfor (const p of xs) {\n  show(lent p, 0);\n  xs.push({ x: 2, tags: [] });\n}\n"
     "found 6:36 wrong: `push` changes `xs` while its item `p` is still in use (line 6): make the change after the loop, or keep what you need of `p` in a new value before it";
-  pair "A4: a program's method that stores into this changes its receiver"
-    "type P = { x: number, tags: string[] };\nclass Bag {\n  ps: P[] = [];\n  grow(): void {\n    this.ps.push({ x: 0, tags: [] });\n  }\n}\nconst b: Bag = new Bag();\nfor (const p of b.ps) {\n  b.grow();\n  print_line(`${p.x}`);\n}\n"
-    "type P = { x: number, tags: string[] };\nclass Bag {\n  ps: P[] = [];\n  grow(): void {\n    this.ps.push({ x: 0, tags: [] });\n  }\n}\nconst b: Bag = new Bag();\nfor (const p of b.ps) {\n  print_line(`${p.x}`);\n  b.grow();\n}\n"
-    "found 10:4 wrong: `grow` changes `b.ps` while its item `p` is still in use (line 11): make the change after the loop, or keep what you need of `p` in a new value before it";
   pair "A4: the array passed bare to a parameter with no type"
     "type P = { x: number, tags: string[] };\nfunction bump(ps) {\n  ps.pop();\n}\nown const xs: P[] = [{ x: 1, tags: [] }];\nfor (const p of xs) {\n  bump(xs);\n  print_line(`${p.x}`);\n}\n"
     "type P = { x: number, tags: string[] };\nfunction count(lent ps: P[]): i64 {\n  return ps.length;\n}\nown const xs: P[] = [{ x: 1, tags: [] }];\nfor (const p of xs) {\n  print_line(`${count(lent xs)}`);\n  print_line(`${p.x}`);\n}\n"
@@ -2260,10 +2060,6 @@ let () =
     "type V = { x: number, tags: number[] };\nfunction h(lent a: V, n: i64): number {\n  return a.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\nlet a: number = 0, w = lent xs[0];\nprint_line(`${a} ${w.x}`);\n"
     "type V = { x: number, tags: number[] };\nfunction h(lent a: V, n: i64): number {\n  return a.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\nlet a: number = one(lent xs[0]);\nprint_line(`${a}`);\n"
     "reader 9:24 not built yet: a loan can't be given a name yet: pass `lent xs[k]` straight to a function's `lent` parameter, and write a helper with `lent` parameters where it is read twice";
-  pair "a loan to new C(...) is refused"
-    "class C {\n  constructor(a) {\n    print_line(`${a.length}`);\n  }\n}\nown const xs = [[1]];\nnew C(lent xs[0]);\n"
-    "function one(lent a) {\n  return a.length;\n}\nown const xs = [[1]];\nprint_line(`${one(lent xs[0])}`);\n"
-    "found 7:12 fact left out: `C`'s parameter `a` isn't `lent`, so it may keep `xs[0]`: declare it `lent a`";
   ()
 
 let () =

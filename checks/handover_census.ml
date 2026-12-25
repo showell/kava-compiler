@@ -160,14 +160,12 @@ let tree_facts (program : Ast.program) : tree_facts =
         expression callee;
         arguments ~into items
       | New (callee, items, _, _) -> expression callee; arguments items
-      | Instance (_, methods) -> expression ~into:Stored methods
       | Function definition -> func definition
       | Template (_, parts, _) -> List.iter read parts
       | Unary { operand; _ } -> expression operand
       | Binary { left; right; _ } -> expression left; expression right
       | Member { receiver; _ } | Optional_member { receiver; _ } -> expression receiver
       | Index { receiver; key; _ } | Optional_index { receiver; key; _ } -> expression receiver; expression key
-      | Instance_of (given, class_expression, _, _) -> expression given; expression class_expression
       | Number _ | Text _ | Boolean _ | Null | Undefined -> ()
       | Written _ -> .
     end

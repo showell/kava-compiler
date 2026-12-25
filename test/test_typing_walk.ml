@@ -54,22 +54,6 @@ let () =
     (outcome (program "f(n) + (n > 0 ? 3000000000 : -1)")) ("kava: type: " ^ i32_past ^ " (line 6, column 26)")
 
 let () =
-  let program tail = "class C {\n  v: i32 = 0;\n}\nfunction mk(n: i32): C {\n  return new C();\n}\nconst a: C = new C();\n" ^ tail in
-  let missing text column = Printf.sprintf "kava: type: `%s`: class `C` has no method `nosuch`: declare it among its members (line 8, column %d)" text column in
-  same "a method of a placeless receiver is refused where the receiver's call left `here`"
-    (outcome (program "print_line(`${(true ? a : mk(1)).nosuch()}`);\n")) (missing "(true ? a : mk(1)).nosuch()" 29);
-  same "near miss: a receiver that moves nothing leaves `here` at the call"
-    (outcome (program "print_line(`${(true ? a : a).nosuch()}`);\n")) (missing "(true ? a : a).nosuch()" 36);
-  let keys text column = Printf.sprintf "kava: type: `%s`: class `C` has no method `keys`: declare it among its members (line 8, column %d)" text column in
-  same "a loop's `keys()` of a placeless receiver: the same place"
-    (outcome (program "for (const x of (true ? a : mk(1)).keys()) {\n  print_line(`${x}`);\n}\n")) (keys "(true ? a : mk(1)).keys()" 31);
-  same "near miss: its receiver moving nothing, at the call"
-    (outcome (program "for (const x of (true ? a : a).keys()) {\n  print_line(`${x}`);\n}\n")) (keys "(true ? a : a).keys()" 36);
-  same "a field read of a placeless receiver: the same place"
-    (outcome (program "print_line(`${(true ? a : mk(1)).w}`);\n"))
-    "kava: type: `(true ? a : mk(1)).w`: class `C` declares no field `w`: declare it among `C`'s members: `w: <its type> = <a literal>;` (line 8, column 29)"
-
-let () =
   let program write = "const rs: { f: i32 }[] = [{ f: 1 }];\nlet i: i32 = 3;\n" ^ write ^ ";\nprint_line(`${rs.length}`);\n" in
   check "`rs[i].f = 2` keeps its item read's trap" (List.exists (trap_at 3 3 (Item_trap Indexed)) (traps (program "rs[i].f = 2")));
   let combined = traps (program "rs[i].f += 2") in
@@ -191,17 +175,14 @@ let () =
   same "near miss: untyped, `>>>` stays JavaScript's" (outcome "const a = 1.5;\nprint_line(`${a >>> 0}`);\n") "ok"
 
 let () =
-  let program tail = "type Count = i32;\nclass C {\n  n: Count = 0;\n}\nconst c: C = new C();\n" ^ tail in
+  let program tail = "type Count = i32;\ntype C = { n: Count };\n\n\nlet c: C = { n: 0 };\n" ^ tail in
   same "an aliased field is written and read as its type" (outcome (program "c.n = 5;\nconst k: i32 = c.n;\nprint_line(`${k}`);\n")) "ok";
   same "a write of another type to an aliased field is refused, naming the alias's type"
     (outcome (program "c.n = \"s\";\nprint_line(`${c.n}`);\n"))
     "kava: type: `\"s\"` is string, and `c.n` is i32: type `c.n` as `string` (line 6, column 1)";
   same "a read of an aliased field into another type is refused"
     (outcome (program "const s: string = c.n;\nprint_line(`${s}`);\n"))
-    "kava: type: `c.n` is i32, and `s` is string: type `s` as `i32` (line 6, column 19)";
-  same "an aliased field's value of another type is refused, naming the alias's type"
-    (outcome "type Count = i32;\nclass C {\n  n: Count = \"s\";\n}\nconst c: C = new C();\nprint_line(`${c.n}`);\n")
-    "kava: type: `C`'s field `n` is given `\"s\"`, and a declared field's value is a literal of its type: write `n: i32 = <a literal>;` and set `this.n = \"s\"` in the constructor (line 3, column 3)"
+    "kava: type: `c.n` is i32, and `s` is string: type `s` as `i32` (line 6, column 19)"
 
 let () =
   let program key = "type Name = string;\nconst s: Set<" ^ key ^ "> = new Set();\ns.add(\"a\");\nprint_line(`${s.has(\"a\")}`);\n" in
@@ -374,10 +355,9 @@ let () =
   same "a typed make's methods are held to its type"
     (outcome "const m = new Map<string, i64>();\nm.set(\"a\", \"b\");\nprint_line(`${m.size}`);\n")
     "kava: type: `\"b\"` is string, and the Map<string, i64>'s value is i64: type the Map<string, i64>'s value as `string` (line 2, column 6)";
-  same "a class's type argument on `new` is refused at its `<`"
-    (outcome "class C {\n  n: i64 = 0;\n}\nconst c = new C<i64>();\nprint_line(`${c.n}`);\n")
-    "kava: a type argument on `new` is read for `Map`, `Set` and `Array`; an instance of `C` has its class's type, so write `new C(...)` (line 4, column 16)";
-  same "near miss: the class's `new` with none is read" (outcome "class C {\n  n: i64 = 0;\n}\nconst c = new C();\nprint_line(`${c.n}`);\n") "ok";
+  same "a type argument on another name's `new` is refused at its `<`"
+    (outcome "function C(): i64 {\n  return 0;\n}\n\nconst c = new C<i64>();\nprint_line(`${c}`);\n")
+    "kava: a type argument on `new` is read for `Map` and `Set`: `new C` takes none (line 5, column 16)";
   same "near miss: the comparison in parentheses is read as JavaScript reads it" (outcome "const b = (new Set()) < 3;\nprint_line(`${b}`);\n") "ok";
   same "near miss: in typed code, the comparison is typing's to refuse" (outcome "function f(): boolean {\n  return (new Set()) < 3;\n}\nprint_line(`${f()}`);\n")
     "kava: type: `new Set()` and `3` are compared, but `new Set()` has no proved type: annotate where it comes from with its type (line 2, column 22)"

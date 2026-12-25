@@ -30,7 +30,6 @@ uses	18	{name="spans", index=84, line=11, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	29
 ghost_names	0
-ghost_fields	0
 loops	2
 loops	0	{first=34, past=53}
 loops	1	{first=26, past=54}
@@ -63,5 +62,3 @@ contracted_functions	0
 typed_names	0
 signatures	0
 typed_parameters	0
-typed_fields	0
-tree_cuts	0

@@ -42,17 +42,6 @@ val compound_text : Operators.binary_operator -> string
 
 val signature_text : string -> Typing_shapes.function_types option -> string
 
-type class_refusal =
-  | Field_valueless of { owner : string; field_name : string; shape : Kava_types.shape }
-  | Field_misspelled of { written : string; value : float; is_negated : bool; shape : Kava_types.shape }
-  | Field_unliteral of { owner : string; field_name : string; shape : Kava_types.shape; written : string }
-  | Field_redeclared of { class_name : string; member_name : string; own : Kava_types.shape; inherited : Kava_types.shape }
-  | Field_over_method of { class_name : string; member_name : string }
-  | Method_over_field of { class_name : string; member_name : string }
-  | Method_retyped of { class_name : string; member_name : string; own : Typing_shapes.function_types option; inherited : Typing_shapes.function_types option }
-
-val class_refusal_text : class_refusal -> string
-
 val decimal_literal_refusal : Kava_types.shape -> float -> string
 val negative_zero_refusal : Kava_types.shape -> string
 val i32_literal_range_refusal : float -> string
@@ -71,10 +60,6 @@ val set_source_refusal : text:string -> item:Kava_types.shape -> found:Kava_type
 val rest_array_refusal : text:string -> array:Kava_types.shape -> place:string -> Kava_types.shape -> string
 val shared_item_refusal : text:string -> is_bare_loan:bool -> Kava_types.shape -> string
 val field_missing_refusal : object_text:string -> Kava_types.shape -> string -> string
-val method_value_refusal : text:string -> string -> string
-val field_called_refusal : text:string -> key:string -> string -> string
-val method_missing_refusal : text:string -> key:string -> string -> string
-val field_undeclared_refusal : text:string -> key:string -> string -> string
 val extra_field_refusal : key:string -> Kava_types.shape -> string
 val later_spread_refusal : string
 val lacking_field_refusal : field_name:string -> Kava_types.shape -> string
@@ -90,7 +75,6 @@ val integer_division_refusal : text:string -> left:string -> right:string -> Kav
 val bit_not_refusal : operand:Ast.expression -> Kava_types.shape -> string
 val typed_function_assigned_refusal : string -> string
 val step_refusal : text:string -> local:string -> Kava_types.shape -> string
-val typed_member_reach_refusal : text:string -> object_text:string -> string -> string
 val shared_arguments_refusal : function_name:string -> first:string -> second:string -> first_text:string -> second_text:string -> string
 
 val spread_parameters_refusal : string -> string
@@ -130,7 +114,6 @@ val array_slot_refusal : parameter:string option -> Kava_types.shape -> string
 val rest_slot_refusal : Kava_types.shape -> string
 val callback_placed_refusal : string -> Kava_types.shape -> string
 
-val typed_member_write_refusal : written:string -> object_text:string -> string -> string
 val array_property_refusal : key:string -> Kava_types.shape -> string
 val stepped_field_refusal : written:string -> Kava_types.shape -> string
 val read_index_refusal : written:string -> key:string -> Kava_types.shape -> string
@@ -144,7 +127,6 @@ val map_methods_known : string
 val set_methods_known : string
 
 val changeable_parts_refusal : Kava_types.shape -> string
-val method_taken_refusal : key:string -> string -> string
 val pattern_place_refusal : written:string -> target:Ast.target -> Kava_types.shape -> string
 val shared_field_refusal : text:string -> field_name:string -> string
 val other_record_refusal : text:string -> Kava_types.shape -> Kava_types.shape -> string

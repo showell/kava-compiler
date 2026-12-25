@@ -1,7 +1,0 @@
-class C {
-  n: number = 0;
-  set() {
-    this.n = "x";
-  }
-}
-print_line(`${new C()}`);

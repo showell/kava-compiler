@@ -1,6 +1,5 @@
 kava-proved 1
 traps	0
-declared-fields	0
 bindings	4
 binding	0	4	17	Items(string)
 binding	1	5	9	Members(string)

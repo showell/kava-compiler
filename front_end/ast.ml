@@ -1,6 +1,6 @@
 type assignment_operator = Set | Combine of Operators.binary_operator | Logically of Operators.logical_operator
 
-type form = Ordinary | Makes_instances | Method
+type form = Ordinary
 
 type function_number = int
 
@@ -14,8 +14,7 @@ type span = { start_offset : int; end_offset : int }
 
 type result_type = Unsaid | Void_said | Typed_said of Written_type.t
 
-type 'w source_expression = Number of float * Lexer.spelling * Source_position.t | Text of string | Template of string list * 'w source_expression list * Source_position.t list | Boolean of bool | Null | Undefined | Name of string * slot * Source_position.t | Array_lit of 'w source_element list * Source_position.t | Object_lit of 'w source_object_part list * Source_position.t | Unary of { operator : Operators.unary_operator; operand : 'w source_expression; position : Source_position.t; span : span } | Binary of { operator : Operators.binary_operator; left : 'w source_expression; right : 'w source_expression; position : Source_position.t; span : span } | Logical of Operators.logical_operator * 'w source_expression * 'w source_expression | Conditional of 'w source_expression * 'w source_expression * 'w source_expression | Written of 'w | Member of { receiver : 'w source_expression; key : string; position : Source_position.t; span : span } | Index of { receiver : 'w source_expression; key : 'w source_expression; position : Source_position.t; span : span } | Call of { callee : 'w source_expression; arguments : 'w source_element list; position : Source_position.t; span : span } | Optional_member of { receiver : 'w source_expression; key : string; position : Source_position.t; span : span } | Optional_index of { receiver : 'w source_expression; key : 'w source_expression; position : Source_position.t; span : span } | Optional_call of { callee : 'w source_expression; arguments : 'w source_element list; position : Source_position.t; span : span } | Chain of 'w source_expression | Function of 'w source_function_definition | New of 'w source_expression * 'w source_element list * Written_type.made option * Source_position.t | Instance of string list * 'w source_expression | Instance_of of 'w source_expression * 'w source_expression * string * Source_position.t
-
+type 'w source_expression = Number of float * Lexer.spelling * Source_position.t | Text of string | Template of string list * 'w source_expression list * Source_position.t list | Boolean of bool | Null | Undefined | Name of string * slot * Source_position.t | Array_lit of 'w source_element list * Source_position.t | Object_lit of 'w source_object_part list * Source_position.t | Unary of { operator : Operators.unary_operator; operand : 'w source_expression; position : Source_position.t; span : span } | Binary of { operator : Operators.binary_operator; left : 'w source_expression; right : 'w source_expression; position : Source_position.t; span : span } | Logical of Operators.logical_operator * 'w source_expression * 'w source_expression | Conditional of 'w source_expression * 'w source_expression * 'w source_expression | Written of 'w | Member of { receiver : 'w source_expression; key : string; position : Source_position.t; span : span } | Index of { receiver : 'w source_expression; key : 'w source_expression; position : Source_position.t; span : span } | Call of { callee : 'w source_expression; arguments : 'w source_element list; position : Source_position.t; span : span } | Optional_member of { receiver : 'w source_expression; key : string; position : Source_position.t; span : span } | Optional_index of { receiver : 'w source_expression; key : 'w source_expression; position : Source_position.t; span : span } | Optional_call of { callee : 'w source_expression; arguments : 'w source_element list; position : Source_position.t; span : span } | Chain of 'w source_expression | Function of 'w source_function_definition | New of 'w source_expression * 'w source_element list * Written_type.made option * Source_position.t
 and 'w source_write = Assign of { target : 'w source_target; operator : assignment_operator; value : 'w source_expression; position : Source_position.t; operator_position : Source_position.t; span : span } | Update of { target : 'w source_target; step : Operators.step; position : Source_position.t; operator_position : Source_position.t; span : span } | Destructure of 'w source_pattern * 'w source_expression * Source_position.t
 
 and js = Nested of js source_write [@@unboxed]
@@ -267,8 +266,7 @@ let children (e : expression) : expression list =
   | Index { receiver; key; _ } | Optional_index { receiver; key; _ } -> [ receiver; key ]
   | Call { callee; arguments; _ } | Optional_call { callee; arguments; _ } -> callee :: elements arguments
   | New (callee, arguments, _, _) -> callee :: elements arguments
-  | Chain x | Instance (_, x) -> [ x ]
-  | Instance_of (a, b, _, _) -> [ a; b ]
+  | Chain x -> [ x ]
   | Written _ -> .
 
 let js_exceptions =

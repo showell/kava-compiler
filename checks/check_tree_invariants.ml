@@ -4,7 +4,7 @@ let () =
   match Array.to_list Sys.argv with
   | _ :: (_ :: _ as folders) ->
     let all = List.concat_map (fun folder -> Corpus.programs folder ~marker:".tree") folders in
-    let positions = ref 0 and keys = ref 0 and spans = ref 0 and bindings = ref 0 and classes = ref 0 in
+    let positions = ref 0 and keys = ref 0 and spans = ref 0 and bindings = ref 0 in
     let inputs, faults, functions, operators =
       List.fold_left
         (fun (inputs, faults, functions, operators) path ->
@@ -14,9 +14,8 @@ let () =
           | Ok _, Error _ -> (Printf.printf "tree invariants: %s parses, but its tokens fault\n" path; exit 1)
           | Ok parsed, Ok tokens -> (
             let tree = Ast.as_block parsed.tree in
-            match (check_function_numbers tree, check_operator_positions tokens tree, check_origins tokens tree, check_operation_keys tree, check_spans tokens tree, check_bindings (Resolve.program parsed Ast.Core), check_classes tree parsed.classes) with
-            | held, operators_held, positions_held, keys_held, spans_held, bindings_held, classes_held ->
-              classes := !classes + classes_held;
+            match (check_function_numbers tree, check_operator_positions tokens tree, check_origins tokens tree, check_operation_keys tree, check_spans tokens tree, check_bindings (Resolve.program parsed Ast.Core)) with
+            | held, operators_held, positions_held, keys_held, spans_held, bindings_held ->
               positions := !positions + positions_held;
               keys := !keys + keys_held;
               spans := !spans + spans_held;
@@ -28,9 +27,9 @@ let () =
         (0, 0, 0, 0) all
     in
     if inputs = 0 then (print_endline "tree invariants: no inputs"; exit 1);
-    if functions = 0 || operators = 0 || !positions = 0 || !keys = 0 || !spans = 0 || !bindings = 0 || !classes = 0 then
-      (Printf.printf "tree invariants: %d inputs, %d functions, %d operators, %d positions, %d operation keys, %d spans, %d bindings, %d classes: a rule checked nothing\n" inputs functions operators !positions !keys !spans !bindings !classes; exit 1);
-    Printf.printf "tree invariants: %d inputs (%d parse faults), %d functions, %d operators, %d positions, %d operation keys, %d spans, %d bindings, %d classes hold\n" inputs faults functions operators !positions !keys !spans !bindings !classes
+    if functions = 0 || operators = 0 || !positions = 0 || !keys = 0 || !spans = 0 || !bindings = 0 then
+      (Printf.printf "tree invariants: %d inputs, %d functions, %d operators, %d positions, %d operation keys, %d spans, %d bindings: a rule checked nothing\n" inputs functions operators !positions !keys !spans !bindings; exit 1);
+    Printf.printf "tree invariants: %d inputs (%d parse faults), %d functions, %d operators, %d positions, %d operation keys, %d spans, %d bindings hold\n" inputs faults functions operators !positions !keys !spans !bindings
   | _ ->
     prerr_endline "usage: check_tree_invariants.exe <folder>...";
     exit 2

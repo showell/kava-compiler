@@ -26,7 +26,6 @@ trap	22	50	50	Remainder	i32
 trap	23	50	45	Overflow	i32
 trap	24	53	32	Compound("+=")	i32
 trap	25	53	59	Kept	number
-declared-fields	0
 bindings	23
 binding	0	11	16	i32
 binding	1	11	27	i32

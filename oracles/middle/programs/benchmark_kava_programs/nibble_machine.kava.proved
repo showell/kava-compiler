@@ -13,7 +13,6 @@ trap	9	50	44	Stepped(Increment)	i64
 trap	10	51	42	Overflow	i64
 trap	11	54	39	Overflow	i64
 trap	12	55	19	Overflow	i64
-declared-fields	0
 bindings	22
 binding	0	13	7	i32
 binding	1	14	7	i64

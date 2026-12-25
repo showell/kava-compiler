@@ -131,7 +131,6 @@ uses	91	{name="leaves", index=423, line=62, column=15, role=Read, code=Ordinary}
 uses	92	{name="leaf", index=428, line=62, column=28, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
-ghost_fields	0
 loops	2
 loops	0	{first=200, past=212}
 loops	1	{first=253, past=283}
@@ -194,5 +193,3 @@ contracted_functions	7	{site=216, name="leaf", parameters=[{name="x", shape=Type
 typed_names	0
 signatures	0
 typed_parameters	0
-typed_fields	0
-tree_cuts	0

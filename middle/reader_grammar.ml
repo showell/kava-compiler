@@ -6,8 +6,6 @@ type declaration_kind = Let | Const
 
 type head = { result : Reader_facts.result_type; claims : Reader_facts.claim list }
 
-type class_invariant = { first : Tokens.index; past : Tokens.index }
-
 let is_end st : bool = match (S.token st).kind with End -> true | _ -> false
 let start_offset st index = Tokens.start_offset (S.tokens st) index
 let end_offset st index = Tokens.end_offset (S.tokens st) index
@@ -41,9 +39,7 @@ and statement st =
   | Name "function" ->
     S.advance st;
     function_rest st
-  | Name "class" ->
-    S.advance st;
-    class_rest st
+  | Name "class" -> S.refuse st (Shared_refusal.refusal_text Classes)
   | Name "if" ->
     S.advance st;
     parenthesized st;
@@ -265,9 +261,7 @@ and term st stop =
   | Name "function" ->
     S.advance st;
     function_rest st
-  | Name "class" ->
-    S.advance st;
-    class_rest st
+  | Name "class" when not (Reader_syntax.is_after_member_dot st) -> S.refuse st (Shared_refusal.refusal_text Classes)
   | Name word when next.kind = Punct "=>" && not (Reader_words.is_keyword word) ->
     let site = S.at st in
     let parameter =
@@ -357,7 +351,7 @@ and object_literal st =
   while not (S.is_punct st "}" || is_end st) do
     let current = S.token st in
     let after = (S.next_token st).kind in
-    let placing = { F.member = Plain_function; kind = Method; name = None; site = S.at st } in
+    let placing = { F.kind = Method; name = None; site = S.at st } in
     if S.is_punct st "..." then begin
       Reader_uses.spread_met st;
       expression st Sy.Element_end
@@ -395,29 +389,29 @@ and object_literal st =
 and function_rest st =
   let site = Tokens.previous (S.at st) in
   let name = Reader_uses.bound_name st in
-  method_rest st { F.member = Plain_function; kind = Function; name; site }
+  method_rest st { F.kind = Function; name; site }
 
 and method_rest st (placing : F.placing) =
   let binding_name = F.binding_name st placing in
   let parameters = parameter_list st in
-  let head = contract_head st ~site:placing.site ~name:placing.name ~parameters ~is_constructor:(placing.member = Class_constructor) in
+  let head = contract_head st ~site:placing.site ~name:placing.name ~parameters in
   function_body st { F.parameters; result = head.result; kind = placing.kind; binding_name; name = placing.name; claims = head.claims }
 
-and contract_head st ~site ~name ~parameters ~is_constructor =
+and contract_head st ~site ~name ~parameters =
   F.add_holds st ~site parameters;
   if S.is_punct st ":" && (S.next_token st).kind = Name "own" && S.is_out_of_tree st then begin
     let offset = Tokens.start_offset (S.tokens st) site in
     S.record st (fun b -> { b with owned_results = offset :: b.owned_results })
   end;
   let result = Reader_annotations.result_type st in
-  Reader_annotations.check_result_said st ~site ~name ~parameters ~result ~is_constructor;
+  Reader_annotations.check_result_said st ~site ~name ~parameters ~result;
   Reader_annotations.add_signature st ~site ~parameters ~result;
   let claims, proved = function_clauses st in
   F.add_contracted st ~site ~name parameters proved;
   { result; claims }
 
 and arrow_rest st ~parameters ~stop ~site =
-  let head = contract_head st ~site ~name:None ~parameters ~is_constructor:false in
+  let head = contract_head st ~site ~name:None ~parameters in
   let costing = { F.parameters; result = head.result; kind = Arrow; binding_name = None; name = None; claims = head.claims } in
   S.expect_punct st "=>";
   if S.is_punct st "{" then function_body st costing
@@ -649,114 +643,6 @@ and do_while st =
   S.add_loop_body st ~code { keyword; body = { first = Tokens.next keyword; past = body_past } };
   S.record st (fun b -> { b with loops = { first = keyword; past = S.at st } :: b.loops })
 
-and class_rest st =
-  let class_name = Reader_uses.bound_name st in
-  if S.is_word st "extends" then begin
-    S.advance st;
-    while not (S.is_punct st "{" || is_end st) do
-      term st Sy.Close
-    done
-  end;
-  S.expect_punct st "{";
-  let invariants = class_invariants st in
-  let rec members (remaining : class_invariant list) =
-    if not (S.is_punct st "}" || is_end st) then begin
-      let at = S.at st in
-      let rec unpassed = function (each : class_invariant) :: rest when each.first < at -> unpassed rest | rest -> rest in
-      match unpassed remaining with
-      | each :: rest when each.first = at ->
-        S.set_place st each.past;
-        members rest
-      | remaining ->
-        member st ~class_name;
-        members remaining
-    end
-  in
-  members invariants;
-  S.expect_punct st "}"
-
-and class_invariants st =
-  let start = S.at st in
-  let rec scan at depth starts_member found_newest_first =
-    let here = S.token_at st at in
-    let is_open : bool = depth > 0 || match here.kind with Punct "}" | End -> false | _ -> true in
-    if not is_open || here.kind = End then List.rev found_newest_first
-    else begin
-      let next = S.token_at st (Tokens.next at) in
-      let is_member_name : bool = match next.kind with Punct ("(" | "=" | ";" | "}") -> true | _ -> false in
-      let is_clause : bool = here.kind = Name "invariant" && next.before = Lexer.Same_line && not is_member_name in
-      if depth = 0 && starts_member && is_clause then begin
-        S.set_place st at;
-        ignore (clause st Sy.Statement_end ~is_drafted:true);
-        let past = if S.is_punct st ";" then Tokens.next (S.at st) else S.at st in
-        S.delete_stretch st { first = at; past };
-        S.set_place st start;
-        scan past depth true ({ first = at; past } :: found_newest_first)
-      end
-      else begin
-        let depth =
-          match here.kind with
-          | Punct ("{" | "(" | "[") | Template_head _ -> depth + 1
-          | Punct ("}" | ")" | "]") | Template_tail _ -> max 0 (depth - 1)
-          | _ -> depth
-        in
-        let is_member_end : bool = match here.kind with Punct ("}" | ";") -> true | _ -> false in
-        scan (Tokens.next at) depth (depth = 0 && is_member_end) found_newest_first
-      end
-    end
-  in
-  scan start 0 true []
-
-and member st ~class_name =
-  if S.is_punct st ";" then S.advance st
-  else begin
-    let after_ghost = (S.next_token st).kind in
-    let is_ghost_member : bool = after_ghost <> Punct "(" && after_ghost <> Punct "=" in
-    if S.is_word st "ghost" && S.is_next_on_line st && is_ghost_member then ghost_field st
-    else begin
-      let is_static : bool = S.is_word st "static" && (S.next_token st).kind <> Punct "(" in
-      if is_static then S.advance st;
-      let is_accessor : bool = (S.is_word st "get" || S.is_word st "set") && (S.next_token st).kind <> Punct "(" in
-      if is_accessor then S.advance st;
-      let key = S.at st in
-      let is_constructor_key : bool = S.is_word st "constructor" in
-      if S.is_punct st "[" then array_literal st else S.advance st;
-      if S.is_punct st "(" then begin
-        let member : F.member = if is_static then Plain_function else if is_constructor_key then Class_constructor else Class_method in
-        let kind : Reader_facts.function_kind = match member with Class_constructor -> Constructor | Plain_function | Class_method -> Method in
-        method_rest st { F.member; kind; name = None; site = key }
-      end
-      else if S.is_punct st ":" && (not is_static) && not is_accessor then declared_field st ~class_name ~name_index:key
-      else begin
-        if S.is_punct st ":" then ignore (Reader_annotations.member_annotation st ~is_proved:false);
-        if S.is_punct st "=" then begin
-          S.advance st;
-          expression st Sy.Statement_end
-        end;
-        Reader_syntax.statement_end st
-      end
-    end
-  end
-
-and declared_field st ~class_name ~name_index =
-  let typed = Reader_annotations.member_annotation st ~is_proved:true in
-  let type_past = S.at st in
-  let value : Reader_facts.field_value =
-    if S.is_punct st "=" then begin
-      S.advance st;
-      S.cut_from_tree st (fun () -> expression st Sy.Statement_end);
-      Initialized { first = Tokens.next type_past; past = S.at st }
-    end
-    else Uninitialized { type_past }
-  in
-  Reader_syntax.statement_end st;
-  let cuts =
-    [ { Reader_facts.start = start_offset st name_index; stop = end_offset st name_index };
-      { start = start_offset st type_past; stop = end_offset st (Tokens.previous (S.at st)) } ]
-  in
-  let field = { Reader_facts.class_name; name_index; shape = typed.shape; value } in
-  S.record st (fun b -> { b with typed_fields = field :: b.typed_fields; tree_cuts = List.rev_append cuts b.tree_cuts })
-
 and ghost_statement st =
   let keyword = S.at st in
   S.with_code st Ghostly (fun () ->
@@ -771,21 +657,6 @@ and ghost_statement st =
       | None -> statement st);
   S.delete_ghost st keyword
 
-and ghost_field st =
-  let keyword = S.at st in
-  S.with_code st Ghostly (fun () ->
-      S.advance st;
-      let field = match (S.token st).kind with Name word -> word | _ -> S.refuse st "expected a ghost field's name" in
-      S.record st (fun b -> { b with ghost_fields = field :: b.ghost_fields });
-      S.advance st;
-      if S.is_punct st ":" then ignore (Reader_annotations.annotation st ~is_proved:false);
-      if S.is_punct st "=" then begin
-        S.advance st;
-        expression st Sy.Statement_end
-      end;
-      Reader_syntax.statement_end st);
-  S.delete_ghost st keyword
-
 and size_generator st =
   let keyword = S.at st in
   let named = Tokens.next keyword in
@@ -794,7 +665,7 @@ and size_generator st =
   if List.mem name (S.building st).sized_functions then S.refuse st ("a second `size` generator for `" ^ name ^ "`");
   let kept = (S.building st).strip_cuts in
   S.set_place st (Tokens.plus keyword 2);
-  S.cut_from_tree st (fun () -> method_rest st { F.member = Plain_function; kind = Function; name = None; site = keyword });
+  S.cut_from_tree st (fun () -> method_rest st { F.kind = Function; name = None; site = keyword });
   let whole =
     Edits.deletion (S.text st) { start = start_offset st keyword; stop = end_offset st (Tokens.previous (S.at st)) } Edits.Spaces_after
   in

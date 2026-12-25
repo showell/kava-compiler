@@ -1,4 +1,4 @@
-// A class's toString, met by String: node calls it ("P(3)").
-class P { constructor(x) { this.x = x; } toString() { return `P(${this.x})`; } }
+// An object's own toString, met by String: node calls it ("P(3)").
+const p = { x: 3, toString() { return "P(3)"; } };
 console.log("before");
-console.log(String(new P(3)));
+console.log(String(p));

@@ -19,7 +19,6 @@ uses	9	{name="limit", index=36, line=6, column=7, role=Bound, code=Ordinary}
 constants	1
 constants	0	36
 ghost_names	0
-ghost_fields	0
 loops	0
 bodies	1
 bodies	0	{first=14, past=22}
@@ -41,5 +40,3 @@ contracted_functions	0
 typed_names	0
 signatures	0
 typed_parameters	0
-typed_fields	0
-tree_cuts	0

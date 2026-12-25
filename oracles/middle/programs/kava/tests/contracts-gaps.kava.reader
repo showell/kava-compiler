@@ -83,7 +83,6 @@ constants	0	1
 constants	1	8
 constants	2	180
 ghost_names	0
-ghost_fields	0
 loops	1
 loops	0	{first=177, past=205}
 bodies	6
@@ -127,5 +126,3 @@ contracted_functions	3	{site=136, name="byte", parameters=[{name="b", shape=Type
 typed_names	0
 signatures	0
 typed_parameters	0
-typed_fields	0
-tree_cuts	0

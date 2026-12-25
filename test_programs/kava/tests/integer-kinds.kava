@@ -85,19 +85,3 @@ function countdown(n: i64, by: i64): i64 {
   return steps * 100 + n;
 }
 print_line(`${twice(half - one)} ${countdown(10, 3)} ${countdown(top, kept(3002399751580331))}`);
-
-// A constructor's and a method's i64 parameters take no Integer from their
-// calls (only an ordinary function's do); a typed `let` in the method is
-// an integer slot all the same.
-class Scale {
-  constructor(by: i64) {
-    print_line(`${by * kept(2)}`);
-  }
-  times(x: i64): i64 {
-    let y: i64 = x * kept(3);
-    ++y;
-    return y;
-  }
-}
-const scale = new Scale(kept(5));
-print_line(`${scale.times(kept(7))} ${scale.times(1000)} ${scale.times(kept(3002399751580330))}`);

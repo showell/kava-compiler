@@ -1,48 +1,45 @@
 kava-reader 1
 file	"holes-a15_prototype_patch.kava"
 strip_edits	3
-strip_edits	0	{start=104, end=109, text=""}
-strip_edits	1	{start=122, end=129, text=""}
-strip_edits	2	{start=159, end=164, text=""}
-uses	18
+strip_edits	0	{start=65, end=70, text=""}
+strip_edits	1	{start=83, end=90, text=""}
+strip_edits	2	{start=120, end=125, text=""}
+uses	16
 uses	0	{name="Array", index=0, line=1, column=1, role=Read, code=Ordinary}
 uses	1	{name="prototype", index=2, line=1, column=7, role=Field, code=Ordinary}
 uses	2	{name="push", index=4, line=1, column=17, role=FieldWritten, code=Ordinary}
 uses	3	{name="v", index=8, line=1, column=34, role=Bound, code=Ordinary}
-uses	4	{name="length", index=15, line=2, column=13, role=Field, code=Ordinary}
-uses	5	{name="v", index=20, line=2, column=27, role=Read, code=Ordinary}
-uses	6	{name="length", index=25, line=3, column=15, role=Field, code=Ordinary}
-uses	7	{name="g", index=30, line=5, column=10, role=Bound, code=Ordinary}
-uses	8	{name="xs", index=37, line=6, column=9, role=Bound, code=Ordinary}
-uses	9	{name="xs", index=46, line=7, column=3, role=Read, code=Ordinary}
-uses	10	{name="push", index=48, line=7, column=6, role=Field, code=Ordinary}
-uses	11	{name="v", index=54, line=8, column=9, role=Bound, code=Ordinary}
-uses	12	{name="xs", index=58, line=8, column=18, role=Read, code=Ordinary}
-uses	13	{name="v", index=64, line=9, column=10, role=Read, code=Ordinary}
-uses	14	{name="xs", index=66, line=9, column=14, role=Read, code=Ordinary}
-uses	15	{name="length", index=68, line=9, column=17, role=Field, code=Ordinary}
-uses	16	{name="print_line", index=71, line=11, column=1, role=Read, code=Ordinary}
-uses	17	{name="g", index=74, line=11, column=15, role=Read, code=Ordinary}
+uses	4	{name="v", index=12, line=2, column=10, role=Read, code=Ordinary}
+uses	5	{name="g", index=17, line=4, column=10, role=Bound, code=Ordinary}
+uses	6	{name="xs", index=24, line=5, column=9, role=Bound, code=Ordinary}
+uses	7	{name="xs", index=33, line=6, column=3, role=Read, code=Ordinary}
+uses	8	{name="push", index=35, line=6, column=6, role=Field, code=Ordinary}
+uses	9	{name="v", index=41, line=7, column=9, role=Bound, code=Ordinary}
+uses	10	{name="xs", index=45, line=7, column=18, role=Read, code=Ordinary}
+uses	11	{name="v", index=51, line=8, column=10, role=Read, code=Ordinary}
+uses	12	{name="xs", index=53, line=8, column=14, role=Read, code=Ordinary}
+uses	13	{name="length", index=55, line=8, column=17, role=Field, code=Ordinary}
+uses	14	{name="print_line", index=58, line=10, column=1, role=Read, code=Ordinary}
+uses	15	{name="g", index=61, line=10, column=15, role=Read, code=Ordinary}
 constants	2
-constants	0	37
-constants	1	54
+constants	0	24
+constants	1	41
 ghost_names	0
-ghost_fields	0
 loops	0
 bodies	2
-bodies	0	{first=11, past=27}
-bodies	1	{first=36, past=70}
+bodies	0	{first=11, past=14}
+bodies	1	{first=23, past=57}
 loop_bodies	0
 sites	1
-sites	0	{index=48, kind=Called("push")}
+sites	0	{index=35, kind=Called("push")}
 cost_claims	0
 loop_claims	0
 sizes	0
 functions	1
-functions	0	{name="g", first=36, past=70}
+functions	0	{name="g", first=23, past=57}
 bodies_typed	2
-bodies_typed	0	{first=11, past=27, typed=false}
-bodies_typed	1	{first=36, past=70, typed=true}
+bodies_typed	0	{first=11, past=14, typed=false}
+bodies_typed	1	{first=23, past=57, typed=true}
 owned_declared	0
 parameter_holds	0
 argument_holds	0
@@ -52,5 +49,3 @@ contracted_functions	0
 typed_names	0
 signatures	0
 typed_parameters	0
-typed_fields	0
-tree_cuts	0

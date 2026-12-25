@@ -1,6 +1,6 @@
-class Account {
+const account = {
   take(n) {
     return n;
-  }
-}
-print_line(`${new Account().take(1)}`);
+  },
+};
+print_line(`${account.take(1)}`);

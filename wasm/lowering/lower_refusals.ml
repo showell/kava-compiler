@@ -358,8 +358,6 @@ and plain_expression facts own ~at (e : expression) =
   | New _ when Map_forms.is_made e -> ()
   | New (_, _, _, position) when Map_forms.is_made_with_source e -> refuse "a Map or a Set made from items (`new Set(xs)`)" (Some position)
   | New (_, _, _, position) -> refuse "`new` (classes come at W9)" (Some position)
-  | Instance _ -> refuse "a class instance (classes come at W9)" at
-  | Instance_of (_, _, _, position) -> refuse "`instanceof`" (Some position)
 
 and object_read facts own ~at receiver position =
   expression facts own ~at receiver;
@@ -527,7 +525,6 @@ and plain_statement facts own ~result ~top ~at (s : statement) =
 
 and function_checked facts (f : declared_function) =
   let at = Some f.position in
-  if f.form <> Ordinary then refuse "a method or a class's function" at;
   (match Ast.parameter_binding f.parameters with Plain -> () | Patterned _ -> refuse "a patterned parameter" at);
   let own = Program_facts.Binding_table.create 16 in
   List.iteri (fun i _ -> Program_facts.Binding_table.replace own (Binding.nth f.base i) ()) (Ast.parameter_bindings f.parameters);
@@ -605,7 +602,6 @@ and comparator_checked facts (comparator : declared_function) =
       | Null | Undefined -> refused "reads null or undefined" (Some f.position)
       | Optional_member { position; _ } | Optional_index { position; _ } | Optional_call { position; _ } -> refused "reads an optional form" (Some position)
       | Chain _ -> refused "reads an optional chain" (Some f.position)
-      | Instance _ | Instance_of _ -> refused "reads a class's instance" (Some f.position)
       | Written _ -> .
     and arguments_read arguments = List.iter (function Single e | Spread (e, _) -> expression e) arguments in
     let written (w : write) =

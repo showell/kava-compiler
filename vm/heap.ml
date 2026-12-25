@@ -179,7 +179,6 @@ type native = Log | Floor | Ceil | Round | Trunc | Abs | Sign | Sqrt | Pow | Min
 
 type closure = { fun_ : Ast.js_function_definition; scope : int }
 
-type class_ = { names : Rstr.t Rlist.t; methods : int }
 
 type view = Keys | Values | Entries
 
@@ -191,11 +190,10 @@ type entry = { ordinal : int; held : held }
 
 type table = { entries : entry Rlist.t; places : (Rstr.t, int) Rdict.t; size : int; next_ordinal : int }
 
-type cell = Object of Properties.t | Instance of class_ * Properties.t | Array of Items.t | Fun of closure | Builtin of native * Properties.t | Namespace of Rstr.t * Properties.t | Timer_handle of int | Failure of error_name * Rstr.t | Map_of of table | Set_of of table | Iteration of iterator_place | Unready_variable | Variable of value | Environment of cell_environment
+type cell = Object of Properties.t | Array of Items.t | Fun of closure | Builtin of native * Properties.t | Namespace of Rstr.t * Properties.t | Timer_handle of int | Failure of error_name * Rstr.t | Map_of of table | Set_of of table | Iteration of iterator_place | Unready_variable | Variable of value | Environment of cell_environment
 
 let array_of (values : value Rlist.t) : cell = Array (Items.of_list values)
 
-type instance_read = { class_ : class_; properties : Properties.t; key : Rstr.t }
 
 type entry_value_error = 
 Missing

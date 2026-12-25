@@ -123,7 +123,6 @@ uses	117	{name="math_floor", index=508, line=40, column=66, role=Read, code=Ordi
 constants	1
 constants	0	414
 ghost_names	0
-ghost_fields	0
 loops	10
 loops	0	{first=15, past=44}
 loops	1	{first=53, past=82}
@@ -175,5 +174,3 @@ contracted_functions	0
 typed_names	0
 signatures	0
 typed_parameters	0
-typed_fields	0
-tree_cuts	0

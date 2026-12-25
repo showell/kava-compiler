@@ -27,7 +27,6 @@ uses	17	{name="values", index=77, line=12, column=14, role=Read, code=Ordinary}
 uses	18	{name="join", index=79, line=12, column=21, role=Field, code=Ordinary}
 constants	0
 ghost_names	0
-ghost_fields	0
 loops	0
 bodies	5
 bodies	0	{first=15, past=18}
@@ -62,5 +61,3 @@ contracted_functions	0
 typed_names	0
 signatures	0
 typed_parameters	0
-typed_fields	0
-tree_cuts	0

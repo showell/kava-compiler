@@ -9,7 +9,6 @@ trap	5	26	14	Overflow	i64
 trap	6	32	13	Missing	-
 trap	7	32	1	Compound("+=")	i64
 trap	8	36	44	Missing	-
-declared-fields	0
 bindings	15
 binding	0	6	16	Keyed(string, Record([("balance", i64)]))
 binding	1	7	7	i64

@@ -40,7 +40,6 @@ trap	36	68	73	Converted(i32)	i32
 trap	37	68	86	Converted(i64)	i64
 trap	38	69	86	Overflow	i64
 trap	39	69	69	Divided	i64
-declared-fields	0
 bindings	32
 binding	0	15	15	i64
 binding	1	15	23	i64

@@ -1,6 +1,5 @@
 kava-proved 1
 traps	0
-declared-fields	0
 bindings	2
 binding	0	4	18	i32
 binding	1	12	16	i32

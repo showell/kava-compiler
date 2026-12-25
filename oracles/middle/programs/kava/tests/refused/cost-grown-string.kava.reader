@@ -23,7 +23,6 @@ uses	12	{name="n", index=51, line=7, column=13, role=Bound, code=Ordinary}
 uses	13	{name="n", index=56, line=8, column=11, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
-ghost_fields	0
 loops	1
 loops	0	{first=20, past=42}
 bodies	2
@@ -52,5 +51,3 @@ contracted_functions	0
 typed_names	0
 signatures	0
 typed_parameters	0
-typed_fields	0
-tree_cuts	0

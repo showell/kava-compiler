@@ -45,7 +45,6 @@ uses	39	{name="x", index=161, line=24, column=17, role=Bound, code=Ordinary}
 uses	40	{name="x", index=167, line=25, column=14, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
-ghost_fields	0
 loops	0
 bodies	6
 bodies	0	{first=6, past=11}
@@ -82,5 +81,3 @@ contracted_functions	0
 typed_names	0
 signatures	0
 typed_parameters	0
-typed_fields	0
-tree_cuts	0

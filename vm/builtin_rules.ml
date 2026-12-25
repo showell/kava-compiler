@@ -78,7 +78,7 @@ let array_like (store : Heap_store.t) (source : Heap.value) : (Heap.value Rlist.
 (match source with
 | Heap.Reference (id) -> (begin
 let properties = (match (Heap_store.cell (store) (id)) with
-| (Heap.Object (held) | Heap.Instance (_, held)) -> (held)
+| (Heap.Object (held)) -> (held)
 | _ -> (Heap.Properties.created ())) in
 (match (Heap.property_value (properties) ("length")) with
 | Heap.Number (length) when (((F64.is_gte (length) (0.0))) && ((((F64.is_eq ((F64.div_trunc_by (length) (1.0))) (length))) && ((F64.is_lte (length) (10000000.0)))))) -> (begin
@@ -150,7 +150,6 @@ begin
 let properties = (match (Builtin_arguments.at arguments 0) with
 | Heap.Reference (id) -> ((match (Heap_store.cell ((machine : Value_rules.machine).store) (id)) with
 | Heap.Object (listed) -> (Ok ((Inspect.properties_in_key_order (listed))))
-| Heap.Instance (_, _) -> (Error (Some (Inspect.instance_listed)))
 | Heap.Array (items) -> (begin
 let listed' = ref (Rlist.empty) in
 let i = ref (0) in

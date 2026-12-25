@@ -8,7 +8,6 @@ trap	4	26	32	Stepped(Increment)	i32
 trap	5	26	56	Kept	number
 trap	6	26	76	Kept	number
 trap	7	26	41	Wrapped	i32
-declared-fields	0
 bindings	12
 binding	0	8	7	Items(number)
 binding	1	9	5	string

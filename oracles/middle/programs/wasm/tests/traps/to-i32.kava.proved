@@ -1,7 +1,6 @@
 kava-proved 1
 traps	1
 trap	0	2	37	Converted(i32)	i32
-declared-fields	0
 bindings	1
 binding	0	2	12	number
 expressions	3

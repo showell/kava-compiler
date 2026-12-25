@@ -19,7 +19,6 @@ trap	15	95	23	Overflow	i64
 trap	16	95	19	Overflow	i64
 trap	17	98	20	Overflow	i64
 trap	18	98	16	Overflow	i64
-declared-fields	0
 bindings	53
 binding	0	11	7	i64
 binding	1	13	16	i64

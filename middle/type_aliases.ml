@@ -1,6 +1,6 @@
 open Kava_types
 
-type t = { resolved_by_name : (string, shape) Hashtbl.t; classes : (string, unit) Hashtbl.t; declaration_flags : bool array }
+type t = { resolved_by_name : (string, shape) Hashtbl.t; declaration_flags : bool array }
 
 type written = { name : string; body : Written_type.alias_body; name_index : Tokens.index }
 
@@ -31,12 +31,12 @@ let names_itself owner open_newest_first =
   let how = match through with [] -> "" | _ -> ", through " ^ String.concat " and " (Long_lists.map (fun step -> "`" ^ step ^ "`") through) in
   String.concat " "
     [ "type: the alias `" ^ owner ^ "` names itself" ^ how ^ ":"; "an alias is exactly its definition, so it can't hold itself:";
-      "write the inner type out, or declare a class for it" ]
+      "write the inner type out" ]
 
 let names_no_type owner name =
   String.concat " "
     [ "type: the alias `" ^ owner ^ "` names `" ^ name ^ "`,"; "which is no type of this program:";
-      "declare `type " ^ name ^ " = <type>;` or `class " ^ name ^ "`,"; "or name a type it declares" ]
+      "declare `type " ^ name ^ " = <type>;`,"; "or name a type it declares" ]
 
 let payload_not_scalar union_name tag field_name found =
   Refusal_kinds.said Unbuilt @@ String.concat " "
@@ -49,12 +49,12 @@ let names_unknown word =
   if word = "void" then "type: `void` is only a function's result, written `): void`; a value has a type: name it"
   else if List.mem word typescript_only_names then
     "type: `" ^ word ^ "` is TypeScript's, and Kava has no such type: write the value's own type, "
-    ^ "a scalar (`number`, `i64`, `string`, ...), an array, a record or a class"
+    ^ "a scalar (`number`, `i64`, `string`, ...), an array or a record"
   else
     String.concat " "
-      [ "type: `" ^ word ^ "` names no type of this program:"; "declare `type " ^ word ^ " = <type>;` or `class " ^ word ^ "`,"; "or name a type it declares" ]
+      [ "type: `" ^ word ^ "` names no type of this program:"; "declare `type " ^ word ^ " = <type>;`,"; "or name a type it declares" ]
 
-type expanding = { written_by_name : (string, written) Hashtbl.t; classes : (string, unit) Hashtbl.t; expanded : (string, shape) Hashtbl.t }
+type expanding = { written_by_name : (string, written) Hashtbl.t; expanded : (string, shape) Hashtbl.t }
 
 module Names = Set.Make (String)
 
@@ -82,20 +82,16 @@ let rec expanded expanding ~owner ~open_path name =
       in
       Hashtbl.replace expanding.expanded name found;
       Ok found
-    | None, None -> if Hashtbl.mem expanding.classes name then Ok (Instance name) else Error (names_no_type owner name)
+    | None, None -> Error (names_no_type owner name)
 
 let scanned tokens =
   let count = Tokens.count tokens in
-  let classes = Hashtbl.create 8 in
   let written_by_name = Hashtbl.create 8 in
   let declaration_flags = Array.make count false in
   let refused at why = Error { Written_shapes.at; why } in
   let rec scan (at : Tokens.index) depth written_newest_first =
     if (at :> int) >= count then Ok (List.rev written_newest_first)
     else begin
-      (match (kind_at tokens at, kind_at tokens (Tokens.next at)) with
-       | Lexer.Name "class", Lexer.Name class_name -> Hashtbl.replace classes class_name ()
-       | _ -> ());
       match alias_name_at tokens at with
       | Some name when depth = 0 ->
         let* read = Written_shapes.alias_body_at tokens (Tokens.plus at 3) ~name in
@@ -116,15 +112,13 @@ let scanned tokens =
     end
   in
   let* written = scan Tokens.first 0 [] in
-  let expanding = { written_by_name; classes; expanded = Hashtbl.create 8 } in
+  let expanding = { written_by_name; expanded = Hashtbl.create 8 } in
   let rec resolve_each = function
-    | [] -> Ok { resolved_by_name = expanding.expanded; classes; declaration_flags }
+    | [] -> Ok { resolved_by_name = expanding.expanded; declaration_flags }
     | alias :: rest -> (
-      if Hashtbl.mem classes alias.name then refused alias.name_index ("type: `" ^ alias.name ^ "` names both a class and an alias: rename one")
-      else
-        match expanded expanding ~owner:alias.name ~open_path:{ newest_first = []; names = Names.empty } alias.name with
-        | Error why -> refused alias.name_index why
-        | Ok _ -> resolve_each rest)
+      match expanded expanding ~owner:alias.name ~open_path:{ newest_first = []; names = Names.empty } alias.name with
+      | Error why -> refused alias.name_index why
+      | Ok _ -> resolve_each rest)
   in
   resolve_each written
 
@@ -133,6 +127,6 @@ let is_declaration_start t (at : Tokens.index) : bool = (at :> int) < Array.leng
 let named_type t word =
   match Hashtbl.find_opt t.resolved_by_name word with
   | Some found -> Ok found
-  | None -> if Hashtbl.mem t.classes word && not (word = "void" || List.mem word typescript_only_names) then Ok (Instance word) else Error (names_unknown word)
+  | None -> Error (names_unknown word)
 
 let shape t written = Written_shapes.shape ~named:(named_type t) written

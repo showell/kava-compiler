@@ -2,8 +2,7 @@
 // its place on: each argument is held to its item's type, the body reads the
 // array (KavaTyping's `filled_parameter`). Its near misses: no argument
 // beside one or three, a typed parameter before it, i64 and number
-// items, an override whose rest keeps its parent's type, and an untyped
-// caller, whose checked build guards the arguments from the rest's place on.
+// items, and an untyped caller, whose checked build guards the arguments from the rest's place on.
 function doubled(...xs: i32[]): i32 {
   return xs[0] * 2 + to_i32(xs.length);
 }
@@ -32,21 +31,6 @@ function sum(...xs: number[]): number {
   return s;
 }
 print_line(`${sum(1.5, 2)} ${sum()}`);
-
-class A {
-  f(...xs: i32[]): i32 {
-    return xs[0] * 2;
-  }
-}
-class B extends A {
-  f(...ys: i32[]): i32 {
-    return ys[0] * 3;
-  }
-}
-function k(a: A): i32 {
-  return a.f(3, 4);
-}
-print_line(`${k(new A())} ${k(new B())}`);
 
 function untyped() {
   return doubled(5, 6);

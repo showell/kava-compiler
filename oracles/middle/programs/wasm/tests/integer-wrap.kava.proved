@@ -3,7 +3,6 @@ traps	3
 trap	0	13	51	Kept	number
 trap	1	13	71	Kept	number
 trap	2	13	36	Wrapped	i32
-declared-fields	0
 bindings	4
 binding	0	5	5	string
 binding	1	9	5	string

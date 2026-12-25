@@ -157,10 +157,6 @@ and expression (tree : js_expression) : expression =
     | New (callee, arguments, made, site) ->
       let callee = expression callee in
       up (New (callee, Long_lists.map element arguments, made, site))
-    | Instance (classes, methods) -> up (Instance (classes, expression methods))
-    | Instance_of (value, class_expression, name, site) ->
-      let value = expression value in
-      up (Instance_of (value, expression class_expression, name, site))
   in
   down tree []
 

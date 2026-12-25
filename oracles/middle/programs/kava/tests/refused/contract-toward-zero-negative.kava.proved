@@ -3,7 +3,6 @@ traps	3
 trap	0	8	22	Remainder	i32
 trap	1	8	5	Compound("+=")	i32
 trap	2	9	9	Divided	i32
-declared-fields	0
 bindings	4
 binding	0	1	18	i32
 binding	1	4	20	i32

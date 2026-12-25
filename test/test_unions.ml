@@ -149,10 +149,7 @@ let () =
   accepted "near miss: the literal typed where it is written, as the message says"
     (fit_type ^ "const lit: Fit = { tag: \"Prefix\", len: 3 };\nconst k: Fit = lit;\nprint_line(`${k.tag}`);\n");
   accepted "a Map's union value compared with undefined, as a record's may be"
-    (fit_type ^ "const m: Map<string, Fit> = new Map();\nm.set(\"a\", { tag: \"NoRoom\" });\nprint_line(`${m.get(\"a\") !== undefined}`);\n");
-  refused "a class's field of a union type"
-    (fit_type ^ "class C {\n  prev: Fit = { tag: \"Prefix\", len: 4 };\n}\nprint_line(`${new C().prev.tag}`);\n")
-    "typing 3:3 type: not built yet: `C`'s field `prev` is a `Fit`, and a class's field of a union type isn't built: keep the union outside the class, in a local or in a record of its own"
+    (fit_type ^ "const m: Map<string, Fit> = new Map();\nm.set(\"a\", { tag: \"NoRoom\" });\nprint_line(`${m.get(\"a\") !== undefined}`);\n")
 
 let () =
   refused "inout on a union"

@@ -27,7 +27,6 @@ uses	16	{name="print_line", index=76, line=14, column=1, role=Read, code=Ordinar
 uses	17	{name="main", index=79, line=14, column=15, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
-ghost_fields	0
 loops	0
 bodies	4
 bodies	0	{first=38, past=41}
@@ -60,5 +59,3 @@ contracted_functions	0
 typed_names	0
 signatures	0
 typed_parameters	0
-typed_fields	0
-tree_cuts	0

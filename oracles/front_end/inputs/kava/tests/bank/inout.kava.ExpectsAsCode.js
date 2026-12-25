@@ -14,47 +14,34 @@ const CHECK_AT: i64 = 100000;
 const CHECKSUM_AT: i64 = 401234543;
 const PRIME: i64 = 1000000007;
 
-class Account {
-                    
-                   
-                    
-                       
-                    
+type Account = { name: string, balance: i64, deposits: i64, withdrawals: i64, declined: i64 };
 
-  constructor(name: string, balance: i64) {
-    this.name = name;
-    this.balance = balance;
-  }
-
-  deposit(amount: i64): void {
-    this.balance += amount;
-    this.deposits += 1;
-  }
-
-  // Whether the money left: false, and a decline counted, when the balance
-  // is short.
-  withdraw(amount: i64): boolean {
-    if (amount > this.balance) {
-      this.declined += 1;
-      return false;
-    }
-    this.balance -= amount;
-    this.withdrawals += 1;
-    return true;
-  }
+function fresh_account(name: string, balance: i64): own Account {
+  return { name: name, balance: balance, deposits: 0, withdrawals: 0, declined: 0 };
 }
 
-class Random {
-                
+function deposit(      account: Account, amount: i64): void {
+  account.balance += amount;
+  account.deposits += 1;
+}
 
-  constructor(seed: i64) {
-    this.seed = seed;
+// Whether the money left: false, and a decline counted, when the balance
+// is short.
+function withdraw(      account: Account, amount: i64): boolean {
+  if (amount > account.balance) {
+    account.declined += 1;
+    return false;
   }
+  account.balance -= amount;
+  account.withdrawals += 1;
+  return true;
+}
 
-  next(): i64 {
-    this.seed = (this.seed * MULTIPLIER) % MODULUS;
-    return this.seed;
-  }
+type Random = { seed: i64 };
+
+function next(      random: Random): i64 {
+  random.seed = (random.seed * MULTIPLIER) % MODULUS;
+  return random.seed;
 }
 
 type Ledger = { total: i64, audits: i64, unbalanced: i64 };
@@ -83,16 +70,16 @@ function checksum(     accounts: Account[]): i64 {
 function withdrawn(      accounts: Account[], payer: i64, amount: i64): boolean {
   let k: i64 = 0;
   for (const account of accounts) {
-    if (k === payer) return account.withdraw(amount);
+    if (k === payer) return withdraw(      account, amount);
     ++k;
   }
   return false;
 }
 
-function deposit(      accounts: Account[], payee: i64, amount: i64): void {
+function deposited(      accounts: Account[], payee: i64, amount: i64): void {
   let k: i64 = 0;
   for (const account of accounts) {
-    if (k === payee) account.deposit(amount);
+    if (k === payee) deposit(      account, amount);
     ++k;
   }
 }
@@ -100,10 +87,10 @@ function deposit(      accounts: Account[], payee: i64, amount: i64): void {
 function transfers(      accounts: Account[],       ledger: Ledger,       random: Random, from: i64, to: i64): void {
   let step: i64 = from;
   while (step < to) {
-    const payer: i64 = random.next() % COUNT;
-    const payee: i64 = random.next() % COUNT;
-    const amount: i64 = random.next() % MAX_AMOUNT + 1;
-    if (payer !== payee && withdrawn(      accounts, payer, amount)) deposit(      accounts, payee, amount);
+    const payer: i64 = next(      random) % COUNT;
+    const payee: i64 = next(      random) % COUNT;
+    const amount: i64 = next(      random) % MAX_AMOUNT + 1;
+    if (payer !== payee && withdrawn(      accounts, payer, amount)) deposited(      accounts, payee, amount);
     step = step + 1;
     if (step % AUDIT_EVERY === 0) {
       ledger.audits += 1;
@@ -116,11 +103,11 @@ function race() {
       let accounts: Account[] = [];
   let i: i64 = 0;
   while (i < COUNT) {
-    accounts.push(new Account("acct-" + i, opening(i)));
+    accounts.push(fresh_account("acct-" + i, opening(i)));
     i = i + 1;
   }
       let ledger: Ledger = { total: audit(     accounts), audits: 0, unbalanced: 0 };
-      let random: Random = new Random(SEED);
+      let random: Random = { seed: SEED };
   transfers(      accounts,       ledger,       random, 0, CHECK_AT);
   const early: i64 = checksum(     accounts);
   transfers(      accounts,       ledger,       random, CHECK_AT, TRANSFERS);

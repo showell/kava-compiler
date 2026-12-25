@@ -3,8 +3,6 @@ module String_map = Map.Make (String)
 
 type enclosure = Looping | Switching | Loop_label of string | Block_label of string
 
-type receiver = Outside_class_members | Constructing of Class_desugaring.class_code | In_method of Class_desugaring.class_code | In_static
-
 type state = {
   tokens : Lexer.token array;
   close_indices : int array;
@@ -12,11 +10,6 @@ type state = {
   functions : int;
   next_number : Ast.function_number;
   enclosing : enclosure list;
-  class_names : String_set.t;
-  classes : Class_desugaring.parsed_class String_map.t;
-  parsed_class_names : String_set.t;
-  class_table : Class_desugaring.class_table;
-  receiver : receiver;
   depth : int;
 }
 
@@ -42,16 +35,12 @@ let bracket_close_indices (tokens : Lexer.token array) : int array =
   in
   close_indices
 
-let start (tokens : Lexer.token list) ~(class_names : string list) : state =
+let start (tokens : Lexer.token list) : state =
   let tokens = Array.of_list tokens in
   let count = Array.length tokens in
   if count > 0 && tokens.(count - 1).kind = End then
-    { tokens; close_indices = bracket_close_indices tokens; token_index = 0; functions = 0; next_number = 0; enclosing = []; class_names = String_set.of_list class_names; classes = String_map.empty; parsed_class_names = String_set.empty; class_table = Class_desugaring.empty_class_table; receiver = Outside_class_members; depth = 0 }
+    { tokens; close_indices = bracket_close_indices tokens; token_index = 0; functions = 0; next_number = 0; enclosing = []; depth = 0 }
   else invalid_arg "Parser_basics.start: the tokens must end with End"
-
-let is_class_name (parser : state) name : bool = String_set.mem name parser.class_names
-
-let parsed_class_named (parser : state) name : Class_desugaring.parsed_class option = String_map.find_opt name parser.classes
 
 let state_inside (parser : state) enclosure = { parser with enclosing = Long_lists.append parser.enclosing [ enclosure ] }
 
@@ -113,8 +102,6 @@ let end_of_statement parser =
   else if is_punct parser "}" || current.kind = End || current.before = New_line then Ok parser
   else Error (fault_here parser ("expected `;` or a line break, found " ^ token_text current.kind))
 
-let class_redeclared name = "unsupported: `" ^ name ^ "` declared again, a class's name"
-
 let reserved_words =
   [ "break"; "case"; "catch"; "class"; "const"; "continue"; "debugger"; "default"; "delete"; "do"; "else"; "export"; "extends";
     "false"; "finally"; "for"; "function"; "if"; "import"; "in"; "instanceof"; "let"; "new"; "null"; "return"; "super";
@@ -125,13 +112,12 @@ let is_reserved text : bool = List.mem text reserved_words
 let name_here (parser : state) what : (string * state, Lexer.fault) result =
   match (current_token parser).kind with
   | Name text when is_reserved text -> Error (fault_here parser ("`" ^ text ^ "` is a reserved word, not " ^ what))
-  | Name text when is_class_name parser text -> Error (fault_here parser (class_redeclared text))
   | Name text -> Ok (text, next_state parser)
   | other -> Error (fault_here parser ("expected " ^ what ^ ", found " ^ token_text other))
 
 let unsupported_word text =
   match text with
-  | "class" -> Some "unsupported: class expressions"
+  | "class" -> Some (Shared_refusal.refusal_text Classes)
   | "var" -> Some "unsupported: `var` (use `let` or `const`)"
   | "delete" -> Some "unsupported: `delete`"
   | "void" -> Some "unsupported: `void`"

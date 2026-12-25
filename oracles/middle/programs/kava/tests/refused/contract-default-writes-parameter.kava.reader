@@ -23,7 +23,6 @@ uses	11	{name="print_line", index=50, line=7, column=1, role=Read, code=Ordinary
 uses	12	{name="m", index=53, line=7, column=15, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
-ghost_fields	0
 loops	0
 bodies	2
 bodies	0	{first=14, past=19}
@@ -50,5 +49,3 @@ contracted_functions	1	{site=20, name="m", parameters=[{name="n", shape=Typed(i6
 typed_names	0
 signatures	0
 typed_parameters	0
-typed_fields	0
-tree_cuts	0

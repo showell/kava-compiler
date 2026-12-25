@@ -4,7 +4,6 @@ trap	0	11	55	Overflow	i64
 trap	1	11	35	Compound("+=")	i64
 trap	2	14	33	Overflow	i64
 trap	3	17	37	Missing	-
-declared-fields	0
 bindings	11
 binding	0	5	11	Keyed(string, Items(number))
 binding	1	6	9	Items(number)

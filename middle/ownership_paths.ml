@@ -95,7 +95,7 @@ let loanless_hooks =
 
 type gathered = {
   facts : Ownership_facts.facts;
-  classes : Ownership_classes.t;
+  literal_methods : (string, unit) Hashtbl.t;
   loop_items : (int, Ast.expression) Hashtbl.t;
   parameters : (int, unit) Hashtbl.t;
   declared_shapes : (int, Kava_types.shape) Hashtbl.t;
@@ -130,9 +130,9 @@ type pass = { leaving_paths : path list; back_paths : path list; out : out }
 
 let captured_frame () = { used = appender (); seen = Hashtbl.create 8 }
 
-let started facts ~classes ~loan_hooks ~binding_count =
+let started facts ~literal_methods ~loan_hooks ~binding_count =
   let gathered =
-    { facts; classes; loop_items = Hashtbl.create 16; parameters = Hashtbl.create 16; declared_shapes = Hashtbl.create 16; untyped_maps = Hashtbl.create 16; declared_typed = Hashtbl.create 16; loans = Hashtbl.create 16; bare_items = Hashtbl.create 16; moves = appender (); appends = appender (); appended = Hashtbl.create 16; takes = appender ();
+    { facts; literal_methods; loop_items = Hashtbl.create 16; parameters = Hashtbl.create 16; declared_shapes = Hashtbl.create 16; untyped_maps = Hashtbl.create 16; declared_typed = Hashtbl.create 16; loans = Hashtbl.create 16; bare_items = Hashtbl.create 16; moves = appender (); appends = appender (); appended = Hashtbl.create 16; takes = appender ();
       held = appender (); held_seen = Hashtbl.create 16; handovers = appender (); handover_seen = Hashtbl.create 16; spent = appender ();
       callees = Hashtbl.create 16; matched = Hashtbl.create 16; captured_frames = [ captured_frame () ];
       scope_bases = Array.make binding_count None; made_once = Hashtbl.create 16; plain_bound = None;
@@ -154,7 +154,7 @@ let scope_entered walk scope =
 
 let in_function walk number ~result = { walk with function_scope = In_function number; result = Some result }
 
-let classes walk = walk.gathered.classes
+let is_literal_method walk name : bool = Hashtbl.mem walk.gathered.literal_methods name
 let add_loop_item walk binding iterable = Hashtbl.replace walk.gathered.loop_items (Binding.to_int binding) iterable
 let loop_item walk binding = Hashtbl.find_opt walk.gathered.loop_items (Binding.to_int binding)
 let add_declared_shape walk binding shape = Hashtbl.replace walk.gathered.declared_shapes (Binding.to_int binding) shape

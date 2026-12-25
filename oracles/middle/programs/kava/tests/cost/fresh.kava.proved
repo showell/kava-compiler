@@ -20,7 +20,6 @@ trap	16	89	47	Stored	-
 trap	17	92	24	Compound("+=")	i64
 trap	18	106	22	Compound("+=")	i64
 trap	19	119	22	Compound("+=")	i64
-declared-fields	0
 bindings	48
 binding	0	8	16	Items(i64)
 binding	1	9	9	Items(i64)

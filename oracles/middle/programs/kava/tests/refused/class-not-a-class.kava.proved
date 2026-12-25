@@ -1,2 +1,0 @@
-kava-proved 1
-refused	reader	1	8	type: `Nope` names no type of this program: declare `type Nope = <type>;` or `class Nope`, or name a type it declares

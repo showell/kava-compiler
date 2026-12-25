@@ -6,7 +6,6 @@ trap	2	8	22	Divided	i32
 trap	3	9	11	Indexed	-
 trap	4	9	31	Overflow	i32
 trap	5	10	19	Overflow	i32
-declared-fields	0
 bindings	5
 binding	0	4	25	Items(number)
 binding	1	4	39	number

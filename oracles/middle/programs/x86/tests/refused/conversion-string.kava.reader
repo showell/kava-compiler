@@ -1,31 +1,25 @@
 kava-reader 1
 file	"conversion-string.kava"
 strip_edits	0
-uses	8
-uses	0	{name="P", index=1, line=3, column=7, role=Bound, code=Ordinary}
-uses	1	{name="x", index=5, line=3, column=23, role=Bound, code=Ordinary}
-uses	2	{name="x", index=10, line=3, column=33, role=FieldWritten, code=Ordinary}
-uses	3	{name="x", index=12, line=3, column=37, role=Read, code=Ordinary}
-uses	4	{name="x", index=23, line=3, column=73, role=Field, code=Ordinary}
-uses	5	{name="print_line", index=28, line=4, column=1, role=Read, code=Ordinary}
-uses	6	{name="print_line", index=33, line=5, column=1, role=Read, code=Ordinary}
-uses	7	{name="P", index=37, line=5, column=19, role=Read, code=Ordinary}
-constants	0
+uses	4
+uses	0	{name="p", index=1, line=3, column=7, role=Bound, code=Ordinary}
+uses	1	{name="print_line", index=18, line=4, column=1, role=Read, code=Ordinary}
+uses	2	{name="print_line", index=23, line=5, column=1, role=Read, code=Ordinary}
+uses	3	{name="p", index=26, line=5, column=15, role=Read, code=Ordinary}
+constants	1
+constants	0	1
 ghost_names	0
-ghost_fields	0
 loops	0
-bodies	2
-bodies	0	{first=8, past=14}
-bodies	1	{first=19, past=26}
+bodies	1
+bodies	0	{first=12, past=15}
 loop_bodies	0
 sites	0
 cost_claims	0
 loop_claims	0
 sizes	0
 functions	0
-bodies_typed	2
-bodies_typed	0	{first=8, past=14, typed=false}
-bodies_typed	1	{first=19, past=26, typed=false}
+bodies_typed	1
+bodies_typed	0	{first=12, past=15, typed=false}
 owned_declared	0
 parameter_holds	0
 argument_holds	0
@@ -35,5 +29,3 @@ contracted_functions	0
 typed_names	0
 signatures	0
 typed_parameters	0
-typed_fields	0
-tree_cuts	0

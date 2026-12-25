@@ -1,6 +1,6 @@
 kava-reader 1
 file	"integer-kinds.kava"
-strip_edits	36
+strip_edits	32
 strip_edits	0	{start=323, end=328, text=""}
 strip_edits	1	{start=329, end=334, text=""}
 strip_edits	2	{start=368, end=373, text=""}
@@ -33,11 +33,7 @@ strip_edits	28	{start=2567, end=2572, text=""}
 strip_edits	29	{start=2576, end=2581, text=""}
 strip_edits	30	{start=2582, end=2587, text=""}
 strip_edits	31	{start=2601, end=2606, text=""}
-strip_edits	32	{start=3003, end=3008, text=""}
-strip_edits	33	{start=3060, end=3065, text=""}
-strip_edits	34	{start=3066, end=3071, text=""}
-strip_edits	35	{start=3083, end=3088, text=""}
-uses	164
+uses	141
 uses	0	{name="kept", index=1, line=6, column=10, role=Bound, code=Ordinary}
 uses	1	{name="x", index=3, line=6, column=15, role=Bound, code=Ordinary}
 uses	2	{name="x", index=11, line=7, column=10, role=Read, code=Ordinary}
@@ -179,30 +175,7 @@ uses	137	{name="countdown", index=567, line=87, column=36, role=Read, code=Ordin
 uses	138	{name="countdown", index=574, line=87, column=56, role=Read, code=Ordinary}
 uses	139	{name="top", index=576, line=87, column=66, role=Read, code=Ordinary}
 uses	140	{name="kept", index=578, line=87, column=71, role=Read, code=Ordinary}
-uses	141	{name="Scale", index=587, line=92, column=7, role=Bound, code=Ordinary}
-uses	142	{name="by", index=591, line=93, column=15, role=Bound, code=Ordinary}
-uses	143	{name="print_line", index=596, line=94, column=5, role=Read, code=Ordinary}
-uses	144	{name="by", index=599, line=94, column=19, role=Read, code=Ordinary}
-uses	145	{name="kept", index=601, line=94, column=24, role=Read, code=Ordinary}
-uses	146	{name="x", index=611, line=96, column=9, role=Bound, code=Ordinary}
-uses	147	{name="y", index=619, line=97, column=9, role=Bound, code=Ordinary}
-uses	148	{name="x", index=623, line=97, column=18, role=Read, code=Ordinary}
-uses	149	{name="kept", index=625, line=97, column=22, role=Read, code=Ordinary}
-uses	150	{name="y", index=631, line=98, column=7, role=Updated, code=Ordinary}
-uses	151	{name="y", index=634, line=99, column=12, role=Read, code=Ordinary}
-uses	152	{name="scale", index=639, line=102, column=7, role=Bound, code=Ordinary}
-uses	153	{name="Scale", index=642, line=102, column=19, role=Read, code=Ordinary}
-uses	154	{name="kept", index=644, line=102, column=25, role=Read, code=Ordinary}
-uses	155	{name="print_line", index=650, line=103, column=1, role=Read, code=Ordinary}
-uses	156	{name="scale", index=653, line=103, column=15, role=Read, code=Ordinary}
-uses	157	{name="times", index=655, line=103, column=21, role=Field, code=Ordinary}
-uses	158	{name="kept", index=657, line=103, column=27, role=Read, code=Ordinary}
-uses	159	{name="scale", index=663, line=103, column=39, role=Read, code=Ordinary}
-uses	160	{name="times", index=665, line=103, column=45, role=Field, code=Ordinary}
-uses	161	{name="scale", index=670, line=103, column=60, role=Read, code=Ordinary}
-uses	162	{name="times", index=672, line=103, column=66, role=Field, code=Ordinary}
-uses	163	{name="kept", index=674, line=103, column=72, role=Read, code=Ordinary}
-constants	13
+constants	12
 constants	0	29
 constants	1	39
 constants	2	49
@@ -215,14 +188,12 @@ constants	8	276
 constants	9	303
 constants	10	336
 constants	11	493
-constants	12	639
 ghost_names	0
-ghost_fields	0
 loops	3
 loops	0	{first=333, past=350}
 loops	1	{first=387, past=421}
 loops	2	{first=532, past=549}
-bodies	11
+bodies	9
 bodies	0	{first=10, past=13}
 bodies	1	{first=24, past=27}
 bodies	2	{first=218, past=224}
@@ -232,19 +203,14 @@ bodies	5	{first=256, past=292}
 bodies	6	{first=373, past=426}
 bodies	7	{first=504, past=509}
 bodies	8	{first=525, past=556}
-bodies	9	{first=596, past=608}
-bodies	10	{first=618, past=636}
 loop_bodies	3
 loop_bodies	0	{line=54, first=340, past=350}
 loop_bodies	1	{line=65, first=405, past=421}
 loop_bodies	2	{line=81, first=538, past=549}
-sites	6
+sites	3
 sites	0	{index=220, kind=GrownBy("count")}
 sites	1	{index=343, kind=GrownBy("total")}
 sites	2	{index=408, kind=GrownBy("sum")}
-sites	3	{index=655, kind=Called("times")}
-sites	4	{index=665, kind=Called("times")}
-sites	5	{index=672, kind=Called("times")}
 cost_claims	0
 loop_claims	0
 sizes	0
@@ -255,7 +221,7 @@ functions	2	{name="captured", first=199, past=239}
 functions	3	{name="boxed", first=256, past=292}
 functions	4	{name="scaled", first=373, past=426}
 functions	5	{name="countdown", first=525, past=556}
-bodies_typed	11
+bodies_typed	9
 bodies_typed	0	{first=10, past=13, typed=true}
 bodies_typed	1	{first=24, past=27, typed=true}
 bodies_typed	2	{first=218, past=224, typed=true}
@@ -265,8 +231,6 @@ bodies_typed	5	{first=256, past=292, typed=true}
 bodies_typed	6	{first=373, past=426, typed=true}
 bodies_typed	7	{first=504, past=509, typed=true}
 bodies_typed	8	{first=525, past=556, typed=true}
-bodies_typed	9	{first=596, past=608, typed=false}
-bodies_typed	10	{first=618, past=636, typed=true}
 owned_declared	0
 parameter_holds	0
 argument_holds	0
@@ -276,5 +240,3 @@ contracted_functions	0
 typed_names	0
 signatures	0
 typed_parameters	0
-typed_fields	0
-tree_cuts	0

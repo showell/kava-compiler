@@ -8,7 +8,6 @@ trap	4	22	28	Text_read	-
 trap	5	22	55	Text_read	-
 trap	6	23	56	Text_read	-
 trap	7	23	84	Text_read	-
-declared-fields	0
 bindings	0
 expressions	19
 expression	0	7	27	Unary	number

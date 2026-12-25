@@ -36,7 +36,6 @@ uses	22	{name="report", index=84, line=35, column=15, role=Read, code=Ordinary}
 uses	23	{name="report", index=89, line=35, column=31, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
-ghost_fields	0
 loops	0
 bodies	2
 bodies	0	{first=11, past=16}
@@ -68,5 +67,3 @@ contracted_functions	0
 typed_names	0
 signatures	0
 typed_parameters	0
-typed_fields	0
-tree_cuts	0

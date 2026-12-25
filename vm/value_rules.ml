@@ -37,15 +37,6 @@ let numbered_line_note (line : int) : Rstr.t = " (line " ^ U64.to_str line ^ ")"
 
 let line_note (site : Source_position.t) : Rstr.t = numbered_line_note site.line
 
-let instance_property (store : Heap_store.t) (({ class_; properties; key } : Heap.instance_read) : Heap.instance_read) : (Heap.value, Heap.entry_value_error) result =
-(match (Heap.found_property (properties) (key)) with
-| Some (found) -> (Ok (found))
-| None -> ((match (Heap_store.cell (store) ((class_).methods)) with
-| Heap.Object (methods) -> ((match (Heap.found_property (methods) (key)) with
-| Some (found) -> (Ok (found))
-| None -> (Error (Heap.Missing))))
-| _ -> ((Crash.crash "Value_rules.instance_property: a class's table is an object")))))
-
 let type_of (store : Heap_store.t) (subject : Heap.value) : Rstr.t =
 (match subject with
 | Heap.Number (_) -> ("number")
@@ -67,11 +58,6 @@ let held = (match subject with
 | Heap.Object (properties) -> ((match (Heap.found_property (properties) (key)) with
 | Some (found) -> (Ok (found))
 | None -> (Error (Heap.Missing))))
-| Heap.Instance (
-class_, properties) -> (begin
-let read = ({ class_ = class_; properties = properties; key = key } : Heap.instance_read) in
-(instance_property (store) (read))
-end)
 | _ -> (Error (Heap.Missing))))
 | _ -> (Error (Heap.Missing))) in
 (match held with
@@ -142,7 +128,7 @@ seen.depth <- seen.depth - 1;
 (Rstr.join_with (!parts) (","))
 end))
 end)
-| (Heap.Object (_) | Heap.Instance (_, _)) -> (begin
+| (Heap.Object (_)) -> (begin
 let shown = (conversion_kind (store) ~subject:(subject) ~key:("toString")) in
 let valued = (conversion_kind (store) ~subject:(subject) ~key:("valueOf")) in
 let called = (fun key ->
@@ -357,7 +343,6 @@ let spread_properties (store : Heap_store.t) (subject : Heap.value) : (Heap.prop
 | Heap.Reference (id) -> ((match (Heap_store.cell (store) (id)) with
 | Heap.Object (properties) -> (Ok ((Inspect.properties_in_key_order (properties))))
 | Heap.Array (items) -> (Ok ((indexed_properties (Heap.Items.listed items))))
-| Heap.Instance (_, _) -> (Error (Run_status.Unsupported (Inspect.instance_listed)))
 | _ -> (Ok (Rlist.empty))))
 | Heap.Text (text) -> (begin
 (if (Text_value.is_ascii (text)) then (begin
@@ -594,7 +579,7 @@ let evaluated_3 = ((line_note (site))) in
 
 let kind_of (store : Heap_store.t) (id : int) : kind =
 (match (Heap_store.cell (store) (id)) with
-| (Heap.Object (_) | Heap.Instance (_, _)) -> (Object_kind)
+| (Heap.Object (_)) -> (Object_kind)
 | Heap.Array (items) -> (Array_kind ((Heap.Items.count items)))
 | Heap.Fun (_) -> (Function_kind)
 | Heap.Builtin (_, _) -> (Builtin_kind)
@@ -618,7 +603,6 @@ let refused = Error (Run_status.Unsupported ("unsupported: `...rest` of anything
 | Heap.Reference (id) -> ((match (Heap_store.cell (store) (id)) with
 | Heap.Object (properties) -> (Ok ((Rlist.keep_if ((Inspect.properties_in_key_order (properties))) ((fun p ->
 (not ((Rlist.contains ~eq:Rstr.is_eq (taken) ((p : Heap.property).key)))))))))
-| Heap.Instance (_, _) -> (Error (Run_status.Unsupported (Inspect.instance_listed)))
 | _ -> (refused)))
 | _ -> (refused))
 end
@@ -710,10 +694,6 @@ object_ : Heap.value) (key : Rstr.t) (site : Source_position.t) : got =
 | Heap.Object (properties) -> ((match (Heap.found_property (properties) (key)) with
 | Some (found) -> ({ machine = machine; value = found } : got)
 | None -> (missing_property (machine) ~key:(key) ~site:(site))))
-| Heap.Instance (
-class_, properties) -> ((match (instance_property ((machine).store) (({ class_ = class_; properties = properties; key = key } : Heap.instance_read))) with
-| Ok (found) -> (({ machine = machine; value = found } : got))
-| Error (Heap.Missing) -> ((missing_property (machine) ~key:(key) ~site:(site)))))
 | Heap.Array (items) -> (begin
 (if (Rstr.is_eq (key) ("length")) then (begin
 ({ machine = machine; value = Heap.Number ((U64.to_f64 ((Heap.Items.count items)))) } : got)

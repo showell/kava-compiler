@@ -5,7 +5,6 @@ trap	1	11	1	Stored	-
 trap	2	19	1	Stored	-
 trap	3	21	13	Indexed	-
 trap	4	25	17	Indexed	-
-declared-fields	0
 bindings	13
 binding	0	6	7	Items(boolean)
 binding	1	7	7	Items(boolean)

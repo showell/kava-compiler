@@ -3,7 +3,6 @@ traps	3
 trap	0	8	3	Stored	-
 trap	1	9	3	Stored	-
 trap	2	11	3	Stored	-
-declared-fields	0
 bindings	1
 binding	0	7	9	Items(i64)
 expressions	4

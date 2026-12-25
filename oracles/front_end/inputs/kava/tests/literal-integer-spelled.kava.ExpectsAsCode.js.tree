@@ -63,213 +63,154 @@ a	21	capture	CapturesNothing
 a	21	form	Ordinary
 a	21	at	6	1
 a	20	2	Local	0	2
+n	1	statements	TypeAlias
+a	25	name	C
+a	25	body	{ n: i32 }
+a	25	at	9	1
 n	1	statements	Declare
-a	25	1	Let
-n	25	2	Declarator
-n	26	pattern	Leaf
-n	27	1	ToName
-a	28	1	#methods C
-a	28	2	Local	0	3
-a	28	3	9	1
-n	26	init	Initialized
-n	29	1	ObjectLit
-a	26	at	9	1
-n	25	2	Declarator
-n	31	pattern	Leaf
-n	32	1	ToName
-a	33	1	#construct C
-a	33	2	Local	0	4
-a	33	3	9	1
-n	31	init	Initialized
-n	34	1	Function
+a	26	1	Const
+n	26	2	Declarator
+n	27	pattern	Leaf
+n	28	1	ToName
+a	29	1	c
+a	29	2	Local	0	3
+a	29	3	10	7
+a	27	written	C
+n	27	init	Initialized
+n	30	1	ObjectLit
+n	31	1	Field
+n	32	1	Property
+a	33	key	n
+n	33	value	Number
+a	34	1	4000000000000000
+a	34	2	Integer
+a	27	at	10	7
+n	1	statements	FunctionDeclaration
 n	35	1	FunctionDefinition
-a	36	name	
-a	36	parameters	this
+a	36	name	g
 n	36	binding	Plain
-a	36	names	this
+a	36	result	i32
+n	36	statements	Return
+n	38	1	Number
+a	39	1	4000000000000000
+a	39	2	Integer
 a	36	capture	CapturesNothing
 a	36	form	Ordinary
-a	36	at	9	1
-a	31	at	9	1
-n	25	2	Declarator
-n	38	pattern	Leaf
-n	39	1	ToName
-a	40	1	C
-a	40	2	Local	0	5
-a	40	3	9	1
-n	38	init	Initialized
-n	41	1	Function
-n	42	1	FunctionDefinition
-a	43	name	C
-n	43	binding	Plain
-a	43	names	this
-n	43	statements	Declare
-a	45	1	Const
-n	45	2	Declarator
-n	46	pattern	Leaf
-n	47	1	ToName
-a	48	1	this
-a	48	2	Local	0	0
-a	48	3	9	1
-n	46	init	Initialized
-n	49	1	Instance
-a	50	1	C
-n	50	2	Name
-a	51	1	#methods C
-a	51	2	Local	1	3
-a	51	3	9	1
-a	46	at	9	1
-n	43	statements	Expression
-n	52	1	Call
-n	53	1	Name
-a	54	1	#construct C
-a	54	2	Local	1	4
-a	54	3	9	1
-n	53	2	Single
-n	55	1	Name
-a	56	1	this
-a	56	2	Local	0	0
-a	56	3	9	1
-a	53	3	9	1
-n	43	statements	Return
-n	57	1	Name
-a	58	1	this
-a	58	2	Local	0	0
-a	58	3	9	1
-a	43	capture	CapturesNothing
-a	43	form	MakesInstances
-a	43	at	9	1
-a	38	at	9	1
-n	1	statements	FunctionDeclaration
-n	59	1	FunctionDefinition
-a	60	name	g
-n	60	binding	Plain
-a	60	result	i32
-n	60	statements	Return
-n	62	1	Number
-a	63	1	4000000000000000
-a	63	2	Integer
-a	60	capture	CapturesNothing
-a	60	form	Ordinary
-a	60	at	12	1
-a	59	2	Local	0	6
+a	36	at	11	1
+a	35	2	Local	0	4
 n	1	statements	Declare
-a	64	1	Const
-n	64	2	Declarator
-n	65	pattern	Leaf
-n	66	1	ToName
-a	67	1	xs
-a	67	2	Local	0	7
-a	67	3	15	7
-a	65	written	i32[]
-n	65	init	Initialized
-n	68	1	ArrayLit
-n	69	1	Single
-n	70	1	Number
-a	71	1	3ff0000000000000
-a	71	2	Integer
-n	69	1	Single
-n	72	1	Number
-a	73	1	4000000000000000
-a	73	2	Integer
-a	69	2	15	19
-a	65	at	15	7
+a	40	1	Const
+n	40	2	Declarator
+n	41	pattern	Leaf
+n	42	1	ToName
+a	43	1	xs
+a	43	2	Local	0	5
+a	43	3	14	7
+a	41	written	i32[]
+n	41	init	Initialized
+n	44	1	ArrayLit
+n	45	1	Single
+n	46	1	Number
+a	47	1	3ff0000000000000
+a	47	2	Integer
+n	45	1	Single
+n	48	1	Number
+a	49	1	4000000000000000
+a	49	2	Integer
+a	45	2	14	19
+a	41	at	14	7
 n	1	statements	Declare
-a	74	1	Const
-n	74	2	Declarator
-n	75	pattern	Leaf
-n	76	1	ToName
-a	77	1	k
-a	77	2	Local	0	8
-a	77	3	16	7
-a	75	written	i32
-n	75	init	Initialized
-n	78	1	Number
-a	79	1	4008000000000000
-a	79	2	Integer
-a	75	at	16	7
+a	50	1	Const
+n	50	2	Declarator
+n	51	pattern	Leaf
+n	52	1	ToName
+a	53	1	k
+a	53	2	Local	0	6
+a	53	3	15	7
+a	51	written	i32
+n	51	init	Initialized
+n	54	1	Number
+a	55	1	4008000000000000
+a	55	2	Integer
+a	51	at	15	7
 n	1	statements	Expression
-n	80	1	Call
-n	81	1	Name
-a	82	1	print_line
-a	82	2	Global	19
-a	82	3	17	1
-n	81	2	Single
-n	83	1	Template
-a	84	1	
-a	84	1	 
-a	84	1	 
-a	84	1	 
-a	84	1	 
-a	84	1	 
-a	84	1	 
-a	84	1	
-n	84	2	Name
-a	85	1	i
-a	85	2	Local	0	0
-a	85	3	17	15
-n	84	2	Name
-a	86	1	j
-a	86	2	Local	0	1
-a	86	3	17	20
-n	84	2	Call
-n	87	1	Name
-a	88	1	f
-a	88	2	Local	0	2
-a	88	3	17	25
-n	87	2	Single
-n	89	1	Number
-a	90	1	4000000000000000
-a	90	2	Integer
-a	87	3	17	26
-n	84	2	Member
-n	91	1	Call
-n	92	1	Name
-a	93	1	C
-a	93	2	Local	0	5
-a	93	3	17	37
-a	92	3	17	33
-a	91	2	n
-a	91	3	17	40
-n	84	2	Call
-n	94	1	Name
-a	95	1	g
-a	95	2	Local	0	6
-a	95	3	17	46
-a	94	3	17	47
-n	84	2	Member
-n	96	1	Name
-a	97	1	xs
-a	97	2	Local	0	7
-a	97	3	17	53
-a	96	2	length
-a	96	3	17	55
-n	84	2	Binary
-a	98	1	Less
-n	98	2	Name
-a	99	1	k
-a	99	2	Local	0	8
-a	99	3	17	66
-n	98	3	Number
-a	100	1	4000000000000000
-a	100	2	Integer
-a	98	4	17	68
-a	84	3	17	13
-a	84	3	17	18
-a	84	3	17	23
-a	84	3	17	31
-a	84	3	17	44
-a	84	3	17	51
-a	84	3	17	64
-a	81	3	17	11
+n	56	1	Call
+n	57	1	Name
+a	58	1	print_line
+a	58	2	Global	19
+a	58	3	16	1
+n	57	2	Single
+n	59	1	Template
+a	60	1	
+a	60	1	 
+a	60	1	 
+a	60	1	 
+a	60	1	 
+a	60	1	 
+a	60	1	 
+a	60	1	
+n	60	2	Name
+a	61	1	i
+a	61	2	Local	0	0
+a	61	3	16	15
+n	60	2	Name
+a	62	1	j
+a	62	2	Local	0	1
+a	62	3	16	20
+n	60	2	Call
+n	63	1	Name
+a	64	1	f
+a	64	2	Local	0	2
+a	64	3	16	25
+n	63	2	Single
+n	65	1	Number
+a	66	1	4000000000000000
+a	66	2	Integer
+a	63	3	16	26
+n	60	2	Member
+n	67	1	Name
+a	68	1	c
+a	68	2	Local	0	3
+a	68	3	16	33
+a	67	2	n
+a	67	3	16	34
+n	60	2	Call
+n	69	1	Name
+a	70	1	g
+a	70	2	Local	0	4
+a	70	3	16	40
+a	69	3	16	41
+n	60	2	Member
+n	71	1	Name
+a	72	1	xs
+a	72	2	Local	0	5
+a	72	3	16	47
+a	71	2	length
+a	71	3	16	49
+n	60	2	Binary
+a	73	1	Less
+n	73	2	Name
+a	74	1	k
+a	74	2	Local	0	6
+a	74	3	16	60
+n	73	3	Number
+a	75	1	4000000000000000
+a	75	2	Integer
+a	73	4	16	62
+a	60	3	16	13
+a	60	3	16	18
+a	60	3	16	23
+a	60	3	16	31
+a	60	3	16	38
+a	60	3	16	45
+a	60	3	16	58
+a	57	3	16	11
 n	1	scoping	Scoped
-a	101	1	i
-a	101	1	j
-a	101	1	f
-a	101	1	#methods C
-a	101	1	#construct C
-a	101	1	C
-a	101	1	g
-a	101	1	xs
-a	101	1	k
+a	76	1	i
+a	76	1	j
+a	76	1	f
+a	76	1	c
+a	76	1	g
+a	76	1	xs
+a	76	1	k
 a	1	capture	Captures

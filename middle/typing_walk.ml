@@ -139,10 +139,6 @@ and statement_returns_closure (code : Ast.statement) =
 let self_name (definition : Ast.function_definition) =
   match definition.statements with Declare (Self_name, [ { pattern = Leaf (To_name (name, _, _)); _ } ]) :: _ -> Some name | _ -> None
 
-let class_part_name local =
-  let drop prefix text = if String.starts_with ~prefix text then Some (String.sub text (String.length prefix) (String.length text - String.length prefix)) else None in
-  match drop "#methods " local with Some class_name -> Some class_name | None -> drop "#construct " local
-
 let named_function_noted (state : State.t) variable (signature : Typing_shapes.function_types) (definition : _ Ast.function_shape) =
   (match Ast.parameter_binding definition.parameters with
    | Plain -> Hashtbl.replace state.parameter_counts variable (List.length (Ast.parameter_bindings definition.parameters))
@@ -296,11 +292,7 @@ and consumed state code want =
   match code with Array_lit (items, at) -> array_type state ~items ~at ~want ~is_kept:false | _ -> expression state code want
 
 and fit_checked ~is_key_place (state : State.t) ~code ~place ~shape ~at (known : known) =
-  let fitted =
-    match (known, shape) with
-    | Declared (Instance child), Kava_types.Instance ancestor when Class_table.descends state.classes ~child ~ancestor -> Declared shape
-    | _ -> known
-  in
+  let fitted = known in
   if not (Typing_shapes.is_fit fitted shape) then
     match Typing_texts.fit_refusal fitted { text = spelling code; is_division = is_quotient code; place; shape; is_key_place } with Some why -> State.refused state at why | None -> ()
 
@@ -406,7 +398,6 @@ and expression_walked (state : State.t) (code : Ast.expression) (want : want) : 
     known
   | Optional_member _ | Optional_index _ | Optional_call _ -> expression state (plain_chain code) want
   | Chain inner -> expression state (plain_chain inner) want
-  | Function definition when definition.form = Makes_instances -> unknown Unnamed Is_class
   | Function definition -> (
     match self_name definition with
     | Some self_name ->
@@ -414,13 +405,9 @@ and expression_walked (state : State.t) (code : Ast.expression) (want : want) : 
       unknown Unnamed Is_function
     | None ->
       let signature = State.signature_at state definition.position in
-      if State.has_typed_parameter signature && state.in_class = None then State.refused state definition.position Typing_texts.function_taken_refusal;
+      if State.has_typed_parameter signature then State.refused state definition.position Typing_texts.function_taken_refusal;
       State.function_met state definition;
       unknown Unnamed Is_function)
-  | New (Name (class_name, _, name_at), arguments, _, _) when State.is_typed_class state class_name ->
-    let signature = State.constructor_types state class_name in
-    ignore (direct_call state ~function_name:class_name ~signature ~arguments ~at:name_at);
-    Declared (Instance class_name)
   | New (Name (("Map" | "Set"), Global _, _), _, made, new_at) -> (
     match made with
     | Some made ->
@@ -429,12 +416,6 @@ and expression_walked (state : State.t) (code : Ast.expression) (want : want) : 
       known
     | None -> collection_made state code want)
   | New (callee, arguments, _, _) -> untyped_new state ~code ~callee ~arguments
-  | Instance (_, methods) ->
-    ignore (free state methods);
-    unknown Unnamed Is_instance
-  | Instance_of (value, _, _, _) ->
-    ignore (free state value);
-    Plain Boolean
   | Written _ -> .
 
 and spine (state : State.t) (code : Ast.expression) (want : want) : known =
@@ -534,10 +515,6 @@ and take_apart (state : State.t) ~(pattern : Ast.pattern) ~shape ~at ~is_loop_he
         site_kept state Rest_copy name_at (Declared shape)
       | Some inner -> pattern_unknown state inner Taken_apart
       | None -> ())
-    | Instance class_name, Object_pattern (properties, _) -> (
-      match List.find_opt (fun (property : Ast.property_pattern) -> Class_table.inherited_method state.classes ~class_name property.key <> None) properties with
-      | Some property -> State.refused state at (Typing_texts.method_taken_refusal ~key:property.key class_name)
-      | None -> pattern_unknown state pattern Taken_apart)
     | _ -> pattern_unknown state pattern Taken_apart
 
 and pattern_place_held (state : State.t) ~target ~receiver ~key =
@@ -593,7 +570,6 @@ and member_known (state : State.t) ~code ~receiver ~key ~here (known : known) =
     (match code with Ast.Member { position; _ } -> Hashtbl.replace state.tag_reads position.offset union | _ -> ());
     Declared Text
   | Declared (Union union), _ -> union_field state ~code ~receiver ~key ~here union
-  | Declared (Instance class_name), _ -> instance_member state ~receiver ~class_name ~key ~called:None ~text:(fun () -> spelling code)
   | Declared (Record fields as record), _ -> (
     match List.assoc_opt key fields with
     | Some field -> Declared field
@@ -630,29 +606,6 @@ and union_field (state : State.t) ~code ~receiver ~key ~here (union : Kava_types
       | _ -> refuse (Typing_texts.union_unnarrowed_refusal ~text:(spelling code) ~local ~key ~having union))
     | Name (local, _, _) -> refuse (Typing_texts.union_closure_written_refusal ~text:(spelling code) ~local)
     | _ -> refuse (Typing_texts.union_path_refusal ~text:(spelling code) ~receiver_text:(spelling receiver) ~key)
-
-and instance_member (state : State.t) ~receiver ~class_name ~key ~called ~text =
-  let here = state.here in
-  let at = start_place receiver here in
-  match (Class_table.field_type state.classes ~class_name key, Class_table.inherited_method state.classes ~class_name key, called) with
-  | Some field, _, None -> Declared field
-  | _, Some (place : Class_table.method_place), Some arguments ->
-    let signature = State.signature_at state place.position in
-    direct_call state ~function_name:(class_name ^ "." ^ key) ~signature ~arguments ~at
-  | _, Some _, None ->
-    State.refused state at (Typing_texts.method_value_refusal ~text:(text ()) class_name);
-    unknown (Named (text ())) Refused
-  | Some _, None, Some arguments ->
-    elements_walked state arguments;
-    State.refused state at (Typing_texts.field_called_refusal ~text:(text ()) ~key class_name);
-    unknown (Named (text ())) Refused
-  | None, None, Some arguments ->
-    elements_walked state arguments;
-    State.refused state at (Typing_texts.method_missing_refusal ~text:(text ()) ~key class_name);
-    unknown (Named (text ())) Refused
-  | None, None, None ->
-    State.refused state at (Typing_texts.field_undeclared_refusal ~text:(text ()) ~key class_name);
-    unknown (Named (text ())) Refused
 
 and array_type (state : State.t) ~items ~at ~want ~is_kept =
   match want with
@@ -1288,17 +1241,12 @@ and member_written (state : State.t) ~receiver ~key ~change ~at ~operator_at ~sp
   let field =
     match object_known with
     | Declared (Record fields) -> ( match List.assoc_opt key fields with Some field -> `Field field | None -> `Lacking (Typing_texts.field_missing_refusal ~object_text:(spelling receiver) (Record fields) key))
-    | Declared (Instance class_name) -> (
-      match Class_table.field_type state.classes ~class_name key with
-      | Some field -> `Field field
-      | None -> `Lacking (Typing_texts.field_undeclared_refusal ~text:written ~key class_name))
     | Declared (Union union) -> `Lacking (Typing_texts.union_written_refusal ~written union)
     | _ -> `Untyped
   in
   match field with
   | `Field field -> typed_change state ~read ~written ~field ~change ~at ~operator_at ~span
   | `Lacking why -> refuse why
-  | `Untyped when Class_table.has_typed_member state.classes key -> refuse (Typing_texts.typed_member_write_refusal ~written ~object_text:(spelling receiver) key)
   | `Untyped -> (
     match (object_known, change) with
     | Declared (Array_of item), _ -> refuse (Typing_texts.array_property_refusal ~key (Array_of item))
@@ -1406,16 +1354,6 @@ and index_argument_kept (state : State.t) ~at ~parameters ~skip (arguments : Ast
 and call_type (state : State.t) ~code ~callee ~(arguments : Ast.element list) ~at ~span =
   State.move_here state at;
   match callee with
-  | Name (class_name, _, name_at) when State.is_typed_class state class_name ->
-    let signature = State.constructor_types state class_name in
-    ignore (direct_call state ~function_name:class_name ~signature ~arguments ~at:name_at);
-    Declared (Instance class_name)
-  | Name (name, _, name_at) when String.starts_with ~prefix:"#construct " name ->
-    let parent = String.sub name 11 (String.length name - 11) in
-    let given = match arguments with _ :: rest -> rest | [] -> [] in
-    if State.is_typed_class state parent then ignore (direct_call state ~function_name:parent ~signature:(State.constructor_types state parent) ~arguments:given ~at:name_at)
-    else elements_walked state given;
-    unknown Unnamed Constructor_call
   | Name (local, Local { binding = variable; _ }, name_at) -> (
     match State.variable_binding state variable with
     | Callable signature ->
@@ -1481,10 +1419,6 @@ and method_call ?receiver_known (state : State.t) ~code ~receiver ~method_name ~
        match Coercions.check_operands Joined [ { evidence = Shaped item; text = (fun () -> spelling code) } ] with Ok () -> () | Error why -> State.coercion_refused state at why)
    | Declared (Array_of _) -> ()
    | Declared (Map_of _) | Declared (Set_of _) -> ()
-   | Declared (Instance _) -> ()
-   | _ when Class_table.has_typed_member state.classes method_name ->
-     untyped_reached state ~values:arguments ~place:(Untyped_method method_name);
-     State.refused state at (Typing_texts.typed_member_reach_refusal ~text:(spelling code) ~object_text:(spelling receiver) method_name)
    | _ ->
      let place =
        match receiver with
@@ -1504,7 +1438,6 @@ and method_call ?receiver_known (state : State.t) ~code ~receiver ~method_name ~
   | Declared (Array_of item) -> array_method state ~code ~item ~method_name ~arguments ~at ~receiver:(spelled ())
   | Declared (Map_of (key, value)) -> map_method state ~code ~key ~value ~method_name ~arguments ~at ~span
   | Declared (Set_of item) -> set_method state ~code ~item ~method_name ~arguments ~at
-  | Declared (Instance class_name) -> instance_member state ~receiver ~class_name ~key:method_name ~called:(Some arguments) ~text:(fun () -> spelling code)
   | _ -> (
     let answer =
       match known with
@@ -1805,7 +1738,7 @@ and shared_arguments_held (state : State.t) ~function_name ~(arguments : Ast.ele
     | Array_of _ -> true
     | Record fields -> List.exists (fun (_, field) -> may_hold_array field) fields
     | Map_of (_, value) -> may_hold_array value
-    | Number | Whole _ | Text | Boolean | Big | Set_of _ | Instance _ | Union _ -> false
+    | Number | Whole _ | Text | Boolean | Big | Set_of _ | Union _ -> false
   in
   let rec starts (a : Ownership_freeze.step list) (b : Ownership_freeze.step list) : bool =
     match (a, b) with
@@ -1915,21 +1848,16 @@ let declaration (state : State.t) ~(binding : Ast.binding) ~(declarator : Ast.de
       | Some value -> place_held ~is_key_place:false state ~code:value ~place:("`" ^ local ^ "`") ~shape
       | None -> State.refused state at (Typing_texts.valueless_refusal local shape))
     | None -> (
-      match (declarator.init, class_part_name local) with
-      | Some init, Some class_name ->
-        state.in_class <- Some class_name;
-        ignore (free state init);
-        state.in_class <- None;
-        State.bound state variable (Local (unknown (Named local) Class_part))
-      | Some (Function definition), None when binding = Const ->
+      match declarator.init with
+      | Some (Function definition) when binding = Const ->
         let signature = { (State.signature_at state definition.position) with name = Some local } in
         named_function_noted state variable signature definition;
         State.bound state variable (Callable signature);
         State.function_met state definition
-      | Some value, None ->
+      | Some value ->
         let known = free state value in
         State.bound state variable (Local known)
-      | None, _ -> State.bound state variable (Local Unassigned)))
+      | None -> State.bound state variable (Local Unassigned)))
   | Leaf (To_name (local, _, _)) -> (
     match declarator.init with
     | Some value ->
@@ -2137,11 +2065,8 @@ let function_walked (state : State.t) (definition : Ast.function_definition) =
   let function_name : function_name =
     match (placed, definition.name) with Some _, _ -> Comparator | None, None -> Anonymous | None, Some named -> Named_function named
   in
-  let owner = state.in_class in
-  let is_owner_typed : bool = match owner with Some class_name -> State.is_typed_class state class_name | None -> false in
   let outer_here = state.here and outer_pending = state.pending and outer_frames = state.frames in
   state.here <- definition.position;
-  state.in_class <- None;
   state.pending <- State.Bindings.empty;
   let proofs =
     Long_lists.map
@@ -2149,9 +2074,8 @@ let function_walked (state : State.t) (definition : Ast.function_definition) =
         let variable = Binding.nth definition.base (first_index parameter.name definition.locals) in
         let typed = List.find_opt (fun (each : Typing_shapes.parameter_types) -> each.name = parameter.name) signature.parameters in
         let binding : State.binding =
-          match (typed, owner) with
-          | _, Some class_name when parameter.name = "this" && is_owner_typed -> Typed (Instance class_name)
-          | Some { shape = Some shape; _ }, _ -> Typed shape
+          match typed with
+          | Some { shape = Some shape; _ } -> Typed shape
           | _ -> Parameter
         in
         (match typed with
@@ -2179,7 +2103,6 @@ let function_walked (state : State.t) (definition : Ast.function_definition) =
    | _ -> ());
   state.frames <- outer_frames;
   state.here <- outer_here;
-  state.in_class <- owner;
   state.pending <- outer_pending
 
 let rec deferred_walked (state : State.t) =
@@ -2187,17 +2110,15 @@ let rec deferred_walked (state : State.t) =
   state.deferred <- [];
   List.iter
     (fun (met : State.deferred) ->
-      let outer_frames = state.frames and outer_here = state.here and outer_class = state.in_class and outer_findings = state.findings in
+      let outer_frames = state.frames and outer_here = state.here and outer_findings = state.findings in
       state.frames <- met.frames;
       state.here <- met.here;
-      state.in_class <- met.in_class;
       state.findings <- [];
       function_walked state met.definition;
       deferred_walked state;
       Hashtbl.replace state.bodies met.number state.findings;
       state.frames <- outer_frames;
       state.here <- outer_here;
-      state.in_class <- outer_class;
       state.findings <- outer_findings)
     queue
 
@@ -2208,7 +2129,7 @@ let program (state : State.t) (tree : Ast.written_program) =
     | Array_of inner | Set_of inner -> has_union inner
     | Map_of (key, value) -> has_union key || has_union value
     | Record fields -> List.exists (fun (_, field) -> has_union field) fields
-    | Number | Whole _ | Text | Boolean | Big | Instance _ -> false
+    | Number | Whole _ | Text | Boolean | Big -> false
   in
   let signed (types : Typing_shapes.function_types) : bool =
     List.exists (fun (p : Typing_shapes.parameter_types) -> match p.shape with Some shape -> has_union shape | None -> false) types.parameters

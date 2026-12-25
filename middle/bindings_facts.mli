@@ -21,7 +21,7 @@ type written_property = Of_prototype of string | Of_builtin_global of { name : s
 
 type member_write = { position : position; written : written_property }
 
-type function_name = Named of string | Constructor_of of string | Unnamed
+type function_name = Named of string | Unnamed
 
 type default_owner = Parameter_default of { function_name : function_name; parameter : string option } | Pattern_default
 

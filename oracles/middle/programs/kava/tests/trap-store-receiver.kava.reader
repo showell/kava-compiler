@@ -18,7 +18,6 @@ uses	10	{name="flipped", index=44, line=10, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	13
 ghost_names	0
-ghost_fields	0
 loops	0
 bodies	1
 bodies	0	{first=12, past=40}
@@ -41,5 +40,3 @@ contracted_functions	0
 typed_names	0
 signatures	0
 typed_parameters	0
-typed_fields	0
-tree_cuts	0

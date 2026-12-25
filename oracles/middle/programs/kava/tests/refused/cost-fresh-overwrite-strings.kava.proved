@@ -9,7 +9,6 @@ trap	5	9	30	Stored	-
 trap	6	13	40	Stepped(Increment)	i32
 trap	7	14	26	Indexed	-
 trap	8	15	26	Compound("+=")	i64
-declared-fields	0
 bindings	9
 binding	0	1	12	Items(i64)
 binding	1	2	9	i64

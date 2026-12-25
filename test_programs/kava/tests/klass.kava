@@ -1,0 +1,3 @@
+// A near miss of refused/class.kava: a name that merely holds "class" reads.
+const klass: i64 = 1;
+print_line(`${klass}`);

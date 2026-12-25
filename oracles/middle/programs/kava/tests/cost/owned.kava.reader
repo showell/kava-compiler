@@ -46,7 +46,6 @@ uses	29	{name="owned", index=124, line=25, column=15, role=Read, code=Ordinary}
 uses	30	{name="copied", index=129, line=25, column=27, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
-ghost_fields	0
 loops	2
 loops	0	{first=21, past=43}
 loops	1	{first=81, past=103}
@@ -86,5 +85,3 @@ contracted_functions	0
 typed_names	0
 signatures	0
 typed_parameters	0
-typed_fields	0
-tree_cuts	0

@@ -31,12 +31,10 @@ type deferred = {
   definition : Ast.function_definition;
   frames : frame list;
   here : position;
-  in_class : string option;
 }
 module Bindings : Map.S with type key = Binding.t
 type t = {
   tokens : Tokens.t;
-  classes : Class_table.t;
   types : Tree_types.t;
   inferred_names : (int, Kava_types.shape) Hashtbl.t;
   written_methods : Bindings_facts.Names.t;
@@ -60,7 +58,6 @@ type t = {
   mutable findings : finding list;
   mutable here : position;
   mutable here_moves : int;
-  mutable in_class : string option;
   mutable declared : (position * Binding.t) list;
   mutable facts : Typing_facts.t;
   mutable pending : position Bindings.t;
@@ -77,7 +74,6 @@ type t = {
 }
 val start :
   tokens:Tokens.t ->
-  classes:Class_table.t ->
   types:Tree_types.t ->
   inferred_names:(int, Kava_types.shape) Hashtbl.t ->
   written_methods:Bindings_facts.Names.t ->
@@ -106,8 +102,6 @@ val signature_at : t -> position -> Typing_shapes.function_types
 val is_typed_code : t -> bool
 val is_held_code : t -> bool
 val has_typed_parameter : Typing_shapes.function_types -> bool
-val is_typed_class : t -> string -> bool
-val constructor_types : t -> string -> Typing_shapes.function_types
 val write_rule :
   binding ->
   [> `Free

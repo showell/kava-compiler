@@ -1,24 +1,23 @@
 kava-proved 1
 traps	0
-declared-fields	0
 bindings	2
 binding	0	14	10	number
-binding	1	55	12	number
+binding	1	54	12	number
 expressions	9
 expression	0	14	19	Binary	boolean
 expression	1	14	24	Step	number
 expression	2	16	7	Unary	string
 expression	3	16	16	Binary	boolean
 expression	4	20	16	Binary	boolean
-expression	5	54	7	Unary	string
-expression	6	54	19	Binary	boolean
-expression	7	55	21	Binary	boolean
-expression	8	55	36	Step	number
+expression	5	53	7	Unary	string
+expression	6	53	19	Binary	boolean
+expression	7	54	21	Binary	boolean
+expression	8	54	36	Step	number
 signatures	7
 signature	0	8	15	"noted"	Unknown	[("label", Unknown), ("value", Unknown)]
 signature	1	12	14	"pick"	Unknown	[("i", Unknown)]
 signature	2	12	45	"char_code_at"	Unknown	[("a", Unknown), ("b", Unknown), ("c", Unknown)]
-signature	3	34	3	""	Unknown	[("this", Unknown), ("text", Unknown)]
-signature	4	37	3	"replace"	Unknown	[("this", Unknown), ("sought", Unknown), ("by", Unknown), ("more", Unknown)]
-signature	5	40	3	"starts_with"	Unknown	[("this", Unknown), ("prefix", Unknown)]
-signature	6	43	3	"trim"	Unknown	[("this", Unknown)]
+signature	3	33	1	"words"	Unknown	[("text", Unknown)]
+signature	4	35	5	"replace"	Unknown	[("sought", Unknown), ("by", Unknown), ("more", Unknown)]
+signature	5	38	5	"starts_with"	Unknown	[("prefix", Unknown)]
+signature	6	41	5	"trim"	Unknown	[]

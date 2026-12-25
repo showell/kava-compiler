@@ -31,7 +31,6 @@ trap	27	119	33	Indexed	-
 trap	28	123	16	Indexed	-
 trap	29	123	24	Indexed	-
 trap	30	123	32	Indexed	-
-declared-fields	0
 bindings	53
 binding	0	6	18	number
 binding	1	7	7	number

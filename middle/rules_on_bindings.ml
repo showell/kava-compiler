@@ -6,7 +6,7 @@ let defaults_held (facts : Bindings_facts.t) =
   match facts.defaults with
   | [] -> Ok ()
   | { position; owner = Parameter_default { function_name; parameter } } :: _ ->
-    let function_said = match function_name with Named name -> "`" ^ name ^ "`" | Constructor_of class_name -> "class `" ^ class_name ^ "`'s constructor" | Unnamed -> "a function" in
+    let function_said = match function_name with Named name -> "`" ^ name ^ "`" | Unnamed -> "a function" in
     let owner = match parameter with Some name -> Printf.sprintf "%s's parameter `%s`" function_said name | None -> "a parameter of " ^ function_said in
     refused Defaults position
       (Printf.sprintf "defaults: %s has a default value, but a function takes exactly the parameters it declares: drop the default and pass the value at the call" owner)

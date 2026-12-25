@@ -24,7 +24,6 @@ trap	20	17	43	Divided	i64
 trap	21	17	78	Remainder	i64
 trap	22	18	42	Divided	i64
 trap	23	18	83	Remainder	i64
-declared-fields	0
 bindings	14
 binding	0	7	14	i64
 binding	1	8	19	i64

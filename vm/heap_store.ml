@@ -56,7 +56,7 @@ let updated (store : t) (id : int) (write : Heap.cell -> Heap.cell) : t =
 
 let with_property (store : t) (id : int) (key : Rstr.t) (value : Heap.value) : t =
   match slot_at store id "Heap_store.with_property: a Ref names a cell the heap has" with
-  | Live (Heap.Object properties | Heap.Instance (_, properties)) -> Heap.Properties.written properties key value; store
+  | Live (Heap.Object properties) -> Heap.Properties.written properties key value; store
   | Live _ -> Crash.crash "Heap_store.with_property: the interpreter writes properties only to objects"
   | Freed _ -> Crash.crash "Heap_store.with_property: a write to a freed cell, so a value still names it and a root was missed"
 

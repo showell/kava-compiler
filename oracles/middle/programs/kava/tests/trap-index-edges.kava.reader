@@ -63,7 +63,6 @@ uses	45	{name="print_line", index=214, line=27, column=1, role=Read, code=Ordina
 uses	46	{name="upto", index=217, line=27, column=15, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
-ghost_fields	0
 loops	2
 loops	0	{first=23, past=99}
 loops	1	{first=146, past=174}
@@ -96,5 +95,3 @@ contracted_functions	0
 typed_names	0
 signatures	0
 typed_parameters	0
-typed_fields	0
-tree_cuts	0

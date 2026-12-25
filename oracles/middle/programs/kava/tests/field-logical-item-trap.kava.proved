@@ -3,7 +3,6 @@ traps	3
 trap	0	9	12	Indexed	-
 trap	1	12	12	Indexed	-
 trap	2	13	17	Indexed	-
-declared-fields	0
 bindings	5
 binding	0	5	7	Items(Record([("f", boolean)]))
 binding	1	6	7	Items(i32)

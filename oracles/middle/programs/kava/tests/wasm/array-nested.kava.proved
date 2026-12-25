@@ -22,7 +22,6 @@ trap	18	70	55	Overflow	i32
 trap	19	70	60	Overflow	i32
 trap	20	75	37	Overflow	i32
 trap	21	75	44	Overflow	i32
-declared-fields	0
 bindings	35
 binding	0	7	15	i32
 binding	1	7	26	i32

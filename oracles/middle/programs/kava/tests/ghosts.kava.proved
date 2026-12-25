@@ -1,13 +1,18 @@
 kava-proved 1
 traps	0
-declared-fields	0
-bindings	1
-binding	0	30	12	number
-expressions	2
-expression	0	30	21	Binary	boolean
-expression	1	30	27	Step	number
-signatures	4
-signature	0	8	3	""	Unknown	[("this", Unknown)]
-signature	1	12	3	"post"	Unknown	[("this", Unknown), ("amount", Unknown)]
-signature	2	20	3	"postTwice"	Unknown	[("this", Unknown), ("amount", Unknown)]
-signature	3	27	1	"fill"	Unknown	[("n", Unknown)]
+bindings	4
+binding	0	5	7	number
+binding	1	7	12	number
+binding	2	17	7	number
+binding	3	19	12	number
+expressions	7
+expression	0	7	21	Binary	boolean
+expression	1	7	27	Step	number
+expression	2	8	5	Binary	number
+expression	3	19	21	Binary	boolean
+expression	4	19	27	Step	number
+expression	5	20	5	Binary	number
+expression	6	20	18	Binary	number
+signatures	2
+signature	0	4	1	"fill"	Unknown	[("n", Unknown)]
+signature	1	16	1	"fill_twice"	Unknown	[("n", Unknown)]

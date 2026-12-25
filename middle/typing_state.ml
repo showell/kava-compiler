@@ -12,7 +12,7 @@ type literal_widest = Meets of Kava_types.shape | Apart of Kava_types.shape * Ka
 
 type literal_given = { local_name : string; text : string; at : position; first : Kava_types.shape; widest : literal_widest }
 
-type deferred = { number : int; definition : Ast.function_definition; frames : frame list; here : position; in_class : string option }
+type deferred = { number : int; definition : Ast.function_definition; frames : frame list; here : position }
 
 module Bindings = Map.Make (struct
   type t = Binding.t
@@ -22,7 +22,6 @@ end)
 
 type t = {
   tokens : Tokens.t;
-  classes : Class_table.t;
   types : Tree_types.t;
   inferred_names : (int, Kava_types.shape) Hashtbl.t;
   written_methods : Bindings_facts.Names.t;
@@ -46,7 +45,6 @@ type t = {
   mutable findings : finding list;
   mutable here : position;
   mutable here_moves : int;
-  mutable in_class : string option;
   mutable declared : (position * Binding.t) list;
   mutable facts : Typing_facts.t;
   mutable pending : position Bindings.t;
@@ -62,16 +60,16 @@ type t = {
   mutable has_unions : bool;
 }
 
-let start ~tokens ~classes ~types ~inferred_names ~written_methods ~power_literals ~loans ~bare_items =
+let start ~tokens ~types ~inferred_names ~written_methods ~power_literals ~loans ~bare_items =
   let table offsets =
     let found = Hashtbl.create 8 in
     List.iter (fun offset -> Hashtbl.replace found offset ()) offsets;
     found
   in
-  { tokens; classes; types; inferred_names; written_methods; power_literals;
+  { tokens; types; inferred_names; written_methods; power_literals;
     bindings = Hashtbl.create 64; placed = Hashtbl.create 8; declared_places = Hashtbl.create 64; bodies = Hashtbl.create 16;
     literal_given = Hashtbl.create 8; literal_wanted = Hashtbl.create 8; literal_free = Hashtbl.create 8; literal_bitwise = Hashtbl.create 8; untyped_declared = Hashtbl.create 8; closure_makers = Hashtbl.create 8; untyped_bodies = Hashtbl.create 8; valueless_settled = Hashtbl.create 8; parameter_counts = Hashtbl.create 16; discarded_call = None; lone_expect = None; frames = []; findings = [];
-    here = { line = 1; column = 1; offset = 0; origin = Written }; here_moves = 0; in_class = None; declared = []; facts = Typing_facts.nothing_proved;
+    here = { line = 1; column = 1; offset = 0; origin = Written }; here_moves = 0; declared = []; facts = Typing_facts.nothing_proved;
     pending = Bindings.empty; deferred = []; bodies_met = 0; literal_target = None;
     literal_ends = Hashtbl.create 16; loans = table loans; bare_items = table bare_items; narrowed = Bindings.empty;
     closure_written = Hashtbl.create 8; tag_reads = Hashtbl.create 8; has_unions = false }
@@ -126,14 +124,6 @@ let is_held_code state : bool =
 
 let has_typed_parameter (signature : Typing_shapes.function_types) : bool = List.exists (fun (parameter : Typing_shapes.parameter_types) -> parameter.shape <> None) signature.parameters
 
-let is_typed_class state class_name : bool = match Class_table.class_named state.classes class_name with Some facts -> facts.is_typed | None -> false
-
-let rec constructor_types state class_name : Typing_shapes.function_types =
-  match Class_table.class_named state.classes class_name with
-  | Some facts when facts.constructor_position.origin = Source_position.Written -> signature_at state facts.constructor_position
-  | Some { parent_name = Some parent; _ } -> constructor_types state parent
-  | _ -> { name = None; parameters = []; result = Untyped_result }
-
 let write_rule = function
   | Typed shape | Local (Declared shape) -> `Held shape
   | Local (Plain shape) when Typing_shapes.is_changeable shape -> `Inferred shape
@@ -145,7 +135,7 @@ let write_rule = function
 let function_met state (definition : Ast.function_definition) =
   let number = state.bodies_met in
   state.bodies_met <- number + 1;
-  state.deferred <- { number; definition; frames = state.frames; here = state.here; in_class = state.in_class } :: state.deferred;
+  state.deferred <- { number; definition; frames = state.frames; here = state.here } :: state.deferred;
   state.findings <- Body number :: state.findings
 let move_here state position =
   state.here <- position;

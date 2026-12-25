@@ -29,7 +29,6 @@ uses	23	{name="floored", index=113, line=15, column=51, role=Read, code=Ordinary
 uses	24	{name="truncated", index=120, line=15, column=98, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
-ghost_fields	0
 loops	0
 bodies	2
 bodies	0	{first=8, past=16}
@@ -54,5 +53,3 @@ contracted_functions	0
 typed_names	0
 signatures	0
 typed_parameters	0
-typed_fields	0
-tree_cuts	0

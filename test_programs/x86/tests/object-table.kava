@@ -48,27 +48,13 @@ let found = "";
 for (const c of ["j", "i", "h", "g", "f", "e", "d", "c", "b", "a", "z"]) found = found + alike["same-prefix-" + c];
 print_line(`${found}`);
 
-// A class instance with many fields, read and written by its methods.
-class Wide {
-  constructor() {
-    this.f1 = 1;
-    this.f2 = 2;
-    this.f3 = 3;
-    this.f4 = 4;
-    this.f5 = 5;
-    this.f6 = 6;
-    this.f7 = 7;
-    this.f8 = 8;
-    this.f9 = 9;
-  }
-
-  total() {
-    this.f9 = this.f9 + 1;
-    return this.f1 + this.f2 + this.f3 + this.f4 + this.f5 + this.f6 + this.f7 + this.f8 + this.f9;
-  }
+// An object with many fields, read and written by a function.
+const w = { f1: 1, f2: 2, f3: 3, f4: 4, f5: 5, f6: 6, f7: 7, f8: 8, f9: 9 };
+function total(o) {
+  o.f9 = o.f9 + 1;
+  return o.f1 + o.f2 + o.f3 + o.f4 + o.f5 + o.f6 + o.f7 + o.f8 + o.f9;
 }
-const w = new Wide();
-print_line(`${w.total()} ${w.total()} ${w.f9}`);
+print_line(`${total(w)} ${total(w)} ${w.f9}`);
 
 // A spread of a big object.
 const copy = { ...grown, extra: true };

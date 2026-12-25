@@ -54,7 +54,6 @@ uses	34	{name="print_line", index=151, line=27, column=1, role=Read, code=Ordina
 uses	35	{name="main", index=154, line=27, column=15, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
-ghost_fields	0
 loops	2
 loops	0	{first=48, past=68}
 loops	1	{first=98, past=132}
@@ -95,5 +94,3 @@ contracted_functions	0
 typed_names	0
 signatures	0
 typed_parameters	0
-typed_fields	0
-tree_cuts	0

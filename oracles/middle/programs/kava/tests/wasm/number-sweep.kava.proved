@@ -20,7 +20,6 @@ trap	16	32	25	Remainder	i64
 trap	17	33	55	Remainder	i64
 trap	18	33	40	Kept	number
 trap	19	34	3	Compound("+=")	i32
-declared-fields	0
 bindings	7
 binding	0	12	7	i64
 binding	1	13	5	i64

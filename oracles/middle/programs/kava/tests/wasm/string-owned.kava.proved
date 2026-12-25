@@ -9,7 +9,6 @@ trap	5	92	10	Kept	number
 trap	6	138	15	Kept	number
 trap	7	152	15	Kept	number
 trap	8	162	42	Kept	number
-declared-fields	0
 bindings	66
 binding	0	13	17	Items(string)
 binding	1	14	7	string

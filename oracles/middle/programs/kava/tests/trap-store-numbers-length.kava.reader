@@ -53,7 +53,6 @@ uses	38	{name="main", index=161, line=24, column=1, role=Read, code=Ordinary}
 constants	1
 constants	0	89
 ghost_names	0
-ghost_fields	0
 loops	1
 loops	0	{first=52, past=80}
 bodies	3
@@ -86,5 +85,3 @@ contracted_functions	0
 typed_names	0
 signatures	0
 typed_parameters	0
-typed_fields	0
-tree_cuts	0

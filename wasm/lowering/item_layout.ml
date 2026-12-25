@@ -7,7 +7,7 @@ let of_item (shape : Kava_types.shape) : t option =
   | Whole I64 -> Some Words
   | Boolean -> Some Bytes
   | Text | Array_of _ | Record _ -> Some Values
-  | Big | Instance _ | Map_of _ | Set_of _ | Union _ -> None
+  | Big | Map_of _ | Set_of _ | Union _ -> None
 
 let is_laid_out (item : Kava_types.shape) : bool =
   match Value_kind.of_shape item with Some (Map _ | Set _) | None -> false | Some _ -> true

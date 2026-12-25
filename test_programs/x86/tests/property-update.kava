@@ -1,6 +1,6 @@
 // `o.k++`, `o.k--`, `++o.k` and `--o.k`, each a statement of its own: the
-// property stepped, on a plain object, a class's field, a value whose kind
-// isn't known, and an object with many keys.
+// property stepped, on a plain object, an object a function changes, a
+// value whose kind isn't known, and an object with many keys.
 const o = { n: 1, m: 10 };
 const oldN = o.n;
 ++o.n;
@@ -17,20 +17,14 @@ const second = o.n;
 ++o.n;
 print_line(`${first + second} ${o}`);
 
-class Tally {
-  constructor() {
-    this.count = 0;
-    this.total = 0;
-  }
-  add(n) {
-    ++this.count;
-    this.total += n;
-    ++this.count;
-    return this.count;
-  }
+const t = { count: 0, total: 0 };
+function add(tally, n) {
+  ++tally.count;
+  tally.total += n;
+  ++tally.count;
+  return tally.count;
 }
-const t = new Tally();
-print_line(`${t.add(5)} ${t.add(7)} ${t.count} ${t.total}`);
+print_line(`${add(t, 5)} ${add(t, 7)} ${t.count} ${t.total}`);
 
 const entries = new Map();
 for (const district of ["north", "south", "north", "east", "north", "south"]) {

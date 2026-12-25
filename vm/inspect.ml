@@ -400,7 +400,6 @@ end
 let plain (context : context) (text : Rstr.t) : formatted =
 ({ text = text; depth_now = (context : context).depth_now } : formatted)
 
-let instance_listed : Rstr.t = "unsupported: printing or listing a class instance"
 
 let number_text (number : float) : Rstr.t =
 (if (((F64.is_eq (number) (0.0))) && ((F64.is_lt ((F64.div_by (1.0) (number))) (0.0)))) then (begin
@@ -466,20 +465,16 @@ end)))))
 and format_cell (context : context) (id : int) (recurse : int) : formatted =
 (match (Heap_store.cell ((context).store) (id)) with
 | Heap.Fun (closure) -> (begin
-let ({ name; form; _ } : Ast.js_function_definition) = (closure : Heap.closure).fun_ in
-(if ((form) = (Ast.Makes_instances)) then (begin
-(raise (Run_status.Refused (Run_status.Unsupported ("unsupported: printing a class"))))
-end)
-else ((match name with
+let ({ name; _ } : Ast.js_function_definition) = (closure : Heap.closure).fun_ in
+(match name with
 | None | Some "" -> (plain (context) ("[Function (anonymous)]"))
-| Some (name) -> (plain (context) (("[Function: " ^ (name) ^ "]"))))))
+| Some (name) -> (plain (context) (("[Function: " ^ (name) ^ "]"))))
 end)
 | Heap.Builtin (native, _) -> ((plain (context) (("[Function: " ^ ((Heap.native_name (native))) ^ "]"))))
 | Heap.Namespace (name, _) -> ((raise (Run_status.Refused (Run_status.Unsupported (("unsupported: printing the builtin object " ^ (name)))))))
 | Heap.Timer_handle (_) -> ((raise (Run_status.Refused (Run_status.Unsupported ("unsupported: printing a timer, what setTimeout and setInterval answer")))))
 | Heap.Failure (_, _) -> ((raise (Run_status.Refused (Run_status.Unsupported ("unsupported: printing an error (node prints its stack)")))))
 | Heap.Iteration (_) -> ((raise (Run_status.Refused (Run_status.Unsupported ("unsupported: printing an iterator")))))
-| Heap.Instance (_, _) -> ((raise (Run_status.Refused (Run_status.Unsupported (instance_listed)))))
 | (Heap.Unready_variable | Heap.Variable (_) | Heap.Environment (_)) -> ((Crash.crash "Inspect.format_cell: no JavaScript value refers to a VM box or an environment"))
 | Heap.Map_of (table) -> ((format_table (context) ~id:(id) ~name:("Map") ~table:(table) ~pairs:(true) (recurse)))
 | Heap.Set_of (table) -> ((format_table (context) ~id:(id) ~name:("Set") ~table:(table) ~pairs:(false) (recurse)))

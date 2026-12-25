@@ -1,7 +1,6 @@
 kava-proved 1
 traps	1
 trap	0	5	3	Stored	-
-declared-fields	0
 bindings	4
 binding	0	4	14	Items(i64)
 binding	1	4	25	i64

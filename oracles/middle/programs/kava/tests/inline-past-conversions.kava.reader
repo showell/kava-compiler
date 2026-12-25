@@ -143,7 +143,6 @@ uses	113	{name="join", index=477, line=68, column=21, role=Field, code=Ordinary}
 constants	1
 constants	0	57
 ghost_names	0
-ghost_fields	0
 loops	6
 loops	0	{first=54, past=77}
 loops	1	{first=98, past=128}
@@ -207,5 +206,3 @@ contracted_functions	0
 typed_names	0
 signatures	0
 typed_parameters	0
-typed_fields	0
-tree_cuts	0

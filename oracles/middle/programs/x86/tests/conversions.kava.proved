@@ -1,15 +1,10 @@
 kava-proved 1
 traps	0
-declared-fields	0
 bindings	1
 binding	0	7	5	string
-expressions	4
+expressions	3
 expression	0	6	61	Binary	string
 expression	1	6	78	Binary	string
 expression	2	8	1	Binary	string
-expression	3	16	52	Binary	string
-signatures	4
+signatures	1
 signature	0	11	18	"valueOf"	Unknown	[]
-signature	1	14	15	""	Unknown	[("this", Unknown), ("x", Unknown)]
-signature	2	14	46	"norm"	Unknown	[("this", Unknown)]
-signature	3	17	30	""	Unknown	[("this", Unknown), ("x", Unknown)]

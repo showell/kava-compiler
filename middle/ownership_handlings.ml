@@ -40,8 +40,7 @@ let parameter ~(callee : Ast.expression) ~number (flow : Ownership_paths.flow) =
       match List.nth_opt found.holds number with
       | Some (held : Ownership_facts.parameter_hold) ->
         let is_unchanging : bool = Ownership_facts.is_unchanging (Option.join (List.nth_opt found.shapes number)) in
-        let callee = match Class_desugaring.constructed_class found.name with Some _ -> "super" | None -> found.name in
-        Some { callee; name = held.name; hold = held.hold; is_unchanging }
+        Some { callee = found.name; name = held.name; hold = held.hold; is_unchanging }
       | None -> None)
     | None -> None)
   | _ -> None

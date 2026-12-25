@@ -84,7 +84,7 @@ let rec expr w ~recording (e : expression) live =
       before_all (List.rev (List.fold_left (fun acc part -> match part with Field { value; _ } | Object_spread (value, _) -> value :: acc) [] parts)) live
   | Chain inner -> expr w ~recording inner live
   | New _ when Map_forms.is_made e -> live
-  | Function _ | New _ | Instance _ | Instance_of _ -> Facts_refusal.refuse "a function value, a destructuring, `new`, a class instance or `instanceof`"
+  | Function _ | New _ -> Facts_refusal.refuse "a function value, a destructuring or `new`"
   | Written _ -> .
 
 and write_live w ~recording (wr : write) live =
@@ -100,7 +100,7 @@ and write_live w ~recording (wr : write) live =
   | Assign { target = To_index { receiver; key; _ }; value; _ } -> before_all [ receiver; key; value ] live
   | Update { target = To_member (receiver, _); _ } -> expr w ~recording receiver live
   | Update _ -> live
-  | Destructure _ -> Facts_refusal.refuse "a function value, a destructuring, `new`, a class instance or `instanceof`"
+  | Destructure _ -> Facts_refusal.refuse "a function value, a destructuring or `new`"
 
 let jump_target targets ~is_continue (label : label option) =
   let rec go = function

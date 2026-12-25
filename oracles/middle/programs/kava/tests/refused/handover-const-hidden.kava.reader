@@ -20,7 +20,6 @@ uses	11	{name="x", index=45, line=11, column=24, role=Handed, code=Ordinary}
 constants	1
 constants	0	14
 ghost_names	0
-ghost_fields	0
 loops	0
 bodies	1
 bodies	0	{first=7, past=12}
@@ -45,5 +44,3 @@ contracted_functions	0
 typed_names	0
 signatures	0
 typed_parameters	0
-typed_fields	0
-tree_cuts	0

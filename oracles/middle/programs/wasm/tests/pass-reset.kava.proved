@@ -1,7 +1,6 @@
 kava-proved 1
 traps	1
 trap	0	100	11	Overflow	i32
-declared-fields	0
 bindings	13
 binding	0	8	12	number
 binding	1	19	12	number

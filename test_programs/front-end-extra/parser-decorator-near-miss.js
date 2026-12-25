@@ -1,2 +1,2 @@
 // @sealed
-class A {}
+function a() {}

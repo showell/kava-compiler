@@ -30,51 +30,39 @@ const CHECK_AT: i64 = 100000;
 const CHECKSUM_AT: i64 = 401234543;
 const PRIME: i64 = 1000000007;
 
-class Account {
-                    
-                   
-                    
-                       
-                    
+type Account = { name: string, balance: i64, deposits: i64, withdrawals: i64, declined: i64 };
 
-  constructor(name: string, balance: i64) {
-    this.name = name;
-    this.balance = balance;
-  }
-
-  deposit(amount: i64): void {
-    this.balance += amount;
-    this.deposits += 1;
-  }
-
-  // Whether the money left: false, and a decline counted, when the balance
-  // is short.
-  withdraw(amount: i64): boolean {
-    if (amount > this.balance) {
-      this.declined += 1;
-      return false;
-    }
-    this.balance -= amount;
-    this.withdrawals += 1;
-    return true;
-  }
+function fresh_account(name: string, balance: i64): own Account {
+  return { name: name, balance: balance, deposits: 0, withdrawals: 0, declined: 0 };
 }
 
-class Random {
-                
-
-  constructor(seed: i64) {
-    this.seed = seed;
-  }
-
-  next(): i64 {
-    this.seed = (this.seed * MULTIPLIER) % MODULUS;
-    return this.seed;
-  }
+function deposit(      account: Account, amount: i64): void {
+  account.balance += amount;
+  account.deposits += 1;
 }
+
+// Whether the money left: false, and a decline counted, when the balance
+// is short.
+function withdraw(      account: Account, amount: i64): boolean {
+  if (amount > account.balance) {
+    account.declined += 1;
+    return false;
+  }
+  account.balance -= amount;
+  account.withdrawals += 1;
+  return true;
+}
+
+type Random = { seed: i64 };
 
 type Ledger = { total: i64, audits: i64, unbalanced: i64 };
 type Bank = { accounts: Account[], ledger: Ledger, random: Random };
+
+// The generator's next number, drawn from the bank's own.
+function drawn(      bank: Bank): i64 {
+  bank.random.seed = (bank.random.seed * MULTIPLIER) % MODULUS;
+  return bank.random.seed;
+}
 
 function opening(i: i64): i64 {
   return 10000 + (i * 7919) % 90000;
@@ -101,7 +89,7 @@ function checksum(     accounts: Account[]): i64 {
 function withdrawn(      bank: Bank, payer: i64, amount: i64): boolean {
   let k: i64 = 0;
   for (const account of bank.accounts) {
-    if (k === payer) return account.withdraw(amount);
+    if (k === payer) return withdraw(      account, amount);
     ++k;
   }
   return false;
@@ -111,7 +99,7 @@ function deposited(      bank: Bank, payee: i64, amount: i64): boolean {
   let k: i64 = 0;
   for (const account of bank.accounts) {
     if (k === payee) {
-      account.deposit(amount);
+      deposit(      account, amount);
       return true;
     }
     ++k;
@@ -124,9 +112,9 @@ function deposited(      bank: Bank, payee: i64, amount: i64): boolean {
 function transfers(    bank: Bank, from: i64, to: i64): own Bank {
   let step: i64 = from;
   while (step < to) {
-    const payer: i64 = bank.random.next() % COUNT;
-    const payee: i64 = bank.random.next() % COUNT;
-    const amount: i64 = bank.random.next() % MAX_AMOUNT + 1;
+    const payer: i64 = drawn(      bank) % COUNT;
+    const payee: i64 = drawn(      bank) % COUNT;
+    const amount: i64 = drawn(      bank) % MAX_AMOUNT + 1;
     if (payer !== payee && withdrawn(      bank, payer, amount)) deposited(      bank, payee, amount);
     step = step + 1;
     if (step % AUDIT_EVERY === 0) {
@@ -141,11 +129,11 @@ function race() {
       let accounts: Account[] = [];
   let i: i64 = 0;
   while (i < COUNT) {
-    accounts.push(new Account("acct-" + i, opening(i)));
+    accounts.push(fresh_account("acct-" + i, opening(i)));
     i = i + 1;
   }
   const total: i64 = audit(     accounts);
-      let bank: Bank = { accounts: accounts, ledger: { total: total, audits: 0, unbalanced: 0 }, random: new Random(SEED) };
+      let bank: Bank = { accounts: accounts, ledger: { total: total, audits: 0, unbalanced: 0 }, random: { seed: SEED } };
   bank = transfers(    bank, 0, CHECK_AT);
   const early: i64 = checksum(     bank.accounts);
   bank = transfers(    bank, CHECK_AT, TRANSFERS);

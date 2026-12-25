@@ -26,17 +26,6 @@ function steps(n: number): number {
   return i;
 }
 
-class Account {
-  invariant this.balance >= 0;
-  constructor(balance) {
-    this.balance = balance;
-  }
-  debit(amount) {
-    this.balance -= amount;
-    return this.balance;
-  }
-}
-
 function half(n: i32): i32 {
   return n / 2;
 }
@@ -50,8 +39,6 @@ attempt("ensures", () => withdraw(10, 20));
 attempt("old", () => withdraw(100, 60));
 attempt("passes", () => withdraw(100, 40));
 attempt("loop invariant", () => steps(5));
-attempt("class invariant", () => new Account(5).debit(9));
-attempt("constructor invariant", () => new Account(-1).balance);
 attempt("i32 parameter", () => half(2147483648));
 attempt("i32 result", () => half(7));
 attempt("number parameter", () => withdraw("10", 5));

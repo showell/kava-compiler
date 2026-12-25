@@ -8,7 +8,6 @@ trap	4	19	80	Kept	number
 trap	5	19	108	Remainder	i32
 trap	6	21	21	Kept	number
 trap	7	26	19	Kept	number
-declared-fields	0
 bindings	10
 binding	0	6	15	i32
 binding	1	6	23	i32

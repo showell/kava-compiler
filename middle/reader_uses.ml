@@ -23,8 +23,7 @@ let record_site st =
     let back n = (S.token_at st (Tokens.back at n)).kind in
     let is_member : bool = is_member_dot previous in
     match (current.kind, after) with
-    | Name word, Punct "(" when is_member ->
-      if back 2 <> Lexer.Name "super" then add_charged st (Called word)
+    | Name word, Punct "(" when is_member -> add_charged st (Called word)
     | Name word, Punct "+=" when (not is_member) && not (Reader_words.is_keyword word) ->
       if is_statement_start previous current.before then add_charged st (Grown word)
     | Name word, Punct "+" when previous = Punct "=" ->

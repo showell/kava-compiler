@@ -30,7 +30,6 @@ trap	26	42	21	Overflow	i64
 trap	27	42	14	Indexed	-
 trap	28	42	27	Stepped(Increment)	i64
 trap	29	43	11	Remainder	i64
-declared-fields	0
 bindings	33
 binding	0	7	15	Items(boolean)
 binding	1	7	33	i64

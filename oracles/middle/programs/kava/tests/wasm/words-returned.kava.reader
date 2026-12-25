@@ -96,7 +96,6 @@ constants	5	211
 constants	6	236
 constants	7	267
 ghost_names	0
-ghost_fields	0
 loops	0
 bodies	6
 bodies	0	{first=9, past=16}
@@ -135,5 +134,3 @@ contracted_functions	0
 typed_names	0
 signatures	0
 typed_parameters	0
-typed_fields	0
-tree_cuts	0

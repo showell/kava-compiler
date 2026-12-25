@@ -7,7 +7,6 @@ trap	3	37	75	Overflow	i32
 trap	4	37	63	Kept	number
 trap	5	39	1	Stored	-
 trap	6	40	1	Stored	-
-declared-fields	0
 bindings	22
 binding	0	7	16	number
 binding	1	7	27	number

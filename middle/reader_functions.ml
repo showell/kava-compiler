@@ -1,8 +1,7 @@
 module S = Reader_state
 
-type member = Plain_function | Class_constructor | Class_method
 
-type placing = { member : member; kind : Reader_facts.function_kind; name : string option; site : Tokens.index }
+type placing = { kind : Reader_facts.function_kind; name : string option; site : Tokens.index }
 
 type costing = {
   parameters : Reader_facts.parameter list;

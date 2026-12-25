@@ -6,7 +6,6 @@ trap	2	11	62	Kept	i32
 trap	3	11	60	Overflow	i32
 trap	4	11	90	Remainder	i32
 trap	5	15	12	Overflow	i32
-declared-fields	0
 bindings	7
 binding	0	10	20	Record([("sum", i32)])
 binding	1	10	40	string

@@ -6,7 +6,6 @@ trap	2	11	20	Overflow	i64
 trap	3	12	20	Overflow	i64
 trap	4	12	24	Overflow	i64
 trap	5	13	20	Overflow	i64
-declared-fields	0
 bindings	11
 binding	0	8	16	Items(boolean)
 binding	1	8	31	i64

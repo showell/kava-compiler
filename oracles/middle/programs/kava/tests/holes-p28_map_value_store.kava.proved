@@ -4,7 +4,6 @@ trap	0	4	8	Missing	-
 trap	1	4	3	Stored	-
 trap	2	5	23	Missing	-
 trap	3	5	28	Indexed	-
-declared-fields	0
 bindings	2
 binding	0	2	9	Keyed(string, Items(i64))
 binding	1	5	9	i64

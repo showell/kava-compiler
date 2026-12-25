@@ -1,5 +1,7 @@
 val builtin_methods : string list
 
+val literal_methods : Ast.program -> (string, unit) Hashtbl.t
+
 val is_deep : Kava_types.shape option -> bool
 
 val is_keeping_method : string -> bool

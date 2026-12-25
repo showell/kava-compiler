@@ -3,7 +3,6 @@ traps	3
 trap	0	4	16	Overflow	i32
 trap	1	4	29	Overflow	i32
 trap	2	4	21	Overflow	i32
-declared-fields	0
 bindings	1
 binding	0	2	14	i32
 expressions	10

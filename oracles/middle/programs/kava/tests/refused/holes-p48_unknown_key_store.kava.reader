@@ -16,7 +16,6 @@ uses	8	{name="g", index=34, line=6, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	9
 ghost_names	0
-ghost_fields	0
 loops	0
 bodies	1
 bodies	0	{first=8, past=30}
@@ -38,5 +37,3 @@ contracted_functions	0
 typed_names	0
 signatures	0
 typed_parameters	0
-typed_fields	0
-tree_cuts	0

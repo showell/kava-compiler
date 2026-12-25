@@ -8,7 +8,6 @@ trap	4	19	30	Stepped(Increment)	i32
 trap	5	19	41	Overflow	i32
 trap	6	19	52	Overflow	i32
 trap	7	21	29	Overflow	i32
-declared-fields	0
 bindings	9
 binding	0	4	7	Items(Record([("v", i32), ("w", i32)]))
 binding	1	6	16	i32

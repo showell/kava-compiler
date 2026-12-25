@@ -27,7 +27,6 @@ uses	16	{name="print_line", index=81, line=12, column=1, role=Read, code=Ordinar
 uses	17	{name="shrink", index=84, line=12, column=15, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
-ghost_fields	0
 loops	1
 loops	0	{first=23, past=57}
 bodies	1
@@ -52,5 +51,3 @@ contracted_functions	0
 typed_names	0
 signatures	0
 typed_parameters	0
-typed_fields	0
-tree_cuts	0

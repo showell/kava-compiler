@@ -31,13 +31,15 @@ let is_ghost_start (kind : Lexer.token_kind) : bool =
 
 let is_callee_end (before : Lexer.token_kind) : bool =
   match before with
-  | Name word -> (not (Reader_words.is_keyword word)) || word = "this" || word = "super"
+  | Name word -> not (Reader_words.is_keyword word)
   | Punct (")" | "]") | Template_whole _ | Template_tail _ -> true
   | _ -> false
 
+let is_after_member_dot st : bool = (S.at st :> int) > 0 && match (S.previous_token st).kind with Punct ("." | "?.") -> true | _ -> false
+
 let misplaced_clause word =
   match word with
-  | "invariant" -> "`invariant` goes after a loop's head, or among a class's members"
+  | "invariant" -> "`invariant` goes after a loop's head"
   | "cost" -> "`cost` goes after a function's parameters or a loop's head"
   | _ -> "`" ^ word ^ "` goes between a function's parameters and its body"
 

@@ -54,7 +54,6 @@ uses	33	{name="scan", index=139, line=26, column=15, role=Read, code=Ordinary}
 uses	34	{name="rows", index=144, line=26, column=26, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
-ghost_fields	0
 loops	2
 loops	0	{first=26, past=45}
 loops	1	{first=95, past=118}
@@ -94,5 +93,3 @@ contracted_functions	1	{site=61, name="rows", parameters=[{name="k", shape=Typed
 typed_names	0
 signatures	0
 typed_parameters	0
-typed_fields	0
-tree_cuts	0

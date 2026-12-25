@@ -1,5 +1,5 @@
 kava-proved 1
-traps	37
+traps	34
 trap	0	16	19	Overflow	i64
 trap	1	16	33	Overflow	i64
 trap	2	16	39	Overflow	i64
@@ -34,11 +34,7 @@ trap	30	83	5	Stepped(Increment)	i64
 trap	31	85	16	Overflow	i64
 trap	32	85	22	Overflow	i64
 trap	33	87	26	Overflow	i64
-trap	34	97	20	Overflow	i64
-trap	35	98	5	Stepped(Increment)	i64
-trap	36	94	22	Overflow	i64
-declared-fields	0
-bindings	28
+bindings	24
 binding	0	6	15	i64
 binding	1	9	17	i32
 binding	2	12	7	i64
@@ -63,11 +59,7 @@ binding	20	76	16	i64
 binding	21	79	20	i64
 binding	22	79	28	i64
 binding	23	80	7	i64
-binding	24	93	15	i64
-binding	25	96	9	i64
-binding	26	97	9	i64
-binding	27	102	7	Instance("Scale")
-expressions	87
+expressions	75
 expression	0	12	22	Call	i64
 expression	1	13	23	Call	i64
 expression	2	14	22	Call	i64
@@ -143,19 +135,7 @@ expression	71	87	26	Binary	i64
 expression	72	87	45	Call	i64
 expression	73	87	65	Call	i64
 expression	74	87	75	Call	i64
-expression	75	94	22	Binary	i64
-expression	76	94	28	Call	i64
-expression	77	97	20	Binary	i64
-expression	78	97	26	Call	i64
-expression	79	98	5	Step	i64
-expression	80	102	15	Call	Instance("Scale")
-expression	81	102	29	Call	i64
-expression	82	103	26	Call	i64
-expression	83	103	31	Call	i64
-expression	84	103	50	Call	i64
-expression	85	103	71	Call	i64
-expression	86	103	76	Call	i64
-signatures	11
+signatures	9
 signature	0	6	1	"kept"	Proved(i64)	[("x", Proved(i64))]
 signature	1	9	1	"kept32"	Proved(i32)	[("x", Proved(i32))]
 signature	2	28	1	"captured"	Proved(i64)	[]
@@ -165,5 +145,3 @@ signature	5	45	13	"f"	Proved(i64)	[]
 signature	6	62	1	"scaled"	Proved(i64)	[("values", Proved(Items(i64))), ("by", Proved(i64))]
 signature	7	76	15	"twice"	Proved(i64)	[("x", Proved(i64))]
 signature	8	79	1	"countdown"	Proved(i64)	[("n", Proved(i64)), ("by", Proved(i64))]
-signature	9	93	3	""	Unknown	[("this", Proved(Instance("Scale"))), ("by", Proved(i64))]
-signature	10	96	3	"times"	Proved(i64)	[("this", Proved(Instance("Scale"))), ("x", Proved(i64))]

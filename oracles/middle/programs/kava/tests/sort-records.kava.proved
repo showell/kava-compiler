@@ -2,7 +2,6 @@ kava-proved 1
 traps	2
 trap	0	10	37	Overflow	i32
 trap	1	11	15	Overflow	i64
-declared-fields	0
 bindings	5
 binding	0	9	22	Record([("id", i64), ("age", i32)])
 binding	1	9	33	Record([("id", i64), ("age", i32)])

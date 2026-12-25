@@ -10,7 +10,6 @@ trap	6	7	39	Overflow	i32
 trap	7	7	29	Text_read	-
 trap	8	7	65	Text_read	-
 trap	9	7	90	Text_read	-
-declared-fields	0
 bindings	1
 binding	0	5	7	string
 expressions	11

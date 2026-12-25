@@ -13,7 +13,6 @@ val called_method : Ast.expression -> (Ast.expression * string * Source_position
 type judged = {
   argument_hold : Source_position.t -> Kava_types.hold;
   item_roots : Binding.t -> Binding.t list;
-  program_method_changes : string -> bool;
   may_change_bare : callee:Ast.expression -> number:int -> bool;
 }
 

@@ -89,8 +89,6 @@ let rec expression_form (e : Ast.expression) : string =
   | Function _ -> "a function value"
   | New (Name (name, _, _), _, _, _) -> "a `new " ^ name ^ "`"
   | New _ -> "a `new`"
-  | Instance _ -> "a class instance"
-  | Instance_of _ -> "an `instanceof`"
   | Written _ -> .
 
 type 'w piece = Spelled of string | Whole of 'w Ast.source_expression | Inner of 'w Ast.source_expression | Listed of 'w Ast.source_element list | Target of 'w Ast.source_target | Write of 'w Ast.source_write
@@ -122,8 +120,7 @@ let pieces ~(nested : 'w -> 'w Ast.source_write) (code : 'w Ast.source_expressio
   | Logical (operator, left, right) -> [ Inner left; Spelled (match operator with And -> " && " | Or -> " || " | Nullish -> " ?? "); Inner right ]
   | Conditional (test, yes, no) -> [ Inner test; Spelled " ? "; Inner yes; Spelled " : "; Inner no ]
   | Written n -> [ Write (nested n) ]
-  | Member { receiver; key; _ } -> (
-    match Class_desugaring.super_method key with Some method_name -> [ Spelled ("super." ^ method_name) ] | None -> [ Inner receiver; Spelled ("." ^ key) ])
+  | Member { receiver; key; _ } -> [ Inner receiver; Spelled ("." ^ key) ]
   | Index { receiver; key; _ } -> [ Inner receiver; Spelled "["; Whole key; Spelled "]" ]
   | Call { callee; arguments; _ } -> [ Inner callee; Listed arguments ]
   | New (callee, arguments, _, _) -> [ Spelled "new "; Inner callee; Listed arguments ]
@@ -132,7 +129,6 @@ let pieces ~(nested : 'w -> 'w Ast.source_write) (code : 'w Ast.source_expressio
   | Optional_call { callee; arguments; _ } -> [ Inner callee; Spelled "?."; Listed arguments ]
   | Chain chain -> [ Whole chain ]
   | Function _ -> [ Spelled "a function" ]
-  | Instance _ | Instance_of _ -> [ Spelled "an expression" ]
 
 let listed_pieces (items : 'w Ast.source_element list) : 'w piece list =
   let _, pieces_newest_first =

@@ -6,7 +6,6 @@ trap	2	11	14	Overflow	i32
 trap	3	17	31	Stepped(Increment)	i32
 trap	4	17	36	Stepped(Increment)	i32
 trap	5	18	12	Overflow	i32
-declared-fields	0
 bindings	9
 binding	0	1	15	i32
 binding	1	2	7	i32

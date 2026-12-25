@@ -23,7 +23,6 @@ let is_deep (shape : Kava_types.shape option) : bool =
   | Some (Array_of item) -> changes item
   | Some (Record fields) -> List.exists (fun (_, field) -> changes field) fields
   | Some (Map_of (_, value)) -> changes value
-  | Some (Instance _) -> true
   | _ -> false
 
 let is_of_scalars (shape : Kava_types.shape option) : bool =
@@ -35,7 +34,6 @@ let is_of_scalars (shape : Kava_types.shape option) : bool =
 
 let fact why = Refusal_kinds.said Fact_left_out why
 let wrong why = Refusal_kinds.said Wrong why
-let unbuilt why = Refusal_kinds.said Unbuilt why
 
 let callback_answer (arguments : Ast.element list) =
   match arguments with
@@ -55,11 +53,22 @@ let receiver_shape (receiver : Ast.expression) (flow : flow) : Kava_types.shape 
       | None -> None)
     | _ -> ( match Ownership_holds.held receiver flow with Some reached -> reached.shape | None -> None)
 
+let literal_methods (tree : Ast.program) =
+  let found = Hashtbl.create 16 in
+  Tree_nodes.iter
+    (fun node ->
+      match node with
+      | An_expression (Object_lit (parts, _)) ->
+        List.iter (fun (part : Ast.object_part) -> match part with Field { key; value = Function _ } -> Hashtbl.replace found key () | _ -> ()) parts
+      | _ -> ())
+    tree.statements;
+  found
+
 let is_builtin_receiver (receiver : Ast.expression) method_name (flow : flow) : bool =
   match receiver_shape receiver flow with
   | Some (Array_of _ | Text | Map_of _ | Set_of _) -> true
   | Some _ -> false
-  | None -> not (Ownership_classes.is_program_method (classes flow.walk) method_name)
+  | None -> not (is_literal_method flow.walk method_name)
 
 let rec shared_refusal ?given_back ?lending (code : Ast.expression) (shape : Kava_types.shape option) ~into (flow : flow) : refused option =
   let is_given_back (receiver : Ast.expression) : bool =
@@ -131,18 +140,7 @@ let rec shared_refusal ?given_back ?lending (code : Ast.expression) (shape : Kav
     | Call { callee = Member { receiver; key; _ }; _ } when is_keeping_method key && is_given_back receiver && is_builtin_receiver receiver key flow -> None
     | Call { callee = Member { receiver; key; _ }; _ } when is_copying_method key && is_builtin_receiver receiver key flow ->
       if is_of_scalars shape then None else unseen ()
-    | Call { callee = Member { receiver; key; _ }; _ } -> (
-      match receiver_shape receiver flow with
-      | Some (Instance _) when Ownership_classes.is_owned_method (classes flow.walk) key && not (List.mem key builtin_methods) -> None
-      | _ -> unseen ())
-    | Call { callee = Name (called, _, _); _ } | New (Name (called, _, _), _, _, _) when Ownership_classes.is_class (classes flow.walk) called ->
-      if Ownership_classes.makes_new (classes flow.walk) called then None
-      else
-        placed
-          (unbuilt
-             (Printf.sprintf
-                "`new %s(...)` may keep what it is given, since a field of `%s` can change and its constructor or a method may store into it, and an instance can't be declared new yet, so %s can't take it: keep the instance outside it"
-                called called into))
+    | Call { callee = Member _; _ } -> unseen ()
     | Call { callee = Name (called, slot, _); _ } -> (
       match Option.bind (Ownership_names.variable slot) (callee flow.walk) with
       | Some { result = { is_owned = true; _ }; _ } -> None
@@ -181,7 +179,7 @@ let rec shared_refusal ?given_back ?lending (code : Ast.expression) (shape : Kav
     | Member { key = "length" | "size"; _ } | Optional_member { key = "length" | "size"; _ } -> None
     | Member _ | Index _ | Optional_member _ | Optional_index _ | Chain _ -> (
       match Ownership_holds.part code flow with Some _ -> None | None -> ( match Ownership_holds.held code flow with Some _ -> None | None -> part_of_plain ()))
-    | Number _ | Text _ | Template _ | Boolean _ | Null | Undefined | Unary _ | Binary _ | Instance_of _ | Function _ | Instance _ -> None
+    | Number _ | Text _ | Template _ | Boolean _ | Null | Undefined | Unary _ | Binary _ | Function _ -> None
     | _ -> unseen ()
 
 and named ?lending code name slot shape ~into flow =
@@ -253,7 +251,6 @@ let put_unheld ~(receiver : Ast.expression) (code : Ast.expression) ~(at : Sourc
     let place = Expression_text.spelling receiver in
     let fix =
       match receiver_root receiver with
-      | Some ("this", _) -> "a class's field can't hold an `own` result: build the value here instead, a literal of its fields"
       | Some (root, slot) -> (
         match Ownership_names.variable slot with
         | Some binding when is_parameter flow.walk binding -> Printf.sprintf "hold it, take it as `inout %s`" root

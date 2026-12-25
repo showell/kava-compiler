@@ -79,17 +79,6 @@ let assignment_target (tree : Ast.js_expression) position : Ast.js_target =
   | Chain _ -> refuse "SyntaxError: Invalid left-hand side in assignment"
   | _ -> refuse "this can't be assigned to"
 
-let target_here parser ~tree ~position : Ast.js_target =
-  let target = assignment_target tree position in
-  let refuse why = raise (Fault (fault_at position why)) in
-  match target with
-  | To_name (text, _, _) ->
-    if text = "this" then refuse "SyntaxError: Invalid left-hand side in assignment"
-    else if is_class_name parser text then refuse (Class_desugaring.class_refusal (Assigns_class text))
-    else if Class_desugaring.is_static_name text then refuse (Class_desugaring.class_refusal Assigns_static)
-    else target
-  | To_member _ | To_index _ -> target
-
 let with_name_given (tree : Ast.js_expression) name : Ast.js_expression =
   match tree with
   | Function ({ name = None; _ } as definition) -> Function { definition with name = Some name }
@@ -98,68 +87,6 @@ let with_name_given (tree : Ast.js_expression) name : Ast.js_expression =
 let with_pattern_name (tree : Ast.js_expression) (bound : Ast.js_pattern) = match bound with Leaf (To_name (name, _, _)) -> with_name_given tree name | _ -> tree
 
 let is_leaf (bound : Ast.js_pattern) : bool = match bound with Leaf _ -> true | _ -> false
-
-let desugared_functions = 2
-
-let class_refusal_here parser refusal = refuse_here parser (Class_desugaring.class_refusal refusal)
-
-let class_parent parser : Class_desugaring.parent * state =
-  if is_word parser "extends" then
-    let onward = next_state parser in
-    match (current_token onward).kind with
-    | Name text -> (
-      match parsed_class_named parser text with
-      | Some parent -> (Extends parent, next_state onward)
-      | None when String_set.mem text parser.parsed_class_names -> class_refusal_here onward (Extends_out_of_scope text)
-      | None -> class_refusal_here onward Extends_other)
-    | _ -> class_refusal_here onward Extends_other
-  else (Base, parser)
-
-let method_key parser : string =
-  let after = next_token parser in
-  let refuse refusal = class_refusal_here parser refusal in
-  let ends_a_field = match after.kind with Punct ("=" | ";" | "}") -> true | _ -> false in
-  match (current_token parser).kind with
-  | Name text when after.kind = Punct "(" -> text
-  | Name ("get" | "set" | "async") -> refuse Accessors
-  | Name _ ->
-    if ends_a_field || after.before = New_line then refuse Fields
-    else refuse_here (next_state parser) "expected `(` after a method's name"
-  | Punct "#" -> refuse Private
-  | Punct "[" -> refuse Computed_names
-  | Punct "*" -> refuse Generators
-  | Punct "{" -> refuse Static_blocks
-  | Text _ | Number _ -> refuse Named_by_literal
-  | other -> refuse_here parser ("expected a method's name, found " ^ token_text other)
-
-let this_expression parser : Ast.js_expression * state =
-  let this = Ast.Name ("this", Unresolved, current_position parser) in
-  let after = next_state parser in
-  match parser.receiver with
-  | Constructing code -> (this, { after with receiver = Constructing { code with this_used = true } })
-  | In_method _ -> (this, after)
-  | In_static -> class_refusal_here parser This_in_static
-  | Outside_class_members -> class_refusal_here parser This_outside
-
-let super_method parser ~(code : Class_desugaring.class_code) ~(parent : Class_desugaring.parsed_class) : Ast.js_expression * state =
-  let site = current_position parser in
-  let method_name, after = or_fault (property_name (next_state (next_state parser))) in
-  if Class_desugaring.String_set.mem method_name parent.methods then
-    let named = { code with supers = Long_lists.append code.supers [ method_name ] } in
-    let span : Ast.span = { start_offset = site.offset; end_offset = (current_token parser).end_offset } in
-    (Class_desugaring.super_member ~parent_name:parent.name ~method_name ~position:site ~span, { after with receiver = In_method named })
-  else class_refusal_here parser (Super_method_unknown method_name)
-
-let member_read parser ~receiver ~key ~position ~span : Ast.js_expression =
-  let static_name =
-    match receiver with
-    | Ast.Name (class_name, _, _) when is_class_name parser class_name -> (
-      match parsed_class_named parser class_name with
-      | Some parsed when List.mem key parsed.statics -> Some (Class_desugaring.static_name class_name key)
-      | _ -> None)
-    | _ -> None
-  in
-  match static_name with Some name -> Ast.Name (name, Unresolved, position) | None -> Ast.Member { receiver; key; position; span }
 
 let jump parser jumping : Ast.js_statement * state =
   let onward = next_state parser in
@@ -186,8 +113,7 @@ let jump parser jumping : Ast.js_statement * state =
 let rec statement parser : Ast.js_statement * state = nested parser statement_form
 
 and statement_form parser : Ast.js_statement * state =
-  if is_word parser "class" then class_declaration parser
-  else if is_alias_start parser then refuse_here parser (Shared_refusal.refusal_text (Alias_in_block (alias_name parser)))
+  if is_alias_start parser then refuse_here parser (Shared_refusal.refusal_text (Alias_in_block (alias_name parser)))
   else begin
     or_fault (refuse_unsupported_word parser);
     let current = current_token parser in
@@ -248,10 +174,10 @@ and block parser : Ast.js_block * state =
   let opened = or_fault (expect_punct parser "{") in
   let statements, closing = statements_until opened ~closes:(fun state -> is_punct state "}") ~unended:"a block that never ends (expected `}`)" in
   let scope = Option.map Ast.parsed_scope (or_fault (Scope_layout.statements_scope statements)) in
-  ({ statements = statements; scope; captures = capture_since closing functions_before }, { (next_state closing) with classes = parser.classes })
+  ({ statements = statements; scope; captures = capture_since closing functions_before }, next_state closing)
 
 and body_statement parser : Ast.js_statement * state =
-  if is_word parser "let" || is_word parser "const" || is_word parser "class" then
+  if is_word parser "let" || is_word parser "const" then
     refuse_here parser "SyntaxError: Lexical declaration cannot appear in a single-statement context"
   else if is_word parser "function" then
     refuse_here parser "unsupported: a function declared as the lone body of `if`, `while` or `for` (put it in a block)"
@@ -261,69 +187,6 @@ and parenthesized parser : Ast.js_expression * state =
   let opened = or_fault (expect_punct parser "(") in
   let test, after = expression opened in
   (test, or_fault (expect_punct after ")"))
-
-and class_declaration parser : Ast.js_statement * state =
-  let site = current_position parser in
-  let named = next_state parser in
-  let name =
-    match (current_token named).kind with
-    | Name text when not (is_reserved text) -> text
-    | other -> refuse_here named ("expected a class's name, found " ^ token_text other)
-  in
-  let parent, after_heading = class_parent (next_state named) in
-  let opened = or_fault (expect_punct after_heading "{") in
-  let body, after_body = class_body opened parent in
-  let keyword_span : Ast.span = { start_offset = site.offset; end_offset = (current_token parser).end_offset } in
-  let desugared = Class_desugaring.class_desugared ~name ~parent ~body ~position:site ~span:keyword_span ~next_number:after_body.next_number in
-  if String_map.mem name after_body.classes then invalid_arg "Parser.class_declaration: a class name parsed twice, which declared_class_names refuses first";
-  let after =
-    { after_body with
-      functions = after_body.functions + desugared_functions;
-      next_number = desugared.next_number;
-      classes = String_map.add name desugared.parsed_class after_body.classes;
-      parsed_class_names = String_set.add name after_body.parsed_class_names;
-      class_table = Class_desugaring.class_added after_body.class_table ~keyword:site desugared.entry }
-  in
-  (Ast.Declare (Ast.Let, desugared.declarators), after)
-
-and class_body parser parent : Class_desugaring.class_body * state =
-  let static_keys = Hashtbl.create 8 in
-  let rec more state ~constructor ~methods ~statics ~supers =
-    if is_punct state "}" then
-      let body : Class_desugaring.class_body =
-        { constructor; methods = List.rev methods; statics = List.rev statics; supers }
-      in
-      (body, next_state state)
-    else if is_end state then class_refusal_here state Never_ends
-    else if is_punct state ";" then more (next_state state) ~constructor ~methods ~statics ~supers
-    else begin
-      let is_static : bool = is_word state "static" && (next_token state).kind <> Punct "(" in
-      let key_at = if is_static then next_state state else state in
-      let key = method_key key_at in
-      let refuse refusal = class_refusal_here key_at refusal in
-      let code : Class_desugaring.class_code = { parent; this_used = false; super_called = false; supers = [] } in
-      let receiver = if is_static then In_static else if key = "constructor" then Constructing code else In_method code in
-      let after_key = next_state key_at in
-      let parameters, after_list = parameter_list { after_key with receiver } in
-      let result, after_parameters = result_after after_list in
-      let written, after_member =
-        function_body after_parameters ~name:(Some key) ~parameters ~result ~position:(current_position key_at) ~functions_before:after_key.functions
-      in
-      let state = { after_member with receiver = parser.receiver } in
-      match after_member.receiver with
-      | Constructing made ->
-        (match constructor with Class_desugaring.Declared _ -> refuse Two_constructors | Class_desugaring.Default -> ());
-        Option.iter refuse (Class_desugaring.constructor_refusal ~definition:written ~made);
-        more state ~constructor:(Class_desugaring.Declared written) ~methods ~statics ~supers
-      | In_method made -> more state ~constructor ~methods:((key, written) :: methods) ~statics ~supers:(Long_lists.append supers made.supers)
-      | In_static ->
-        if Hashtbl.mem static_keys key then refuse (Two_statics key);
-        Hashtbl.replace static_keys key ();
-        more state ~constructor ~methods ~statics:((key, written) :: statics) ~supers
-      | Outside_class_members -> invalid_arg "Parser.class_body: a member's parse lost the receiver it was given"
-    end
-  in
-  more parser ~constructor:Class_desugaring.Default ~methods:[] ~statics:[] ~supers:[]
 
 and function_body parser ~name ~parameters ~result ~position ~functions_before : Ast.js_function_definition * state =
   let body, after = block { parser with enclosing = [] } in
@@ -408,7 +271,7 @@ and assignment_form parser : Ast.js_expression * state =
     match assignment_operator operator_token.kind with
     | None -> (left, after_left)
     | Some operator ->
-      let target = target_here after_left ~tree:left ~position:site in
+      let target = assignment_target left site in
       let value, after = assignment (next_state after_left) in
       let value = match target with To_name (text, _, _) -> with_name_given value text | To_member _ | To_index _ -> value in
       (Ast.Written (Ast.Nested (Ast.Assign { target; operator; value; position = site; operator_position = operator_token.position; span = node_span parser after })), after)
@@ -485,14 +348,7 @@ and relational parser : Ast.js_expression * state =
   in
   let tree, after = binary_level parser operators shift in
   if is_word after "in" then refuse_here after "unsupported: `in`"
-  else if is_word after "instanceof" then begin
-    let site = current_position after in
-    let class_at = next_state after in
-    match (current_token class_at).kind with
-    | Name name when is_class_name class_at name ->
-      (Ast.Instance_of (tree, Ast.Name (name, Unresolved, current_position class_at), name, site), next_state class_at)
-    | _ -> class_refusal_here after Instanceof_other
-  end
+  else if is_word after "instanceof" then refuse_here after "unsupported: `instanceof`"
   else (tree, after)
 
 and shift parser =
@@ -534,7 +390,7 @@ and unary parser : Ast.js_expression * state =
     (Ast.Unary { operator; operand; position = site; span = node_span parser after }, after)
   | Some (Prefixed step) ->
     let operand, after = nested (next_state parser) unary in
-    let target = target_here after ~tree:operand ~position:site in
+    let target = assignment_target operand site in
     (Ast.Written (Ast.Nested (Ast.Update { target; step; position = site; operator_position = site; span = node_span parser after })), after)
   | None -> postfix parser
 
@@ -553,7 +409,7 @@ and call_or_member parser : Ast.js_expression * state =
     match current.kind with
     | Punct "." ->
       let key, after = or_fault (property_name (next_state state)) in
-      more (member_read state ~receiver:built ~key ~position:site ~span:(node_span parser after)) after ~optional
+      more (Ast.Member { receiver = built; key; position = site; span = node_span parser after }) after ~optional
     | Punct "?." -> (
       let onward = next_state state in
       match (current_token onward).kind with
@@ -606,8 +462,6 @@ and primary parser : Ast.js_expression * state =
   let site = current.position in
   let after = next_state parser in
   match current.kind with
-  | Name "this" -> this_expression parser
-  | Name "super" -> super_expression parser
   | Number (number, spelling) -> (Ast.Number (number, spelling, site), after)
   | Text text -> (Ast.Text text, after)
   | Template_whole text -> (Ast.Template ([ text ], [], []), after)
@@ -629,9 +483,7 @@ and primary parser : Ast.js_expression * state =
       | _ -> (None, after_name)
     in
     let given, after_given = if is_punct after_callee "(" then arguments after_callee else ([], after_callee) in
-    match callee with
-    | Ast.Name (name, _, _) when is_class_name after_callee name -> (Ast.Call { callee; arguments = given; position = site; span = node_span parser after_given }, after_given)
-    | _ -> (Ast.New (callee, given, made, site), after_given))
+    (Ast.New (callee, given, made, site), after_given))
   | Name "function" -> function_expression after site
   | Name text -> if is_reserved text then refuse_here parser ("`" ^ text ^ "` can't start an expression") else (Ast.Name (text, Unresolved, site), after)
   | Punct "(" ->
@@ -654,12 +506,12 @@ and function_declaration parser : Ast.js_statement * state =
     | Some name, after -> (name, after)
     | None, _ -> refuse_here onward "a function declaration without a name"
   in
-  let definition, after = function_rest after_name ~receiver:parser.receiver ~name:(Some name) ~position:site in
+  let definition, after = function_rest after_name ~name:(Some name) ~position:site in
   (Ast.Function_declaration { definition = { definition with name }; slot = Unresolved }, after)
 
 and function_expression parser site : Ast.js_expression * state =
   let name, after_name = function_name parser in
-  let definition, after = function_rest after_name ~receiver:parser.receiver ~name ~position:site in
+  let definition, after = function_rest after_name ~name ~position:site in
   match name with
   | None -> (Ast.Function definition, after)
   | Some name ->
@@ -683,11 +535,10 @@ and function_name parser : string option * state =
       (Some name, after)
     | _ -> (None, parser)
 
-and function_rest parser ~receiver ~name ~position : Ast.js_function_definition * state =
-  let parameters, after_list = parameter_list { parser with receiver = Outside_class_members } in
+and function_rest parser ~name ~position : Ast.js_function_definition * state =
+  let parameters, after_list = parameter_list parser in
   let result, after_parameters = result_after after_list in
-  let definition, after = function_body after_parameters ~name ~parameters ~result ~position ~functions_before:parser.functions in
-  (definition, { after with receiver })
+  function_body after_parameters ~name ~parameters ~result ~position ~functions_before:parser.functions
 
 and new_callee parser : Ast.js_expression * state =
   let rec more built state =
@@ -742,42 +593,16 @@ and property parser : Ast.js_property * state =
     let value, after = assignment (next_state after_key) in
     ({ key = key; value = with_name_given value key }, after)
   else if is_punct after_key "(" then
-    let parameters, after_list = parameter_list { after_key with receiver = Outside_class_members } in
+    let parameters, after_list = parameter_list after_key in
     let result, after_parameters = result_after after_list in
     let definition, after = function_body after_parameters ~name:(Some key) ~parameters ~result ~position:site ~functions_before:after_key.functions in
-    ({ key = key; value = Ast.Function definition }, { after with receiver = parser.receiver })
+    ({ key = key; value = Ast.Function definition }, after)
   else
     match current.kind with
     | Name text ->
       if is_reserved text then refuse_here parser ("`" ^ text ^ "` is a reserved word, not a name")
       else ({ key = text; value = Ast.Name (text, Unresolved, site) }, after_key)
     | _ -> or_fault (refusal_here after_key Colon_expected)
-
-and super_expression parser : Ast.js_expression * state =
-  let after = next_state parser in
-  let refuse refusal = class_refusal_here parser refusal in
-  match parser.receiver with
-  | Constructing { parent = Extends parent; super_called; this_used; _ } ->
-    if is_punct after "." then refuse Super_method_in_constructor
-    else if not (is_punct after "(") then refuse Super_unexpected
-    else if super_called then refuse Super_twice
-    else if this_used then refuse This_before_super
-    else super_call parser parent
-  | In_method ({ parent = Extends parent; _ } as code) ->
-    if is_punct after "." then super_method parser ~code ~parent else refuse Super_unexpected
-  | In_static -> refuse Super_in_static
-  | Constructing { parent = Base; _ } | In_method { parent = Base; _ } | Outside_class_members -> refuse Super_unexpected
-
-and super_call parser (parent : Class_desugaring.parsed_class) : Ast.js_expression * state =
-  let site = current_position parser in
-  let given, after = arguments (next_state parser) in
-  let made = match after.receiver with Constructing now -> now | _ -> invalid_arg "Parser.super_call: the arguments lost the constructor's receiver" in
-  if made.this_used then class_refusal_here parser This_before_super
-  else
-    let desugared_site = { site with origin = Desugared } in
-    let this = Ast.Name ("this", Unresolved, desugared_site) in
-    let construct = Ast.Name (Class_desugaring.constructor_name parent.name, Unresolved, desugared_site) in
-    (Ast.Call { callee = construct; arguments = Ast.Single this :: given; position = site; span = node_span parser after }, { after with receiver = Constructing { made with super_called = true } })
 
 and template_rest parser ~head ~substitution_place : Ast.js_expression * state =
   let rec more state ~texts ~parts ~places =
@@ -803,7 +628,7 @@ and pattern parser mode : Ast.js_pattern * state =
       (Ast.Leaf (To_name (name, Unresolved, site)), after)
     | Assigning ->
       let tree, after = call_or_member parser in
-      (Ast.Leaf (target_here after ~tree ~position:site), after)
+      (Ast.Leaf (assignment_target tree site), after)
 
 and array_pattern parser mode : Ast.js_pattern * state =
   let rec more state items ~rest =
@@ -846,7 +671,6 @@ and object_pattern parser mode : Ast.js_pattern * state =
         if is_punct after_key ":" then pattern (next_state after_key) mode
         else
           match current.kind with
-          | Name text when is_class_name parser text -> refuse_here state (class_redeclared text)
           | Name text when not (is_reserved text) -> (Ast.Leaf (To_name (text, Unresolved, site)), after_key)
           | _ -> or_fault (refusal_here after_key Colon_expected)
       in
@@ -993,7 +817,7 @@ and switch_statement parser : Ast.js_statement * state =
   let switched : Ast.js_switch_statement =
     { discriminant = discriminant; cases = cases; scope; captures = capture_since closing functions_before }
   in
-  (Ast.Switch switched, { (state_outside ~inner:(next_state closing) ~outer:parser) with classes = parser.classes })
+  (Ast.Switch switched, state_outside ~inner:(next_state closing) ~outer:parser)
 
 and try_statement parser : Ast.js_statement * state =
   let tried, after_block = block (next_state parser) in
@@ -1039,7 +863,7 @@ and catch_clause parser : Ast.js_catch_clause * state =
     in
     (clause, after)
 
-type parsed_program = { tree : Ast.js_written_program; classes : Class_desugaring.class_table; function_count : int }
+type parsed_program = { tree : Ast.js_written_program; function_count : int }
 
 let is_expect_start parser : bool =
   is_word parser "expect"
@@ -1082,11 +906,10 @@ let program parser : parsed_program =
   let items, ended = more parser [] in
   let written : Ast.js_written_program = { items; scope = None; captures = capture_since ended 0 } in
   let names = or_fault (Scope_layout.scope_names [] (Ast.statements_without_expects written)) in
-  { tree = { written with scope = Some (Ast.parsed_scope names) }; classes = ended.class_table; function_count = ended.next_number }
+  { tree = { written with scope = Some (Ast.parsed_scope names) }; function_count = ended.next_number }
 
 let parsed_program text : (parsed_program, Lexer.fault) result =
   let* tokens = Lexer.tokens text in
-  let* class_names = Class_desugaring.declared_class_names tokens in
-  match program (start tokens ~class_names) with parsed -> Ok parsed | exception Fault fault -> Error fault
+  match program (start tokens) with parsed -> Ok parsed | exception Fault fault -> Error fault
 
 let unresolved_program text : (Ast.js_written_program, Lexer.fault) result = Result.map (fun (parsed : parsed_program) -> parsed.tree) (parsed_program text)

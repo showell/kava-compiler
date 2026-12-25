@@ -1,7 +1,7 @@
 kava-reader 1
 file	"conversions.kava"
 strip_edits	0
-uses	43
+uses	22
 uses	0	{name="plain", index=1, line=5, column=7, role=Bound, code=Ordinary}
 uses	1	{name="print_line", index=9, line=6, column=1, role=Read, code=Ordinary}
 uses	2	{name="plain", index=13, line=6, column=16, role=Read, code=Ordinary}
@@ -21,57 +21,27 @@ uses	15	{name="valued", index=70, line=12, column=15, role=Read, code=Ordinary}
 uses	16	{name="valued", index=72, line=12, column=25, role=Read, code=Ordinary}
 uses	17	{name="valued", index=75, line=12, column=36, role=Read, code=Ordinary}
 uses	18	{name="join", index=78, line=12, column=44, role=Field, code=Ordinary}
-uses	19	{name="Point", index=86, line=14, column=7, role=Bound, code=Ordinary}
-uses	20	{name="x", index=90, line=14, column=27, role=Bound, code=Ordinary}
-uses	21	{name="x", index=95, line=14, column=37, role=FieldWritten, code=Ordinary}
-uses	22	{name="x", index=97, line=14, column=41, role=Read, code=Ordinary}
-uses	23	{name="x", index=107, line=14, column=67, role=Field, code=Ordinary}
-uses	24	{name="p", index=112, line=15, column=7, role=Bound, code=Ordinary}
-uses	25	{name="Point", index=115, line=15, column=15, role=Read, code=Ordinary}
-uses	26	{name="print_line", index=120, line=16, column=1, role=Read, code=Ordinary}
-uses	27	{name="p", index=123, line=16, column=15, role=Read, code=Ordinary}
-uses	28	{name="p", index=125, line=16, column=21, role=Read, code=Ordinary}
-uses	29	{name="p", index=128, line=16, column=28, role=Read, code=Ordinary}
-uses	30	{name="p", index=130, line=16, column=31, role=Read, code=Ordinary}
-uses	31	{name="join", index=133, line=16, column=34, role=Field, code=Ordinary}
-uses	32	{name="p", index=140, line=16, column=54, role=Read, code=Ordinary}
-uses	33	{name="Point3", index=145, line=17, column=7, role=Bound, code=Ordinary}
-uses	34	{name="Point", index=147, line=17, column=22, role=Read, code=Ordinary}
-uses	35	{name="x", index=151, line=17, column=42, role=Bound, code=Ordinary}
-uses	36	{name="x", index=156, line=17, column=53, role=Read, code=Ordinary}
-uses	37	{name="z", index=161, line=17, column=62, role=FieldWritten, code=Ordinary}
-uses	38	{name="print_line", index=167, line=18, column=1, role=Read, code=Ordinary}
-uses	39	{name="Point3", index=171, line=18, column=19, role=Read, code=Ordinary}
-uses	40	{name="print_line", index=178, line=20, column=1, role=Read, code=Ordinary}
-uses	41	{name="Error", index=182, line=20, column=19, role=Read, code=Ordinary}
-uses	42	{name="TypeError", index=188, line=20, column=40, role=Read, code=Ordinary}
-constants	3
+uses	19	{name="print_line", index=85, line=14, column=1, role=Read, code=Ordinary}
+uses	20	{name="Error", index=89, line=14, column=19, role=Read, code=Ordinary}
+uses	21	{name="TypeError", index=95, line=14, column=40, role=Read, code=Ordinary}
+constants	2
 constants	0	1
 constants	1	54
-constants	2	112
 ghost_names	0
-ghost_fields	0
 loops	0
-bodies	4
+bodies	1
 bodies	0	{first=61, past=64}
-bodies	1	{first=93, past=99}
-bodies	2	{first=104, past=109}
-bodies	3	{first=154, past=165}
 loop_bodies	0
-sites	4
+sites	3
 sites	0	{index=18, kind=Called("join")}
 sites	1	{index=42, kind=Grown("s")}
 sites	2	{index=78, kind=Called("join")}
-sites	3	{index=133, kind=Called("join")}
 cost_claims	0
 loop_claims	0
 sizes	0
 functions	0
-bodies_typed	4
+bodies_typed	1
 bodies_typed	0	{first=61, past=64, typed=false}
-bodies_typed	1	{first=93, past=99, typed=false}
-bodies_typed	2	{first=104, past=109, typed=false}
-bodies_typed	3	{first=154, past=165, typed=false}
 owned_declared	0
 parameter_holds	0
 argument_holds	0
@@ -81,5 +51,3 @@ contracted_functions	0
 typed_names	0
 signatures	0
 typed_parameters	0
-typed_fields	0
-tree_cuts	0

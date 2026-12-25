@@ -33,10 +33,7 @@ let own_local_refusal state ~local ~variable ~typed ~(known : known) ~text =
 type written_as = Writes of string | Itself
 
 let local_held (state : State.t) ~local ~variable ~shape ~(known : known) ~text ~written_as ~is_division ~at =
-  let is_subclass : bool =
-    match (known, shape) with Declared (Instance child), Kava_types.Instance ancestor -> Class_table.descends state.classes ~child ~ancestor | _ -> false
-  in
-  if not (is_subclass || Typing_shapes.is_fit known shape) then begin
+  if not (Typing_shapes.is_fit known shape) then begin
     let is_number given : bool = Typing_shapes.is_numeric given && Typing_shapes.is_numeric shape in
     let at_source = match known with Declared given | Plain given -> is_number given | Literal -> false | Unassigned | Unknown _ -> true in
     let why =

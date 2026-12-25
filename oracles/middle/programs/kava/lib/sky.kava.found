@@ -1,2 +1,2 @@
 kava-found 1
-refused	reader	9	24	type: `Cam` names no type of this program: declare `type Cam = <type>;` or `class Cam`, or name a type it declares
+refused	reader	9	24	type: `Cam` names no type of this program: declare `type Cam = <type>;`, or name a type it declares

@@ -327,7 +327,7 @@ and print_spine printer ~parent ~field (expression : Ast.js_expression) (rests :
     let id = print_node printer ~parent ~field "Chain" in
     print_spine printer ~parent:id ~field:"1" inner rests
   | Number _ | Text _ | Template _ | Boolean _ | Null | Undefined | Name _ | Array_lit _ | Object_lit _ | Unary _ | Conditional _ | Written _
-  | Function _ | New _ | Instance _ | Instance_of _ ->
+  | Function _ | New _ ->
     print_form printer ~parent ~field expression;
     List.iter (fun rest -> rest ()) rests
 
@@ -375,16 +375,6 @@ and print_form printer ~parent ~field (expression : Ast.js_expression) =
     let id = print_node printer ~parent ~field "Function" in
     print_function printer ~parent:id ~field:"1" ~name_text:(Option.value ~default:"") definition
   | New (callee, arguments, made, position) -> print_call printer ~parent ~field ~kind:"New" ~callee ~arguments ~position ?made []
-  | Instance (classes, methods) ->
-    let id = print_node printer ~parent ~field "Instance" in
-    print_texts printer ~parent:id ~field:"1" classes;
-    print_expression printer ~parent:id ~field:"2" methods
-  | Instance_of (tested, class_expression, name, position) ->
-    let id = print_node printer ~parent ~field "InstanceOf" in
-    print_expression printer ~parent:id ~field:"1" tested;
-    print_expression printer ~parent:id ~field:"2" class_expression;
-    print_text printer ~parent:id ~field:"3" name;
-    print_place printer ~parent:id ~field:"4" position
 
 and print_call ?made printer ~parent ~field ~kind ~callee ~arguments ~position rests =
   let id = print_node printer ~parent ~field kind in
@@ -453,7 +443,7 @@ and print_function : 'name. printer -> parent:int -> field:string -> name_text:(
   print_texts printer ~parent:id ~field:"names" function_locals;
   print_statements printer ~parent:id ~field:"statements" function_statements;
   print_attribute printer ~parent:id ~field:"capture" [ capture_text function_captures ];
-  let form_text = match function_form with Ordinary -> "Ordinary" | Makes_instances -> "MakesInstances" | Method -> "Method" in
+  let form_text = match function_form with Ordinary -> "Ordinary" in
   print_attribute printer ~parent:id ~field:"form" [ form_text ];
   print_place printer ~parent:id ~field:"at" function_position
 

@@ -10,7 +10,6 @@ trap	6	44	55	Overflow	i64
 trap	7	44	35	Compound("+=")	i64
 trap	8	64	24	Indexed	-
 trap	9	70	20	Text_read	-
-declared-fields	0
 bindings	16
 binding	0	31	11	Keyed(string, Items(number))
 binding	1	32	9	Items(number)

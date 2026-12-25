@@ -1,7 +1,0 @@
-class C {
-  n: number = 0;
-  constructor(n: number) {
-    this.n = n;
-  }
-}
-print_line(`${new C("x")}`);

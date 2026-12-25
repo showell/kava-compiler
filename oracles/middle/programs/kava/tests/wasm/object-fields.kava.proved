@@ -17,7 +17,6 @@ trap	13	30	31	Stepped(Increment)	i32
 trap	14	31	9	Remainder	i32
 trap	15	31	20	Stepped(Increment)	i32
 trap	16	32	8	Compound("+=")	i32
-declared-fields	0
 bindings	8
 binding	0	3	7	Record([("n", i32), ("ok", boolean), ("s", string), ("a", Items(i32)), ("p", Record([("q", i32)]))])
 binding	1	14	7	i32

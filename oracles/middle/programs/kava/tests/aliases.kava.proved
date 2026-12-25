@@ -2,7 +2,6 @@ kava-proved 1
 traps	2
 trap	0	34	5	Stepped(Increment)	i32
 trap	1	41	25	Stepped(Increment)	i32
-declared-fields	0
 bindings	18
 binding	0	7	16	Record([("x", number), ("y", number)])
 binding	1	7	26	Record([("dx", number), ("dy", number)])

@@ -51,8 +51,8 @@
 -- A second half (lint_contents) does the same for a cell's contents,
 -- which P6 writes in place: an array's items (Heap.Items) and an object's
 -- properties (Heap.Properties). A name bound to them by a `Heap.Array x`
--- or `Heap.Object x` pattern (or the last field of an Instance, Builtin or
--- Namespace pattern), a `let` whose match arm gives one back as it is, a
+-- or `Heap.Object x` pattern (or the last field of a Builtin or Namespace
+-- pattern), a `let` whose match arm gives one back as it is, a
 -- `let` bound by a call to items_in (Array_rules' or Heap_store's), or a
 -- parameter typed Heap.Items.t or Heap.Properties.t, read on a line after
 -- one that calls any consuming operation (a callback runner included) is
@@ -113,7 +113,6 @@ const REVIEWED = {
   ["vm/machine.ml:with_error:machine"] = "the rules consume the machine's store and status fields; the next lines write both back",
   ["vm/machine.ml:collected:machine"] = "Heap_store.swept consumes the store field; the read is the collecting field, which nothing has written yet, and the writes come last",
   ["vm/machine.ml:caught:machine"] = "the consume (dropped) is in the else of the first arm; the read is the next match arm, another path",
-  ["vm/value_rules.ml:property:properties"] = "contents: the consume (missing_property) is in the Object arm; the read is the Instance arm, which binds its own properties on a pattern split over two lines",
   ["vm/vm.ml:array_sort_effect:values"] = "contents: the Array arm's values is copied at once (Heap.Items.listed); the read is a record pattern binding a new values, sort_as_v8's answer",
   ["vm/string_rules.ml:text_method_of:machine"] = "a Value_rules.machine: line 132 defines the refused closure (not run there); 139 and 225 are different match arms; charAt's Undefined answer is built from found, char_at's own answer, not the closure's machine",
 }
@@ -319,7 +318,7 @@ end
 -- builtin's properties (Heap.Properties). The name is the last group.
 const CONTENT_PATTERNS = {
   "Heap\\.(Array|Object) \\(?([a-z][A-Za-z0-9_']*)\\)?",
-  "Heap\\.(Instance|Builtin|Namespace) \\([^,()]*, ([a-z][A-Za-z0-9_']*)\\)",
+  "Heap\\.(Builtin|Namespace) \\([^,()]*, ([a-z][A-Za-z0-9_']*)\\)",
 }
 
 -- Each name [line] binds to a cell's contents, by a pattern above.

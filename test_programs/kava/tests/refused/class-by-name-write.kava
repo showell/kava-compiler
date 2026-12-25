@@ -1,7 +1,0 @@
-class C {
-  n: number = 0;
-}
-function f(o) {
-  o.n = "x";
-}
-f(new C());

@@ -1,2 +1,2 @@
 kava-tree 1
-fault	1	26	unsupported: `this` outside a class's constructor and methods
+fault	1	26	`this` can't start an expression

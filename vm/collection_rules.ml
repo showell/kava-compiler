@@ -133,7 +133,7 @@ let entry_of (store : Heap_store.t) (subject : Heap.value) : entry_of_result opt
 let evaluated_2 = 
 (Heap.Items.value_at items 1) in
 ({ key = evaluated_1; value = evaluated_2 } : Heap.held_standing))))
-| (Heap.Object (properties) | Heap.Instance (_, properties)) -> (Some (({ key = (Heap.property_value (properties) ("0")); value = (Heap.property_value (properties) ("1")) } : Heap.held_standing)))
+| (Heap.Object (properties)) -> (Some (({ key = (Heap.property_value (properties) ("0")); value = (Heap.property_value (properties) ("1")) } : Heap.held_standing)))
 | _ -> (Some (({ key = Heap.Undefined; value = Heap.Undefined } : Heap.held_standing)))))
 | _ -> (None))
 

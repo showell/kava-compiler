@@ -1,2 +1,0 @@
-kava-proved 1
-refused	typing	9	3	type: `B.get` is untyped, and the method it overrides is `get(): i32`: a subclass's member keeps its parent's types

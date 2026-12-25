@@ -1,74 +1,59 @@
 kava-reader 1
 file	"bank-take.kava"
-strip_edits	10
-strip_edits	0	{start=323, end=328, text=""}
-strip_edits	1	{start=355, end=360, text=""}
-strip_edits	2	{start=399, end=403, text=""}
-strip_edits	3	{start=415, end=426, text=""}
-strip_edits	4	{start=463, end=467, text=""}
-strip_edits	5	{start=476, end=485, text=""}
-strip_edits	6	{start=506, end=510, text=""}
-strip_edits	7	{start=519, end=528, text=""}
-strip_edits	8	{start=603, end=607, text=""}
-strip_edits	9	{start=629, end=633, text=""}
-uses	23
-uses	0	{name="Account", index=1, line=6, column=7, role=Bound, code=Ordinary}
-uses	1	{name="balance", index=11, line=8, column=15, role=Bound, code=Ordinary}
-uses	2	{name="balance", index=18, line=9, column=10, role=FieldWritten, code=Ordinary}
-uses	3	{name="balance", index=20, line=9, column=20, role=Read, code=Ordinary}
-uses	4	{name="accounts", index=26, line=13, column=9, role=Bound, code=Ordinary}
-uses	5	{name="Account", index=34, line=13, column=36, role=Read, code=Ordinary}
-uses	6	{name="Account", index=40, line=13, column=52, role=Read, code=Ordinary}
-uses	7	{name="payee", index=48, line=14, column=9, role=Bound, code=Ordinary}
-uses	8	{name="accounts", index=52, line=14, column=26, role=Read, code=Ordinary}
-uses	9	{name="take", index=54, line=14, column=35, role=Field, code=Ordinary}
-uses	10	{name="payer", index=61, line=15, column=9, role=Bound, code=Ordinary}
-uses	11	{name="accounts", index=65, line=15, column=26, role=Read, code=Ordinary}
-uses	12	{name="take", index=67, line=15, column=35, role=Field, code=Ordinary}
-uses	13	{name="payer", index=72, line=16, column=1, role=Read, code=Ordinary}
-uses	14	{name="balance", index=74, line=16, column=7, role=FieldWritten, code=Ordinary}
-uses	15	{name="payee", index=78, line=17, column=1, role=Read, code=Ordinary}
-uses	16	{name="balance", index=80, line=17, column=7, role=FieldWritten, code=Ordinary}
-uses	17	{name="accounts", index=84, line=18, column=1, role=Read, code=Ordinary}
-uses	18	{name="push", index=86, line=18, column=10, role=Field, code=Ordinary}
-uses	19	{name="payer", index=89, line=18, column=19, role=Handed, code=Ordinary}
-uses	20	{name="accounts", index=92, line=19, column=1, role=Read, code=Ordinary}
-uses	21	{name="push", index=94, line=19, column=10, role=Field, code=Ordinary}
-uses	22	{name="payee", index=97, line=19, column=19, role=Handed, code=Ordinary}
+strip_edits	9
+strip_edits	0	{start=298, end=330, text=""}
+strip_edits	1	{start=332, end=336, text=""}
+strip_edits	2	{start=348, end=359, text=""}
+strip_edits	3	{start=396, end=400, text=""}
+strip_edits	4	{start=409, end=418, text=""}
+strip_edits	5	{start=439, end=443, text=""}
+strip_edits	6	{start=452, end=461, text=""}
+strip_edits	7	{start=536, end=540, text=""}
+strip_edits	8	{start=562, end=566, text=""}
+uses	17
+uses	0	{name="accounts", index=11, line=8, column=9, role=Bound, code=Ordinary}
+uses	1	{name="payee", index=33, line=9, column=9, role=Bound, code=Ordinary}
+uses	2	{name="accounts", index=37, line=9, column=26, role=Read, code=Ordinary}
+uses	3	{name="take", index=39, line=9, column=35, role=Field, code=Ordinary}
+uses	4	{name="payer", index=46, line=10, column=9, role=Bound, code=Ordinary}
+uses	5	{name="accounts", index=50, line=10, column=26, role=Read, code=Ordinary}
+uses	6	{name="take", index=52, line=10, column=35, role=Field, code=Ordinary}
+uses	7	{name="payer", index=57, line=11, column=1, role=Read, code=Ordinary}
+uses	8	{name="balance", index=59, line=11, column=7, role=FieldWritten, code=Ordinary}
+uses	9	{name="payee", index=63, line=12, column=1, role=Read, code=Ordinary}
+uses	10	{name="balance", index=65, line=12, column=7, role=FieldWritten, code=Ordinary}
+uses	11	{name="accounts", index=69, line=13, column=1, role=Read, code=Ordinary}
+uses	12	{name="push", index=71, line=13, column=10, role=Field, code=Ordinary}
+uses	13	{name="payer", index=74, line=13, column=19, role=Handed, code=Ordinary}
+uses	14	{name="accounts", index=77, line=14, column=1, role=Read, code=Ordinary}
+uses	15	{name="push", index=79, line=14, column=10, role=Field, code=Ordinary}
+uses	16	{name="payee", index=82, line=14, column=19, role=Handed, code=Ordinary}
 constants	0
 ghost_names	0
-ghost_fields	0
 loops	0
-bodies	1
-bodies	0	{first=16, past=22}
+bodies	0
 loop_bodies	0
 sites	4
-sites	0	{index=54, kind=Called("take")}
-sites	1	{index=67, kind=Called("take")}
-sites	2	{index=86, kind=Called("push")}
-sites	3	{index=94, kind=Called("push")}
+sites	0	{index=39, kind=Called("take")}
+sites	1	{index=52, kind=Called("take")}
+sites	2	{index=71, kind=Called("push")}
+sites	3	{index=79, kind=Called("push")}
 cost_claims	0
 loop_claims	0
 sizes	0
 functions	0
-bodies_typed	1
-bodies_typed	0	{first=16, past=22, typed=false}
+bodies_typed	0
 owned_declared	3
-owned_declared	0	{index=26, fixed=false}
-owned_declared	1	{index=48, fixed=false}
-owned_declared	2	{index=61, fixed=false}
+owned_declared	0	{index=11, fixed=false}
+owned_declared	1	{index=33, fixed=false}
+owned_declared	2	{index=46, fixed=false}
 parameter_holds	0
 argument_holds	2
-argument_holds	0	{index=89, hold=Owned}
-argument_holds	1	{index=97, hold=Owned}
+argument_holds	0	{index=74, hold=Owned}
+argument_holds	1	{index=82, hold=Owned}
 drafted	0
 contracts	Proved
 contracted_functions	0
 typed_names	0
 signatures	0
 typed_parameters	0
-typed_fields	1
-typed_fields	0	{class_name="Account", index=3, shape=i64, initializer={first=7, past=8}}
-tree_cuts	2
-tree_cuts	0	{start=316, end=323, text=""}
-tree_cuts	1	{start=329, end=333, text=""}

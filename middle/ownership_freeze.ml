@@ -83,7 +83,6 @@ let called_method (callee : Ast.expression) : (Ast.expression * string * Source_
 type judged = {
   argument_hold : Source_position.t -> Kava_types.hold;
   item_roots : Binding.t -> Binding.t list;
-  program_method_changes : string -> bool;
   may_change_bare : callee:Ast.expression -> number:int -> bool;
 }
 
@@ -91,7 +90,6 @@ let flow_judged (flow : Ownership_paths.flow) : judged =
   {
     argument_hold = Ownership_names.argument_hold flow.walk;
     item_roots = (fun _ -> []);
-    program_method_changes = Ownership_classes.is_changing_method (Ownership_paths.classes flow.walk);
     may_change_bare =
       (fun ~callee ~number ->
         match callee with
@@ -127,7 +125,7 @@ let changes ~(frozen : Binding.t * step list) ~(judged : judged) (statements : A
       | An_expression (Call { callee; arguments; span; _ }) | An_expression (Optional_call { callee; arguments; span; _ }) ->
         (match called_method callee with
          | Some (receiver, key, position)
-           when (Ownership_holds.is_changing_method key || judged.program_method_changes key) && reaches ~item_roots:judged.item_roots frozen receiver [] ->
+           when Ownership_holds.is_changing_method key && reaches ~item_roots:judged.item_roots frozen receiver [] ->
            add position span.end_offset ("`" ^ key ^ "`")
          | _ -> ());
         List.iteri

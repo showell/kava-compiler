@@ -29,7 +29,6 @@ uses	16	{name="range", index=74, line=12, column=11, role=Read, code=Ordinary}
 uses	17	{name="n", index=76, line=12, column=17, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
-ghost_fields	0
 loops	0
 bodies	3
 bodies	0	{first=10, past=26}
@@ -58,5 +57,3 @@ contracted_functions	0
 typed_names	0
 signatures	0
 typed_parameters	0
-typed_fields	0
-tree_cuts	0

@@ -23,7 +23,6 @@ trap	19	43	1	Compound("*=")	i64
 trap	20	44	1	Compound("-=")	i64
 trap	21	46	10	Kept	i64
 trap	22	46	1	Compound("+=")	i64
-declared-fields	0
 bindings	14
 binding	0	7	15	i64
 binding	1	10	17	i32

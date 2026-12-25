@@ -44,30 +44,8 @@ again[1] = "uno";
 again[0] = "zero";
 print_line(`again ${again.a} ${again[1]} ${again[0]}`);
 
-// An instance's index keys go after its hidden keys (its mark and its
-// classes'), so it stays an instance: its methods, instanceof and its fields
-// read as before. An error's the same way.
-class P {
-  constructor() {
-    this.a = 1;
-    this.b = 2;
-    this.c = 3;
-  }
-  sum() {
-    return this.a + this.b + this.c + this[0];
-  }
-}
-class Q extends P {
-  constructor() {
-    super();
-    this.d = 4;
-  }
-}
-const q = new Q();
-q[3] = "x";
-q[0] = 10;
-q.e = 5;
-print_line(`${q.sum()} ${q instanceof P} ${q instanceof Q} ${q[0]} ${q[3]} ${q.a} ${q.d} ${q.e}`);
+// An error's index keys go after its hidden keys, so its message and its
+// name read as before.
 const e = new Error("boom");
 e[1] = 1;
 e[0] = 0;

@@ -28,7 +28,6 @@ uses	22	{name="print_line", index=98, line=15, column=1, role=Read, code=Ordinar
 uses	23	{name="at", index=101, line=15, column=15, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
-ghost_fields	0
 loops	1
 loops	0	{first=15, past=37}
 bodies	1
@@ -53,5 +52,3 @@ contracted_functions	0
 typed_names	0
 signatures	0
 typed_parameters	0
-typed_fields	0
-tree_cuts	0

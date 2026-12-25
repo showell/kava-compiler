@@ -1,2 +1,0 @@
-kava-proved 1
-refused	typing	4	5	type: `"s"` is string, and the i64[]'s item is i64: type the i64[]'s item as `string`

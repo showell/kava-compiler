@@ -1,4 +1,0 @@
-class C {
-  ghost n: number = 0;
-}
-print_line(`${new C()}`);

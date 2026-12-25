@@ -2,10 +2,8 @@ open Roc
 
 type naming = Written of Ast.js_expression | Shown
 
-type receiving = Given of Heap.value | Not_given
-
 type calling = { count : int; result_at : int; naming : naming; 
-at : Source_position.t; receiving : receiving }
+at : Source_position.t }
 
 type received = { machine : Machine.machine; count : int }
 
@@ -48,17 +46,6 @@ type timer_set_argument =
 
 type stored_elsewhere_item_property = 
 Elsewhere | Item of int * int | Property of int * Rstr.t
-
-let instance_tested (machine : Machine.machine) (name : Rstr.t) : Machine.machine =
-begin
-let is_instance = (match (Machine.value_at (machine) (2)) with
-| Heap.Reference (id) -> ((match (Heap_store.cell ((Machine.store machine)) (id)) with
-| Heap.Instance (
-class_, _) -> ((Rlist.contains ~eq:Rstr.is_eq ((class_ : Heap.class_).names) (name)))
-| _ -> (false)))
-| _ -> (false)) in
-(Machine.replaced (machine) (2) (Heap.Boolean (is_instance)))
-end
 
 let missing_name (machine : Machine.machine) (name : Rstr.t) (
 at : Source_position.t) : Machine.machine =
@@ -352,13 +339,6 @@ let found = (match holder with
 | Heap.Reference (id) -> ((match (Heap_store.cell ((Machine.store machine)) (id)) with
 | Heap.Object (properties) -> ((match (Heap.found_property (properties) (key)) with Some (value) -> Found_own (value) | None -> Missing_own))
 | Heap.Namespace (_, properties) -> ((match (Heap.found_property (properties) (key)) with Some (value) -> Found_own (value) | None -> Other_holder))
-| Heap.Instance (
-class_, properties) -> (begin
-let read = ({ class_ = class_; properties = properties; key = key } : Heap.instance_read) in
-(match (Value_rules.instance_property ((Machine.store machine)) (read)) with
-| Ok (value) -> (Found_own (value))
-| Error (Heap.Missing) -> (Missing_own))
-end)
 | Heap.Array (items) when (Rstr.is_eq (key) ("length")) -> (Found_own (Heap.Number ((U64.to_f64 ((Heap.Items.count items))))))
 | _ -> (Other_holder)))
 | _ -> (Other_holder)) in
@@ -543,24 +523,11 @@ let indexed_calling (machine : Machine.machine) (site : Bytecode.call_site) : ca
 (let evaluated_2 = 
 (U64.minus (
 (U64.minus ((Machine.top machine)) ((site : Bytecode.call_site).count))) (2)) in
-let evaluated_5 = Given ((Machine.value_at (machine) ((U64.plus ((site : Bytecode.call_site).count) (2))))) in
-({ count = (site : Bytecode.call_site).count; result_at = evaluated_2; naming = Written ((site : Bytecode.call_site).callee); at = (site : Bytecode.call_site).at; receiving = evaluated_5 } : calling))
+({ count = (site : Bytecode.call_site).count; result_at = evaluated_2; naming = Written ((site : Bytecode.call_site).callee); at = (site : Bytecode.call_site).at } : calling))
 
 let stack_exceeded (machine : Machine.machine) (
 at : Source_position.t) : Machine.machine =
 (Machine.with_error (machine) (Heap.Range_error) ("Maximum call stack size exceeded") (at))
-
-let place_receiver (machine : Machine.machine) (calling : calling) : received =
-(match (calling).receiving with
-| Given (receiver) -> (begin
-({ machine = (Machine.with_value_at machine ((calling : calling).count + 1) receiver); count = (U64.plus ((calling : calling).count) (1)) } : received)
-end)
-| Not_given -> (begin
-let arguments = (Machine.top_values (machine) ((calling : calling).count)) in
-let shifted = ((Machine.pushed ((Machine.dropped (machine) ((calling : calling).count))) (Heap.Undefined))) in
-let shifted = (Machine.pushed_values shifted arguments) in
-({ machine = shifted; count = (U64.plus ((calling : calling).count) (1)) } : received)
-end))
 
 let frame_filled (machine : Machine.machine) (({ code = code; given = given; boxes = boxes; _ } : frame_filled_argument) : frame_filled_argument) : Machine.machine =
 begin
@@ -608,12 +575,8 @@ let ({ code = code; boxes = boxes; _ } : Heap.cell_environment) = (match (Heap_s
 | Heap.Environment (held) -> (held)
 | _ -> ((Crash.crash "Instructions.closure_entered: a VM closure's scope names its environment"))) in
 let entered_code = (Machine.code_of (program) (code)) in
-let ({ machine = given; count = count; _ } : received) = (if (((entered_code : Bytecode.code).form) = (Ast.Method)) then (begin
-(place_receiver (machine) (calling))
-end)
-else (begin
-({ machine = machine; count = (calling : calling).count } : received)
-end)) in
+let given = machine in
+let count = (calling : calling).count in
 (if (U64.is_gte ((Machine.depth given)) (Value_rules.max_depth)) then (begin
 (stack_exceeded (given) ((calling : calling).at))
 end)

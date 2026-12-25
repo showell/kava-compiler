@@ -37,12 +37,12 @@ and kind_of_lowered (shape : Kava_types.shape) : t option =
       if kinded then Some (Object fields) else None
   | Map_of (key, value) -> if is_key key && kind_of_lowered value <> None then Some (Map (key, value)) else None
   | Set_of item -> if is_key item then Some (Set item) else None
-  | Big | Instance _ | Union _ -> None
+  | Big | Union _ -> None
 
 and is_key (shape : Kava_types.shape) : bool =
   match shape with
   | Text | Whole _ -> true
-  | Number | Boolean | Big | Array_of _ | Record _ | Instance _ | Map_of _ | Set_of _ | Union _ -> false
+  | Number | Boolean | Big | Array_of _ | Record _ | Map_of _ | Set_of _ | Union _ -> false
 
 let equal a b =
   match a, b with

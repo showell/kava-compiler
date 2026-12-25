@@ -48,7 +48,6 @@ uses	28	{name="digit16", index=144, line=32, column=47, role=Read, code=Ordinary
 uses	29	{name="small", index=146, line=32, column=55, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
-ghost_fields	0
 loops	0
 bodies	7
 bodies	0	{first=18, past=21}
@@ -92,5 +91,3 @@ contracted_functions	3	{site=100, name="small", parameters=[], clauses=[{word=En
 typed_names	0
 signatures	0
 typed_parameters	0
-typed_fields	0
-tree_cuts	0

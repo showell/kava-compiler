@@ -10,7 +10,6 @@ trap	6	37	22	Missing	-
 trap	7	38	26	Compound("+=")	i64
 trap	8	48	28	Indexed	-
 trap	9	48	22	Compound("+=")	i64
-declared-fields	0
 bindings	20
 binding	0	7	17	Items(Items(i64))
 binding	1	8	7	i64

@@ -153,7 +153,7 @@ let floor = (U64.plus ((Machine.depth machine')) (1)) in
 (Instructions.stack_exceeded (machine') (at))
 end)
 else (begin
-let calling = ({ count = (Rlist.len (arguments)); result_at = result_at; naming = Instructions.Shown; at = at; receiving = Instructions.Not_given } : Instructions.calling) in
+let calling = ({ count = (Rlist.len (arguments)); result_at = result_at; naming = Instructions.Shown; at = at } : Instructions.calling) in
 let entered = (called_effect (host) (program) (machine') (calling)) in
 (if (U64.is_gte ((Machine.depth entered)) (floor)) then (begin
 (loop_effect (host) (program) (entered) (floor))
@@ -390,14 +390,6 @@ at) -> ((Instructions.template_joined (machine) ~piece:(piece) ~at:(at)))
 | Bytecode.Append_spread { source = source; at = 
 at; _ } -> ((Instructions.spread_appended (machine) (source) (at)))
 | Bytecode.New_object -> ((Machine.allocated (machine) (Heap.Object (Heap.Properties.created ()))))
-| Bytecode.New_instance (classes) -> ((match (Machine.value_at (machine) (1)) with
-| Heap.Reference (methods) -> (begin
-
-let class_ = ({ names = classes; methods = methods } : Heap.class_) in
-(Machine.allocated ((Machine.dropped (machine) (1))) (Heap.Instance (class_, Heap.Properties.created ())))
-end)
-| _ -> ((Crash.crash "Vm.step: a class's table is an object (ClassDesugaring's `#methods`)"))))
-| Bytecode.Instance_of (name) -> ((Instructions.instance_tested (machine) (name)))
 | Bytecode.Set_field (key) -> ((Instructions.field_set (machine) (key)))
 | Bytecode.Spread_fields (
 at) -> ((Instructions.fields_spread (machine) (at)))
@@ -474,7 +466,7 @@ let arguments = (Machine.builtin_arguments (machine) (count)) in
 (Machine.with_rule_answer (machine) ((Collection_rules.collection_method ((Machine.rules_view machine)) (place) (name) (arguments) ((site : Bytecode.call_site).at))) (result_at))
 end)
 | Held -> (begin
-let calling = ({ count = count; result_at = result_at; naming = Instructions.Written ((site : Bytecode.call_site).callee); at = (site : Bytecode.call_site).at; receiving = Instructions.Given (receiver) } : Instructions.calling) in
+let calling = ({ count = count; result_at = result_at; naming = Instructions.Written ((site : Bytecode.call_site).callee); at = (site : Bytecode.call_site).at } : Instructions.calling) in
 (called_effect (host) (program) (machine) (calling))
 end))
 end
@@ -1005,7 +997,7 @@ begin
 let result_at = 
 (U64.minus (
 (U64.minus ((Machine.top machine)) ((site : Bytecode.call_site).count))) (1)) in
-let calling = ({ count = (site : Bytecode.call_site).count; result_at = result_at; naming = Instructions.Written ((site : Bytecode.call_site).callee); at = (site : Bytecode.call_site).at; receiving = Instructions.Not_given } : Instructions.calling) in
+let calling = ({ count = (site : Bytecode.call_site).count; result_at = result_at; naming = Instructions.Written ((site : Bytecode.call_site).callee); at = (site : Bytecode.call_site).at } : Instructions.calling) in
 (called_effect (host) (program) (machine) (calling))
 end
 
@@ -1015,7 +1007,7 @@ begin
 let ({ machine = unpacked; count = count; _ } : Instructions.received) = (Instructions.spread_unpacked (machine)) in
 let calling = ({ count = count; result_at = 
 (U64.minus (
-(U64.minus ((Machine.top unpacked)) (count))) (1)); naming = Instructions.Written (callee); at = at; receiving = Instructions.Not_given } : Instructions.calling) in
+(U64.minus ((Machine.top unpacked)) (count))) (1)); naming = Instructions.Written (callee); at = at } : Instructions.calling) in
 (called_effect (host) (program) (unpacked) (calling))
 end
 
@@ -1032,7 +1024,7 @@ begin
 let result_at = (Machine.top machine) in
 let machine' = (Machine.pushed_values (Machine.pushed (machine) (Heap.Reference (environment))) arguments) in
 let floor = (U64.plus ((Machine.depth machine')) (1)) in
-let calling = ({ count = (Rlist.len (arguments)); result_at = result_at; naming = Instructions.Shown; at = at; receiving = Instructions.Not_given } : Instructions.calling) in
+let calling = ({ count = (Rlist.len (arguments)); result_at = result_at; naming = Instructions.Shown; at = at } : Instructions.calling) in
 (if (U64.is_gte ((Machine.depth machine')) (max_callback_depth)) then (begin
 (Instructions.stack_exceeded (machine') (at))
 end)

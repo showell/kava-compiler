@@ -83,7 +83,6 @@ uses	77	{name="twice", index=289, line=35, column=37, role=Read, code=Ordinary}
 uses	78	{name="length", index=295, line=35, column=52, role=Field, code=Ordinary}
 constants	0
 ghost_names	0
-ghost_fields	0
 loops	2
 loops	0	{first=67, past=85}
 loops	1	{first=245, past=268}
@@ -125,5 +124,3 @@ contracted_functions	0
 typed_names	0
 signatures	0
 typed_parameters	0
-typed_fields	0
-tree_cuts	0

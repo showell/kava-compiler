@@ -35,7 +35,7 @@ const WHO = "scripts/fault_texts.shale"
 const INPUTS = oracles_front_end_inputs()
 -- The compiler's functions whose arms' literals are fault texts, each by
 -- its file; one no longer defined there fails the run.
-const FAULT_TEXTS = {"class_desugaring.ml class_refusal", "shared_refusal.ml refusal_text", "parser_basics.ml unsupported_word", "parser_basics.ml class_redeclared"}
+const FAULT_TEXTS = {"shared_refusal.ml refusal_text", "parser_basics.ml unsupported_word"}
 -- The fault makers: the functions that make a fault of a text argument,
 -- each by its file and name. fault_makers (below) finds them by what they
 -- do, and the run fails unless what it finds is this list exactly, so a
@@ -63,7 +63,6 @@ function allowed()
   return {
     ["a NUL byte in the source"] = {kind = "test only", why = "kava takes its text as arguments, which can't hold a NUL"},
     ["a source that is not UTF-8"] = {kind = "test only", why = "kava takes its text as arguments, which are UTF-8 (Roc's Str)"},
-    ["unsupported: `extends .*`, a class declared in a block, a switch or a function that has ended \\(declare it in this scope or one around it\\)"] = {kind = "test only", why = "the port's own refusal: the Roc's class map has no scopes, so it accepts `extends` of a class whose block or function has ended and desugars the child onto it, and a refresh would write a tree for the program; test_compiler.ml holds it beside near misses in the same and an enclosing scope"},
     ["unsupported: nesting deeper than .* levels \\(each statement or expression inside another is a level; `function \\(\\) \\{ return x; \\}` is two\\)"] = {kind = "test only", why = "the port's own limit (Parser_basics.nesting_limit), which the Roc lacks, so a refresh would write a tree for the program; test_compiler.ml holds it at the limit and one past it"},
   }
 end

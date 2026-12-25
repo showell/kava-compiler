@@ -109,7 +109,6 @@ trap	105	288	19	Indexed	-
 trap	106	295	40	Stepped(Increment)	i64
 trap	107	295	78	Text_read	-
 trap	108	295	54	Kept	i32
-declared-fields	0
 bindings	90
 binding	0	45	7	number
 binding	1	46	7	number

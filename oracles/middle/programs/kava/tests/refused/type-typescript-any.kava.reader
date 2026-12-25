@@ -1,2 +1,2 @@
 kava-reader 1
-refused	reader	1	16	type: `any` is TypeScript's, and Kava has no such type: write the value's own type, a scalar (`number`, `i64`, `string`, ...), an array, a record or a class
+refused	reader	1	16	type: `any` is TypeScript's, and Kava has no such type: write the value's own type, a scalar (`number`, `i64`, `string`, ...), an array or a record

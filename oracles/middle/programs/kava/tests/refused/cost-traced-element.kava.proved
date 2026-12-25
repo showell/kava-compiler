@@ -5,7 +5,6 @@ trap	1	3	36	Stepped(Increment)	i32
 trap	2	11	23	Compound("+=")	i32
 trap	3	12	22	Indexed	-
 trap	4	13	17	Compound("+=")	i32
-declared-fields	0
 bindings	8
 binding	0	1	15	i32
 binding	1	2	7	i32

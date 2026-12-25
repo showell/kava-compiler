@@ -2,7 +2,6 @@ kava-proved 1
 traps	2
 trap	0	5	32	Stepped(Increment)	i32
 trap	1	6	45	Overflow	i32
-declared-fields	0
 bindings	3
 binding	0	3	7	i32
 binding	1	4	5	string

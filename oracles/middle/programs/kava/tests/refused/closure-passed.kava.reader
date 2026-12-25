@@ -31,7 +31,6 @@ uses	21	{name="byAge", index=115, line=16, column=29, role=Read, code=Ordinary}
 constants	1
 constants	0	80
 ghost_names	0
-ghost_fields	0
 loops	0
 bodies	2
 bodies	0	{first=21, past=30}
@@ -56,5 +55,3 @@ contracted_functions	0
 typed_names	0
 signatures	0
 typed_parameters	0
-typed_fields	0
-tree_cuts	0

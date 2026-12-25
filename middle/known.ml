@@ -7,16 +7,13 @@ type made = Made_map | Made_set
 type unknowing =
   | Fits_no_type
   | Optional_chain
-  | Is_class
   | Is_function
-  | Is_instance
   | Unproved_instance
   | Destructuring
   | Given_by_pattern
   | Bound_by_pattern
   | Taken_apart
   | Caught
-  | Class_part
   | Spread
   | Refused
   | Untyped_property
@@ -39,7 +36,6 @@ type unknowing =
   | Typeless
   | Property_written
   | Item_written
-  | Constructor_call
   | Builtin_answer
   | May_be_undefined
   | Is_undefined

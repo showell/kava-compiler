@@ -51,7 +51,6 @@ trap	47	75	72	Overflow	i64
 trap	48	75	53	Overflow	i64
 trap	49	81	1	Compound("%=")	i64
 trap	50	83	1	Compound("%=")	i64
-declared-fields	0
 bindings	25
 binding	0	9	14	i64
 binding	1	9	22	i64

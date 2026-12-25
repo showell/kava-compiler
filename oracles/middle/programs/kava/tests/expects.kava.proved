@@ -5,7 +5,6 @@ trap	1	9	12	Remainder	i32
 trap	2	14	18	Overflow	i32
 trap	3	16	30	Overflow	i32
 trap	4	22	17	Overflow	i32
-declared-fields	0
 bindings	3
 binding	0	4	17	i32
 binding	1	8	16	i32

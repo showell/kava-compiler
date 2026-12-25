@@ -3,7 +3,6 @@ traps	3
 trap	0	8	21	Overflow	i64
 trap	1	10	1	Compound("*=")	i64
 trap	2	11	1	Compound("*=")	i64
-declared-fields	0
 bindings	4
 binding	0	3	15	i64
 binding	1	6	7	i64

@@ -3,7 +3,6 @@ type building = {
   uses : Reader_facts.use list;
   constants : Tokens.index list;
   ghost_names : string list;
-  ghost_fields : string list;
   loops : Reader_facts.stretch list;
   bodies : Reader_facts.stretch list;
   loop_bodies : Reader_facts.loop_body list;
@@ -22,18 +21,16 @@ type building = {
   typed_names : Reader_facts.typed_name list;
   signatures : Reader_facts.signature list;
   typed_parameters : Reader_facts.typed_parameter list;
-  typed_fields : Reader_facts.typed_field list;
-  tree_cuts : Reader_facts.tree_cut list;
   expect_keywords : Tokens.index list;
 }
 
 let nothing_built =
   {
     strip_cuts = []; uses = []; constants = []; ghost_names = [];
-    ghost_fields = []; loops = []; bodies = []; loop_bodies = []; sites = []; cost_claims = []; loop_claim_words = [];
+    loops = []; bodies = []; loop_bodies = []; sites = []; cost_claims = []; loop_claim_words = [];
     sized_functions = []; declared_functions = []; bodies_typed = []; owned_declared = []; parameter_holds = [];
     argument_holds = []; owned_results = []; drafted = []; contracted_functions = []; typed_names = []; signatures = []; typed_parameters = [];
-    typed_fields = []; tree_cuts = []; expect_keywords = [];
+    expect_keywords = [];
   }
 
 type t = {
@@ -169,14 +166,14 @@ let facts st : Reader_facts.t =
   {
     file = st.file; tokens = st.tokens; text = st.text; aliases = st.aliases; strip_cuts = List.rev b.strip_cuts;
     uses = List.rev b.uses; constants = List.rev b.constants; ghost_names = List.rev b.ghost_names;
-    ghost_fields = List.rev b.ghost_fields; loops = List.rev b.loops; bodies = List.rev b.bodies; loop_bodies = List.rev b.loop_bodies;
+    loops = List.rev b.loops; bodies = List.rev b.bodies; loop_bodies = List.rev b.loop_bodies;
     sites = List.rev b.sites; cost_claims = List.rev b.cost_claims; loop_claim_words = List.rev b.loop_claim_words;
     sized_functions = List.rev b.sized_functions; declared_functions = List.rev b.declared_functions;
     bodies_typed = List.rev b.bodies_typed; owned_declared = List.rev b.owned_declared;
     parameter_holds = List.rev b.parameter_holds; argument_holds = List.rev b.argument_holds;
     owned_results = List.rev b.owned_results; drafted = List.rev b.drafted;
     contracted_functions = List.rev b.contracted_functions; typed_names = List.rev b.typed_names; signatures = List.rev b.signatures;
-    typed_parameters = List.rev b.typed_parameters; typed_fields = List.rev b.typed_fields; tree_cuts = List.rev b.tree_cuts;
+    typed_parameters = List.rev b.typed_parameters;
   }
 
 let read_whole st read = match read () with () -> Ok (facts st) | exception Refused refusal -> Error refusal

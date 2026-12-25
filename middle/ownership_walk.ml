@@ -507,8 +507,6 @@ and expression_walked (code : Ast.expression) handling (flow : flow) : flow =
     either consequent_flow alternate_flow
   | Function definition -> function_made definition flow None
   | New (callee, arguments, _, _) -> elements arguments Kept (expression callee Lent flow)
-  | Instance (_, methods) -> expression methods (Moved Stored) flow
-  | Instance_of (given, class_expression, _, _) -> operands given Lent class_expression Lent flow
   | Number _ | Text _ | Boolean _ | Null | Undefined -> flow
   | Written _ -> .
   | Binary _ | Logical _ | Member _ | Optional_member _ | Index _ | Optional_index _ | Chain _ | Call _ | Optional_call _ ->
@@ -664,13 +662,7 @@ and call (callee : Ast.expression) arguments (call_at : Source_position.t) ~(rec
             match held_after with
             | Some (callee_name, held) ->
               let word = match held.hold with Owned -> "own" | Lent -> "lent" | In_out -> "inout" | Shared -> "" in
-              let who, fix =
-                match Class_desugaring.constructed_class callee_name with
-                | Some class_name ->
-                  ("`" ^ class_name ^ "`'s constructor", "write the constructor out, each of its parameters a name (no pattern), and a derived class's own constructor handing each to `super(...)`")
-                | None -> ("`" ^ callee_name ^ "`", "pass each argument by name")
-              in
-              refuse spread_at (Printf.sprintf "%s holds its parameter `%s` (`%s`), which a spread can't give: %s" who held.name word fix)
+              refuse spread_at (Printf.sprintf "`%s` holds its parameter `%s` (`%s`), which a spread can't give: pass each argument by name" callee_name held.name word)
             | None -> spread_walked tree walked)
           | Single (Function definition), Some items when number = 0 -> function_made definition walked (Some items)
           | Single tree, Some items when number = 0 ->

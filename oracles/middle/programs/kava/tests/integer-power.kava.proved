@@ -10,7 +10,6 @@ trap	6	24	45	Powered	i64
 trap	7	24	55	Powered	i64
 trap	8	24	85	Powered	i32
 trap	9	24	80	Powered	i32
-declared-fields	0
 bindings	7
 binding	0	5	17	i32
 binding	1	5	25	i32

@@ -2,7 +2,6 @@ kava-proved 1
 traps	2
 trap	0	8	33	Stepped(Increment)	i64
 trap	1	8	51	Indexed	-
-declared-fields	0
 bindings	5
 binding	0	5	22	Items(number)
 binding	1	5	36	Items(number)

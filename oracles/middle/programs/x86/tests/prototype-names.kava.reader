@@ -1,7 +1,7 @@
 kava-reader 1
 file	"prototype-names.kava"
 strip_edits	0
-uses	27
+uses	25
 uses	0	{name="o", index=1, line=6, column=7, role=Bound, code=Ordinary}
 uses	1	{name="print_line", index=17, line=7, column=1, role=Read, code=Ordinary}
 uses	2	{name="o", index=20, line=7, column=15, role=Read, code=Ordinary}
@@ -14,38 +14,35 @@ uses	8	{name="print_line", index=34, line=8, column=1, role=Read, code=Ordinary}
 uses	9	{name="o", index=37, line=8, column=15, role=Read, code=Ordinary}
 uses	10	{name="o", index=43, line=8, column=42, role=Read, code=Ordinary}
 uses	11	{name="valueOf", index=45, line=8, column=44, role=Field, code=Ordinary}
-uses	12	{name="Shape", index=50, line=9, column=7, role=Bound, code=Ordinary}
-uses	13	{name="s", index=62, line=14, column=7, role=Bound, code=Ordinary}
-uses	14	{name="Shape", index=65, line=14, column=15, role=Read, code=Ordinary}
-uses	15	{name="print_line", index=69, line=15, column=1, role=Read, code=Ordinary}
-uses	16	{name="s", index=73, line=15, column=22, role=Read, code=Ordinary}
-uses	17	{name="to_string", index=75, line=15, column=24, role=Field, code=Ordinary}
-uses	18	{name="s", index=77, line=15, column=37, role=Read, code=Ordinary}
-uses	19	{name="to_string", index=79, line=15, column=39, role=Field, code=Ordinary}
-uses	20	{name="print_line", index=85, line=17, column=1, role=Read, code=Ordinary}
-uses	21	{name="o", index=88, line=17, column=15, role=Read, code=Ordinary}
-uses	22	{name="missing", index=90, line=17, column=17, role=Field, code=Ordinary}
-uses	23	{name="s", index=92, line=17, column=28, role=Read, code=Ordinary}
-uses	24	{name="missing", index=94, line=17, column=30, role=Field, code=Ordinary}
-uses	25	{name="o", index=97, line=17, column=48, role=Read, code=Ordinary}
-uses	26	{name="other", index=99, line=17, column=50, role=Field, code=Ordinary}
+uses	12	{name="s", index=50, line=9, column=7, role=Bound, code=Ordinary}
+uses	13	{name="print_line", index=64, line=14, column=1, role=Read, code=Ordinary}
+uses	14	{name="s", index=68, line=14, column=22, role=Read, code=Ordinary}
+uses	15	{name="to_string", index=70, line=14, column=24, role=Field, code=Ordinary}
+uses	16	{name="s", index=72, line=14, column=37, role=Read, code=Ordinary}
+uses	17	{name="to_string", index=74, line=14, column=39, role=Field, code=Ordinary}
+uses	18	{name="print_line", index=80, line=16, column=1, role=Read, code=Ordinary}
+uses	19	{name="o", index=83, line=16, column=15, role=Read, code=Ordinary}
+uses	20	{name="missing", index=85, line=16, column=17, role=Field, code=Ordinary}
+uses	21	{name="s", index=87, line=16, column=28, role=Read, code=Ordinary}
+uses	22	{name="missing", index=89, line=16, column=30, role=Field, code=Ordinary}
+uses	23	{name="o", index=92, line=16, column=48, role=Read, code=Ordinary}
+uses	24	{name="other", index=94, line=16, column=50, role=Field, code=Ordinary}
 constants	2
 constants	0	1
-constants	1	62
+constants	1	50
 ghost_names	0
-ghost_fields	0
 loops	0
 bodies	1
-bodies	0	{first=56, past=59}
+bodies	0	{first=57, past=60}
 loop_bodies	0
 sites	1
-sites	0	{index=79, kind=Called("to_string")}
+sites	0	{index=74, kind=Called("to_string")}
 cost_claims	0
 loop_claims	0
 sizes	0
 functions	0
 bodies_typed	1
-bodies_typed	0	{first=56, past=59, typed=false}
+bodies_typed	0	{first=57, past=60, typed=false}
 owned_declared	0
 parameter_holds	0
 argument_holds	0
@@ -55,5 +52,3 @@ contracted_functions	0
 typed_names	0
 signatures	0
 typed_parameters	0
-typed_fields	0
-tree_cuts	0

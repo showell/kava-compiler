@@ -1,7 +1,6 @@
 kava-proved 1
 traps	1
 trap	0	5	23	Compound("+=")	i64
-declared-fields	0
 bindings	3
 binding	0	3	16	Items(i64)
 binding	1	4	7	i64

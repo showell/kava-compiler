@@ -5,7 +5,6 @@ trap	1	15	52	Indexed	-
 trap	2	15	70	Overflow	i64
 trap	3	15	58	Kept	number
 trap	4	99	11	Indexed	-
-declared-fields	0
 bindings	37
 binding	0	13	18	Items(number)
 binding	1	14	7	number

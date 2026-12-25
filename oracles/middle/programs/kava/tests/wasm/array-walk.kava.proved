@@ -7,7 +7,6 @@ trap	3	10	9	Overflow	i32
 trap	4	17	9	Overflow	i32
 trap	5	25	59	Overflow	i32
 trap	6	25	55	Overflow	i32
-declared-fields	0
 bindings	14
 binding	0	4	7	Items(i32)
 binding	1	5	10	i64

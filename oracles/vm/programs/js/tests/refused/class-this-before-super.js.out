@@ -1,2 +1,0 @@
-js: unsupported: `this` before `super(...)` (line 5, column 5)
-[exit 1]

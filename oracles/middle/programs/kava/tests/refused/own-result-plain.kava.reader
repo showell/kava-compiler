@@ -20,7 +20,6 @@ uses	10	{name="main", index=61, line=9, column=1, role=Read, code=Ordinary}
 constants	1
 constants	0	42
 ghost_names	0
-ghost_fields	0
 loops	0
 bodies	2
 bodies	0	{first=22, past=33}
@@ -45,5 +44,3 @@ contracted_functions	0
 typed_names	0
 signatures	0
 typed_parameters	0
-typed_fields	0
-tree_cuts	0

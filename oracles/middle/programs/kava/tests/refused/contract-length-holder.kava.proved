@@ -1,7 +1,6 @@
 kava-proved 1
 traps	1
 trap	0	12	28	Converted(i32)	i32
-declared-fields	0
 bindings	4
 binding	0	2	19	i32
 binding	1	5	15	Record([("a", Items(i32))])

@@ -70,29 +70,28 @@ const odd = new Map([["k", 1]]);
 print_line(`${odd.get()} ${odd.get("k", "extra")} ${odd.set("u").get("u")} ${odd.has()} ${odd.size}`);
 print_line(`${odd.set("v", 2, 3).get("v")} ${new Set([undefined]).has()} ${new Set().add().size}`);
 
-// Objects and classes with methods of the same names, at the same sites.
-class Store {
-  constructor() {
-    this.items = [];
-  }
+// Objects with methods of the same names, at the same sites: one of arrows,
+// one of methods that keep what they are given.
+const store = {
+  items: [],
   get(k) {
     return "store:" + k;
-  }
+  },
   set(k, v) {
-    this.items.push(k + "=" + v);
-    return this;
-  }
+    store.items.push(k + "=" + v);
+    return store;
+  },
   has(k) {
     return k === "yes";
-  }
+  },
   delete(k) {
     return "deleted " + k;
-  }
+  },
   add(k) {
-    this.items.push(k);
-    return this.items.length;
-  }
-}
+    store.items.push(k);
+    return store.items.length;
+  },
+};
 const plain = {
   get: (k) => "plain:" + k,
   set: (k, v) => k + v,
@@ -100,7 +99,6 @@ const plain = {
   delete: () => "plain delete",
   add: (k) => k + 1,
 };
-const store = new Store();
 const receivers = [new Map([["k", "map"]]), plain, store, new Set(["k"]), new Map(), plain];
 const kinds = ["map", "object", "object", "set", "map", "object"];
 function useAll(r, i) {
@@ -142,12 +140,7 @@ later.m.set("k", later.s.add("v"));
 print_line(`${later.m.get("k").has("v")} ${later.m.has("k")} ${later.s.delete("v")} ${later.m.get("k").size}`);
 
 // `size` read in line, and of receivers that aren't Maps or Sets.
-class Sized {
-  constructor(n) {
-    this.size = n;
-  }
-}
-const sized = [new Map([[1, 2]]), new Set([1, 2, 3]), { size: "own" }, new Sized(9), new Map().keys(), {}];
+const sized = [new Map([[1, 2]]), new Set([1, 2, 3]), { size: "own" }, { size: 9 }, new Map().keys(), {}];
 print_line(`${sized.map((x) => x.size).join(",")}`);
 const growing = new Set();
 const sizes = [];

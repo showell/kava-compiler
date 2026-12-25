@@ -18,7 +18,6 @@ trap	14	33	3	Stored	-
 trap	15	34	3	Stored	-
 trap	16	35	3	Stored	-
 trap	17	40	88	Indexed	-
-declared-fields	0
 bindings	15
 binding	0	8	16	i64
 binding	1	9	9	Items(boolean)

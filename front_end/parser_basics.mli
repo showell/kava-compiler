@@ -4,8 +4,6 @@ module String_map : Map.S with type key = string
 
 type enclosure = Looping | Switching | Loop_label of string | Block_label of string
 
-type receiver = Outside_class_members | Constructing of Class_desugaring.class_code | In_method of Class_desugaring.class_code | In_static
-
 type state = {
   tokens : Lexer.token array;
   close_indices : int array;
@@ -13,21 +11,12 @@ type state = {
   functions : int;
   next_number : Ast.function_number;
   enclosing : enclosure list;
-  class_names : String_set.t;
-  classes : Class_desugaring.parsed_class String_map.t;
-  parsed_class_names : String_set.t;
-  class_table : Class_desugaring.class_table;
-  receiver : receiver;
   depth : int;
 }
 
 val nesting_limit : int
 
-val start : Lexer.token list -> class_names:string list -> state
-
-val is_class_name : state -> string -> bool
-
-val parsed_class_named : state -> string -> Class_desugaring.parsed_class option
+val start : Lexer.token list -> state
 
 val state_inside : state -> enclosure -> state
 
@@ -62,8 +51,6 @@ val token_text : Lexer.token_kind -> string
 val expect_punct : state -> string -> (state, Lexer.fault) result
 
 val end_of_statement : state -> (state, Lexer.fault) result
-
-val class_redeclared : string -> string
 
 val is_reserved : string -> bool
 

@@ -6,7 +6,6 @@ type shape =
   | Big
   | Array_of of shape
   | Record of (string * shape) list
-  | Instance of string
   | Map_of of shape * shape
   | Set_of of shape
   | Union of union

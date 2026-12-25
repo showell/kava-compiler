@@ -4,7 +4,6 @@ trap	0	6	30	Stepped(Decrement)	i64
 trap	1	7	24	Overflow	i64
 trap	2	7	21	Indexed	-
 trap	3	7	17	Overflow	i32
-declared-fields	0
 bindings	3
 binding	0	4	7	Items(i32)
 binding	1	5	5	i32

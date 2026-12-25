@@ -35,9 +35,7 @@ let proved_refusal_line (refusal : Middle.Refusal.t) =
 
 let proved_lines (read : Middle.Kava_program.read) =
   let typed = read.typed in
-  let reader = typed.ruled.owned.reader in
-  let declared_fields = Long_lists.map (fun (field : Middle.Reader_facts.typed_field) -> (Middle.Tokens.get reader.tokens field.name_index).position) reader.typed_fields in
-  Proved_lines.lines ~declared_fields typed.proved
+  Proved_lines.lines typed.proved
 
 let proved_of_read (read : (Middle.Kava_program.read, Middle.Refusal.t) result) =
   match read with Error refusal -> Proved_refused (proved_refusal_line refusal) | Ok read -> Proved_read (proved_lines read)

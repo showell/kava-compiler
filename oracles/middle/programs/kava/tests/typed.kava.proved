@@ -4,7 +4,6 @@ trap	0	8	32	Stepped(Increment)	i32
 trap	1	8	37	Compound("+=")	i32
 trap	2	13	10	Divided	i64
 trap	3	17	18	Kept	number
-declared-fields	0
 bindings	12
 binding	0	6	16	i32
 binding	1	7	7	i32

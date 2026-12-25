@@ -100,15 +100,11 @@ oracles/middle/programs/kava/tests/bytes-fallback-pop.kava	reads
 oracles/middle/programs/kava/tests/bytes-fallback-same.kava	reads
 oracles/middle/programs/kava/tests/bytes-for-of.kava	reads
 oracles/middle/programs/kava/tests/bytes-rest-parameter.kava	reads
-oracles/middle/programs/kava/tests/class-method-calls.kava	reads
-oracles/middle/programs/kava/tests/class-override.kava	reads
-oracles/middle/programs/kava/tests/classes.kava	reads
 oracles/middle/programs/kava/tests/closure-state.kava	reads
 oracles/middle/programs/kava/tests/coercions.kava	reads
 oracles/middle/programs/kava/tests/collections.kava	reads
 oracles/middle/programs/kava/tests/comparator-integer.kava	reads
 oracles/middle/programs/kava/tests/compile/calls.kava	refused alike
-oracles/middle/programs/kava/tests/compile/classes.kava	reads
 oracles/middle/programs/kava/tests/compile/cost_chain.kava	refused alike
 oracles/middle/programs/kava/tests/compile/cost_claims.kava	reads
 oracles/middle/programs/kava/tests/compile/empty_functions.kava	reads
@@ -117,7 +113,6 @@ oracles/middle/programs/kava/tests/compile/functions.kava	reads
 oracles/middle/programs/kava/tests/compile/locals.kava	refused alike
 oracles/middle/programs/kava/tests/compile/long_body.kava	reads
 oracles/middle/programs/kava/tests/compile/long_expression.kava	reads
-oracles/middle/programs/kava/tests/compile/methods.kava	reads
 oracles/middle/programs/kava/tests/compile/nesting.kava	reads
 oracles/middle/programs/kava/tests/compile/ownership.kava	reads
 oracles/middle/programs/kava/tests/compile/records.kava	reads
@@ -203,7 +198,6 @@ oracles/middle/programs/kava/tests/hoisting.kava	reads
 oracles/middle/programs/kava/tests/holes-a02_alias_const.kava	reads
 oracles/middle/programs/kava/tests/holes-a04_logical_object.kava	reads
 oracles/middle/programs/kava/tests/holes-a11_closure_store.kava	reads
-oracles/middle/programs/kava/tests/holes-a12_this_field_store.kava	reads
 oracles/middle/programs/kava/tests/holes-a16_index_then_shrink.kava	reads
 oracles/middle/programs/kava/tests/holes-e09_typed_fn_value_arg_callback.kava	reads
 oracles/middle/programs/kava/tests/holes-h02_chain_reverse_store.kava	reads
@@ -215,7 +209,6 @@ oracles/middle/programs/kava/tests/holes-p18_record_field.kava	reads
 oracles/middle/programs/kava/tests/holes-p21_fill_range.kava	reads
 oracles/middle/programs/kava/tests/holes-p22_negative_store.kava	reads
 oracles/middle/programs/kava/tests/holes-p23_untyped_fn_writes.kava	reads
-oracles/middle/programs/kava/tests/holes-p25_class_field.kava	reads
 oracles/middle/programs/kava/tests/holes-p28_map_value_store.kava	reads
 oracles/middle/programs/kava/tests/holes-p31_loop_store.kava	reads
 oracles/middle/programs/kava/tests/holes-p32_param_store.kava	reads
@@ -269,7 +262,6 @@ oracles/middle/programs/kava/tests/pattern-places.kava	reads
 oracles/middle/programs/kava/tests/reads.kava	reads
 oracles/middle/programs/kava/tests/record-index.kava	reads
 oracles/middle/programs/kava/tests/refused/alias-builtin.kava	refused alike
-oracles/middle/programs/kava/tests/refused/alias-class.kava	refused alike
 oracles/middle/programs/kava/tests/refused/alias-duplicate.kava	refused alike
 oracles/middle/programs/kava/tests/refused/alias-mutual.kava	refused alike
 oracles/middle/programs/kava/tests/refused/alias-no-semicolon.kava	refused alike
@@ -323,25 +315,7 @@ oracles/middle/programs/kava/tests/refused/bank-take.kava	refused alike
 oracles/middle/programs/kava/tests/refused/builtins-array-method-write.kava	refused alike
 oracles/middle/programs/kava/tests/refused/builtins-prototype-helper.kava	refused alike
 oracles/middle/programs/kava/tests/refused/builtins-string-prototype.kava	refused alike
-oracles/middle/programs/kava/tests/refused/class-by-name-call.kava	refused alike
-oracles/middle/programs/kava/tests/refused/class-by-name-write.kava	refused alike
-oracles/middle/programs/kava/tests/refused/class-constructor-arguments.kava	refused alike
-oracles/middle/programs/kava/tests/refused/class-escape.kava	refused alike
-oracles/middle/programs/kava/tests/refused/class-field-no-value.kava	refused alike
-oracles/middle/programs/kava/tests/refused/class-field-not-literal.kava	refused alike
-oracles/middle/programs/kava/tests/refused/class-field-redeclared.kava	refused alike
-oracles/middle/programs/kava/tests/refused/class-field-type.kava	refused alike
-oracles/middle/programs/kava/tests/refused/class-field-undeclared.kava	refused alike
-oracles/middle/programs/kava/tests/refused/class-method-arguments.kava	refused alike
-oracles/middle/programs/kava/tests/refused/class-method-taken-apart.kava	refused alike
-oracles/middle/programs/kava/tests/refused/class-method-value.kava	refused alike
-oracles/middle/programs/kava/tests/refused/class-no-method.kava	refused alike
-oracles/middle/programs/kava/tests/refused/class-not-a-class.kava	refused alike
-oracles/middle/programs/kava/tests/refused/class-other-class.kava	refused alike
-oracles/middle/programs/kava/tests/refused/class-override-parameter.kava	refused alike
-oracles/middle/programs/kava/tests/refused/class-override-result.kava	refused alike
-oracles/middle/programs/kava/tests/refused/class-override-untyped.kava	refused alike
-oracles/middle/programs/kava/tests/refused/class-untyped-method-value.kava	refused alike
+oracles/middle/programs/kava/tests/refused/type-name-unknown.kava	refused alike
 oracles/middle/programs/kava/tests/refused/clause-empty.kava	refused alike
 oracles/middle/programs/kava/tests/refused/closure-held.kava	refused alike
 oracles/middle/programs/kava/tests/refused/closure-nested-not-claimed.kava	refused alike
@@ -404,7 +378,6 @@ oracles/middle/programs/kava/tests/refused/cost-claim-array-plain.kava	refused a
 oracles/middle/programs/kava/tests/refused/cost-claim-array-written.kava	reads
 oracles/middle/programs/kava/tests/refused/cost-claim-arrow.kava	refused alike
 oracles/middle/programs/kava/tests/refused/cost-claim-boolean.kava	refused alike
-oracles/middle/programs/kava/tests/refused/cost-claim-constructor.kava	refused alike
 oracles/middle/programs/kava/tests/refused/cost-claim-difference-array.kava	refused alike
 oracles/middle/programs/kava/tests/refused/cost-claim-difference-escapes.kava	reads
 oracles/middle/programs/kava/tests/refused/cost-claim-difference-grows.kava	reads
@@ -598,8 +571,6 @@ oracles/middle/programs/kava/tests/refused/cost-value-call-element.kava	reads
 oracles/middle/programs/kava/tests/refused/cost-value-call-lookup.kava	reads
 oracles/middle/programs/kava/tests/refused/cost-while.kava	reads
 oracles/middle/programs/kava/tests/refused/defaults-catch.kava	refused alike
-oracles/middle/programs/kava/tests/refused/defaults-constructor.kava	refused alike
-oracles/middle/programs/kava/tests/refused/defaults-method.kava	refused alike
 oracles/middle/programs/kava/tests/refused/defaults-nested.kava	refused alike
 oracles/middle/programs/kava/tests/refused/early-call-closure-param.kava	refused alike
 oracles/middle/programs/kava/tests/refused/early-call-hidden.kava	refused alike
@@ -627,7 +598,6 @@ oracles/middle/programs/kava/tests/refused/for-of-item.kava	refused alike
 oracles/middle/programs/kava/tests/refused/forward-call.kava	refused alike
 oracles/middle/programs/kava/tests/refused/forward-read.kava	refused alike
 oracles/middle/programs/kava/tests/refused/function-in-block.kava	refused alike
-oracles/middle/programs/kava/tests/refused/ghost-field-read.kava	refused alike
 oracles/middle/programs/kava/tests/refused/ghost-name-declared.kava	refused alike
 oracles/middle/programs/kava/tests/refused/ghost-read.kava	refused alike
 oracles/middle/programs/kava/tests/refused/ghost-writes-ordinary.kava	refused alike
@@ -639,7 +609,6 @@ oracles/middle/programs/kava/tests/refused/holes-a06_object_pattern_length.kava	
 oracles/middle/programs/kava/tests/refused/holes-a07_pattern_rest_item.kava	refused alike
 oracles/middle/programs/kava/tests/refused/holes-a08_pattern_default.kava	refused alike
 oracles/middle/programs/kava/tests/refused/holes-a09_nested_pattern.kava	refused alike
-oracles/middle/programs/kava/tests/refused/holes-a10_class_field_pattern.kava	refused alike
 oracles/middle/programs/kava/tests/refused/holes-a13_arguments.kava	refused alike
 oracles/middle/programs/kava/tests/refused/holes-a14_globalthis_var.kava	refused alike
 oracles/middle/programs/kava/tests/refused/holes-a15_prototype_patch.kava	refused alike
@@ -662,14 +631,12 @@ oracles/middle/programs/kava/tests/refused/holes-b02_conditional_typed.kava	refu
 oracles/middle/programs/kava/tests/refused/holes-b03_logical_typed.kava	refused alike
 oracles/middle/programs/kava/tests/refused/holes-b04_assign_expr_typed.kava	refused alike
 oracles/middle/programs/kava/tests/refused/holes-b05_closure_typed.kava	refused alike
-oracles/middle/programs/kava/tests/refused/holes-b06_this_typed.kava	refused alike
 oracles/middle/programs/kava/tests/refused/holes-b07_default_param_typed.kava	refused alike
 oracles/middle/programs/kava/tests/refused/holes-b08_default_param_length.kava	refused alike
 oracles/middle/programs/kava/tests/refused/holes-b09_default_param_given.kava	refused alike
 oracles/middle/programs/kava/tests/refused/holes-b10_throw_escape.kava	refused alike
 oracles/middle/programs/kava/tests/refused/holes-b11_arrow_untyped_result.kava	refused alike
 oracles/middle/programs/kava/tests/refused/holes-b12_default_record_param.kava	refused alike
-oracles/middle/programs/kava/tests/refused/holes-b13_untyped_class_ctor.kava	refused alike
 oracles/middle/programs/kava/tests/refused/holes-b14_default_pattern_param.kava	refused alike
 oracles/middle/programs/kava/tests/refused/holes-b15_typed_param_default_untyped.kava	refused alike
 oracles/middle/programs/kava/tests/refused/holes-b16_sort_comparator_store.kava	refused alike
@@ -679,7 +646,6 @@ oracles/middle/programs/kava/tests/refused/holes-c04_pattern_assign_escape.kava	
 oracles/middle/programs/kava/tests/refused/holes-c05_object_pattern_assign_escape.kava	refused alike
 oracles/middle/programs/kava/tests/refused/holes-c07_throw_in_typed.kava	refused alike
 oracles/middle/programs/kava/tests/refused/holes-c08_arrow_default_param.kava	refused alike
-oracles/middle/programs/kava/tests/refused/holes-c09_untyped_class_field_init.kava	refused alike
 oracles/middle/programs/kava/tests/refused/holes-c14_local_default_in_typed.kava	refused alike
 oracles/middle/programs/kava/tests/refused/holes-c15_default_record_field.kava	refused alike
 oracles/middle/programs/kava/tests/refused/holes-c16_catch_pattern.kava	refused alike
@@ -706,9 +672,6 @@ oracles/middle/programs/kava/tests/refused/holes-f06_object_setter.kava	refused 
 oracles/middle/programs/kava/tests/refused/holes-f07_object_method_result.kava	refused alike
 oracles/middle/programs/kava/tests/refused/holes-f08_call_apply_bind.kava	refused alike
 oracles/middle/programs/kava/tests/refused/holes-f09_spread_args.kava	refused alike
-oracles/middle/programs/kava/tests/refused/holes-f10_typed_class_untyped_method_param.kava	refused alike
-oracles/middle/programs/kava/tests/refused/holes-f11_typed_class_untyped_ctor_param.kava	refused alike
-oracles/middle/programs/kava/tests/refused/holes-f12_static_untyped_method.kava	refused alike
 oracles/middle/programs/kava/tests/refused/holes-f13_symbol_iterator.kava	refused alike
 oracles/middle/programs/kava/tests/refused/holes-f14_switch_case.kava	refused alike
 oracles/middle/programs/kava/tests/refused/holes-f15_local_null_then_typed.kava	refused alike
@@ -719,12 +682,10 @@ oracles/middle/programs/kava/tests/refused/holes-f19_error_cause.kava	refused al
 oracles/middle/programs/kava/tests/refused/holes-f20_untyped_local_undefined_then.kava	refused alike
 oracles/middle/programs/kava/tests/refused/holes-f21_labelled_closure.kava	refused alike
 oracles/middle/programs/kava/tests/refused/holes-f22_reduce_acc.kava	refused alike
-oracles/middle/programs/kava/tests/refused/holes-f23_untyped_class_new_field.kava	refused alike
 oracles/middle/programs/kava/tests/refused/holes-f24_find_result.kava	refused alike
 oracles/middle/programs/kava/tests/refused/holes-f25_optional_push_wrong_type.kava	refused alike
 oracles/middle/programs/kava/tests/refused/holes-f26_optional_splice_insert.kava	refused alike
 oracles/middle/programs/kava/tests/refused/holes-f27_optional_changeable_items.kava	refused alike
-oracles/middle/programs/kava/tests/refused/holes-f28_optional_method_typed_class.kava	refused alike
 oracles/middle/programs/kava/tests/refused/holes-f29_optional_call_typed_fn.kava	refused alike
 oracles/middle/programs/kava/tests/refused/holes-f30_optional_map_get.kava	refused alike
 oracles/middle/programs/kava/tests/refused/holes-g01_named_callback.kava	refused alike
@@ -825,9 +786,6 @@ oracles/middle/programs/kava/tests/refused/literal-comparison-trailing-point.kav
 oracles/middle/programs/kava/tests/refused/literal-const-exponent.kava	refused alike
 oracles/middle/programs/kava/tests/refused/literal-const-point-zero.kava	refused alike
 oracles/middle/programs/kava/tests/refused/literal-const-trailing-point.kava	refused alike
-oracles/middle/programs/kava/tests/refused/literal-field-exponent.kava	refused alike
-oracles/middle/programs/kava/tests/refused/literal-field-point-zero.kava	refused alike
-oracles/middle/programs/kava/tests/refused/literal-field-trailing-point.kava	refused alike
 oracles/middle/programs/kava/tests/refused/literal-item-exponent.kava	refused alike
 oracles/middle/programs/kava/tests/refused/literal-item-point-zero.kava	refused alike
 oracles/middle/programs/kava/tests/refused/literal-item-trailing-point.kava	refused alike
@@ -893,7 +851,6 @@ oracles/middle/programs/kava/tests/refused/record-update-shares.kava	refused ali
 oracles/middle/programs/kava/tests/refused/replace-all-function.kava	refused alike
 oracles/middle/programs/kava/tests/refused/rest-item-unknown.kava	refused alike
 oracles/middle/programs/kava/tests/refused/rest-parameter-array.kava	refused alike
-oracles/middle/programs/kava/tests/refused/rest-parameter-override.kava	refused alike
 oracles/middle/programs/kava/tests/refused/rest-parameter-scalar.kava	refused alike
 oracles/middle/programs/kava/tests/refused/result-named.kava	refused alike
 oracles/middle/programs/kava/tests/refused/search-aliased.kava	refused alike
@@ -991,12 +948,10 @@ oracles/middle/programs/kava/tests/refused/type-void-unsaid.kava	refused alike
 oracles/middle/programs/kava/tests/refused/type-wrap-i64.kava	refused alike
 oracles/middle/programs/kava/tests/refused/typed-throw.kava	refused alike
 oracles/middle/programs/kava/tests/refused/typed-try.kava	refused alike
-oracles/middle/programs/kava/tests/refused/unenforced-class-invariant.kava	refused alike
 oracles/middle/programs/kava/tests/refused/unenforced-cost-no-size.kava	refused alike
 oracles/middle/programs/kava/tests/refused/unenforced-loop-cost-cubic.kava	refused alike
 oracles/middle/programs/kava/tests/refused/unenforced-loop-cost.kava	refused alike
 oracles/middle/programs/kava/tests/refused/unenforced-loop-invariant.kava	refused alike
-oracles/middle/programs/kava/tests/refused/unenforced-type.kava	refused alike
 oracles/middle/programs/kava/tests/replace-all.kava	reads
 oracles/middle/programs/kava/tests/requires-ranges.kava	reads
 oracles/middle/programs/kava/tests/rest-copied.kava	reads
@@ -1181,7 +1136,6 @@ oracles/middle/programs/kava/tests/words-swap.kava	reads
 oracles/middle/programs/kava/tests/wraps.kava	reads
 oracles/middle/programs/playground_kava_programs/all_features_city_day.kava	refused alike
 oracles/middle/programs/playground_kava_programs/arrow_keys_coin_game.kava	reads
-oracles/middle/programs/playground_kava_programs/bank_morning_with_classes.kava	refused alike
 oracles/middle/programs/playground_kava_programs/bouncing_ball.kava	reads
 oracles/middle/programs/playground_kava_programs/click_to_place_dots.kava	reads
 oracles/middle/programs/playground_kava_programs/closures.kava	reads
@@ -1216,8 +1170,6 @@ oracles/middle/programs/wasm/tests/boolean-functions.kava	reads
 oracles/middle/programs/wasm/tests/boolean-locals.kava	reads
 oracles/middle/programs/wasm/tests/branch-free.kava	reads
 oracles/middle/programs/wasm/tests/calls.kava	reads
-oracles/middle/programs/wasm/tests/class-fields.kava	reads
-oracles/middle/programs/wasm/tests/classes.kava	reads
 oracles/middle/programs/wasm/tests/constant-divisors.kava	reads
 oracles/middle/programs/wasm/tests/div-rem-pairs.kava	reads
 oracles/middle/programs/wasm/tests/fib-iterative.kava	reads
@@ -1269,9 +1221,6 @@ oracles/middle/programs/wasm/tests/refused/array-shapes.kava	reads
 oracles/middle/programs/wasm/tests/refused/array-store-mixed.kava	reads
 oracles/middle/programs/wasm/tests/refused/bitwise-string.kava	reads
 oracles/middle/programs/wasm/tests/refused/boolean-mixed.kava	refused alike
-oracles/middle/programs/wasm/tests/refused/class-extends.kava	reads
-oracles/middle/programs/wasm/tests/refused/class-fields.kava	reads
-oracles/middle/programs/wasm/tests/refused/classes.kava	reads
 oracles/middle/programs/wasm/tests/refused/closure.kava	reads
 oracles/middle/programs/wasm/tests/refused/constant-before-set.kava	reads
 oracles/middle/programs/wasm/tests/refused/constant-changed.kava	reads
@@ -1367,10 +1316,6 @@ oracles/middle/programs/x86/tests/bitwise-value-words.kava	reads
 oracles/middle/programs/x86/tests/bitwise-values.kava	reads
 oracles/middle/programs/x86/tests/builtins.kava	refused alike
 oracles/middle/programs/x86/tests/carried-registers.kava	reads
-oracles/middle/programs/x86/tests/class-fields.kava	reads
-oracles/middle/programs/x86/tests/class-methods.kava	reads
-oracles/middle/programs/x86/tests/class-shadow.kava	reads
-oracles/middle/programs/x86/tests/classes.kava	reads
 oracles/middle/programs/x86/tests/closures.kava	reads
 oracles/middle/programs/x86/tests/coercion.kava	refused alike
 oracles/middle/programs/x86/tests/collections-big.kava	reads
@@ -1445,7 +1390,6 @@ oracles/middle/programs/x86/tests/math-pure.kava	reads
 oracles/middle/programs/x86/tests/math-rounding.kava	reads
 oracles/middle/programs/x86/tests/member-compound.kava	reads
 oracles/middle/programs/x86/tests/method-lookup-nullish.kava	reads
-oracles/middle/programs/x86/tests/method_near_misses.kava	reads
 oracles/middle/programs/x86/tests/methods.kava	reads
 oracles/middle/programs/x86/tests/negate-zero.kava	reads
 oracles/middle/programs/x86/tests/number-arrays-missed.kava	reads
@@ -1479,12 +1423,10 @@ oracles/middle/programs/x86/tests/refused/bitwise-value-string.kava	reads
 oracles/middle/programs/x86/tests/refused/bitwise-value-undefined.kava	reads
 oracles/middle/programs/x86/tests/refused/call-not-function.kava	reads
 oracles/middle/programs/x86/tests/refused/char-code-past-2-63.kava	reads
-oracles/middle/programs/x86/tests/refused/class-instance-listed.kava	reads
 oracles/middle/programs/x86/tests/refused/conversion-join.kava	reads
 oracles/middle/programs/x86/tests/refused/conversion-not-function.kava	reads
 oracles/middle/programs/x86/tests/refused/conversion-plus.kava	reads
 oracles/middle/programs/x86/tests/refused/conversion-string.kava	reads
-oracles/middle/programs/x86/tests/refused/conversion-template.kava	reads
 oracles/middle/programs/x86/tests/refused/conversion-value-of-after.kava	reads
 oracles/middle/programs/x86/tests/refused/date-new.kava	reads
 oracles/middle/programs/x86/tests/refused/date-property.kava	reads
@@ -1520,7 +1462,6 @@ oracles/middle/programs/x86/tests/refused/place-number-text.kava	reads
 oracles/middle/programs/x86/tests/refused/process-argv-wide.kava	reads
 oracles/middle/programs/x86/tests/refused/process-exit.kava	reads
 oracles/middle/programs/x86/tests/refused/property-update-undefined.kava	reads
-oracles/middle/programs/x86/tests/refused/prototype-name-constructor.kava	reads
 oracles/middle/programs/x86/tests/refused/prototype-name-read.kava	refused alike
 oracles/middle/programs/x86/tests/refused/refused-caller.kava	reads
 oracles/middle/programs/x86/tests/refused/remainder.kava	reads
@@ -1574,3 +1515,5 @@ oracles/middle/programs/x86/tests/versioned-near-misses.kava	reads
 oracles/middle/programs/x86/tests/versioning-refused.kava	reads
 oracles/middle/programs/x86/tests/whole-counters.kava	reads
 oracles/middle/programs/x86/tests/xmm-places.kava	reads
+oracles/middle/programs/kava/tests/klass.kava	reads
+oracles/middle/programs/kava/tests/refused/class.kava	refused alike

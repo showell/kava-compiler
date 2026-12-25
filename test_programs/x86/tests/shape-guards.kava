@@ -7,12 +7,8 @@
 // entry, and a parameter written again. The subset has no `delete`, so no
 // key is ever taken away.
 
-class State {
-  constructor(n) {
-    this.count = n;
-    this.total = 0;
-    this.items = [];
-  }
+function state(n) {
+  return { count: n, total: 0, items: [] };
 }
 
 // Each callee has a loop, so none is put in line and each call is a call.
@@ -45,7 +41,7 @@ function withAdd(st, n) {
   }
   return [s, st.count, st.total, st.extra2, st.extra5];
 }
-print_line(`${withAdd(new State(3), 8)}`);
+print_line(`${withAdd(state(3), 8)}`);
 print_line(`${withAdd({ count: 1, total: 2 }, 7)}`);
 
 // An index key goes in among the entries, moving the others up one.
@@ -58,7 +54,7 @@ function withIndex(st, n) {
   }
   return [s, st.count, st.total, st[1], st[4], st.items.length];
 }
-print_line(`${withIndex(new State(2), 7)}`);
+print_line(`${withIndex(state(2), 7)}`);
 
 // A callee that writes only keys the object has: no shape changes.
 function withWrites(st, n) {
@@ -69,7 +65,7 @@ function withWrites(st, n) {
   }
   return [s, st.count, st.total];
 }
-print_line(`${withWrites(new State(1), 9)}`);
+print_line(`${withWrites(state(1), 9)}`);
 
 // A callee that adds no key anywhere: no test after its call.
 function withPure(st, n) {
@@ -80,7 +76,7 @@ function withPure(st, n) {
   }
   return [s, st.total];
 }
-print_line(`${withPure(new State(4), 6)}`);
+print_line(`${withPure(state(4), 6)}`);
 
 // A call through a value: anything may happen, so every shape is tested.
 function withUnknown(st, f, n) {
@@ -92,8 +88,8 @@ function withUnknown(st, f, n) {
   }
   return s;
 }
-print_line(`${withUnknown(new State(1), writeOnly, 5)} ${withUnknown(new State(1), addKey, 5)}`);
-print_line(`${withUnknown(new State(1), addIndex, 5)}`);
+print_line(`${withUnknown(state(1), writeOnly, 5)} ${withUnknown(state(1), addKey, 5)}`);
+print_line(`${withUnknown(state(1), addIndex, 5)}`);
 
 // The guard misses at the entry: keys the other way round, a key missing,
 // and an object that gains the missing key in the loop.
@@ -105,7 +101,7 @@ function reads(st, n) {
   }
   return s;
 }
-print_line(`${reads({ total: 1, count: 2 }, 3)} ${reads({ total: 1 }, 2)} ${reads(new State(5), 2)}`);
+print_line(`${reads({ total: 1, count: 2 }, 3)} ${reads({ total: 1 }, 2)} ${reads(state(5), 2)}`);
 function gains(st, n) {
   let s = "";
   for (let i = 0; i < n; ++i) {
@@ -127,11 +123,11 @@ function rebound(st, other, n) {
   }
   return [s, st.count];
 }
-print_line(`${rebound(new State(1), { total: 0, count: 100 }, 5)}`);
+print_line(`${rebound(state(1), { total: 0, count: 100 }, 5)}`);
 
 // A `const` read in the loop: guarded after its one write.
 function local(n) {
-  const st = new State(n);
+  const st = state(n);
   let s = 0;
   for (let i = 0; i < n; ++i) {
     s = s + st.count + st.total * st.count;

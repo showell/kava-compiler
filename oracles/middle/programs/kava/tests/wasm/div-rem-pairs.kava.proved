@@ -36,7 +36,6 @@ trap	32	46	27	Remainder	i64
 trap	33	47	21	Overflow	i64
 trap	34	47	15	Overflow	i64
 trap	35	47	28	Overflow	i64
-declared-fields	0
 bindings	34
 binding	0	6	18	i64
 binding	1	6	26	i64

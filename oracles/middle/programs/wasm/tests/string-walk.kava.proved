@@ -5,7 +5,6 @@ trap	1	14	44	Overflow	i32
 trap	2	14	66	Text_read	-
 trap	3	14	49	Overflow	i32
 trap	4	14	71	Remainder	i32
-declared-fields	0
 bindings	7
 binding	0	4	5	number
 binding	1	5	5	i32

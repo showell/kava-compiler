@@ -2,7 +2,6 @@ kava-proved 1
 traps	2
 trap	0	12	12	Indexed	-
 trap	1	16	22	Indexed	-
-declared-fields	0
 bindings	2
 binding	0	8	19	Items(boolean)
 binding	1	15	9	Items(boolean)

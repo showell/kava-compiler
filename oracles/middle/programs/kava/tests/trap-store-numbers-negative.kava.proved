@@ -5,7 +5,6 @@ trap	1	12	15	Indexed	-
 trap	2	12	19	Overflow	i64
 trap	3	12	5	Stored	-
 trap	4	13	11	Overflow	i64
-declared-fields	0
 bindings	6
 binding	0	5	14	Items(i64)
 binding	1	5	25	i64

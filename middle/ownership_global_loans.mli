@@ -4,7 +4,6 @@ val made :
   statements:Ast.statement list ->
   uses:Global_uses.t ->
   is_owned_at:(int -> bool) ->
-  is_changing:(string -> bool) ->
   is_builtin_method:(string -> bool) ->
   argument_hold:(int -> Kava_types.hold) ->
   t

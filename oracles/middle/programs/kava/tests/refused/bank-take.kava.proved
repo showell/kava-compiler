@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	14	39	type: `take` on a Account[] isn't among the methods the type rules know: use `push`, `pop`, `includes`, `index_of`, `join`, `slice` or `filter`, or a loop
+refused	typing	9	39	type: `take` on a { balance: i64 }[] isn't among the methods the type rules know: use `push`, `pop`, `includes`, `index_of`, `join`, `slice` or `filter`, or a loop

@@ -9,7 +9,6 @@ trap	5	25	10	Converted(i32)	i32
 trap	6	27	10	Converted(i32)	i32
 trap	7	29	10	Converted(i32)	i32
 trap	8	30	9	Kept	number
-declared-fields	0
 bindings	13
 binding	0	8	15	i32
 binding	1	8	23	i32

@@ -23,7 +23,6 @@ uses	16	{name="length", index=58, line=10, column=25, role=Field, code=Ordinary}
 constants	1
 constants	0	39
 ghost_names	0
-ghost_fields	0
 loops	1
 loops	0	{first=17, past=34}
 bodies	1
@@ -48,5 +47,3 @@ contracted_functions	0	{site=0, name="spin", parameters=[{name="n", shape=Untype
 typed_names	0
 signatures	0
 typed_parameters	0
-typed_fields	0
-tree_cuts	0

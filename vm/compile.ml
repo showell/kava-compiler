@@ -326,8 +326,6 @@ let rec is_pure (expression : Ast.js_expression) : bool =
 | Ast.Call _ -> (false)
 | Ast.Function (_) -> (false)
 | Ast.New (_, _, _, _) -> (false)
-| Ast.Instance (_, _) -> (false)
-| Ast.Instance_of (_, _, _, _) -> (false)
 | Ast.Optional_member { receiver = left; _ } -> ((is_pure (left)))
 | Ast.Optional_index { receiver = left; key = right; _ } -> ((((is_pure (left))) && ((is_pure (right)))))
 | Ast.Optional_call _ -> (false)
@@ -722,16 +720,6 @@ let made = (expression_compiled (state) (callee)) in
 let given = (singles ((made : compiled).state) (arguments)) in
 (compiled ((given : compiled).state) ((Emitted_ops.append ((Emitted_ops.concat ((made : compiled).ops) ((given : compiled).ops))) (Do ((Bytecode.Construct { count = (List.length (arguments)); callee = callee; at = site }))))))
 end))
-end)
-| Ast.Instance (classes, methods) -> (begin
-let table = (expression_compiled (state) (methods)) in
-(compiled ((table : compiled).state) ((Emitted_ops.append ((table : compiled).ops) (Do (Bytecode.New_instance ((Rlist.of_list classes)))))))
-end)
-| Ast.Instance_of (value, 
-class_, name, _) -> (begin
-let first = (expression_compiled (state) (value)) in
-let second = (expression_compiled ((first : compiled).state) (class_)) in
-(compiled ((second : compiled).state) ((Emitted_ops.append ((Emitted_ops.concat ((first : compiled).ops) ((second : compiled).ops))) (Do (Bytecode.Instance_of (name))))))
 end)
 | Ast.Chain (chain) -> (begin
 

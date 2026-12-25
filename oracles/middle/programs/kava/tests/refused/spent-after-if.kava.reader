@@ -17,7 +17,6 @@ uses	9	{name="print_line", index=38, line=6, column=1, role=Read, code=Ordinary}
 uses	10	{name="xs", index=41, line=6, column=15, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
-ghost_fields	0
 loops	0
 bodies	1
 bodies	0	{first=7, past=12}
@@ -41,5 +40,3 @@ contracted_functions	0
 typed_names	0
 signatures	0
 typed_parameters	0
-typed_fields	0
-tree_cuts	0

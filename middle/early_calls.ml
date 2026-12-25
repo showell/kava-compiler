@@ -102,7 +102,7 @@ let early_calls_held (resolved : Resolve.resolved_program) =
       next (Long_lists.map (fun (part : Ast.object_part) -> match part with Field { value = v; _ } -> value region v | Object_spread (source, _) -> value region source) parts)
     | Unary { operator = Type_of; operand = Name (name, Local { binding; _ }, position); _ } -> met region (Read_met { binding; name; position })
     | Unary { operand; _ } | Chain operand -> next [ value region operand ]
-    | Binary { left; right; _ } | Logical (_, left, right) | Instance_of (left, right, _, _) -> next [ value region left; value region right ]
+    | Binary { left; right; _ } | Logical (_, left, right) -> next [ value region left; value region right ]
     | Conditional (test, yes, no) -> next [ value region test; value region yes; value region no ]
     | Member { receiver; _ } | Optional_member { receiver; _ } -> next [ value region receiver ]
     | Index { receiver; key; _ } | Optional_index { receiver; key; _ } -> next [ value region receiver; value region key ]
@@ -110,7 +110,6 @@ let early_calls_held (resolved : Resolve.resolved_program) =
       called region callee position;
       next (elements region arguments)
     | Function definition -> used_values := (made_here region definition, existence region) :: !used_values
-    | Instance (_, table) -> next [ value region table ]
     | Written _ -> .
   in
   let write_tasks region (w : Ast.write) =

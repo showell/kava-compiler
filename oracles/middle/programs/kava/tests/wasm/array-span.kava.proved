@@ -31,7 +31,6 @@ trap	27	36	53	Indexed	-
 trap	28	36	62	Indexed	-
 trap	29	36	71	Indexed	-
 trap	30	36	80	Indexed	-
-declared-fields	0
 bindings	21
 binding	0	6	16	Items(i32)
 binding	1	6	27	i64

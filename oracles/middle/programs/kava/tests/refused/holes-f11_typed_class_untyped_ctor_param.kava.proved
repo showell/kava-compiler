@@ -1,2 +1,0 @@
-kava-proved 1
-refused	typing	9	26	type: `XS` is i64[], and `Box`'s parameters have no type, so untyped code could change it: type that parameter as `i64[]`

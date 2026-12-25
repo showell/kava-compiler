@@ -1,6 +1,5 @@
 Array.prototype.push = function (v) {
-  this[this.length + 2] = v;
-  return this.length;
+  return v;
 };
 function g(): i64 {
   const xs: i64[] = [];

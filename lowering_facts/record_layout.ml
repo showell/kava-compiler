@@ -31,7 +31,7 @@ let rec records_inside sets met (shape : Kava_types.shape) : (string list * int)
   | Array_of item | Set_of item -> records_inside sets met item
   | Map_of (k, v) -> Long_lists.append (records_inside sets met k) (records_inside sets met v)
   | Union union -> records_inside sets met (Record (Union_facts.record_fields union))
-  | Number | Whole _ | Text | Boolean | Big | Instance _ -> []
+  | Number | Whole _ | Text | Boolean | Big -> []
 
 and fields_met sets met fields =
   match Fields_table.find_opt met fields with

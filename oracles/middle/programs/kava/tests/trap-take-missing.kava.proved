@@ -1,7 +1,6 @@
 kava-proved 1
 traps	1
 trap	0	6	29	Missing	-
-declared-fields	0
 bindings	3
 binding	0	3	11	Keyed(string, Items(number))
 binding	1	4	9	Items(number)

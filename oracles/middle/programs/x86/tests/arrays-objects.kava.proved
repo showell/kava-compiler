@@ -3,7 +3,6 @@ traps	3
 trap	0	28	35	Stepped(Increment)	i64
 trap	1	34	81	Text_read	-
 trap	2	34	93	Text_read	-
-declared-fields	0
 bindings	5
 binding	0	4	10	number
 binding	1	28	10	i64

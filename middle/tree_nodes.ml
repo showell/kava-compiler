@@ -41,13 +41,13 @@ let iter visit (statements_given : Ast.statement list) =
         (fun pending (part : Ast.object_part) -> match part with Field property -> An_expression property.value :: pending | Object_spread (inner, _) -> An_expression inner :: pending)
         rest parts
     | Unary { operand; _ } -> An_expression operand :: rest
-    | Binary { left; right; _ } | Logical (_, left, right) | Instance_of (left, right, _, _) -> An_expression left :: An_expression right :: rest
+    | Binary { left; right; _ } | Logical (_, left, right) -> An_expression left :: An_expression right :: rest
     | Conditional (test, yes, no) -> An_expression test :: An_expression yes :: An_expression no :: rest
     | Member { receiver; _ } | Optional_member { receiver; _ } -> An_expression receiver :: rest
     | Index { receiver; key; _ } | Optional_index { receiver; key; _ } -> An_expression receiver :: An_expression key :: rest
     | Call { callee; arguments; _ } | Optional_call { callee; arguments; _ } | New (callee, arguments, _, _) ->
       An_expression callee :: elements arguments rest
-    | Chain inner | Instance (_, inner) -> An_expression inner :: rest
+    | Chain inner -> An_expression inner :: rest
     | Function definition -> function_parts definition rest
     | Written _ -> .
   and write_parts (code : Ast.write) rest =

@@ -1,7 +1,6 @@
 module S = Reader_state
 
-let class_type_argument_refusal made =
-  "a type argument on `new` is read for `Map`, `Set` and `Array`; an instance of `" ^ made ^ "` has its class's type, so write `new " ^ made ^ "(...)`"
+let type_argument_refusal made = "a type argument on `new` is read for `Map` and `Set`: `new " ^ made ^ "` takes none"
 
 let annotated st ~is_proved ~delete : Reader_facts.typed =
   let at = S.at st in
@@ -16,8 +15,6 @@ let annotated st ~is_proved ~delete : Reader_facts.typed =
   ({ shape; written } : Reader_facts.typed)
 
 let annotation st ~is_proved = annotated st ~is_proved ~delete:S.delete_type
-
-let member_annotation st ~is_proved = annotated st ~is_proved ~delete:S.delete_stretch
 
 let made_type st ~made =
   let at = S.at st in
@@ -38,7 +35,7 @@ let made_type st ~made =
     S.set_place st read.next
   | None ->
     S.advance st;
-    S.refuse st (class_type_argument_refusal made)
+    S.refuse st (type_argument_refusal made)
 
 let is_typed (parameter : Reader_facts.parameter) : bool = match parameter.shape with Typed _ -> true | Untyped -> false
 
@@ -112,9 +109,9 @@ let body_returns_closure st : bool =
     scan (Tokens.next (S.at st)) 1
   end
 
-let check_result_said st ~site ~name ~parameters ~(result : Reader_facts.result_type) ~is_constructor =
+let check_result_said st ~site ~name ~parameters ~(result : Reader_facts.result_type) =
   let is_unsaid : bool = match result with Untyped_result -> true | _ -> false in
-  if is_unsaid && (not is_constructor) && List.exists is_typed parameters then begin
+  if is_unsaid && List.exists is_typed parameters then begin
     let named =
       match (name, (S.token_at st site).kind) with
       | Some written, _ -> "`" ^ written ^ "`"

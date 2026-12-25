@@ -8,7 +8,6 @@ trap	4	31	19	Indexed	-
 trap	5	33	30	Indexed	-
 trap	6	33	38	Indexed	-
 trap	7	36	18	Indexed	-
-declared-fields	0
 bindings	12
 binding	0	8	13	Items(i64)
 binding	1	12	16	i64

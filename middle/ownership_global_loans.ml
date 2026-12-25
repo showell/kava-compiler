@@ -77,11 +77,10 @@ let changes_itself ~uses ~(judged : Ownership_freeze.judged) ~function_binding s
 let calls statements called =
   Tree_nodes.iter (fun node -> match node with Tree_nodes.An_expression (Call { callee; _ } | Optional_call { callee; _ }) -> called callee | _ -> ()) statements
 
-let made ~(statements : statement list) ~(uses : Global_uses.t) ~(is_owned_at : int -> bool) ~(is_changing : string -> bool) ~(is_builtin_method : string -> bool) ~argument_hold : t =
+let made ~(statements : statement list) ~(uses : Global_uses.t) ~(is_owned_at : int -> bool) ~(is_builtin_method : string -> bool) ~argument_hold : t =
   let judged : Ownership_freeze.judged =
     { argument_hold = (fun (at : Source_position.t) -> argument_hold at.offset);
       item_roots = item_containers statements;
-      program_method_changes = is_changing;
       may_change_bare = (fun ~callee:_ ~number:_ -> false) }
   in
   let t =

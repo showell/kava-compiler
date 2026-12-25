@@ -29,7 +29,6 @@ uses	17	{name="doubled", index=92, line=15, column=15, role=Read, code=Ordinary}
 uses	18	{name="doubled", index=97, line=15, column=29, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
-ghost_fields	0
 loops	1
 loops	0	{first=17, past=49}
 bodies	2
@@ -57,5 +56,3 @@ contracted_functions	0
 typed_names	0
 signatures	0
 typed_parameters	0
-typed_fields	0
-tree_cuts	0

@@ -31,7 +31,6 @@ type t = {
   binding_shapes : Kava_types.shape Position_map.t;
   operation_shapes : Kava_types.shape Site_map.t;
   signatures : signature Function_map.t;
-  first_declared_field : position option;
   literal_shapes : Kava_types.shape Position_map.t;
   unknown_sites : Known.unknowing Site_map.t;
   unknown_bindings : Known.unknowing Position_map.t;
@@ -42,7 +41,6 @@ let nothing_proved =
     binding_shapes = Position_map.empty;
     operation_shapes = Site_map.empty;
     signatures = Function_map.empty;
-    first_declared_field = None;
     literal_shapes = Position_map.empty;
     unknown_sites = Site_map.empty;
     unknown_bindings = Position_map.empty;
@@ -88,5 +86,3 @@ let signature_added facts number signature =
   if Function_map.mem number facts.signatures then invalid_arg (Printf.sprintf "Typing_facts.signature_added: function %d holds a signature" number);
   { facts with signatures = Function_map.add number signature facts.signatures }
 
-let declared_field_met facts position =
-  match facts.first_declared_field with Some _ -> facts | None -> { facts with first_declared_field = Some position }

@@ -1,2 +1,2 @@
 kava-proved 1
-refused	reader	13	38	type: `Pixel` names no type of this program: declare `type Pixel = <type>;` or `class Pixel`, or name a type it declares
+refused	reader	13	38	type: `Pixel` names no type of this program: declare `type Pixel = <type>;`, or name a type it declares

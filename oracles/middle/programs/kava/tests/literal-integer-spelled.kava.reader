@@ -1,14 +1,15 @@
 kava-reader 1
 file	"literal-integer-spelled.kava"
-strip_edits	8
+strip_edits	9
 strip_edits	0	{start=146, end=151, text=""}
 strip_edits	1	{start=162, end=167, text=""}
 strip_edits	2	{start=196, end=201, text=""}
 strip_edits	3	{start=202, end=207, text=""}
-strip_edits	4	{start=237, end=242, text=""}
-strip_edits	5	{start=262, end=267, text=""}
-strip_edits	6	{start=292, end=299, text=""}
-strip_edits	7	{start=317, end=322, text=""}
+strip_edits	4	{start=224, end=244, text=""}
+strip_edits	5	{start=252, end=255, text=""}
+strip_edits	6	{start=280, end=285, text=""}
+strip_edits	7	{start=310, end=317, text=""}
+strip_edits	8	{start=335, end=340, text=""}
 uses	21
 uses	0	{name="i", index=1, line=3, column=7, role=Bound, code=Ordinary}
 uses	1	{name="j", index=8, line=4, column=5, role=Bound, code=Ordinary}
@@ -17,30 +18,30 @@ uses	3	{name="j", index=16, line=5, column=5, role=Read, code=Ordinary}
 uses	4	{name="f", index=21, line=6, column=10, role=Bound, code=Ordinary}
 uses	5	{name="n", index=23, line=6, column=12, role=Bound, code=Ordinary}
 uses	6	{name="n", index=31, line=7, column=10, role=Read, code=Ordinary}
-uses	7	{name="C", index=35, line=9, column=7, role=Bound, code=Ordinary}
-uses	8	{name="g", index=45, line=12, column=10, role=Bound, code=Ordinary}
-uses	9	{name="xs", index=56, line=15, column=7, role=Bound, code=Ordinary}
-uses	10	{name="k", index=69, line=16, column=7, role=Bound, code=Ordinary}
-uses	11	{name="print_line", index=75, line=17, column=1, role=Read, code=Ordinary}
-uses	12	{name="i", index=78, line=17, column=15, role=Read, code=Ordinary}
-uses	13	{name="j", index=80, line=17, column=20, role=Read, code=Ordinary}
-uses	14	{name="f", index=82, line=17, column=25, role=Read, code=Ordinary}
-uses	15	{name="C", index=88, line=17, column=37, role=Read, code=Ordinary}
-uses	16	{name="n", index=92, line=17, column=41, role=Field, code=Ordinary}
-uses	17	{name="g", index=94, line=17, column=46, role=Read, code=Ordinary}
-uses	18	{name="xs", index=98, line=17, column=53, role=Read, code=Ordinary}
-uses	19	{name="length", index=100, line=17, column=56, role=Field, code=Ordinary}
-uses	20	{name="k", index=102, line=17, column=66, role=Read, code=Ordinary}
-constants	3
+uses	7	{name="c", index=44, line=10, column=7, role=Bound, code=Ordinary}
+uses	8	{name="g", index=55, line=11, column=10, role=Bound, code=Ordinary}
+uses	9	{name="xs", index=66, line=14, column=7, role=Bound, code=Ordinary}
+uses	10	{name="k", index=79, line=15, column=7, role=Bound, code=Ordinary}
+uses	11	{name="print_line", index=85, line=16, column=1, role=Read, code=Ordinary}
+uses	12	{name="i", index=88, line=16, column=15, role=Read, code=Ordinary}
+uses	13	{name="j", index=90, line=16, column=20, role=Read, code=Ordinary}
+uses	14	{name="f", index=92, line=16, column=25, role=Read, code=Ordinary}
+uses	15	{name="c", index=97, line=16, column=33, role=Read, code=Ordinary}
+uses	16	{name="n", index=99, line=16, column=35, role=Field, code=Ordinary}
+uses	17	{name="g", index=101, line=16, column=40, role=Read, code=Ordinary}
+uses	18	{name="xs", index=105, line=16, column=47, role=Read, code=Ordinary}
+uses	19	{name="length", index=107, line=16, column=50, role=Field, code=Ordinary}
+uses	20	{name="k", index=109, line=16, column=60, role=Read, code=Ordinary}
+constants	4
 constants	0	1
-constants	1	56
-constants	2	69
+constants	1	44
+constants	2	66
+constants	3	79
 ghost_names	0
-ghost_fields	0
 loops	0
 bodies	2
 bodies	0	{first=30, past=33}
-bodies	1	{first=51, past=54}
+bodies	1	{first=61, past=64}
 loop_bodies	0
 sites	1
 sites	0	{index=16, kind=GrownBy("j")}
@@ -49,10 +50,10 @@ loop_claims	0
 sizes	0
 functions	2
 functions	0	{name="f", first=30, past=33}
-functions	1	{name="g", first=51, past=54}
+functions	1	{name="g", first=61, past=64}
 bodies_typed	2
 bodies_typed	0	{first=30, past=33, typed=true}
-bodies_typed	1	{first=51, past=54, typed=true}
+bodies_typed	1	{first=61, past=64, typed=true}
 owned_declared	0
 parameter_holds	0
 argument_holds	0
@@ -62,8 +63,3 @@ contracted_functions	0
 typed_names	0
 signatures	0
 typed_parameters	0
-typed_fields	1
-typed_fields	0	{class_name="C", index=37, shape=i32, initializer={first=41, past=42}}
-tree_cuts	2
-tree_cuts	0	{start=236, end=237, text=""}
-tree_cuts	1	{start=243, end=247, text=""}

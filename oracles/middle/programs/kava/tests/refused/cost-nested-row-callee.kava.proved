@@ -2,7 +2,6 @@ kava-proved 1
 traps	2
 trap	0	3	23	Compound("+=")	i32
 trap	1	11	27	Compound("+=")	i32
-declared-fields	0
 bindings	6
 binding	0	1	16	Items(i32)
 binding	1	2	7	i32

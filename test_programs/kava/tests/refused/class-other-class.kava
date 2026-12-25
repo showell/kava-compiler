@@ -1,8 +1,0 @@
-class A {
-  n: number = 0;
-}
-class B {
-  m: number = 0;
-}
-const a: A = new B();
-print_line(`${a}`);

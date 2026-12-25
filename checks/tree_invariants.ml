@@ -37,7 +37,7 @@ let rec expression (v : visitor) (e : Ast.js_expression) =
             match part with Field { value; _ } -> each value | Object_spread (source, position) -> Work (fun () -> at position; [ each source ]))
           parts
       | Unary { operand; position; _ } -> at position; [ each operand ]
-      | Binary { left; right; position; _ } | Instance_of (left, right, _, position) -> at position; [ each left; each right ]
+      | Binary { left; right; position; _ } -> at position; [ each left; each right ]
       | Logical (_, left, right) -> [ each left; each right ]
       | Conditional (test, yes, no) -> [ each test; each yes; each no ]
       | Written (Nested (Assign { target = written; value; position; operator_position; _ })) -> at position; at operator_position; [ target v written; each value ]
@@ -48,8 +48,7 @@ let rec expression (v : visitor) (e : Ast.js_expression) =
         at position; each callee :: Long_lists.map (element v) arguments
       | Chain inner -> [ each inner ]
       | Function definition -> [ function_shape v definition ]
-      | Written (Nested (Destructure (bound, value, position))) -> at position; [ pattern v bound; each value ]
-      | Instance (_, table) -> [ each table ])
+      | Written (Nested (Destructure (bound, value, position))) -> at position; [ pattern v bound; each value ])
 
 and element v (e : Ast.js_element) =
   match e with Single inner -> expression v inner | Spread (inner, position) -> Work (fun () -> v.on_position None position; [ expression v inner ])
@@ -244,8 +243,8 @@ let check_origins (tokens : Lexer.token list) (tree : Ast.js_program) =
         broken "F1: the desugared name %S has a Written position, %d:%d" (Option.get name) place.line place.column
     | Desugared -> (
       match token with
-      | Some (Lexer.Name ("class" | "super" | "function")) -> ()
-      | _ -> broken "F1: a Desugared position at %d:%d sits at no `class`, `super` or `function` token" place.line place.column)
+      | Some (Lexer.Name "function") -> ()
+      | _ -> broken "F1: a Desugared position at %d:%d sits at no `function` token" place.line place.column)
   in
   let on_parameter (parameter : Ast.parameter_name) =
     if parameter.position.origin = Written then
@@ -273,14 +272,14 @@ let operands (e : Ast.js_expression) : Ast.js_expression list =
   | Array_lit (elements, _) -> element_values elements
   | Object_lit (parts, _) -> Long_lists.map (fun (part : Ast.js_object_part) -> match part with Field { value; _ } -> value | Object_spread (source, _) -> source) parts
   | Unary { operand; _ } -> [ operand ]
-  | Binary { left; right; _ } | Logical (_, left, right) | Instance_of (left, right, _, _) -> [ left; right ]
+  | Binary { left; right; _ } | Logical (_, left, right) -> [ left; right ]
   | Conditional (test, yes, no) -> [ test; yes; no ]
   | Written (Nested (Assign { target; value; _ })) -> Long_lists.append (target_operands target) [ value ]
   | Written (Nested (Update { target; _ })) -> target_operands target
   | Member { receiver; _ } | Optional_member { receiver; _ } -> [ receiver ]
   | Index { receiver; key; _ } | Optional_index { receiver; key; _ } -> [ receiver; key ]
   | Call { callee; arguments; _ } | Optional_call { callee; arguments; _ } | New (callee, arguments, _, _) -> callee :: element_values arguments
-  | Chain inner | Instance (_, inner) -> [ inner ]
+  | Chain inner -> [ inner ]
   | Function definition -> (match definition.statements with [ Return body ] -> [ body ] | _ -> [])
   | Written (Nested (Destructure (_, value, _))) -> [ value ]
 
@@ -506,7 +505,6 @@ let check_operand_extents (tokens : Lexer.token array) index_starting (tree : As
       let body = if Array.length operands = 1 then Some (operands.(0), extents.(0)) else None in
       function_extent "a function" definition.position body
     | Chain _ -> extents.(0)
-    | Instance _ -> Unwritten
     | Logical (operator, _, _) -> sequence "a logical operator" operands extents [| logical_spelling operator |]
     | Conditional _ -> sequence "a conditional" operands extents [| "?"; ":" |]
     | Written (Nested (Destructure (_, _, position))) ->
@@ -528,14 +526,6 @@ let check_operand_extents (tokens : Lexer.token array) index_starting (tree : As
          end
          else if Array.length operands > 1 then broken "F6: %s has arguments but no `(` after its callee" what
          else placed p callee.last)
-    | Instance_of (_, _, _, position) ->
-      let what = where "an instanceof" position in
-      let p = token_index what position in
-      ignore (starting 1 what ~own_paren:(-1) (p + 1));
-      (match ending 0 what ~own_paren:(-1) (p - 1) with Some left -> placed left.first (p + 1) | None -> Unwritten)
-    | Member { position; _ } when position.origin = Desugared && (match Hashtbl.find_opt index_starting position.offset with Some p -> is_at p (Name "super") && is_at (p + 1) (Punct ".") | None -> false) ->
-      let p = token_index "a `super` member" position in
-      placed p (p + 2)
     | Binary { position; _ } | Unary { position; _ } | Written (Nested (Assign { position; _ })) | Written (Nested (Update { position; _ })) | Member { position; _ } | Optional_member { position; _ }
     | Index { position; _ } | Optional_index { position; _ } | Call { position; _ } | Optional_call { position; _ }
       when position.origin = Desugared ->
@@ -611,12 +601,8 @@ let check_operand_extents (tokens : Lexer.token array) index_starting (tree : As
               last_argument_held what operands extents ~opening:(callee.last + 1) ~closing;
               placed p closing
             end
-            else if Array.length operands > 1 then broken "F6: %s has arguments but no `(` after its class" what
+            else if Array.length operands > 1 then broken "F6: %s has arguments but no `(` after its callee" what
             else placed p callee.last)
-        | Name "super" ->
-          let closing = bracket_partner what (p + 1) in
-          last_argument_held what operands extents ~opening:(p + 1) ~closing;
-          placed p closing
         | Punct ("(" | "?.") ->
           let opening = if is_at p (Punct "?.") then p + 1 else p in
           expect what opening (Punct "(");
@@ -850,14 +836,14 @@ let check_bindings (resolved : Resolve.js_resolved_program) =
         | Array_lit (elements, _) -> Long_lists.map (element stack) elements
         | Object_lit (parts, _) -> Long_lists.map (fun (part : Ast.js_object_part) -> match part with Field { value; _ } -> each value | Object_spread (source, _) -> each source) parts
         | Unary { operand; _ } -> [ each operand ]
-        | Binary { left; right; _ } | Logical (_, left, right) | Instance_of (left, right, _, _) -> [ each left; each right ]
+        | Binary { left; right; _ } | Logical (_, left, right) -> [ each left; each right ]
         | Conditional (test, yes, no) -> [ each test; each yes; each no ]
         | Written (Nested (Assign { target = written; value; _ })) -> [ target stack written; each value ]
         | Written (Nested (Update { target = written; _ })) -> [ target stack written ]
         | Member { receiver; _ } | Optional_member { receiver; _ } -> [ each receiver ]
         | Index { receiver; key; _ } | Optional_index { receiver; key; _ } -> [ each receiver; each key ]
         | Call { callee; arguments; _ } | Optional_call { callee; arguments; _ } | New (callee, arguments, _, _) -> each callee :: Long_lists.map (element stack) arguments
-        | Chain inner | Instance (_, inner) -> [ each inner ]
+        | Chain inner -> [ each inner ]
         | Function definition -> [ function_shape stack definition ]
         | Written (Nested (Destructure (bound, value, _))) -> [ pattern stack bound; each value ])
   and element stack (e : Ast.js_element) = match e with Single inner | Spread (inner, _) -> expression stack inner
@@ -944,91 +930,3 @@ let check_bindings (resolved : Resolve.js_resolved_program) =
   in
   run [ block [] (Ast.as_block resolved.tree) ];
   Hashtbl.length place_of_binding
-
-let check_classes (tree : Ast.js_program) (classes : Class_desugaring.class_table) =
-  let met = Hashtbl.create 16 in
-  let key_of_class_name = Hashtbl.create 16 in
-  Class_desugaring.Offset_map.iter (fun key (entry : Class_desugaring.class_entry) -> Hashtbl.replace key_of_class_name entry.class_name key) classes;
-  let takes_this (f : Ast.js_function_definition) : bool = match (Ast.parameter_bindings f.parameters) with first :: _ -> first.name = "this" | [] -> false in
-  let class_met (maker : Ast.js_function_definition) (declarators : Ast.js_declarator list) =
-    let key = maker.position.offset in
-    let where = Printf.sprintf "the class at %d:%d (byte %d)" maker.position.line maker.position.column key in
-    if Hashtbl.mem met key then broken "F8: two classes in the tree at byte %d" key;
-    Hashtbl.replace met key ();
-    let entry : Class_desugaring.class_entry =
-      match Class_desugaring.Offset_map.find_opt key classes with Some entry -> entry | None -> broken "F8: %s has no class table entry" where
-    in
-    (match maker.name with
-     | Some name when name = entry.class_name -> ()
-     | _ -> broken "F8: %s's entry is named `%s`, not its maker's name" where entry.class_name);
-    if maker.number <> entry.maker_number then broken "F8: %s's entry gives maker %d, but its maker is function %d" where entry.maker_number maker.number;
-    let positions = Long_lists.map (fun (declarator : Ast.js_declarator) -> declarator.position) declarators in
-    if positions <> entry.declarator_positions then broken "F8: %s's entry holds %d declarator positions, not its %d declarators'" where (List.length entry.declarator_positions) (List.length positions);
-    List.iter
-      (fun (position : Source_position.t) ->
-        if position.origin <> Desugared || position.offset <> key then broken "F8: %s has a declarator position at %d:%d that is not Desugared at its keyword" where position.line position.column)
-      entry.declarator_positions;
-    let declared_functions = Hashtbl.create 8 and own_in_tree = Hashtbl.create 8 in
-    let own_met (static : bool) name (f : Ast.js_function_definition) = Hashtbl.replace own_in_tree (static, name, f.number) (ref false) in
-    List.iter
-      (fun (declarator : Ast.js_declarator) ->
-        match (declarator.pattern, declarator.init) with
-        | Leaf (To_name (name, _, _)), Some (Function f) ->
-          Hashtbl.replace declared_functions f.number f;
-          if f.form = Ordinary && not (takes_this f) then own_met true name f
-        | _, Some (Function f) -> Hashtbl.replace declared_functions f.number f
-        | _, Some (Object_lit (parts, _)) ->
-          List.iter
-            (fun (part : Ast.js_object_part) -> match part with Field { key; value = Function f } when f.form = Method && takes_this f -> own_met false key f | _ -> ())
-            parts
-        | _ -> ())
-      declarators;
-    (match Hashtbl.find_opt declared_functions entry.constructor_number with
-     | Some f when f.form = Ordinary && takes_this f -> ()
-     | _ -> broken "F8: %s's constructor number %d names no Ordinary function of its declarators taking `this`" where entry.constructor_number);
-    List.iter
-      (fun (own : Class_desugaring.class_method) ->
-        let name_in_tree = if own.is_static then Class_desugaring.static_name entry.class_name own.method_name else own.method_name in
-        let what = if own.is_static then "static" else "method" in
-        match Hashtbl.find_opt own_in_tree (own.is_static, name_in_tree, own.method_number) with
-        | Some matched when not !matched -> matched := true
-        | Some _ -> broken "F8: %s's %s `%s` (function %d) has two entries" where what own.method_name own.method_number
-        | None -> broken "F8: %s's %s `%s` (function %d) is none of the class's own %ss in the tree" where what own.method_name own.method_number what)
-      entry.own_methods;
-    let unmatched =
-      Hashtbl.fold
-        (fun ((_, _, number) as own) matched least ->
-          match least with Some (_, _, least_number) when least_number < number -> least | _ -> if !matched then least else Some own)
-        own_in_tree None
-    in
-    (match unmatched with
-     | Some (static, name, number) -> broken "F8: %s's own %s `%s` (function %d) has no entry" where (if static then "static" else "method") name number
-     | None -> ());
-    let lineage =
-      match maker.statements with
-      | Declare (_, [ { init = Some (Instance (lineage, _)); _ } ]) :: _ -> lineage
-      | _ -> broken "F8: %s's maker makes no instance first" where
-    in
-    let parent_in_lineage = match lineage with _ :: parent :: _ -> Some parent | _ -> None in
-    if parent_in_lineage <> entry.parent_name then broken "F8: %s's entry names a parent its instances' lineage does not" where;
-    match entry.parent_name with
-    | None -> ()
-    | Some parent ->
-      let keyed_before = match Hashtbl.find_opt key_of_class_name parent with Some parent_key -> parent_key < key | None -> false in
-      if not keyed_before then broken "F8: %s's parent `%s` has no entry before it" where parent
-  in
-  let on_statement (s : Ast.js_statement) =
-    match s with
-    | Declare (_, declarators) -> (
-      let makers =
-        List.filter_map (fun (declarator : Ast.js_declarator) -> match declarator.init with Some (Function f) when f.form = Makes_instances -> Some f | _ -> None) declarators
-      in
-      match makers with
-      | [] -> ()
-      | [ maker ] -> class_met maker declarators
-      | _ -> broken "F8: one declaration holds %d makers" (List.length makers))
-    | _ -> ()
-  in
-  block { on_expression = (fun _ -> ()); on_function_start = (fun () -> ()); on_function = (fun _ -> ()); on_position = (fun _ _ -> ()); on_parameter = ignore; on_pattern = ignore; on_statement } tree;
-  Class_desugaring.Offset_map.iter (fun key (entry : Class_desugaring.class_entry) -> if not (Hashtbl.mem met key) then broken "F8: the entry for `%s` at byte %d is no class in the tree" entry.class_name key) classes;
-  Hashtbl.length met

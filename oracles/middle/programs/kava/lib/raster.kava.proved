@@ -118,7 +118,6 @@ trap	114	334	30	Stepped(Increment)	i32
 trap	115	335	19	Remainder	i64
 trap	116	336	7	Divided	i64
 trap	117	357	30	Stepped(Increment)	i32
-declared-fields	0
 bindings	144
 binding	0	50	7	i64
 binding	1	51	7	i64

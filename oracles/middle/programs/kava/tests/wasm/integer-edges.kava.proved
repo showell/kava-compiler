@@ -28,7 +28,6 @@ trap	24	51	29	Stepped(Increment)	i32
 trap	25	52	15	Overflow	i32
 trap	26	54	28	Remainder	i32
 trap	27	54	40	Overflow	i32
-declared-fields	0
 bindings	14
 binding	0	12	5	i64
 binding	1	14	5	number

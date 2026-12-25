@@ -5,7 +5,7 @@ let fault_of text = match Lexer.tokens text with Ok _ -> None | Error (fault : L
 let state_of text : Parser_basics.state =
   match Lexer.tokens text with
   | Error _ -> failwith ("the lexer refused " ^ text)
-  | Ok tokens -> Parser_basics.start tokens ~class_names:[]
+  | Ok tokens -> Parser_basics.start tokens
 
 let () =
   check "a Latin-1 byte in a string is a fault" (fault_of "let s = \"caf\xe9\";" = Some "a source that is not UTF-8");
@@ -53,17 +53,9 @@ let () =
   check "the first repeated name" (Scope_layout.repeated_name [ "a"; "b"; "b"; "a" ] = Some "b");
   check "no name repeated" (Scope_layout.repeated_name [ "a"; "b" ] = None);
   let parse_fault text = match Parser.unresolved_program text with Ok _ -> "parsed" | Error (fault : Lexer.fault) -> fault.why in
-  check "two classes of one name are refused" (parse_fault "class A {} class A {}" = "unsupported: two classes named `A`");
-  check "two classes of two names parse" (parse_fault "class A {} class B {}" = "parsed");
-  check "a derived constructor without super(...) is refused"
-    (parse_fault "class A {} class B extends A { constructor() { this.x = 1; } }" = "unsupported: a derived class's constructor without `super(...)`");
-  check "a derived constructor calling super(...) first parses" (parse_fault "class A {} class B extends A { constructor() { super(); this.x = 1; } }" = "parsed");
-  check "a constructor returning a value is refused" (parse_fault "class A { constructor() { return 1; } }" = "unsupported: a constructor that returns a value");
-  check "a constructor's bare return parses" (parse_fault "class A { constructor() { return; } }" = "parsed");
-  check "super.m of a method the parent has parses" (parse_fault "class A { m() {} } class B extends A { m() { return super.m(); } }" = "parsed");
-  check "super.m of a method the parent lacks is refused"
-    (parse_fault "class A { m() {} } class B extends A { n() { return super.n(); } }" = "unsupported: `super.n`, which no parent class has");
-  check "extends of a class not declared above is refused" (parse_fault "class B extends A {}" = "unsupported: `extends` of anything but a class declared above");
+  check "a class is refused by name (Steve 12-25: \"Let's eliminate classes from kava for now\")" (parse_fault "class A {}" = "unsupported: classes: Kava has no classes: use a record type and functions that take it, as `benchmark_kava_programs/bank.kava` does");
+  check "a class expression gets the same refusal" (parse_fault "const A = class {};" = "unsupported: classes: Kava has no classes: use a record type and functions that take it, as `benchmark_kava_programs/bank.kava` does");
+  check "near miss: a name `klass` reads" (parse_fault "const klass = 1;" = "parsed");
   check "the offset of `bc` in \"a\\n  bc\" is 4, on line 2, column 3"
     (match Lexer.tokens "a\n  bc" with
      | Ok [ _; second; _ ] -> second.position = { line = 2; column = 3; offset = 4; origin = Written }
@@ -94,26 +86,6 @@ let () =
     (match Parser.unresolved_program "expect 1 === 1\n" with Error fault -> fault.why = "expected `;` after an `expect`" | Ok _ -> false);
   check "near miss: `expect` read as a member or assigned is no expect; `expect (a)` is one, as kava reads it"
     (match Parser.unresolved_program "expect.a;\nexpect = 1;\nexpect(1);\n" with Ok { items = [ Ast.Statement _; Ast.Statement _; Ast.Expect _ ]; _ } -> true | _ -> false);
-  let class_declarators text =
-    match Parser.unresolved_program text with Ok { items = [ Ast.Statement (Ast.Declare (_, declarators)) ]; _ } -> declarators | _ -> []
-  in
-  check "a class's maker and its `this` parameter are Desugared at `class`"
-    (match class_declarators "class A { m(x) {} }" with
-     | [ table; construct; maker ] ->
-       table.position = { line = 1; column = 1; offset = 0; origin = Desugared }
-       && (match construct.init with
-           | Some (Function { parameters = { each = [ Named_parameter this ]; _ }; position; _ }) -> this.name = "this" && this.position.origin = Desugared && position.origin = Desugared
-           | _ -> false)
-       && (match maker.init with Some (Function { position; _ }) -> position.origin = Desugared | _ -> false)
-     | _ -> false);
-  check "near miss: a written method's own parameter stays Written, after the desugared `this`"
-    (match class_declarators "class A { m(x) {} }" with
-     | [ table; _; _ ] -> (
-       match table.init with
-       | Some (Object_lit ([ Field { value = Function { parameters = { each = [ Named_parameter this; Named_parameter x ]; _ }; _ }; _ } ], _)) ->
-         this.position.origin = Desugared && x.position = { line = 1; column = 13; offset = 12; origin = Written }
-       | _ -> false)
-     | _ -> false);
   let expression_of text =
     match Parser.unresolved_program text with Ok { items = [ Ast.Statement (Ast.Expression e) ]; _ } -> Some e | _ -> None
   in
@@ -154,18 +126,18 @@ let () =
            _ } ->
        captured = outer && parameter <> outer && parameter = Binding.nth base 0
      | _ -> false);
-  check "a fault's position: the second `A` of `class A {} class A {}`"
-    (match Parser.unresolved_program "class A {} class A {}" with
-     | Error fault -> fault.position = { line = 1; column = 18; offset = 17; origin = Written }
+  check "a fault's position: the `class` of `let a = 1; class A {}`"
+    (match Parser.unresolved_program "let a = 1; class A {}" with
+     | Error fault -> fault.position = { line = 1; column = 12; offset = 11; origin = Written }
      | Ok _ -> false);
   check "a parameter's name declared again by `let` is refused"
     (parse_fault "function f(a) { let a = 1; }" = "SyntaxError: Identifier 'a' has already been declared");
   check "a parameter's name declared again by a function parses" (parse_fault "function f(a) { function a() {} }" = "parsed");
   check "Number#toString of 1e17" (Number_text.number_text 1e17 = "100000000000000000");
   let tokens = match Lexer.tokens "a" with Ok tokens -> tokens | Error _ -> [] in
-  check "the parser starts on tokens that end with End" (Parser_basics.is_end (Parser_basics.next_state (Parser_basics.start tokens ~class_names:[])));
+  check "the parser starts on tokens that end with End" (Parser_basics.is_end (Parser_basics.next_state (Parser_basics.start tokens)));
   check "tokens without End are refused"
-    (match Parser_basics.start (List.filter (fun (token : Lexer.token) -> token.kind <> End) tokens) ~class_names:[] with _ -> false | exception Invalid_argument _ -> true);
+    (match Parser_basics.start (List.filter (fun (token : Lexer.token) -> token.kind <> End) tokens) with _ -> false | exception Invalid_argument _ -> true);
   let outcome text =
     match Parser.unresolved_program text with
     | Ok _ -> "parsed"
@@ -208,16 +180,8 @@ let () =
   check_outcome "a member assigned to" "f().x = 1;" "parsed";
   check_outcome "an unclosed template substitution" "x = `a${b c}`;" "1:11 expected `}` to close a template's `${`, found `c`";
   check_outcome "a closed template substitution" "x = `a${b}c`;" "parsed";
-  check_outcome "two constructors" "class A { constructor() {} constructor() {} }" "1:28 SyntaxError: A class may only have one constructor";
-  check_outcome "a constructor and a method" "class A { constructor() {} m() {} }" "parsed";
-  check_outcome "two static methods of one name" "class A { static m() {} static m() {} }" "1:32 unsupported: two static methods named `m`";
-  check_outcome "a static and an instance method of one name" "class A { static m() {} m() {} }" "parsed";
-  check_outcome "super(...) twice" "class A {} class B extends A { constructor() { super(); super(); } }" "1:57 unsupported: `super(...)` called twice";
-  check_outcome "this before super(...)" "class A {} class B extends A { constructor() { this.x = 1; super(); } }" "1:60 unsupported: `this` before `super(...)`";
-  check_outcome "this outside a class" "function f() { return this; }" "1:23 unsupported: `this` outside a class's constructor and methods";
-  check_outcome "this in a method" "class A { m() { return this; } }" "parsed";
-  check_outcome "a static method assigned to" "class A { static m() {} } A.m = 1;" "1:27 unsupported: assigning to a class's static method or to `super`'s";
-  check_outcome "a static method called" "class A { static m() {} } A.m();" "parsed";
+  check_outcome "`this`, which only a class had" "function f() { return this; }" "1:23 `this` can't start an expression";
+  check_outcome "`super`, which only a class had" "function f() { return super.m(); }" "1:23 `super` can't start an expression";
   check_outcome "an exponent without digits" "x = 1e+;" "1:5 a number whose exponent has no digits";
   check_outcome "an exponent with digits" "x = 1e+5 + .5;" "parsed";
   check_outcome "a binary number" "x = 0b1;" "1:5 unsupported: an octal or binary number";
@@ -279,8 +243,8 @@ let () =
   check_outcome "continue to a loop's label" "a: while (x) { continue a; }" "parsed";
   check_outcome "break to an undefined label" "break b;" "1:1 SyntaxError: Undefined label 'b'";
   check_outcome "break to a block's label" "b: { break b; }" "parsed";
-  check_outcome "instanceof of a name no class has" "x instanceof Foo;" "1:3 unsupported: `instanceof` of anything but a class's name";
-  check_outcome "instanceof of a class" "class Foo {} x instanceof Foo;" "parsed";
+  check_outcome "instanceof" "x instanceof Foo;" "1:3 unsupported: `instanceof`";
+  check_outcome "near miss: a comparison" "x < Foo;" "parsed";
   check_outcome "for ... in" "for (let k in o) {}" "1:6 unsupported: `for ... in` (use `for ... of` over Object.keys)";
   check_outcome "for ... of" "for (let k of o) {}" "parsed";
   check_outcome "new.target" "new.target;" "1:4 unsupported: `new.target`";
@@ -293,20 +257,9 @@ let () =
   check_outcome "another key in an object literal" "({proto: 1});" "parsed";
   check_outcome "a getter in an object literal" "({ get x() {} });" "1:4 unsupported: getters, setters and async methods";
   check_outcome "a property named get" "({ get: 1 });" "parsed";
-  check_outcome "super in a static method" "class A { static m() { super.m(); } }" "1:24 unsupported: `super` in a static method";
-  check_outcome "super.m in a derived class's method" "class A { m() {} } class B extends A { m() { super.m(); } }" "parsed";
-  check_outcome "super.m in a constructor" "class A {} class B extends A { constructor() { super.m(); } }" "1:48 unsupported: `super.method` in a constructor";
-  check_outcome "super() in a constructor" "class A {} class B extends A { constructor() { super(); } }" "parsed";
-  check_outcome "a class that never ends" "class A {" "1:10 a class that never ends (expected `}`)";
-  check_outcome "a class that ends" "class A {}" "parsed";
-  let out_of_scope = "unsupported: `extends A`, a class declared in a block, a switch or a function that has ended (declare it in this scope or one around it)" in
-  check_outcome "extends of a class declared in a function that has ended" "function f() { class A {} } class B extends A {}" ("1:45 " ^ out_of_scope);
-  check_outcome "extends of a class declared in a block that has ended" "{ class A {} } class B extends A {}" ("1:32 " ^ out_of_scope);
-  check_outcome "extends of a class declared earlier in the same scope" "function f() { class A {} class B extends A {} }" "parsed";
-  check_outcome "extends of a class declared earlier in an enclosing scope" "class A {} function f() { class B extends A {} }" "parsed";
   let type_argument = "a type argument on `new` is kava's, read in a .kava file; JavaScript reads `new Set<i64>(xs)` as the comparisons `(new Set < i64) > (xs)`" in
   check_outcome "a Set's type argument on new, read as TypeScript reads it (Steve 12-17: \"We generally want to match TypeScript more than JavaScript\")" "const s = new Set<i64>([1]);" "parsed";
-  check_outcome "a type argument on a class's new" "const s = new Foo<i64>([1]);" ("1:18 " ^ type_argument);
+  check_outcome "a type argument on another name's new" "const s = new Foo<i64>([1]);" ("1:18 " ^ type_argument);
   check_outcome "new's instance compared, in parentheses" "const b = (new Set) < 3;" "parsed";
   check_outcome "new's instance compared, after its arguments" "const b = new Set() < 3;" "parsed";
   check_outcome "a function as an if's lone body" "if (x) function f() {}" "1:8 unsupported: a function declared as the lone body of `if`, `while` or `for` (put it in a block)";
@@ -316,7 +269,6 @@ let () =
   check_outcome "in" "\"a\" in o;" "1:5 unsupported: `in`";
   check_outcome "plus" "\"a\" + o;" "parsed";
   check_outcome "the lexer's fault, before the parse" "let s = \"open;" "1:9 a string that never ends";
-  check_outcome "a class named twice, before the parse" "class A {} class A {}" "1:18 unsupported: two classes named `A`";
   let slot_of library text name =
     match Front_end.resolved_program text library with
     | Error (fault : Lexer.fault) -> "fault: " ^ fault.why

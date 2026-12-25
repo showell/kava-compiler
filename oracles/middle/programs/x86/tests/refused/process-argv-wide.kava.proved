@@ -1,7 +1,6 @@
 kava-proved 1
 traps	1
 trap	0	5	27	Indexed	-
-declared-fields	0
 bindings	0
 expressions	3
 expression	0	5	22	Member	Items(string)

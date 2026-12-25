@@ -7,7 +7,6 @@ trap	3	14	20	Overflow	i64
 trap	4	14	40	Converted(i32)	i32
 trap	5	14	27	Kept	i64
 trap	6	14	25	Overflow	i64
-declared-fields	0
 bindings	6
 binding	0	5	16	i32
 binding	1	8	14	i64

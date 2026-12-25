@@ -10,7 +10,6 @@ trap	6	19	20	Wrapped	i32
 trap	7	19	54	Wrapped	i32
 trap	8	19	84	Wrapped	i32
 trap	9	21	44	Divided	i32
-declared-fields	0
 bindings	9
 binding	0	5	14	i32
 binding	1	5	22	i32

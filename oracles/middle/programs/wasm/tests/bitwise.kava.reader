@@ -80,7 +80,6 @@ uses	74	{name="flags", index=336, line=54, column=15, role=Read, code=Ordinary}
 uses	75	{name="flags", index=338, line=54, column=24, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
-ghost_fields	0
 loops	2
 loops	0	{first=178, past=215}
 loops	1	{first=249, past=273}
@@ -114,5 +113,3 @@ contracted_functions	0
 typed_names	0
 signatures	0
 typed_parameters	0
-typed_fields	0
-tree_cuts	0

@@ -26,7 +26,6 @@ uses	15	{name="total", index=63, line=13, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	31
 ghost_names	0
-ghost_fields	0
 loops	1
 loops	0	{first=28, past=39}
 bodies	2
@@ -55,5 +54,3 @@ contracted_functions	0
 typed_names	0
 signatures	0
 typed_parameters	0
-typed_fields	0
-tree_cuts	0

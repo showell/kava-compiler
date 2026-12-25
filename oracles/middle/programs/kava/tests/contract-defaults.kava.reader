@@ -63,7 +63,6 @@ constants	2	91
 constants	3	113
 constants	4	133
 ghost_names	0
-ghost_fields	0
 loops	1
 loops	0	{first=129, past=150}
 bodies	5
@@ -101,5 +100,3 @@ contracted_functions	1	{site=150, name="m", parameters=[{name="n", shape=Typed(i
 typed_names	0
 signatures	0
 typed_parameters	0
-typed_fields	0
-tree_cuts	0

@@ -1,4 +1,4 @@
-type 'w resolved = private { tree : 'w Ast.source_written_program; classes : Class_desugaring.class_table; binding_count : int; function_count : int }
+type 'w resolved = private { tree : 'w Ast.source_written_program; binding_count : int; function_count : int }
 
 type resolved_program = Ast.kava resolved
 

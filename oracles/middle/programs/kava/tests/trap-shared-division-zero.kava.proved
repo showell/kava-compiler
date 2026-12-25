@@ -2,7 +2,6 @@ kava-proved 1
 traps	2
 trap	0	5	18	Divided	i64
 trap	1	6	20	Remainder	i64
-declared-fields	0
 bindings	4
 binding	0	4	16	i64
 binding	1	4	24	i64

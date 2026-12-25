@@ -1,2 +1,2 @@
 kava-found 1
-refused	reader	34	95	type: `FontStyle` names no type of this program: declare `type FontStyle = <type>;` or `class FontStyle`, or name a type it declares
+refused	reader	34	95	type: `FontStyle` names no type of this program: declare `type FontStyle = <type>;`, or name a type it declares

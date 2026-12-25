@@ -14,7 +14,6 @@ trap	10	52	36	Stepped(Increment)	i32
 trap	11	62	14	Overflow	i32
 trap	12	65	31	Stepped(Increment)	i32
 trap	13	65	36	Compound("+=")	i32
-declared-fields	0
 bindings	23
 binding	0	6	16	Items(i64)
 binding	1	7	7	i64

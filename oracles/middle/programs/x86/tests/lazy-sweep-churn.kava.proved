@@ -2,7 +2,6 @@ kava-proved 1
 traps	2
 trap	0	29	5	Compound("+=")	i32
 trap	1	40	48	Text_read	-
-declared-fields	0
 bindings	12
 binding	0	10	10	number
 binding	1	12	10	number

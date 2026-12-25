@@ -1,7 +1,6 @@
 kava-proved 1
 traps	1
 trap	0	38	11	Kept	number
-declared-fields	0
 bindings	10
 binding	0	8	16	number
 binding	1	12	16	number

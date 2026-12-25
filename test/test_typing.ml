@@ -37,7 +37,7 @@ let () =
   let facts = Typing_facts.nothing_proved in
   check "nothing proved holds nothing"
     (Typing_facts.Position_map.is_empty facts.binding_shapes && Typing_facts.Site_map.is_empty facts.operation_shapes
-    && Typing_facts.Function_map.is_empty facts.signatures && facts.first_declared_field = None);
+    && Typing_facts.Function_map.is_empty facts.signatures);
   let one = Typing_facts.binding_added facts (written_at 4) Number in
   same_text "a binding added is found by its offset, its line aside"
     (match Typing_facts.Position_map.find_opt { (written_at 4) with line = 3 } one.binding_shapes with Some shape -> Kava_types.spelling shape | None -> "none")
@@ -59,8 +59,6 @@ let () =
   check "a literal's type again is no change (a literal walked twice)"
     (Typing_facts.Position_map.cardinal (Typing_facts.literal_added literal (written_at 6) (Whole I64)).literal_shapes = 1);
   refuses "near miss: a literal given another type is refused" (fun () -> Typing_facts.literal_added literal (written_at 6) Number);
-  let fielded = Typing_facts.declared_field_met (Typing_facts.declared_field_met facts (written_at 10)) (written_at 20) in
-  check "the first declared field met is kept" (Option.map (fun (p : Source_position.t) -> p.offset) fielded.first_declared_field = Some 10);
   check "the compound assignments that trap" (List.filter_map Trap.compound_assignment [ Add; Subtract; Multiply; Remainder ] = [ Add_assign; Subtract_assign; Multiply_assign; Remainder_assign ]);
   check "near miss: a division, a power, a shift and a comparison make none" (List.filter_map Trap.compound_assignment [ Divide; Power; Shift_left; Less ] = [])
 
@@ -112,12 +110,7 @@ let () =
   check "near miss: a literal fits no place by itself" (not (Typing_shapes.is_fit Literal Number));
   check "a declared record fits its fields in another order (equal by spelling)"
     (Typing_shapes.is_fit (Declared (Record [ ("a", Text); ("b", Whole I32) ])) record);
-  check "a class named `number` is a class, not the type `number`"
-    (not (Kava_types.equal (Instance "number") Number) && not (Typing_shapes.is_fit (Declared (Instance "number")) Number) && not (Typing_shapes.is_numeric (Instance "number")));
-  check "near miss: arrays of each differ too, though they spell alike" (Kava_types.spelling (Array_of (Instance "number")) = "number[]" && not (Kava_types.equal (Array_of (Instance "number")) (Array_of Number)));
-  check "near miss: a class is its own type" (Kava_types.equal (Array_of (Instance "number")) (Array_of (Instance "number")));
   check "a function's evidence is a function" (Typing_shapes.evidence (Known.unknown Unnamed Is_function) = A_function);
-  check "near miss: a class is unproved" (Typing_shapes.evidence (Known.unknown Unnamed Is_class) = Unproved);
   check "an operand's provenance" (Typing_shapes.operand (Declared Text) = Typed_operand (Text, Declared_type) && Typing_shapes.operand (Plain Text) = Typed_operand (Text, Inferred_type));
   check "split answers a fresh string array" (Typing_shapes.text_method_answer "split" = Some (Array_of Text));
   check "near miss: `localeCompare` has no listed answer" (Typing_shapes.text_method_answer "localeCompare" = None);
@@ -168,8 +161,6 @@ let () =
   same_text "a declared value of another type: the place typed as it"
     (refusal ~text:"\"x\"" (Declared Text) "`r.a`" Number)
     "`\"x\"` is string, and `r.a` is number: type `r.a` as `string`";
-  same_text "a subclass's instance in its parent's place, unless the walk fits it" (refusal ~text:"B()" (Declared (Instance "B")) "`a`" (Instance "A"))
-    "`B()` is B, and `a` is A: type `a` as `B`";
   same_text "a number for an i32: the rounding named" (refusal ~text:"Infinity" (Declared Number) "`n`" (Whole I32))
     "`Infinity` is number, and `n` is i32: a number may hold a fraction or NaN, so name the rounding: `to_i32(math_floor(Infinity))`";
   same_text "a division for an i32: div_trunc named too" (refusal ~is_division:true ~text:"n / 2" (Declared Number) "`half`'s result" (Whole I32))
@@ -274,162 +265,6 @@ let () =
     "`**` takes two i32s or two i64s (an integer literal takes the other side's type); a power of numbers is `math_pow(x, y)` from kava/lib/math.kava, with no operator";
   same_text "an operator's verb and compound" (Typing_texts.operator_verb Remainder ^ "|" ^ Typing_texts.operator_verb Less ^ "|" ^ Typing_texts.operator_verb Shift_left ^ "|" ^ Typing_texts.compound_text Shift_right_unsigned)
     "takes the remainder of|compares|combines|>>>="
-
-let owned text = match Kava_program.owned ~file:"t.kava" text with Ok owned -> owned | Error refusal -> failwith ("refused: " ^ refusal.why)
-
-let class_outcome text =
-  match Kava_program.owned ~file:"t.kava" text with
-  | Error refusal -> "before typing: " ^ refusal.why
-  | Ok owned -> (
-    match Class_checks.checked_classes owned.reader owned.types owned.tree with
-    | Ok _ -> "ok"
-    | Error refusal -> Printf.sprintf "kava: %s (line %d, column %d)" refusal.why refusal.position.line refusal.position.column)
-
-let classes_read text =
-  let owned = owned text in
-  match Class_checks.checked_classes owned.reader owned.types owned.tree with Ok classes -> classes | Error refusal -> failwith ("refused: " ^ refusal.why)
-
-let () =
-  section "class_table";
-  let class_named class_name parent_name : Class_table.class_facts =
-    { class_name; parent_name; fields = []; methods = []; constructor_position = written_at 0; is_typed = true }
-  in
-  let classes = Class_table.indexed [ class_named "A" None; class_named "B" (Some "A"); class_named "C" (Some "B"); class_named "D" None ] in
-  check "a class extends its parent's parent too, and no class extends a stranger"
-    (Class_table.descends classes ~child:"C" ~ancestor:"A" && not (Class_table.descends classes ~child:"D" ~ancestor:"A"));
-  refuses "two classes of one name are refused" (fun () -> Class_table.indexed [ class_named "A" None; class_named "A" None ]);
-  let program =
-    "class A {\n  n: i32 = 1;\n  get(): i32 {\n    return this.n;\n  }\n}\nclass B extends A {\n  put(x: i32): void {\n    this.n = x;\n  }\n}\nclass U {\n  m() {\n    return 1;\n  }\n}\nfunction f() {\n  class Inner {}\n  return new Inner();\n}\nprint_line(`${new B().get()} ${new U().m()} ${f()}`);\n"
-  in
-  let classes = classes_read program in
-  same_text "the top-level classes, in written order, each typed or not; a class inside a function is none of them"
-    (String.concat "; "
-       (List.map
-          (fun (facts : Class_table.class_facts) ->
-            Printf.sprintf "%s<%s typed=%b methods=%s" facts.class_name (Option.value facts.parent_name ~default:"-") facts.is_typed
-              (String.concat "," (List.map (fun (place : Class_table.method_place) -> Printf.sprintf "%s@%d:%d" place.method_name place.position.line place.position.column) facts.methods)))
-          (Class_table.classes_in_order classes)))
-    "A<- typed=true methods=get@3:3; B<A typed=true methods=put@8:3; U<- typed=false methods=m@13:3";
-  check "a field is found through the parent" (Class_table.field_type classes ~class_name:"B" "n" = Some (Whole I32));
-  check "near miss: a parent has no child's member" (Class_table.inherited_method classes ~class_name:"A" "put" = None);
-  check "a typed class's members are typed members" (Class_table.has_typed_member classes "put" && Class_table.has_typed_member classes "n");
-  check "near miss: an untyped class's are not" (not (Class_table.has_typed_member classes "m"));
-  let lineage = classes_read "class A {}\nclass B extends A {}\nclass C extends B {\n  f(x: i32): i32 {\n    return x;\n  }\n}\nclass D {}\nprint_line(`${new C().f(1)} ${new D()}`);\n" in
-  same_text "a typed child types its whole lineage, and no stranger"
-    (String.concat " " (List.map (fun (facts : Class_table.class_facts) -> Printf.sprintf "%s=%b" facts.class_name facts.is_typed) (Class_table.classes_in_order lineage)))
-    "A=true B=true C=true D=false";
-  let chain length =
-    "class C0 {\n  m0(): i32 {\n    return 0;\n  }\n}\n"
-    ^ String.concat "" (List.init (length - 1) (fun i -> Printf.sprintf "class C%d extends C%d {\n  m%d(): i32 {\n    return %d;\n  }\n}\n" (i + 1) i (i + 1) (i + 1)))
-    ^ "print_line(`${new C0().m0()}`);\n"
-  in
-  let long = classes_read (chain 400) in
-  check "a 400-class chain flattens: its last class reaches the first's method" (Class_table.inherited_method long ~class_name:"C399" "m0" <> None);
-  let words length =
-    let owned = owned (chain length) in
-    let before = Gc.minor_words () in
-    ignore (Class_checks.checked_classes owned.reader owned.types owned.tree);
-    Gc.minor_words () -. before
-  in
-  let ratio = words 2000 /. words 500 in
-  check (Printf.sprintf "the class checks of a 500- against a 2000-class chain are linear: words ratio %.2f (bound 5.0)" ratio) (ratio <= 5.0)
-
-let read_file path = In_channel.with_open_bin path In_channel.input_all
-
-let contains text word =
-  let length = String.length word in
-  let rec from start = start + length <= String.length text && (String.sub text start length = word || from (start + 1)) in
-  from 0
-
-let () =
-  section "class_checks";
-  same_text "near miss: a class declared later is named" (class_outcome "function f(p: P): i32 {\n  return 1;\n}\nclass P {}\nprint_line(`${f(new P())}`);\n") "ok";
-  same_text "a field with no value" (class_outcome "class C {\n  n: number;\n}\nprint_line(`${new C()}`);\n")
-    "kava: type: `C`'s field `n` has no value: write `n: number = <a literal>;` (line 2, column 3)";
-  same_text "a field given no literal" (class_outcome "class C {\n  n: number = 1 + 2;\n}\nprint_line(`${new C()}`);\n")
-    "kava: type: `C`'s field `n` is given `1 + 2`, and a declared field's value is a literal of its type: write `n: number = <a literal>;` and set `this.n = 1 + 2` in the constructor (line 2, column 3)";
-  same_text "an i32 field spelled `2.0`" (class_outcome "class C {\n  n: i32 = -2.0;\n}\nprint_line(`${new C()}`);\n")
-    "kava: type: `-2.0` is spelled with a decimal point or an exponent, and an i32 takes an integer literal: write `-2` (line 2, column 3)";
-  same_text "near miss: literals of each type pass"
-    (class_outcome "class C {\n  a: i32 = -2;\n  b: i64 = 9007199254740991;\n  c: number = -0.5;\n  d: string = \"s\";\n  e: boolean = false;\n  f: i32[] = [];\n}\nprint_line(`${new C()}`);\n")
-    "ok";
-  same_text "an i32 field past i32's range" (class_outcome "class C {\n  n: i32 = 2147483648;\n}\nprint_line(`${new C()}`);\n")
-    "kava: type: `C`'s field `n` is given `2147483648`, and a declared field's value is a literal of its type: write `n: i32 = <a literal>;` and set `this.n = 2147483648` in the constructor (line 2, column 3)";
-  let field_outcome written = class_outcome ("class C {\n  n: " ^ written ^ ";\n}\nprint_line(`${new C()}`);\n") in
-  same_text "a negative i32 field past i32's range" (field_outcome "i32 = -3000000000")
-    "kava: type: `C`'s field `n` is given `-3000000000`, and a declared field's value is a literal of its type: write `n: i32 = <a literal>;` and set `this.n = -3000000000` in the constructor (line 2, column 3)";
-  same_text "near miss: i32's least value" (field_outcome "i32 = -2147483648") "ok";
-  same_text "one past i32's least value" (field_outcome "i32 = -2147483649")
-    "kava: type: `C`'s field `n` is given `-2147483649`, and a declared field's value is a literal of its type: write `n: i32 = <a literal>;` and set `this.n = -2147483649` in the constructor (line 2, column 3)";
-  same_text "near miss: i32's greatest value" (field_outcome "i32 = 2147483647") "ok";
-  same_text "near miss: i64's least and greatest values" (field_outcome "i64 = -9007199254740991" ^ " " ^ field_outcome "i64 = 9007199254740991") "ok ok";
-  same_text "one past i64's least value" (field_outcome "i64 = -9007199254740992")
-    "kava: type: `C`'s field `n` is given `-9007199254740992`, and a declared field's value is a literal of its type: write `n: i64 = <a literal>;` and set `this.n = -9007199254740992` in the constructor (line 2, column 3)";
-  same_text "one past i64's greatest value" (field_outcome "i64 = 9007199254740992")
-    "kava: type: `C`'s field `n` is given `9007199254740992`, and a declared field's value is a literal of its type: write `n: i64 = <a literal>;` and set `this.n = 9007199254740992` in the constructor (line 2, column 3)";
-  same_text "a field redeclared at another type"
-    (class_outcome "class A {\n  n: i32 = 1;\n}\nclass B extends A {\n  n: number = 1;\n}\nprint_line(`${new B()}`);\n")
-    "kava: type: `B.n` is `number`, and the field it redeclares is `i32`: a subclass's member keeps its parent's types (line 5, column 3)";
-  same_text "near miss: redeclared at its type"
-    (class_outcome "class A {\n  n: i32 = 1;\n}\nclass B extends A {\n  n: i32 = 2;\n}\nprint_line(`${new B()}`);\n")
-    "ok";
-  same_text "a method overriding with another result"
-    (class_outcome "class A {\n  get(): i32 {\n    return 1;\n  }\n}\nclass B extends A {\n  get(): number {\n    return 1;\n  }\n}\nprint_line(`${new B().get()}`);\n")
-    "kava: type: `B.get` is `get(): number`, and the method it overrides is `get(): i32`: a subclass's member keeps its parent's types (line 7, column 3)";
-  same_text "an untyped override of a typed method"
-    (class_outcome "class A {\n  get(): i32 {\n    return 1;\n  }\n}\nclass B extends A {\n  get() {\n    return 1;\n  }\n}\nprint_line(`${new B().get()}`);\n")
-    "kava: type: `B.get` is untyped, and the method it overrides is `get(): i32`: a subclass's member keeps its parent's types (line 7, column 3)";
-  same_text "near miss: an override with its parent's types, a parameter renamed"
-    (class_outcome "class A {\n  put(x: i32): void {}\n}\nclass B extends A {\n  put(y: i32): void {}\n}\nnew B().put(1);\n")
-    "ok";
-  same_text "a rest parameter for an array parameter"
-    (class_outcome "class A {\n  f(xs: i32[]): i32 {\n    return 1;\n  }\n}\nclass B extends A {\n  f(...xs: i32[]): i32 {\n    return 2;\n  }\n}\nprint_line(`${new B().f(1)}`);\n")
-    "kava: type: `B.f` is `f(...xs: i32[]): i32`, and the method it overrides is `f(xs: i32[]): i32`: a subclass's member keeps its parent's types (line 7, column 3)";
-  same_text "a field shadowing a method"
-    (class_outcome "class A {\n  n(): i32 {\n    return 1;\n  }\n}\nclass B extends A {\n  n: i32 = 1;\n}\nprint_line(`${new B()}`);\n")
-    "kava: type: `B.n` is a field, and `n` above it a method: a subclass's member keeps its parent's types: rename one (line 7, column 3)";
-  same_text "a method shadowing a field"
-    (class_outcome "class A {\n  n: i32 = 1;\n}\nclass B extends A {\n  n(): i32 {\n    return 1;\n  }\n}\nprint_line(`${new B().n()}`);\n")
-    "kava: type: `B.n` is a method, and `n` above it a field: a subclass's member keeps its parent's types: rename one (line 5, column 3)";
-  let parse_refused = "before typing: the program without its additions is not in the JavaScript subset: unsupported: " in
-  same_text "a subclass before its parent is the front end's refusal" (class_outcome "class B extends A {}\nclass A {}\nprint_line(`${new B()}`);\n")
-    (parse_refused ^ "`extends` of anything but a class declared above");
-  same_text "near miss: its parent first" (class_outcome "class A {}\nclass B extends A {}\nprint_line(`${new B()}`);\n") "ok";
-  same_text "two top-level classes of one name are the front end's refusal" (class_outcome "class A {}\nclass A {}\nprint_line(`${new A()}`);\n")
-    (parse_refused ^ "two classes named `A`");
-  same_text "near miss: two names" (class_outcome "class A {}\nclass B {}\nprint_line(`${new A()} ${new B()}`);\n") "ok";
-  let held_refusal path =
-    match String.split_on_char '\n' (read_file (path ^ ".proved")) with
-    | _ :: second :: _ -> (
-      match String.split_on_char '\t' second with
-      | [ "refused"; _; line; column; why ] -> Some (Printf.sprintf "kava: %s (line %s, column %s)" why line column)
-      | _ -> None)
-    | _ -> None
-  in
-  let compared = ref 0 and differing = ref [] in
-  List.iter
-    (fun path ->
-      match Kava_program.owned ~file:path (Corpus.read_source path) with
-      | Error _ -> ()
-      | Ok owned -> (
-        match Class_checks.checked_classes owned.reader owned.types owned.tree with
-        | Ok _ ->
-          let held = Option.value (held_refusal path) ~default:"" in
-          let words =
-            [ "` has no value: write `"; "a declared field's value is a literal of its type"; "a subclass's member keeps its parent's types" ]
-          in
-          if List.exists (fun word -> contains held word) words then differing := (path ^ ": passed / its .proved: " ^ held) :: !differing
-        | Error refusal ->
-          incr compared;
-          let printed = Printf.sprintf "kava: %s (line %d, column %d)" refusal.why refusal.position.line refusal.position.column in
-          let held = Option.value (held_refusal path) ~default:"(accepted)" in
-          if held <> printed then differing := (path ^ ": " ^ printed ^ " / its .proved: " ^ held) :: !differing))
-    (Corpus.programs "../oracles/middle/programs" ~marker:".proved");
-  Printf.printf "class checks: %d corpus refusals compared to their .proved\n" !compared;
-  check
-    (Printf.sprintf "every corpus refusal of the class checks is its .proved's (%d compared; first differing: %s)" !compared
-       (match List.rev !differing with first :: _ -> first | [] -> "none"))
-    (!compared >= 10 && !differing = [])
 
 let () =
   List.iter (fun (name, count) -> Printf.printf "%s: %d cases\n" name !count) (List.rev !module_counts);

@@ -3169,7 +3169,6 @@ constants	178	10482
 constants	179	10533
 constants	180	10584
 ghost_names	0
-ghost_fields	0
 loops	54
 loops	0	{first=1175, past=1223}
 loops	1	{first=1268, past=1300}
@@ -3525,5 +3524,3 @@ contracted_functions	1	{site=1227, name="first_safe", parameters=[{name="cols", 
 typed_names	0
 signatures	0
 typed_parameters	0
-typed_fields	0
-tree_cuts	0

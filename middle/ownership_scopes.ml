@@ -21,31 +21,13 @@ let owned_declared ~name ~slot ~(at : Source_position.t) ~count ~(init : Ast.exp
     in
     Ownership_names.declared ~name ~slot ~mode ~shape flow
 
-let added_parameters (definition : 'name Ast.function_shape) =
-  match (Ast.parameter_bindings definition.parameters) with { name = "this"; position = { origin = Desugared; _ } } :: _ -> 1 | _ -> 0
-
 let parameters_held (definition : 'name Ast.function_shape) (fact : Ownership_facts.parameters option) : Ownership_facts.parameters =
-  let added = added_parameters definition in
-  let names = Ast.parameter_names definition.parameters in
   match fact with
-  | None -> { holds = Long_lists.map shared_hold names; shapes = [] }
-  | Some fact ->
-    let added_names = List.filteri (fun i _ -> i < added) names in
-    { holds = Long_lists.append (Long_lists.map shared_hold added_names) fact.holds;
-      shapes = (if fact.shapes = [] then [] else Long_lists.append (Long_lists.map (fun _ -> None) added_names) fact.shapes) }
-
-let maker_parameters (definition : 'name Ast.function_shape) walk : Ownership_facts.parameters option =
-  match (definition.form, (Ast.parameter_binding definition.parameters), definition.statements) with
-  | Makes_instances, Plain, [ _; Expression (Call { callee = Name (_, slot, _); _ }); _ ] -> (
-    match Option.bind (Ownership_names.variable slot) (callee walk) with
-    | Some (found : callee) ->
-      let past_this list = match list with [] -> [] | _ :: rest -> rest in
-      Some { holds = past_this found.holds; shapes = past_this found.shapes }
-    | None -> None)
-  | _ -> None
+  | None -> { holds = Long_lists.map shared_hold (Ast.parameter_names definition.parameters); shapes = [] }
+  | Some fact -> fact
 
 let parameters_known (definition : 'name Ast.function_shape) walk : Ownership_facts.parameters option =
-  match maker_parameters definition walk with Some held -> Some held | None -> Ownership_facts.parameters_at (facts walk) definition.position
+  Ownership_facts.parameters_at (facts walk) definition.position
 
 let callee_known ~name ~slot ~(definition : 'name Ast.function_shape) (flow : flow) =
   let held = parameters_held definition (parameters_known definition flow.walk) in

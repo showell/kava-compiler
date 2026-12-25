@@ -3,7 +3,6 @@ traps	3
 trap	0	36	29	Text_read	-
 trap	1	36	50	Text_read	-
 trap	2	36	72	Text_read	-
-declared-fields	0
 bindings	5
 binding	0	26	5	number
 binding	1	27	10	number

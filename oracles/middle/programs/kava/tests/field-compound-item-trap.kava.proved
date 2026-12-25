@@ -4,7 +4,6 @@ trap	0	8	12	Indexed	-
 trap	1	11	12	Indexed	-
 trap	2	11	1	Compound("+=")	i32
 trap	3	12	17	Indexed	-
-declared-fields	0
 bindings	5
 binding	0	4	7	Items(Record([("f", i32)]))
 binding	1	5	7	Items(i32)

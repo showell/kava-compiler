@@ -30,7 +30,6 @@ uses	17	{name="origin", index=116, line=14, column=79, role=Read, code=Ordinary}
 uses	18	{name="y", index=131, line=14, column=109, role=Field, code=Ordinary}
 constants	0
 ghost_names	0
-ghost_fields	0
 loops	0
 bodies	2
 bodies	0	{first=31, past=48}
@@ -57,5 +56,3 @@ contracted_functions	0
 typed_names	0
 signatures	0
 typed_parameters	0
-typed_fields	0
-tree_cuts	0

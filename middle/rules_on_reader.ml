@@ -98,7 +98,7 @@ let claims_measured (reader : Reader_facts.t) =
         | None, Some bound -> "the function expression given to `" ^ bound ^ "`"
         | None, None -> "a function with no name"
       in
-      let unbuilt = match costed.kind with Function -> None | Method -> Some "a method" | Constructor -> Some "a constructor" | Arrow -> Some "an arrow function" in
+      let unbuilt = match costed.kind with Function -> None | Method -> Some "a method" | Arrow -> Some "an arrow function" in
       match (unbuilt, name, given_name) with
       | Some unbuilt, _, _ -> refuse (Printf.sprintf "a `cost` claim on %s %s" unbuilt unusable)
       | None, None, Some bound -> refuse (Printf.sprintf "a `cost` claim on %s %s: declare it, `function %s(...)`" named unusable bound)
@@ -122,18 +122,16 @@ let claims_measured (reader : Reader_facts.t) =
 
 let ghosts_kept_apart (reader : Reader_facts.t) =
   let set listed = let table = Hashtbl.create 16 in List.iter (fun name -> Hashtbl.replace table name ()) listed; table in
-  let ghost_names = set reader.ghost_names and ghost_fields = set reader.ghost_fields in
+  let ghost_names = set reader.ghost_names in
   let broken (met : use) =
-    let is_ghost : bool = Hashtbl.mem ghost_names met.name and is_ghost_field : bool = Hashtbl.mem ghost_fields met.name in
+    let is_ghost : bool = Hashtbl.mem ghost_names met.name in
     let named = "`" ^ met.name ^ "`" in
     match (met.code, met.role) with
     | Ordinary, Bound when is_ghost -> Some (named ^ " is a ghost's name, and ordinary code may not declare it")
-    | Ordinary, Field when is_ghost_field -> Some ("ordinary code may not read the ghost field " ^ named)
-    | Ordinary, Field_written when is_ghost_field -> Some ("ordinary code may not write the ghost field " ^ named)
     | Ordinary, (Bound | Field | Field_written) -> None
     | Ordinary, _ when is_ghost -> Some ("ordinary code may not read or write the ghost " ^ named)
     | Ghostly, (Assigned | Updated) when not is_ghost -> Some ("a ghost may not write " ^ named ^ ", which is no ghost")
-    | Ghostly, Field_written when not is_ghost_field -> Some ("a ghost may not write the field " ^ named ^ ", which is no ghost field")
+    | Ghostly, Field_written -> Some ("a ghost may not write the field " ^ named ^ ": a ghost writes only a ghost variable, whole")
     | _ -> None
   in
   let rec uses (listed : use list) = match listed with [] -> Ok () | met :: rest -> ( match broken met with Some why -> refused reader Ghosts met.index why | None -> uses rest) in

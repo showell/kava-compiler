@@ -6,7 +6,6 @@ trap	2	17	3	Compound("+=")	i32
 trap	3	23	25	Powered	i32
 trap	4	27	23	Overflow	i64
 trap	5	30	23	Overflow	i64
-declared-fields	0
 bindings	13
 binding	0	6	16	number
 binding	1	6	27	number

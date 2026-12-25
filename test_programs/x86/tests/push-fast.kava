@@ -46,19 +46,16 @@ for (let i = 0; i < 10; ++i) pushed(nested, [i, i + 1]);
 print_line(`${nested.length} ${nested[9][1]} ${nested[3].length}`);
 
 // A receiver that is no array, with its own `push`.
-class Stack {
-  constructor() {
-    this.items = [];
-  }
+const items = [];
+const s = {
   push(x) {
-    this.items.push(x * 10);
+    items.push(x * 10);
     return "pushed " + x;
-  }
-}
-const s = new Stack();
+  },
+};
 print_line(`${pushed(s, 4)}`);
 print_line(`${pushed(s, 5)}`);
-print_line(`${s.items.join(",")}`);
+print_line(`${items.join(",")}`);
 
 // Pushes on arrays the compiler knows hold numbers, or whole numbers: the
 // same fast path with the receiver's tag known.

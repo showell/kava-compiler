@@ -518,8 +518,6 @@ and plain_value st u (e : expression) : int option =
   | Written _ -> .
   | New (_, _, _, p) when Map_forms.is_made e -> Some (site st u Collection ~position:(Some p) e ~keys:[])
   | New (_, _, _, p) -> refused_form ~at:p "`new`"
-  | Instance _ -> refused_form "a class instance"
-  | Instance_of (_, _, _, p) -> refused_form ~at:p "`instanceof`"
 
 let rec statement st u (s : statement) =
   match s with

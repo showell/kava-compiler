@@ -1,2 +1,2 @@
-js: unsupported: `instanceof` of anything but a class's name (line 3, column 17)
+js: unsupported: `instanceof` (line 3, column 17)
 [exit 1]

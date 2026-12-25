@@ -16,7 +16,7 @@ let shape_key (shape : Kava_types.shape) : key option =
   match shape with
   | Text -> Some Text_key
   | Whole w -> Some (Integer_key w)
-  | Number | Boolean | Big | Array_of _ | Record _ | Instance _ | Map_of _ | Set_of _ | Union _ -> None
+  | Number | Boolean | Big | Array_of _ | Record _ | Map_of _ | Set_of _ | Union _ -> None
 
 let rec of_lowered (shape : Kava_types.shape) : t option =
   match shape with
@@ -30,7 +30,7 @@ let rec of_lowered (shape : Kava_types.shape) : t option =
       if List.for_all (fun (_, c) -> c <> None) classes then Some (Record (Long_lists.map (fun (name, c) -> (name, Option.get c)) classes)) else None
   | Map_of (k, v) -> ( match shape_key k, of_lowered v with Some k, Some v -> Some (Map (k, v)) | _ -> None)
   | Set_of item -> Option.map (fun k -> Set k) (shape_key item)
-  | Big | Instance _ | Union _ -> None
+  | Big | Union _ -> None
 
 let of_shape (shape : Kava_types.shape) : t option = of_lowered (Union_facts.lowered shape)
 

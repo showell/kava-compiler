@@ -33,16 +33,13 @@ let rounded_i64_text what = "is " ^ what ^ ", and " ^ i64_to_number_why
 let reason = function
   | Fits_no_type -> "fits no type"
   | Optional_chain -> "is an optional chain"
-  | Is_class -> "is a class"
   | Is_function -> "is a function"
-  | Is_instance -> "is an instance"
   | Unproved_instance -> "is an instance, whose types aren't proved yet"
   | Destructuring -> "is a destructuring"
   | Given_by_pattern -> "is given a value by a pattern"
   | Bound_by_pattern -> "is bound by a pattern"
   | Taken_apart -> "is a part of a typed value, taken apart"
   | Caught -> "is what a `catch` caught"
-  | Class_part -> "is a class's own part"
   | Spread -> "is a spread"
   | Refused -> "is refused"
   | Untyped_property -> "is a property, whose type isn't known"
@@ -67,7 +64,6 @@ let reason = function
   | Typeless -> "has no known type"
   | Property_written -> "is a property's new value"
   | Item_written -> "is an item's new value"
-  | Constructor_call -> "is a constructor's call"
   | Builtin_answer -> "has no known type: it is a builtin's answer"
   | May_be_undefined -> "may be `undefined`"
   | Is_undefined -> "is `undefined`"
@@ -284,44 +280,6 @@ let signature_text method_name (found : Typing_shapes.function_types option) =
     "`" ^ method_name ^ "(" ^ String.concat ", " parameters ^ ")" ^ result ^ "`"
   | None -> "untyped"
 
-type class_refusal =
-  | Field_valueless of { owner : string; field_name : string; shape : Kava_types.shape }
-  | Field_misspelled of { written : string; value : float; is_negated : bool; shape : Kava_types.shape }
-  | Field_unliteral of { owner : string; field_name : string; shape : Kava_types.shape; written : string }
-  | Field_redeclared of { class_name : string; member_name : string; own : Kava_types.shape; inherited : Kava_types.shape }
-  | Field_over_method of { class_name : string; member_name : string }
-  | Method_over_field of { class_name : string; member_name : string }
-  | Method_retyped of { class_name : string; member_name : string; own : Typing_shapes.function_types option; inherited : Typing_shapes.function_types option }
-
-let keeps = "a subclass's member keeps its parent's types"
-
-let class_refusal_text refusal =
-  let member class_name member_name why = "`" ^ class_name ^ "." ^ member_name ^ "` " ^ why in
-  let declared field_name shape = field_name ^ ": " ^ name shape in
-  "type: "
-  ^
-  match refusal with
-  | Field_valueless { owner; field_name; shape } ->
-    "`" ^ owner ^ "`'s field `" ^ field_name ^ "` has no value: write `" ^ declared field_name shape ^ " = <a literal>;`"
-  | Field_misspelled { written; value; is_negated; shape } ->
-    let whole = (if is_negated then "-" else "") ^ Expression_text.number_text value in
-    "`" ^ written ^ "` is spelled with a decimal point or an exponent, and an " ^ name shape ^ " takes an integer literal: write `" ^ whole ^ "`"
-  | Field_unliteral { owner; field_name; shape = Union union; _ } ->
-    Refusal_kinds.said Unbuilt
-      ("`" ^ owner ^ "`'s field `" ^ field_name ^ "` is a `" ^ union.name ^ "`, and a class's field of a union type isn't built: "
-     ^ "keep the union outside the class, in a local or in a record of its own")
-  | Field_unliteral { owner; field_name; shape; written } ->
-    "`" ^ owner ^ "`'s field `" ^ field_name ^ "` is given `" ^ written ^ "`, and a declared field's value is a literal of its type: write `"
-    ^ declared field_name shape ^ " = <a literal>;` and set `this." ^ field_name ^ " = " ^ written ^ "` in the constructor"
-  | Field_redeclared { class_name; member_name; own; inherited } ->
-    member class_name member_name
-      ("is `" ^ Kava_types.spelling own ^ "`, and the field it redeclares is `" ^ Kava_types.spelling inherited ^ "`: " ^ keeps)
-  | Field_over_method { class_name; member_name } -> member class_name member_name ("is a field, and `" ^ member_name ^ "` above it a method: " ^ keeps ^ ": rename one")
-  | Method_over_field { class_name; member_name } -> member class_name member_name ("is a method, and `" ^ member_name ^ "` above it a field: " ^ keeps ^ ": rename one")
-  | Method_retyped { class_name; member_name; own; inherited } ->
-    member class_name member_name
-      ("is " ^ signature_text member_name own ^ ", and the method it overrides is " ^ signature_text member_name inherited ^ ": " ^ keeps)
-
 let decimal_literal_refusal shape value =
   "this literal is spelled with a decimal point or an exponent, and an " ^ name shape ^ " takes an integer literal: write `" ^ Expression_text.number_text value ^ "`"
 
@@ -417,18 +375,6 @@ let shared_item_refusal ~text ~is_bare_loan array =
 let field_missing_refusal ~object_text record key =
   "`" ^ object_text ^ "` is " ^ name record ^ ", which has no field `" ^ key ^ "`: add `" ^ key ^ "` to its type"
 
-let method_value_refusal ~text class_name =
-  "`" ^ text ^ "` is a method of class `" ^ class_name ^ "`, whose `this` is typed: as a value it could be called with any other `this`: call it, `" ^ text
-  ^ "(...)`, or hand on a function that does, `() => " ^ text ^ "()`"
-
-let field_called_refusal ~text ~key class_name = "`" ^ text ^ "`: `" ^ key ^ "` is a field of class `" ^ class_name ^ "`, not a method: call a method it declares"
-
-let method_missing_refusal ~text ~key class_name = "`" ^ text ^ "`: class `" ^ class_name ^ "` has no method `" ^ key ^ "`: declare it among its members"
-
-let field_undeclared_refusal ~text ~key class_name =
-  "`" ^ text ^ "`: class `" ^ class_name ^ "` declares no field `" ^ key ^ "`: declare it among `" ^ class_name ^ "`'s members: `" ^ key
-  ^ ": <its type> = <a literal>;`"
-
 let extra_field_refusal ~key record = "this object has a field `" ^ key ^ "`, which `" ^ name record ^ "` lacks: drop it, or add it to the type"
 
 let later_spread_refusal = "a record update spreads one record first, then its new fields: write `{ ...a, f: v }`"
@@ -484,9 +430,6 @@ let bit_not_refusal ~operand shape =
 let typed_function_assigned_refusal local = "`" ^ local ^ "` has a typed parameter: it takes no new value: declare a new name"
 
 let step_refusal ~text ~local shape = "`" ^ text ^ "` steps a number, and `" ^ local ^ "` is " ^ name shape
-
-let typed_member_reach_refusal ~text ~object_text method_name =
-  "`" ^ text ^ "`: `" ^ object_text ^ "` has no known type, and a typed class has a member `" ^ method_name ^ "`, which this call could reach: type `" ^ object_text ^ "`"
 
 let shared_arguments_refusal ~function_name ~first ~second ~first_text ~second_text =
   "`" ^ function_name ^ "` is given one array twice: `" ^ second_text ^ "` (its parameter `" ^ second ^ "`) is, holds or is part of `" ^ first_text
@@ -583,10 +526,6 @@ let rest_slot_refusal array =
 let callback_placed_refusal method_name array =
   "`" ^ method_name ^ "`'s callback on a " ^ name array ^ " must be written in place, so its parameters can be held: write `." ^ method_name ^ "((item) => ...)`"
 
-let typed_member_write_refusal ~written ~object_text key =
-  "`" ^ written ^ "`: `" ^ object_text ^ "` has no known type, and a typed class has a member `" ^ key ^ "`, which this write could reach: type `" ^ object_text
-  ^ "` as the class it holds"
-
 let array_property_refusal ~key array =
   "a " ^ name array ^ "'s `" ^ key ^ "` isn't written: its items would no longer be its type: make a new array: `xs.slice(0, n)`"
 
@@ -614,9 +553,6 @@ let set_methods_known = "use `add`, `has` or `delete`, or walk it with `for...of
 
 let changeable_parts_refusal shape =
   "a pattern takes a " ^ name shape ^ " apart, and its untyped names could change the parts: read its parts by their typed name instead"
-
-let method_taken_refusal ~key class_name =
-  "`" ^ key ^ "` is a method of class `" ^ class_name ^ "`, whose `this` is typed: taken out as a value it could be called with any other `this`: call it on its instance"
 
 let pattern_place_refusal ~written ~(target : Ast.target) shape =
   let fix =

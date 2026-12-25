@@ -30,21 +30,20 @@ for (let i = 0; i < 4; ++i) {
 }
 print_line(`${seen.join(" ")}`);
 
-class Words {
-  constructor(text) {
-    this.text = text;
-  }
-  replace(sought, by, more) {
-    return `${this.text}: ${sought} by ${by} ${more}`;
-  }
-  starts_with(prefix) {
-    return `${this.text} from ${prefix}`;
-  }
-  trim() {
-    return `trim of ${this.text}`;
-  }
+function words(text) {
+  return {
+    replace(sought, by, more) {
+      return `${text}: ${sought} by ${by} ${more}`;
+    },
+    starts_with(prefix) {
+      return `${text} from ${prefix}`;
+    },
+    trim() {
+      return `trim of ${text}`;
+    },
+  };
 }
-const both = [new Words("w"), "a b c"];
+const both = [words("w"), "a b c"];
 for (const w of both) print_line(`${w.starts_with(noted("from", "a"))} ${w.replace(" ", "_")} ${w.replace(" ", "_", 3)} ${w.trim()}`);
 
 // A string reached as a value in a loop, as the text race reads its bytes.

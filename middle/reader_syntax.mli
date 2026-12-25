@@ -9,6 +9,8 @@ type stop =
 
 val is_clause_word : Lexer.token_kind -> bool
 
+val is_after_member_dot : Reader_state.t -> bool
+
 val is_clause_start : Lexer.token_kind -> bool
 
 val is_compound_assignment : string -> bool

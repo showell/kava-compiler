@@ -5,7 +5,6 @@ trap	1	36	17	Remainder	i32
 trap	2	36	24	Overflow	i32
 trap	3	46	42	Remainder	i32
 trap	4	46	49	Overflow	i32
-declared-fields	0
 bindings	7
 binding	0	17	18	i32
 binding	1	29	17	Record([("field_K", i32), ("count", i32)])

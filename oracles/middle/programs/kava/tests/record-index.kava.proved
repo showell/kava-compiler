@@ -1,7 +1,6 @@
 kava-proved 1
 traps	1
 trap	0	12	24	Indexed	-
-declared-fields	0
 bindings	3
 binding	0	6	16	string
 binding	1	10	7	Items(Record([("name", string), ("age", i32)]))

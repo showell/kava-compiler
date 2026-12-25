@@ -13,7 +13,6 @@ uses	5	{name="sectorOf", index=45, line=17, column=36, role=Read, code=Ordinary}
 uses	6	{name="sectorOf", index=50, line=17, column=59, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
-ghost_fields	0
 loops	0
 bodies	1
 bodies	0	{first=10, past=36}
@@ -35,5 +34,3 @@ contracted_functions	0
 typed_names	0
 signatures	0
 typed_parameters	0
-typed_fields	0
-tree_cuts	0

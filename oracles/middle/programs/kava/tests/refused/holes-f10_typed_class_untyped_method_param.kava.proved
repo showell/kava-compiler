@@ -1,2 +1,0 @@
-kava-proved 1
-refused	typing	10	9	type: `XS` is i64[], and `Box.put`'s parameters have no type, so untyped code could change it: type that parameter as `i64[]`

@@ -21,7 +21,6 @@ uses	10	{name="print_line", index=40, line=7, column=1, role=Read, code=Ordinary
 uses	11	{name="twice", index=43, line=7, column=15, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
-ghost_fields	0
 loops	0
 bodies	2
 bodies	0	{first=14, past=17}
@@ -47,5 +46,3 @@ contracted_functions	0	{site=0, name="half", parameters=[{name="n", shape=Typed(
 typed_names	0
 signatures	0
 typed_parameters	0
-typed_fields	0
-tree_cuts	0

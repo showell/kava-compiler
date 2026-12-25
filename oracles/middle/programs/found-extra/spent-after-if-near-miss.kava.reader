@@ -14,7 +14,6 @@ uses	7	{name="s", index=30, line=8, column=15, role=Read, code=Ordinary}
 uses	8	{name="t", index=32, line=8, column=20, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
-ghost_fields	0
 loops	0
 bodies	0
 loop_bodies	0
@@ -34,5 +33,3 @@ contracted_functions	0
 typed_names	0
 signatures	0
 typed_parameters	0
-typed_fields	0
-tree_cuts	0

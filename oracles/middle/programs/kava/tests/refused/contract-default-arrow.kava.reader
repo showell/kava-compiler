@@ -18,7 +18,6 @@ uses	9	{name="h", index=38, line=5, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	21
 ghost_names	0
-ghost_fields	0
 loops	0
 bodies	2
 bodies	0	{first=14, past=19}
@@ -43,5 +42,3 @@ contracted_functions	0	{site=0, name="q", parameters=[{name="x", shape=Typed(i64
 typed_names	0
 signatures	0
 typed_parameters	0
-typed_fields	0
-tree_cuts	0

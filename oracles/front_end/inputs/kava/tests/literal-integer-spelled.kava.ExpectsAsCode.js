@@ -6,12 +6,11 @@ j = j + 1;
 function f(n: i32): i32 {
   return n;
 }
-class C {
-             
-}
+type C = { n: i32 };
+const c: C = { n: 2 };
 function g(): i32 {
   return 2;
 }
 const xs: i32[] = [1, 2];
 const k: i32 = 3;
-print_line(`${i} ${j} ${f(2)} ${new C().n} ${g()} ${xs.length} ${k < 2}`);
+print_line(`${i} ${j} ${f(2)} ${c.n} ${g()} ${xs.length} ${k < 2}`);

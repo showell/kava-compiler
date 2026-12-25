@@ -1,7 +1,7 @@
 kava-reader 1
 file	"object-index-keys.kava"
 strip_edits	0
-uses	135
+uses	104
 uses	0	{name="indexed", index=1, line=5, column=7, role=Bound, code=Ordinary}
 uses	1	{name="indexed", index=6, line=6, column=1, role=Read, code=Ordinary}
 uses	2	{name="indexed", index=13, line=7, column=1, role=Read, code=Ordinary}
@@ -89,82 +89,42 @@ uses	83	{name="again", index=357, line=45, column=21, role=Read, code=Ordinary}
 uses	84	{name="a", index=359, line=45, column=27, role=Field, code=Ordinary}
 uses	85	{name="again", index=361, line=45, column=32, role=Read, code=Ordinary}
 uses	86	{name="again", index=366, line=45, column=44, role=Read, code=Ordinary}
-uses	87	{name="P", index=374, line=50, column=7, role=Bound, code=Ordinary}
-uses	88	{name="a", index=382, line=52, column=10, role=FieldWritten, code=Ordinary}
-uses	89	{name="b", index=388, line=53, column=10, role=FieldWritten, code=Ordinary}
-uses	90	{name="c", index=394, line=54, column=10, role=FieldWritten, code=Ordinary}
-uses	91	{name="a", index=406, line=57, column=17, role=Field, code=Ordinary}
-uses	92	{name="b", index=410, line=57, column=26, role=Field, code=Ordinary}
-uses	93	{name="c", index=414, line=57, column=35, role=Field, code=Ordinary}
-uses	94	{name="Q", index=424, line=60, column=7, role=Bound, code=Ordinary}
-uses	95	{name="P", index=426, line=60, column=17, role=Read, code=Ordinary}
-uses	96	{name="d", index=438, line=63, column=10, role=FieldWritten, code=Ordinary}
-uses	97	{name="q", index=445, line=66, column=7, role=Bound, code=Ordinary}
-uses	98	{name="Q", index=448, line=66, column=15, role=Read, code=Ordinary}
-uses	99	{name="q", index=452, line=67, column=1, role=Read, code=Ordinary}
-uses	100	{name="q", index=459, line=68, column=1, role=Read, code=Ordinary}
-uses	101	{name="q", index=466, line=69, column=1, role=Read, code=Ordinary}
-uses	102	{name="e", index=468, line=69, column=3, role=FieldWritten, code=Ordinary}
-uses	103	{name="print_line", index=472, line=70, column=1, role=Read, code=Ordinary}
-uses	104	{name="q", index=475, line=70, column=15, role=Read, code=Ordinary}
-uses	105	{name="sum", index=477, line=70, column=17, role=Field, code=Ordinary}
-uses	106	{name="q", index=481, line=70, column=26, role=Read, code=Ordinary}
-uses	107	{name="P", index=483, line=70, column=39, role=Read, code=Ordinary}
-uses	108	{name="q", index=485, line=70, column=44, role=Read, code=Ordinary}
-uses	109	{name="Q", index=487, line=70, column=57, role=Read, code=Ordinary}
-uses	110	{name="q", index=489, line=70, column=62, role=Read, code=Ordinary}
-uses	111	{name="q", index=494, line=70, column=70, role=Read, code=Ordinary}
-uses	112	{name="q", index=499, line=70, column=78, role=Read, code=Ordinary}
-uses	113	{name="a", index=501, line=70, column=80, role=Field, code=Ordinary}
-uses	114	{name="q", index=503, line=70, column=85, role=Read, code=Ordinary}
-uses	115	{name="d", index=505, line=70, column=87, role=Field, code=Ordinary}
-uses	116	{name="q", index=507, line=70, column=92, role=Read, code=Ordinary}
-uses	117	{name="e", index=509, line=70, column=94, role=Field, code=Ordinary}
-uses	118	{name="e", index=514, line=71, column=7, role=Bound, code=Ordinary}
-uses	119	{name="Error", index=517, line=71, column=15, role=Read, code=Ordinary}
-uses	120	{name="e", index=522, line=72, column=1, role=Read, code=Ordinary}
-uses	121	{name="e", index=529, line=73, column=1, role=Read, code=Ordinary}
-uses	122	{name="print_line", index=536, line=74, column=1, role=Read, code=Ordinary}
-uses	123	{name="e", index=539, line=74, column=15, role=Read, code=Ordinary}
-uses	124	{name="message", index=541, line=74, column=17, role=Field, code=Ordinary}
-uses	125	{name="e", index=543, line=74, column=28, role=Read, code=Ordinary}
-uses	126	{name="name", index=545, line=74, column=30, role=Field, code=Ordinary}
-uses	127	{name="e", index=547, line=74, column=38, role=Read, code=Ordinary}
-uses	128	{name="e", index=552, line=74, column=46, role=Read, code=Ordinary}
-uses	129	{name="e", index=562, line=76, column=9, role=Read, code=Ordinary}
-uses	130	{name="x", index=567, line=77, column=10, role=Bound, code=Ordinary}
-uses	131	{name="print_line", index=570, line=78, column=3, role=Read, code=Ordinary}
-uses	132	{name="x", index=573, line=78, column=17, role=Read, code=Ordinary}
-uses	133	{name="message", index=575, line=78, column=19, role=Field, code=Ordinary}
-uses	134	{name="x", index=577, line=78, column=30, role=Read, code=Ordinary}
-constants	7
+uses	87	{name="e", index=374, line=49, column=7, role=Bound, code=Ordinary}
+uses	88	{name="Error", index=377, line=49, column=15, role=Read, code=Ordinary}
+uses	89	{name="e", index=382, line=50, column=1, role=Read, code=Ordinary}
+uses	90	{name="e", index=389, line=51, column=1, role=Read, code=Ordinary}
+uses	91	{name="print_line", index=396, line=52, column=1, role=Read, code=Ordinary}
+uses	92	{name="e", index=399, line=52, column=15, role=Read, code=Ordinary}
+uses	93	{name="message", index=401, line=52, column=17, role=Field, code=Ordinary}
+uses	94	{name="e", index=403, line=52, column=28, role=Read, code=Ordinary}
+uses	95	{name="name", index=405, line=52, column=30, role=Field, code=Ordinary}
+uses	96	{name="e", index=407, line=52, column=38, role=Read, code=Ordinary}
+uses	97	{name="e", index=412, line=52, column=46, role=Read, code=Ordinary}
+uses	98	{name="e", index=422, line=54, column=9, role=Read, code=Ordinary}
+uses	99	{name="x", index=427, line=55, column=10, role=Bound, code=Ordinary}
+uses	100	{name="print_line", index=430, line=56, column=3, role=Read, code=Ordinary}
+uses	101	{name="x", index=433, line=56, column=17, role=Read, code=Ordinary}
+uses	102	{name="message", index=435, line=56, column=19, role=Field, code=Ordinary}
+uses	103	{name="x", index=437, line=56, column=30, role=Read, code=Ordinary}
+constants	6
 constants	0	1
 constants	1	58
 constants	2	118
 constants	3	195
 constants	4	319
-constants	5	445
-constants	6	514
+constants	5	374
 ghost_names	0
-ghost_fields	0
 loops	1
 loops	0	{first=200, past=223}
-bodies	3
-bodies	0	{first=380, past=398}
-bodies	1	{first=403, past=421}
-bodies	2	{first=432, past=442}
+bodies	0
 loop_bodies	1
 loop_bodies	0	{line=29, first=214, past=223}
-sites	1
-sites	0	{index=477, kind=Called("sum")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0
 functions	0
-bodies_typed	3
-bodies_typed	0	{first=380, past=398, typed=false}
-bodies_typed	1	{first=403, past=421, typed=false}
-bodies_typed	2	{first=432, past=442, typed=false}
+bodies_typed	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0
@@ -174,5 +134,3 @@ contracted_functions	0
 typed_names	0
 signatures	0
 typed_parameters	0
-typed_fields	0
-tree_cuts	0

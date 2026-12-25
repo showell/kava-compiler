@@ -29,7 +29,6 @@ type t = {
   binding_shapes : Kava_types.shape Position_map.t;
   operation_shapes : Kava_types.shape Site_map.t;
   signatures : signature Function_map.t;
-  first_declared_field : position option;
   literal_shapes : Kava_types.shape Position_map.t;
   unknown_sites : Known.unknowing Site_map.t;
   unknown_bindings : Known.unknowing Position_map.t;
@@ -45,4 +44,3 @@ val signature_added : t -> Ast.function_number -> signature -> t
 
 val literal_added : t -> position -> Kava_types.shape -> t
 
-val declared_field_met : t -> position -> t

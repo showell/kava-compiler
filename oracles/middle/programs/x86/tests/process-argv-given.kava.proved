@@ -7,7 +7,6 @@ trap	3	8	44	Indexed	-
 trap	4	8	56	Indexed	-
 trap	5	9	26	Indexed	-
 trap	6	12	50	Indexed	-
-declared-fields	0
 bindings	1
 binding	0	4	7	Items(string)
 expressions	24

@@ -138,7 +138,6 @@ constants	4	252
 constants	5	296
 constants	6	366
 ghost_names	0
-ghost_fields	0
 loops	9
 loops	0	{first=11, past=36}
 loops	1	{first=36, past=64}
@@ -198,5 +197,3 @@ contracted_functions	0
 typed_names	0
 signatures	0
 typed_parameters	0
-typed_fields	0
-tree_cuts	0

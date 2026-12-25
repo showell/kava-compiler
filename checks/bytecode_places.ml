@@ -2,8 +2,6 @@ open Roc
 
 let form_text : Ast.form -> string = function
   | Ordinary -> "Ordinary"
-  | Makes_instances -> "MakesInstances"
-  | Method -> "Method"
 
 let where_text (at : Source_position.t) = Printf.sprintf "%d:%d" at.line at.column
 
@@ -12,7 +10,7 @@ let instruction_place (op : Bytecode.op) : (string * Source_position.t) option =
   | Push_number _ | Push_text _ | Push_boolean _ | Push_null | Push_undefined | Pop | Duplicate | Duplicate_pair | Nip | Swap | Rotate
   | Load_local _ | Store_local _ | Set_local _ | Peek_boxed _ | Set_boxed _ | New_box _ | Copy_box _ | Load_builtin _ | Refuse _ | Jump _
   | Loop _ | Jump_if_false _ | Skip_if_falsy _ | Skip_if_truthy _ | Skip_if_defined _ | Skip_if_not_undefined _ | Jump_if_same _
-  | Short_if_nullish _ | New_array | Append_item | New_object | New_instance _ | Instance_of _ | Set_field _ | Iter_next _ | Item_of _
+  | Short_if_nullish _ | New_array | Append_item | New_object | Set_field _ | Iter_next _ | Item_of _
   | Items_from _ | Enter_try _ | Leave_try | Rethrow | Return | Program_arguments | Finish ->
     None
   | Load_boxed named -> Some ("LoadBoxed", named.at)

@@ -8,7 +8,6 @@ trap	4	17	17	Floored	i64
 trap	5	19	35	Stepped(Increment)	i64
 trap	6	19	47	Indexed	-
 trap	7	19	40	Compound("+=")	i64
-declared-fields	0
 bindings	8
 binding	0	5	17	Items(i64)
 binding	1	6	9	i64

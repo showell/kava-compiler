@@ -3,7 +3,6 @@ traps	3
 trap	0	3	23	Compound("+=")	i64
 trap	1	13	25	Compound("+=")	i64
 trap	2	15	12	Overflow	i64
-declared-fields	0
 bindings	8
 binding	0	1	16	Items(i64)
 binding	1	2	7	i64

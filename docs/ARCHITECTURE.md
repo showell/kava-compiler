@@ -21,7 +21,7 @@ fact a later layer needs is carried in every output between them.
 
 ## The layers
 
-- **front_end/**: the lexer, the parser, class desugaring, scopes and name
+- **front_end/**: the lexer, the parser, scopes and name
   resolution. Its output is the tree.
 - **middle/**: kava's rules, ownership, typing and the trap proofs.
   Its output is one record, `Kava_program.read`.

@@ -8,20 +8,20 @@ const shout = (x) => x.to_upper_case();
 const mine = { to_upper_case: () => "an object's own", trim: () => "trimmed mine" };
 print_line(`${shout("quiet")} ${shout(mine)} ${shout("Mixed Case 9")}`);
 
-class Loud {
-  constructor(n) {
-    this.n = n;
-  }
-  to_upper_case() {
-    return `class ${this.n}`;
-  }
-  pad_end(width, fill) {
-    return `${this.n} to ${width} with ${fill}`;
-  }
+function loud(n) {
+  return {
+    n: n,
+    to_upper_case() {
+      return `loud ${n}`;
+    },
+    pad_end(width, fill) {
+      return `${n} to ${width} with ${fill}`;
+    },
+  };
 }
-print_line(`${shout(new Loud(3))} ${shout("z")}`);
+print_line(`${shout(loud(3))} ${shout("z")}`);
 
-const items = ["  a b  ", mine, "\tx\n", new Loud(4)];
+const items = ["  a b  ", mine, "\tx\n", loud(4)];
 for (const item of items) {
   const trimmed = typeof item === "string" ? item.trim() : item.n === undefined ? item.trim() : item.pad_end(9, ".");
   print_line(`[${trimmed}]`);
@@ -49,8 +49,8 @@ for (const v of all) {
   ].join(" "));
 }
 
-// A method's name a class has, called on a string that meets an instance.
-const pick = (i) => (i % 2 === 0 ? "pad" : new Loud(i));
+// A method's name an object has, called on a string that meets the object.
+const pick = (i) => (i % 2 === 0 ? "pad" : loud(i));
 for (let i = 0; i < 4; ++i) print_line(`[${pick(i).pad_end(6, "-")}]`);
 
 // The words of a newsletter, as the city race takes them apart.

@@ -3,7 +3,6 @@ traps	3
 trap	0	4	12	Remainder	i32
 trap	1	21	30	Stepped(Increment)	i32
 trap	2	23	13	Stepped(Increment)	i32
-declared-fields	0
 bindings	11
 binding	0	3	18	i32
 binding	1	6	17	boolean

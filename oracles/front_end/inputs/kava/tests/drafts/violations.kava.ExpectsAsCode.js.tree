@@ -195,653 +195,441 @@ a	52	capture	CapturesNothing
 a	52	form	Ordinary
 a	52	at	21	1
 a	51	2	Local	0	2
-n	1	statements	Declare
-a	73	1	Let
-n	73	2	Declarator
-n	74	pattern	Leaf
-n	75	1	ToName
-a	76	1	#methods Account
-a	76	2	Local	0	3
-a	76	3	29	1
-n	74	init	Initialized
-n	77	1	ObjectLit
-n	78	1	Field
-n	79	1	Property
-a	80	key	debit
-n	80	value	Function
-n	81	1	FunctionDefinition
-a	82	name	debit
-a	82	parameters	this
-a	82	parameters	amount
-n	82	binding	Plain
-a	82	names	this
-a	82	names	amount
-n	82	statements	Expression
-n	84	1	Assign
-n	85	1	ToMember
-n	86	1	Name
-a	87	1	this
-a	87	2	Local	0	0
-a	87	3	35	5
-a	86	2	balance
-a	85	2	Combine	Subtract
-n	85	3	Name
-a	88	1	amount
-a	88	2	Local	0	1
-a	88	3	35	21
-a	85	4	35	5
-n	82	statements	Return
-n	89	1	Member
-n	90	1	Name
-a	91	1	this
-a	91	2	Local	0	0
-a	91	3	36	12
-a	90	2	balance
-a	90	3	36	16
-a	82	capture	CapturesNothing
-a	82	form	Method
-a	82	at	34	3
+n	1	statements	FunctionDeclaration
+n	73	1	FunctionDefinition
+a	74	name	half
+a	74	parameters	n
+n	74	binding	Plain
+a	74	parameter_type	0	i32
+a	74	result	i32
+a	74	names	n
+n	74	statements	Return
+n	76	1	Binary
+a	77	1	Divide
+n	77	2	Name
+a	78	1	n
+a	78	2	Local	0	0
+a	78	3	30	10
+n	77	3	Number
+a	79	1	4000000000000000
+a	79	2	Integer
+a	77	4	30	12
+a	74	capture	CapturesNothing
+a	74	form	Ordinary
 a	74	at	29	1
-n	73	2	Declarator
-n	92	pattern	Leaf
-n	93	1	ToName
-a	94	1	#construct Account
-a	94	2	Local	0	4
-a	94	3	29	1
-n	92	init	Initialized
-n	95	1	Function
-n	96	1	FunctionDefinition
-a	97	name	
-a	97	parameters	this
-a	97	parameters	balance
-n	97	binding	Plain
-a	97	names	this
-a	97	names	balance
-n	97	statements	Expression
-n	99	1	Assign
-n	100	1	ToMember
+a	73	2	Local	0	3
+n	1	statements	FunctionDeclaration
+n	80	1	FunctionDefinition
+a	81	name	named
+a	81	parameters	who
+n	81	binding	Plain
+a	81	parameter_type	0	{ first: string, last: string }
+a	81	result	string
+a	81	names	who
+n	81	statements	Return
+n	83	1	Binary
+a	84	1	Add
+n	84	2	Binary
+a	85	1	Add
+n	85	2	Member
+n	86	1	Name
+a	87	1	who
+a	87	2	Local	0	0
+a	87	3	34	10
+a	86	2	first
+a	86	3	34	13
+n	85	3	Text
+a	88	1	 
+a	85	4	34	20
+n	84	3	Member
+n	89	1	Name
+a	90	1	who
+a	90	2	Local	0	0
+a	90	3	34	28
+a	89	2	last
+a	89	3	34	31
+a	84	4	34	26
+a	81	capture	CapturesNothing
+a	81	form	Ordinary
+a	81	at	33	1
+a	80	2	Local	0	4
+n	1	statements	Expression
+n	91	1	Call
+n	92	1	Name
+a	93	1	attempt
+a	93	2	Local	0	0
+a	93	3	37	1
+n	92	2	Single
+n	94	1	Text
+a	95	1	requires
+n	92	2	Single
+n	96	1	Function
+n	97	1	FunctionDefinition
+a	98	name	
+n	98	binding	Plain
+n	98	statements	Return
+n	100	1	Call
 n	101	1	Name
-a	102	1	this
-a	102	2	Local	0	0
-a	102	3	32	5
-a	101	2	balance
-a	100	2	Set
-n	100	3	Name
-a	103	1	balance
-a	103	2	Local	0	1
-a	103	3	32	20
-a	100	4	32	5
-a	97	capture	CapturesNothing
-a	97	form	Ordinary
-a	97	at	31	3
-a	92	at	29	1
-n	73	2	Declarator
-n	104	pattern	Leaf
-n	105	1	ToName
-a	106	1	Account
-a	106	2	Local	0	5
-a	106	3	29	1
-n	104	init	Initialized
-n	107	1	Function
-n	108	1	FunctionDefinition
-a	109	name	Account
-a	109	parameters	balance
-n	109	binding	Plain
-a	109	names	balance
-a	109	names	this
-n	109	statements	Declare
-a	111	1	Const
-n	111	2	Declarator
-n	112	pattern	Leaf
-n	113	1	ToName
-a	114	1	this
-a	114	2	Local	0	1
-a	114	3	29	1
-n	112	init	Initialized
-n	115	1	Instance
-a	116	1	Account
-n	116	2	Name
-a	117	1	#methods Account
-a	117	2	Local	1	3
-a	117	3	29	1
-a	112	at	29	1
-n	109	statements	Expression
-n	118	1	Call
-n	119	1	Name
-a	120	1	#construct Account
-a	120	2	Local	1	4
-a	120	3	29	1
-n	119	2	Single
-n	121	1	Name
-a	122	1	this
-a	122	2	Local	0	1
-a	122	3	29	1
-n	119	2	Single
-n	123	1	Name
-a	124	1	balance
-a	124	2	Local	0	0
-a	124	3	29	1
-a	119	3	29	1
-n	109	statements	Return
+a	102	1	withdraw
+a	102	2	Local	1	1
+a	102	3	37	27
+n	101	2	Single
+n	103	1	Number
+a	104	1	4024000000000000
+a	104	2	Integer
+n	101	2	Single
+n	105	1	Unary
+a	106	1	Negate
+n	106	2	Number
+a	107	1	3ff0000000000000
+a	107	2	Integer
+a	106	3	37	40
+a	101	3	37	35
+a	98	capture	CapturesNothing
+a	98	form	Ordinary
+a	98	at	37	21
+a	92	3	37	8
+n	1	statements	Expression
+n	108	1	Call
+n	109	1	Name
+a	110	1	attempt
+a	110	2	Local	0	0
+a	110	3	38	1
+n	109	2	Single
+n	111	1	Text
+a	112	1	ensures
+n	109	2	Single
+n	113	1	Function
+n	114	1	FunctionDefinition
+a	115	name	
+n	115	binding	Plain
+n	115	statements	Return
+n	117	1	Call
+n	118	1	Name
+a	119	1	withdraw
+a	119	2	Local	1	1
+a	119	3	38	26
+n	118	2	Single
+n	120	1	Number
+a	121	1	4024000000000000
+a	121	2	Integer
+n	118	2	Single
+n	122	1	Number
+a	123	1	4034000000000000
+a	123	2	Integer
+a	118	3	38	34
+a	115	capture	CapturesNothing
+a	115	form	Ordinary
+a	115	at	38	20
+a	109	3	38	8
+n	1	statements	Expression
+n	124	1	Call
 n	125	1	Name
-a	126	1	this
-a	126	2	Local	0	1
-a	126	3	29	1
-a	109	capture	CapturesNothing
-a	109	form	MakesInstances
-a	109	at	29	1
-a	104	at	29	1
-n	1	statements	FunctionDeclaration
-n	127	1	FunctionDefinition
-a	128	name	half
-a	128	parameters	n
-n	128	binding	Plain
-a	128	parameter_type	0	i32
-a	128	result	i32
-a	128	names	n
-n	128	statements	Return
-n	130	1	Binary
-a	131	1	Divide
-n	131	2	Name
-a	132	1	n
-a	132	2	Local	0	0
-a	132	3	41	10
-n	131	3	Number
-a	133	1	4000000000000000
-a	133	2	Integer
-a	131	4	41	12
-a	128	capture	CapturesNothing
-a	128	form	Ordinary
-a	128	at	40	1
-a	127	2	Local	0	6
-n	1	statements	FunctionDeclaration
-n	134	1	FunctionDefinition
-a	135	name	named
-a	135	parameters	who
-n	135	binding	Plain
-a	135	parameter_type	0	{ first: string, last: string }
-a	135	result	string
-a	135	names	who
-n	135	statements	Return
-n	137	1	Binary
-a	138	1	Add
-n	138	2	Binary
-a	139	1	Add
-n	139	2	Member
-n	140	1	Name
-a	141	1	who
-a	141	2	Local	0	0
-a	141	3	45	10
-a	140	2	first
-a	140	3	45	13
-n	139	3	Text
-a	142	1	 
-a	139	4	45	20
-n	138	3	Member
-n	143	1	Name
-a	144	1	who
-a	144	2	Local	0	0
-a	144	3	45	28
-a	143	2	last
-a	143	3	45	31
-a	138	4	45	26
-a	135	capture	CapturesNothing
-a	135	form	Ordinary
-a	135	at	44	1
-a	134	2	Local	0	7
+a	126	1	attempt
+a	126	2	Local	0	0
+a	126	3	39	1
+n	125	2	Single
+n	127	1	Text
+a	128	1	old
+n	125	2	Single
+n	129	1	Function
+n	130	1	FunctionDefinition
+a	131	name	
+n	131	binding	Plain
+n	131	statements	Return
+n	133	1	Call
+n	134	1	Name
+a	135	1	withdraw
+a	135	2	Local	1	1
+a	135	3	39	22
+n	134	2	Single
+n	136	1	Number
+a	137	1	4059000000000000
+a	137	2	Integer
+n	134	2	Single
+n	138	1	Number
+a	139	1	404e000000000000
+a	139	2	Integer
+a	134	3	39	30
+a	131	capture	CapturesNothing
+a	131	form	Ordinary
+a	131	at	39	16
+a	125	3	39	8
 n	1	statements	Expression
-n	145	1	Call
-n	146	1	Name
-a	147	1	attempt
-a	147	2	Local	0	0
-a	147	3	48	1
-n	146	2	Single
-n	148	1	Text
-a	149	1	requires
-n	146	2	Single
-n	150	1	Function
-n	151	1	FunctionDefinition
-a	152	name	
-n	152	binding	Plain
-n	152	statements	Return
-n	154	1	Call
-n	155	1	Name
-a	156	1	withdraw
-a	156	2	Local	1	1
-a	156	3	48	27
-n	155	2	Single
-n	157	1	Number
-a	158	1	4024000000000000
-a	158	2	Integer
-n	155	2	Single
-n	159	1	Unary
-a	160	1	Negate
-n	160	2	Number
-a	161	1	3ff0000000000000
-a	161	2	Integer
-a	160	3	48	40
-a	155	3	48	35
-a	152	capture	CapturesNothing
-a	152	form	Ordinary
-a	152	at	48	21
-a	146	3	48	8
+n	140	1	Call
+n	141	1	Name
+a	142	1	attempt
+a	142	2	Local	0	0
+a	142	3	40	1
+n	141	2	Single
+n	143	1	Text
+a	144	1	passes
+n	141	2	Single
+n	145	1	Function
+n	146	1	FunctionDefinition
+a	147	name	
+n	147	binding	Plain
+n	147	statements	Return
+n	149	1	Call
+n	150	1	Name
+a	151	1	withdraw
+a	151	2	Local	1	1
+a	151	3	40	25
+n	150	2	Single
+n	152	1	Number
+a	153	1	4059000000000000
+a	153	2	Integer
+n	150	2	Single
+n	154	1	Number
+a	155	1	4044000000000000
+a	155	2	Integer
+a	150	3	40	33
+a	147	capture	CapturesNothing
+a	147	form	Ordinary
+a	147	at	40	19
+a	141	3	40	8
 n	1	statements	Expression
-n	162	1	Call
-n	163	1	Name
-a	164	1	attempt
-a	164	2	Local	0	0
-a	164	3	49	1
-n	163	2	Single
-n	165	1	Text
-a	166	1	ensures
-n	163	2	Single
-n	167	1	Function
-n	168	1	FunctionDefinition
-a	169	name	
-n	169	binding	Plain
-n	169	statements	Return
-n	171	1	Call
-n	172	1	Name
-a	173	1	withdraw
-a	173	2	Local	1	1
-a	173	3	49	26
-n	172	2	Single
-n	174	1	Number
-a	175	1	4024000000000000
-a	175	2	Integer
-n	172	2	Single
-n	176	1	Number
-a	177	1	4034000000000000
-a	177	2	Integer
-a	172	3	49	34
-a	169	capture	CapturesNothing
-a	169	form	Ordinary
-a	169	at	49	20
-a	163	3	49	8
+n	156	1	Call
+n	157	1	Name
+a	158	1	attempt
+a	158	2	Local	0	0
+a	158	3	41	1
+n	157	2	Single
+n	159	1	Text
+a	160	1	loop invariant
+n	157	2	Single
+n	161	1	Function
+n	162	1	FunctionDefinition
+a	163	name	
+n	163	binding	Plain
+n	163	statements	Return
+n	165	1	Call
+n	166	1	Name
+a	167	1	steps
+a	167	2	Local	1	2
+a	167	3	41	33
+n	166	2	Single
+n	168	1	Number
+a	169	1	4014000000000000
+a	169	2	Integer
+a	166	3	41	38
+a	163	capture	CapturesNothing
+a	163	form	Ordinary
+a	163	at	41	27
+a	157	3	41	8
 n	1	statements	Expression
-n	178	1	Call
-n	179	1	Name
-a	180	1	attempt
-a	180	2	Local	0	0
-a	180	3	50	1
-n	179	2	Single
-n	181	1	Text
-a	182	1	old
-n	179	2	Single
-n	183	1	Function
-n	184	1	FunctionDefinition
-a	185	name	
-n	185	binding	Plain
-n	185	statements	Return
-n	187	1	Call
-n	188	1	Name
-a	189	1	withdraw
-a	189	2	Local	1	1
-a	189	3	50	22
-n	188	2	Single
-n	190	1	Number
-a	191	1	4059000000000000
-a	191	2	Integer
-n	188	2	Single
-n	192	1	Number
-a	193	1	404e000000000000
-a	193	2	Integer
-a	188	3	50	30
-a	185	capture	CapturesNothing
-a	185	form	Ordinary
-a	185	at	50	16
-a	179	3	50	8
+n	170	1	Call
+n	171	1	Name
+a	172	1	attempt
+a	172	2	Local	0	0
+a	172	3	42	1
+n	171	2	Single
+n	173	1	Text
+a	174	1	i32 parameter
+n	171	2	Single
+n	175	1	Function
+n	176	1	FunctionDefinition
+a	177	name	
+n	177	binding	Plain
+n	177	statements	Return
+n	179	1	Call
+n	180	1	Name
+a	181	1	half
+a	181	2	Local	1	3
+a	181	3	42	32
+n	180	2	Single
+n	182	1	Number
+a	183	1	41e0000000000000
+a	183	2	Integer
+a	180	3	42	36
+a	177	capture	CapturesNothing
+a	177	form	Ordinary
+a	177	at	42	26
+a	171	3	42	8
 n	1	statements	Expression
-n	194	1	Call
-n	195	1	Name
-a	196	1	attempt
-a	196	2	Local	0	0
-a	196	3	51	1
-n	195	2	Single
-n	197	1	Text
-a	198	1	passes
-n	195	2	Single
-n	199	1	Function
-n	200	1	FunctionDefinition
-a	201	name	
-n	201	binding	Plain
-n	201	statements	Return
-n	203	1	Call
-n	204	1	Name
-a	205	1	withdraw
-a	205	2	Local	1	1
-a	205	3	51	25
-n	204	2	Single
-n	206	1	Number
-a	207	1	4059000000000000
-a	207	2	Integer
-n	204	2	Single
-n	208	1	Number
-a	209	1	4044000000000000
-a	209	2	Integer
-a	204	3	51	33
-a	201	capture	CapturesNothing
-a	201	form	Ordinary
-a	201	at	51	19
-a	195	3	51	8
+n	184	1	Call
+n	185	1	Name
+a	186	1	attempt
+a	186	2	Local	0	0
+a	186	3	43	1
+n	185	2	Single
+n	187	1	Text
+a	188	1	i32 result
+n	185	2	Single
+n	189	1	Function
+n	190	1	FunctionDefinition
+a	191	name	
+n	191	binding	Plain
+n	191	statements	Return
+n	193	1	Call
+n	194	1	Name
+a	195	1	half
+a	195	2	Local	1	3
+a	195	3	43	29
+n	194	2	Single
+n	196	1	Number
+a	197	1	401c000000000000
+a	197	2	Integer
+a	194	3	43	33
+a	191	capture	CapturesNothing
+a	191	form	Ordinary
+a	191	at	43	23
+a	185	3	43	8
 n	1	statements	Expression
-n	210	1	Call
-n	211	1	Name
-a	212	1	attempt
-a	212	2	Local	0	0
-a	212	3	52	1
-n	211	2	Single
-n	213	1	Text
-a	214	1	loop invariant
-n	211	2	Single
-n	215	1	Function
-n	216	1	FunctionDefinition
-a	217	name	
-n	217	binding	Plain
-n	217	statements	Return
-n	219	1	Call
-n	220	1	Name
-a	221	1	steps
-a	221	2	Local	1	2
-a	221	3	52	33
-n	220	2	Single
-n	222	1	Number
-a	223	1	4014000000000000
-a	223	2	Integer
-a	220	3	52	38
-a	217	capture	CapturesNothing
-a	217	form	Ordinary
-a	217	at	52	27
-a	211	3	52	8
+n	198	1	Call
+n	199	1	Name
+a	200	1	attempt
+a	200	2	Local	0	0
+a	200	3	44	1
+n	199	2	Single
+n	201	1	Text
+a	202	1	number parameter
+n	199	2	Single
+n	203	1	Function
+n	204	1	FunctionDefinition
+a	205	name	
+n	205	binding	Plain
+n	205	statements	Return
+n	207	1	Call
+n	208	1	Name
+a	209	1	withdraw
+a	209	2	Local	1	1
+a	209	3	44	35
+n	208	2	Single
+n	210	1	Text
+a	211	1	10
+n	208	2	Single
+n	212	1	Number
+a	213	1	4014000000000000
+a	213	2	Integer
+a	208	3	44	43
+a	205	capture	CapturesNothing
+a	205	form	Ordinary
+a	205	at	44	29
+a	199	3	44	8
 n	1	statements	Expression
-n	224	1	Call
-n	225	1	Name
-a	226	1	attempt
-a	226	2	Local	0	0
-a	226	3	53	1
-n	225	2	Single
-n	227	1	Text
-a	228	1	class invariant
-n	225	2	Single
-n	229	1	Function
-n	230	1	FunctionDefinition
-a	231	name	
-n	231	binding	Plain
-n	231	statements	Return
-n	233	1	Call
-n	234	1	Member
-n	235	1	Call
-n	236	1	Name
-a	237	1	Account
-a	237	2	Local	1	5
-a	237	3	53	38
-n	236	2	Single
-n	238	1	Number
-a	239	1	4014000000000000
-a	239	2	Integer
-a	236	3	53	34
-a	235	2	debit
-a	235	3	53	48
-n	234	2	Single
-n	240	1	Number
-a	241	1	4022000000000000
-a	241	2	Integer
-a	234	3	53	54
-a	231	capture	CapturesNothing
-a	231	form	Ordinary
-a	231	at	53	28
-a	225	3	53	8
+n	214	1	Call
+n	215	1	Name
+a	216	1	attempt
+a	216	2	Local	0	0
+a	216	3	45	1
+n	215	2	Single
+n	217	1	Text
+a	218	1	record shape
+n	215	2	Single
+n	219	1	Function
+n	220	1	FunctionDefinition
+a	221	name	
+n	221	binding	Plain
+n	221	statements	Return
+n	223	1	Call
+n	224	1	Name
+a	225	1	named
+a	225	2	Local	1	4
+a	225	3	45	31
+n	224	2	Single
+n	226	1	ObjectLit
+n	227	1	Field
+n	228	1	Property
+a	229	key	first
+n	229	value	Text
+a	230	1	Ada
+n	227	1	Field
+n	231	1	Property
+a	232	key	last
+n	232	value	Text
+a	233	1	Lovelace
+n	227	1	Field
+n	234	1	Property
+a	235	key	born
+n	235	value	Number
+a	236	1	409c5c0000000000
+a	236	2	Integer
+a	224	3	45	36
+a	221	capture	CapturesNothing
+a	221	form	Ordinary
+a	221	at	45	25
+a	215	3	45	8
 n	1	statements	Expression
-n	242	1	Call
-n	243	1	Name
-a	244	1	attempt
-a	244	2	Local	0	0
-a	244	3	54	1
-n	243	2	Single
-n	245	1	Text
-a	246	1	constructor invariant
-n	243	2	Single
-n	247	1	Function
-n	248	1	FunctionDefinition
-a	249	name	
-n	249	binding	Plain
-n	249	statements	Return
-n	251	1	Member
-n	252	1	Call
-n	253	1	Name
-a	254	1	Account
-a	254	2	Local	1	5
-a	254	3	54	44
-n	253	2	Single
-n	255	1	Unary
-a	256	1	Negate
-n	256	2	Number
-a	257	1	3ff0000000000000
-a	257	2	Integer
-a	256	3	54	52
-a	253	3	54	40
-a	252	2	balance
-a	252	3	54	55
-a	249	capture	CapturesNothing
-a	249	form	Ordinary
-a	249	at	54	34
-a	243	3	54	8
+n	237	1	Call
+n	238	1	Name
+a	239	1	attempt
+a	239	2	Local	0	0
+a	239	3	46	1
+n	238	2	Single
+n	240	1	Text
+a	241	1	record field
+n	238	2	Single
+n	242	1	Function
+n	243	1	FunctionDefinition
+a	244	name	
+n	244	binding	Plain
+n	244	statements	Return
+n	246	1	Call
+n	247	1	Name
+a	248	1	named
+a	248	2	Local	1	4
+a	248	3	46	31
+n	247	2	Single
+n	249	1	ObjectLit
+n	250	1	Field
+n	251	1	Property
+a	252	key	first
+n	252	value	Text
+a	253	1	Ada
+n	250	1	Field
+n	254	1	Property
+a	255	key	last
+n	255	value	Number
+a	256	1	401c000000000000
+a	256	2	Integer
+a	247	3	46	36
+a	244	capture	CapturesNothing
+a	244	form	Ordinary
+a	244	at	46	25
+a	238	3	46	8
 n	1	statements	Expression
-n	258	1	Call
-n	259	1	Name
-a	260	1	attempt
-a	260	2	Local	0	0
-a	260	3	55	1
-n	259	2	Single
-n	261	1	Text
-a	262	1	i32 parameter
-n	259	2	Single
-n	263	1	Function
-n	264	1	FunctionDefinition
-a	265	name	
-n	265	binding	Plain
-n	265	statements	Return
-n	267	1	Call
-n	268	1	Name
-a	269	1	half
-a	269	2	Local	1	6
-a	269	3	55	32
-n	268	2	Single
+n	257	1	Call
+n	258	1	Name
+a	259	1	attempt
+a	259	2	Local	0	0
+a	259	3	47	1
+n	258	2	Single
+n	260	1	Text
+a	261	1	declared type
+n	258	2	Single
+n	262	1	Function
+n	263	1	FunctionDefinition
+a	264	name	
+n	264	binding	Plain
+a	264	names	big
+n	264	statements	Declare
+a	266	1	Const
+n	266	2	Declarator
+n	267	pattern	Leaf
+n	268	1	ToName
+a	269	1	big
+a	269	2	Local	0	0
+a	269	3	48	9
+a	267	written	i32
+n	267	init	Initialized
 n	270	1	Number
-a	271	1	41e0000000000000
+a	271	1	4270000000000000
 a	271	2	Integer
-a	268	3	55	36
-a	265	capture	CapturesNothing
-a	265	form	Ordinary
-a	265	at	55	26
-a	259	3	55	8
-n	1	statements	Expression
-n	272	1	Call
-n	273	1	Name
-a	274	1	attempt
-a	274	2	Local	0	0
-a	274	3	56	1
-n	273	2	Single
-n	275	1	Text
-a	276	1	i32 result
-n	273	2	Single
-n	277	1	Function
-n	278	1	FunctionDefinition
-a	279	name	
-n	279	binding	Plain
-n	279	statements	Return
-n	281	1	Call
-n	282	1	Name
-a	283	1	half
-a	283	2	Local	1	6
-a	283	3	56	29
-n	282	2	Single
-n	284	1	Number
-a	285	1	401c000000000000
-a	285	2	Integer
-a	282	3	56	33
-a	279	capture	CapturesNothing
-a	279	form	Ordinary
-a	279	at	56	23
-a	273	3	56	8
-n	1	statements	Expression
-n	286	1	Call
-n	287	1	Name
-a	288	1	attempt
-a	288	2	Local	0	0
-a	288	3	57	1
-n	287	2	Single
-n	289	1	Text
-a	290	1	number parameter
-n	287	2	Single
-n	291	1	Function
-n	292	1	FunctionDefinition
-a	293	name	
-n	293	binding	Plain
-n	293	statements	Return
-n	295	1	Call
-n	296	1	Name
-a	297	1	withdraw
-a	297	2	Local	1	1
-a	297	3	57	35
-n	296	2	Single
-n	298	1	Text
-a	299	1	10
-n	296	2	Single
-n	300	1	Number
-a	301	1	4014000000000000
-a	301	2	Integer
-a	296	3	57	43
-a	293	capture	CapturesNothing
-a	293	form	Ordinary
-a	293	at	57	29
-a	287	3	57	8
-n	1	statements	Expression
-n	302	1	Call
-n	303	1	Name
-a	304	1	attempt
-a	304	2	Local	0	0
-a	304	3	58	1
-n	303	2	Single
-n	305	1	Text
-a	306	1	record shape
-n	303	2	Single
-n	307	1	Function
-n	308	1	FunctionDefinition
-a	309	name	
-n	309	binding	Plain
-n	309	statements	Return
-n	311	1	Call
-n	312	1	Name
-a	313	1	named
-a	313	2	Local	1	7
-a	313	3	58	31
-n	312	2	Single
-n	314	1	ObjectLit
-n	315	1	Field
-n	316	1	Property
-a	317	key	first
-n	317	value	Text
-a	318	1	Ada
-n	315	1	Field
-n	319	1	Property
-a	320	key	last
-n	320	value	Text
-a	321	1	Lovelace
-n	315	1	Field
-n	322	1	Property
-a	323	key	born
-n	323	value	Number
-a	324	1	409c5c0000000000
-a	324	2	Integer
-a	312	3	58	36
-a	309	capture	CapturesNothing
-a	309	form	Ordinary
-a	309	at	58	25
-a	303	3	58	8
-n	1	statements	Expression
-n	325	1	Call
-n	326	1	Name
-a	327	1	attempt
-a	327	2	Local	0	0
-a	327	3	59	1
-n	326	2	Single
-n	328	1	Text
-a	329	1	record field
-n	326	2	Single
-n	330	1	Function
-n	331	1	FunctionDefinition
-a	332	name	
-n	332	binding	Plain
-n	332	statements	Return
-n	334	1	Call
-n	335	1	Name
-a	336	1	named
-a	336	2	Local	1	7
-a	336	3	59	31
-n	335	2	Single
-n	337	1	ObjectLit
-n	338	1	Field
-n	339	1	Property
-a	340	key	first
-n	340	value	Text
-a	341	1	Ada
-n	338	1	Field
-n	342	1	Property
-a	343	key	last
-n	343	value	Number
-a	344	1	401c000000000000
-a	344	2	Integer
-a	335	3	59	36
-a	332	capture	CapturesNothing
-a	332	form	Ordinary
-a	332	at	59	25
-a	326	3	59	8
-n	1	statements	Expression
-n	345	1	Call
-n	346	1	Name
-a	347	1	attempt
-a	347	2	Local	0	0
-a	347	3	60	1
-n	346	2	Single
-n	348	1	Text
-a	349	1	declared type
-n	346	2	Single
-n	350	1	Function
-n	351	1	FunctionDefinition
-a	352	name	
-n	352	binding	Plain
-a	352	names	big
-n	352	statements	Declare
-a	354	1	Const
-n	354	2	Declarator
-n	355	pattern	Leaf
-n	356	1	ToName
-a	357	1	big
-a	357	2	Local	0	0
-a	357	3	61	9
-a	355	written	i32
-n	355	init	Initialized
-n	358	1	Number
-a	359	1	4270000000000000
-a	359	2	Integer
-a	355	at	61	9
-n	352	statements	Return
-n	360	1	Name
-a	361	1	big
-a	361	2	Local	0	0
-a	361	3	62	10
-a	352	capture	CapturesNothing
-a	352	form	Ordinary
-a	352	at	60	26
-a	346	3	60	8
+a	267	at	48	9
+n	264	statements	Return
+n	272	1	Name
+a	273	1	big
+a	273	2	Local	0	0
+a	273	3	49	10
+a	264	capture	CapturesNothing
+a	264	form	Ordinary
+a	264	at	47	26
+a	258	3	47	8
 n	1	scoping	Scoped
-a	362	1	attempt
-a	362	1	withdraw
-a	362	1	steps
-a	362	1	#methods Account
-a	362	1	#construct Account
-a	362	1	Account
-a	362	1	half
-a	362	1	named
+a	274	1	attempt
+a	274	1	withdraw
+a	274	1	steps
+a	274	1	half
+a	274	1	named
 a	1	capture	Captures

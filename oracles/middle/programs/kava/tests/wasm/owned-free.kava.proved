@@ -19,7 +19,6 @@ trap	15	133	18	Indexed	-
 trap	16	133	25	Indexed	-
 trap	17	133	32	Indexed	-
 trap	18	133	39	Indexed	-
-declared-fields	0
 bindings	82
 binding	0	13	7	Items(Items(number))
 binding	1	16	18	Items(number)

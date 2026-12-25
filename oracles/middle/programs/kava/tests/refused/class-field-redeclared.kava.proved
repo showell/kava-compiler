@@ -1,2 +1,0 @@
-kava-proved 1
-refused	typing	7	3	type: `B.n` is `number`, and the field it redeclares is `i32`: a subclass's member keeps its parent's types

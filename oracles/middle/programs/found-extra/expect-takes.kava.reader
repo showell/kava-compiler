@@ -17,7 +17,6 @@ uses	9	{name="size", index=45, line=5, column=17, role=Field, code=Ordinary}
 uses	10	{name="s", index=47, line=5, column=25, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
-ghost_fields	0
 loops	0
 bodies	0
 loop_bodies	0
@@ -40,5 +39,3 @@ contracted_functions	0
 typed_names	0
 signatures	0
 typed_parameters	0
-typed_fields	0
-tree_cuts	0

@@ -1,5 +1,0 @@
-// A typed place (field) takes `2.`, a whole number spelled as no integer.
-class C {
-  n: i32 = 2.;
-}
-print_line(`${new C().n}`);

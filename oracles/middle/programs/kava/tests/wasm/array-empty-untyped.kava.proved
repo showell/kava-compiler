@@ -1,7 +1,6 @@
 kava-proved 1
 traps	1
 trap	0	7	29	Stepped(Increment)	i32
-declared-fields	0
 bindings	3
 binding	0	3	7	Items(string)
 binding	1	5	12	string

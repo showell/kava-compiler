@@ -72,14 +72,8 @@ let is_literal_default (default : Ast.expression option) : bool =
 
 let constant_key (key : Ast.expression) : string option = match key with Text named | Template ([ named ], [], _) -> Some named | _ -> None
 
-let class_names_by_constructor (classes : Class_desugaring.class_table) : (Ast.function_number, string) Hashtbl.t =
-  let named = Hashtbl.create (max 1 (Class_desugaring.Offset_map.cardinal classes)) in
-  Class_desugaring.Offset_map.iter (fun _ (entry : Class_desugaring.class_entry) -> Hashtbl.replace named entry.constructor_number entry.class_name) classes;
-  named
-
 let facts (resolved : Resolve.resolved_program) =
   let count = resolved.binding_count in
-  let constructed_classes = class_names_by_constructor resolved.classes in
   let start : position = { line = 1; column = 1; offset = 0; origin = Written } in
   let st =
     { origins = Array.make count None; writes = Array.make count []; scopes = Array.make count None; names = Hashtbl.create 64; declared_functions = [];
@@ -181,7 +175,7 @@ let facts (resolved : Resolve.resolved_program) =
     let walked = match item.default with Some default -> [ Expression default ] | None -> [] in
     Action (fun () -> pattern item.pattern write) :: Action (fun () -> pattern_default item.pattern item.default) :: walked
   in
-  let function_walk ~(name : string option) ?(constructed : string option) (definition : _ Ast.function_shape) =
+  let function_walk ~(name : string option) (definition : _ Ast.function_shape) =
     let outer_position = st.pattern_position in
     (match Ast.parameter_binding definition.parameters with
      | Plain -> List.iter (fun (bound : Ast.parameter_name) -> name_met bound.name bound.position) (Ast.parameter_bindings definition.parameters)
@@ -201,12 +195,7 @@ let facts (resolved : Resolve.resolved_program) =
                 | Some _ ->
                   let position = match first_place item.pattern with Some position -> position | None -> definition.position in
                   let parameter = match item.pattern with Leaf (To_name (name, _, _)) -> Some name | _ -> None in
-                  let function_name =
-                    match (name, constructed) with
-                    | Some named, _ when named <> "" -> Named named
-                    | _, Some class_name -> Constructor_of class_name
-                    | _ -> Unnamed
-                  in
+                  let function_name = match name with Some named when named <> "" -> Named named | _ -> Unnamed in
                   st.defaults <- { position; owner = Parameter_default { function_name; parameter } } :: st.defaults) ]
         in
         Action (fun () -> st.pattern_position <- definition.position) :: Long_lists.append (Long_lists.concat_map item_tasks items) (rest_tasks rest Bare)
@@ -237,7 +226,7 @@ let facts (resolved : Resolve.resolved_program) =
                 | Object_spread (source, _) -> Expression source)
               parts)
     | Unary { operand; _ } -> next [ Expression operand ]
-    | Binary { left; right; _ } | Logical (_, left, right) | Instance_of (left, right, _, _) -> next [ Expression left; Expression right ]
+    | Binary { left; right; _ } | Logical (_, left, right) -> next [ Expression left; Expression right ]
     | Conditional (test, yes, no) -> next [ Expression test; Expression yes; Expression no ]
     | Member { receiver; key; position; _ } | Optional_member { receiver; key; position; _ } -> member_key key position; next [ Expression receiver ]
     | Index { receiver; key; position; _ } | Optional_index { receiver; key; position; _ } ->
@@ -247,7 +236,6 @@ let facts (resolved : Resolve.resolved_program) =
     | Optional_call { callee; arguments; _ } | New (callee, arguments, _, _) -> next (Expression callee :: elements arguments)
     | Chain inner -> next [ Expression inner ]
     | Function definition -> function_walk ~name:definition.name definition
-    | Instance (_, table) -> next [ Expression table ]
     | Written _ -> .
   in
   let written (w : Ast.write) =
@@ -271,17 +259,9 @@ let facts (resolved : Resolve.resolved_program) =
                 Action
                   (fun () ->
                     st.pattern_position <- declarator.position;
-                    let value_walked value =
-                      match value with
-                      | Ast.Function definition -> (
-                        match Hashtbl.find_opt constructed_classes definition.number with
-                        | Some class_name -> Action (fun () -> function_walk ~name:definition.name ~constructed:class_name definition)
-                        | None -> Expression value)
-                      | _ -> Expression value
-                    in
                     let bound =
                       match (declarator.pattern, declarator.init) with
-                      | Leaf _, Some value -> [ value_walked value; Action (fun () -> pattern declarator.pattern (Writes (Given value))) ]
+                      | Leaf _, Some value -> [ Expression value; Action (fun () -> pattern declarator.pattern (Writes (Given value))) ]
                       | _, Some value ->
                         [ Expression value; Action (fun () -> pattern declarator.pattern (Writes (Destructured declarator.position))) ]
                       | _, None -> [ Action (fun () -> pattern declarator.pattern Bare) ]

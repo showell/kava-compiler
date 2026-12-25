@@ -75,9 +75,6 @@ let proved_tables (reader : Reader_facts.t) (state : State.t) flat =
       Places.empty (List.rev state.declared)
   in
   let facts = Places.fold (fun at why facts -> Typing_facts.unknown_binding_added facts at why) unknowns facts in
-  let facts =
-    match reader.typed_fields with field :: _ -> Typing_facts.declared_field_met facts (Tokens.get reader.tokens field.name_index).position | [] -> facts
-  in
   let met = Hashtbl.create 16 in
   List.iter
     (fun (trap : Trap.t) ->
@@ -98,10 +95,10 @@ let settled_shape ~(writes : Kava_types.shape list) ~(reads : Kava_types.shape l
   in
   List.find_opt fits candidates
 
-let walked (reader : Reader_facts.t) (types : Tree_types.t) (resolved : Resolve.resolved_program) ~written_methods ~loans ~bare_items classes =
+let walked (reader : Reader_facts.t) (types : Tree_types.t) (resolved : Resolve.resolved_program) ~written_methods ~loans ~bare_items =
   let walk inferred =
     let state =
-      State.start ~tokens:reader.tokens ~classes ~types ~inferred_names:inferred ~written_methods ~power_literals:(power_literals reader) ~loans ~bare_items
+      State.start ~tokens:reader.tokens ~types ~inferred_names:inferred ~written_methods ~power_literals:(power_literals reader) ~loans ~bare_items
     in
     Typing_walk.program state resolved.tree;
     state
@@ -149,4 +146,4 @@ let walked (reader : Reader_facts.t) (types : Tree_types.t) (resolved : Resolve.
 let proved_program ?(loans = []) ?(bare_items = []) (reader : Reader_facts.t) ~(types : Tree_types.t) (resolved : Resolve.resolved_program) ~written_methods =
   match reserved_name_refusal reader with
   | Some refused -> Error refused
-  | None -> ( match Class_checks.checked_classes reader types resolved with Error refused -> Error refused | Ok classes -> walked reader types resolved ~written_methods ~loans ~bare_items classes)
+  | None -> walked reader types resolved ~written_methods ~loans ~bare_items

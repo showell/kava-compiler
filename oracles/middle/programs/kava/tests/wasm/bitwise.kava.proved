@@ -6,7 +6,6 @@ trap	2	45	9	Kept	number
 trap	3	46	11	Overflow	i32
 trap	4	56	19	Overflow	i32
 trap	5	57	9	Converted(i32)	i32
-declared-fields	0
 bindings	14
 binding	0	10	15	number
 binding	1	12	9	number

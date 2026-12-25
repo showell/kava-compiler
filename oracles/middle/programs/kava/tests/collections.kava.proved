@@ -4,7 +4,6 @@ trap	0	13	31	Compound("+=")	i32
 trap	1	18	59	Overflow	i64
 trap	2	22	3	Compound("+=")	i64
 trap	3	33	1	Stored	-
-declared-fields	0
 bindings	15
 binding	0	5	16	Items(number)
 binding	1	6	7	number

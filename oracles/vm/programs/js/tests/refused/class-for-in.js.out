@@ -1,2 +1,0 @@
-js: unsupported: `for ... in` (use `for ... of` over Object.keys) (line 2, column 6)
-[exit 1]

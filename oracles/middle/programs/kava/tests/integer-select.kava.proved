@@ -13,7 +13,6 @@ trap	9	85	18	Overflow	i64
 trap	10	85	14	Overflow	i64
 trap	11	85	5	Stored	-
 trap	12	86	11	Overflow	i64
-declared-fields	0
 bindings	52
 binding	0	11	7	i64
 binding	1	12	7	number

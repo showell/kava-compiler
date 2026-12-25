@@ -46,7 +46,7 @@ type loan_hooks = {
 
 val loanless_hooks : loan_hooks
 
-val started : Ownership_facts.facts -> classes:Ownership_classes.t -> loan_hooks:loan_hooks -> binding_count:int -> walk
+val started : Ownership_facts.facts -> literal_methods:(string, unit) Hashtbl.t -> loan_hooks:loan_hooks -> binding_count:int -> walk
 
 val facts : walk -> Ownership_facts.facts
 
@@ -54,7 +54,7 @@ val scope_entered : walk -> scope -> walk
 
 val in_function : walk -> Ast.function_number -> result:Ownership_facts.result -> walk
 
-val classes : walk -> Ownership_classes.t
+val is_literal_method : walk -> string -> bool
 
 val add_loop_item : walk -> Binding.t -> Ast.expression -> unit
 val loop_item : walk -> Binding.t -> Ast.expression option

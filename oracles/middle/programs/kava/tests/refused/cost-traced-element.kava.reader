@@ -55,7 +55,6 @@ constants	2
 constants	0	96
 constants	1	105
 ghost_names	0
-ghost_fields	0
 loops	2
 loops	0	{first=26, past=45}
 loops	1	{first=93, past=104}
@@ -95,5 +94,3 @@ contracted_functions	0	{site=0, name="scan", parameters=[{name="k", shape=Typed(
 typed_names	0
 signatures	0
 typed_parameters	0
-typed_fields	0
-tree_cuts	0

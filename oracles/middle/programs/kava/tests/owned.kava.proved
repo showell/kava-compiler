@@ -1,7 +1,6 @@
 kava-proved 1
 traps	1
 trap	0	23	30	Text_read	-
-declared-fields	0
 bindings	3
 binding	0	20	11	string
 binding	1	21	12	number

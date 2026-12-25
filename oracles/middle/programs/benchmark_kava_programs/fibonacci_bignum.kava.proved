@@ -31,7 +31,6 @@ trap	27	127	23	Overflow	i64
 trap	28	129	12	Remainder	i64
 trap	29	137	57	Overflow	i32
 trap	30	139	100	Overflow	i32
-declared-fields	0
 bindings	30
 binding	0	41	7	i32
 binding	1	42	7	i64

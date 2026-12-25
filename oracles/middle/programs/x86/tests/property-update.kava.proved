@@ -1,27 +1,25 @@
 kava-proved 1
 traps	0
-declared-fields	0
 bindings	4
-binding	0	36	12	string
-binding	1	44	10	number
-binding	2	45	10	number
-binding	3	50	10	number
+binding	0	30	12	string
+binding	1	38	10	number
+binding	2	39	10	number
+binding	3	44	10	number
 expressions	14
-expression	0	38	13	Binary	boolean
-expression	1	44	19	Binary	boolean
-expression	2	44	25	Step	number
-expression	3	45	19	Binary	boolean
-expression	4	45	24	Step	number
-expression	5	49	30	Binary	boolean
-expression	6	50	19	Binary	boolean
-expression	7	50	24	Step	number
-expression	8	52	11	Binary	boolean
-expression	9	54	21	Binary	boolean
-expression	10	61	18	Binary	boolean
-expression	11	61	33	Binary	boolean
-expression	12	61	37	Unary	number
-expression	13	61	49	Binary	boolean
-signatures	3
-signature	0	21	3	""	Unknown	[("this", Unknown)]
-signature	1	25	3	"add"	Unknown	[("this", Unknown), ("n", Unknown)]
-signature	2	49	16	"either"	Unknown	[("i", Unknown)]
+expression	0	32	13	Binary	boolean
+expression	1	38	19	Binary	boolean
+expression	2	38	25	Step	number
+expression	3	39	19	Binary	boolean
+expression	4	39	24	Step	number
+expression	5	43	30	Binary	boolean
+expression	6	44	19	Binary	boolean
+expression	7	44	24	Step	number
+expression	8	46	11	Binary	boolean
+expression	9	48	21	Binary	boolean
+expression	10	55	18	Binary	boolean
+expression	11	55	33	Binary	boolean
+expression	12	55	37	Unary	number
+expression	13	55	49	Binary	boolean
+signatures	2
+signature	0	21	1	"add"	Unknown	[("tally", Unknown), ("n", Unknown)]
+signature	1	43	16	"either"	Unknown	[("i", Unknown)]

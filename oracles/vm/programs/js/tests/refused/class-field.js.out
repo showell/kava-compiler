@@ -1,2 +1,0 @@
-js: unsupported: class fields (set them on `this` in the constructor) (line 2, column 3)
-[exit 1]

@@ -40,7 +40,6 @@ let rec shape_text (shape : Kava_types.shape) =
   | Big -> "bigint"
   | Array_of item -> tagged "Items" [ shape_text item ]
   | Record fields -> tagged "Record" [ listed (Long_lists.map (fun (name, field) -> "(" ^ quoted name ^ ", " ^ shape_text field ^ ")") fields) ]
-  | Instance name -> tagged "Instance" [ quoted name ]
   | Map_of (key, value) -> tagged "Keyed" [ shape_text key; shape_text value ]
   | Set_of item -> tagged "Members" [ shape_text item ]
   | Union union ->
@@ -98,7 +97,7 @@ let sized_class_text (sized_class : Reader_facts.sized_class) =
   | Cubic -> "Cubic"
 
 let function_kind_text (kind : Reader_facts.function_kind) =
-  match kind with Function -> "Function" | Method -> "Method" | Constructor -> "Constructor" | Arrow -> "Arrow"
+  match kind with Function -> "Function" | Method -> "Method" | Arrow -> "Arrow"
 
 let facts_lines (facts : Reader_facts.t) =
   let tokens = facts.tokens in
@@ -120,7 +119,6 @@ let facts_lines (facts : Reader_facts.t) =
        facts.uses);
   section "constants" (Long_lists.map index_text facts.constants);
   section "ghost_names" (Long_lists.map quoted facts.ghost_names);
-  section "ghost_fields" (Long_lists.map quoted facts.ghost_fields);
   section "loops" (Long_lists.map stretch_text facts.loops);
   section "bodies" (Long_lists.map stretch_text facts.bodies);
   section "loop_bodies"
@@ -229,22 +227,6 @@ let facts_lines (facts : Reader_facts.t) =
     (Long_lists.map
        (fun (typed : Reader_facts.typed_parameter) -> record [ ("index", offset_index_text tokens typed.name_offset); ("shape", shape_text typed.shape) ])
        facts.typed_parameters);
-  section "typed_fields"
-    (Long_lists.map
-       (fun (field : Reader_facts.typed_field) ->
-         let value =
-           match field.value with
-           | Initialized stretch -> stretch_text stretch
-           | Uninitialized { type_past } -> stretch_text { first = type_past; past = type_past }
-         in
-         record
-           [ ("class_name", name_text field.class_name); ("index", index_text field.name_index); ("shape", shape_text field.shape);
-             ("initializer", value) ])
-       facts.typed_fields);
-  section "tree_cuts"
-    (Long_lists.map
-       (fun (cut : Reader_facts.tree_cut) -> record [ ("start", int_text cut.start); ("end", int_text cut.stop); ("text", quoted "") ])
-       facts.tree_cuts);
   Buffer.contents out
 
 let lines ~file text =

@@ -8,7 +8,6 @@ trap	4	38	53	Divided	i32
 trap	5	38	46	Overflow	i32
 trap	6	38	23	Compound("+=")	i32
 trap	7	42	102	Overflow	i32
-declared-fields	0
 bindings	11
 binding	0	4	7	i64
 binding	1	5	7	i64

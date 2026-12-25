@@ -1,6 +1,6 @@
 let subset_refusal = "the program without its additions is not in the JavaScript subset"
 
-let blanked_text (reader : Reader_facts.t) = Edits.blanked reader.text (Long_lists.append (Reader_facts.parser_spans reader) (Reader_facts.tree_cut_spans reader))
+let blanked_text (reader : Reader_facts.t) = Edits.blanked reader.text (Reader_facts.parser_spans reader)
 
 let vm_text (reader : Reader_facts.t) = Edits.blanked reader.text (Reader_facts.vm_spans reader)
 
@@ -75,18 +75,14 @@ let is_builtin_method name : bool = Hashtbl.mem builtin_method_names name
 
 let found_with_spends (reader : Reader_facts.t) (types : Tree_types.t) (resolved : Resolve.resolved_program) ~(uses : Global_uses.t) =
   let facts = Ownership_facts.facts reader types in
-  let classes =
-    Ownership_classes.of_program resolved reader
-      ~is_owned_result:(fun position -> (Ownership_facts.result_at facts position).is_owned)
-      ~is_changing_builtin:Ownership_holds.is_changing_method
-  in
+  let literal_methods = Ownership_fresh.literal_methods (Ast.as_block resolved.tree) in
   let argument_hold offset = Ownership_facts.argument_hold_at facts offset in
   let global_loans =
     Ownership_global_loans.made ~statements:(Ast.program_statements resolved.tree) ~uses
       ~is_owned_at:(fun offset -> Ownership_facts.owned_at facts offset <> None)
-      ~is_changing:(fun name -> Ownership_holds.is_changing_method name || Ownership_classes.is_changing_method classes name) ~is_builtin_method ~argument_hold
+      ~is_builtin_method ~argument_hold
   in
-  let walk = Ownership_paths.started facts ~classes ~loan_hooks:(Ownership_global_loans.hooks global_loans) ~binding_count:resolved.binding_count in
+  let walk = Ownership_paths.started facts ~literal_methods ~loan_hooks:(Ownership_global_loans.hooks global_loans) ~binding_count:resolved.binding_count in
   declared_shapes_noted resolved walk;
   List.iter
     (fun (statement : Ast.statement) ->

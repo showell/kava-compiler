@@ -36,7 +36,7 @@ type claim_over = Constant | Over of { sized_class : sized_class; size : Claim_s
 
 type claim = { over : claim_over; cost_word : Tokens.index }
 
-type function_kind = Function | Method | Constructor | Arrow
+type function_kind = Function | Method | Arrow
 
 type body_bytes = Framed of { open_offset : int; close_offset : int } | Unframed
 
@@ -91,12 +91,6 @@ type signature = { function_offset : int; parameters : signed_parameter list; re
 
 type typed_parameter = { name_offset : int; shape : Kava_types.shape }
 
-type field_value = Initialized of stretch | Uninitialized of { type_past : Tokens.index }
-
-type typed_field = { class_name : string option; name_index : Tokens.index; shape : Kava_types.shape; value : field_value }
-
-type tree_cut = { start : int; stop : int }
-
 type cut = Cut_for_both of Edits.span | Cut_for_vm of Edits.span
 
 type t = {
@@ -108,7 +102,6 @@ type t = {
   uses : use list;
   constants : Tokens.index list;
   ghost_names : string list;
-  ghost_fields : string list;
   loops : stretch list;
   bodies : stretch list;
   loop_bodies : loop_body list;
@@ -127,8 +120,6 @@ type t = {
   typed_names : typed_name list;
   signatures : signature list;
   typed_parameters : typed_parameter list;
-  typed_fields : typed_field list;
-  tree_cuts : tree_cut list;
 }
 
 let drafted_text = function
@@ -136,9 +127,6 @@ let drafted_text = function
   | Invariant_clause -> "`invariant`"
   | Cubic_claim -> "a `cost cubic(...)` claim"
   | Loop_cost -> "a loop's `cost`"
-let tree_cut_spans t =
-  List.filter_map (fun (cut : tree_cut) -> if cut.stop < cut.start then None else Some { Edits.start = cut.start; stop = cut.stop }) t.tree_cuts
-
 let cut_span (cut : cut) = match cut with Cut_for_both span | Cut_for_vm span -> span
 
 let vm_spans (t : t) = Long_lists.map cut_span t.strip_cuts

@@ -1,6 +1,5 @@
 kava-proved 1
 traps	0
-declared-fields	0
 bindings	5
 binding	0	7	5	number
 binding	1	29	12	string
@@ -19,6 +18,5 @@ expression	7	30	22	Binary	string
 expression	8	46	90	Binary	string
 expression	9	48	88	Binary	string
 expression	10	48	111	Binary	string
-signatures	2
-signature	0	53	3	""	Unknown	[("this", Unknown)]
-signature	1	65	3	"total"	Unknown	[("this", Unknown)]
+signatures	1
+signature	0	53	1	"total"	Unknown	[("o", Unknown)]

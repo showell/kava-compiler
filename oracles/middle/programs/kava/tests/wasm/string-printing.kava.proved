@@ -2,7 +2,6 @@ kava-proved 1
 traps	2
 trap	0	11	30	Stepped(Increment)	i32
 trap	1	12	3	Compound("+=")	i32
-declared-fields	0
 bindings	2
 binding	0	10	5	i32
 binding	1	11	10	i32

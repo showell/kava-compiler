@@ -1,7 +1,6 @@
 kava-proved 1
 traps	1
 trap	0	13	42	Indexed	-
-declared-fields	0
 bindings	7
 binding	0	4	7	Record([("x", number), ("y", number)])
 binding	1	6	7	Record([("on", boolean), ("off", boolean)])

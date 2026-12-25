@@ -111,7 +111,6 @@ constants	3	234
 constants	4	254
 constants	5	274
 ghost_names	0
-ghost_fields	0
 loops	2
 loops	0	{first=50, past=89}
 loops	1	{first=143, past=177}
@@ -144,5 +143,3 @@ contracted_functions	1	{site=110, name="race_line", parameters=[{name="maps", sh
 typed_names	0
 signatures	0
 typed_parameters	0
-typed_fields	0
-tree_cuts	0

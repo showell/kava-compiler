@@ -17,7 +17,6 @@ trap	13	43	78	Negated	i64
 trap	14	44	66	Negated	i64
 trap	15	44	72	Negated	i64
 trap	16	49	5	Negated	i64
-declared-fields	0
 bindings	17
 binding	0	8	14	i64
 binding	1	11	16	i32

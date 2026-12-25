@@ -10,7 +10,6 @@ trap	6	36	80	Kept	number
 trap	7	59	10	Kept	number
 trap	8	77	34	Kept	number
 trap	9	121	27	Indexed	-
-declared-fields	0
 bindings	63
 binding	0	8	18	Items(number)
 binding	1	9	7	number

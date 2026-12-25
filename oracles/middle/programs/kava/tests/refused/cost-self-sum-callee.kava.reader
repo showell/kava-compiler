@@ -48,7 +48,6 @@ uses	31	{name="f", index=126, line=17, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	89
 ghost_names	0
-ghost_fields	0
 loops	2
 loops	0	{first=22, past=42}
 loops	1	{first=86, past=101}
@@ -86,5 +85,3 @@ contracted_functions	0
 typed_names	0
 signatures	0
 typed_parameters	0
-typed_fields	0
-tree_cuts	0

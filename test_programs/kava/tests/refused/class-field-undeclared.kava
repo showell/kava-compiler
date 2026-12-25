@@ -1,7 +1,0 @@
-class C {
-  n: number = 0;
-  up() {
-    this.m = 1;
-  }
-}
-print_line(`${new C()}`);

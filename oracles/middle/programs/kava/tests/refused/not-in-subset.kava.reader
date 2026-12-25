@@ -15,7 +15,6 @@ uses	6	{name="print_line", index=23, line=5, column=1, role=Read, code=Ordinary}
 uses	7	{name="f", index=26, line=5, column=15, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
-ghost_fields	0
 loops	0
 bodies	1
 bodies	0	{first=14, past=22}
@@ -38,5 +37,3 @@ contracted_functions	0	{site=0, name="f", parameters=[{name="x", shape=Typed(num
 typed_names	0
 signatures	0
 typed_parameters	0
-typed_fields	0
-tree_cuts	0

@@ -4,7 +4,6 @@ trap	0	3	23	Compound("+=")	i64
 trap	1	11	39	Stepped(Decrement)	i64
 trap	2	11	44	Compound("+=")	i64
 trap	3	12	12	Overflow	i64
-declared-fields	0
 bindings	7
 binding	0	1	16	Items(i64)
 binding	1	2	7	i64

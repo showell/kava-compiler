@@ -1,6 +1,6 @@
 module Places = Map.Make (String)
 
-type 'w resolved = { tree : 'w Ast.source_written_program; classes : Class_desugaring.class_table; binding_count : int; function_count : int }
+type 'w resolved = { tree : 'w Ast.source_written_program; binding_count : int; function_count : int }
 
 type resolved_program = Ast.kava resolved
 
@@ -147,8 +147,6 @@ and expression (scopes : scopes) (tree : Ast.js_expression) : Ast.js_expression 
     | Written (Nested w) -> up (Written (Nested (write scopes w)))
     | Function definition -> up (Function (function_definition scopes definition))
     | New (callee, arguments, made, site) -> up (New (each callee, Long_lists.map (element scopes) arguments, made, site))
-    | Instance (classes, methods) -> up (Instance (classes, each methods))
-    | Instance_of (value, class_expression, name, site) -> up (Instance_of (each value, each class_expression, name, site))
   in
   down tree []
 
@@ -220,4 +218,4 @@ let program (parsed : Parser.parsed_program) (library : Ast.library) : js_resolv
     | Type_alias alias -> Type_alias alias
   in
   let tree = { parsed.tree with scope; items = Long_lists.map item parsed.tree.items } in
-  { tree; classes = parsed.classes; binding_count = Binding.to_int !next_base; function_count = parsed.function_count }
+  { tree; binding_count = Binding.to_int !next_base; function_count = parsed.function_count }

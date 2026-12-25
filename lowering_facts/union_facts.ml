@@ -65,7 +65,7 @@ let literal_parts fields (parts : Ast.object_part list) : Ast.object_part list =
         | Boolean -> Boolean false
         | Number -> Number (0.0, Decimal, made_here)
         | Whole _ -> Number (0.0, Integer, made_here)
-        | Text | Big | Array_of _ | Record _ | Instance _ | Map_of _ | Set_of _ | Union _ ->
+        | Text | Big | Array_of _ | Record _ | Map_of _ | Set_of _ | Union _ ->
           invalid_arg ("Union_facts: the payload field of no scalar type " ^ Kava_types.spelling shape)
       in
       let missing =
@@ -91,7 +91,7 @@ let rec lowered (shape : Kava_types.shape) : Kava_types.shape =
           let found = if !changed then mapped else fields in
           Fields_memo.replace lowered_records fields found;
           if found == fields then shape else Record found)
-  | Number | Whole _ | Text | Boolean | Big | Instance _ -> shape
+  | Number | Whole _ | Text | Boolean | Big -> shape
 
 let is_tag_compare (operator : Operators.binary_operator) : bool = operator = Strict_equal || operator = Strict_not_equal
 

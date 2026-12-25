@@ -10,7 +10,6 @@ uses	3	{name="print_line", index=16, line=3, column=65, role=Read, code=Ordinary
 uses	4	{name="i", index=19, line=3, column=79, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
-ghost_fields	0
 loops	1
 loops	0	{first=0, past=23}
 bodies	0
@@ -31,5 +30,3 @@ contracted_functions	0
 typed_names	0
 signatures	0
 typed_parameters	0
-typed_fields	0
-tree_cuts	0

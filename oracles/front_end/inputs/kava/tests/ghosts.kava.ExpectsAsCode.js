@@ -1,46 +1,32 @@
-// Ghost state: a class's ghost fields, read only by other ghosts, and a
-// ghost variable. Strip mode deletes every ghost; a checked build keeps
-// them, and a ghost that catches the ordinary code out throws.
-class Ledger {
-                     
-                  
-
-  constructor() {
-    this.balance = 0;
-  }
-
-  post(amount) {
-    this.balance += amount;
-                               
-                          
-                                                                                           
-  }
-
-  // A bug a ghost sees: the balance moves twice.
-  postTwice(amount) {
-    this.balance += 2 * amount;
-                               
-                                                                                           
-  }
-}
-
+// Ghost state: ghost variables, read only by other ghosts. Strip mode
+// deletes every ghost; a checked build keeps them, and a ghost that catches
+// the ordinary code out throws.
 function fill(n) {
-  const ledger = new Ledger();
+  let balance = 0;
                         
   for (let i = 1; i <= n; ++i) {
-    ledger.post(i);
+    balance += i;
                        
   }
-                                                                               
-  return ledger.balance;
+                                                                        
+  return balance;
+}
+
+// A bug a ghost sees: the balance moves twice.
+function fill_twice(n) {
+  let balance = 0;
+                      
+  for (let i = 1; i <= n; ++i) {
+    balance += 2 * i;
+                     
+                                                                        
+  }
+  return balance;
 }
 
 print_line(`${fill(10)}`);
-const ledger = new Ledger();
-ledger.post(5);
 try {
-  ledger.postTwice(3);
-  print_line(`postTwice passed: ${ledger.balance}`);
+  print_line(`fill_twice passed: ${fill_twice(3)}`);
 } catch (e) {
-  print_line(`postTwice threw: ${e.message}`);
+  print_line(`fill_twice threw: ${e.message}`);
 }
