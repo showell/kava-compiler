@@ -42,7 +42,9 @@ The compiler is a grid. Its rows are layers (parsing, the middle, the band, the 
 
 A builtin is no column: it joins its receiver's column, as one closed variant typed by `Builtin_table.signature`.
 
-Each column has two steps. **Build:** the tree takes the family, and its chosen dumps join `oracles/tree/`. **Fold:** x86 lowers it, and its verdict lines turn from refused to compiled. Then wasm moves onto the tree (q282).
+Each column has two steps. **Build:** the tree takes the family, and its chosen dumps join `oracles/tree/`. **Fold:** x86 lowers it, and its verdict lines turn from refused to compiled. Once wasm moves onto the tree (q282), Fold is both backends' step.
+
+**The process** (Steve, 12-25): "I do think a column-by-column approach should be the general process after we remove some of the most obvious debt. The idea would be to have a very simple subset of kava (like numbers, conditionals, loops, and functions) that runs on all three backends. And then progressively add back language functionality." So a backend takes the built columns and refuses the rest by name, wasm included (Steve, 12-25: "yes, let wasm refuse outside the built columns"): when wasm moves onto the tree, a program outside the built columns is refused there until its column lands, and no old route is kept alive to keep it running.
 
 **Every commit is held to exact artifacts, never counts:** x86's runs, census and hot loop; the verdict file; the tree dumps, which move only as the message's `Expected:` lines say; and `scripts/commit_check.shale`, which fails a new refusal not explained under `Refused for now:` with its queue item. The dump language may be written directly as a backend's test input if a need comes.
 
