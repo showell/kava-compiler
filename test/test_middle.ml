@@ -141,9 +141,16 @@ let () =
   check "near miss: a field of another type is another type" (not (equal (Record [ ("x", Number); ("y", Text) ]) (Record [ ("y", Number); ("x", Number) ])));
   check "near miss: i32 is no i64" (not (equal (Whole Kava_integers.I32) (Whole Kava_integers.I64)))
 
+let any_named word : (Kava_types.shape, string) result = Ok (Kava_types.Instance word)
+
+let shape_read text n =
+  match Written_shapes.written_at (tokens_of text) n with
+  | Ok { written; next } -> ( match Written_shapes.shape ~named:any_named written with Ok shape -> Ok (shape, next) | Error _ -> failwith "unnamed")
+  | Error fault -> Error fault
+
 let read_type text n =
-  match Written_shapes.shape_at (tokens_of text) (at n) with
-  | Ok { shape; next } -> Printf.sprintf "%s, next %d" (Kava_types.spelling shape) (next :> int)
+  match shape_read text (at n) with
+  | Ok (shape, next) -> Printf.sprintf "%s, next %d" (Kava_types.spelling shape) (next :> int)
   | Error { at; why } -> Printf.sprintf "fault at %d: %s" (at :> int) why
 
 let () =
@@ -152,8 +159,8 @@ let () =
   same "near miss: `[` without `]` ends the type" (read_type "number[0]" 0) "number, next 1";
   same "a record, a trailing comma" (read_type "{ b: i32, a: string, } x" 0) "{ a: string, b: i32 }, next 10";
   check "the record keeps its written order"
-    (match Written_shapes.shape_at (tokens_of "{ b: i32, a: string }") Tokens.first with
-     | Ok { shape = Kava_types.Record [ ("b", _); ("a", _) ]; _ } -> true
+    (match shape_read "{ b: i32, a: string }" Tokens.first with
+     | Ok (Kava_types.Record [ ("b", _); ("a", _) ], _) -> true
      | _ -> false);
   same "a parenthesized type" (read_type "(i32)[]" 0) "i32[], next 5";
   same "a class's instance; `Map` without `<` is one" (read_type "Map x" 0) "Map, next 1";
@@ -243,28 +250,38 @@ let aliases_of text = Type_aliases.scanned (tokens_of text)
 
 let alias_refusal text = match aliases_of text with Ok _ -> "<scanned>" | Error fault -> Printf.sprintf "%d %s" (fault.at :> int) fault.why
 
+let named_shape aliases name =
+  let tokens = tokens_of name in
+  match Written_shapes.written_at tokens Tokens.first with
+  | Ok { written; _ } -> Type_aliases.shape aliases written
+  | Error fault -> failwith fault.why
+
+let resolved_shape text name = match aliases_of text with Ok aliases -> named_shape aliases name | Error fault -> failwith fault.why
+
 let resolved_spelling text name =
   match aliases_of text with
-  | Ok aliases -> Kava_types.spelling (Type_aliases.resolved aliases (Kava_types.Instance name))
+  | Ok aliases -> ( match named_shape aliases name with Ok shape -> Kava_types.spelling shape | Error misnamed -> "<unnamed: " ^ misnamed.why ^ ">")
   | Error fault -> "<refused: " ^ fault.why ^ ">"
 
 let () =
   same "an alias names one declared after it" (resolved_spelling "type P = { at: Q };\ntype Q = i32[];\n" "P") "{ at: i32[] }";
-  same "near miss: a name no alias declares is left for the class rules"
-    (match aliases_of "type P = i32;" with Ok a -> Kava_types.spelling (Type_aliases.resolved a (Kava_types.Instance "C")) | Error _ -> "")
-    "C";
+  same "near miss: a name no alias or class declares is refused" (resolved_spelling "type P = i32;" "C")
+    "<unnamed: type: `C` names no type of this program: declare `type C = <type>;` or `class C`, or name a type it declares>";
+  same "near miss: a class's name is its instance" (resolved_spelling "class C {}" "C") "C";
+  same "near miss: `void` is a result only" (resolved_spelling "" "void")
+    "<unnamed: type: `void` is only a function's result, written `): void`; a value has a type: name it>";
   same "a diamond's shared alias, written out on each arm"
     (resolved_spelling "type A = { b: B, c: C };\ntype B = { d: D };\ntype C = { d: D };\ntype D = Map<string, number>;\n" "A")
     "{ b: { d: Map<string, number> }, c: { d: Map<string, number> } }";
   check "a Map's value type is resolved"
     (match aliases_of "type K = string;\ntype M = Map<string, K>;\n" with
-     | Ok a -> Type_aliases.resolved a (Kava_types.Instance "M") = Kava_types.Map_of (Kava_types.Text, Kava_types.Text)
+     | Ok _ -> resolved_shape "type K = string;\ntype M = Map<string, K>;\n" "M" = Ok (Kava_types.Map_of (Kava_types.Text, Kava_types.Text))
      | Error _ -> false);
   same "near miss: an alias as a Set's item is the type grammar's refusal" (alias_refusal "type K = string;\ntype S = Set<K>;\n")
     "10 a Map's key or a Set's item is `string`, `i32` or `i64` written out, not a name (`K`), even one that aliases a string: write the type itself, or key an object by a string or an integer id";
   check "a record's fields keep their written order"
     (match aliases_of "type R = { z: number, a: N };\ntype N = i64;\n" with
-     | Ok a -> Type_aliases.resolved a (Kava_types.Instance "R") = Kava_types.Record [ ("z", Kava_types.Number); ("a", Kava_types.Whole I64) ]
+     | Ok _ -> resolved_shape "type R = { z: number, a: N };\ntype N = i64;\n" "R" = Ok (Kava_types.Record [ ("z", Kava_types.Number); ("a", Kava_types.Whole I64) ])
      | Error _ -> false);
   same "an alias that names itself, through others"
     (alias_refusal "type A = { b: B };\ntype B = C[];\ntype C = A;\n")
@@ -302,6 +319,24 @@ let state_of text =
   | Error _ -> failwith "the aliases refused"
 
 let refused_why outcome = match outcome with Ok _ -> "<read>" | Error (refusal : Refusal.t) -> Printf.sprintf "%d:%d %s" refusal.position.line refusal.position.column refusal.why
+
+let read_refusal text = refused_why (Kava_reader.read ~file:"t.kava" text)
+
+let () =
+  same "the reader refuses a type naming nothing the program declares, at the name" (read_refusal "function f(p: Nope): i32 {\n  return 1;\n}\n")
+    "1:15 type: `Nope` names no type of this program: declare `type Nope = <type>;` or `class Nope`, or name a type it declares";
+  same "near miss: TypeScript's `any` gets its own text" (read_refusal "let x: any = 1;\n")
+    "1:8 type: `any` is TypeScript's, and Kava has no such type: write the value's own type, a scalar (`number`, `i64`, `string`, ...), an array, a record or a class";
+  same "near miss: `void` as a value's type" (read_refusal "let x: void[] = [];\n")
+    "1:8 type: `void` is only a function's result, written `): void`; a value has a type: name it";
+  same "a name inside a record's field and an array" (read_refusal "class P {}\nlet r: { ps: Q[] } = { ps: [] };\n")
+    "2:14 type: `Q` names no type of this program: declare `type Q = <type>;` or `class Q`, or name a type it declares";
+  same "a Map's type argument names it" (read_refusal "let m = new Map<string, Nope>();\n")
+    "1:25 type: `Nope` names no type of this program: declare `type Nope = <type>;` or `class Nope`, or name a type it declares";
+  same "a destructuring's type names it" (read_refusal "const { a }: Nope = o;\n")
+    "1:14 type: `Nope` names no type of this program: declare `type Nope = <type>;` or `class Nope`, or name a type it declares";
+  same "near miss: a class named `object` is still TypeScript's word" (read_refusal "class object {}\nlet o: object = new object();\n")
+    "2:8 type: `object` is TypeScript's, and Kava has no such type: write the value's own type, a scalar (`number`, `i64`, `string`, ...), an array, a record or a class"
 
 let () =
   let st = state_of "a  b\n(c)" in

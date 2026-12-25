@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	9	8	type: `FontPolygon` names no class of this program: declare `class FontPolygon`, or name a class it declares
+refused	reader	9	15	type: `FontPolygon` names no type of this program: declare `type FontPolygon = <type>;` or `class FontPolygon`, or name a type it declares

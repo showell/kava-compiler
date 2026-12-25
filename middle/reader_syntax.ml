@@ -78,7 +78,7 @@ let is_arrow st : bool =
   else
     match after with
     | Punct ":" -> (
-      match Written_shapes.shape_at tokens (Tokens.next past) with
+      match Written_shapes.written_at tokens (Tokens.next past) with
       | Ok read -> is_arrow_head (Tokens.get tokens read.next).kind
       | Error _ -> false)
     | _ -> false

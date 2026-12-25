@@ -1,5 +1,2 @@
 kava-found 1
-moves	0
-appends	0
-takes	0
-take-calls	0
+refused	reader	11	23	type: `Poly` names no type of this program: declare `type Poly = <type>;` or `class Poly`, or name a type it declares

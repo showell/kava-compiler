@@ -80,6 +80,11 @@ let is_next_on_line st : bool =
 let refuse_at st index why = raise (Refused { Refusal.rule = Reader; why; position = (token_at st index).position })
 let refuse st why = refuse_at st st.at why
 
+let shaped st written =
+  match Type_aliases.shape st.aliases written with
+  | Ok shape -> shape
+  | Error (misnamed : Written_shapes.misnamed) -> raise (Refused { Refusal.rule = Reader; why = misnamed.why; position = misnamed.position })
+
 let one_line st (stretch : Reader_facts.stretch) = Tokens.one_line st.tokens st.text ~first:stretch.first ~past:stretch.past
 
 let spelling st index =

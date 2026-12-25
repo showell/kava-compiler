@@ -1,8 +1,14 @@
 open Kava_types
 
-type reading = { shape : shape; next : Tokens.index }
+type reading = { written : Written_type.t; next : Tokens.index }
+
+type alias_reading = { body : Written_type.alias_body; next : Tokens.index }
 
 type fault = { at : Tokens.index; why : string }
+
+type misnamed = { position : Source_position.t; why : string }
+
+let ( let* ) = Result.bind
 
 let builtin_shape (builtin : Written_type.builtin) : shape =
   match builtin with
@@ -13,34 +19,55 @@ let builtin_shape (builtin : Written_type.builtin) : shape =
   | Boolean_word -> Boolean
   | Bigint_word -> Big
 
-let rec shape (written : Written_type.t) : shape =
-  match written.form with
-  | Builtin builtin -> builtin_shape builtin
-  | Named word -> Instance word
-  | Array_of inner -> Array_of (shape inner)
-  | Record fields -> Record (Long_lists.map (fun (field : Written_type.field) -> (field.name, shape field.written)) fields)
-  | Map_type { key; value } -> Map_of (shape key, shape value)
-  | Set_type item -> Set_of (shape item)
+let each_field ~named (fields : Written_type.field list) shaped =
+  let rec each shaped_newest_first = function
+    | [] -> Ok (List.rev shaped_newest_first)
+    | (field : Written_type.field) :: rest ->
+      let* found = shaped ~named field.written in
+      each ((field.name, found) :: shaped_newest_first) rest
+  in
+  each [] fields
 
-let alias_shape ~name (body : Written_type.alias_body) : shape =
+let rec shape ~named (written : Written_type.t) : (shape, misnamed) result =
+  match written.form with
+  | Builtin builtin -> Ok (builtin_shape builtin)
+  | Named word -> ( match named word with Ok found -> Ok found | Error why -> Error { position = written.position; why })
+  | Array_of inner ->
+    let* item = shape ~named inner in
+    Ok (Array_of item)
+  | Record fields ->
+    let* shaped = each_field ~named fields shape in
+    Ok (Record shaped)
+  | Map_type { key; value } ->
+    let* key = shape ~named key in
+    let* value = shape ~named value in
+    Ok (Map_of (key, value))
+  | Set_type item ->
+    let* item = shape ~named item in
+    Ok (Set_of item)
+
+let alias_shape ~named ~name (body : Written_type.alias_body) : (shape, misnamed) result =
   match body with
-  | Plain written -> shape written
+  | Plain written -> shape ~named written
   | Variants variants ->
-    let variant (written : Written_type.variant) : variant =
-      { tag = written.tag; payload = Long_lists.map (fun (field : Written_type.field) -> (field.name, shape field.written)) written.payload }
+    let rec each shaped_newest_first = function
+      | [] -> Ok (Union { name; variants = List.rev shaped_newest_first })
+      | (written : Written_type.variant) :: rest ->
+        let* payload = each_field ~named written.payload shape in
+        each ({ tag = written.tag; payload } :: shaped_newest_first) rest
     in
-    Union { name; variants = Long_lists.map variant variants }
+    each [] variants
 
 let moved (at : Tokens.index) n : Tokens.index = Tokens.plus at (n - (at :> int))
 
 let tokens_fault at (fault : Written_type.fault) : fault = { at = moved at fault.at; why = fault.why }
 
-let shape_at tokens (at : Tokens.index) =
+let written_at tokens (at : Tokens.index) =
   match Written_type.read (Tokens.lexed tokens) (at :> int) with
-  | Ok reading -> Ok { shape = shape reading.read; next = moved at reading.next }
+  | Ok reading -> Ok { written = reading.read; next = moved at reading.next }
   | Error fault -> Error (tokens_fault at fault)
 
-let alias_type_at tokens (at : Tokens.index) ~name =
+let alias_body_at tokens (at : Tokens.index) ~name =
   match Written_type.read_alias (Tokens.lexed tokens) (at :> int) ~name with
-  | Ok reading -> Ok { shape = alias_shape ~name reading.read; next = moved at reading.next }
+  | Ok reading -> Ok { body = reading.read; next = moved at reading.next }
   | Error fault -> Error (tokens_fault at fault)

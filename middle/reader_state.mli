@@ -56,6 +56,8 @@ val is_next_on_line : t -> bool
 val refuse : t -> string -> 'a
 val refuse_at : t -> Tokens.index -> string -> 'a
 
+val shaped : t -> Written_type.t -> Kava_types.shape
+
 val expect_punct : t -> string -> unit
 
 val spelling : t -> Tokens.index -> string

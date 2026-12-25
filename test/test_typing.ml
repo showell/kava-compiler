@@ -343,16 +343,7 @@ let contains text word =
 
 let () =
   section "class_checks";
-  same_text "a type naming no class" (class_outcome "function f(p: Nope): i32 {\n  return 1;\n}\nprint_line(`${f(null)}`);\n")
-    "kava: type: `Nope` names no class of this program: declare `class Nope`, or name a class it declares (line 1, column 1)";
   same_text "near miss: a class declared later is named" (class_outcome "function f(p: P): i32 {\n  return 1;\n}\nclass P {}\nprint_line(`${f(new P())}`);\n") "ok";
-  same_text "TypeScript's `any`" (class_outcome "let x: any = 1;\nprint_line(`${x}`);\n")
-    "kava: type: `any` is TypeScript's, and Kava has no such type: write the value's own type, a scalar (`number`, `i64`, `string`, ...), an array, a record or a class (line 1, column 5)";
-  same_text "`void` as a value's type" (class_outcome "let x: void[] = [];\nprint_line(`${x}`);\n")
-    "kava: type: `void` is only a function's result, written `): void`; a value has a type: name it (line 1, column 5)";
-  same_text "a class inside a record's field and an array"
-    (class_outcome "class P {}\nlet r: { ps: Q[] } = { ps: [] };\nprint_line(`${r} ${new P()}`);\n")
-    "kava: type: `Q` names no class of this program: declare `class Q`, or name a class it declares (line 2, column 5)";
   same_text "a field with no value" (class_outcome "class C {\n  n: number;\n}\nprint_line(`${new C()}`);\n")
     "kava: type: `C`'s field `n` has no value: write `n: number = <a literal>;` (line 2, column 3)";
   same_text "a field given no literal" (class_outcome "class C {\n  n: number = 1 + 2;\n}\nprint_line(`${new C()}`);\n")
@@ -425,8 +416,7 @@ let () =
         | Ok _ ->
           let held = Option.value (held_refusal path) ~default:"" in
           let words =
-            [ "names no class of this program"; "is TypeScript's, and Kava has no such type"; "`void` is only a function's result";
-              "` has no value: write `"; "a declared field's value is a literal of its type"; "a subclass's member keeps its parent's types" ]
+            [ "` has no value: write `"; "a declared field's value is a literal of its type"; "a subclass's member keeps its parent's types" ]
           in
           if List.exists (fun word -> contains held word) words then differing := (path ^ ": passed / its .proved: " ^ held) :: !differing
         | Error refusal ->

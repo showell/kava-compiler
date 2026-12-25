@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	53	8	type: `Board` names no class of this program: declare `class Board`, or name a class it declares
+refused	reader	53	11	type: `Board` names no type of this program: declare `type Board = <type>;` or `class Board`, or name a type it declares

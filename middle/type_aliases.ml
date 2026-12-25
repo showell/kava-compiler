@@ -1,8 +1,8 @@
 open Kava_types
 
-type t = { resolved_by_name : (string, shape) Hashtbl.t; declaration_flags : bool array }
+type t = { resolved_by_name : (string, shape) Hashtbl.t; classes : (string, unit) Hashtbl.t; declaration_flags : bool array }
 
-type written = { name : string; shape : shape; name_index : Tokens.index }
+type written = { name : string; body : Written_type.alias_body; name_index : Tokens.index }
 
 let ( let* ) = Result.bind
 
@@ -43,6 +43,17 @@ let payload_not_scalar union_name tag field_name found =
     [ "the union `" ^ union_name ^ "`'s variant \"" ^ tag ^ "\" has the field `" ^ field_name ^ "` of type `"
       ^ spelling found ^ "`,"; "and a union's fields are numbers, i32s, i64s or booleans for now:"; "keep the " ^ spelling found ^ " beside the union instead" ]
 
+let typescript_only_names = [ "any"; "unknown"; "object"; "never"; "undefined"; "null"; "symbol" ]
+
+let names_unknown word =
+  if word = "void" then "type: `void` is only a function's result, written `): void`; a value has a type: name it"
+  else if List.mem word typescript_only_names then
+    "type: `" ^ word ^ "` is TypeScript's, and Kava has no such type: write the value's own type, "
+    ^ "a scalar (`number`, `i64`, `string`, ...), an array, a record or a class"
+  else
+    String.concat " "
+      [ "type: `" ^ word ^ "` names no type of this program:"; "declare `type " ^ word ^ " = <type>;` or `class " ^ word ^ "`,"; "or name a type it declares" ]
+
 type expanding = { written_by_name : (string, written) Hashtbl.t; classes : (string, unit) Hashtbl.t; expanded : (string, shape) Hashtbl.t }
 
 module Names = Set.Make (String)
@@ -51,51 +62,27 @@ type open_path = { newest_first : string list; names : Names.t }
 
 let opened name path = { newest_first = name :: path.newest_first; names = Names.add name path.names }
 
-let rec expansion expanding ~owner ~open_path shape =
-  match shape with
-  | Instance name ->
-    if Names.mem name open_path.names then Error (names_itself owner open_path.newest_first)
-    else (
-      match Hashtbl.find_opt expanding.written_by_name name with
-      | Some alias -> (
-        match Hashtbl.find_opt expanding.expanded name with
-        | Some found -> Ok found
-        | None ->
-          let* found = expansion expanding ~owner ~open_path:(opened name open_path) alias.shape in
-          Hashtbl.replace expanding.expanded name found;
-          Ok found)
-      | None -> if Hashtbl.mem expanding.classes name then Ok shape else Error (names_no_type owner name))
-  | Array_of inner ->
-    let* item = expansion expanding ~owner ~open_path inner in
-    Ok (Array_of item)
-  | Record fields ->
-    let rec each expanded_newest_first = function
-      | [] -> Ok (Record (List.rev expanded_newest_first))
-      | (field_name, field) :: rest ->
-        let* found = expansion expanding ~owner ~open_path field in
-        each ((field_name, found) :: expanded_newest_first) rest
-    in
-    each [] fields
-  | Map_of (key, value) ->
-    let* found = expansion expanding ~owner ~open_path value in
-    Ok (Map_of (key, found))
-  | Union union ->
-    let rec each expanded_newest_first = function
-      | [] -> Ok (Union { union with variants = List.rev expanded_newest_first })
-      | (v : variant) :: rest ->
-        let rec fields expanded_fields = function
-          | [] -> Ok (List.rev expanded_fields)
-          | (field_name, field) :: more -> (
-            let* found = expansion expanding ~owner ~open_path field in
-            match found with
-            | Number | Whole _ | Boolean -> fields ((field_name, found) :: expanded_fields) more
-            | _ -> Error (payload_not_scalar union.name v.tag field_name found))
-        in
-        let* payload = fields [] v.payload in
-        each ({ v with payload } :: expanded_newest_first) rest
-    in
-    each [] union.variants
-  | Number | Whole _ | Text | Boolean | Big | Set_of _ -> Ok shape
+let payloads_scalar (union : union) =
+  let is_scalar (_, (field : shape)) : bool = match field with Number | Whole _ | Boolean -> true | _ -> false in
+  let unfit = List.find_map (fun (v : variant) -> Option.map (fun field -> (v, field)) (List.find_opt (fun field -> not (is_scalar field)) v.payload)) union.variants in
+  match unfit with Some (v, (field_name, found)) -> Error (payload_not_scalar union.name v.tag field_name found) | None -> Ok (Union union)
+
+let rec expanded expanding ~owner ~open_path name =
+  if Names.mem name open_path.names then Error (names_itself owner open_path.newest_first)
+  else
+    match (Hashtbl.find_opt expanding.expanded name, Hashtbl.find_opt expanding.written_by_name name) with
+    | Some found, _ -> Ok found
+    | None, Some alias ->
+      let named = expanded expanding ~owner ~open_path:(opened name open_path) in
+      let* found =
+        match Written_shapes.alias_shape ~named ~name alias.body with
+        | Error misnamed -> Error misnamed.why
+        | Ok (Union union) -> payloads_scalar union
+        | Ok found -> Ok found
+      in
+      Hashtbl.replace expanding.expanded name found;
+      Ok found
+    | None, None -> if Hashtbl.mem expanding.classes name then Ok (Instance name) else Error (names_no_type owner name)
 
 let scanned tokens =
   let count = Tokens.count tokens in
@@ -111,7 +98,7 @@ let scanned tokens =
        | _ -> ());
       match alias_name_at tokens at with
       | Some name when depth = 0 ->
-        let* read = Written_shapes.alias_type_at tokens (Tokens.plus at 3) ~name in
+        let* read = Written_shapes.alias_body_at tokens (Tokens.plus at 3) ~name in
         let name_index = Tokens.next at in
         if not (is_punct tokens read.next ";") then
           refused read.next (Shared_refusal.refusal_text (Alias_unended name))
@@ -120,7 +107,7 @@ let scanned tokens =
         else if Hashtbl.mem written_by_name name then
           refused name_index ("type: a second alias `" ^ name ^ "`: an alias is declared once: rename this one, or delete it")
         else begin
-          let alias = { name; shape = read.shape; name_index } in
+          let alias = { name; body = read.body; name_index } in
           Hashtbl.replace written_by_name name alias;
           declaration_flags.((at :> int)) <- true;
           scan (Tokens.next read.next) depth (alias :: written_newest_first)
@@ -130,27 +117,22 @@ let scanned tokens =
   in
   let* written = scan Tokens.first 0 [] in
   let expanding = { written_by_name; classes; expanded = Hashtbl.create 8 } in
-  let resolved_by_name = Hashtbl.create 8 in
   let rec resolve_each = function
-    | [] -> Ok { resolved_by_name; declaration_flags }
-    | alias :: rest ->
+    | [] -> Ok { resolved_by_name = expanding.expanded; classes; declaration_flags }
+    | alias :: rest -> (
       if Hashtbl.mem classes alias.name then refused alias.name_index ("type: `" ^ alias.name ^ "` names both a class and an alias: rename one")
-      else (
-        match expansion expanding ~owner:alias.name ~open_path:(opened alias.name { newest_first = []; names = Names.empty }) alias.shape with
+      else
+        match expanded expanding ~owner:alias.name ~open_path:{ newest_first = []; names = Names.empty } alias.name with
         | Error why -> refused alias.name_index why
-        | Ok found ->
-          Hashtbl.replace resolved_by_name alias.name found;
-          Hashtbl.replace expanding.expanded alias.name found;
-          resolve_each rest)
+        | Ok _ -> resolve_each rest)
   in
   resolve_each written
 
 let is_declaration_start t (at : Tokens.index) : bool = (at :> int) < Array.length t.declaration_flags && t.declaration_flags.((at :> int))
 
-let rec resolved t shape =
-  match shape with
-  | Instance name -> ( match Hashtbl.find_opt t.resolved_by_name name with Some found -> found | None -> shape)
-  | Array_of inner -> Array_of (resolved t inner)
-  | Record fields -> Record (Long_lists.map (fun (field_name, field) -> (field_name, resolved t field)) fields)
-  | Map_of (key, value) -> Map_of (key, resolved t value)
-  | Number | Whole _ | Text | Boolean | Big | Set_of _ | Union _ -> shape
+let named_type t word =
+  match Hashtbl.find_opt t.resolved_by_name word with
+  | Some found -> Ok found
+  | None -> if Hashtbl.mem t.classes word && not (word = "void" || List.mem word typescript_only_names) then Ok (Instance word) else Error (names_unknown word)
+
+let shape t written = Written_shapes.shape ~named:(named_type t) written

@@ -10,12 +10,15 @@ type t = {
   mentions : mention list;
 }
 
-let written_shape t (written : Written_type.t) = Type_aliases.resolved t.aliases (Written_shapes.shape written)
+let written_shape t (written : Written_type.t) =
+  match Type_aliases.shape t.aliases written with
+  | Ok shape -> shape
+  | Error (misnamed : Written_shapes.misnamed) -> invalid_arg (Printf.sprintf "Tree_types: at byte %d, %s, which the reader refuses: a fault of kava's own" misnamed.position.offset misnamed.why)
 
 let made_shape t (made : Written_type.made) : Kava_types.shape =
   match made with
-  | Map_arguments { key; value } -> Type_aliases.resolved t.aliases (Map_of (Written_shapes.shape key, Written_shapes.shape value))
-  | Set_arguments item -> Type_aliases.resolved t.aliases (Set_of (Written_shapes.shape item))
+  | Map_arguments { key; value } -> Map_of (written_shape t key, written_shape t value)
+  | Set_arguments item -> Set_of (written_shape t item)
 
 let signature_types (signature : Reader_facts.signature) : Typing_shapes.function_types =
   { name = None;

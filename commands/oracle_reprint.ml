@@ -97,9 +97,10 @@ let () =
         List.iter
           (fun path ->
             incr count;
+            let has_texts : bool = has_front_end_texts path in
             List.iter
                 (fun kind ->
-                  if not (List.mem kind front_end_kinds && not (has_front_end_texts path)) then begin
+                  if not (List.mem kind front_end_kinds && not has_texts) then begin
                     let at = target kind path in
                     let bytes = try printed layer kind path with e -> fail_with 3 (path ^ ": the port broke: " ^ Printexc.to_string e) in
                     match bytes with

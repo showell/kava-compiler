@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	8	1	type: `Polygon` names no class of this program: declare `class Polygon`, or name a class it declares
+refused	reader	8	41	type: `Polygon` names no type of this program: declare `type Polygon = <type>;` or `class Polygon`, or name a type it declares

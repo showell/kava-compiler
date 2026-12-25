@@ -285,9 +285,6 @@ let signature_text method_name (found : Typing_shapes.function_types option) =
   | None -> "untyped"
 
 type class_refusal =
-  | Void_named
-  | Typescript_named of string
-  | Class_missing of string
   | Field_valueless of { owner : string; field_name : string; shape : Kava_types.shape }
   | Field_misspelled of { written : string; value : float; is_negated : bool; shape : Kava_types.shape }
   | Field_unliteral of { owner : string; field_name : string; shape : Kava_types.shape; written : string }
@@ -304,11 +301,6 @@ let class_refusal_text refusal =
   "type: "
   ^
   match refusal with
-  | Void_named -> "`void` is only a function's result, written `): void`; a value has a type: name it"
-  | Typescript_named class_name ->
-    "`" ^ class_name ^ "` is TypeScript's, and Kava has no such type: write the value's own type, "
-    ^ "a scalar (`number`, `i64`, `string`, ...), an array, a record or a class"
-  | Class_missing class_name -> "`" ^ class_name ^ "` names no class of this program: declare `class " ^ class_name ^ "`, or name a class it declares"
   | Field_valueless { owner; field_name; shape } ->
     "`" ^ owner ^ "`'s field `" ^ field_name ^ "` has no value: write `" ^ declared field_name shape ^ " = <a literal>;`"
   | Field_misspelled { written; value; is_negated; shape } ->

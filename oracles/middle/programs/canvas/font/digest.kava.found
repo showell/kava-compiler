@@ -1,5 +1,2 @@
 kava-found 1
-moves	0
-appends	0
-takes	0
-take-calls	0
+refused	reader	9	15	type: `FontPolygon` names no type of this program: declare `type FontPolygon = <type>;` or `class FontPolygon`, or name a type it declares

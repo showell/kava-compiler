@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	9	1	type: `Cam` names no class of this program: declare `class Cam`, or name a class it declares
+refused	reader	9	24	type: `Cam` names no type of this program: declare `type Cam = <type>;` or `class Cam`, or name a type it declares

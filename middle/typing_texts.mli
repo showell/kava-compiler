@@ -43,9 +43,6 @@ val compound_text : Operators.binary_operator -> string
 val signature_text : string -> Typing_shapes.function_types option -> string
 
 type class_refusal =
-  | Void_named
-  | Typescript_named of string
-  | Class_missing of string
   | Field_valueless of { owner : string; field_name : string; shape : Kava_types.shape }
   | Field_misspelled of { written : string; value : float; is_negated : bool; shape : Kava_types.shape }
   | Field_unliteral of { owner : string; field_name : string; shape : Kava_types.shape; written : string }
