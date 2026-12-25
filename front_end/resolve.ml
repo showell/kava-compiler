@@ -1,12 +1,12 @@
 module Places = Map.Make (String)
 
-type 'w resolved = { tree : 'w Ast.source_block; classes : Class_desugaring.class_table; binding_count : int; statement_starts : int list; function_count : int }
+type 'w resolved = { tree : 'w Ast.source_written_program; classes : Class_desugaring.class_table; binding_count : int; function_count : int }
 
 type resolved_program = Ast.kava resolved
 
 type js_resolved_program = Ast.js resolved
 
-let with_tree (resolved : 'a resolved) (tree : 'b Ast.source_block) : 'b resolved = { resolved with tree }
+let with_tree (resolved : 'a resolved) (tree : 'b Ast.source_written_program) : 'b resolved = { resolved with tree }
 
 type frame = { places : int Places.t; base : Binding.t }
 
@@ -203,6 +203,12 @@ and target (scopes : scopes) (assigned : Ast.js_target) : Ast.js_target =
 
 let program (parsed : Parser.parsed_program) (library : Ast.library) : js_resolved_program =
   let next_base = ref Binding.first in
-  let tree = block { frames = []; globals = frame (Ast.global_names library); next_base } parsed.tree in
-  if List.compare_lengths parsed.statement_starts tree.statements <> 0 then invalid_arg "Resolve.program: a start for each top-level statement";
-  { tree; classes = parsed.classes; binding_count = Binding.to_int !next_base; statement_starts = parsed.statement_starts; function_count = parsed.function_count }
+  let outermost = { frames = []; globals = frame (Ast.global_names library); next_base } in
+  let inner, scope = entered_scope outermost parsed.tree.scope in
+  let item (each : Ast.js_item) : Ast.js_item =
+    match each with
+    | Statement source -> Statement (statement inner source)
+    | Expect expected -> Expect { expected with condition = expression inner expected.condition }
+  in
+  let tree = { parsed.tree with scope; items = Long_lists.map item parsed.tree.items } in
+  { tree; classes = parsed.classes; binding_count = Binding.to_int !next_base; function_count = parsed.function_count }

@@ -334,7 +334,7 @@ let facts (resolved : Resolve.resolved_program) =
     | Break _ | Continue _ | Empty -> ()
   in
   scope_declared st Program_scope resolved.tree.scope;
-  next (statements resolved.tree.statements);
+  next (statements (Ast.program_statements resolved.tree));
   while not (Stack.is_empty tasks) do
     match Stack.pop tasks with Expression e -> expression e | Statement s -> statement s | Action act -> act ()
   done;

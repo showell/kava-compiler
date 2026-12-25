@@ -41,4 +41,3 @@ typed_fields	0	{class_name="P", index=3, shape=i32, initializer={first=7, past=8
 tree_cuts	2
 tree_cuts	0	{start=99, end=100, text=""}
 tree_cuts	1	{start=106, end=110, text=""}
-expects	0

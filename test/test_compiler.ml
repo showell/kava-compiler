@@ -74,7 +74,7 @@ let () =
     (match Lexer.tokens "a\n \xc3\xa9" with Ok _ -> false | Error fault -> fault.position = { line = 2; column = 2; offset = 3; origin = Written });
   let functions_of text =
     match Parser.unresolved_program text with
-    | Ok { statements = [ Ast.Expression (Ast.Function f) ] ; _ } -> Some f
+    | Ok { items = [ Ast.Statement (Ast.Expression (Ast.Function f)) ]; _ } -> Some f
     | _ -> None
   in
   check "an arrow's lone parameter is at its name, Written"
@@ -85,8 +85,16 @@ let () =
     (match functions_of "(function ([a, { k: b }]) {});" with
      | Some { parameters = { names = [ a; b ]; _ }; _ } -> a.position.offset = 12 && b.position.offset = 20 && a.position.origin = Written
      | _ -> false);
+  check "a top-level expect is an item of its own"
+    (match Parser.unresolved_program "let a = 1;\nexpect a === 1;\n" with
+     | Ok { items = [ Ast.Statement (Ast.Declare _); Ast.Expect { span; _ } ]; _ } -> span = { start_offset = 11; end_offset = 26 }
+     | _ -> false);
+  check "an expect ends with `;`"
+    (match Parser.unresolved_program "expect 1 === 1\n" with Error fault -> fault.why = "expected `;` after an `expect`" | Ok _ -> false);
+  check "near miss: `expect` read as a member or assigned is no expect; `expect (a)` is one, as kava reads it"
+    (match Parser.unresolved_program "expect.a;\nexpect = 1;\nexpect(1);\n" with Ok { items = [ Ast.Statement _; Ast.Statement _; Ast.Expect _ ]; _ } -> true | _ -> false);
   let class_declarators text =
-    match Parser.unresolved_program text with Ok { statements = [ Ast.Declare (_, declarators) ]; _ } -> declarators | _ -> []
+    match Parser.unresolved_program text with Ok { items = [ Ast.Statement (Ast.Declare (_, declarators)) ]; _ } -> declarators | _ -> []
   in
   check "a class's maker and its `this` parameter are Desugared at `class`"
     (match class_declarators "class A { m(x) {} }" with
@@ -106,7 +114,7 @@ let () =
        | _ -> false)
      | _ -> false);
   let expression_of text =
-    match Parser.unresolved_program text with Ok { statements = [ Ast.Expression e ]; _ } -> Some e | _ -> None
+    match Parser.unresolved_program text with Ok { items = [ Ast.Statement (Ast.Expression e) ]; _ } -> Some e | _ -> None
   in
   check "`(a) + b;`: the Binary spans its `(` to `b`"
     (match expression_of "(a) + b;" with Some (Binary { operator = Add; span; _ }) -> span = { start_offset = 0; end_offset = 7 } | _ -> false);
@@ -122,29 +130,26 @@ let () =
   check "`x++;` is refused at its `++`: postfix is no form of the language"
     (match Parser.unresolved_program "x++;" with Error (fault : Lexer.fault) -> fault.why = "a postfix `++`: write it before what it steps, `++x`, not `x++`" | Ok _ -> false);
   check "near miss: `++x;` ends past its `x`"
-    (match Parser.unresolved_program "++x;" with Ok { statements = [ Ast.Effect (Update { span; _ }) ]; _ } -> span = { start_offset = 0; end_offset = 3 } | _ -> false);
+    (match Parser.unresolved_program "++x;" with Ok { items = [ Ast.Statement (Ast.Effect (Update { span; _ })) ]; _ } -> span = { start_offset = 0; end_offset = 3 } | _ -> false);
   check "F7: `x` read before and after a block that shadows it is one binding; the block's `x` is another"
-    (match Front_end.resolved_program "let x = 1; x; { let x = 2; x; } x;" Ast.Core with
+    (match Result.map (fun (r : Resolve.js_resolved_program) -> (Ast.as_block r.tree, r.binding_count)) (Front_end.resolved_program "let x = 1; x; { let x = 2; x; } x;" Ast.Core) with
      | Ok
-         { tree =
-             { statements =
-                 [ _; Expression (Name (_, Local { binding = before; _ }, _));
-                   Block_statement { statements = [ _; Expression (Name (_, Local { binding = inner; _ }, _)) ]; _ };
-                   Expression (Name (_, Local { binding = after; _ }, _)) ];
-               _ };
-           binding_count } ->
+         ( { statements =
+               [ _; Expression (Name (_, Local { binding = before; _ }, _));
+                 Block_statement { statements = [ _; Expression (Name (_, Local { binding = inner; _ }, _)) ]; _ };
+                 Expression (Name (_, Local { binding = after; _ }, _)) ];
+             _ },
+           binding_count ) ->
        before = after && inner <> before && Binding.to_int before < binding_count && Binding.to_int inner < binding_count
      | _ -> false);
   check "near miss: a function's read of an outer `y` is its declaration's binding; a parameter `y` is its own, its function's base"
-    (match Front_end.resolved_program "let y = 1; function f() { return y; } function g(y) { return y; } y;" Ast.Core with
+    (match Result.map (fun (r : Resolve.js_resolved_program) -> Ast.as_block r.tree) (Front_end.resolved_program "let y = 1; function f() { return y; } function g(y) { return y; } y;" Ast.Core) with
      | Ok
-         { tree =
-             { statements =
+         { statements =
                  [ _;
                    Function_declaration { definition = { statements = [ Return (Name (_, Local { hops = 1; binding = captured; _ }, _)) ]; _ }; _ };
                    Function_declaration { definition = { statements = [ Return (Name (_, Local { hops = 0; binding = parameter; _ }, _)) ]; base; _ }; _ };
                    Expression (Name (_, Local { binding = outer; _ }, _)) ];
-               _ };
            _ } ->
        captured = outer && parameter <> outer && parameter = Binding.nth base 0
      | _ -> false);

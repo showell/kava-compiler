@@ -10,7 +10,7 @@ let front_end = { name = "front_end"; folder = "oracles/front_end/inputs/"; mark
 
 let middle =
   { name = "middle"; folder = "oracles/middle/programs/"; markers = [ ".proved" ]; program_suffix = "";
-    printed = [ ".reader"; ".found"; ".proved"; ".ExpectsAsCode.js"; ".ExpectsCut.js"; ".ExpectsAsCode.js.tree"; ".ExpectsCut.js.tree" ] }
+    printed = [ ".reader"; ".found"; ".proved"; ".ExpectsAsCode.js"; ".ExpectsAsCode.js.tree" ] }
 
 let vm =
   { name = "vm"; folder = "oracles/vm/programs/"; markers = [ ".out"; ".log" ]; program_suffix = "";
@@ -32,7 +32,7 @@ let wasm = { name = "wasm"; folder = "oracles/wasm/programs/"; markers = [ ".was
 
 let layers = [ front_end; middle; vm; wasm ]
 
-let front_end_kinds = [ ".ExpectsAsCode.js"; ".ExpectsCut.js"; ".ExpectsAsCode.js.tree"; ".ExpectsCut.js.tree" ]
+let front_end_kinds = [ ".ExpectsAsCode.js"; ".ExpectsAsCode.js.tree" ]
 
 let middle_folder = middle.folder
 
@@ -40,7 +40,7 @@ let programs layer =
   List.sort_uniq compare
     (List.concat_map (fun marker -> Corpus.programs (Filename.chop_suffix layer.folder "/") ~marker) layer.markers)
   |> List.filter (fun path ->
-         Filename.check_suffix path layer.program_suffix && not (List.exists (Filename.check_suffix path) [ ".ExpectsAsCode.js"; ".ExpectsCut.js" ]))
+         Filename.check_suffix path layer.program_suffix && not (Filename.check_suffix path ".ExpectsAsCode.js"))
 
 let target kind path =
   if List.mem kind front_end_kinds then
@@ -57,13 +57,10 @@ let rec printed layer kind path =
   | "middle", ".reader" -> Some (Oracle_texts.reader ~file text)
   | "middle", ".found" -> Some (Oracle_texts.found ~file text)
   | "middle", ".proved" -> Some (Oracle_texts.proved ~file text)
-  | "middle", (".ExpectsAsCode.js" | ".ExpectsCut.js") -> (
+  | "middle", ".ExpectsAsCode.js" -> (
     if not (has_front_end_texts path) then None
-    else
-      match Oracle_texts.blanked ~file text with
-      | Blanked_refused _ -> None
-      | Blanked_texts { as_code; cut } -> if kind = ".ExpectsAsCode.js" then Some as_code else cut)
-  | "middle", (".ExpectsAsCode.js.tree" | ".ExpectsCut.js.tree") ->
+    else match Oracle_texts.blanked ~file text with Blanked_refused _ -> None | Blanked_text blanked -> Some blanked)
+  | "middle", ".ExpectsAsCode.js.tree" ->
     Option.map Oracle_texts.tree (printed layer (Filename.chop_suffix kind ".tree") path)
   | "vm", (".places" | ".canvas-places") ->
     let is_canvas : bool = Sys.file_exists (path ^ ".log") in

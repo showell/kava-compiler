@@ -48,4 +48,3 @@ signatures	0	{site=0, parameters=[], result=Typed(i64, "i64")}
 typed_parameters	0
 typed_fields	0
 tree_cuts	0
-expects	0

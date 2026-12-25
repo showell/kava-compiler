@@ -44,7 +44,7 @@ n	15	init	Initialized
 n	18	1	ArrayLit
 a	19	2	5	10
 a	15	at	5	5
-n	1	statements	Expression
+n	1	statements	Expect
 n	20	1	Binary
 a	21	1	StrictEqual
 n	21	2	Call
@@ -62,6 +62,7 @@ n	21	3	Number
 a	26	1	3ff0000000000000
 a	26	2	Integer
 a	21	4	6	23
+a	20	at	6	1
 n	1	statements	Expression
 n	27	1	Call
 n	28	1	Name

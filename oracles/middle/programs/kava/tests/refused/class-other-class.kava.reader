@@ -42,4 +42,3 @@ tree_cuts	0	{start=12, end=13, text=""}
 tree_cuts	1	{start=22, end=26, text=""}
 tree_cuts	2	{start=41, end=42, text=""}
 tree_cuts	3	{start=51, end=55, text=""}
-expects	0

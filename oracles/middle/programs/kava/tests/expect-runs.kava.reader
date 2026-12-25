@@ -75,9 +75,3 @@ signatures	0
 typed_parameters	0
 typed_fields	0
 tree_cuts	0
-expects	5
-expects	0	{keyword=74, past=82, span={start=711, end=736, first={line=23, column=1}, past={line=23, column=26}}}
-expects	1	{keyword=82, past=91, span={start=737, end=760, first={line=24, column=1}, past={line=24, column=24}}}
-expects	2	{keyword=91, past=100, span={start=761, end=784, first={line=25, column=1}, past={line=25, column=24}}}
-expects	3	{keyword=107, past=122, span={start=799, end=845, first={line=27, column=1}, past={line=27, column=47}}}
-expects	4	{keyword=128, past=135, span={start=868, end=893, first={line=30, column=1}, past={line=30, column=26}}}

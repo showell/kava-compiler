@@ -230,4 +230,3 @@ typed_parameters	13	{index=285, shape=i64}
 typed_parameters	14	{index=289, shape=i64}
 typed_fields	0
 tree_cuts	0
-expects	0

@@ -122,7 +122,7 @@ let checked (reader : Reader_facts.t) (resolved : Resolve.resolved_program) =
       reader.typed_fields
   in
   let classes =
-    Class_table.table resolved.tree resolved.classes ~fields ~mentioned:(Long_lists.map fst places)
+    Class_table.table (Ast.as_block resolved.tree) resolved.classes ~fields ~mentioned:(Long_lists.map fst places)
       ~signed:(Long_lists.map (fun (signature : Reader_facts.signature) -> signature.function_offset) reader.signatures)
   in
   List.iter

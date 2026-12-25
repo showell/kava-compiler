@@ -200,4 +200,3 @@ typed_parameters	2	{index=157, shape=Instance("Strip")}
 typed_parameters	3	{index=211, shape=Instance("Ledger")}
 typed_fields	0
 tree_cuts	0
-expects	0

@@ -67,4 +67,3 @@ typed_parameters	1	{index=19, shape=i64}
 typed_parameters	2	{index=23, shape=i64}
 typed_fields	0
 tree_cuts	0
-expects	0

@@ -1,3 +1,3 @@
 let n      = 1;
-       (++n);
+expect (++n);
 print_line(`${n}`);

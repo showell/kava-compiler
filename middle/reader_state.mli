@@ -27,7 +27,7 @@ type building = {
   typed_parameters : Reader_facts.typed_parameter list;
   typed_fields : Reader_facts.typed_field list;
   tree_cuts : Reader_facts.tree_cut list;
-  expects : Reader_facts.expected list;
+  expect_keywords : Tokens.index list;
 }
 
 val create : file:string -> text:string -> Tokens.t -> Type_aliases.t -> t

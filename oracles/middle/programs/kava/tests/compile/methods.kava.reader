@@ -75,4 +75,3 @@ typed_fields	0	{class_name="Gauge", index=3, shape=i64, initializer={first=7, pa
 tree_cuts	2
 tree_cuts	0	{start=1499, end=1504, text=""}
 tree_cuts	1	{start=1510, end=1514, text=""}
-expects	0

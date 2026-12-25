@@ -33,7 +33,7 @@ n	15	1	Number
 a	16	1	3ff0000000000000
 a	16	2	Integer
 a	10	3	2	6
-n	1	statements	Expression
+n	1	statements	Expect
 n	17	1	Binary
 a	18	1	StrictEqual
 n	18	2	Call
@@ -52,6 +52,7 @@ n	18	3	Number
 a	24	1	3ff0000000000000
 a	24	2	Integer
 a	18	4	3	20
+a	17	at	3	1
 n	1	statements	Expression
 n	25	1	Call
 n	26	1	Name

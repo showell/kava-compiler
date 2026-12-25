@@ -195,7 +195,7 @@ let early_calls_held (resolved : Resolve.resolved_program) =
         next [ statement (Step !steps) other ];
         drain ();
         incr steps)
-    resolved.tree.statements;
+    (Ast.program_statements resolved.tree);
   let region_events region = match Hashtbl.find_opt events region with Some listed -> List.rev !listed | None -> [] in
   let callees number =
     List.filter_map
@@ -350,5 +350,5 @@ let case_declarations_held (resolved : Resolve.resolved_program) : (unit, Refusa
             parts)
         cases
   in
-  Tree_nodes.iter (fun (node : Tree_nodes.node) -> match node with A_statement (Switch { cases; _ }) -> switch_held cases | _ -> ()) resolved.tree.statements;
+  Tree_nodes.iter (fun (node : Tree_nodes.node) -> match node with A_statement (Switch { cases; _ }) -> switch_held cases | _ -> ()) (Ast.program_statements resolved.tree);
   match !refusal with Some refused -> Error refused | None -> Ok ()

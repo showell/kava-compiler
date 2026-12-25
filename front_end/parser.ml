@@ -999,25 +999,41 @@ and catch_clause parser : Ast.js_catch_clause * state =
     in
     (clause, after)
 
-type parsed_program = { tree : Ast.js_program; classes : Class_desugaring.class_table; statement_starts : int list; function_count : int }
+type parsed_program = { tree : Ast.js_written_program; classes : Class_desugaring.class_table; function_count : int }
+
+let is_expect_start parser : bool =
+  is_word parser "expect"
+  &&
+  match (next_token parser).kind with
+  | Name ("in" | "of" | "instanceof") -> false
+  | Name _ | Number _ | Text _ | Template_whole _ | Template_head _ | Punct ("!" | "~" | "(" | "[" | "-") -> true
+  | _ -> false
+
+let expect_item parser : Ast.js_item * state =
+  let keyword = current_token parser in
+  let condition, after = expression (next_state parser) in
+  if not (is_punct after ";") then refuse_here after "expected `;` after an `expect`";
+  let span : Ast.span = { start_offset = keyword.position.offset; end_offset = (current_token after).end_offset } in
+  (Ast.Expect { condition; position = keyword.position; span }, next_state after)
 
 let program parser : parsed_program =
-  let rec more parser started =
-    if is_end parser then (List.rev started, parser)
+  let rec more parser items =
+    if is_end parser then (List.rev items, parser)
+    else if is_expect_start parser then
+      let each, after = expect_item parser in
+      more after (each :: items)
     else
-      let start = (current_token parser).position.offset in
       let each, after = statement parser in
-      more after ((start, each) :: started)
+      more after (Ast.Statement each :: items)
   in
-  let started, ended = more parser [] in
-  let statements = Long_lists.map snd started in
-  let names = or_fault (Scope_layout.scope_names [] statements) in
-  { tree = { statements = statements; scope = Some (Ast.parsed_scope names); captures = capture_since ended 0 }; classes = ended.class_table;
-    statement_starts = Long_lists.map fst started; function_count = ended.next_number }
+  let items, ended = more parser [] in
+  let written : Ast.js_written_program = { items; scope = None; captures = capture_since ended 0 } in
+  let names = or_fault (Scope_layout.scope_names [] (Ast.statements_without_expects written)) in
+  { tree = { written with scope = Some (Ast.parsed_scope names) }; classes = ended.class_table; function_count = ended.next_number }
 
 let parsed_program text : (parsed_program, Lexer.fault) result =
   let* tokens = Lexer.tokens text in
   let* class_names = Class_desugaring.declared_class_names tokens in
   match program (start tokens ~class_names) with parsed -> Ok parsed | exception Fault fault -> Error fault
 
-let unresolved_program text : (Ast.js_program, Lexer.fault) result = Result.map (fun (parsed : parsed_program) -> parsed.tree) (parsed_program text)
+let unresolved_program text : (Ast.js_written_program, Lexer.fault) result = Result.map (fun (parsed : parsed_program) -> parsed.tree) (parsed_program text)

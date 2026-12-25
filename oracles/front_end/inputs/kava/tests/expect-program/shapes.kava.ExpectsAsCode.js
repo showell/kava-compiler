@@ -3,4 +3,4 @@ function area(w     , h     )      {
   return w * h;
 }
 
-       area(2, 3) === 5;
+expect area(2, 3) === 5;

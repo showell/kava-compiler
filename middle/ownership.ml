@@ -1,28 +1,15 @@
-type expects = Expects_as_code | Expects_cut
-
 let subset_refusal = "the program without its additions is not in the JavaScript subset"
 
-let expect_cuts (reader : Reader_facts.t) expects =
-  match expects with
-  | Expects_as_code ->
-    Long_lists.map
-      (fun (expected : Reader_facts.expected) ->
-        Edits.deletion reader.text
-          { start = Tokens.start_offset reader.tokens expected.keyword; stop = Tokens.end_offset reader.tokens expected.keyword }
-          Spaces_after)
-      reader.expects
-  | Expects_cut ->
-    Long_lists.map (fun expected -> Edits.deletion reader.text (Reader_facts.expect_span reader expected) Spaces_after) reader.expects
+let blanked_text (reader : Reader_facts.t) = Edits.blanked reader.text (Long_lists.append reader.strip_cuts (Reader_facts.tree_cut_spans reader))
 
-let blanked_text (reader : Reader_facts.t) expects =
-  Edits.blanked reader.text (Long_lists.append reader.strip_cuts (Long_lists.append (Reader_facts.tree_cut_spans reader) (expect_cuts reader expects)))
+let vm_text (reader : Reader_facts.t) = Edits.blanked reader.text reader.strip_cuts
 
-let vm_text (reader : Reader_facts.t) = Edits.blanked reader.text (Long_lists.append reader.strip_cuts (expect_cuts reader Expects_cut))
-
-let parse_blanked reader expects =
-  match Front_end.resolved_program (blanked_text reader expects) Ast.Core with
-  | Ok resolved -> One_effect.kava_tree resolved
+let parsed_blanked reader =
+  match Front_end.resolved_program (blanked_text reader) Ast.Core with
+  | Ok resolved -> Ok resolved
   | Error (fault : Lexer.fault) -> Error { Refusal.rule = Parse; why = subset_refusal ^ ": " ^ fault.why; position = fault.position }
+
+let parse_blanked reader = Result.bind (parsed_blanked reader) One_effect.kava_tree
 
 let declared_shapes_noted (resolved : Resolve.resolved_program) walk =
   let facts = Ownership_paths.facts walk in
@@ -77,7 +64,7 @@ let declared_shapes_noted (resolved : Resolve.resolved_program) walk =
       | An_expression (Function definition) -> parameters definition
       | A_statement (Function_declaration { definition; _ }) -> parameters definition
       | _ -> ())
-    resolved.tree.statements
+    (Ast.program_statements resolved.tree)
 
 let builtin_method_names =
   let names = Hashtbl.create 128 in
@@ -95,7 +82,7 @@ let found_with_spends (reader : Reader_facts.t) (resolved : Resolve.resolved_pro
   in
   let argument_hold offset = Ownership_facts.argument_hold_at facts offset in
   let global_loans =
-    Ownership_global_loans.made ~statements:resolved.tree.statements ~uses
+    Ownership_global_loans.made ~statements:(Ast.program_statements resolved.tree) ~uses
       ~is_owned_at:(fun offset -> Ownership_facts.owned_at facts offset <> None)
       ~is_changing:(fun name -> Ownership_holds.is_changing_method name || Ownership_classes.is_changing_method classes name) ~is_builtin_method ~argument_hold
   in
@@ -110,16 +97,16 @@ let found_with_spends (reader : Reader_facts.t) (resolved : Resolve.resolved_pro
             match declarator.pattern with Leaf (To_name (_, _, at)) -> Ownership_paths.add_made_once walk at | _ -> ())
           declarators
       | _ -> ())
-    resolved.tree.statements;
+    (Ast.program_statements resolved.tree);
   try
-    let _out : Ownership_paths.out = Ownership_walk.block resolved.tree { path = Ownership_paths.empty_path; walk } in
+    let _out : Ownership_paths.out = Ownership_walk.block (Ast.as_block resolved.tree) { path = Ownership_paths.empty_path; walk } in
     match List.find_opt (fun offset -> not (Ownership_paths.is_matched walk offset)) (Ownership_facts.parameter_offsets facts) with
     | Some offset ->
       invalid_arg (Printf.sprintf "Ownership.found: the parameters' holds at byte %d match no function, a fault of kava's own" offset)
     | None -> (
       match
         Ownership_global_loans.refusal global_loans ~is_builtin_method ~argument_hold ~handovers:(Ownership_paths.found walk).handovers
-          resolved.tree.statements
+          (Ast.program_statements resolved.tree)
       with
       | Some refusal -> Error refusal
       | None ->

@@ -41,7 +41,6 @@ type t = {
   inferred_names : (int, Kava_types.shape) Hashtbl.t;
   typed_makes : (int, Kava_types.shape) Hashtbl.t;
   signatures : (int, Typing_shapes.function_types) Hashtbl.t;
-  expect_spans : Edits.span array;
   written_methods : Bindings_facts.Names.t;
   power_literals : (int, string * string) Hashtbl.t;
   bindings : (Binding.t, binding) Hashtbl.t;
@@ -58,7 +57,7 @@ type t = {
   valueless_settled : (Binding.t, bool) Hashtbl.t;
   parameter_counts : (Binding.t, int) Hashtbl.t;
   mutable discarded_call : int option;
-  expects_met : (int, unit) Hashtbl.t;
+  mutable lone_expect : position option;
   mutable frames : frame list;
   mutable findings : finding list;
   mutable here : position;
@@ -85,12 +84,10 @@ val start :
   inferred_names:(int, Kava_types.shape) Hashtbl.t ->
   typed_makes:(int, Kava_types.shape) Hashtbl.t ->
   signatures:(int, Typing_shapes.function_types) Hashtbl.t ->
-  expect_spans:Edits.span list ->
   written_methods:Bindings_facts.Names.t ->
   power_literals:(int, string * string) Hashtbl.t ->
   loans:int list ->
   bare_items:int list -> t
-val expect_span_at : t -> int -> Edits.span option
 val variable_binding : t -> Binding.t -> binding
 val bound : t -> Binding.t -> binding -> unit
 val with_declared : t -> position -> Binding.t -> unit

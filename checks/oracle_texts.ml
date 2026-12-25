@@ -88,11 +88,10 @@ let export_lines (m : Wasm_backend.Wasm_module.t) =
              Printf.sprintf "%s global %s %s\n" e.export_name value_type (match g.mutability with Mutable -> "var" | Constant -> "const"))
        m.exports)
 
-type blanked = Blanked_refused of string | Blanked_texts of { as_code : string; cut : string option }
+type blanked = Blanked_refused of string | Blanked_text of string
 
 let blanked ~file text =
   match Middle.Kava_reader.read ~file text with
   | Error (refusal : Middle.Refusal.t) -> Blanked_refused refusal.why
   | Ok reader ->
-    let as_code = Middle.Ownership.blanked_text reader Expects_as_code and cut = Middle.Ownership.blanked_text reader Expects_cut in
-    Blanked_texts { as_code; cut = (if cut = as_code then None else Some cut) }
+    Blanked_text (Middle.Ownership.blanked_text reader)

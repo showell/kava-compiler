@@ -20,12 +20,12 @@ function kept(    t) {
 let seen = [3, 1, 2];
 print_line(`the top level runs around the expects: ${count(seen)}`);
 
-       count(seen) === 3;
-       count([]) === 1;
-       first([]) === 0;
+expect count(seen) === 3;
+expect count([]) === 1;
+expect first([]) === 0;
 seen.push(4);
-       count(seen) === 4 && first(seen) === 3;
+expect count(seen) === 4 && first(seen) === 3;
 
     let word = "ab";
-       word.length === 2;
+expect word.length === 2;
 print_line(`handed over: ${kept(    word)}`);

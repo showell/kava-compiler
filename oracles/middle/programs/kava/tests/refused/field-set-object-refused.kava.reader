@@ -54,4 +54,3 @@ typed_parameters	0	{index=22, shape=Items(Record([("x", i32)]))}
 typed_parameters	1	{index=32, shape=i32}
 typed_fields	0
 tree_cuts	0
-expects	0

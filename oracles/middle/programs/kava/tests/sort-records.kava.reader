@@ -82,4 +82,3 @@ typed_parameters	0	{index=16, shape=Record([("id", i64), ("age", i32)])}
 typed_parameters	1	{index=20, shape=Record([("id", i64), ("age", i32)])}
 typed_fields	0
 tree_cuts	0
-expects	0

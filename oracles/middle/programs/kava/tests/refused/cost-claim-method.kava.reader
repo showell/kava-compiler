@@ -51,4 +51,3 @@ signatures	0	{site=3, parameters=[{name="xs", shape=Untyped, rest=false}], resul
 typed_parameters	0
 typed_fields	0
 tree_cuts	0
-expects	0

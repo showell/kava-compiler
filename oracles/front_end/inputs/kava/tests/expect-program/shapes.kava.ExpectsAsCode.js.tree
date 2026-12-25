@@ -24,7 +24,7 @@ a	3	capture	CapturesNothing
 a	3	form	Ordinary
 a	3	at	2	1
 a	2	2	Local	0	0
-n	1	statements	Expression
+n	1	statements	Expect
 n	9	1	Binary
 a	10	1	StrictEqual
 n	10	2	Call
@@ -45,6 +45,7 @@ n	10	3	Number
 a	17	1	4014000000000000
 a	17	2	Integer
 a	10	4	6	19
+a	9	at	6	1
 n	1	scoping	Scoped
 a	18	1	area
 a	1	capture	Captures

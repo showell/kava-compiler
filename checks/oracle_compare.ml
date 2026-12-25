@@ -6,7 +6,7 @@ let read path = In_channel.with_open_bin path In_channel.input_all
 
 let text stem = read (Corpus.source stem)
 
-let is_kept_text path : bool = Filename.check_suffix path ".ExpectsAsCode.js" || Filename.check_suffix path ".ExpectsCut.js"
+let is_kept_text path : bool = Filename.check_suffix path ".ExpectsAsCode.js"
 
 let orphans folder ~suffix =
   let rec all folder =

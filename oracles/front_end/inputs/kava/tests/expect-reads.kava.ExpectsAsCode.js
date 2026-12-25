@@ -16,13 +16,13 @@ let xs = [1, 2];
 const m = new Map();
 m.set("a", 1);
 
-       x + 4 === 5;
-       total + 1 === 1;
-       n + 1 === 2;
-       s.length === 1;
-       measured(xs) === 2;
-       xs.slice(1, xs.length).length === 1;
-       m.get("a") === 1;
+expect x + 4 === 5;
+expect total + 1 === 1;
+expect n + 1 === 2;
+expect s.length === 1;
+expect measured(xs) === 2;
+expect xs.slice(1, xs.length).length === 1;
+expect m.get("a") === 1;
 print_untyped(x, total, n, kept(    s), xs.length, m.size);
 function print_untyped(...values) {
   print_line(values.join(" "));

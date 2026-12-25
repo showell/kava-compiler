@@ -182,4 +182,3 @@ typed_parameters	3	{index=167, shape=i32}
 typed_parameters	4	{index=183, shape=Record([("first", string), ("last", string)])}
 typed_fields	0
 tree_cuts	0
-expects	0

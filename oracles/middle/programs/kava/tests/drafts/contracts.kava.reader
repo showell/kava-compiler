@@ -260,4 +260,3 @@ typed_parameters	7	{index=271, shape=Items(number)}
 typed_parameters	8	{index=488, shape=number}
 typed_fields	0
 tree_cuts	0
-expects	0

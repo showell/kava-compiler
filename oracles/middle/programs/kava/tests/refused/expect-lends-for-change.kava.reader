@@ -45,5 +45,3 @@ signatures	0
 typed_parameters	0
 typed_fields	0
 tree_cuts	0
-expects	1
-expects	0	{keyword=26, past=35, span={start=75, end=103, first={line=6, column=1}, past={line=6, column=29}}}

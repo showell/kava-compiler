@@ -20,7 +20,7 @@ a	11	1	4000000000000000
 a	11	2	Integer
 a	7	2	1	10
 a	3	at	1	5
-n	1	statements	Expression
+n	1	statements	Expect
 n	12	1	Binary
 a	13	1	StrictEqual
 n	13	2	Call
@@ -40,6 +40,7 @@ n	13	3	Number
 a	19	1	4008000000000000
 a	19	2	Integer
 a	13	4	2	19
+a	12	at	2	1
 n	1	statements	Expression
 n	20	1	Call
 n	21	1	Name

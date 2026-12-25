@@ -35,7 +35,7 @@ let census_taken path (owned : Middle.Kava_program.owned) =
   | Ok (again, spends) ->
     if again <> found then differ "the second walk found other holds or handovers";
     census.spends <- census.spends + List.length (List.sort_uniq compare (Long_lists.map (fun (b, line) -> (Binding.to_int b, line)) spends));
-    List.iter differ (Handover_census.differences ~reader ~tree:owned.tree.tree ~found ~spends)
+    List.iter differ (Handover_census.differences ~reader ~tree:(Ast.as_block owned.tree.tree) ~found ~spends)
 
 let port_found_lines ~path ~file text : (string, string) result =
   try

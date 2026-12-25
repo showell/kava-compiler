@@ -13,7 +13,7 @@ let () =
           | Error _, _ -> (inputs + 1, faults + 1, functions, operators)
           | Ok _, Error _ -> (Printf.printf "tree invariants: %s parses, but its tokens fault\n" path; exit 1)
           | Ok parsed, Ok tokens -> (
-            let tree = parsed.tree in
+            let tree = Ast.as_block parsed.tree in
             match (check_function_numbers tree, check_operator_positions tokens tree, check_origins tokens tree, check_operation_keys tree, check_spans tokens tree, check_bindings (Resolve.program parsed Ast.Core), check_classes tree parsed.classes) with
             | held, operators_held, positions_held, keys_held, spans_held, bindings_held, classes_held ->
               classes := !classes + classes_held;

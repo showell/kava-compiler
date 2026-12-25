@@ -129,16 +129,3 @@ typed_parameters	1	{index=121, shape=string}
 typed_parameters	2	{index=163, shape=string}
 typed_fields	0
 tree_cuts	0
-expects	12
-expects	0	{keyword=105, past=118, span={start=733, end=797, first={line=20, column=1}, past={line=20, column=65}}}
-expects	1	{keyword=152, past=160, span={start=1021, end=1053, first={line=29, column=1}, past={line=29, column=33}}}
-expects	2	{keyword=185, past=193, span={start=1247, end=1308, first={line=37, column=1}, past={line=37, column=62}}}
-expects	3	{keyword=193, past=201, span={start=1361, end=1422, first={line=40, column=1}, past={line=40, column=62}}}
-expects	4	{keyword=201, past=209, span={start=1460, end=1521, first={line=43, column=1}, past={line=43, column=62}}}
-expects	5	{keyword=209, past=217, span={start=1579, end=1640, first={line=46, column=1}, past={line=46, column=62}}}
-expects	6	{keyword=217, past=225, span={start=1703, end=1753, first={line=49, column=1}, past={line=49, column=51}}}
-expects	7	{keyword=225, past=233, span={start=1821, end=1882, first={line=52, column=1}, past={line=52, column=62}}}
-expects	8	{keyword=233, past=241, span={start=1952, end=2041, first={line=55, column=1}, past={line=55, column=90}}}
-expects	9	{keyword=241, past=249, span={start=2080, end=2141, first={line=58, column=1}, past={line=58, column=62}}}
-expects	10	{keyword=249, past=257, span={start=2269, end=2330, first={line=62, column=1}, past={line=62, column=62}}}
-expects	11	{keyword=257, past=265, span={start=2406, end=2468, first={line=65, column=1}, past={line=65, column=63}}}

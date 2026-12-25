@@ -27,7 +27,6 @@ type t = {
   inferred_names : (int, Kava_types.shape) Hashtbl.t;
   typed_makes : (int, Kava_types.shape) Hashtbl.t;
   signatures : (int, Typing_shapes.function_types) Hashtbl.t;
-  expect_spans : Edits.span array;
   written_methods : Bindings_facts.Names.t;
   power_literals : (int, string * string) Hashtbl.t;
   bindings : (Binding.t, binding) Hashtbl.t;
@@ -44,7 +43,7 @@ type t = {
   valueless_settled : (Binding.t, bool) Hashtbl.t;
   parameter_counts : (Binding.t, int) Hashtbl.t;
   mutable discarded_call : int option;
-  expects_met : (int, unit) Hashtbl.t;
+  mutable lone_expect : position option;
   mutable frames : frame list;
   mutable findings : finding list;
   mutable here : position;
@@ -65,32 +64,19 @@ type t = {
   mutable has_unions : bool;
 }
 
-let start ~tokens ~classes ~typed_names ~inferred_names ~typed_makes ~signatures ~expect_spans ~written_methods ~power_literals ~loans ~bare_items =
+let start ~tokens ~classes ~typed_names ~inferred_names ~typed_makes ~signatures ~written_methods ~power_literals ~loans ~bare_items =
   let table offsets =
     let found = Hashtbl.create 8 in
     List.iter (fun offset -> Hashtbl.replace found offset ()) offsets;
     found
   in
-  let expect_spans = Array.of_list expect_spans in
-  Array.stable_sort (fun (a : Edits.span) (b : Edits.span) -> compare a.start b.start) expect_spans;
-  { tokens; classes; typed_names; inferred_names; typed_makes; signatures; expect_spans; written_methods; power_literals;
+  { tokens; classes; typed_names; inferred_names; typed_makes; signatures; written_methods; power_literals;
     bindings = Hashtbl.create 64; placed = Hashtbl.create 8; declared_places = Hashtbl.create 64; bodies = Hashtbl.create 16;
-    literal_given = Hashtbl.create 8; literal_wanted = Hashtbl.create 8; literal_free = Hashtbl.create 8; literal_bitwise = Hashtbl.create 8; untyped_declared = Hashtbl.create 8; closure_makers = Hashtbl.create 8; untyped_bodies = Hashtbl.create 8; valueless_settled = Hashtbl.create 8; parameter_counts = Hashtbl.create 16; discarded_call = None; expects_met = Hashtbl.create 8; frames = []; findings = [];
+    literal_given = Hashtbl.create 8; literal_wanted = Hashtbl.create 8; literal_free = Hashtbl.create 8; literal_bitwise = Hashtbl.create 8; untyped_declared = Hashtbl.create 8; closure_makers = Hashtbl.create 8; untyped_bodies = Hashtbl.create 8; valueless_settled = Hashtbl.create 8; parameter_counts = Hashtbl.create 16; discarded_call = None; lone_expect = None; frames = []; findings = [];
     here = { line = 1; column = 1; offset = 0; origin = Written }; here_moves = 0; in_class = None; declared = []; facts = Typing_facts.nothing_proved;
     pending = Bindings.empty; deferred = []; bodies_met = 0; literal_target = None;
     literal_ends = Hashtbl.create 16; loans = table loans; bare_items = table bare_items; narrowed = Bindings.empty;
     closure_written = Hashtbl.create 8; tag_reads = Hashtbl.create 8; has_unions = false }
-
-let expect_span_at state offset : Edits.span option =
-  let spans = state.expect_spans in
-  let rec search low high =
-    if low >= high then low - 1
-    else
-      let middle = (low + high) / 2 in
-      if spans.(middle).Edits.start <= offset then search (middle + 1) high else search low middle
-  in
-  let index = search 0 (Array.length spans) in
-  if index >= 0 && offset < spans.(index).stop then Some spans.(index) else None
 
 let variable_binding state variable = match Hashtbl.find_opt state.bindings variable with Some binding -> binding | None -> Local Unassigned
 

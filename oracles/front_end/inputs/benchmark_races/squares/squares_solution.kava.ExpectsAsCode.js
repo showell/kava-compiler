@@ -48,7 +48,7 @@ function count_squares(cells           , width     )                            
 
 // Two rows of three trees: two squares of side 1, and none of side 2, whose
 // bottom row the map doesn't hold.
-       count_squares([true, true, true, true, true, true], 3) === 2;
+expect count_squares([true, true, true, true, true, true], 3) === 2;
 
 // A full 3 by 3 map: four squares of side 1 and one of side 2.
-       count_squares([true, true, true, true, true, true, true, true, true], 3) === 5;
+expect count_squares([true, true, true, true, true, true, true, true, true], 3) === 5;

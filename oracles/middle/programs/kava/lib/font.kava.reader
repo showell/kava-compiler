@@ -930,4 +930,3 @@ typed_parameters	25	{index=4480, shape=Record([("size", number), ("slant", numbe
 typed_parameters	26	{index=4484, shape=Items(Record([("pts", Items(number)), ("r", number), ("g", number), ("b", number), ("a", number), ("add", i32), ("layer", i32), ("depth", number)]))}
 typed_fields	0
 tree_cuts	0
-expects	0

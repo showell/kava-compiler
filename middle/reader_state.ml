@@ -25,7 +25,7 @@ type building = {
   typed_parameters : Reader_facts.typed_parameter list;
   typed_fields : Reader_facts.typed_field list;
   tree_cuts : Reader_facts.tree_cut list;
-  expects : Reader_facts.expected list;
+  expect_keywords : Tokens.index list;
 }
 
 let nothing_built =
@@ -34,7 +34,7 @@ let nothing_built =
     ghost_fields = []; loops = []; bodies = []; loop_bodies = []; sites = []; cost_claims = []; loop_claim_words = [];
     sized_functions = []; declared_functions = []; bodies_typed = []; owned_declared = []; parameter_holds = [];
     argument_holds = []; owned_results = []; drafted = []; contracted_functions = []; typed_names = []; typed_makes = []; signatures = []; typed_parameters = [];
-    typed_fields = []; tree_cuts = []; expects = [];
+    typed_fields = []; tree_cuts = []; expect_keywords = [];
   }
 
 type t = {
@@ -158,7 +158,6 @@ let facts st : Reader_facts.t =
     owned_results = List.rev b.owned_results; drafted = List.rev b.drafted;
     contracted_functions = List.rev b.contracted_functions; typed_names = List.rev b.typed_names; typed_makes = List.rev b.typed_makes; signatures = List.rev b.signatures;
     typed_parameters = List.rev b.typed_parameters; typed_fields = List.rev b.typed_fields; tree_cuts = List.rev b.tree_cuts;
-    expects = List.rev b.expects;
   }
 
 let read_whole st read = match read () with () -> Ok (facts st) | exception Refused refusal -> Error refusal

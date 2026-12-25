@@ -16,9 +16,8 @@ let expect_statement st =
    | Some joined -> S.refuse_at st joined (missing ^ ": the line starting with " ^ S.spelling st joined ^ " reads as part of the `expect` above it")
    | None -> ());
   if not (S.is_punct st ";") then S.refuse st (missing ^ ", not " ^ S.spelling st (S.at st));
-  let semicolon = S.at st in
   S.advance st;
-  S.record st (fun b -> { b with expects = { keyword; semicolon } :: b.expects })
+  S.record st (fun b -> { b with expect_keywords = keyword :: b.expect_keywords })
 
 let statements st () =
   while (S.token st).kind <> End do

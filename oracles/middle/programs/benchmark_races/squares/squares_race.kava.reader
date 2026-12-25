@@ -165,6 +165,3 @@ typed_parameters	5	{index=121, shape=i64}
 typed_parameters	6	{index=125, shape=i64}
 typed_fields	0
 tree_cuts	0
-expects	2
-expects	0	{keyword=93, past=110, span={start=982, end=1038, first={line=22, column=1}, past={line=22, column=57}}}
-expects	1	{keyword=199, past=213, span={start=1512, end=1592, first={line=33, column=1}, past={line=33, column=81}}}

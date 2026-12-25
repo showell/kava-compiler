@@ -245,19 +245,6 @@ let facts_lines (facts : Reader_facts.t) =
     (Long_lists.map
        (fun (cut : Reader_facts.tree_cut) -> record [ ("start", int_text cut.start); ("end", int_text cut.stop); ("text", quoted "") ])
        facts.tree_cuts);
-  section "expects"
-    (Long_lists.map
-       (fun (expected : Reader_facts.expected) ->
-         let span = Reader_facts.expect_span facts expected in
-         let first = position expected.keyword and semicolon = position expected.semicolon in
-         let place line column = record [ ("line", int_text line); ("column", int_text column) ] in
-         record
-           [ ("keyword", index_text expected.keyword); ("past", index_text (Tokens.next expected.semicolon));
-             ( "span",
-               record
-                 [ ("start", int_text span.start); ("end", int_text span.stop); ("first", place first.line first.column);
-                   ("past", place semicolon.line (semicolon.column + 1)) ] ) ])
-       facts.expects);
   Buffer.contents out
 
 let lines ~file text =

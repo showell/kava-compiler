@@ -13,7 +13,7 @@ n	6	1	Number
 a	7	1	3ff0000000000000
 a	7	2	Integer
 a	3	at	1	5
-n	1	statements	Expression
+n	1	statements	Expect
 n	8	1	Assign
 n	9	1	ToName
 a	10	1	x
@@ -24,6 +24,7 @@ n	9	3	Number
 a	11	1	4014000000000000
 a	11	2	Integer
 a	9	4	2	8
+a	8	at	2	1
 n	1	statements	Expression
 n	12	1	Call
 n	13	1	Name

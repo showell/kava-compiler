@@ -4,29 +4,14 @@ let programs folder = Corpus.programs folder ~marker:".proved"
 
 type outcome = Refused of string | Read of string
 
-let with_expects = ref 0 and functions_held = ref 0 and read_faults = ref []
-
-let kept_starts (resolved : Resolve.resolved_program) (kept : Ast.statement list) =
-  let rec go starts statements kept found =
-    match (starts, statements, kept) with
-    | start :: starts, statement :: statements, next :: kept_left when statement == next -> go starts statements kept_left (start :: found)
-    | _ :: starts, _ :: statements, kept -> go starts statements kept found
-    | _ -> List.rev found
-  in
-  go resolved.statement_starts resolved.tree.statements kept []
+let functions_held = ref 0 and read_faults = ref []
 
 let read_checked ~file (read : Middle.Kava_program.read) =
   let owned = read.typed.ruled.owned in
   let count = ref 0 in
-  Middle.Tree_nodes.iter (fun node -> match node with An_expression (Function _) | A_statement (Function_declaration _) -> incr count | _ -> ()) owned.tree.tree.statements;
+  Middle.Tree_nodes.iter (fun node -> match node with An_expression (Function _) | A_statement (Function_declaration _) -> incr count | _ -> ()) (Ast.program_statements owned.tree.tree);
   if !count = owned.tree.function_count then incr functions_held
-  else read_faults := (file, Printf.sprintf "Tree_nodes visits %d functions, the parser numbered %d" !count owned.tree.function_count) :: !read_faults;
-  if owned.reader.expects <> [] then
-    match Middle.Ownership.parse_blanked owned.reader Expects_cut with
-    | Error (refusal : Middle.Refusal.t) -> read_faults := (file, "the reparse with the expects cut refuses: " ^ refusal.why) :: !read_faults
-    | Ok cut ->
-      if kept_starts owned.tree read.compilers_tree.statements = cut.statement_starts && List.length read.compilers_tree.statements = List.length cut.tree.statements then incr with_expects
-      else read_faults := (file, "C3's statements are not the reparse's") :: !read_faults
+  else read_faults := (file, Printf.sprintf "Tree_nodes visits %d functions, the parser numbered %d" !count owned.tree.function_count) :: !read_faults
 
 let port_outcome ~file text : (outcome, string) result =
   try
@@ -85,8 +70,7 @@ let () =
     Printf.printf "proved rules: %d of %d match (%d reads, %d refusals); %d differ\n" (!reads + !refusals) (List.length all) !reads !refusals (List.length differing);
     List.iteri (fun i (path, detail) -> if i < 10 then Printf.printf "  %s, %s\n" path detail) differing;
     let read_faults = List.rev !read_faults in
-    Printf.printf "compilers' trees: %d programs with expects, each C3 the reparse's statements by start; %d programs' functions all visited; %d differ\n"
-      !with_expects !functions_held (List.length read_faults);
+    Printf.printf "compilers' trees: %d programs' functions all visited; %d differ\n" !functions_held (List.length read_faults);
     List.iteri (fun i (file, detail) -> if i < 10 then Printf.printf "  %s, %s\n" file detail) read_faults;
     if differing <> [] || read_faults <> [] then exit 1
   | _ ->

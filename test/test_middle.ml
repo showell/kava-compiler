@@ -193,8 +193,8 @@ let () =
 
 let expression_text source =
   match Parser.unresolved_program source with
-  | Ok { statements = [ Expression code ]; _ } -> Expression_text.js_spelling code
-  | Ok { statements = [ Effect w ]; _ } -> Expression_text.js_write_spelling w
+  | Ok { items = [ Statement (Expression code) ]; _ } -> Expression_text.js_spelling code
+  | Ok { items = [ Statement (Effect w) ]; _ } -> Expression_text.js_write_spelling w
   | Ok _ -> "<not one expression statement>"
   | Error fault -> "<fault: " ^ fault.why ^ ">"
 
@@ -392,13 +392,6 @@ let () =
   | Ok facts ->
     same "the cuts: the clause and the whole ghost" (applied text facts.strip_cuts) "f(a) {\n\n}"
 
-let () =
-  let st = state_of "x;\nexpect  y > 0;\n" in
-  Reader_state.record st (fun b -> { b with expects = { keyword = at 2; semicolon = at 6 } :: b.expects });
-  match Reader_state.read_whole st (fun () -> ()) with
-  | Error _ -> check "the expect read" false
-  | Ok facts -> check "an expect's span" (List.map (Reader_facts.expect_span facts) facts.expects = [ span 3 17 ])
-
 let reader_refusal text =
   match Kava_reader.read ~file:"t.kava" text with
   | Ok _ -> "<read>"
@@ -527,10 +520,10 @@ let handovers_outcome text =
   match Kava_reader.read ~file:"t.kava" text with
   | Error refusal -> "reader: " ^ refusal.why
   | Ok reader -> (
-    match Ownership.parse_blanked reader Expects_as_code with
+    match Ownership.parse_blanked reader with
     | Error refusal -> "parse: " ^ refusal.why
     | Ok tree -> (
-      match Ownership.found reader tree ~uses:(Global_uses.of_program tree.tree) with
+      match Ownership.found reader tree ~uses:(Global_uses.of_program (Ast.as_block tree.tree)) with
       | Error refusal -> "found: " ^ refusal.why
       | Ok found ->
         let id binding = "#" ^ string_of_int (Binding.to_int binding) in
@@ -757,7 +750,7 @@ let () =
     (ownership_outcome "const q = [1];\nq.push?.(2);\nexpect q[\"at\"](0) === 1;\nprint_line(`${q.length}`);\n") "moves [] appends [] takes []";
   check "the blanked text keeps every byte's place"
     (match Kava_reader.read ~file:"t.kava" "own let s = \"a\";\nprint_line(`${s}`);\n" with
-     | Ok reader -> Ownership.blanked_text reader Expects_as_code = "    let s = \"a\";\nprint_line(`${s}`);\n"
+     | Ok reader -> Ownership.blanked_text reader = "    let s = \"a\";\nprint_line(`${s}`);\n"
      | Error _ -> false)
 
 let () =
@@ -820,13 +813,13 @@ let ownership_input text =
   match Kava_reader.read ~file:"t.kava" text with
   | Error refusal -> failwith ("the reader refused a growth program: " ^ refusal.why)
   | Ok reader -> (
-    match Ownership.parse_blanked reader Expects_as_code with
+    match Ownership.parse_blanked reader with
     | Ok tree -> (reader, tree)
     | Error refusal -> failwith ("the parse refused a growth program: " ^ refusal.why))
 
 let found_words text =
   let reader, tree = ownership_input text in
-  let uses = Global_uses.of_program tree.tree in
+  let uses = Global_uses.of_program (Ast.as_block tree.tree) in
   let before = Gc.minor_words () in
   let _ : (Ownership_facts.found, Refusal.t) result = Ownership.found reader tree ~uses in
   Gc.minor_words () -. before
@@ -1122,7 +1115,8 @@ let () =
     (found_of_outcome "const f = function g(own xs: number[]): number {\n  return xs.length;\n};\nown const a = [1];\nprint_line(`${f(own a)}`);\n") "found";
   (match Parser.unresolved_program "const f = function g() { return 1; };\n" with
    | Error _ -> check "the F1 pin's program parses" false
-   | Ok tree ->
+   | Ok written ->
+     let tree = Ast.as_block written in
      check "near miss: the tree as parsed holds no Desugared node at a C1 key"
        (match Tree_invariants.check_operation_keys tree with _ -> true | exception Tree_invariants.Broken _ -> false);
      let pinned_return (s : Ast.js_statement) : Ast.js_statement =
@@ -1144,7 +1138,7 @@ let () =
 
 let spans_outcome ?(pin = fun (tree : Ast.js_program) -> tree) text =
   match (Parser.unresolved_program text, Lexer.tokens text) with
-  | Ok tree, Ok tokens -> (match Tree_invariants.check_spans tokens (pin tree) with _ -> "holds" | exception Tree_invariants.Broken why -> why)
+  | Ok tree, Ok tokens -> (match Tree_invariants.check_spans tokens (pin (Ast.as_block tree)) with _ -> "holds" | exception Tree_invariants.Broken why -> why)
   | _ -> "no parse"
 
 let binary_end_pinned end_offset (tree : Ast.js_program) : Ast.js_program =
@@ -1172,7 +1166,9 @@ let () =
   let bindings_outcome ?(pin = fun (tree : Ast.js_program) -> tree) text =
     match Parser.parsed_program text with
     | Ok parsed ->
-      (match Tree_invariants.check_bindings (Resolve.program { parsed with tree = pin parsed.tree } Ast.Core) with _ -> "holds" | exception Tree_invariants.Broken why -> why)
+      let pinned = pin (Ast.as_block parsed.tree) in
+      let tree = { parsed.tree with items = List.map (fun s -> Ast.Statement s) pinned.statements } in
+      (match Tree_invariants.check_bindings (Resolve.program { parsed with tree } Ast.Core) with _ -> "holds" | exception Tree_invariants.Broken why -> why)
     | Error _ -> "no parse"
   in
   let text = "try {\n  f();\n} catch (e) {\n  g(e);\n}\n" in
@@ -1187,7 +1183,7 @@ let () =
    | Ok parsed ->
      let resolved = Resolve.program parsed Ast.Core in
      check "a block and a switch that declare nothing have no scope, so no base, after Resolve"
-       (match resolved.tree.statements with [ Block_statement { scope = None; _ }; Switch { scope = None; _ } ] -> true | _ -> false)
+       (match (Ast.program_statements resolved.tree) with [ Block_statement { scope = None; _ }; Switch { scope = None; _ } ] -> true | _ -> false)
    | Error _ -> check "the unscoped block's program parses" false)
 
 let () =
@@ -1319,7 +1315,7 @@ let class_table_outcome ?(pin = fun (table : Class_desugaring.class_table) -> ta
   | Error (fault : Lexer.fault) -> "fault: " ^ fault.why
   | Ok parsed -> (
     let classes = pin parsed.classes in
-    match Tree_invariants.check_classes parsed.tree classes with
+    match Tree_invariants.check_classes (Ast.as_block parsed.tree) classes with
     | exception Tree_invariants.Broken why -> why
     | _ ->
       let method_text (own : Class_desugaring.class_method) = Printf.sprintf "%s%s %d" (if own.is_static then "static " else "") own.method_name own.method_number in
@@ -1813,7 +1809,7 @@ let () =
       let name b = match program.scope with Some { names; base } -> List.nth names (Binding.to_int b - Binding.to_int base) | None -> "?" in
       let words bs = String.concat " " (List.map name bs) in
       let first_function =
-        List.find_map (fun (s : Ast.statement) -> match s with Function_declaration { slot = Local { binding; _ }; _ } -> Some binding | _ -> None) program.statements
+        List.find_map (fun (s : Ast.statement) -> match s with Function_declaration { slot = Local { binding; _ }; _ } -> Some binding | _ -> None) (Ast.program_statements program)
       in
       let named = Global_uses.named owned.uses in
       let of_f test = match first_function with Some f -> words (List.filter (test f) (Global_uses.function_names owned.uses ~function_binding:f)) | None -> "" in
@@ -2233,17 +2229,17 @@ let () =
 let () =
   let read text = match Kava_program.read ~file:"pin.kava" text with Ok read -> read | Error (refusal : Refusal.t) -> failwith ("refused: " ^ refusal.why) in
   let rules_tree (read : Kava_program.read) = read.typed.ruled.owned.tree.tree in
-  let kept (read : Kava_program.read) = List.filter (fun statement -> List.memq statement read.compilers_tree.statements) (rules_tree read).statements in
+  let kept (read : Kava_program.read) = List.filter (fun statement -> List.memq statement read.compilers_tree.statements) (Ast.statements_without_expects (rules_tree read)) in
   let squares = "function sq(n: i32): i32 { return n * n; }\nexpect sq(3) === 9;\nprint_line(`${sq(4)}`);\n" in
   let with_expect = read squares in
-  (match (rules_tree with_expect).statements with
-   | [ declared; _; logged ] ->
+  (match (rules_tree with_expect).items with
+   | [ Statement declared; Expect _; Statement logged ] ->
      check "a top-level expect is dropped from C3, the other statements the rules' own nodes"
        (match with_expect.compilers_tree.statements with [ first; second ] -> first == declared && second == logged | _ -> false)
-   | _ -> check "the rules' tree holds the expect as a statement" false);
+   | _ -> check "the rules' tree holds the expect as an item" false);
   check "C3 still captures: a function is left" with_expect.compilers_tree.captures;
   let without = read "function sq(n: i32): i32 { return n * n; }\nprint_line(`${sq(4)}`);\n" in
-  check "near miss: with no expect, C3 is the rules' tree itself" (without.compilers_tree == rules_tree without);
+  check "near miss: with no expect, C3 holds the rules' statements themselves" (List.length without.compilers_tree.statements = List.length (rules_tree without).items && List.for_all2 ( == ) without.compilers_tree.statements (Ast.statements_without_expects (rules_tree without)));
   check "near miss: a program's every statement is kept" (List.length (kept with_expect) = 2 && List.length (kept without) = 2);
   let lines_of traps = String.concat " " (List.map (fun (trap : Trap.t) -> string_of_int trap.position.line) traps) in
   let split = read "function sq(n: i32): i32 { return n * n; }\nexpect sq(3) + 1 === 10;\nprint_line(`${sq(4) + 1}`);\n" in
@@ -2259,7 +2255,7 @@ let () =
     String.concat " " (List.sort compare !found)
   in
   let arrow = read "const xs = [1, 2];\nexpect xs.every((x) => x > 0) === true;\nprint_line(`${xs.map((y) => y)[0]}`);\n" in
-  same "the rules' tree holds both arrows" (functions (rules_tree arrow).statements) "0@35 1@80";
+  same "the rules' tree holds both arrows" (functions (Ast.program_statements (rules_tree arrow))) "0@35 1@80";
   same "an arrow inside an expect is absent from C3; the one beside it keeps its place and number" (functions arrow.compilers_tree.statements) "1@80";
   check "C3 captures: the arrow beside the expect is left" arrow.compilers_tree.captures;
   let arrow_only = read "const xs = [1, 2];\nexpect xs.every((x) => x > 0) === true;\nprint_line(`${xs[0]}`);\n" in
@@ -2294,7 +2290,7 @@ let () =
       | Error (r : Refusal.t) -> "refused: " ^ r.why
       | Ok resolved ->
         let count = ref 0 in
-        Tree_nodes.iter (fun node -> match node with An_expression (Function _) | A_statement (Function_declaration _) -> incr count | _ -> ()) resolved.tree.statements;
+        Tree_nodes.iter (fun node -> match node with An_expression (Function _) | A_statement (Function_declaration _) -> incr count | _ -> ()) (Ast.program_statements resolved.tree);
         Printf.sprintf "%d of %d" !count resolved.function_count)
   in
   same "a function in a template's part" (visited "print_line(`a${(() => 1)()}b`);\n") "1 of 1";

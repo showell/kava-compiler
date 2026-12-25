@@ -163,7 +163,14 @@ and expression (tree : js_expression) : expression =
   in
   down tree []
 
+let item (given : js_item) : item =
+  match given with
+  | Statement each -> Statement (statement each)
+  | Expect expected -> Expect { condition = expression expected.condition; position = expected.position; span = expected.span }
+
+let written_program (given : js_written_program) : written_program = { items = Long_lists.map item given.items; scope = given.scope; captures = given.captures }
+
 let kava_tree (resolved : Resolve.js_resolved_program) : (Resolve.resolved_program, Refusal.t) result =
-  match block resolved.tree with
+  match written_program resolved.tree with
   | tree -> Ok (Resolve.with_tree resolved tree)
   | exception Inside (position, why) -> Error { Refusal.rule = One_effect; why; position }

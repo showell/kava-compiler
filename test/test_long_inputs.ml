@@ -58,12 +58,12 @@ let is_printed program : bool =
 
 let resolved text : (Ast.js_statement list, string) result =
   match Front_end.resolved_program text Ast.Core with
-  | Ok resolved -> Ok resolved.tree.statements
+  | Ok resolved -> Ok (Ast.program_statements resolved.tree)
   | Error (fault : Lexer.fault) -> Error fault.why
 
 let spans_outcome text =
   match (Parser.unresolved_program text, Lexer.tokens text) with
-  | Ok tree, Ok tokens -> (match Tree_invariants.check_spans tokens tree with _ -> "holds" | exception Tree_invariants.Broken why -> why)
+  | Ok tree, Ok tokens -> (match Tree_invariants.check_spans tokens (Ast.as_block tree) with _ -> "holds" | exception Tree_invariants.Broken why -> why)
   | _ -> "no parse"
 
 let nothing_found = "moves [] appends [] takes []"

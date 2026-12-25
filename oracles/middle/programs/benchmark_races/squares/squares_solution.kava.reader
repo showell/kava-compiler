@@ -139,6 +139,3 @@ typed_parameters	0	{index=3, shape=Items(boolean)}
 typed_parameters	1	{index=9, shape=i64}
 typed_fields	0
 tree_cuts	0
-expects	2
-expects	0	{keyword=230, past=252, span={start=2259, end=2327, first={line=51, column=1}, past={line=51, column=69}}}
-expects	1	{keyword=252, past=280, span={start=2393, end=2479, first={line=54, column=1}, past={line=54, column=87}}}

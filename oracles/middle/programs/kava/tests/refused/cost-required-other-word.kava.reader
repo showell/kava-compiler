@@ -105,4 +105,3 @@ typed_parameters	2	{index=68, shape=i32}
 typed_parameters	3	{index=72, shape=i32}
 typed_fields	0
 tree_cuts	0
-expects	0

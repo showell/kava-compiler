@@ -487,7 +487,19 @@ let program_lines (parsed : (Resolve.js_resolved_program, Lexer.fault) result) =
   | Ok resolved ->
     let printer = { out = Buffer.create 65536; last_node = 0 } in
     Buffer.add_string printer.out (header ^ "\n");
-    print_block printer ~parent:0 ~field:"program" resolved.tree;
+    let tree = resolved.tree in
+    let id = print_node printer ~parent:0 ~field:"program" "Block" in
+    List.iter
+      (fun (item : Ast.js_item) ->
+        match item with
+        | Statement statement -> print_statement printer ~parent:id ~field:"statements" statement
+        | Expect { condition; position; _ } ->
+          let expected = print_node printer ~parent:id ~field:"statements" "Expect" in
+          print_expression printer ~parent:expected ~field:"1" condition;
+          print_place printer ~parent:expected ~field:"at" position)
+      tree.items;
+    print_scope printer ~parent:id ~field:"scoping" (Option.map (fun (declared : Ast.scope) -> declared.names) tree.scope);
+    print_attribute printer ~parent:id ~field:"capture" [ capture_text tree.captures ];
     Buffer.contents printer.out
   | Error fault -> header ^ "\n" ^ fault_line fault
 

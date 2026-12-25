@@ -1,0 +1,15 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	Expect
+n	2	1	Binary
+a	3	1	StrictEqual
+n	3	2	Number
+a	4	1	3ff0000000000000
+a	4	2	Integer
+n	3	3	Number
+a	5	1	3ff0000000000000
+a	5	2	Integer
+a	3	4	1	10
+a	2	at	1	1
+n	1	scoping	Scoped
+a	1	capture	CapturesNothing

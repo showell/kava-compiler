@@ -361,7 +361,7 @@ a	3	capture	CapturesNothing
 a	3	form	Ordinary
 a	3	at	15	1
 a	2	2	Local	0	0
-n	1	statements	Expression
+n	1	statements	Expect
 n	142	1	Binary
 a	143	1	StrictEqual
 n	143	2	Call
@@ -399,7 +399,8 @@ n	143	3	Number
 a	162	1	4000000000000000
 a	162	2	Integer
 a	143	4	51	63
-n	1	statements	Expression
+a	142	at	51	1
+n	1	statements	Expect
 n	163	1	Binary
 a	164	1	StrictEqual
 n	164	2	Call
@@ -446,6 +447,7 @@ n	164	3	Number
 a	189	1	4014000000000000
 a	189	2	Integer
 a	164	4	54	81
+a	163	at	54	1
 n	1	scoping	Scoped
 a	190	1	count_squares
 a	1	capture	Captures

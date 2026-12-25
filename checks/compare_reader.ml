@@ -36,7 +36,7 @@ let () =
       |> Long_lists.concat_map (fun name ->
              let path = Filename.concat folder name in
              if Sys.is_directory path then texts path
-             else if Filename.check_suffix name ".kava.ExpectsAsCode.js" || Filename.check_suffix name ".kava.ExpectsCut.js" then [ path ]
+             else if Filename.check_suffix name ".kava.ExpectsAsCode.js" then [ path ]
              else [])
     in
     let total = List.length (texts front) in
@@ -45,18 +45,12 @@ let () =
     List.iter
       (fun path ->
         let relative = String.sub path (String.length folder + 1) (String.length path - String.length folder - 1) in
-        let as_code_at = Filename.concat front (relative ^ ".ExpectsAsCode.js") and cut_at = Filename.concat front (relative ^ ".ExpectsCut.js") in
+        let as_code_at = Filename.concat front (relative ^ ".ExpectsAsCode.js") in
         if Sys.file_exists as_code_at then
           match Oracle_texts.blanked ~file:(Filename.basename path) (Corpus.read_source path) with
           | exception e -> blanked_differs as_code_at ("the port broke: " ^ Printexc.to_string e)
           | Blanked_refused why -> blanked_differs as_code_at ("the port's reader refuses it: " ^ why)
-          | Blanked_texts { as_code; cut } -> (
-            if as_code = read as_code_at then incr blanked_matched else blanked_differs as_code_at "its text differs";
-            match (cut, Sys.file_exists cut_at) with
-            | Some cut, true -> if cut = read cut_at then incr blanked_matched else blanked_differs cut_at "its text differs"
-            | None, false -> ()
-            | Some _, false -> blanked_differs as_code_at "the port has a second text, ExpectsCut, the front end doesn't"
-            | None, true -> blanked_differs cut_at "the port has one text"))
+          | Blanked_text blanked -> if blanked = read as_code_at then incr blanked_matched else blanked_differs as_code_at "its text differs")
       all;
     let blanked_differ = List.rev !blanked_differ in
     Printf.printf "blanked texts: %d of %d match; %d differ\n" !blanked_matched total (List.length blanked_differ);

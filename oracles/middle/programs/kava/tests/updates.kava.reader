@@ -65,4 +65,3 @@ typed_parameters	0	{index=20, shape=Record([("id", i64), ("balance", i64), ("dep
 typed_parameters	1	{index=24, shape=i64}
 typed_fields	0
 tree_cuts	0
-expects	0

@@ -97,8 +97,6 @@ type field_value = Initialized of stretch | Uninitialized of { type_past : Token
 
 type typed_field = { class_name : string option; name_index : Tokens.index; shape : Kava_types.shape; value : field_value }
 
-type expected = { keyword : Tokens.index; semicolon : Tokens.index }
-
 type tree_cut = { start : int; stop : int }
 
 type t = {
@@ -131,11 +129,9 @@ type t = {
   typed_parameters : typed_parameter list;
   typed_fields : typed_field list;
   tree_cuts : tree_cut list;
-  expects : expected list;
 }
 
 val drafted_text : drafted_addition -> string
 
 val tree_cut_spans : t -> Edits.span list
 
-val expect_span : t -> expected -> Edits.span

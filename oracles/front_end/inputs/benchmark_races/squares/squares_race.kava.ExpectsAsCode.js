@@ -19,7 +19,7 @@ function seeded_cells(size     , density     , seed     )                       
 }
 
 // At 100% every draw is a tree, so a seeded 5 by 5 map is full: 30 squares.
-       count_squares(seeded_cells(5, 100, 1), 5) === 30;
+expect count_squares(seeded_cells(5, 100, 1), 5) === 30;
 
 // The race's line: the squares in `maps` seeded maps, the k-th from the
 // seed `seed + k`.
@@ -30,7 +30,7 @@ function race_line(maps     , size     , density     , seed     )               
 }
 
 // Two full 5 by 5 maps hold 30 squares each.
-       race_line(2, 5, 100, 1) === "2 maps of 5 by 5 at 100% trees: 60 squares";
+expect race_line(2, 5, 100, 1) === "2 maps of 5 by 5 at 100% trees: 60 squares";
 
 // Each number read whole from its argument's text, as Roc's `U64.from_str`
 // reads it: a missing argument's read and `toI32` of a fraction, NaN or a

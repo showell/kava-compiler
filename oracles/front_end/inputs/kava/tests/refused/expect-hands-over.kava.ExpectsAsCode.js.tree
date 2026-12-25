@@ -30,7 +30,7 @@ n	9	init	Initialized
 n	12	1	Text
 a	13	1	a
 a	9	at	4	9
-n	1	statements	Expression
+n	1	statements	Expect
 n	14	1	Binary
 a	15	1	StrictEqual
 n	15	2	Call
@@ -48,6 +48,7 @@ n	15	3	Number
 a	20	1	3ff0000000000000
 a	20	2	Integer
 a	15	4	5	20
+a	14	at	5	1
 n	1	statements	Expression
 n	21	1	Call
 n	22	1	Name

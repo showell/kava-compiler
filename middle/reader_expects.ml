@@ -31,7 +31,7 @@ let check_kept_apart st =
   let tokens = S.tokens st in
   let count = Tokens.count tokens in
   let stated_flags = Array.make count false in
-  List.iter (fun (expected : Reader_facts.expected) -> stated_flags.((expected.keyword :> int)) <- true) (S.building st).expects;
+  List.iter (fun (keyword : Tokens.index) -> stated_flags.((keyword :> int)) <- true) (S.building st).expect_keywords;
   let rec scan (at : Tokens.index) =
     if (at :> int) < count then begin
       let is_name_used : bool =

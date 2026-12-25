@@ -7,19 +7,21 @@ let ownership_outcome text =
   | Error refusal -> "reader: " ^ refusal.why
   | Ok reader -> (
     let refused (refusal : Refusal.t) = Printf.sprintf "%s %s %s" (Refusal.step_word refusal.rule) (place refusal.position) refusal.why in
-    match Ownership.parse_blanked reader Expects_as_code with
+    let read_only =
+      Result.bind (Ownership.parsed_blanked reader) (fun parsed ->
+          Result.bind (Expects_read_only.writes_refused reader parsed.tree) (fun () ->
+              Result.bind (One_effect.kava_tree parsed) (fun tree -> Result.map (fun () -> tree) (Expects_read_only.expects_read_only reader tree.tree))))
+    in
+    match read_only with
     | Error refusal -> refused refusal
     | Ok tree -> (
-      match Expects_read_only.expects_read_only reader tree.tree with
-      | Error refusal -> refused refusal
-      | Ok () -> (
-        match Ownership.found reader tree ~uses:(Global_uses.of_program tree.tree) with
+        match Ownership.found reader tree ~uses:(Global_uses.of_program (Ast.as_block tree.tree)) with
         | Error refusal -> refused refusal
         | Ok found ->
           let places items = String.concat "," (List.map place items) in
           Printf.sprintf "moves [%s] appends [%s] takes [%s]" (places found.moves)
             (String.concat "," (List.map (fun (a : Ownership_facts.append) -> place a.name ^ "+" ^ place a.operator) found.appends))
-            (String.concat "," (List.map (fun (t : Ownership_facts.take) -> place t.dot ^ "/" ^ place t.call) found.takes)))))
+            (String.concat "," (List.map (fun (t : Ownership_facts.take) -> place t.dot ^ "/" ^ place t.call) found.takes))))
 
 let found_of_outcome text =
   match Kava_program.owned ~file:"t.kava" text with

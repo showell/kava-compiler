@@ -930,7 +930,7 @@ let check_bindings (resolved : Resolve.js_resolved_program) =
         let inner = open_if stack b.scope "a block" in
         Long_lists.map (statement inner) b.statements)
   in
-  run [ block [] resolved.tree ];
+  run [ block [] (Ast.as_block resolved.tree) ];
   Hashtbl.length place_of_binding
 
 let check_classes (tree : Ast.js_program) (classes : Class_desugaring.class_table) =

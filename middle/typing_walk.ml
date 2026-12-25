@@ -1882,18 +1882,10 @@ and direct_call (state : State.t) ~function_name ~(signature : Typing_shapes.fun
   | Void_result -> unknown Unnamed (Call_void { callee = function_name; is_said = true })
   | Untyped_result -> unknown Unnamed (Call_untyped function_name)
 
-let expect_held_at (state : State.t) (place : Source_position.t option) ~(text : unit -> string) (known : known) =
-  if Array.length state.expect_spans > 0 && state.frames = [] then
-    match place with
-    | None -> ()
-    | Some at -> (
-      match State.expect_span_at state at.offset with
-      | Some span ->
-        Hashtbl.replace state.expects_met span.start ();
-        if not (known = Declared Boolean || known = Plain Boolean) then State.refused state at (Typing_texts.expect_refusal ~text:(text ()) known)
-      | None -> ())
-
-let expect_held (state : State.t) code (known : known) = expect_held_at state (first_place code) ~text:(fun () -> spelling code) known
+let expected (state : State.t) (condition : Ast.expression) (at : Source_position.t) (known : known) =
+  match first_place condition with
+  | None -> if state.lone_expect = None then state.lone_expect <- Some at
+  | Some place -> if not (known = Declared Boolean || known = Plain Boolean) then State.refused state place (Typing_texts.expect_refusal ~text:(spelling condition) known)
 
 let typed_name (state : State.t) ~(slot : Ast.slot) ~at ~shape =
   match slot with
@@ -2003,6 +1995,11 @@ let rec block (state : State.t) (code : Ast.block) = statements state code.state
 
 and statements (state : State.t) (codes : Ast.statement list) =
   let outer_pending = state.pending in
+  hoisted state codes;
+  List.iter (statement state) codes;
+  state.pending <- outer_pending
+
+and hoisted (state : State.t) (codes : Ast.statement list) =
   List.iter
     (fun (each : Ast.statement) ->
       match each with
@@ -2018,18 +2015,12 @@ and statements (state : State.t) (codes : Ast.statement list) =
             | _ -> ())
           declarators
       | _ -> ())
-    codes;
-  List.iter (statement state) codes;
-  state.pending <- outer_pending
+    codes
 
 and statement (state : State.t) (code : Ast.statement) =
   match code with
-  | Expression value ->
-    let known = discarded state value in
-    expect_held state value known
-  | Effect w ->
-    let known = written state w in
-    expect_held_at state (Some (Ast_places.write_place w)) ~text:(fun () -> Expression_text.write_spelling w) known
+  | Expression value -> ignore (discarded state value)
+  | Effect w -> ignore (written state w)
   | Declare (binding, declarators) ->
     List.iter
       (fun (declarator : Ast.declarator) ->
@@ -2210,7 +2201,7 @@ let rec deferred_walked (state : State.t) =
       state.findings <- outer_findings)
     queue
 
-let program (state : State.t) (tree : Ast.program) =
+let program (state : State.t) (tree : Ast.written_program) =
   let rec has_union (shape : Kava_types.shape) : bool =
     match shape with
     | Union _ -> true
@@ -2227,6 +2218,14 @@ let program (state : State.t) (tree : Ast.program) =
     Hashtbl.fold (fun _ shape found -> found || has_union shape) state.typed_names false
     || Hashtbl.fold (fun _ types found -> found || signed types) state.signatures false;
   if state.has_unions then
-    Hashtbl.iter (fun binding () -> Hashtbl.replace state.closure_written binding ()) (Typing_narrowing.closure_written tree.statements);
-  block state tree;
+    Hashtbl.iter (fun binding () -> Hashtbl.replace state.closure_written binding ()) (Typing_narrowing.closure_written (Ast.program_statements tree));
+  let outer_pending = state.pending in
+  hoisted state (Ast.statements_without_expects tree);
+  List.iter
+    (fun (item : Ast.item) ->
+      match item with
+      | Statement code -> statement state code
+      | Expect { condition; position; _ } -> expected state condition position (discarded state condition))
+    tree.items;
+  state.pending <- outer_pending;
   deferred_walked state

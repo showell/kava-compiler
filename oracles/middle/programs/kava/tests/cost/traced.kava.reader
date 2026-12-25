@@ -274,4 +274,3 @@ typed_parameters	6	{index=357, shape=i32}
 typed_parameters	7	{index=380, shape=i32}
 typed_fields	0
 tree_cuts	0
-expects	0

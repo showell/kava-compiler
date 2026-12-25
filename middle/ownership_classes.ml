@@ -25,7 +25,7 @@ let functions_by_number (tree : Ast.program) ~literal_methods =
 let of_program (resolved : Resolve.resolved_program) (reader : Reader_facts.t) ~(is_owned_result : Source_position.t -> bool)
     ~(is_changing_builtin : string -> bool) : t =
   let literal_methods = ref [] in
-  let functions = functions_by_number resolved.tree ~literal_methods in
+  let functions = functions_by_number (Ast.as_block resolved.tree) ~literal_methods in
   let entries = Class_desugaring.Offset_map.fold (fun _ (entry : Class_desugaring.class_entry) all -> entry :: all) resolved.classes [] in
   let by_name = Hashtbl.create 16 in
   List.iter (fun (entry : Class_desugaring.class_entry) -> if not (Hashtbl.mem by_name entry.class_name) then Hashtbl.replace by_name entry.class_name entry) entries;

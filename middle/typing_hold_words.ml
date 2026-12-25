@@ -37,7 +37,7 @@ let refusal (reader : Reader_facts.t) (resolved : Resolve.resolved_program) (sta
             | _ -> ())
           declarators
       | _ -> ())
-    resolved.tree.statements;
+    (Ast.program_statements resolved.tree);
   let signatures = Hashtbl.create 32 in
   List.iter (fun (signed : Reader_facts.signature) -> Hashtbl.replace signatures signed.function_offset signed) reader.signatures;
   List.iter

@@ -403,4 +403,3 @@ typed_fields	0	{class_name="Random", index=73, shape=i64, initializer={first=77,
 tree_cuts	2
 tree_cuts	0	{start=677, end=681, text=""}
 tree_cuts	1	{start=687, end=691, text=""}
-expects	0

@@ -22,7 +22,7 @@ a	3	capture	CapturesNothing
 a	3	form	Ordinary
 a	3	at	1	1
 a	2	2	Local	0	0
-n	1	statements	Expression
+n	1	statements	Expect
 n	9	1	Call
 n	10	1	Name
 a	11	1	twice
@@ -33,6 +33,7 @@ n	12	1	Number
 a	13	1	4000000000000000
 a	13	2	Integer
 a	10	3	2	13
+a	9	at	2	1
 n	1	statements	Expression
 n	14	1	Call
 n	15	1	Name

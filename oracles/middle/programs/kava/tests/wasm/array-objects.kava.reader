@@ -260,4 +260,3 @@ typed_parameters	7	{index=214, shape=Items(Record([("x", number), ("y", number)]
 typed_parameters	8	{index=228, shape=i64}
 typed_fields	0
 tree_cuts	0
-expects	0

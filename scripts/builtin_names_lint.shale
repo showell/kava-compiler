@@ -34,7 +34,7 @@ function allowed()
     ["checks/compare_numbers.ml"] = {count = 1, why = "a vm-numbers oracle line's kind, index_of, not the string method"},
     ["checks/reader_lines.ml"] = {count = 1, why = "an oracle printer names a member read as the oracle writes it"},
     ["checks/tree_dump.ml"] = {count = 1, why = "the tree dump names a member read as the oracle writes it"},
-    ["front_end/ast_lines.ml"] = {count = 4, why = "the front end prints a member as written"},
+    ["front_end/ast_lines.ml"] = {count = 5, why = "the front end prints a member as written, and a node's place under `at`, a field's name"},
     ["lowering_facts/counted_tree.ml"] = {count = 1, why = "the array's slice"},
     ["lowering_facts/escapes.ml"] = {count = 7, why = "the array's slice and split's own site form"},
     ["lowering_facts/node_kinds.ml"] = {count = 2, why = "q283 (c): a kind by a method's name"},

@@ -74,6 +74,21 @@ and 'w source_object_part = Field of 'w source_property | Object_spread of 'w so
 
 and 'w source_property = { key : string; value : 'w source_expression }
 
+type 'w source_item = Statement of 'w source_statement | Expect of { condition : 'w source_expression; position : Source_position.t; span : span }
+
+type 'w source_written_program = { items : 'w source_item list; scope : scope option; captures : bool }
+
+let program_statements (program : 'w source_written_program) : 'w source_statement list =
+  Long_lists.map (function Statement statement -> statement | Expect { condition; _ } -> Expression condition) program.items
+
+let statements_without_expects (program : 'w source_written_program) : 'w source_statement list =
+  List.filter_map (function Statement statement -> Some statement | Expect _ -> None) program.items
+
+let as_block (program : 'w source_written_program) : 'w source_block = { statements = program_statements program; scope = program.scope; captures = program.captures }
+
+let block_without_expects (program : 'w source_written_program) : 'w source_block =
+  { statements = statements_without_expects program; scope = program.scope; captures = program.captures }
+
 type kava = |
 
 type expression = kava source_expression
@@ -103,6 +118,8 @@ type catch_clause = kava source_catch_clause
 type while_loop = kava source_while_loop
 type object_part = kava source_object_part
 type property = kava source_property
+type item = kava source_item
+type written_program = kava source_written_program
 
 type js_expression = js source_expression
 type js_write = js source_write
@@ -131,6 +148,8 @@ type js_catch_clause = js source_catch_clause
 type js_while_loop = js source_while_loop
 type js_object_part = js source_object_part
 type js_property = js source_property
+type js_item = js source_item
+type js_written_program = js source_written_program
 
 let parsed_scope names : scope = { names; base = Binding.unminted }
 

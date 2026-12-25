@@ -35,6 +35,3 @@ signatures	0
 typed_parameters	0
 typed_fields	0
 tree_cuts	0
-expects	2
-expects	0	{keyword=12, past=17, span={start=151, end=170, first={line=4, column=1}, past={line=4, column=20}}}
-expects	1	{keyword=17, past=27, span={start=171, end=199, first={line=5, column=1}, past={line=5, column=29}}}

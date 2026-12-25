@@ -12,7 +12,9 @@ let owned ~file text =
   let* reader = Kava_reader.read ~file text in
   let* () = Rules_on_reader.claims_measured reader in
   let* () = Rules_on_reader.ghosts_kept_apart reader in
-  let* tree = Ownership.parse_blanked reader Expects_as_code in
+  let* parsed = Ownership.parsed_blanked reader in
+  let* () = Expects_read_only.writes_refused reader parsed.tree in
+  let* tree = One_effect.kava_tree parsed in
   let* () = Expects_read_only.expects_read_only reader tree.tree in
   let bindings = Bindings_walk.facts tree in
   let kinds = Receiver_kinds.table bindings in
@@ -21,7 +23,7 @@ let owned ~file text =
   let* () = Rules_on_bindings.calls_held bindings own_calls in
   let* () = Rules_on_bindings.builtins_kept bindings kinds in
   let* () = Builtin_spellings.spellings_held reader in
-  let uses = Global_uses.of_program tree.tree in
+  let uses = Global_uses.of_program (Ast.as_block tree.tree) in
   let* found = Ownership.found reader tree ~uses in
   Ok { reader; tree; bindings; kinds; uses; found }
 
@@ -59,29 +61,15 @@ let has_node test statements : bool =
 
 let is_function_node (node : Tree_nodes.node) : bool = match node with An_expression (Function _) | A_statement (Function_declaration _) -> true | _ -> false
 
-let outside_spans (spans : Edits.span list) starts statements =
-  let rec go spans starts statements kept dropped =
-    match (starts, statements) with
-    | [], [] -> (List.rev kept, dropped)
-    | start :: starts_left, statement :: statements_left -> (
-      match spans with
-      | (span : Edits.span) :: spans_left when span.stop <= start -> go spans_left starts statements kept dropped
-      | (span : Edits.span) :: _ when span.start <= start -> go spans starts_left statements_left kept (dropped + 1)
-      | _ -> go spans starts_left statements_left (statement :: kept) dropped)
-    | _ -> invalid_arg "Kava_program.outside_spans: a start for each statement"
-  in
-  go spans starts statements [] 0
+let compilers_tree (resolved : Resolve.resolved_program) : Ast.program =
+  let statements = Ast.statements_without_expects resolved.tree in
+  { statements; scope = resolved.tree.scope; captures = resolved.tree.captures && has_node is_function_node statements }
 
-let compilers_tree (reader : Reader_facts.t) (resolved : Resolve.resolved_program) : Ast.program =
-  let tree = resolved.tree in
-  if reader.expects = [] then tree
-  else
-    let spans = Long_lists.map (Reader_facts.expect_span reader) reader.expects in
-    let statements, dropped = outside_spans spans resolved.statement_starts tree.statements in
-    if dropped <> List.length reader.expects then
-      invalid_arg
-        (Printf.sprintf "Kava_program.compilers_tree: %d expects, but %d top-level statements start inside one, a fault of kava's own" (List.length reader.expects) dropped);
-    { tree with statements; captures = tree.captures && has_node is_function_node statements }
+let expect_spans (resolved : Resolve.resolved_program) : Edits.span array =
+  Array.of_list
+    (List.filter_map
+       (fun (item : Ast.item) -> match item with Expect { span; _ } -> Some { Edits.start = span.start_offset; stop = span.end_offset } | Statement _ -> None)
+       resolved.tree.items)
 
 let is_inside_any (spans : Edits.span array) offset : bool =
   let rec search low high =
@@ -96,7 +84,7 @@ let is_inside_any (spans : Edits.span array) offset : bool =
 let read ~file text =
   let ( let* ) = Result.bind in
   let* typed = typed ~file text in
-  let { reader; tree; _ } = typed.ruled.owned in
-  let spans = Array.of_list (Long_lists.map (Reader_facts.expect_span reader) reader.expects) in
+  let tree = typed.ruled.owned.tree in
+  let spans = expect_spans tree in
   let expect_traps, program_traps = List.partition (fun (trap : Trap.t) -> is_inside_any spans trap.position.offset) typed.proved.traps in
-  Ok { typed; compilers_tree = compilers_tree reader tree; program_traps; expect_traps }
+  Ok { typed; compilers_tree = compilers_tree tree; program_traps; expect_traps }

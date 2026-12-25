@@ -9,16 +9,16 @@ function label(n     )         {
   return n % 2 === 0 ? "even" : "odd";
 }
 
-       square(3) === 9;
-       label(3) === "odd";
-       square(2) + square(1) === 5 && !(label(4) === "odd");
+expect square(3) === 9;
+expect label(3) === "odd";
+expect square(2) + square(1) === 5 && !(label(4) === "odd");
 
 const total      = square(4) + 1;
 print_line(`${total} ${label(total)}`);
-       total === 17;
+expect total === 17;
 // An expect may take several lines; one inside brackets may start with
 // `(`, `[` or `-`, as only a line outside them joins the one before.
-       square(
+expect square(
   -4) === total - 1;
-       label(total)
+expect label(total)
   === "odd";

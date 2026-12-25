@@ -62,4 +62,3 @@ typed_parameters	0	{index=17, shape=Items(string)}
 typed_parameters	1	{index=23, shape=boolean}
 typed_fields	0
 tree_cuts	0
-expects	0

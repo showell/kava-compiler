@@ -108,12 +108,9 @@ let walked (reader : Reader_facts.t) (resolved : Resolve.resolved_program) ~writ
     (fun (signature : Reader_facts.signature) ->
       if not (Hashtbl.mem signatures signature.function_offset) then Hashtbl.replace signatures signature.function_offset (Class_checks.function_types signature))
     reader.signatures;
-  let expects =
-    Long_lists.map (fun (expected : Reader_facts.expected) -> (Reader_facts.expect_span reader expected, (Tokens.get reader.tokens expected.keyword).position)) reader.expects
-  in
   let walk inferred =
     let state =
-      State.start ~tokens:reader.tokens ~classes ~typed_names ~inferred_names:inferred ~typed_makes ~signatures ~expect_spans:(Long_lists.map fst expects) ~written_methods ~power_literals:(power_literals reader) ~loans ~bare_items
+      State.start ~tokens:reader.tokens ~classes ~typed_names ~inferred_names:inferred ~typed_makes ~signatures ~written_methods ~power_literals:(power_literals reader) ~loans ~bare_items
     in
     Typing_walk.program state resolved.tree;
     state
@@ -150,10 +147,10 @@ let walked (reader : Reader_facts.t) (resolved : Resolve.resolved_program) ~writ
   in
   let state = settled (Hashtbl.create 8) in
   let flat = flattened state in
-  let unmet = List.find_opt (fun ((span : Edits.span), _) -> not (Hashtbl.mem state.expects_met span.start)) expects in
+  let unmet = state.lone_expect in
   match (flat.faults, unmet, flat.coercion_faults) with
   | fault :: _, _, _ -> Error fault
-  | [], Some (_, at), _ -> Error (refusal Typing_texts.unmet_expect_refusal at)
+  | [], Some at, _ -> Error (refusal Typing_texts.unmet_expect_refusal at)
   | [], None, fault :: _ -> Error fault
   | [], None, [] -> (
     match Typing_hold_words.refusal reader resolved state with Some refused -> Error refused | None -> Ok (proved_tables reader state flat))

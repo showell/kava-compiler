@@ -819,4 +819,3 @@ typed_parameters	24	{index=1022, shape=Items(Record([("left", number), ("right",
 typed_parameters	25	{index=1068, shape=number}
 typed_fields	0
 tree_cuts	0
-expects	0

@@ -38,25 +38,35 @@ let method_calls (program : Ast.program) =
     program.statements;
   found
 
-let expects_read_only (reader : Reader_facts.t) (program : Ast.program) =
+let spans (program : 'w Ast.source_written_program) =
+  List.filter_map (fun (item : 'w Ast.source_item) -> match item with Expect { span; _ } -> Some span | Statement _ -> None) program.items
+
+let refusal (reader : Reader_facts.t) ~writing (spans : Ast.span list) =
   let tokens = reader.tokens in
-  let calls = lazy (method_calls program) in
-  let writing at =
-    match written tokens at with
-    | Some what -> Some what
-    | None -> Hashtbl.find_opt (Lazy.force calls) (Tokens.start_offset tokens at)
+  let index offset =
+    match Tokens.index_at_offset tokens offset with
+    | Some index -> index
+    | None -> invalid_arg (Printf.sprintf "Expects_read_only: no token starts an expect's byte %d" offset)
   in
   let rec scan at (past : Tokens.index) =
     if at >= past then None
     else match writing at with Some what -> Some (at, what) | None -> scan (Tokens.next at) past
   in
-  let rec each (expects : Reader_facts.expected list) =
-    match expects with
+  let rec each (spans : Ast.span list) =
+    match spans with
     | [] -> Ok ()
-    | expected :: rest -> (
-      match scan (Tokens.next expected.keyword) (Tokens.next expected.semicolon) with
+    | span :: rest -> (
+      let keyword = index span.start_offset in
+      let semicolon = index (span.end_offset - 1) in
+      match scan (Tokens.next keyword) (Tokens.next semicolon) with
       | Some (at, what) ->
         Error { Refusal.rule = Expects; why = "an `expect` only reads, so it can't hold " ^ what; position = (Tokens.get tokens at).position }
       | None -> each rest)
   in
-  each reader.expects
+  each spans
+
+let writes_refused (reader : Reader_facts.t) (program : 'w Ast.source_written_program) = refusal reader ~writing:(written reader.tokens) (spans program)
+
+let expects_read_only (reader : Reader_facts.t) (program : Ast.written_program) =
+  let calls = method_calls (Ast.as_block program) in
+  refusal reader ~writing:(fun at -> Hashtbl.find_opt calls (Tokens.start_offset reader.tokens at)) (spans program)

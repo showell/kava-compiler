@@ -450,4 +450,3 @@ typed_parameters	35	{index=495, shape=Items(i64)}
 typed_parameters	36	{index=501, shape=Items(i64)}
 typed_fields	0
 tree_cuts	0
-expects	0

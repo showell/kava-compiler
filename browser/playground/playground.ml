@@ -41,7 +41,7 @@ let start_javascript src =
     emit (Printf.sprintf "end refused %s (line %d, column %d)" fault.why fault.position.line fault.position.column);
     Refused
   | Ok resolved -> (
-    match Compile.program resolved.tree with
+    match Compile.program (Ast.block_without_expects resolved.tree) with
     | Error (Compile.Unsupported why) ->
       emit ("end refused " ^ why);
       Refused

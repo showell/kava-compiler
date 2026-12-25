@@ -106,4 +106,3 @@ typed_parameters	1	{index=64, shape=Items(i32)}
 typed_parameters	2	{index=70, shape=Items(i32)}
 typed_fields	0
 tree_cuts	0
-expects	0

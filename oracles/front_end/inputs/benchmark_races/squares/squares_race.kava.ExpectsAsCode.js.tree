@@ -162,7 +162,7 @@ a	3	capture	CapturesNothing
 a	3	form	Ordinary
 a	3	at	10	1
 a	2	2	Local	0	0
-n	1	statements	Expression
+n	1	statements	Expect
 n	63	1	Binary
 a	64	1	StrictEqual
 n	64	2	Call
@@ -198,6 +198,7 @@ n	64	3	Number
 a	78	1	403e000000000000
 a	78	2	Integer
 a	64	4	22	50
+a	63	at	22	1
 n	1	statements	FunctionDeclaration
 n	79	1	FunctionDefinition
 a	80	name	race_line
@@ -371,7 +372,7 @@ a	80	capture	CapturesNothing
 a	80	form	Ordinary
 a	80	at	26	1
 a	79	2	Local	0	1
-n	1	statements	Expression
+n	1	statements	Expect
 n	141	1	Binary
 a	142	1	StrictEqual
 n	142	2	Call
@@ -399,6 +400,7 @@ a	143	3	33	17
 n	142	3	Text
 a	153	1	2 maps of 5 by 5 at 100% trees: 60 squares
 a	142	4	33	32
+a	141	at	33	1
 n	1	statements	Declare
 a	154	1	Const
 n	154	2	Declarator

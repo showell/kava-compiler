@@ -9,7 +9,7 @@ let nested depth =
 
 let resolved_tree text =
   match Front_end.resolved_program text Ast.Core with
-  | Ok resolved -> resolved.tree
+  | Ok resolved -> Ast.block_without_expects resolved.tree
   | Error (fault : Lexer.fault) -> failwith ("the parser refused a growth program: " ^ fault.why)
 
 let failures = ref 0

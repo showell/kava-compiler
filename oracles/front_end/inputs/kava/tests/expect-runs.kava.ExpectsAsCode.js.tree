@@ -129,7 +129,7 @@ a	52	3	21	60
 a	49	3	21	59
 a	48	3	21	52
 a	45	3	21	11
-n	1	statements	Expression
+n	1	statements	Expect
 n	53	1	Binary
 a	54	1	StrictEqual
 n	54	2	Call
@@ -147,7 +147,8 @@ n	54	3	Number
 a	59	1	4008000000000000
 a	59	2	Integer
 a	54	4	23	20
-n	1	statements	Expression
+a	53	at	23	1
+n	1	statements	Expect
 n	60	1	Binary
 a	61	1	StrictEqual
 n	61	2	Call
@@ -163,7 +164,8 @@ n	61	3	Number
 a	66	1	3ff0000000000000
 a	66	2	Integer
 a	61	4	24	18
-n	1	statements	Expression
+a	60	at	24	1
+n	1	statements	Expect
 n	67	1	Binary
 a	68	1	StrictEqual
 n	68	2	Call
@@ -179,6 +181,7 @@ n	68	3	Number
 a	73	1	0000000000000000
 a	73	2	Integer
 a	68	4	25	18
+a	67	at	25	1
 n	1	statements	Expression
 n	74	1	Call
 n	75	1	Member
@@ -193,7 +196,7 @@ n	78	1	Number
 a	79	1	4010000000000000
 a	79	2	Integer
 a	75	3	26	10
-n	1	statements	Expression
+n	1	statements	Expect
 n	80	1	Logical
 a	81	1	And
 n	81	2	Binary
@@ -230,6 +233,7 @@ n	88	3	Number
 a	93	1	4008000000000000
 a	93	2	Integer
 a	88	4	27	41
+a	80	at	27	1
 n	1	statements	Declare
 a	94	1	Let
 n	94	2	Declarator
@@ -242,7 +246,7 @@ n	95	init	Initialized
 n	98	1	Text
 a	99	1	ab
 a	95	at	29	9
-n	1	statements	Expression
+n	1	statements	Expect
 n	100	1	Binary
 a	101	1	StrictEqual
 n	101	2	Member
@@ -256,6 +260,7 @@ n	101	3	Number
 a	104	1	4000000000000000
 a	104	2	Integer
 a	101	4	30	20
+a	100	at	30	1
 n	1	statements	Expression
 n	105	1	Call
 n	106	1	Name
