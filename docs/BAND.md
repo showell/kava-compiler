@@ -25,8 +25,6 @@ Claims carry LANGUAGE.md's status tags (its "How to read this document"). A clai
 
 The band's breadth is wasm's language. Closures, function values, classes (desugared high when they come), bigint and exceptions are postponed, each a column of its own when it comes.
 
-Optimizations only wasm has today start empty when wasm moves onto the tree (q282), and each comes back only when a race measures it, at the layer that owns its computation.
-
 ## The order of work: layers first, then columns
 
 The compiler is a grid. Its rows are layers (parsing, the middle, the band, the backends); its columns are the language's families. The band's types were designed for the whole breadth first; it is built a column at a time, each column using only earlier columns' types:
