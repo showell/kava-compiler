@@ -217,10 +217,10 @@ let of_program ?(is_owner = fun (_ : Binding.t) -> false) ?(counted = false) (re
         && (List.exists
               (fun s ->
                 match s with
-                | Object_lit (parts, _) -> List.exists (function Field { key; value } -> List.mem key keys && not (Constant_texts.is_constant value) | Object_spread _ -> true) parts
+                | Object_lit (parts, _) -> List.exists (function Field { key; value } -> List.mem key keys && not (String_counts.is_constant_text value) | Object_spread _ -> true) parts
                 | _ -> true)
               sites
-           || List.exists (fun (k, v) -> List.mem k keys && not (match v with Some v -> Constant_texts.is_constant v | None -> false)) (Option.value ~default:[] (B.find_opt w.field_values b)))
+           || List.exists (fun (k, v) -> List.mem k keys && not (match v with Some v -> String_counts.is_constant_text v | None -> false)) (Option.value ~default:[] (B.find_opt w.field_values b)))
       in
       let is_refused : bool = List.exists (fun b -> B.mem w.refused b || is_owner b || has_counted_text_field b) group_list in
       match sites with

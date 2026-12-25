@@ -6,8 +6,7 @@ let string_counts facts (read : Kava_program.read) : String_counts.t =
   in
   let escapes = Escapes.of_program read facts ~answers in
   let owned = Owned_frees.of_program read facts escapes in
-  let is_constant_text (e : Ast.expression) : bool = match e with Text _ | Template (_, [], _) -> true | _ -> false in
-  String_counts.of_program read facts ~escapes ~in_reset_pass:(fun _ -> false) ~scalar_replaced:(fun _ -> false) ~owned ~answers ~is_constant_text
+  String_counts.of_program read facts ~escapes ~in_reset_pass:(fun _ -> false) ~scalar_replaced:(fun _ -> false) ~owned ~answers
     ~keeps_slots:false
 
 let steps ~file (read : Kava_program.read) : (steps, Facts_refusal.refusal) result =

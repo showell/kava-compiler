@@ -40,6 +40,8 @@ let none =
     drops = Hashtbl.create 1; needs_plans = false; taken = Hashtbl.create 1; slot_borrowed = Hashtbl.create 1; under_risk = Nodes.create 1;
     appends = Program_facts.Write_table.create 1; held_reads = Program_facts.Write_table.create 1; counted_names = B.create 1; owned_texts = Nodes.create 1 }
 
+let is_constant_text (e : expression) : bool = match e with Text _ | Template (_, [], _) -> true | _ -> false
+
 let is_slotted ~in_reset_pass ~scalar_replaced ~owned n (site : Escapes.site) : bool =
   match site with
   | { outcome = Local | Passed_down; form; _ } ->
@@ -78,7 +80,6 @@ type walk = {
   answers : Escapes.backend_answers;
   owned : Owned_frees.t;
   in_reset_pass : int -> bool;
-  constant_text : expression -> bool;
   sites : Escapes.site array;
   slotted : int -> bool;
   t : t;
@@ -297,7 +298,7 @@ let joined a b = if rank a >= rank b then a else b
 let rec value_class w (f : fn) (e : expression) : value =
   match e with
   | _ when is_narrowed_text w e -> Owned
-  | _ when w.constant_text e -> Static
+  | _ when is_constant_text e -> Static
   | Conditional (_, a, b) -> joined (value_class w f a) (value_class w f b)
   | Call { callee = Name (_, Local { binding; _ }, _); _ } when B.mem w.facts.functions binding -> Owned
   | Name (_, Local { binding; _ }, _) ->
@@ -462,7 +463,7 @@ let rec placed_statement w (f : fn) ~result_text (s : statement) =
       | Inner s -> placed_statement w f ~result_text s)
     (parts s)
 
-let of_program (read : Kava_program.read) (facts : Program_facts.t) ~escapes ~in_reset_pass ~scalar_replaced ~owned ~answers ~is_constant_text ~keeps_slots : t =
+let of_program (read : Kava_program.read) (facts : Program_facts.t) ~escapes ~in_reset_pass ~scalar_replaced ~owned ~answers ~keeps_slots : t =
   let t =
     { counting = true; actions = Nodes.create 256; holding = B.create 16; owned_conditionals = Nodes.create 4; site_kinds = Hashtbl.create 16;
       drops = Hashtbl.create 16; needs_plans = false; taken = Hashtbl.create 16; slot_borrowed = Hashtbl.create 16; under_risk = Nodes.create 64;
@@ -474,7 +475,7 @@ let of_program (read : Kava_program.read) (facts : Program_facts.t) ~escapes ~in
   let narrowed_texts = Hashtbl.create 8 in
   List.iter (fun (trap : Trap.t) -> match trap.operation with Narrowed Kava_types.Text -> Hashtbl.replace narrowed_texts trap.position.offset () | _ -> ()) read.program_traps;
   let w =
-    { facts; escapes; answers; owned; in_reset_pass; constant_text = is_constant_text; sites; slotted; t; given = ref []; locals = B.create 16; called = Hashtbl.create 16; dropping = Hashtbl.create 16; appends = ref []; narrowed_texts }
+    { facts; escapes; answers; owned; in_reset_pass; sites; slotted; t; given = ref []; locals = B.create 16; called = Hashtbl.create 16; dropping = Hashtbl.create 16; appends = ref []; narrowed_texts }
   in
   let start = { name = "_start"; is_start = true; statements = read.compilers_tree.statements; parameters = [] } in
   let functions =
