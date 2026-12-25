@@ -5,7 +5,7 @@ let aligned_8 n = (n + 7) land lnot 7
 let zero_of_kind (kind : Value_kind.t) =
   match kind with
   | Number -> Initial_f64 0.0
-  | Integer | Text | Array _ | Object _ | Map _ | Set _ -> Initial_i64 0L
+  | Integer | Text | Array _ | Object _ -> Initial_i64 0L
   | Boolean -> Initial_i32 (Wasm_i32.of_int32 0l)
 
 let module_of_read ~file ~exports ~keep ~free_body (read : Kava_program.read) : (Wasm_module.t * Trap_outcomes.counts, Lower_refusals.refusal) result =
@@ -84,8 +84,7 @@ let module_of_read ~file ~exports ~keep ~free_body (read : Kava_program.read) : 
       let names =
         Lower_exports.start_name :: Long_lists.map (fun (f : Program_facts.top_function) -> f.definition.name) facts.function_order
       in
-      let maps_present : bool = Array.exists Fun.id shared.maps_called in
-      let array_methods_present : bool = shared.array_methods_called || maps_present in
+      let array_methods_present : bool = shared.array_methods_called in
       let methods_present : bool = shared.methods_called || array_methods_present in
       let reads_present : bool = shared.reads_called || methods_present in
       let first_wrapper =
@@ -93,7 +92,6 @@ let module_of_read ~file ~exports ~keep ~free_body (read : Kava_program.read) : 
         + (if reads_present then Array.length String_reads.names else 0)
         + (if methods_present then String_methods.count else 0)
         + (if array_methods_present then Array_methods.count else 0)
-        + (if maps_present then Maps_runtime.count else 0)
       in
       let boundary = Lower_exports.boundary shared ~file facts ~start_index:shared.start_index ~functions ~first_wrapper in
       let counts = Trap_outcomes.counted shared.traps.outcomes in
@@ -222,25 +220,7 @@ let module_of_read ~file ~exports ~keep ~free_body (read : Kava_program.read) : 
                (Array_methods.routines ~new_array:(first + Runtime.arrays_offset + Runtime.new_array_routine)
                   ~reserve:(first + Runtime.arrays_offset + Runtime.reserve_routine)))
       in
-      let map_codes =
-        if not maps_present then []
-        else
-          let reached = Maps_runtime.reached shared.maps_called in
-          let calls : Maps_runtime.calls =
-            { first = Lower.maps_first shared; allocate = first + Runtime.allocate_routine;
-              free = (if exported then Arrays_runtime.Kept else Arrays_runtime.Freeing (first + Runtime.free_routine));
-              equal = first + Runtime.equal_routine; high_product = first + Runtime.own_offset + Runtime.high_product_routine;
-              text_dropped = Lower.frees_first shared + Frees_runtime.text_dropped_routine }
-          in
-          Array.to_list
-            (Array.mapi
-               (fun index routine ->
-                 let routine = Runtime_routine.module_routine (Runtime_routine.chosen ~wanted:reached.(index) routine) in
-                 { code_type_index = type_index routine.signature; locals = routine.locals;
-                   body = Array.of_list routine.body; code_name = Some Maps_runtime.names.(index) })
-               (Maps_runtime.routines calls))
-      in
-      let method_codes = Long_lists.append method_codes (Long_lists.append array_method_codes map_codes) in
+      let method_codes = Long_lists.append method_codes array_method_codes in
       if first_wrapper <> shared.start_index + 1 + List.length functions + List.length sort_codes + List.length runtime_codes + List.length arguments_codes + List.length frees_codes + List.length read_codes + List.length method_codes
       then failwith "lowering bug: the export wrappers' first index is not past every other code";
       let wrapper_codes =

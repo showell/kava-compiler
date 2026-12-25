@@ -103,18 +103,12 @@ let rec items_declared (code : Ast.pattern) ~container ~shape (flow : flow) : fl
     if Ownership_holds.is_value shape then flow else Ownership_names.declared ~name ~slot ~mode:(Part container) ~shape flow
   | Leaf _ -> flow
   | Array_pattern (items, rest) ->
-    let inner_shape number =
-      match shape with
-      | Some (Map_of (key, value)) -> (match number with 0 -> Some key | 1 -> Some value | _ -> None)
-      | _ -> Ownership_holds.reached_shape shape Item
-    in
-    let _, flow =
+    let item_shape = Ownership_holds.reached_shape shape Item in
+    let flow =
       List.fold_left
-        (fun (number, flow) (item : Ast.array_item) ->
-          match item with
-          | Item { pattern; _ } -> (number + 1, items_declared pattern ~container ~shape:(inner_shape number) flow)
-          | Hole -> (number + 1, flow))
-        (0, flow) items
+        (fun flow (item : Ast.array_item) ->
+          match item with Item { pattern; _ } -> items_declared pattern ~container ~shape:item_shape flow | Hole -> flow)
+        flow items
     in
     (match rest with Some inner -> items_declared inner ~container ~shape:None flow | None -> flow)
   | Object_pattern (properties, rest) ->

@@ -129,11 +129,7 @@ and item_loop_out (loop : Ast.for_of_loop) (flow : flow) : out =
   let items =
     match Ownership_holds.held loop.iterable flow with
     | Some held when not (Ownership_holds.are_items_values held.shape) ->
-      let items_shape =
-        match held.shape with
-        | Some (Map_of _) -> held.shape
-        | _ -> Ownership_holds.reached_shape held.shape Item
-      in
+      let items_shape = Ownership_holds.reached_shape held.shape Item in
       Some ({ name = held.root.name; binding = held.root.binding } : container), items_shape
     | _ -> (None, None)
   in
@@ -219,22 +215,13 @@ and frozen_path_met (loop : Ast.for_of_loop) frozen (flow : flow) =
       | Conditional (_, yes, _) -> path_shape yes
       | Call { callee = Member { receiver; key; _ }; _ } -> (
         match (path_shape receiver, key) with
-        | Some (Map_of _ as map), "entries" -> Some map
-        | Some (Map_of (_, value)), "values" -> Some (Array_of value)
-        | Some (Map_of (key_shape, _)), "keys" -> Some (Array_of key_shape)
         | receiver_shape, _ when Ownership_holds.is_part_method key -> Ownership_holds.reached_shape receiver_shape (Got key)
         | _ -> None)
       | _ -> None
     in
     let iterable_shape = path_shape loop.iterable in
-    let is_map : bool =
-      match (iterable_shape, loop.iterable) with
-      | Some (Map_of _), _ -> true
-      | _ -> false
-    in
     let item_shape : Kava_types.shape option =
       match iterable_shape with
-      | Some (Map_of _) -> iterable_shape
       | Some Text -> Some Text
       | _ -> Ownership_holds.reached_shape iterable_shape Item
     in
@@ -244,18 +231,11 @@ and frozen_path_met (loop : Ast.for_of_loop) frozen (flow : flow) =
         match variable slot with Some binding when not (Ownership_holds.is_value shape) -> binding :: found | _ -> found)
       | Leaf _ -> found
       | Array_pattern (items, rest) ->
-        let inner number : Kava_types.shape option =
-          match shape with
-          | Some (Map_of (key, value)) -> ( match number with 0 -> Some key | 1 -> Some value | _ -> None)
-          | _ when is_map && number = 0 -> Some Text
-          | _ when is_map -> None
-          | _ -> Ownership_holds.reached_shape shape Item
-        in
-        let _, found =
+        let inner = Ownership_holds.reached_shape shape Item in
+        let found =
           List.fold_left
-            (fun (number, found) (item : Ast.array_item) ->
-              match item with Item { pattern; _ } -> (number + 1, named pattern (inner number) found) | Hole -> (number + 1, found))
-            (0, found) items
+            (fun found (item : Ast.array_item) -> match item with Item { pattern; _ } -> named pattern inner found | Hole -> found)
+            found items
         in
         (match rest with Some inner_rest -> named inner_rest None found | None -> found)
       | Object_pattern (properties, rest) ->
@@ -474,7 +454,7 @@ and spine_step (code : Ast.expression) handling ~(below : Ownership_holds.reachi
   | Member _ | Optional_member _ -> (Lent, Fun.id)
   | Index { key; _ } | Optional_index { key; _ } -> (Lent, fun read -> expression key Lent read)
   | Chain _ -> (handling, Fun.id)
-  | Optional_call { callee = Member { key = "take"; position = at; _ }; _ } -> refuse at "a `take` is called with its arguments at once: write `m.take(k)`"
+  | Optional_call { callee = Member { key = "take"; position = at; _ }; _ } -> refuse at "a `take` is called with its arguments at once: write `xs.take(i)`"
   | Call { callee; arguments; position; _ } | Optional_call { callee; arguments; position; _ } ->
     let receiver_handling = match callee with Member { key; _ } when Ownership_handlings.is_self_giving_method key -> Kept | _ -> Lent in
     (receiver_handling, fun called -> call callee arguments position ~receiver:below ~callee_ids:(fun () -> Ownership_handlings.callee_ids callee ~child_ids) flow called)
@@ -494,7 +474,7 @@ and expression_walked (code : Ast.expression) handling (flow : flow) : flow =
       (fun flow (part : Ast.object_part) ->
         match part with
         | Field { key = "take"; value = Function definition } ->
-          refuse definition.position "`take` is kava's: it moves an item out of a Map or an Array, so a method can't be named `take`: name it otherwise"
+          refuse definition.position "`take` is kava's: it moves an item out of an array, so a method can't be named `take`: name it otherwise"
         | Field property -> expression property.value (Moved Stored) flow
         | Object_spread (spread, _) -> spread_walked spread flow)
       flow parts
@@ -593,15 +573,13 @@ and stored (target : Ast.target) given at (flow : flow) =
 
 and method_stored (callee : Ast.expression) ~(receiver : Ownership_holds.reaching) arguments at (flow : flow) =
   match callee with
-  | Member { key = ("push" | "unshift" | "fill" | "splice" | "set" | "add") as method_name; _ } -> (
+  | Member { key = ("push" | "unshift" | "fill" | "splice") as method_name; _ } -> (
     let reached = match receiver.held with Some held -> Some held | None -> Option.map fst receiver.part in
     match reached with
     | Some reached -> (
       let into = "`" ^ reached.root.name ^ "`" in
       let shape : Kava_types.shape option option =
         match (reached.shape, method_name) with
-        | Some (Map_of (_, value)), "set" -> Some (Some value)
-        | Some (Set_of item), "add" -> Some (Some item)
         | Some (Array_of item), ("push" | "unshift" | "fill" | "splice") -> Some (Some item)
         | None, _ -> Some None
         | Some _, _ -> None
@@ -610,7 +588,7 @@ and method_stored (callee : Ast.expression) ~(receiver : Ownership_holds.reachin
       | None -> ()
       | Some shape ->
         let is_stored number : bool =
-          match method_name with "set" -> number = 1 | "splice" -> number >= 2 | "fill" | "add" -> number = 0 | _ -> true
+          match method_name with "splice" -> number >= 2 | "fill" -> number = 0 | _ -> true
         in
         if method_name = "fill" && not (Ownership_holds.is_value shape) then
           refuse at
@@ -630,7 +608,7 @@ and method_stored (callee : Ast.expression) ~(receiver : Ownership_holds.reachin
       | Member { receiver = put_in; key; _ } when key <> "fill" ->
         List.iteri
           (fun number (argument : Ast.element) ->
-            let is_stored : bool = match key with "set" -> number = 1 | "splice" -> number >= 2 | "add" -> number = 0 | _ -> true in
+            let is_stored : bool = match key with "splice" -> number >= 2 | _ -> true in
             match argument with Single tree when is_stored -> Ownership_fresh.put_unheld ~receiver:put_in tree ~at flow | _ -> ())
           arguments
       | _ -> ()))

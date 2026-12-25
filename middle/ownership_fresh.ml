@@ -22,14 +22,11 @@ let is_deep (shape : Kava_types.shape option) : bool =
   match shape with
   | Some (Array_of item) -> changes item
   | Some (Record fields) -> List.exists (fun (_, field) -> changes field) fields
-  | Some (Map_of (_, value)) -> changes value
   | _ -> false
 
 let is_of_scalars (shape : Kava_types.shape option) : bool =
   match shape with
   | Some (Array_of item) -> is_value (Some item)
-  | Some (Set_of _) -> true
-  | Some (Map_of (_, value)) -> is_value (Some value)
   | _ -> false
 
 let fact why = Refusal_kinds.said Fact_left_out why
@@ -66,7 +63,7 @@ let literal_methods (tree : Ast.program) =
 
 let is_builtin_receiver (receiver : Ast.expression) method_name (flow : flow) : bool =
   match receiver_shape receiver flow with
-  | Some (Array_of _ | Text | Map_of _ | Set_of _) -> true
+  | Some (Array_of _ | Text) -> true
   | Some _ -> false
   | None -> not (is_literal_method flow.walk method_name)
 

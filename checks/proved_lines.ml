@@ -36,7 +36,6 @@ let trap_text (trap : Trap.t) =
     | Kept Kept_number -> ("Kept", "number")
     | Item_trap Indexed -> ("Indexed", "-")
     | Item_trap Stored -> ("Stored", "-")
-    | Item_trap Missing -> ("Missing", "-")
     | Item_trap Text_read -> ("Text_read", "-")
     | Narrowed shape -> ("Narrowed", Kava_types.spelling shape)
   in

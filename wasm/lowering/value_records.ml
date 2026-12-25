@@ -82,7 +82,7 @@ let rec noted w (fields : (string * Kava_types.shape) list) =
         match shape with
         | Number | Whole _ | Boolean -> ()
         | Record inner -> noted w inner
-        | Text | Array_of _ | Map_of _ | Set_of _ | Big | Union _ -> referenced w key (Printf.sprintf "its field %s is no scalar" name))
+        | Text | Array_of _ | Big | Union _ -> referenced w key (Printf.sprintf "its field %s is no scalar" name))
       fields
   end
 
@@ -238,18 +238,8 @@ let statement_parts w (current : Binding.t option) (s : statement) =
   | Expression e -> whole_statement w e
   | For { update = Some (Evaluated e); _ } -> whole_statement w e
   | Return e -> Option.iter (fun f -> placed w e (Returned f)) current
-  | For_of { pattern; iterable; _ } ->
-      let is_array_name : bool =
-        match pattern, Node_kinds.natural facts iterable with Leaf (To_name _), Some (Array _) -> true | _ -> false
-      in
-      List.iter
-        (fun (binding, _, _) ->
-          let kind = Program_facts.binding_kind facts binding in
-          kind_noted w kind;
-          match kind with
-          | Some (Object fields) when not is_array_name -> referenced w (set_key w.w fields) "a walk of a Map or a Set, or a pattern, names one"
-          | _ -> ())
-        (Map_forms.pattern_bindings pattern)
+  | For_of { pattern; _ } ->
+      Option.iter (fun (binding, _, _) -> kind_noted w (Program_facts.binding_kind facts binding)) (Program_facts.named_binding pattern)
   | _ -> ()
 
 let visit w current (node : Tree_nodes.node) =

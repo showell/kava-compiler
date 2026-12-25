@@ -105,6 +105,7 @@ const KEYWORDS = {["in"] = true, ["then"] = true, ["else"] = true, ["with"] = tr
 function allowed()
   return {
     ["wasm/lowering/lower.ml loop_depth rest"] = "the loops open at a place (their nesting, short); and its length is taken once, where the walk stops",
+    ["wasm/lowering/lower.ml statement ctx.loops"] = "the loops open at a place (their nesting, short): its length is taken once a loop, and a `continue` finds its loop among them",
     ["x86/lowering/select.ml selected argument_registers"] = "the six System V argument registers, a constant list",
     ["middle/typing_reads.ml agreed_item literals"] = "scanned once, in the arm where the walk ends ([], _), never at a step",
   }

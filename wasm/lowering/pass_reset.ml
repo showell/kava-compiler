@@ -52,13 +52,6 @@ let is_new_text w (e : expression) : bool =
 
 let rec expression w (e : expression) =
   (match Escapes.site_index w.escapes e with Some n when not (Scalar_sites.is_replaced w.scalars e) -> met w (Site n) | _ -> ());
-  match Map_forms.form ~kind_of:(Node_kinds.natural w.facts) e with
-  | Some (Method { operation = Get | Has; receiver; key; _ }) -> expression w receiver; expression w key
-  | Some (Size receiver) -> expression w receiver
-  | Some (Method { operation = Put | Add | Delete; _ } | Iterator _ | Unwritten_method _) -> met w Off_list
-  | None -> plain_expression w e
-
-and plain_expression w (e : expression) =
   let each = List.iter (expression w) in
   let elements items = List.iter (function Single x -> expression w x | Spread _ -> met w Off_list) items in
   let kept = kept_text w in
@@ -141,7 +134,6 @@ and statement w (s : statement) =
           Option.iter (expression w) test;
           Option.iter (fun (u : loop_update) -> match u with Stepped_by wr -> written w wr | Evaluated e -> expression w e) update;
           statement w body)
-  | For_of { iterable; _ } when Map_forms.walked ~kind_of:(Node_kinds.natural w.facts) iterable <> None -> met w Off_list
   | For_of { pattern; iterable; body; position; _ } ->
       expression w iterable;
       Hashtbl.replace w.iterations position (w.name, w.node);

@@ -11,7 +11,6 @@ type form =
   | Split
   | Array_sliced
   | Boxed
-  | Collection_grown
 
 type reason =
   | Returned

@@ -28,8 +28,7 @@ let ordered_layout order =
 let rec records_inside sets met (shape : Kava_types.shape) : (string list * int) list =
   match shape with
   | Record fields -> (fields_met sets met fields).inside
-  | Array_of item | Set_of item -> records_inside sets met item
-  | Map_of (k, v) -> Long_lists.append (records_inside sets met k) (records_inside sets met v)
+  | Array_of item -> records_inside sets met item
   | Union union -> records_inside sets met (Record (Union_facts.record_fields union))
   | Number | Whole _ | Text | Boolean | Big -> []
 

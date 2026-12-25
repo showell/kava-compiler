@@ -49,13 +49,13 @@ Decided (Steve 12-25, agreeing to each lean of q356's design note, reviewed twic
 
 ### Three principles
 
-1. **The front end holds syntax as it is written, and the middle gives it meaning.** `Type_syntax` split (12-25, step 3): `Written_type`, in the front end, is the tree of written types (below) and the one grammar of them, with the refusals of syntax; `Written_shapes`, in the middle, maps that tree to `Kava_types.shape`. Each refusal stays where the grammar met it, so a Map's key rule, which reads the written form, is the grammar's. `Type_aliases` keeps the alias rules, which are meaning, and reads tokens only to find aliases ahead of time, so once aliases are items of the tree, it needs none.
+1. **The front end holds syntax as it is written, and the middle gives it meaning.** `Type_syntax` split (12-25, step 3): `Written_type`, in the front end, is the tree of written types (below) and the one grammar of them, with the refusals of syntax; `Written_shapes`, in the middle, maps that tree to `Kava_types.shape`. Each refusal stays where the grammar met it. `Type_aliases` keeps the alias rules, which are meaning, and reads tokens only to find aliases ahead of time, so once aliases are items of the tree, it needs none.
 2. **One tree.** The parser gives `'w = js`, and `One_effect.kava_tree` gives `'w = kava`. The `'w` parameter marks the step before and after that pass, not a language. The annotations are fields of the shared `source_*` types, so both steps carry them, and a program written in plain JavaScript (the VM's corpus, until q339) parses with each field empty.
 3. **Each annotation carries its own position,** so a refusal's place comes from the tree. A message that quotes the source quotes the tree's own spelling of it.
 
 ### The written type
 
-`Written_type.t` is `{ hold : Own_type | Lent_type option; form; position }`, and its form is `Named of name`, `Array_of`, `Record of field list`, `Map_type of { key; value }` or `Set_type of item`, so a wrong count of type arguments can't be written. The hold is a field, so holds can't nest (`own T`, `lent T`, also inside, as in a Map's value). An alias's body is `Plain of t`, or `Variants of variant list`, whose literal tags can stand only there.
+`Written_type.t` is `{ hold : Own_type | Lent_type option; form; position }`, and its form is `Builtin of builtin`, `Named of name`, `Array_of` or `Record of field list`; a written `Map<...>` or `Set<...>` is refused by name until its column (`front-end-extra/parser-map-type.js`). The hold is a field, so holds can't nest (`own T`, `lent T`, also inside, as in an array's items). An alias's body is `Plain of t`, or `Variants of variant list`, whose literal tags can stand only there.
 
 ### The fields, node by node
 

@@ -10,7 +10,7 @@ type plan =
 type budget = { light_truths : Value_kind.t -> bool; guarded_reads : bool }
 
 let is_scalar (kind : Value_kind.t option) : bool =
-  match kind with Some (Integer | Number | Boolean) -> true | Some (Text | Array _ | Object _ | Map _ | Set _) | None -> false
+  match kind with Some (Integer | Number | Boolean) -> true | Some (Text | Array _ | Object _) | None -> false
 
 let every_check_elided census (position : Source_position.t) operator : bool =
   List.for_all (fun trap -> not (Trap_census.is_written census trap operator)) (Trap_census.traps_at census position)

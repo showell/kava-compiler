@@ -10,9 +10,9 @@
 //
 // Where the types made it differ from the original:
 //   - The accounts are an `Account[]` found by their place, not a
-//     dictionary keyed by name: a Map's items have no type yet, and a typed
-//     Account can't enter an untyped one. The names "acct-0" ... are made
-//     and kept on the accounts, but nothing looks them up.
+//     dictionary keyed by name: kava has no Maps until their column.
+//     The names "acct-0" ... are made and kept on the accounts, but
+//     nothing looks them up.
 //   - An item read `accounts[k]` is refused until range proofs come, so
 //     every lookup is a `for...of` walk, O(COUNT) a transfer, where the
 //     original's is O(1).

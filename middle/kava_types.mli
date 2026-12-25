@@ -6,8 +6,6 @@ type shape =
   | Big
   | Array_of of shape
   | Record of (string * shape) list
-  | Map_of of shape * shape
-  | Set_of of shape
   | Union of union
 
 and union = { name : string; variants : variant list }
@@ -17,8 +15,6 @@ and variant = { tag : string; payload : (string * shape) list }
 type hold = Shared | Owned | Lent | In_out
 
 val is_value : shape -> bool
-
-val is_key : shape -> bool
 
 val spelling : shape -> string
 

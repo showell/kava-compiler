@@ -1,6 +1,6 @@
 open Ast
 
-type form = Array_literal | Object_literal | Text_joined | Text_appended | Templated | Sliced | Joined | Grown | Remade | Split | Array_sliced | Boxed | Collection_grown
+type form = Array_literal | Object_literal | Text_joined | Text_appended | Templated | Sliced | Joined | Grown | Remade | Split | Array_sliced | Boxed
 
 type reason =
   | Returned
@@ -32,7 +32,6 @@ let form_text = function
   | Remade -> "string method"
   | Split -> "split"
   | Array_sliced -> "array slice"
-  | Collection_grown -> "Map or Set growth"
   | Boxed -> "boxed value"
 
 let reason_text = function
@@ -74,7 +73,7 @@ end)
 
 let form_number = function
   | Array_literal -> 0 | Object_literal -> 1 | Text_joined -> 2 | Text_appended -> 3
-  | Templated -> 4 | Sliced -> 5 | Joined -> 6 | Grown -> 7 | Remade -> 9 | Split -> 10 | Array_sliced -> 11 | Boxed -> 13 | Collection_grown -> 14
+  | Templated -> 4 | Sliced -> 5 | Joined -> 6 | Grown -> 7 | Remade -> 9 | Split -> 10 | Array_sliced -> 11 | Boxed -> 13
 
 type made = {
   made_form : form;
@@ -135,7 +134,6 @@ type state = {
   mutable arguments_given : (int * int * expression) list;
   mutable item_stores : (write * expression) list;
   mutable growths : (int * expression) list;
-  is_frames : bool;
 }
 
 let fresh st flags =
@@ -206,10 +204,8 @@ let joined st a b = match a, b with Some x, Some y -> union st x y; a | Some _, 
 
 let is_heap (kind : Value_kind.t option) : bool =
   match kind with
-  | Some (Text | Array _ | Object _ | Map _ | Set _) -> true
+  | Some (Text | Array _ | Object _) -> true
   | Some (Number | Integer | Boolean) | None -> false
-
-let key_field = "[key]"
 
 let operation_kind (facts : Program_facts.t) operation position =
   match Typing_facts.Site_map.find_opt { operation; position } facts.typing.operation_shapes with
@@ -309,14 +305,14 @@ let mutated st value container ~key ~(receiver : expression) ~(stored_value : ex
   in
   st.mutations <- { container; field = key; receiver; is_global_stored } :: st.mutations
 
-let receiver_written st u (e : expression) ~(receiver : expression) ~(r : int option) ~position ~(growth_site : form option) (w : Receiver_writes.write) =
-  match w.grows, growth_site, r with
-  | Always, Some form, Some r ->
-      let grown = site st u form ~position e ~keys:[] in
+let receiver_written st u (e : expression) ~(receiver : expression) ~(r : int option) ~position (w : Receiver_writes.write) =
+  match w.grows, r with
+  | Always, Some r ->
+      let grown = site st u Grown ~position e ~keys:[] in
       st.growths <- (grown, receiver) :: st.growths;
       union st r grown
-  | At_the_length, _, _ -> kava_fault "a method that grows an array at its length, which only an item store does"
-  | (Always | Never), _, _ -> ()
+  | At_the_length, _ -> kava_fault "a method that grows an array at its length, which only an item store does"
+  | (Always | Never), _ -> ()
 
 let array_method_write key : Receiver_writes.write =
   match Receiver_writes.of_method key with
@@ -339,32 +335,6 @@ let rec value st u (e : expression) : int option =
   else unboxed_value st u e
 
 and unboxed_value st u (e : expression) : int option =
-  match Map_forms.form ~kind_of:(Node_kinds.natural st.facts) e with
-  | Some (Method c) -> collection_method st u e c
-  | Some (Size _ | Iterator _ | Unwritten_method _) | None -> plain_value st u e
-
-and collection_method st u (e : expression) (c : Map_forms.call) =
-  st.near <- Some c.position;
-  let r = value st u c.receiver in
-  let walked field x =
-    (match value st u x, r, field with Some v, Some r, Some field -> mutated st v r ~key:field ~receiver:c.receiver ~stored_value:(Some x) | _ -> ());
-    direct st x Use_argument ~is_known:false ~is_top_target:false
-  in
-  let write =
-    match Receiver_writes.of_method (Map_forms.operation_name c.operation) with
-    | Some w -> w
-    | None -> kava_fault (Printf.sprintf "the collection method `%s`, which Receiver_writes has no answer for" (Map_forms.operation_name c.operation))
-  in
-  let is_kept : bool = write.stores_arguments in
-  walked (if is_kept then Some key_field else None) c.key;
-  Option.iter (walked (Some "")) c.value;
-  receiver_written st u e ~receiver:c.receiver ~r ~position:(Some c.position) ~growth_site:(if st.is_frames then Some Collection_grown else None) write;
-  match c.operation, r with
-  | Get, Some r when is_heap_value st.facts e -> Some (contents_class st r ~key:"")
-  | (Put | Add), _ -> r
-  | (Get | Has | Delete), _ -> None
-
-and plain_value st u (e : expression) : int option =
   let facts = st.facts in
   match e with
   | Number _ | Boolean _ | Text _ | Null | Undefined -> None
@@ -462,7 +432,7 @@ and plain_value st u (e : expression) : int option =
       elements_walked arguments ~each:(fun _ stored_value ->
           Option.iter (fun v -> mutated st v r ~key:"" ~receiver ~stored_value:(Some stored_value)) (value st u stored_value);
           plain st stored_value Use_stored);
-      receiver_written st u e ~receiver ~r:(Some r) ~position:(Some position) ~growth_site:(Some Grown) (array_method_write key);
+      receiver_written st u e ~receiver ~r:(Some r) ~position:(Some position) (array_method_write key);
       None
   | Call { callee = Member { receiver; key = "sort"; _ }; arguments = [ Single (Name (_, Local { binding; _ }, _)) ]; _ }
     when Program_facts.is_comparator facts binding ->
@@ -516,31 +486,7 @@ and plain_value st u (e : expression) : int option =
   | Function f -> refused_form ~at:f.position "a function value"
   | Written _ -> .
 
-let rec statement st u (s : statement) =
-  match s with
-  | For_of ({ iterable; _ } as loop) -> (
-      match Map_forms.walked ~kind_of:(Node_kinds.natural st.facts) iterable with
-      | Some (walk, collection) -> collection_walk st u loop walk collection
-      | None -> plain_statement st u s)
-  | _ -> plain_statement st u s
-
-and collection_walk st u ({ pattern; body; position = at; _ } : for_of_loop) (walk : Map_forms.walk) collection =
-      st.near <- Some at;
-      let r = value st u collection in
-      Option.iter (fun r -> st.iterations <- (at, r) :: st.iterations) r;
-      let bound (t : Map_forms.target) field =
-        match t.slot, r with
-        | Local { binding; _ }, Some r -> Option.iter (fun x -> union st x (contents_class st r ~key:field)) (binding_node st u binding)
-        | _ -> ()
-      in
-      (match walk, Map_forms.named pattern, Map_forms.entry_targets pattern with
-       | (Keys | Items), Some t, _ -> bound t key_field
-       | Values, Some t, _ -> bound t ""
-       | Entries, _, Some (k, v) -> bound k key_field; bound v ""
-       | _ -> refused_form ~at:at "a walk of a Map or a Set into a pattern");
-      statement st u body
-
-and written st u (w : write) : unit =
+let rec written st u (w : write) : unit =
   let facts = st.facts in
   match w with
   | Assign { target = To_name (_, Local { binding; _ }, _); operator = Set; value = right; position; _ } ->
@@ -583,7 +529,7 @@ and written st u (w : write) : unit =
   | Update { position; _ } -> refused_form ~at:position "a step of an item"
   | Destructure (_, _, p) -> refused_form ~at:p "a destructuring"
 
-and plain_statement st u (s : statement) =
+and statement st u (s : statement) =
   match s with
   | Expression e -> ignore (value st u e)
   | Effect w -> written st u w
@@ -682,8 +628,7 @@ let walked (context : context) (read : Kava_program.read) (facts : Program_facts
     { facts; answers; parent = Ints.create (); size = Ints.create (); flags = Ints.create (); fields = Array.make 64 []; field_index = Hashtbl.create 256; field_count = Ints.create (); units = [||]; function_units;
       bindings = Hashtbl.create 256; made = []; made_count = 0;
       positioned = Hashtbl.create 256; objects = Physical.create 64; boxes = Physical.create 16; near = None; lent = Program_facts.Binding_table.create 8;
-      owned = Program_facts.Binding_table.create 8; handovers = Hashtbl.create 16; met = Hashtbl.create 16; iterations = []; mutations = []; local_inits = Program_facts.Binding_table.create 64; reassigned = Program_facts.Binding_table.create 16; returns = []; arguments_given = []; item_stores = []; growths = [];
-      is_frames = (match context with Whole_program -> false | Frames_only _ -> true) }
+      owned = Program_facts.Binding_table.create 8; handovers = Hashtbl.create 16; met = Hashtbl.create 16; iterations = []; mutations = []; local_inits = Program_facts.Binding_table.create 64; reassigned = Program_facts.Binding_table.create 16; returns = []; arguments_given = []; item_stores = []; growths = [] }
   in
   st.units <-
     Array.init (Array.length functions + 1) (fun i ->
@@ -910,7 +855,7 @@ let walked (context : context) (read : Kava_program.read) (facts : Program_facts
     let is_returned : bool = m.made_unit > 0 && List.mem (-1) above in
     let is_global : bool =
       flags land (flag_top lor flag_under_global) <> 0
-      || ((m.made_form = Grown || m.made_form = Collection_grown) && flags land flag_global_read <> 0 && Hashtbl.mem growths_of_start_blocks m.made_node)
+      || (m.made_form = Grown && flags land flag_global_read <> 0 && Hashtbl.mem growths_of_start_blocks m.made_node)
     in
     let is_page_array : bool =
       m.made_form = Grown && flags land flag_page_passed <> 0 && Hashtbl.mem growths_of_start_blocks m.made_node
@@ -970,8 +915,8 @@ let site_number t (e : expression) =
   | Template (_, _, _) -> Physical.find_opt t.at_object e
   | Binary { position; _ } -> at Text_joined position
   | Call { callee = Member { key; _ }; position; _ }
-    when (match Receiver_writes.of_method key with Some { grows = Always; _ } -> true | _ -> false) -> (
-      match at Grown position with Some n -> Some n | None -> at Collection_grown position)
+    when (match Receiver_writes.of_method key with Some { grows = Always; _ } -> true | _ -> false) ->
+      at Grown position
   | Call { callee = Member { key = "join"; _ }; position; _ } -> at Joined position
   | Call { callee = Member { key = "slice"; _ }; position; _ } -> (
       match at Sliced position with Some n -> Some n | None -> at Array_sliced position)

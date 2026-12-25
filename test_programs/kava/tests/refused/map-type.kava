@@ -1,0 +1,7 @@
+// Kava has no Map or Set types (Steve 12-25: "yes, delete Map and Set with
+// new"). They come back with their columns; until then a written
+// `Map<K, V>` is refused by name, and the refusal names the fix.
+function total(counts: Map<string, i64>): i64 {
+  return 0;
+}
+print_line("0");

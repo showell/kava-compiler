@@ -3,7 +3,6 @@ open Numeric_op
 
 let record_form = 1
 let array_form = 2
-let collection_form = 3
 let leaf_plan = -1
 let text_plan = -2
 let header = Memory_layout.heap_header_bytes
@@ -20,8 +19,7 @@ let header_freed ~free ~r =
     i32_const header; num I32_add; call free ]
 
 let release_instructions ~free ~text_dropped ~table =
-  let at = 0 and plan = 1 and head = 2 and h = 3 and r = 4 and d = 5 and n = 6 and i = 7 and e = 8 and c = 9 and k = 10 and stride = 11 in
-  let texts = 12 and entry = 13 and stop = 14 in
+  let at = 0 and plan = 1 and head = 2 and h = 3 and r = 4 and d = 5 and n = 6 and i = 7 and e = 8 and c = 9 and k = 10 in
   let pushed address =
     instructions [
       address;
@@ -65,23 +63,9 @@ let release_instructions ~free ~text_dropped ~table =
     [ Wasm_instr.End ];
     block_freed;
     [ Wasm_instr.End ];
-    [ local_get d; load32 0; i32_const collection_form; num I32_eq; if_;
-      local_get r; load32 Maps_runtime.entries_offset; local_set e; local_get d; load32 8; local_set stride;
-      local_get d; load32 4; local_tee c; i32_const leaf_plan; num I32_ne; local_get e; num I32_eqz; num I32_eqz; num I32_and; if_;
-      local_get r; load32 Maps_runtime.used_offset; local_set n ];
-    counted (pushed [ local_get e; local_get i; local_get stride; num I32_mul; num I32_add; load64 8; num I32_wrap_i64 ]);
-    [ Wasm_instr.End ];
-    Maps_runtime.texts_dropped_instructions ~text_dropped ~at:r ~texts ~entry ~stop;
-    [ local_get e; if_ ];
-    header_freed ~free ~r:e;
-    [ Wasm_instr.End; local_get r; load32 Maps_runtime.buckets_offset; local_tee e; if_;
-      local_get e; i32_const 1; i32_const 64; local_get r; load32 Maps_runtime.shift_offset; num I32_sub; num I32_shl;
-      i32_const 3; num I32_shl; call free; Wasm_instr.End ];
-    block_freed;
-    [ Wasm_instr.End ];
     [ Wasm_instr.Br 0; Wasm_instr.End; Wasm_instr.End ];
   ]
 
 let routines ~free ~text_dropped ~table : Runtime_routine.t array =
-  [| { signature = { parameters = [ I32; I32 ]; results = [] }; locals = List.init 13 (fun j -> if j = 1 then Value_type.I64 else Value_type.I32);
+  [| { signature = { parameters = [ I32; I32 ]; results = [] }; locals = List.init 9 (fun j -> if j = 1 then Value_type.I64 else Value_type.I32);
        body = release_instructions ~free ~text_dropped ~table } |]

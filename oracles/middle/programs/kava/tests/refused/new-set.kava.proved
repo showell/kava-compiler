@@ -1,2 +1,2 @@
 kava-proved 1
-refused	reader	4	24	unsupported: `new`: kava makes no object with `new`: write a record or an array literal, or `range(n)` for n items; Maps, Sets and Errors are not in kava yet
+refused	reader	4	14	unsupported: `new`: kava makes no object with `new`: write a record or an array literal, or `range(n)` for n items; Maps, Sets and Errors are not in kava yet

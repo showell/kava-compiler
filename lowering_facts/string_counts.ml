@@ -52,23 +52,21 @@ let is_slotted ~in_reset_pass ~scalar_replaced ~owned n (site : Escapes.site) : 
 let is_text_form (form : Escapes.form) : bool =
   match form with
   | Text_joined | Text_appended | Templated | Sliced | Joined | Remade -> true
-  | Array_literal | Object_literal | Grown | Split | Array_sliced | Boxed | Collection_grown -> false
+  | Array_literal | Object_literal | Grown | Split | Array_sliced | Boxed -> false
 
 let is_block_form (form : Escapes.form) : bool =
   match form with
   | Array_literal | Object_literal | Split | Array_sliced -> true
-  | Text_joined | Text_appended | Templated | Sliced | Joined | Remade | Grown | Boxed | Collection_grown -> false
+  | Text_joined | Text_appended | Templated | Sliced | Joined | Remade | Grown | Boxed -> false
 
 let holds_texts (kind : Value_kind.t) =
   match kind with
   | Array Kava_types.Text -> true
   | Object fields -> List.exists (fun (_, shape) -> shape = Kava_types.Text) fields
-  | Map (k, v) -> k = Kava_types.Text || v = Kava_types.Text
-  | Set k -> k = Kava_types.Text
   | Number | Integer | Boolean | Text | Array _ -> false
 
 let is_block_kind (kind : Value_kind.t option) : bool =
-  match kind with Some (Array _ | Object _ | Map _ | Set _) -> true | _ -> false
+  match kind with Some (Array _ | Object _) -> true | _ -> false
 
 type fn = { name : string; is_start : bool; statements : statement list; parameters : Binding.t list }
 
@@ -173,11 +171,6 @@ let rec scanned w (f : fn) (e : expression) =
    | Call { callee = Member { key = "sort"; _ }; arguments = [ Single (Name (_, Local { binding; _ }, _)) ]; _ } -> (
        match function_name w binding with Some g -> Hashtbl.replace w.called f.name (g :: Option.value ~default:[] (Hashtbl.find_opt w.called f.name)) | None -> ())
    | _ -> ());
-  (match Map_forms.form ~kind_of:(Node_kinds.natural w.facts) e with
-   | Some (Method { operation = Put | Delete; collection; receiver; _ }) ->
-       if holds_texts collection then dropping w f;
-       if is_held_root w receiver then dropping w f
-   | _ -> ());
   (match Escapes.site_index w.escapes e with
    | Some n when w.slotted n -> (
        let site = w.sites.(n) in
@@ -242,18 +235,10 @@ let rec scanned_statement w (f : fn) (s : statement) =
   let expr = scanned w f in
   (match s with
    | For_of { pattern; iterable; _ } -> (
-      let target_given source t =
-        match (t : Map_forms.target).slot with
-        | Local { binding; _ } when Program_facts.binding_kind w.facts binding = Some Value_kind.Text && not (is_global w f binding) -> given w f binding source
-        | _ -> ()
-      in
-      match Map_forms.walked ~kind_of:(Node_kinds.natural w.facts) iterable with
-      | Some _ ->
-          Option.iter (target_given Heap_item) (Map_forms.named pattern);
-          Option.iter (fun (k, v) -> target_given Heap_item k; target_given Heap_item v) (Map_forms.entry_targets pattern)
-      | None ->
-          let source = if is_text w iterable then Fresh_character else Heap_item in
-          Option.iter (target_given source) (Map_forms.named pattern))
+      let source = if is_text w iterable then Fresh_character else Heap_item in
+      match Program_facts.named_binding pattern with
+      | Some (binding, _, _) when Program_facts.binding_kind w.facts binding = Some Value_kind.Text && not (is_global w f binding) -> given w f binding source
+      | _ -> ())
    | _ -> ());
   List.iter
     (fun part ->
@@ -322,9 +307,6 @@ let rec contains_drop w (f : fn) (e : expression) : bool =
   (match e with
    | Call { callee = Name (_, Local { binding; _ }, _); _ } -> (match function_name w binding with Some g -> drops w g | None -> false)
    | _ -> false)
-  || (match Map_forms.form ~kind_of:(Node_kinds.natural w.facts) e with
-      | Some (Method { operation = Put | Delete; collection; receiver; _ }) -> holds_texts collection || is_held_root w receiver
-      | _ -> false)
   || List.exists (contains_drop w f) (children e)
 
 let write_contains_drop w (f : fn) (wr : write) : bool =
@@ -376,23 +358,17 @@ let rec placed w (f : fn) (place : place) (e : expression) =
 
 and inner w (f : fn) (e : expression) =
   let use = placed w f Use and take = placed w f Take in
-  match Map_forms.form ~kind_of:(Node_kinds.natural w.facts) e with
-  | Some (Method { receiver; key; value; _ }) -> use receiver; use key; Option.iter use value
-  | Some (Size receiver) -> use receiver
-  | Some (Iterator (_, receiver)) -> use receiver
-  | Some (Unwritten_method _) -> List.iter use (children e)
-  | None -> (
-      match e with
-      | Array_lit (items, _) -> List.iter (function Single x -> take x | Spread (x, _) -> use x) items
-      | Object_lit (parts, _) -> List.iter (function Field { value; _ } -> take value | Object_spread (x, _) -> use x) parts
-      | Call { callee = Name (_, Local { binding; _ }, _); arguments; _ } when B.mem w.facts.functions binding ->
-          let g = Option.get (function_name w binding) in
-          List.iter (placed w f (Argument g)) (elements arguments)
-      | Call { callee = Member { receiver; key = "push" | "unshift"; _ }; arguments; _ } ->
-          use receiver;
-          List.iter take (elements arguments)
-      | Conditional (test, a, b) -> use test; use a; use b
-      | _ -> List.iter use (children e))
+  match e with
+  | Array_lit (items, _) -> List.iter (function Single x -> take x | Spread (x, _) -> use x) items
+  | Object_lit (parts, _) -> List.iter (function Field { value; _ } -> take value | Object_spread (x, _) -> use x) parts
+  | Call { callee = Name (_, Local { binding; _ }, _); arguments; _ } when B.mem w.facts.functions binding ->
+      let g = Option.get (function_name w binding) in
+      List.iter (placed w f (Argument g)) (elements arguments)
+  | Call { callee = Member { receiver; key = "push" | "unshift"; _ }; arguments; _ } ->
+      use receiver;
+      List.iter take (elements arguments)
+  | Conditional (test, a, b) -> use test; use a; use b
+  | _ -> List.iter use (children e)
 
 and bound w (f : fn) binding value =
   if is_global w f binding || B.mem w.t.holding binding then begin

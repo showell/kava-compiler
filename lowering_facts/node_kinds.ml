@@ -94,8 +94,6 @@ and computed_kind (facts : Program_facts.t) (e : expression) : Value_kind.t opti
   | Member { key = "tag"; _ } when tag_read_union facts e <> None -> Some tag_kind
   | Member { receiver; position; _ } when (match natural facts receiver with Some (Value_kind.Object _) -> true | _ -> false) ->
       site_kind facts Typing_facts.Member_read position ~what:"a field read" ~expected:None
-  | Member { receiver; key = "size"; position; _ } when Map_forms.is_collection (natural facts receiver) ->
-      site_kind facts Typing_facts.Member_read position ~what:"a size" ~expected:(Some Value_kind.Integer)
   | Member { key = "length"; position; _ } ->
       site_kind facts Typing_facts.Member_read position ~what:"a length" ~expected:(Some Value_kind.Integer)
   | Array_lit (items, position) -> (
@@ -117,7 +115,6 @@ and computed_kind (facts : Program_facts.t) (e : expression) : Value_kind.t opti
       | Some _, Some _ -> failwith "kava bug: a conditional's arms are a boolean and a number")
 
   | Call { callee = Name (_, Local { binding; _ }, _); _ } when Program_facts.result_kind facts binding = None -> None
-  | Call _ when Map_forms.map_iterator ~kind_of:(natural facts) e <> None -> None
   | Call { position; callee; _ } ->
       let receiver_kind = match callee with Member { receiver; _ } -> natural facts receiver | _ -> None in
       let is_text : bool = receiver_kind = Some Value_kind.Text in

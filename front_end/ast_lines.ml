@@ -63,8 +63,6 @@ let rec written_text (written : Written_type.t) =
   | Named name -> name
   | Array_of inner -> item inner ^ "[]"
   | Record each -> fields each
-  | Map_type { key; value } -> "Map<" ^ written_text key ^ ", " ^ written_text value ^ ">"
-  | Set_type inner -> "Set<" ^ written_text inner ^ ">"
 
 let alias_text (body : Written_type.alias_body) =
   match body with

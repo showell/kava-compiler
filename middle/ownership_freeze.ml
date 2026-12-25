@@ -9,10 +9,10 @@ let is_items_method key : bool =
 
 let is_fresh_method key : bool =
   match key with
-  | "index_of" | "last_index_of" | "find_index" | "includes" | "some" | "every" | "has" | "delete" | "push" | "unshift" | "char_code_at"
+  | "index_of" | "last_index_of" | "find_index" | "includes" | "some" | "every" | "push" | "unshift" | "char_code_at"
   | "code_point_at" | "starts_with" | "ends_with" | "localeCompare" | "join" | "to_string" | "toFixed" | "char_at" | "trim" | "trim_start"
   | "trim_end" | "to_upper_case" | "to_lower_case" | "repeat" | "pad_start" | "pad_end" | "replace" | "replace_all" | "substring" | "split"
-  | "clear" | "for_each" ->
+  | "for_each" ->
     true
   | _ -> false
 
@@ -36,7 +36,6 @@ let rec reached (code : Ast.expression) : reach =
   | Member { receiver; key; _ } | Optional_member { receiver; key; _ } -> stepped receiver (Field key)
   | Index { receiver; _ } | Optional_index { receiver; _ } -> stepped receiver Item
   | Chain inner -> reached inner
-  | Call { callee = Member { receiver; key = "entries" | "values" | "keys"; _ }; arguments = []; _ } -> reached receiver
   | Call { callee = Member { receiver; key; _ }; _ } when Ownership_holds.is_part_method key -> stepped receiver Item
   | Call { callee = Member { receiver; key; _ }; arguments; _ } when is_items_method key ->
     union (reached receiver :: (if key = "concat" then elements arguments else []))
@@ -194,10 +193,6 @@ let walked_dropped ~(walked : Binding.t * step list) (statements : Ast.statement
       match node with
       | A_write (Assign { target = To_member (receiver, key); position; _ }) -> met position "this assignment" receiver (Field key)
       | A_write (Assign { target = To_index { receiver; _ }; position; _ }) -> met position "this assignment" receiver Item
-      | An_expression (Call { callee; _ }) | An_expression (Optional_call { callee; _ }) -> (
-        match called_method callee with
-        | Some (receiver, (("set" | "delete") as key), at) -> met at ("`" ^ key ^ "`") receiver Item
-        | _ -> ())
       | _ -> ())
     statements;
   !found

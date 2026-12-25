@@ -4,8 +4,7 @@
 // Held to node: a walk of an array pushed to during the walk, one made
 // shorter during it, items that are `undefined` (and items written one past
 // the end during the walk), a `continue`, nested walks and a walk of a
-// string. A walk of a Map, which is live, is never counted, and a program
-// with one is lowered with its walks as they were, so none is here.
+// string.
 
 // Pushed to during the walk: the new items are walked too.
 function pushed() {

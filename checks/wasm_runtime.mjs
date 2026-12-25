@@ -48,12 +48,7 @@ let out = { 1: [], 2: [] };
 // 4-byte character (a surrogate pair), U+E000, the longest (1000 bytes).
 const TEXTS = ["", "abc", "é😀b", "abd", "\uE000", "😀", "ab", "abcabc", "b", "c", "x".repeat(1000), "d",
   "  42 ", "-0", "+7", "0", "123456789012345", "\t\n 9\r", "-123456789012345", "007",
-  "1234567890123456", "1.5", "+", "abc", "\u00A07",
-  // A Map's hash's texts (checks/compare_wasm_runtime.ml's map_hash_cases):
-  // 0 to 40 bytes, a zero byte at every seventh place from the fourth, then
-  // past ASCII, two keys city makes and 100 bytes.
-  ...Array.from({ length: 41 }, (_, n) => Array.from({ length: n }, (_, i) => (i % 7 === 3 ? "\0" : String.fromCharCode(97 + ((i * 5) % 26)))).join("")),
-  "é ü 🙂", "日本語のキー", "key59", "corner 12,7", "x".repeat(100)];
+  "1234567890123456", "1.5", "+", "abc", "\u00A07"];
 const TEXTS_AT = 32768;
 const TAG = 0xFFFAn << 48n;
 

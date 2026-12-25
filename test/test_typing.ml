@@ -80,8 +80,6 @@ let () =
   let record = Kava_types.Record [ ("b", Whole I32); ("a", Text) ] in
   same_text "a record's name keeps its fields' written order" (Typing_shapes.written_name record) "{ b: i32, a: string }";
   same_text "near miss: its spelling sorts them" (Kava_types.spelling record) "{ a: string, b: i32 }";
-  same_text "a Map's and a Set's names" (Typing_shapes.written_name (Map_of (Text, Array_of (Whole I64))) ^ " " ^ Typing_shapes.written_name (Set_of (Whole I32)))
-    "Map<string, i64[]> Set<i32>";
   same_text "an integer array takes `an`" (Typing_shapes.articled_name (Array_of (Array_of (Whole I64)))) "an i64[][]";
   same_text "near miss: a number array takes `a`" (Typing_shapes.articled_name (Array_of Number)) "a number[]";
   check "i32 and i64 meet at i64, either way" (Typing_shapes.meeting_type (Whole I32) (Whole I64) = Some (Whole I64) && Typing_shapes.meeting_type (Whole I64) (Whole I32) = Some (Whole I64));
@@ -152,7 +150,7 @@ let binary operator left right : Ast.expression = Binary { operator; left; right
 let integer value : Ast.expression = Number (value, Integer, written_at 0)
 
 let refusal ?(is_division = false) ~text known place shape =
-  match Typing_texts.fit_refusal known { text; is_division; place; shape; is_key_place = false } with Some why -> why | None -> "fits"
+  match Typing_texts.fit_refusal known { text; is_division; place; shape } with Some why -> why | None -> "fits"
 
 let spelled = Expression_text.spelling
 
@@ -216,14 +214,12 @@ let () =
     "`xs.concat(ys)` has no known type (it is a new array with no type), and `joined`'s result is i64[]: annotate where `xs.concat(ys)` comes from as `i64[]`";
   same_text "a string's method on an untyped receiver" (refusal ~text:"arr.indexOf(2)" (Known.unknown Unnamed (Unknown_receiver (name "arr"))) "`n`" (Whole I32))
     "`arr.indexOf(2)` has no known type (it is a method called on `arr`, which has no known type), and `n` is i32: type `arr` where it comes from, as the type it holds";
-  same_text "a Map's entry taken apart" (refusal ~text:"total += people" (Known.unknown (Named "people") Entry_taken_apart) "`total`" (Whole I32))
-    "`total += people` has no known type (`people` is a part of a typed Map's entry, taken apart past `[key, value]`), and `total` is i32: name the entry's two parts, `for (const [key, value] of m)`, and read the value's fields";
-  same_text "a row taken apart in a loop's head" (refusal ~text:"from" (Known.unknown (Named "from") Loop_head_rows) "the Map<string, string>'s key" Text)
-    "`from` has no known type (it is a part of a row written in the loop's head and taken apart, which has no type), and the Map<string, string>'s key is string: write the rows as records of a type before the loop, and read their fields: `const rows: { <field>: <type>, ... }[] = [...]; for (const row of rows)`";
+  same_text "a row taken apart in a loop's head" (refusal ~text:"from" (Known.unknown (Named "from") Loop_head_rows) "`origin`" Text)
+    "`from` has no known type (it is a part of a row written in the loop's head and taken apart, which has no type), and `origin` is string: write the rows as records of a type before the loop, and read their fields: `const rows: { <field>: <type>, ... }[] = [...]; for (const row of rows)`";
   same_text "an item of an array written in a loop's head" (refusal ~text:"t + k" (Known.unknown (Named "k") Loop_head_item) "`t`" (Whole I64))
     "`t + k` has no known type (`k` is an item of an array written in the loop's head, which has no type), and `t` is i64: write the array as a typed const before the loop, and loop over it: `const items: i64[] = [...]; for (const k of items)`";
   same_text "an item of a value of no known type" (refusal ~text:"c" (Known.unknown (Named "c") Unknown_item) "`isVowel`'s parameter `c`" Text)
-    "`c` has no known type (it is an item of a value with no known type), and `isVowel`'s parameter `c` is string: type the array or the Map the loop walks where it is declared: `const items: string[] = ...`, or `Map<K, V>`";
+    "`c` has no known type (it is an item of a value with no known type), and `isVowel`'s parameter `c` is string: type the array the loop walks where it is declared: `const items: string[] = ...`";
   same_text "an object written with no type, for a string place" (refusal ~text:"people[stats.oldestAt].name" (Known.unknown (Named "stats") Untyped_object_literal) "`greet`'s parameter `name`" Text)
     "`people[stats.oldestAt].name` has no known type (`stats` is an object written with no type), and `greet`'s parameter `name` is string: give `stats` a record type where it is written: `const stats: { <field>: <type>, ... } = { ... }`";
   same_text "near miss: for a record place, the place's own type" (refusal ~text:"s" (Known.unknown (Named "s") Untyped_object_literal) "the record it updates" (Record [ ("a", Number) ]))
@@ -254,8 +250,6 @@ let () =
   same_text "a builtin's arithmetic, its root named" (Typing_texts.reason (Builtin_arithmetic (Some "s")))
     "is JavaScript's own arithmetic on a builtin's answer, and `s` is typed only by the value it starts with";
   same_text "near miss: no root, no clause" (Typing_texts.reason (Builtin_arithmetic None)) "is JavaScript's own arithmetic on a builtin's answer";
-  same_text "a Map's iterator" (Typing_texts.reason (Map_iterator (Map_of (Text, Whole I32), call (member (name "m") "keys") [])))
-    "is an iterator of a Map<string, i32>: walk it in place, `for (const k of m.keys())`";
   same_text "the power allow-list" Typing_texts.power_allowed
     "`**` takes two i32s or two i64s (an integer literal takes the other side's type); a power of numbers is `math_pow(x, y)` from kava/lib/math.kava, with no operator";
   same_text "an operator's verb and compound" (Typing_texts.operator_verb Remainder ^ "|" ^ Typing_texts.operator_verb Less ^ "|" ^ Typing_texts.operator_verb Shift_left ^ "|" ^ Typing_texts.compound_text Shift_right_unsigned)

@@ -21,7 +21,6 @@ type shared = {
   mutable reads_called : bool;
   mutable methods_called : bool;
   mutable array_methods_called : bool;
-  maps_called : bool array;
   mutable arguments_called : bool;
   mutable number_text_at : int option;
   traps : Lower_traps.traps;
@@ -73,7 +72,6 @@ let shared_of_facts facts ~census ~frees ~inlining ~unrolled ~values ~wrapped ~t
     reads_called = false;
     methods_called = false;
     array_methods_called = false;
-    maps_called = Array.make Maps_runtime.count false;
     arguments_called = false;
     number_text_at = None;
     frees;
@@ -224,14 +222,6 @@ let array_method_call ctx index =
        (Func_index.of_int
           (groups_first ctx.shared + Array.length String_reads.names + String_methods.count + index)))
 
-let maps_first shared = groups_first shared + Array.length String_reads.names + String_methods.count + Array_methods.count
-
-let maps_call ctx offset =
-  ctx.shared.maps_called.(offset) <- true;
-  Hashtbl.replace ctx.shared.runtime_calls (ctx.shared.runtime_first + Runtime.allocate_routine) ();
-  Hashtbl.replace ctx.shared.runtime_calls (ctx.shared.runtime_first + Runtime.own_offset + Runtime.high_product_routine) ();
-  add ctx (Wasm_instr.Call (Func_index.of_int (maps_first ctx.shared + offset)))
-
 let arguments_call ctx index =
   add ctx (Wasm_instr.Call (Func_index.of_int (ctx.shared.runtime_first + Runtime.count + index)))
 
@@ -335,7 +325,7 @@ let truth ctx kind =
       add ctx (Wasm_instr.F64_const 0.0);
       numeric ctx Numeric_op.F64_gt
   | Integer -> add ctx (Wasm_instr.I64_const 0L); numeric ctx Numeric_op.I64_ne
-  | Array _ | Object _ | Map _ | Set _ -> add ctx Wasm_instr.Drop; i32_const ctx 1
+  | Array _ | Object _ -> add ctx Wasm_instr.Drop; i32_const ctx 1
   | Number ->
       let x = new_local ctx Value_kind.Number in
       add ctx (Wasm_instr.Local_tee (Local_index.of_int x));
@@ -363,7 +353,7 @@ let comparison (kind : Value_kind.t) operator : Numeric_op.t =
   | Boolean, Strict_equal -> I32_eq | Boolean, Strict_not_equal -> I32_ne
   | Boolean, Less -> I32_lt_u | Boolean, Less_or_equal -> I32_le_u
   | Boolean, Greater -> I32_gt_u | Boolean, Greater_or_equal -> I32_ge_u
-  | (Array _ | Object _ | Map _ | Set _), Strict_equal -> I64_eq | (Array _ | Object _ | Map _ | Set _), Strict_not_equal -> I64_ne
+  | (Array _ | Object _), Strict_equal -> I64_eq | (Array _ | Object _), Strict_not_equal -> I64_ne
   | _ -> invalid_arg "Lower: not a comparison"
 
 let bitwise ctx operator =
@@ -422,7 +412,7 @@ let piece_made ctx (kind : Value_kind.t) =
       local_get ctx b;
       add ctx Wasm_instr.Select;
       let l = new_local ctx Value_kind.Text in local_set ctx l; Piece_text l
-  | Array _ | Object _ | Map _ | Set _ -> invalid_arg "Lower: an array or an object joined to a string"
+  | Array _ | Object _ -> invalid_arg "Lower: an array or an object joined to a string"
 
 let local_get_piece ctx = function Piece_text l | Piece_number l -> local_get ctx l
 
@@ -521,7 +511,7 @@ let field_loaded ctx (kind : Value_kind.t) ~offset =
     match kind with
     | Number -> (Memory_access.F64_load, 3)
     | Boolean -> (Memory_access.I32_load, 2)
-    | Integer | Text | Array _ | Object _ | Map _ | Set _ -> (Memory_access.I64_load, 3)
+    | Integer | Text | Array _ | Object _ -> (Memory_access.I64_load, 3)
   in
   record_load ctx op ~align ~offset
 
@@ -530,7 +520,7 @@ let field_stored ctx (kind : Value_kind.t) ~offset =
     match kind with
     | Number -> (Memory_access.F64_store, 3)
     | Boolean -> (Memory_access.I32_store, 2)
-    | Integer | Text | Array _ | Object _ | Map _ | Set _ -> (Memory_access.I64_store, 3)
+    | Integer | Text | Array _ | Object _ -> (Memory_access.I64_store, 3)
   in
   add ctx (Wasm_instr.Store (Memory_access.store op ~align ~offset))
 
@@ -713,7 +703,7 @@ let slot_access (kind : Value_kind.t) =
   | Number -> (Memory_access.F64_load, Memory_access.F64_store, 3)
   | Integer -> (Memory_access.I64_load, Memory_access.I64_store, 3)
   | Boolean -> (Memory_access.I32_load, Memory_access.I32_store, 2)
-  | Text | Array _ | Object _ | Map _ | Set _ -> invalid_arg "Lower: a slot of no scalar kind"
+  | Text | Array _ | Object _ -> invalid_arg "Lower: a slot of no scalar kind"
 
 let item_range_loaded ctx ~at ~first (kinds : Value_kind.t list) : slots =
   Long_lists.mapi
@@ -768,7 +758,7 @@ let inline_appended ctx ~a ~shift ~at ~length =
 let rec owned_plan ?(family = Deep) ctx (kind : Value_kind.t) : int option =
   match kind with
   | Number | Integer | Boolean | Text -> None
-  | Object _ | Array _ | Map _ | Set _ -> (
+  | Object _ | Array _ -> (
       match Hashtbl.find_opt ctx.shared.plans (kind, family) with
       | Some id -> Some id
       | None ->
@@ -797,14 +787,6 @@ let rec owned_plan ?(family = Deep) ctx (kind : Value_kind.t) : int option =
                   else Option.value ~default:Owned_release.leaf_plan (child (item_kind kind))
                 in
                 [ Owned_release.array_form; items ]
-            | Map (_, value) ->
-                let values =
-                  match Item_layout.of_item value, Value_kind.of_shape value, family with
-                  | Some Item_layout.Values, Some k, Deep when k <> Value_kind.Text -> Option.value ~default:Owned_release.leaf_plan (owned_plan ctx k)
-                  | _ -> Owned_release.leaf_plan
-                in
-                [ Owned_release.collection_form; values; Maps_runtime.map_stride ]
-            | Set _ -> [ Owned_release.collection_form; Owned_release.leaf_plan; Maps_runtime.set_stride ]
             | Number | Integer | Boolean | Text -> invalid_arg "Lower: a plan of no block"
           in
           Hashtbl.replace ctx.shared.plan_words id words;
@@ -945,7 +927,6 @@ let slot_released ctx slot n (form : Escapes.form) =
   | Array_literal | Split | Array_sliced -> i32_const ctx Memory_layout.inline_room; frees_call ctx Frees_runtime.release_record_routine
   | Object_literal | Boxed -> i32_const ctx Memory_layout.object_record_bytes; frees_call ctx Frees_runtime.release_record_routine
   | Grown -> invalid_arg "Lower: a push's growth released"
-  | Collection_grown -> invalid_arg "Lower: a Map's or Set's growth released (a site of the frames' walk alone)"
 
 let slots_released ctx = List.iter (fun (slot, n, form) -> slot_released ctx slot n form) ctx.released
 
@@ -997,33 +978,6 @@ let rec value ctx (e : expression) : Value_kind.t option =
   kind
 
 and lowered ctx (e : expression) : Value_kind.t option =
-  match Map_forms.form ~kind_of:(Node_kinds.natural ctx.shared.facts) e with
-  | Some (Method c) ->
-      let dropped =
-        match c.collection with
-        | Map (_, value) when is_held_root ctx c.receiver -> (
-            match Value_kind.of_shape value with
-            | Some vk when owned_plan ctx vk <> None && Item_layout.of_item value = Some Item_layout.Values ->
-                Some
-                  (fun ~found ->
-                    local_get ctx found;
-                    let label = Code.if_ ctx.code Block_type.Empty in
-                    local_get ctx found;
-                    add ctx (Wasm_instr.Load (Memory_access.load Memory_access.I64_load ~align:3 ~offset:Lower_maps.value_offset));
-                    part_dropped ctx vk;
-                    Code.end_ ctx.code label)
-            | _ -> None)
-        | _ -> None
-      in
-      Some (Lower_maps.called { (maps_writer ctx) with dropped } c)
-  | Some (Size receiver) ->
-      known ctx ~kind:(Option.get (Node_kinds.natural ctx.shared.facts receiver)) receiver;
-      Lower_maps.size (maps_writer ctx);
-      Some Value_kind.Integer
-  | Some (Iterator _ | Unwritten_method _) -> invalid_arg "Lower: a Map's form Lower_refusals refuses"
-  | None -> plain_lowered ctx e
-
-and plain_lowered ctx (e : expression) : Value_kind.t option =
   let facts = ctx.shared.facts in
   match e with
   | _ when Value_records.is_boxed ctx.shared.values e ->
@@ -1378,7 +1332,7 @@ and plain_lowered ctx (e : expression) : Value_kind.t option =
            | Integer -> numeric ctx Numeric_op.I64_extend_i32_u
            | Number -> numeric ctx Numeric_op.F64_convert_i32_u
            | Boolean -> ()
-           | Text | Array _ | Object _ | Map _ | Set _ -> failwith "kava bug: If_conversion planned a boxed conditional")
+           | Text | Array _ | Object _ -> failwith "kava bug: If_conversion planned a boxed conditional")
        | Selected -> (
            let start = Code.length ctx.code in
            known ctx ~kind yes;
@@ -1451,7 +1405,7 @@ and plain_lowered ctx (e : expression) : Value_kind.t option =
            | "fround" -> numeric ctx F32_demote_f64; numeric ctx F64_promote_f32
            | _ -> invalid_arg "Lower: a Math method Lower_refusals refuses");
           Some Value_kind.Number
-      | Boolean | Text | Array _ | Object _ | Map _ | Set _ -> failwith "kava bug: a Math method's answer is no number")
+      | Boolean | Text | Array _ | Object _ -> failwith "kava bug: a Math method's answer is no number")
   | Call { callee = Name ("to_number", (Global _ | Undeclared), at); arguments = [ Single a ]; _ } ->
       kept_recorded ctx at;
       known ctx ~kind:Value_kind.Number a;
@@ -1763,23 +1717,6 @@ and known ctx ~kind e =
       let word (k : Value_kind.t option) = match k with Some Value_kind.Integer -> "an integer" | Some Value_kind.Number -> "a number" | Some Value_kind.Text -> "a string" | Some Value_kind.Boolean -> "a boolean" | Some _ -> "a container" | None -> "no kind" in
       let place = match Ast_places.expression_place e with Some p -> Printf.sprintf " (%s at line %d, column %d)" (Expression_text.expression_form e) p.line p.column | None -> " (" ^ Expression_text.expression_form e ^ ")" in
       failwith (Printf.sprintf "kava bug: an operand's kind is not its operation's: %s where %s is wanted%s" (word found) (word (Some kind)) place)
-
-and maps_writer ctx : Lower_maps.writer =
-  {
-    code = ctx.code;
-    known = (fun kind e -> known ctx ~kind e);
-    local = new_typed_local ctx;
-    call = maps_call ctx;
-    dropped = None;
-    counted = String_counts.counting (counts ctx);
-    text_shared = (fun () -> text_shared ctx);
-    text_dropped = (fun () -> text_dropped ctx);
-    missing =
-      (fun position ~found ->
-        match trap_found ctx position ~is_wanted:(fun op -> op = Trap.Item_trap Trap.Missing) with
-        | Some trap -> Lower_traps.missing_checked (emitter ctx) ctx.shared.traps trap ~found
-        | None -> failwith "kava bug: a Map's get with no trap proved");
-  }
 
 and guarded_read ctx right =
   match right with
@@ -2492,62 +2429,6 @@ let floor_restored ctx =
   | [] -> ()
 
 let rec statement ctx (s : statement) =
-  match s with
-  | For_of ({ iterable; _ } as loop) when Unrolled_loops.plan ctx.shared.unrolled s = None -> (
-      match Map_forms.walked ~kind_of:(Node_kinds.natural ctx.shared.facts) iterable with
-      | Some (walk, collection) -> collection_walk ctx loop walk collection
-      | None -> plain_statement ctx s)
-  | _ -> plain_statement ctx s
-
-and collection_walk ctx ({ pattern; body; labels; _ } : for_of_loop) (walk : Map_forms.walk) collection =
-      let kind = Option.get (Node_kinds.natural ctx.shared.facts collection) in
-      let w = maps_writer ctx in
-      scope_entered ctx;
-      known ctx ~kind collection;
-      let r = new_local ctx kind and place = new_typed_local ctx Value_type.I32 and entry = new_typed_local ctx Value_type.I32 in
-      local_set ctx r;
-      temporaries_dropped ctx;
-      i32_const ctx 0;
-      local_set ctx place;
-      walk_event ctx (Walk_holds.Loop_met collection);
-      let target (t : Map_forms.target) =
-        let binding = slot_binding t.slot in
-        let place = place_of_binding ctx binding in
-        (place, is_counted_place ctx binding place)
-      in
-      let written (place, counted) =
-        if counted then begin
-          text_shared ctx;
-          counted_written ctx place;
-          match place with Local_place (l, _) -> text_held ctx l | Global_place _ -> ()
-        end
-        else place_written ctx place
-      in
-      let key_target, value_target =
-        match walk, Map_forms.named pattern, Map_forms.entry_targets pattern with
-        | (Keys | Items), Some t, _ -> (Some (target t), None)
-        | Values, Some t, _ -> (None, Some (target t))
-        | Entries, _, Some (k, v) -> (Some (target k), Some (target v))
-        | _ -> invalid_arg "Lower: a Map's walk Lower_refusals refuses"
-      in
-      let exit_label = Code.block ctx.code Block_type.Empty in
-      let top = Code.loop ctx.code Block_type.Empty in
-      Lower_maps.walk_step w kind ~record:r ~place ~entry ~exit:(fun () -> Code.br_if ctx.code exit_label) ~skip:(fun () -> Code.br_if ctx.code top);
-      Option.iter (fun t -> Lower_maps.key_loaded w ~entry; written t) key_target;
-      Option.iter (fun t -> local_get ctx entry; Lower_maps.value_loaded w kind; written t) value_target;
-      let continue_label = Code.block ctx.code Block_type.Empty in
-      ctx.loops <- { exit_label; continue_label = Some continue_label; labels; scope_depth = List.length ctx.owner_scopes } :: ctx.loops;
-      walk_event ctx (Walk_holds.Loop_entered { iterable_value = r; depth = List.length ctx.loops });
-      statement ctx body;
-      ctx.loops <- List.tl ctx.loops;
-      Code.end_ ctx.code continue_label;
-      Code.br ctx.code top;
-      Code.end_ ctx.code top;
-      Code.end_ ctx.code exit_label;
-      walk_event ctx Walk_holds.Loop_left;
-      scope_left ctx
-
-and plain_statement ctx (s : statement) =
   match s with
   | Expression e -> with_frees ctx s (fun () -> statement_expression ctx e)
   | Effect w -> with_frees ctx s (fun () -> statement_write ctx w; counters_stepped ctx w)

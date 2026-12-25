@@ -683,7 +683,7 @@ and boolean_node b (e : Ast.expression) : boolean =
           | Compared Value_kind.Number ->
               let l = number b left in
               node e (Compared (Numbers_compared (operator, l, number b right)))
-          | Compared _ -> refuse "a comparison of arrays, records, Maps or Sets (their identity)" (Some position))
+          | Compared _ -> refuse "a comparison of arrays or records (their identity)" (Some position))
       | Logical (((And | Or) as operator), left, right) ->
           let l = test b left in
           node e (Logical { operator; left = l; right = part b (test b) right })

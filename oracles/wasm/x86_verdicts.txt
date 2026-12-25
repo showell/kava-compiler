@@ -12,7 +12,7 @@ kava/tests/wasm/array-empty-untyped.kava	refused	band	9:1	a function's rest para
 kava/tests/wasm/array-free.kava	refused	band	-	an object literal
 kava/tests/wasm/array-join.kava	compiled
 kava/tests/wasm/array-kinds.kava	compiled
-kava/tests/wasm/array-literal.kava	refused	band	16:17	a comparison of arrays, records, Maps or Sets (their identity)
+kava/tests/wasm/array-literal.kava	refused	band	16:17	a comparison of arrays or records (their identity)
 kava/tests/wasm/array-nested.kava	refused	band	38:25	the name t
 kava/tests/wasm/array-objects.kava	refused	band	-	an object literal
 kava/tests/wasm/array-push.kava	refused	x86	10:7	a binding of a kind other than an integer, a boolean, a string, a number or an array of them
@@ -90,13 +90,13 @@ wasm/tests/app-forof-holding.kava	refused	band	6:19	an item of something other t
 wasm/tests/argv-body-comment.kava	compiled
 wasm/tests/argv-none.kava	compiled
 wasm/tests/argv-one.kava	compiled
-wasm/tests/argv-several.kava	refused	band	8:43	a comparison of arrays, records, Maps or Sets (their identity)
+wasm/tests/argv-several.kava	refused	band	8:43	a comparison of arrays or records (their identity)
 wasm/tests/array-edges.kava	refused	x86	23:7	a binding of a kind other than an integer, a boolean, a string, a number or an array of them
 wasm/tests/array-empty-typed.kava	compiled
 wasm/tests/array-loops-nested.kava	refused	band	6:37	an item of something other than an array
 wasm/tests/array-methods.kava	refused	band	35:11	an array literal with a spread
-wasm/tests/array-store-order.kava	refused	band	14:20	a comparison of arrays, records, Maps or Sets (their identity)
-wasm/tests/array-strings-nested.kava	refused	band	34:20	a comparison of arrays, records, Maps or Sets (their identity)
+wasm/tests/array-store-order.kava	refused	band	14:20	a comparison of arrays or records (their identity)
+wasm/tests/array-strings-nested.kava	refused	band	34:20	a comparison of arrays or records (their identity)
 wasm/tests/bitwise-edges.kava	refused	x86	5:7	a binding of a kind other than an integer, a boolean, a string, a number or an array of them
 wasm/tests/bitwise-literals-judged.kava	compiled
 wasm/tests/bitwise-literals.kava	compiled

@@ -15,7 +15,7 @@ type integer_operation =
   | Absolute
   | Powered
 
-type item_operation = Indexed | Stored | Missing | Text_read
+type item_operation = Indexed | Stored | Text_read
 
 type kept_type = Kept_integer of Kava_integers.integer_type | Kept_number
 

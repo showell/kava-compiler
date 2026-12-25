@@ -7,7 +7,7 @@ type refusal = { what : string; position : Source_position.t option; kind : kind
 
 exception Refused of refusal
 
-let supported = "W6 compiles numbers, integers, booleans, strings, arrays, objects, Maps and Sets, if, loops, switch, functions, Math's instructions and print_line"
+let supported = "W6 compiles numbers, integers, booleans, strings, arrays, objects, if, loops, switch, functions, Math's instructions and print_line"
 
 let page_allows =
   "a page's call may make values for its own use and write items in place; only `_start` keeps values in globals, and only a keep export grows an array the page passed"
@@ -40,8 +40,6 @@ let rec is_lowered_kind (kind : Value_kind.t) : bool =
           let lowered = List.for_all (fun (_, field) -> is_lowered_shape field) fields in
           Value_kind.Fields_memo.replace fields_lowered fields lowered;
           lowered)
-  | Map (_, value) -> Item_layout.of_item value <> None && is_lowered_shape value
-  | Set _ -> true
   | Number | Integer | Boolean | Text -> true
 
 let union_conflict (kind : Value_kind.t option) : string option =
@@ -59,7 +57,7 @@ let array_kind_refused ?kind position =
 let kind_named facts binding position =
   match Program_facts.binding_kind facts binding with
   | Some kind -> if not (is_lowered_kind kind) then array_kind_refused ~kind position
-  | None -> refuse "a value that is not a number, an integer, a boolean, a string, an array, an object, a Map or a Set" position
+  | None -> refuse "a value that is not a number, an integer, a boolean, a string, an array or an object" position
 
 let lowered_items facts (e : expression) ~what position =
   match Node_kinds.natural facts e with
@@ -69,7 +67,7 @@ let lowered_items facts (e : expression) ~what position =
 let index_refused facts operation (e : expression) position =
   match Program_facts.index_refusal facts operation e position with Some what -> refuse what (Some position) | None -> ()
 
-let is_numeric (kind : Value_kind.t) : bool = match kind with Number | Integer -> true | Boolean | Text | Array _ | Object _ | Map _ | Set _ -> false
+let is_numeric (kind : Value_kind.t) : bool = match kind with Number | Integer -> true | Boolean | Text | Array _ | Object _ -> false
 
 let rec is_bare_number (e : expression) : bool =
   match e with
@@ -91,7 +89,7 @@ let array_methods = [ "push"; "unshift"; "join"; "slice"; "sort"; "last_index_of
 let text_methods =
   Long_lists.append (Long_lists.append [ "slice" ] String_methods.keys)
     (List.filter_map (fun m -> let f = Builtin_table.text_facts m in if f.role = Builtin_table.Query then Some f.name else None) Builtin_table.text_methods)
-let compiled_methods = Long_lists.append array_methods (Long_lists.append text_methods Map_forms.method_names)
+let compiled_methods = Long_lists.append array_methods text_methods
 
 let array_method_text key =
   Printf.sprintf
@@ -104,36 +102,6 @@ let text_method_text key count =
     key count
 
 let rec expression facts own ~at (e : expression) =
-  match Map_forms.form ~kind_of:(Node_kinds.natural facts) e with
-  | Some form -> collection_form facts own ~at e form
-  | None -> plain_expression facts own ~at e
-
-and collection_form facts own ~at (e : expression) (form : Map_forms.form) =
-  let place = match e with Call { position; _ } | Member { position; _ } -> Some position | _ -> at in
-  match form with
-  | Iterator _ -> refuse "a Map's keys(), values() or entries() anywhere but a for-of's head" place
-  | Method c -> (
-      expression facts own ~at c.receiver;
-      if not (is_lowered_kind c.collection) then array_kind_refused (Some c.position);
-      expression facts own ~at c.key;
-      let key_kind, value_kind = Map_forms.kinds c.collection in
-      operand_wanted facts c.key ~wanted:key_kind ~what:"a key that is not of its Map's or Set's key type" (Some c.position);
-      match c.value, value_kind with
-      | Some v, Some wanted ->
-          expression facts own ~at v;
-          operand_wanted facts v ~wanted ~what:"a value that is not of its Map's value type" (Some c.position)
-      | None, _ | Some _, None -> ())
-  | Size receiver -> expression facts own ~at receiver
-  | Unwritten_method (("keys" | "values" | "entries") as name) ->
-      refuse (Printf.sprintf "a Set's `%s()` (walk the Set itself: `for (const x of s)`)" name) place
-  | Unwritten_method name ->
-      refuse
-        (Printf.sprintf
-           "the Map or Set method `%s` (the lowering writes a Map's get, set, has and delete, a Set's add, has and delete, the size property, and the walks: a Map, its keys(), values() and entries(), and a Set, in a for-of's head)"
-           name)
-        place
-
-and plain_expression facts own ~at (e : expression) =
   match e with
   | Number _ | Boolean _ -> ()
   | Name (("NaN" | "Infinity" | "math_pi" | "math_e"), Global _, _) -> ()
@@ -170,11 +138,11 @@ and plain_expression facts own ~at (e : expression) =
             refuse "an order compared between values of kinds that are never equal" (Some position);
           let is_boxed side : bool =
             match Node_kinds.natural facts side with
-            | Some (Array _ | Object _ | Map _ | Set _) -> true
+            | Some (Array _ | Object _) -> true
             | Some (Number | Integer | Boolean | Text) | None -> false
           in
           if (is_boxed left || is_boxed right) && operator <> Strict_equal && operator <> Strict_not_equal then
-            refuse "an array, an object, a Map or a Set as an operand of anything but `===` or `!==`" (Some position);
+            refuse "an array or an object as an operand of anything but `===` or `!==`" (Some position);
           let is_text side : bool = Node_kinds.natural facts side = Some Value_kind.Text in
           if Node_kinds.is_bitwise operator then
             List.iter
@@ -203,13 +171,13 @@ and plain_expression facts own ~at (e : expression) =
     when Program_facts.Binding_table.mem facts.functions binding ->
       arguments_checked facts own ~at:(Some position) arguments;
       let f = snd (Program_facts.Binding_table.find facts.functions binding) in
-      let kinds = Program_facts.parameter_kinds f in
+      let kinds = Array.of_list (Program_facts.parameter_kinds f) in
       if List.length arguments > List.length (Ast.parameter_bindings f.definition.parameters) then
         refuse "a call with more arguments than its function's parameters" (Some position);
       List.iteri
         (fun i argument ->
-          match argument, List.nth_opt kinds i with
-          | Single a, Some (Some wanted) ->
+          match argument, (if i < Array.length kinds then kinds.(i) else None) with
+          | Single a, Some wanted ->
               operand_wanted facts a ~wanted ~what:"an argument that is not of its parameter's kind" (Some position)
           | _ -> ())
         arguments
@@ -281,10 +249,10 @@ and plain_expression facts own ~at (e : expression) =
                | Spread _, _ -> ())
              arguments kinds
        | None when (match Builtin_table.text_method_named key with Some m -> (Builtin_table.text_facts m).role = Builtin_table.Query | None -> false) ->
-           let parameters = (Builtin_table.text_facts (Option.get (Builtin_table.text_method_named key))).parameters in
+           let parameters = Array.of_list (Builtin_table.text_facts (Option.get (Builtin_table.text_method_named key))).parameters in
            List.iteri
              (fun i argument ->
-               match argument, List.nth_opt parameters i with
+               match argument, (if i < Array.length parameters then Some parameters.(i) else None) with
                | Single a, Some Builtin_table.Text -> text_wanted a
                | Single _, Some Builtin_table.Index -> ()
                | Single _, _ -> numbers_wanted [ argument ]
@@ -299,7 +267,7 @@ and plain_expression facts own ~at (e : expression) =
         match (expressions, positions) with
         | e :: es, p :: ps ->
             (match Node_kinds.natural facts e with
-             | Some (Value_kind.Array _ | Object _ | Map _ | Set _) -> refuse "an array, an object, a Map or a Set in a template's slot" (Some p)
+             | Some (Value_kind.Array _ | Object _) -> refuse "an array or an object in a template's slot" (Some p)
              | _ -> ());
             slots es ps
         | _ -> ()
@@ -416,31 +384,6 @@ let statement_expression facts own ~at (e : expression) =
   | _ -> expression facts own ~at e
 
 let rec statement facts own ~result ~top ~at (s : statement) =
-  match s with
-  | For_of ({ iterable; _ } as loop) -> (
-      match Map_forms.walked ~kind_of:(Node_kinds.natural facts) iterable with
-      | Some (walk, collection) -> collection_walk facts own ~result ~at loop walk collection
-      | None -> plain_statement facts own ~result ~top ~at s)
-  | _ -> plain_statement facts own ~result ~top ~at s
-
-and collection_walk facts own ~result ~at ({ pattern; body; position; _ } : for_of_loop) (walk : Map_forms.walk) collection =
-      expression facts own ~at collection;
-      (match Node_kinds.natural facts collection with
-       | Some kind when is_lowered_kind kind -> ()
-       | _ -> array_kind_refused (Some position));
-      let name_kind (t : Map_forms.target) =
-        match t.slot with
-        | Local { binding; _ } -> kind_named facts binding (Some t.at)
-        | _ -> refuse "a for-of over a Map or a Set into anything but its own names" (Some position)
-      in
-      (match walk, Map_forms.named pattern, Map_forms.entry_targets pattern with
-       | (Keys | Values | Items), Some t, _ -> name_kind t
-       | Entries, _, Some (k, v) -> name_kind k; name_kind v
-       | Entries, Some _, _ -> refuse "a Map's entry walked into one name (write `[key, value]`)" (Some position)
-       | _ -> refuse "a for-of over a Map or a Set into a pattern of anything but its names" (Some position));
-      statement facts own ~result ~top:false ~at body
-
-and plain_statement facts own ~result ~top ~at (s : statement) =
   match s with
   | Expression e -> statement_expression facts own ~at e
   | Effect w -> statement_write facts own ~at w
@@ -631,7 +574,7 @@ let trap_named (trap : Trap.t) =
   | Integer_trap (Powered, _) -> "an integer's `**` and its trap"
   | Narrowed _ -> "a type check of a dynamic value written to a local"
   | Integer_trap ((Overflow | Remainder | Negated | Compound _ | Stepped _ | Converted | Divided | Floored | Wrapped | Absolute), _)
-  | Item_trap (Indexed | Stored | Missing | Text_read) | Kept _ ->
+  | Item_trap (Indexed | Stored | Text_read) | Kept _ ->
       "a trap the lowering checks (a bug in Lower_traps.is_lowered)"
 
 let check (facts : Program_facts.t) (program : program) (traps : Trap.t list) : (unit, refusal) result =

@@ -38,14 +38,6 @@ let rec shape ~named (written : Written_type.t) : (shape, misnamed) result =
   | Record fields ->
     let* shaped = each_field ~named fields shape in
     Ok (Record shaped)
-  | Map_type { key; value } ->
-    let* key = shape ~named key in
-    let* value = shape ~named value in
-    Ok (Map_of (key, value))
-  | Set_type item ->
-    let* item = shape ~named item in
-    Ok (Set_of item)
-
 let alias_shape ~named ~name (body : Written_type.alias_body) : (shape, misnamed) result =
   match body with
   | Plain written -> shape ~named written

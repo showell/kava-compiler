@@ -134,8 +134,8 @@ let () =
   same "the texts sort, not the names: `a1: ` before `a: `" (spelling (Record [ ("a", Number); ("a1", Number) ])) "{ a1: number, a: number }";
   same "the empty record" (spelling (Record [])) "{  }";
   same "the other spellings"
-    (String.concat " " (List.map spelling [ Array_of (Whole Kava_integers.I64); Map_of (Text, Set_of Text); Big; Boolean ]))
-    "i64[] Map<string, Set<string>> bigint boolean";
+    (String.concat " " (List.map spelling [ Array_of (Whole Kava_integers.I64); Big; Boolean ]))
+    "i64[] bigint boolean";
   check "two records of the same fields in two orders are one type"
     (equal (Record [ ("x", Number); ("y", Text) ]) (Record [ ("y", Text); ("x", Number) ]));
   check "near miss: a field of another type is another type" (not (equal (Record [ ("x", Number); ("y", Text) ]) (Record [ ("y", Number); ("x", Number) ])));
@@ -155,7 +155,7 @@ let read_type text n =
   | Error { at; why } -> Printf.sprintf "fault at %d: %s" (at :> int) why
 
 let () =
-  same "a word, then an array of it" (read_type "x: own Map<string, i64[]>[] = y" 2) "Map<string, i64[]>[], next 13";
+  same "a word, then an array of it" (read_type "x: own string[][] = y" 2) "string[][], next 8";
   same "`lent` is carried, never a type" (read_type "lent number" 0) "number, next 2";
   same "near miss: `[` without `]` ends the type" (read_type "number[0]" 0) "number, next 1";
   same "a record, a trailing comma" (read_type "{ b: i32, a: string, } x" 0) "{ a: string, b: i32 }, next 10";
@@ -165,18 +165,8 @@ let () =
      | _ -> false);
   same "a parenthesized type" (read_type "(i32)[]" 0) "i32[], next 5";
   same "a name; `Map` without `<` is one" (read_type "Map x" 0) "names `Map`, next 1";
-  same "a Set of i32" (read_type "Set<i32> x" 0) "Set<i32>, next 4";
-  same "a Map's key is no number" (read_type "Map<number, i64>" 0)
-    "fault at 2: a Map's key or a Set's item is a string, an i32 or an i64, not number: a number may be NaN or -0, and an object is keyed by its identity: key by a string or an integer id";
-  same "a `>>` closes two at once" (read_type "Map<string, Set<i32>> x" 0) "Map<string, Set<i32>>, next 8";
-  same "a `>>>` closes three" (read_type "Map<string, Map<i64, Set<i32>>> x" 0) "Map<string, Map<i64, Set<i32>>>, next 12";
-  same "near miss: a `>>` with one list open is a `>` too many" (read_type "Set<i32>> x" 0)
-    "fault at 3: a `>` too many: this `>` closes more type lists than are open";
-  same "near miss: `> >>` closes one more than is open" (read_type "Map<string, Set<i32> >>" 0)
-    "fault at 8: a `>` too many: this `>` closes more type lists than are open";
-  same "near miss: `> >` closes both" (read_type "Map<string, Set<i32> >" 0) "Map<string, Set<i32>>, next 9";
-  same "a Map without its comma" (read_type "Map<string i64>" 0) "fault at 3: expected `,` after a Map's key type: `Map<string, i64>`";
-  same "a Set without its `>`" (read_type "Set<string" 0) "fault at 3: expected `>` to close a Map's or a Set's type";
+  same "a Map's type is refused by its name" (read_type "Map<string, i64>" 0)
+    "fault at 0: unsupported: a Map or Set type: Maps and Sets are not in kava yet: hold the entries in an array of records";
   same "an unclosed parenthesis faults at End" (read_type "(number" 0) "fault at 2: expected `)` to close a type";
   same "a field without its colon" (read_type "{ a number }" 0) "fault at 2: expected `:` after a field's name in a record type";
   same "two fields without a comma" (read_type "{ a: number b: i32 }" 0) "fault at 4: expected `,` or `}` in a record type";
@@ -270,14 +260,10 @@ let () =
   same "near miss: `void` is a result only" (resolved_spelling "" "void")
     "<unnamed: type: `void` is only a function's result, written `): void`; a value has a type: name it>";
   same "a diamond's shared alias, written out on each arm"
-    (resolved_spelling "type A = { b: B, c: C };\ntype B = { d: D };\ntype C = { d: D };\ntype D = Map<string, number>;\n" "A")
-    "{ b: { d: Map<string, number> }, c: { d: Map<string, number> } }";
-  check "a Map's value type is resolved"
-    (match aliases_of "type K = string;\ntype M = Map<string, K>;\n" with
-     | Ok _ -> resolved_shape "type K = string;\ntype M = Map<string, K>;\n" "M" = Ok (Kava_types.Map_of (Kava_types.Text, Kava_types.Text))
-     | Error _ -> false);
-  same "near miss: an alias as a Set's item is the type grammar's refusal" (alias_refusal "type K = string;\ntype S = Set<K>;\n")
-    "10 a Map's key or a Set's item is `string`, `i32` or `i64` written out, not a name (`K`), even one that aliases a string: write the type itself, or key an object by a string or an integer id";
+    (resolved_spelling "type A = { b: B, c: C };\ntype B = { d: D };\ntype C = { d: D };\ntype D = number[];\n" "A")
+    "{ b: { d: number[] }, c: { d: number[] } }";
+  same "a Map's type in an alias is refused by its name" (alias_refusal "type M = Map<string, i64>;")
+    "3 unsupported: a Map or Set type: Maps and Sets are not in kava yet: hold the entries in an array of records";
   check "a record's fields keep their written order"
     (match aliases_of "type R = { z: number, a: N };\ntype N = i64;\n" with
      | Ok _ -> resolved_shape "type R = { z: number, a: N };\ntype N = i64;\n" "R" = Ok (Kava_types.Record [ ("z", Kava_types.Number); ("a", Kava_types.Whole I64) ])
@@ -746,7 +732,7 @@ let () =
     (ownership_outcome "function g(inout a, b) {\n  a.push(b.length);\n}\nlet s = [1];\ng(inout s, [2]);\nprint_line(`${s}`);\n") "moves [] appends [] takes []";
   same "a method named `take` is refused"
     (ownership_outcome "const o = { take: function () { return 1; } };\nprint_line(`${o.take()}`);\n")
-    "found 1:19 `take` is kava's: it moves an item out of a Map or an Array, so a method can't be named `take`: name it otherwise";
+    "found 1:19 `take` is kava's: it moves an item out of an array, so a method can't be named `take`: name it otherwise";
   same "near miss: a method named otherwise"
     (ownership_outcome "const o = { took: function () { return 1; } };\nprint_line(`${o.took()}`);\n") "moves [] appends [] takes []";
   same "a hand-over falling through to the next case is maybe spent there"
@@ -837,7 +823,6 @@ let () =
   check "near miss: `math_pow` is the library's, no builtin" (Builtin_table.signature (Of_global "math_pow") = None && not (List.mem "math_pow" Builtin_table.math_names));
   check "the cost table names `includes`" (Builtin_table.cost_measure Array "includes" <> None);
   check "near miss: `flat_map` has a signature and no cost" (Builtin_table.cost_measure Array "flat_map" = None && Builtin_table.signature (Of_array "flat_map") = Some [ Passed ]);
-  check "a Map's `get` costs one" (Builtin_table.cost_measure Map "get" = Some One);
   check "near miss: an array's `get` is no builtin" (Builtin_table.cost_measure Array "get" = None && Builtin_table.signature (Of_array "get") = None);
   check "a string's `at` takes an index" (Builtin_table.signature (Of_text "at") = Some [ Index ]);
   check "near miss: an array's `at` is costed but has no signature" (Builtin_table.signature (Of_array "at") = None && Builtin_table.cost_measure Array "at" = Some One);
@@ -2181,9 +2166,9 @@ let () =
 let () =
   let text =
     String.concat "\n"
-      [ "function f(xs: i32[], i: i32, m: Map<string, i32>, x: number): i32 {"; "  let n: i32 = 1;"; "  n += i;"; "  ++n;"; "  xs[i] = math_abs(n);";
+      [ "function f(xs: i32[], i: i32, x: number): i32 {"; "  let n: i32 = 1;"; "  n += i;"; "  ++n;"; "  xs[i] = math_abs(n);";
         "  const a: i32 = math_abs(n);"; "  const b: i32 = n % i;"; "  const c: i32 = div_trunc(n, i);"; "  const d: i32 = n ** i;"; "  const e: i32 = -n;";
-        "  const g: i32 = to_i32(x);"; "  const h: i32 = xs[i];"; "  const k: i32 = m.get(\"a\");"; "  const s: i32 = n * i;"; "  const w: i32 = to_i32_wrapped(x);";
+        "  const g: i32 = to_i32(x);"; "  const h: i32 = xs[i];"; "  const k: i32 = 0;"; "  const s: i32 = n * i;"; "  const w: i32 = to_i32_wrapped(x);";
         "  return a + b;"; "}"; "print_line(\"\");"; "" ]
   in
   match Kava_program.read ~file:"t.kava" text with
@@ -2192,7 +2177,7 @@ let () =
     let tokens = read.typed.ruled.owned.reader.tokens in
     let said (messages : Trap_texts.messages) =
       match messages with
-      | Overflow_message text | Remainder_messages { zero = text } | Outside_message text | Missing_message text | Narrowed_message text -> text
+      | Overflow_message text | Remainder_messages { zero = text } | Outside_message text | Narrowed_message text -> text
       | Division_messages { overflow; zero } -> overflow ^ " / " ^ zero
       | Power_messages { overflow; negative } -> overflow ^ " / " ^ negative
       | Conversion_message { before; after } -> before ^ "<value>" ^ after
@@ -2207,7 +2192,7 @@ let () =
            "kava: i32 overflow: `**` (t.kava, line 9, column 20) / kava: i32 power with a negative exponent: `**` (t.kava, line 9, column 20)";
            "kava: i32 overflow: `-` (t.kava, line 10, column 18)"; "kava: to_i32 of <value> traps: no i32 holds it (t.kava, line 11, column 18)";
            "kava: item read outside the array: `[]` (t.kava, line 12, column 20)";
-           "kava: get of a key the Map doesn't hold: `get` (t.kava, line 13, column 20)"; "kava: i32 overflow: `*` (t.kava, line 14, column 20)"; "nothing";
+           "kava: i32 overflow: `*` (t.kava, line 14, column 20)"; "nothing";
            "kava: i32 overflow: `+` (t.kava, line 16, column 12)" ])
 
 let () =

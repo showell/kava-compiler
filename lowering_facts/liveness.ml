@@ -190,7 +190,7 @@ and head_given w ~recording targets (s : statement) ~head ~exit =
       w.iterating <- position :: enclosing;
       let body_live = stmt w ~recording (frame :: targets) body head in
       w.iterating <- enclosing;
-      let body_live = List.fold_left (fun live (binding, _, _) -> killed w binding live) body_live (Map_forms.pattern_bindings pattern) in
+      let body_live = match Program_facts.named_binding pattern with Some (binding, _, _) -> killed w binding body_live | None -> body_live in
       Bits.union exit body_live
   | _ -> invalid_arg "Liveness: not a loop"
 
@@ -243,7 +243,7 @@ let rec declared add (s : statement) =
   | While { body; _ } -> declared add body
   | For { init; body; _ } -> declared add init; declared add body
   | For_of { pattern; body; _ } ->
-      List.iter (fun (binding, name, _) -> add binding name) (Map_forms.pattern_bindings pattern);
+      Option.iter (fun (binding, name, _) -> add binding name) (Program_facts.named_binding pattern);
       declared add body
   | Block_statement { statements; _ } -> List.iter (declared add) statements
   | Switch { cases; _ } -> List.iter (fun (c : case) -> List.iter (declared add) c.statements) cases
@@ -298,7 +298,7 @@ let fresh_parts t (whole : expression) : expression list =
     | None, _ -> (
         match Node_kinds.natural t.facts e with
         | Some (Number | Integer | Boolean) -> Some []
-        | Some (Text | Array _ | Object _ | Map _ | Set _) | None -> None)
+        | Some (Text | Array _ | Object _) | None -> None)
   and all_made e =
     List.fold_left
       (fun found part -> match found, made part with Some f, Some p -> Some (List.rev_append p f) | _ -> None)

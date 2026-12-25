@@ -5,7 +5,7 @@ let unbuilt why = Refusal_kinds.said Unbuilt why
 let wrong why = Refusal_kinds.said Wrong why
 
 type path = { root_name : string; root_slot : Ast.slot; root_at : Source_position.t; reads : Source_position.t list }
-type parsed = Path of path | Optional_read | Map_read | Other
+type parsed = Path of path | Optional_read | Other
 
 let parsed (code : Ast.expression) : parsed =
   let rec down (code : Ast.expression) reads =
@@ -15,7 +15,6 @@ let parsed (code : Ast.expression) : parsed =
     | Index { receiver; position; _ } -> down receiver (position :: reads)
     | Optional_index _ | Optional_member _ -> Optional_read
     | Chain inner -> ( match down inner reads with Path _ -> Optional_read | other -> other)
-    | Call { callee = Member { key = "get"; _ }; _ } -> Map_read
     | _ -> Other
   in
   down code []
@@ -65,9 +64,6 @@ let loan_met ~(callee : Ast.expression) ~(arguments : Ast.element list) (flow : 
             | Some { hold = Lent; _ } -> List.iter (fun (read : Source_position.t) -> add_bare_item flow.walk read.offset) reads
             | _ -> ())
           | Lent, Optional_read -> Ownership_names.refuse place (wrong (Printf.sprintf "`lent %s` reads its array with `?.`: write `lent xs[k]`, since a typed array is never `undefined`" (Expression_text.spelling tree)))
-          | Lent, Map_read ->
-            Ownership_names.refuse place
-              (unbuilt (Printf.sprintf "`lent %s` lends a Map's value, which kava can't lend yet: lend the Map (`lent m`) and pass the key" (Expression_text.spelling tree)))
           | Lent, Path { reads; root_name; root_slot; root_at } when (match tree with Name _ -> false | _ -> true) && not (is_scalar_path tree flow) ->
             let text = Expression_text.spelling tree in
             let lent_text = "`lent " ^ text ^ "`" in

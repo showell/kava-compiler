@@ -1,6 +1,6 @@
 // A spread of an `i64[]` into a new one (`NewArray`, then the spread): kava
-// types the spread's source only as an `i64[]` (it refuses a `Set<i64>`'s
-// spread into one), and x86/roc/LaidOut.roc's allow-list holds no spread,
+// types the spread's source only as an `i64[]`, and x86/roc/LaidOut.roc's
+// allow-list holds no spread,
 // so js-x86 keeps the program's `i64[]`s boxed (ReadOffList) and prints
 // what node prints.
 function main(): void {

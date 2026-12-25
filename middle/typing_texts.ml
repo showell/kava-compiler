@@ -75,15 +75,11 @@ let reason = function
   | Loop_head_item -> "is an item of an array written in the loop's head, " ^ "which has no type"
   | Unknown_item -> "is an item of a value with no known type"
   | Loop_head_rows -> "is a part of a row written in the loop's head and taken apart, " ^ "which has no type"
-  | Entry_taken_apart -> "is a part of a typed Map's entry, taken apart past `[key, value]`"
   | Given_both (one, other) -> "is given both " ^ described_text one ^ " and " ^ described_text other
   | Item_of_untyped_array _ -> "is an item read of an array with no known type"
   | Field_of_untyped_item array -> "is a field of an item of `" ^ Expression_text.spelling array ^ "`, " ^ "an array with no known type"
   | Index_not_integer (key, found) -> "is an item read at `" ^ Expression_text.spelling key ^ "`, which is " ^ name found ^ ", not an integer"
   | Index_unknown key -> "is an item read at `" ^ Expression_text.spelling key ^ "`, which has no known type"
-  | Map_iterator (map, iterator) ->
-    let walk = "walk it in place, `for (const k of " ^ Expression_text.spelling iterator ^ ")`" in
-    "is an iterator of a " ^ name map ^ ": " ^ walk
   | Call_void { callee; is_said = true } -> "is a call of `" ^ callee ^ "`, whose result is `void`"
   | Call_void { callee; is_said = false } -> "is a call of `" ^ callee ^ "`, whose body returns no value"
   | Call_untyped callee -> "is a call of `" ^ callee ^ "`, which has no result type"
@@ -97,7 +93,7 @@ let reason = function
   | Parameter_called parameter -> "is a call of `" ^ parameter ^ "`, " ^ passed_function_why
   | Unknown_receiver receiver -> "is a method called on `" ^ Expression_text.spelling receiver ^ "`, " ^ "which has no known type"
 
-type fitting = { text : string; is_division : bool; place : string; shape : Kava_types.shape; is_key_place : bool }
+type fitting = { text : string; is_division : bool; place : string; shape : Kava_types.shape }
 
 let fraction_why = "a number may hold a fraction or NaN, so name the rounding"
 
@@ -112,12 +108,6 @@ let conversion_fix ~(found : Kava_types.shape) fitting ~convert =
   | Whole I64, Whole I32 -> "an i64 may be past an i32's range: write `to_i32(" ^ fitting.text ^ ")`, which traps when it is"
   | _ -> "convert it: `" ^ convert ^ "(" ^ fitting.text ^ ")`"
 
-let key_fix ~(found : Kava_types.shape) fitting ~convert =
-  match (fitting.shape, found) with
-  | Text, (Number | Boolean | Big) -> "a Map's key or a Set's item can't be a " ^ name found ^ ": write its text as a template: `${" ^ fitting.text ^ "}`"
-  | Whole _, Number -> rounding_fix ~text:fitting.text ~is_division:fitting.is_division ~convert
-  | _ -> "a Map's key or a Set's item is a string, an i32 or an i64, not " ^ name found ^ ": key by a string or an integer id"
-
 let fix (known : Known.known) fitting =
   let target = name fitting.shape in
   let convert = match fitting.shape with Number -> "to_number" | Whole I32 -> "to_i32" | Whole I64 -> "to_i64" | _ -> "" in
@@ -125,9 +115,6 @@ let fix (known : Known.known) fitting =
   let typed_place found = "type " ^ fitting.place ^ " as `" ^ name found ^ "`" in
   let is_convertible found : bool = convert <> "" && Typing_shapes.is_numeric found in
   match known with
-  | (Declared found | Plain found) when fitting.is_key_place && (not (Kava_types.is_key found)) && not (is_convertible found) ->
-    key_fix ~found fitting ~convert
-  | Literal when fitting.is_key_place -> key_fix ~found:Number fitting ~convert
   | Declared (Array_of _ as found) when is_array_place -> "an array changes in place, so its item type is exact: " ^ typed_place found
   | (Declared found | Plain found) when is_convertible found -> conversion_fix ~found fitting ~convert
   | Declared found | Plain found -> typed_place found
@@ -162,8 +149,7 @@ let fix (known : Known.known) fitting =
     | Loop_head_rows ->
       "write the rows as records of a type before the loop, " ^ "and read their fields: " ^ "`const rows: { <field>: <type>, ... }[] = [...]; "
       ^ "for (const row of rows)`"
-    | Unknown_item -> "type the array or the Map the loop walks where it is declared: " ^ "`const items: " ^ target ^ "[] = ...`, or `Map<K, V>`"
-    | Entry_taken_apart -> "name the entry's two parts, `for (const [key, value] of m)`, " ^ "and read the value's fields"
+    | Unknown_item -> "type the array the loop walks where it is declared: " ^ "`const items: " ^ target ^ "[] = ...`"
     | Fits_no_type -> "give " ^ fitting.place ^ " a " ^ target ^ " value on every way there"
     | Closure_made _ | Closure_used _ -> closure_fix
     | Parameter_called _ -> passed_function_fix
@@ -518,13 +504,6 @@ let item_changed_refusal ~written array =
 
 let stepped_text (step : Operators.step) target = (match step with Increment -> "++" | Decrement -> "--") ^ target
 
-let unknown_collection_method_refusal ~text ~method_name ~owner ~known =
-  "`" ^ text ^ "`: `" ^ method_name ^ "` on a " ^ name owner ^ ", with these arguments, isn't among the methods the type rules know: " ^ known
-
-let map_methods_known = "use `get`, `take`, `set`, `has` or `delete`, or walk `m.keys()` or `m.values()` with `for...of`"
-
-let set_methods_known = "use `add`, `has` or `delete`, or walk it with `for...of`"
-
 let changeable_parts_refusal shape =
   "a pattern takes a " ^ name shape ^ " apart, and its untyped names could change the parts: read its parts by their typed name instead"
 
@@ -533,7 +512,6 @@ let pattern_place_refusal ~written ~(target : Ast.target) shape =
     match (shape, target) with
     | Kava_types.Array_of _, To_member (_, "length") -> "make a new array: `xs.slice(0, n)`"
     | Array_of _, To_member _ -> "an array's properties aren't written: write its items by index"
-    | (Map_of _ | Set_of _), _ -> "change it by its methods"
     | _ -> "write it by `" ^ written ^ " = <a value>`"
   in
   "`" ^ written ^ "` is a place of a " ^ name shape ^ ", and a pattern can't hold what it writes to a type: " ^ fix

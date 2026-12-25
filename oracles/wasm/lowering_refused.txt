@@ -2,8 +2,8 @@ oracles/wasm/programs/kava/tests/wasm/array-empty-untyped.kava	`eldest` has no t
 oracles/wasm/programs/kava/tests/wasm/boolean-printing.kava	an array written with no typed place
 oracles/wasm/programs/kava/tests/wasm/words-returned.kava	a function value (closures come later)
 oracles/wasm/programs/wasm/tests/string-producers.kava	the string method `substring` of 2 arguments (W5 lowers length, slice, char_code_at, index_of, includes and index_of_starting_at; String_methods trim, to_upper_case, to_lower_case, repeat, pad_end, replace_all and split)
-oracles/wasm/programs/x86/tests/checked-narrowing.kava	a value that is not a number, an integer, a boolean, a string, an array, an object, a Map or a Set
-oracles/wasm/programs/x86/tests/dynamic-scalars.kava	a value that is not a number, an integer, a boolean, a string, an array, an object, a Map or a Set
+oracles/wasm/programs/x86/tests/checked-narrowing.kava	a value that is not a number, an integer, a boolean, a string, an array or an object
+oracles/wasm/programs/x86/tests/dynamic-scalars.kava	a value that is not a number, an integer, a boolean, a string, an array or an object
 oracles/wasm/programs/x86/tests/dynamic-string-drops.kava	a value returned from a function with no result type
-oracles/wasm/programs/x86/tests/hybrid-stats.kava	a value that is not a number, an integer, a boolean, a string, an array, an object, a Map or a Set
-oracles/wasm/programs/x86/tests/hybrid-words.kava	a value that is not a number, an integer, a boolean, a string, an array, an object, a Map or a Set
+oracles/wasm/programs/x86/tests/hybrid-stats.kava	a value that is not a number, an integer, a boolean, a string, an array or an object
+oracles/wasm/programs/x86/tests/hybrid-words.kava	a value that is not a number, an integer, a boolean, a string, an array or an object

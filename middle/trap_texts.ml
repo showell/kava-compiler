@@ -32,7 +32,6 @@ type messages =
   | Power_messages of { overflow : string; negative : string }
   | Conversion_message of { before : string; after : string }
   | Outside_message of string
-  | Missing_message of string
   | Narrowed_message of string
   | Silent
 
@@ -56,5 +55,4 @@ let messages ~file tokens (trap : Trap.t) =
   | Item_trap Indexed -> Outside_message (said "item read outside the array")
   | Item_trap Stored -> Outside_message (said "item stored outside the array")
   | Item_trap Text_read -> Outside_message (said "item read outside the string")
-  | Item_trap Missing -> Missing_message (said (quoted.spelling ^ " of a key the Map doesn't hold"))
   | Narrowed shape -> Narrowed_message (Printf.sprintf "kava: type: a value that isn't a %s written to %s %s" (Kava_types.spelling shape) (quoted_text quoted) placed)

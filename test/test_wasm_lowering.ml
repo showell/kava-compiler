@@ -143,7 +143,7 @@ let () =
   refused "const o: { a: number } = { a: 1 };\nfunction g(): void {\n  print_line(`${o}`);\n}\ng();" "kava refused: type: `o` is a template's slot, which converts it to text, but it is { a: number }, not a number, a boolean or a string: write the field or the text you mean (line 3, column 17)";
   compiled "const o: { a: number, b: string } = { b: \"x\", a: 1 };\no.a += 2;\no.b += \"y\";\nprint_line(`${o.a} ${o.b}`);";
   refused "const xs: number[] = [1];\nfunction g(): void {\n  print_line(`${xs}`);\n}\ng();" "kava refused: type: `xs` is a template's slot, which converts it to text, but it is an array: write `.join(\",\")` of it, or the one item you mean (line 3, column 17)";
-  refused "const xs: number[] = [1];\nprint_line(`${xs}`);" "an array, an object, a Map or a Set in a template's slot";
+  refused "const xs: number[] = [1];\nprint_line(`${xs}`);" "an array or an object in a template's slot";
   compiled "const xs: number[] = [1];\nprint_line(`${xs.length}`);";
   refused "function f(xs: number[]): void {\n  print_line(`${xs.pop()}`);\n}\nf([1]);" "kava refused: type: `xs.pop()` is a template's slot, which converts it to text, but it has no proved type: annotate where it comes from with its type (line 2, column 17)";
   refused "const xs: number[] = [1];\nprint_line(`${xs.last_index_of(1)}`);" "the method `last_index_of` of an array (W6 lowers push, length and a string[]'s join; Array_methods slice of both ends, unshift and a boolean[]'s last_index_of of one value)";

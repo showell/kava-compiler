@@ -8,7 +8,7 @@ val known_text : Known.known -> string
 
 val reason : Known.unknowing -> string
 
-type fitting = { text : string; is_division : bool; place : string; shape : Kava_types.shape; is_key_place : bool }
+type fitting = { text : string; is_division : bool; place : string; shape : Kava_types.shape }
 
 val fit_refusal : Known.known -> fitting -> string option
 
@@ -32,7 +32,6 @@ val fraction_why : string
 val power_allowed : string
 
 val reserved_name_refusal : string -> string
-
 
 val comparator_name : string
 
@@ -118,10 +117,6 @@ val store_index_refusal : written:string -> key:string -> string
 val item_changed_refusal : written:string -> Kava_types.shape -> string
 
 val stepped_text : Operators.step -> string -> string
-
-val unknown_collection_method_refusal : text:string -> method_name:string -> owner:Kava_types.shape -> known:string -> string
-val map_methods_known : string
-val set_methods_known : string
 
 val changeable_parts_refusal : Kava_types.shape -> string
 val pattern_place_refusal : written:string -> target:Ast.target -> Kava_types.shape -> string

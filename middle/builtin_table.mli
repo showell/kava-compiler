@@ -1,4 +1,4 @@
-type owner = Array | String | Map | Set
+type owner = Array | String
 
 type measure = Receiver_length | Receiver_and_argument_lengths | Receiver_and_argument_count | Receiver_sorted | Result_length | One
 
@@ -62,12 +62,9 @@ type family = Unprefixed | Math
 
 type row_owner = Method_of of owner | Global of family | Canvas_host
 
-val owner_name : owner -> string
-
 val called_rows : (row_owner * string) list
 
 val cost_measure : owner -> string -> measure option
-
 
 val math_names : string list
 

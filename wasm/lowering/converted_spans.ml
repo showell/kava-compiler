@@ -1,5 +1,5 @@
 let budget : If_conversion.budget =
-  { light_truths = (function Value_kind.Boolean | Integer -> true | Number | Text | Array _ | Object _ | Map _ | Set _ -> false); guarded_reads = true }
+  { light_truths = (function Value_kind.Boolean | Integer -> true | Number | Text | Array _ | Object _ -> false); guarded_reads = true }
 
 let most_instructions = 6
 

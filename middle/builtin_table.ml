@@ -1,4 +1,4 @@
-type owner = Array | String | Map | Set
+type owner = Array | String
 
 type measure = Receiver_length | Receiver_and_argument_lengths | Receiver_and_argument_count | Receiver_sorted | Result_length | One
 
@@ -136,11 +136,6 @@ let rows =
     row a "filter" receiver (Some [ Passed ]);
     row a "for_each" receiver (Some [ Passed ]);
     row a "reduce" receiver (Some [ Passed; Passed ]);
-    row (Method_of Map) "get" one None;
-    row (Method_of Map) "set" one None;
-    row (Method_of Map) "has" one None; row (Method_of Set) "has" one None;
-    row (Method_of Set) "add" one None;
-    row (Method_of Map) "delete" one None; row (Method_of Set) "delete" one None;
     row a "some" receiver (Some [ Passed ]);
     row a "every" receiver (Some [ Passed ]);
     row a "find" receiver (Some [ Passed ]);
@@ -213,7 +208,7 @@ let math_function name : Ast.math_function option =
 
 let is_math_function name : bool = match Hashtbl.find_opt math_table name with Some { usage = Called _; _ } -> true | Some { usage = Only_called _ | Constant | Unlisted; _ } | None -> false
 
-let owner_name (owner : owner) = match owner with Array -> "Array" | String -> "String" | Map -> "Map" | Set -> "Set"
+let owner_name (owner : owner) = match owner with Array -> "Array" | String -> "String"
 
 let builtin_globals =
   let table = Hashtbl.create 32 in
@@ -248,7 +243,7 @@ let answer builtin = match row_found builtin with Some r -> r.answer | None -> N
 let is_only_called name : bool = match row_found (Of_global name) with Some { usage = Only_called _; _ } -> true | Some { usage = Called _ | Constant | Unlisted; _ } | None -> false
 
 let method_names =
-  List.sort_uniq compare (List.filter_map (fun r -> match r.row_owner with Method_of (Array | String | Map | Set) -> Some r.name | _ -> None) rows)
+  List.sort_uniq compare (List.filter_map (fun r -> match r.row_owner with Method_of (Array | String) -> Some r.name | _ -> None) rows)
 
 let is_method_name name : bool = List.mem name method_names
 

@@ -40,8 +40,6 @@ let rec shape_text (shape : Kava_types.shape) =
   | Big -> "bigint"
   | Array_of item -> tagged "Items" [ shape_text item ]
   | Record fields -> tagged "Record" [ listed (Long_lists.map (fun (name, field) -> "(" ^ quoted name ^ ", " ^ shape_text field ^ ")") fields) ]
-  | Map_of (key, value) -> tagged "Keyed" [ shape_text key; shape_text value ]
-  | Set_of item -> tagged "Members" [ shape_text item ]
   | Union union ->
     let variant (v : Kava_types.variant) =
       "(" ^ quoted v.tag ^ ", " ^ listed (Long_lists.map (fun (name, field) -> "(" ^ quoted name ^ ", " ^ shape_text field ^ ")") v.payload) ^ ")"

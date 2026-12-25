@@ -45,13 +45,11 @@ type unknowing =
   | Loop_head_item
   | Loop_head_rows
   | Unknown_item
-  | Entry_taken_apart
   | Given_both of described * described
   | Item_of_untyped_array of Ast.expression
   | Field_of_untyped_item of Ast.expression
   | Index_not_integer of Ast.expression * Kava_types.shape
   | Index_unknown of Ast.expression
-  | Map_iterator of Kava_types.shape * Ast.expression
   | Call_void of { callee : string; is_said : bool }
   | Call_untyped of string
   | Named_untyped of string

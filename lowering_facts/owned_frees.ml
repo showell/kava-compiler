@@ -16,7 +16,7 @@ let none = { owners = []; handovers = []; held_sites = Hashtbl.create 1; owner_b
 let is_owned_block (form : Escapes.form) : bool =
   match form with
   | Array_literal | Object_literal | Split | Array_sliced | Boxed -> true
-  | Text_joined | Text_appended | Templated | Sliced | Joined | Remade | Grown | Collection_grown -> false
+  | Text_joined | Text_appended | Templated | Sliced | Joined | Remade | Grown -> false
 
 let is_in_held held_bindings (e : Ast.expression) : bool = List.exists (fun b -> B.mem held_bindings b) (Ownership_freeze.roots e)
 

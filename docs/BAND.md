@@ -8,7 +8,7 @@ Claims carry LANGUAGE.md's status tags (its "How to read this document"). A clai
 
 **I1. The tree is the only thing a backend reads.** Every fact a backend needs is a field on its node, or the tree's shape. Lookups by key (a binding, a source position, a node's key) leave the backends. **[Status: Built for x86 (column 0); wasm still walks the typed tree until q282]** x86 reads no fact by key: every fact it uses is on its node, and it keys its own tables by a local's number. The band's remaining lookups by key are its own, marked `(* debt q279: ... *)`.
 
-**I2. One class algebra.** `Classes.t` (`lowering_facts/classes.ml`) is the lowered view of a `Kava_types.shape`, derived only by `Classes.of_shape`; a union is lowered as a record (`Union_facts`) on the way. An integer keeps its width, and a Map's or Set's key is its own type (text or an integer), so a key of any other class can't be written down. **[Status: Built]** for arrays' items, locals, parameters and results. `Value_kind` dissolves as wasm moves onto the tree.
+**I2. One class algebra.** `Classes.t` (`lowering_facts/classes.ml`) is the lowered view of a `Kava_types.shape`, derived only by `Classes.of_shape`; a union is lowered as a record (`Union_facts`) on the way. An integer keeps its width. **[Status: Built]** for arrays' items, locals, parameters and results. `Value_kind` dissolves as wasm moves onto the tree.
 
 **R. The builder is the one home of what the band accepts.** A form the band doesn't take yet is refused by the builder, with its reason; a backend refuses only a node it can't lower yet. Every refusal names its layer, `band` or `x86`, in `oracles/wasm/x86_verdicts.txt`, one line per program. **[Status: Built]**: the verdict file, functions' and locals' classes, and the builtins the band builds (`Counted_tree.builtin_built`); x86 refuses only what it can't lower, at the place the tree gives it.
 
@@ -46,12 +46,12 @@ A builtin is no column: it joins its receiver's column, as one closed variant ty
 
 | row | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
 |---|---|---|---|---|---|---|---|---|
-| front-end | two | two | two | two | two | two | two | two |
-| middle | ✓ | ✓ | ✓ | ✓ | records | ✓ | ✓ | ✓ |
+| front-end | two | two | two | two | two | — | — | two |
+| middle | ✓ | ✓ | ✓ | ✓ | records | — | — | ✓ |
 | band | ✓ | ✓ | part | part | — | — | — | — |
 | x86 | ✓ | ✓ | part | part | — | — | — | — |
-| wasm | old | old | old | old | old | old | old | old |
-| vm | js | js | js | js | js | js | js | js |
+| wasm | old | old | old | old | old | — | — | old |
+| vm | js | js | js | js | js | — | — | js |
 
 - **✓** built; **part** begun; **—** refused by name.
 - **two:** read by two grammars, the parser and the middle's reader, until q356 makes them one (FRONT_END.md).

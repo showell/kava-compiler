@@ -41,7 +41,7 @@ let local_held (state : State.t) ~local ~variable ~shape ~(known : known) ~text 
         let is_converted : bool = match known with Declared _ | Plain _ -> true | _ -> false in
         let converted = match written_as with Writes value when is_converted -> Writes value | _ -> Itself in
         let fit_text = match converted with Writes value -> value | Itself -> text in
-        match Typing_texts.fit_refusal known { text = fit_text; is_division; place = "`" ^ local ^ "`"; shape; is_key_place = false } with
+        match Typing_texts.fit_refusal known { text = fit_text; is_division; place = "`" ^ local ^ "`"; shape } with
         | None -> None
         | Some why -> ( match converted with Writes value -> Some (Typing_texts.written_value_refusal ~written:text ~value ~local why) | Itself -> Some why)
       else Some (own_local_refusal state ~local ~variable ~typed:("is " ^ Typing_shapes.written_name shape) ~known ~text)

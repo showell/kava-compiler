@@ -1,10 +1,3 @@
-Map	delete()	no site	-	in the table
-Map	get()	no site	-	in the table
-Map	has()	no site	-	in the table
-Map	set()	no site	-	in the table
-Set	add()	no site	-	in the table
-Set	delete()	no site	-	in the table
-Set	has()	no site	-	in the table
 array	.length	302 sites in 92 programs	first benchmark_kava_programs/fibonacci_bignum.kava:49:25	-
 array	[]	661 sites in 105 programs	first benchmark_kava_programs/fibonacci_bignum.kava:54:21	-
 array	at()	no site	-	in the table

@@ -1427,5 +1427,6 @@ oracles/middle/programs/x86/tests/versioning-refused.kava	reads
 oracles/middle/programs/x86/tests/whole-counters.kava	reads
 oracles/middle/programs/kava/tests/klass.kava	reads
 oracles/middle/programs/kava/tests/refused/class.kava	refused alike
+oracles/middle/programs/kava/tests/refused/map-type.kava	refused alike
 oracles/middle/programs/kava/tests/refused/new-map.kava	refused alike
 oracles/middle/programs/kava/tests/refused/new-set.kava	refused alike

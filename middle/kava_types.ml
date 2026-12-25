@@ -6,8 +6,6 @@ type shape =
   | Big
   | Array_of of shape
   | Record of (string * shape) list
-  | Map_of of shape * shape
-  | Set_of of shape
   | Union of union
 
 and union = { name : string; variants : variant list }
@@ -16,9 +14,7 @@ and variant = { tag : string; payload : (string * shape) list }
 
 type hold = Shared | Owned | Lent | In_out
 
-let is_value (shape : shape) : bool = match shape with Number | Whole _ | Text | Boolean | Big | Union _ -> true | Array_of _ | Record _ | Map_of _ | Set_of _ -> false
-
-let is_key (shape : shape) : bool = match shape with Text | Whole _ -> true | _ -> false
+let is_value (shape : shape) : bool = match shape with Number | Whole _ | Text | Boolean | Big | Union _ -> true | Array_of _ | Record _ -> false
 
 let rec spelling = function
   | Number -> "number"
@@ -31,8 +27,6 @@ let rec spelling = function
   | Record fields ->
     let spelled = Long_lists.map (fun (name, field) -> name ^ ": " ^ spelling field) fields in
     "{ " ^ String.concat ", " (List.sort String.compare spelled) ^ " }"
-  | Map_of (key, value) -> "Map<" ^ spelling key ^ ", " ^ spelling value ^ ">"
-  | Set_of item -> "Set<" ^ spelling item ^ ">"
   | Union union -> union.name
 
 let tags (union : union) : string list = List.sort String.compare (Long_lists.map (fun (v : variant) -> v.tag) union.variants)
@@ -44,8 +38,6 @@ let rec identity = function
   | Record fields ->
     let spelled = Long_lists.map (fun (name, field) -> name ^ ": " ^ identity field) fields in
     "{ " ^ String.concat ", " (List.sort String.compare spelled) ^ " }"
-  | Map_of (key, value) -> "Map<" ^ identity key ^ ", " ^ identity value ^ ">"
-  | Set_of item -> "Set<" ^ identity item ^ ">"
   | Union union ->
     let variant (v : variant) = identity (Record (("tag", Text) :: v.payload)) ^ " " ^ v.tag in
     "union " ^ String.concat " | " (List.sort String.compare (Long_lists.map variant union.variants))

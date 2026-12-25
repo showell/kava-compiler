@@ -7,10 +7,10 @@ let of_item (shape : Kava_types.shape) : t option =
   | Whole I64 -> Some Words
   | Boolean -> Some Bytes
   | Text | Array_of _ | Record _ -> Some Values
-  | Big | Map_of _ | Set_of _ | Union _ -> None
+  | Big | Union _ -> None
 
 let is_laid_out (item : Kava_types.shape) : bool =
-  match Value_kind.of_shape item with Some (Map _ | Set _) | None -> false | Some _ -> true
+  Option.is_some (Value_kind.of_shape item)
 
 let code = function
   | Doubles | Integer_doubles -> Arrays_runtime.numbers_code

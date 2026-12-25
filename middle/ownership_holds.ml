@@ -21,7 +21,7 @@ let rec reach_start (tree : Ast.expression) =
 
 let is_part_method method_name : bool =
   match method_name with
-  | "get" | "find" | "findLast" | "filter" | "values" | "entries" | "flat" | "toSorted" | "toReversed" | "toSpliced" | "with" -> true
+  | "find" | "findLast" | "filter" | "flat" | "toSorted" | "toReversed" | "toSpliced" | "with" -> true
   | _ -> false
 
 let visited_parameters method_name count =
@@ -35,9 +35,6 @@ let is_value (shape : Kava_types.shape option) : bool = Ownership_paths.is_value
 
 let got_shape (shape : Kava_types.shape) method_name : Kava_types.shape option =
   match (shape, method_name) with
-  | Map_of (_, value), "get" -> Some value
-  | Map_of (_, value), "values" -> Some (Array_of value)
-  | Map_of _, "entries" -> Some shape
   | Array_of item, "find" -> Some item
   | _ -> None
 
@@ -53,8 +50,7 @@ let are_items_values (shape : Kava_types.shape option) : bool =
   match shape with
   | Some (Array_of item) -> is_value (Some item)
   | Some (Record fields) -> List.for_all (fun (_, field) -> is_value (Some field)) fields
-  | Some (Map_of (_, value)) -> is_value (Some value)
-  | Some (Set_of _ | Text | Number | Whole _ | Boolean | Big | Union _) -> true
+  | Some (Text | Number | Whole _ | Boolean | Big | Union _) -> true
   | None -> false
 
 let held_name (tree : Ast.expression) (flow : flow) =
@@ -128,7 +124,6 @@ let part_kept (root : tracked) reach =
     match reach with
     | Item -> (Printf.sprintf "`%s[...]`" name, Printf.sprintf "take it out (`%s.take(i)`)" name)
     | Field key -> (Printf.sprintf "`%s.%s`" name key, Printf.sprintf "hand `%s` over whole" name)
-    | Got "get" -> (Printf.sprintf "`%s.get(...)`" name, Printf.sprintf "take it out (`%s.take(k)`)" name)
     | Got method_name -> (Printf.sprintf "`%s.%s(...)`" name method_name, Printf.sprintf "take each item out (`%s.take(...)`)" name)
   in
   if root.mode = Lent_parameter then Printf.sprintf "%s is lent by `%s`, which is lent, and this use would keep it: use it in place" what name
@@ -136,7 +131,7 @@ let part_kept (root : tracked) reach =
 
 let is_changing_method method_name : bool =
   match method_name with
-  | "push" | "pop" | "shift" | "unshift" | "splice" | "sort" | "reverse" | "fill" | "copyWithin" | "set" | "delete" | "clear" | "add" | "take" -> true
+  | "push" | "pop" | "shift" | "unshift" | "splice" | "sort" | "reverse" | "fill" | "copyWithin" | "take" -> true
   | _ -> false
 
 let held_change_met (held : reached option) ~place ~change (flow : flow) =

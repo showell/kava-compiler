@@ -96,8 +96,11 @@ let wantless_places (statements : statement list) (comparators : (Binding.t * de
     comparators;
   places
 
+let named_binding (pattern : pattern) : (Binding.t * string * Source_position.t) option =
+  match pattern with Leaf (To_name (name, Local { binding; _ }, at)) -> Some (binding, name, at) | _ -> None
+
 let add_pattern table (pattern : pattern) =
-  List.iter (fun (binding, _, position) -> Binding_table.replace table binding position) (Map_forms.pattern_bindings pattern)
+  Option.iter (fun (binding, _, position) -> Binding_table.replace table binding position) (named_binding pattern)
 
 let rec statement_declarations table (s : statement) =
   match s with

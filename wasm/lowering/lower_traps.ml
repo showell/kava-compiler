@@ -217,19 +217,9 @@ let unit_checked e traps (trap : Trap.t) ~unit =
   trapped_when e message;
   local_get e unit
 
-let missing_checked e traps (trap : Trap.t) ~found =
-  Trap_outcomes.recorded traps.outcomes trap Checked;
-  let message = match traps.census.messages trap with
-    | Trap_texts.Missing_message text -> text
-    | _ -> failwith "lowering bug: a Map's get trap with no missing message"
-  in
-  local_get e found;
-  numeric e Numeric_op.I32_eqz;
-  trapped_when e message
-
 let is_lowered (operation : Trap.operation) : bool =
   match operation with
   | Kept _ -> true
   | Integer_trap ((Overflow | Remainder | Negated | Compound _ | Stepped _ | Converted | Divided | Floored | Wrapped | Absolute), _) -> true
-  | Item_trap (Indexed | Stored | Missing | Text_read) -> true
+  | Item_trap (Indexed | Stored | Text_read) -> true
   | Integer_trap (Powered, _) | Narrowed _ -> false

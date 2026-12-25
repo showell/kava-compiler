@@ -157,7 +157,7 @@ let rec item_layout (item : Classes.t) : (Ir.item_layout * Ir.register_class) op
   | Text -> Some (Word, Reference_class)
   | Boolean -> Some (Byte, Boolean_class)
   | Array inner -> Option.map (fun _ -> (Ir.Word, Ir.Reference_class)) (item_layout inner)
-  | Integer I32 | Record _ | Map _ | Set _ -> None
+  | Integer I32 | Record _ -> None
 
 let class_of_class (c : Classes.t) : Ir.register_class option =
   match c with
@@ -166,7 +166,7 @@ let class_of_class (c : Classes.t) : Ir.register_class option =
   | Text -> Some Reference_class
   | Number -> Some Double_class
   | Array item when item_layout item <> None -> Some Reference_class
-  | Array _ | Record _ | Map _ | Set _ -> None
+  | Array _ | Record _ -> None
 
 let class_of_held (h : Counted_tree.held) : Ir.register_class option = match h with Static c -> class_of_class c | Dynamic -> Some Integer_class
 

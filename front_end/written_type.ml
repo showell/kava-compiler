@@ -2,7 +2,7 @@ type hold = Own_type | Lent_type
 
 type t = { hold : hold option; form : form; position : Source_position.t }
 
-and form = Builtin of builtin | Named of string | Array_of of t | Record of field list | Map_type of { key : t; value : t } | Set_type of t
+and form = Builtin of builtin | Named of string | Array_of of t | Record of field list
 
 and builtin = Number_word | I32_word | I64_word | String_word | Boolean_word | Bigint_word
 
@@ -52,8 +52,6 @@ let builtin_spelling (builtin : builtin) =
   | Boolean_word -> "boolean"
   | Bigint_word -> "bigint"
 
-let is_key (builtin : builtin) : bool = match builtin with String_word | I32_word | I64_word -> true | Number_word | Boolean_word | Bigint_word -> false
-
 let rec spelling (written : t) =
   match written.form with
   | Builtin builtin -> builtin_spelling builtin
@@ -62,67 +60,30 @@ let rec spelling (written : t) =
   | Record fields ->
     let spelled = Long_lists.map (fun (field : field) -> field.name ^ ": " ^ spelling field.written) fields in
     "{ " ^ String.concat ", " (List.sort String.compare spelled) ^ " }"
-  | Map_type { key; value } -> "Map<" ^ spelling key ^ ", " ^ spelling value ^ ">"
-  | Set_type item -> "Set<" ^ spelling item ^ ">"
 
-let rec owing_at tokens at =
+let rec read tokens at =
   let hold, after_word = match kind_at tokens at with Lexer.Name "own" -> (Some Own_type, at + 1) | Lexer.Name "lent" -> (Some Lent_type, at + 1) | _ -> (None, at) in
-  let* primary, owed = primary_at tokens after_word in
+  let* primary = primary_at tokens after_word in
   let held (inner : t) : t = match hold with Some _ -> { inner with hold; position = position_at tokens at } | None -> inner in
   let rec arrays (inner : t) next =
     if is_punct tokens next "[" && is_punct tokens (next + 1) "]" then arrays { hold = None; form = Array_of inner; position = inner.position } (next + 2)
-    else Ok ({ read = held inner; next }, 0)
+    else Ok { read = held inner; next }
   in
-  if owed > 0 then Ok ({ primary with read = held primary.read }, owed) else arrays primary.read primary.next
-
-and read tokens at =
-  let* reading, owed = owing_at tokens at in
-  if owed > 0 then refused reading.next "a `>` too many: this `>` closes more type lists than are open" else Ok reading
+  arrays primary.read primary.next
 
 and primary_at tokens at =
   let position = position_at tokens at in
   let made form next = { read = { hold = None; form; position }; next } in
   match kind_at tokens at with
-  | Lexer.Name "Map" when is_punct tokens (at + 1) "<" ->
-    let* key = key_at tokens (at + 2) in
-    if not (is_punct tokens key.next ",") then refused key.next "expected `,` after a Map's key type: `Map<string, i64>`"
-    else
-      let* value, owed = owing_at tokens (key.next + 1) in
-      let* next, owed = closed_at tokens value.next ~owed in
-      Ok (made (Map_type { key = key.read; value = value.read }) next, owed)
-  | Lexer.Name "Set" when is_punct tokens (at + 1) "<" ->
-    let* item = key_at tokens (at + 2) in
-    let* next, owed = closed_at tokens item.next ~owed:0 in
-    Ok (made (Set_type item.read) next, owed)
-  | Lexer.Name word -> Ok (made (match builtin_word word with Some builtin -> Builtin builtin | None -> Named word) (at + 1), 0)
+  | Lexer.Name ("Map" | "Set") when is_punct tokens (at + 1) "<" -> refused at "unsupported: a Map or Set type: Maps and Sets are not in kava yet: hold the entries in an array of records"
+  | Lexer.Name word -> Ok (made (match builtin_word word with Some builtin -> Builtin builtin | None -> Named word) (at + 1))
   | Lexer.Punct "(" ->
     let* inner = read tokens (at + 1) in
-    if is_punct tokens inner.next ")" then Ok ({ inner with next = inner.next + 1 }, 0)
+    if is_punct tokens inner.next ")" then Ok { inner with next = inner.next + 1 }
     else refused inner.next "expected `)` to close a type"
-  | Lexer.Punct "{" -> let* fields = record_at tokens (at + 1) in Ok (made (Record fields.read) fields.next, 0)
+  | Lexer.Punct "{" -> let* fields = record_at tokens (at + 1) in Ok (made (Record fields.read) fields.next)
   | Lexer.Text _ -> refused at literal_type_refusal
   | _ -> refused at "expected a type"
-
-and key_at tokens at =
-  let* reading = read tokens at in
-  match reading.read.form with
-  | Builtin builtin when is_key builtin -> Ok reading
-  | Named named ->
-    refused at
-      (String.concat " "
-         [ "a Map's key or a Set's item is `string`, `i32` or `i64` written out,"; "not a name (`" ^ named ^ "`), even one that aliases a string:";
-           "write the type itself, or key an object by a string or an integer id" ])
-  | _ ->
-    refused at
-      (String.concat " "
-         [ "a Map's key or a Set's item is a string, an i32 or an i64,"; "not " ^ spelling reading.read ^ ":";
-           "a number may be NaN or -0, and an object is keyed by its identity:"; "key by a string or an integer id" ])
-
-and closed_at tokens at ~owed =
-  match kind_at tokens at with
-  | Lexer.Punct (">" | ">>" | ">>>" as closers) ->
-    if owed + 1 = String.length closers then Ok (at + 1, 0) else Ok (at, owed + 1)
-  | _ -> refused at "expected `>` to close a Map's or a Set's type"
 
 and record_at tokens at =
   let rec fields written at =

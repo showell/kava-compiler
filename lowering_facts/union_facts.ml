@@ -65,7 +65,7 @@ let literal_parts fields (parts : Ast.object_part list) : Ast.object_part list =
         | Boolean -> Boolean false
         | Number -> Number (0.0, Decimal, made_here)
         | Whole _ -> Number (0.0, Integer, made_here)
-        | Text | Big | Array_of _ | Record _ | Map_of _ | Set_of _ | Union _ ->
+        | Text | Big | Array_of _ | Record _ | Union _ ->
           invalid_arg ("Union_facts: the payload field of no scalar type " ^ Kava_types.spelling shape)
       in
       let missing =
@@ -80,8 +80,6 @@ let rec lowered (shape : Kava_types.shape) : Kava_types.shape =
   match shape with
   | Union union -> Record (record_fields union)
   | Array_of item -> let l = lowered item in if l == item then shape else Array_of l
-  | Set_of item -> let l = lowered item in if l == item then shape else Set_of l
-  | Map_of (key, value) -> let l = lowered value in if l == value then shape else Map_of (key, l)
   | Record fields -> (
       match Fields_memo.find_opt lowered_records fields with
       | Some found -> if found == fields then shape else Record found

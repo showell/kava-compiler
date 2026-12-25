@@ -60,7 +60,7 @@ const BUILTINS = [
 const KAVA_COMING = "Coming: this build doesn't run Kava yet. The playground will run kava's checks, then the VM; until then a program whose first line starts \"// Kava:\" is refused. What the language adds:";
 const KAVA_FEATURES = [
   ["i32, i64, number, string, boolean", "the scalar types; i32 and i64 are whole numbers that trap on overflow, an exact widening happens by itself, and any other conversion is written by name: toI32, toI64, toNumber"],
-  ["string[], { x: i64, y: i64 }, Map<string, i64>, Set<i64>", "arrays, records, Maps and Sets of a type; a Map's keys and a Set's items are strings or integers"],
+  ["string[], { x: i64, y: i64 }", "arrays and records of a type"],
   ["function f(xs: string[], n: i64): i64, let count: i64 = 0", "a type goes after a parameter, after the parameters for the result (void when there is none), and after a let's or a const's name; each value that reaches a typed place is proved to fit"],
   ["requires 1 <= width, ensures result >= 0", "contracts after the result type, integer comparisons joined by && and ||; a requires is proved at every call and an ensures at every return, so nothing is checked as it runs"],
   ["cost constant, logarithmic(e), linear(e), linearithmic(e), quadratic(e)", "a cost claim in the size e, and an exact one: kava refuses a body that costs more, and a claim looser than the cheapest class that holds"],

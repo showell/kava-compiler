@@ -8,8 +8,6 @@ let rec written_name = function
   | (Number | Whole _ | Text | Boolean | Big) as scalar -> Kava_types.spelling scalar
   | Array_of inner -> written_name inner ^ "[]"
   | Record fields -> "{ " ^ String.concat ", " (Long_lists.map (fun (name, field) -> name ^ ": " ^ written_name field) fields) ^ " }"
-  | Map_of (key, value) -> "Map<" ^ written_name key ^ ", " ^ written_name value ^ ">"
-  | Set_of item -> "Set<" ^ written_name item ^ ">"
   | Union union -> union.name
 
 let is_changeable shape : bool = not (Kava_types.is_value shape)
