@@ -3,7 +3,8 @@
 How the compiler is worked on: Steve's standing calls, the order of work,
 and the day-to-day commands. The language is [LANGUAGE.md](LANGUAGE.md),
 the layers are [ARCHITECTURE.md](ARCHITECTURE.md), the band's design and
-where it stands are [BAND.md](BAND.md) and queue item q283, the gates are
+where it stands are [BAND.md](BAND.md) and queue item q283, the front
+end's is [FRONT_END.md](FRONT_END.md), the gates are
 [GATES.md](GATES.md), and races are [RACES.md](RACES.md). Owed work is the
 queue (`shale cookbook:queue.shale queue=kava do=list`); landed work is git.
 
@@ -87,13 +88,19 @@ item.
 ask questions and be skeptical of the code."). A session starts from the
 code as it is, and a structure inherited from the Roc port reads as a
 decision when it may be an accident. Before building on a structure, ask
-whether we would write it today. Two moments get a note before any code:
+whether we would write it today.
 
-- **A change to a type's shape:** the type now, the type proposed, and the
-  illegal states each allows (Steve agreed 12-22). Shapes are where copies
-  start.
-- **A new tool or check:** the moment an agent needs it, and what answers
-  that moment today.
+**Types are the design, and they change freely** (Steve 12-25: "We need to
+change types aggressively to improve the compiler. The simpler we make the
+types, then the less surface area there will be for bugs."). Each layer
+holds values of one type, and every transformation goes from one layer's
+type to the next's (ARCHITECTURE.md's layer rule). A type change needs no
+note to Steve. It gets a brief design note on the types (the type now, the
+type proposed, the illegal states each allows), reviewed by a cold review
+agent before code. A deep decision, one that sets the language or a
+layer's shape for a long time, still goes to Steve. A new tool or check
+names its need first: the moment an agent needs it, and what answers that
+moment today.
 
 **Rows, not columns** (12-19). The compiler is a grid: each row is a layer
 (parsing, the middle, the band), each column a family of the language
@@ -114,9 +121,10 @@ race drive changes at the correct layer of the compiler."
 
 **Reviews:** non-trivial design and code gets a review against a careful
 brief (Steve 12-20), written before the code, revised after; the brief names
-the known unknowns. Without a review lane, a session whose context was just
-cleared is the fresh pair of eyes and reviews itself (Steve 12-21: "There's
-no need for you to delegate review. Your context is already cleared."). Each finding is written
+the known unknowns. Review agents are cheap, so use
+them liberally (Steve 12-25: "We have plenty of tokens for review agents,
+so you can use reviews pretty liberally."). They only read: the writing,
+the design and the commits stay with the session. Each finding is written
 as three things before any code moves: the symptom, the fact that was wrong,
 and where that fact lives. A fix that would add a copy of the fact goes to
 Steve as a question, not into a commit (Steve 12-21, after q325's review
