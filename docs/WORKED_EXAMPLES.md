@@ -75,7 +75,7 @@ An enforced principle shrinks memory.
 
 **The principle.** Kava must solve every problem JS solves, just not in
 every way JS solves it (Steve). One construct per problem means one thing
-for every reader to check: the backends, the VM, strip mode, checked mode.
+for every reader to check: the middle, the backends and the VM.
 A second way to write the same program is a copy in the language.
 
 **In the compiler.** A construct kava doesn't need is refused by name
