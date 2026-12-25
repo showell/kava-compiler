@@ -12,7 +12,7 @@ function sorted() {
 }
 
 function handed() {
-      let edges = [1, 2];
+  own let edges = [1, 2];
   return count(    edges);
 }
 

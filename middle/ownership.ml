@@ -40,7 +40,7 @@ let declared_shapes_noted (resolved : Resolve.resolved_program) walk =
   Tree_nodes.iter
     (fun node ->
       match node with
-      | A_statement (Declare (_, declarators)) ->
+      | A_statement ((Declare _ | Declare_owned _) as declaring) -> let declarators = Ast.declarators declaring in
         List.iter
           (fun (declarator : Ast.declarator) ->
             match declarator.pattern with
@@ -73,7 +73,8 @@ let found_with_spends (reader : Reader_facts.t) (types : Tree_types.t) (resolved
   List.iter
     (fun (statement : Ast.statement) ->
       match statement with
-      | Declare (_, declarators) ->
+      | (Declare _ | Declare_owned _) as declaring ->
+        let declarators = Ast.declarators declaring in
         List.iter
           (fun (declarator : Ast.declarator) ->
             match declarator.pattern with Leaf (To_name (_, _, at)) -> Ownership_paths.add_made_once walk at | _ -> ())

@@ -1,12 +1,11 @@
 kava-reader 1
 file	"inout-twice.kava"
-strip_edits	6
+strip_edits	5
 strip_edits	0	{start=24, end=34, text=""}
 strip_edits	1	{start=38, end=48, text=""}
 strip_edits	2	{start=49, end=55, text=""}
-strip_edits	3	{start=94, end=98, text=""}
-strip_edits	4	{start=107, end=117, text=""}
-strip_edits	5	{start=132, end=138, text=""}
+strip_edits	3	{start=107, end=117, text=""}
+strip_edits	4	{start=132, end=138, text=""}
 uses	12
 uses	0	{name="append", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=4, line=1, column=23, role=Bound, code=Ordinary}
@@ -38,8 +37,6 @@ functions	1
 functions	0	{name="append", first=19, past=33}
 bodies_typed	1
 bodies_typed	0	{first=19, past=33, typed=true}
-owned_declared	1
-owned_declared	0	{index=36, fixed=false}
 argument_holds	1
 argument_holds	0	{index=49, hold=InOut}
 drafted	0

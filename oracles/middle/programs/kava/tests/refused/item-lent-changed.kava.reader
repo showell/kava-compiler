@@ -1,8 +1,7 @@
 kava-reader 1
 file	"item-lent-changed.kava"
-strip_edits	2
-strip_edits	0	{start=228, end=232, text=""}
-strip_edits	1	{start=269, end=274, text=""}
+strip_edits	1
+strip_edits	0	{start=269, end=274, text=""}
 uses	12
 uses	0	{name="f", index=1, line=3, column=10, role=Bound, code=Ordinary}
 uses	1	{name="rows", index=4, line=3, column=17, role=Bound, code=Ordinary}
@@ -34,8 +33,6 @@ functions	1
 functions	0	{name="f", first=7, past=26}
 bodies_typed	1
 bodies_typed	0	{first=7, past=26, typed=false}
-owned_declared	1
-owned_declared	0	{index=29, fixed=true}
 argument_holds	1
 argument_holds	0	{index=43, hold=Lent}
 drafted	0

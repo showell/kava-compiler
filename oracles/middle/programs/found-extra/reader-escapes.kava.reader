@@ -1,10 +1,9 @@
 kava-reader 1
 file	"reader-escapes.kava"
-strip_edits	4
+strip_edits	3
 strip_edits	0	{start=423, end=431, text=""}
 strip_edits	1	{start=432, end=440, text=""}
 strip_edits	2	{start=440, end=481, text=""}
-strip_edits	3	{start=519, end=523, text=""}
 uses	10
 uses	0	{name="label", index=1, line=2, column=10, role=Bound, code=Ordinary}
 uses	1	{name="s", index=3, line=2, column=16, role=Bound, code=Ordinary}
@@ -31,8 +30,6 @@ functions	1
 functions	0	{name="label", first=18, past=21}
 bodies_typed	1
 bodies_typed	0	{first=18, past=21, typed=true}
-owned_declared	1
-owned_declared	0	{index=29, fixed=false}
 argument_holds	0
 drafted	0
 contracts	Proved

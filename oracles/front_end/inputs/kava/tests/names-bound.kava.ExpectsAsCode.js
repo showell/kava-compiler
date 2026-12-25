@@ -6,7 +6,7 @@ function keep(own text: string[]): number {
 }
 
 // `own x` hands over the `own let x`; the block's `const x` is out of scope.
-    let x: string[] = ["a"];
+own let x: string[] = ["a"];
 {
   const x: string[] = ["b"];
   print_line(`${x.length}`);

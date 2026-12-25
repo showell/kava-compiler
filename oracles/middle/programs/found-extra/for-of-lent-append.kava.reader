@@ -1,9 +1,7 @@
 kava-reader 1
 file	"for-of-lent-append.kava"
-strip_edits	3
-strip_edits	0	{start=136, end=140, text=""}
-strip_edits	1	{start=225, end=229, text=""}
-strip_edits	2	{start=278, end=283, text=""}
+strip_edits	1
+strip_edits	0	{start=278, end=283, text=""}
 uses	13
 uses	0	{name="joined", index=1, line=2, column=10, role=Bound, code=Ordinary}
 uses	1	{name="rows", index=4, line=2, column=22, role=Bound, code=Ordinary}
@@ -36,9 +34,6 @@ functions	1
 functions	0	{name="joined", first=7, past=31}
 bodies_typed	1
 bodies_typed	0	{first=7, past=31, typed=false}
-owned_declared	2
-owned_declared	0	{index=9, fixed=false}
-owned_declared	1	{index=34, fixed=true}
 argument_holds	1
 argument_holds	0	{index=54, hold=Lent}
 drafted	0

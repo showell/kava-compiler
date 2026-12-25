@@ -20,7 +20,7 @@ function written(own text: string): i64 {
 function report(flag: boolean): i64 {
   let total: i64 = 0;
 //@ repeat
-      let part_K = "";
+  own let part_K = "";
   part_K = part_K + "ab";
   part_K += "c";
   if (flag) {

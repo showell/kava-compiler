@@ -107,6 +107,7 @@ and statement w (s : statement) =
       bound w binding value
   | Effect wr -> written w wr
   | Expression e -> expression w e
+  | Declare_owned owned -> statement w (Ast.declared_view owned)
   | Declare (_, declarators) ->
       List.iter
         (fun (d : declarator) ->

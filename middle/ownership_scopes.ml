@@ -4,11 +4,10 @@ let scope base names : scope = { base; count = List.length names }
 
 let shared_hold name : Ownership_facts.parameter_hold = { name; hold = Shared }
 
-let owned_declared ~name ~slot ~(at : Source_position.t) ~count ~(init : Ast.expression option) (flow : flow) =
+let owned_declared ~name ~slot ~(at : Source_position.t) ~(init : Ast.expression option) (flow : flow) =
   match Ownership_facts.owned_at (facts flow.walk) at.offset with
   | None -> flow
   | Some fact ->
-    if count > 1 then Ownership_names.refuse at "`own let` and `own const` declare one name";
     let mode = if fact.is_fixed then Owned_const else Owned in
     let shape : Kava_types.shape option =
       match (fact.shape, init) with
@@ -43,13 +42,13 @@ let hoisted_flow statements flow =
   List.fold_left
     (fun flow (statement : Ast.statement) ->
       match statement with
-      | Declare (_, declarators) ->
-        let count = List.length declarators in
+      | (Declare _ | Declare_owned _) as declaring ->
+        let declarators = Ast.declarators declaring in
         List.fold_left
           (fun flow (declarator : Ast.declarator) ->
             match declarator.pattern with
             | Leaf (To_name (name, slot, at)) -> (
-              let flow = owned_declared ~name ~slot ~at ~count ~init:declarator.init flow in
+              let flow = owned_declared ~name ~slot ~at ~init:declarator.init flow in
               match declarator.init with Some (Function definition) -> callee_known ~name ~slot ~definition flow | _ -> flow)
             | _ -> flow)
           flow declarators

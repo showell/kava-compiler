@@ -52,6 +52,11 @@ and statement (scopes : scopes) (source : Ast.js_statement) : Ast.js_statement =
   | Expression tree -> Expression (expression scopes tree)
   | Effect w -> Effect (write scopes w)
   | Declare (binding, declarations) -> Declare (binding, Long_lists.map (declarator scopes) declarations)
+  | Declare_owned owned -> (
+    let resolved = declarator scopes (Ast.owned_declarator owned) in
+    match resolved.pattern with
+    | Leaf (To_name (_, slot, _)) -> Declare_owned { owned with slot; value = resolved.init }
+    | _ -> invalid_arg "Resolve: an owned declaration declares a name")
   | Function_declaration declared ->
     Function_declaration { definition = function_definition scopes declared.definition; slot = slot scopes declared.definition.name }
   | If (test, yes, no) -> If (expression scopes test, statement scopes yes, statement scopes no)

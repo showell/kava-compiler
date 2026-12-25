@@ -533,6 +533,7 @@ and statement st u (s : statement) =
   match s with
   | Expression e -> ignore (value st u e)
   | Effect w -> written st u w
+  | Declare_owned owned -> statement st u (Ast.declared_view owned)
   | Declare (_, declarators) ->
       List.iter
         (fun (d : declarator) ->

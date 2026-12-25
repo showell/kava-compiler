@@ -910,6 +910,7 @@ and statement b (s : Ast.statement) : statement list =
   | Effect (Assign { target = To_name (name, Local { binding; _ }, _); _ } as w) when is_text_binding b binding -> [ text_write b w name binding ]
   | Effect w -> [ written b w ]
   | Expression e -> [ Run (part b (value b) e) ]
+  | Declare_owned owned -> statement b (Ast.declared_view owned)
   | Declare ((Let | Const), declarators) ->
       Long_lists.concat_map
         (fun (d : Ast.declarator) ->

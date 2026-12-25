@@ -117,14 +117,15 @@ let within_loop targets = match targets with t :: _ -> t.within_loop | [] -> fal
 
 let rec stmt w ~recording targets (s : statement) live =
   (match s with
-   | (Expression _ | Effect _ | Declare _) when recording ->
+   | (Expression _ | Effect _ | Declare _ | Declare_owned _) when recording ->
        Statements.replace w.after s (live_holders w live);
        if within_loop targets then Statements.replace w.looped s ()
    | _ -> ());
   match s with
   | Expression e -> expr w ~recording e live
   | Effect wr -> write_live w ~recording wr live
-  | Declare (_, declarators) ->
+  | (Declare _ | Declare_owned _) as declaring ->
+      let declarators = Ast.declarators declaring in
       List.fold_left
         (fun live (d : declarator) ->
           match d.pattern, d.init with
@@ -232,8 +233,8 @@ type t = {
 
 let rec declared add (s : statement) =
   match s with
-  | Declare (_, declarators) ->
-      List.iter (fun (d : declarator) -> match d.pattern with Leaf (To_name (name, Local { binding; _ }, _)) -> add binding name | _ -> ()) declarators
+  | (Declare _ | Declare_owned _) as declaring ->
+      List.iter (fun (d : declarator) -> match d.pattern with Leaf (To_name (name, Local { binding; _ }, _)) -> add binding name | _ -> ()) (Ast.declarators declaring)
   | If (_, a, b) -> declared add a; declared add b
   | While { body; _ } -> declared add body
   | For { init; body; _ } -> declared add init; declared add body
@@ -314,13 +315,13 @@ let freeable_after t (statement : statement) : (int * bool) list =
   | None -> []
   | Some live ->
       let target, whole_value, whole_write =
-        match statement with
-        | Declare (_, [ { pattern = Leaf (To_name (_, Local { binding; _ }, _)); init = Some value; _ } ]) -> (Some binding, Some value, None)
-        | Effect (Assign { target = To_name (_, Local { binding; _ }, _); operator = Set; value; _ }) -> (Some binding, Some value, None)
-        | Effect (Assign { target = To_name (_, Local { binding; _ }, _); operator = Combine _; _ } as appended) -> (Some binding, None, Some appended)
+        match (statement, Ast.declarators statement) with
+        | (Declare _ | Declare_owned _), [ { pattern = Leaf (To_name (_, Local { binding; _ }, _)); init = Some value; _ } ] -> (Some binding, Some value, None)
+        | Effect (Assign { target = To_name (_, Local { binding; _ }, _); operator = Set; value; _ }), _ -> (Some binding, Some value, None)
+        | Effect (Assign { target = To_name (_, Local { binding; _ }, _); operator = Combine _; _ } as appended), _ -> (Some binding, None, Some appended)
         | _ -> (None, None, None)
       in
-      let roots = match statement with Expression e -> [ e ] | Effect wr -> write_parts wr | Declare (_, ds) -> List.filter_map (fun (d : declarator) -> d.init) ds | _ -> [] in
+      let roots = match statement with Expression e -> [ e ] | Effect wr -> write_parts wr | Declare _ | Declare_owned _ -> List.filter_map (fun (d : declarator) -> d.init) (Ast.declarators statement) | _ -> [] in
       let written = match whole_value with Some v when Statements.mem t.looped statement -> fresh_parts t v | Some v -> [ v ] | None -> [] in
       let found = ref [] in
       let judged n ~is_whole =

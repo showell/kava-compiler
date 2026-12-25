@@ -104,7 +104,7 @@ let add_pattern table (pattern : pattern) =
 
 let rec statement_declarations table (s : statement) =
   match s with
-  | Declare (_, declarators) -> List.iter (fun (d : declarator) -> add_pattern table d.pattern) declarators
+  | (Declare _ | Declare_owned _) as declaring -> List.iter (fun (d : declarator) -> add_pattern table d.pattern) (Ast.declarators declaring)
   | If (_, a, b) -> statement_declarations table a; statement_declarations table b
   | While { body; _ } -> statement_declarations table body
   | For { init; body; _ } -> statement_declarations table init; statement_declarations table body

@@ -80,7 +80,6 @@ bodies_typed	1	{first=70, past=75, typed=true}
 bodies_typed	2	{first=91, past=97, typed=false}
 bodies_typed	3	{first=81, past=99, typed=false}
 bodies_typed	4	{first=155, past=165, typed=false}
-owned_declared	0
 argument_holds	1
 argument_holds	0	{index=114, hold=InOut}
 drafted	0

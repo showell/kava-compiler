@@ -1,10 +1,9 @@
 kava-reader 1
 file	"holes-p20_take_past.kava"
-strip_edits	4
+strip_edits	3
 strip_edits	0	{start=12, end=17, text=""}
-strip_edits	1	{start=22, end=26, text=""}
-strip_edits	2	{start=34, end=41, text=""}
-strip_edits	3	{start=57, end=62, text=""}
+strip_edits	1	{start=34, end=41, text=""}
+strip_edits	2	{start=57, end=62, text=""}
 uses	8
 uses	0	{name="g", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=9, line=2, column=13, role=Bound, code=Ordinary}
@@ -30,8 +29,6 @@ functions	1
 functions	0	{name="g", first=7, past=33}
 bodies_typed	1
 bodies_typed	0	{first=7, past=33, typed=true}
-owned_declared	1
-owned_declared	0	{index=9, fixed=true}
 argument_holds	0
 drafted	0
 contracts	Proved

@@ -34,7 +34,6 @@ functions	1	{name="g", first=30, past=47}
 bodies_typed	2
 bodies_typed	0	{first=15, past=22, typed=false}
 bodies_typed	1	{first=30, past=47, typed=true}
-owned_declared	0
 argument_holds	0
 drafted	0
 contracts	Proved

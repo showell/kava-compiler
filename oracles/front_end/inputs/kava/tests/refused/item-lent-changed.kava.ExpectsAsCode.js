@@ -5,5 +5,5 @@ function f(lent rows) {
   return rows.length;
 }
 
-    const table = [[1]];
+own const table = [[1]];
 print_line(`${f(     table)}`);

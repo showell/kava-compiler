@@ -267,7 +267,7 @@ let kinds' = ref ((Rdict.empty)) in
 List.iter (fun statement ->
 begin
 (match statement with
-| Ast.Declare (binding, declarators) when ((binding) <> (Ast.Let)) -> (begin
+| (Ast.Declare (binding, _) | Ast.Declare_owned { binding; _ }) when ((binding) <> (Ast.Let)) -> (begin
 List.iter (fun (declarator : Ast.js_declarator) ->
 begin
 List.iter (fun name ->
@@ -276,7 +276,7 @@ kinds' := (Rdict.insert (!kinds') (name) ((kind_of_binding (binding))));
 ()
 end) (Ast.pattern_names declarator.pattern);
 ()
-end) declarators;
+end) (Ast.declarators statement);
 ()
 end)
 | _ -> (()))
@@ -1103,6 +1103,7 @@ let done_ = (expression_compiled (state) ((Ast.Written (Ast.Nested w)))) in
 (compiled ((done_ : compiled).state) ((Emitted_ops.append ((done_ : compiled).ops) (Do (Bytecode.Pop)))))
 end)
 | Ast.Declare (_, declarators) -> ((declarations (state) (declarators)))
+| Ast.Declare_owned (owned) -> ((statement_compiled (state) ((Ast.declared_view owned))))
 | Ast.Function_declaration _ -> ((compiled (state) (Emitted_ops.empty)))
 | Ast.If (test, yes, no) -> (begin
 let tested = (expression_compiled (state) (test)) in

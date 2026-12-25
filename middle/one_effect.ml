@@ -12,6 +12,10 @@ and statement (given : js_statement) : statement =
   match given with
   | Expression tree -> Expression (expression tree)
   | Effect w -> Effect (write w)
+  | Declare_owned owned -> (
+    match declarator (Ast.owned_declarator owned) with
+    | { pattern = Leaf (To_name (_, slot, _)); written; init; _ } -> Declare_owned { binding = owned.binding; name = owned.name; slot; position = owned.position; written; value = init }
+    | _ -> invalid_arg "One_effect: an owned declaration declares a name")
   | Declare (binding, declarators) -> Declare (binding, Long_lists.map declarator declarators)
   | Function_declaration declared -> Function_declaration { definition = function_shape declared.definition; slot = declared.slot }
   | If (test, yes, no) ->

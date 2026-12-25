@@ -23,7 +23,6 @@ functions	1
 functions	0	{name="bump", first=10, past=17}
 bodies_typed	1
 bodies_typed	0	{first=10, past=17, typed=false}
-owned_declared	0
 argument_holds	0
 drafted	0
 contracts	Proved

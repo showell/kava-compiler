@@ -88,7 +88,6 @@ functions	1	{name="swapped", first=115, past=175}
 bodies_typed	2
 bodies_typed	0	{first=16, past=90, typed=true}
 bodies_typed	1	{first=115, past=175, typed=true}
-owned_declared	0
 argument_holds	0
 drafted	0
 contracts	Proved

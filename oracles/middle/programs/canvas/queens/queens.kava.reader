@@ -3513,7 +3513,6 @@ bodies_typed	55	{first=9473, past=10078, typed=true}
 bodies_typed	56	{first=10089, past=10338, typed=true}
 bodies_typed	57	{first=10349, past=10379, typed=true}
 bodies_typed	58	{first=10390, past=10582, typed=true}
-owned_declared	0
 argument_holds	0
 drafted	0
 contracts	Proved

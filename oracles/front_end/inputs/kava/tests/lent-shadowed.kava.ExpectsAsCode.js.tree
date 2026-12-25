@@ -13,7 +13,7 @@ n	5	1	FunctionDefinition
 a	6	name	g
 n	6	binding	Plain
 a	6	names	rows
-n	6	statements	Declare
+n	6	statements	DeclareOwned
 a	8	1	Let
 n	8	2	Declarator
 n	9	pattern	Leaf
@@ -119,7 +119,7 @@ a	44	4	11	14
 a	3	capture	Captures
 a	3	at	5	1
 a	2	2	Local	0	0
-n	1	statements	Declare
+n	1	statements	DeclareOwned
 a	49	1	Const
 n	49	2	Declarator
 n	50	pattern	Leaf

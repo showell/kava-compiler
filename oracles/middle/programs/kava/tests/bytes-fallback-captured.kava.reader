@@ -53,7 +53,6 @@ functions	1	{name="main", first=50, past=104}
 bodies_typed	2
 bodies_typed	0	{first=25, past=42, typed=true}
 bodies_typed	1	{first=50, past=104, typed=true}
-owned_declared	0
 argument_holds	0
 drafted	0
 contracts	Proved

@@ -30,7 +30,6 @@ functions	1
 functions	0	{name="grow", first=7, past=19}
 bodies_typed	1
 bodies_typed	0	{first=7, past=19, typed=false}
-owned_declared	0
 argument_holds	1
 argument_holds	0	{index=30, hold=InOut}
 drafted	0

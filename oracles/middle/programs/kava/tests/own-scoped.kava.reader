@@ -1,8 +1,7 @@
 kava-reader 1
 file	"own-scoped.kava"
-strip_edits	2
-strip_edits	0	{start=427, end=431, text=""}
-strip_edits	1	{start=466, end=470, text=""}
+strip_edits	1
+strip_edits	0	{start=466, end=470, text=""}
 uses	15
 uses	0	{name="count", index=1, line=5, column=10, role=Bound, code=Ordinary}
 uses	1	{name="list", index=4, line=5, column=20, role=Bound, code=Ordinary}
@@ -40,8 +39,6 @@ bodies_typed	3
 bodies_typed	0	{first=7, past=12, typed=false}
 bodies_typed	1	{first=18, past=34, typed=false}
 bodies_typed	2	{first=40, past=57, typed=false}
-owned_declared	1
-owned_declared	0	{index=42, fixed=false}
 argument_holds	1
 argument_holds	0	{index=54, hold=Owned}
 drafted	0

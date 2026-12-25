@@ -1,2 +1,2 @@
-    const c = [1];
+own const c = [1];
 c = [2];

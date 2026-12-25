@@ -1,8 +1,7 @@
 kava-reader 1
 file	"handover-const-hidden.kava"
-strip_edits	2
-strip_edits	0	{start=176, end=180, text=""}
-strip_edits	1	{start=245, end=249, text=""}
+strip_edits	1
+strip_edits	0	{start=245, end=249, text=""}
 uses	12
 uses	0	{name="keep", index=1, line=2, column=10, role=Bound, code=Ordinary}
 uses	1	{name="text", index=4, line=2, column=19, role=Bound, code=Ordinary}
@@ -31,8 +30,6 @@ functions	1
 functions	0	{name="keep", first=7, past=12}
 bodies_typed	1
 bodies_typed	0	{first=7, past=12, typed=false}
-owned_declared	1
-owned_declared	0	{index=23, fixed=false}
 argument_holds	1
 argument_holds	0	{index=45, hold=Owned}
 drafted	0

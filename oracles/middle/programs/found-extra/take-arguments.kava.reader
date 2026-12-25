@@ -1,7 +1,6 @@
 kava-reader 1
 file	"take-arguments.kava"
-strip_edits	1
-strip_edits	0	{start=150, end=154, text=""}
+strip_edits	0
 uses	14
 uses	0	{name="both", index=1, line=2, column=10, role=Bound, code=Ordinary}
 uses	1	{name="a", index=4, line=2, column=19, role=Bound, code=Ordinary}
@@ -33,8 +32,6 @@ functions	1
 functions	0	{name="both", first=10, past=19}
 bodies_typed	1
 bodies_typed	0	{first=10, past=19, typed=false}
-owned_declared	1
-owned_declared	0	{index=22, fixed=true}
 argument_holds	0
 drafted	0
 contracts	Proved

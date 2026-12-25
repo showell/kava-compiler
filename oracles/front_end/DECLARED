@@ -15,6 +15,7 @@ node	Conditional
 node	Continue
 node	Declarator
 node	Declare
+node	DeclareOwned
 node	Defaulted
 node	Destructure
 node	Empty

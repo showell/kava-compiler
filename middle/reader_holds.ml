@@ -89,15 +89,10 @@ let lending_for_change st =
 
 let owned_marked st =
   let from = S.at st in
-  let declaring = Tokens.next from in
-  let is_const : bool = match (S.token_at st declaring).kind with Name "const" -> true | _ -> false in
   (match S.code st with Ordinary -> () | Ghostly | Clausal -> S.refuse st "a ghost or a clause can't declare an owned value");
   let name_index = Tokens.plus from 2 in
   let is_named : bool = match (S.token_at st name_index).kind with Name word -> not (Reader_words.is_keyword word) | _ -> false in
-  if not is_named then S.refuse st "`own let` and `own const` declare a name: write `own let <name> = ...`";
-  S.add_cuts st [ word_cut st from ];
-  let owned = { Reader_facts.name_offset = Tokens.start_offset (S.tokens st) name_index; is_fixed = is_const } in
-  S.record st (fun b -> { b with owned_declared = owned :: b.owned_declared })
+  if not is_named then S.refuse st (Shared_refusal.refusal_text Owned_declares_name)
 
 type held_word = Own | Lent | In_out | Unheld
 

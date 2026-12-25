@@ -124,6 +124,7 @@ and statement_form parser : Ast.js_statement * state =
     | Punct ";" -> (Ast.Empty, next_state parser)
     | Name "let" -> declaration parser Ast.Let
     | Name "const" -> declaration parser Ast.Const
+    | Name "own" when is_owned_declaration_start parser -> owned_declaration (next_state parser)
     | Name "function" -> function_declaration parser
     | Name "if" -> if_statement parser
     | Name "while" ->
@@ -170,8 +171,11 @@ and block parser : Ast.js_block * state =
   let scope = Option.map Ast.parsed_scope (or_fault (Scope_layout.statements_scope statements)) in
   ({ statements = statements; scope; captures = capture_since closing functions_before }, next_state closing)
 
+and is_owned_declaration_start parser : bool =
+  is_word parser "own" && (next_token parser).before = Lexer.Same_line && match (next_token parser).kind with Name ("let" | "const") -> true | _ -> false
+
 and body_statement parser : Ast.js_statement * state =
-  if is_word parser "let" || is_word parser "const" then
+  if is_word parser "let" || is_word parser "const" || is_owned_declaration_start parser then
     refuse_here parser "SyntaxError: Lexical declaration cannot appear in a single-statement context"
   else if is_word parser "function" then
     refuse_here parser "unsupported: a function declared as the lone body of `if`, `while` or `for` (put it in a block)"
@@ -663,6 +667,17 @@ and object_pattern parser mode : Ast.js_pattern * state =
 and declaration parser binding : Ast.js_statement * state =
   let declared, after = declarators (next_state parser) binding in
   (Ast.Declare (binding, declared), or_fault (end_of_statement after))
+
+and owned_declaration parser : Ast.js_statement * state =
+  let binding = if is_word parser "const" then Ast.Const else Ast.Let in
+  let named = next_state parser in
+  (match (current_token named).kind with Name word when not (is_reserved word) -> () | _ -> refuse_here named (Shared_refusal.refusal_text Owned_declares_name));
+  let declared, after = declarators named binding in
+  match declared with
+  | [ { pattern = Leaf (To_name (name, slot, position)); written; init; _ } ] ->
+    (Ast.Declare_owned { binding; name; slot; position; written; value = init }, or_fault (end_of_statement after))
+  | [ _ ] -> refuse_here named (Shared_refusal.refusal_text Owned_declares_name)
+  | _ -> refuse_here named (Shared_refusal.refusal_text Owned_declares_one)
 
 and declarators parser binding : Ast.js_declarator list * state =
   let rec more parser declared =

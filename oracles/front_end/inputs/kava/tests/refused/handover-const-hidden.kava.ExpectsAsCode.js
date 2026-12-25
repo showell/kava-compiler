@@ -5,7 +5,7 @@ function keep(own text) {
 
 const x = ["a"];
 {
-      let x = ["b"];
+  own let x = ["b"];
   print_line(`${x.length}`);
 }
 print_line(`${keep(    x)}`);

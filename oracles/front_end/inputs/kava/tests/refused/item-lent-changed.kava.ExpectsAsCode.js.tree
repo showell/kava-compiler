@@ -47,7 +47,7 @@ a	17	3	5	14
 a	3	capture	CapturesNothing
 a	3	at	3	1
 a	2	2	Local	0	0
-n	1	statements	Declare
+n	1	statements	DeclareOwned
 a	19	1	Const
 n	19	2	Declarator
 n	20	pattern	Leaf

@@ -59,6 +59,7 @@ let iter visit (statements_given : Ast.statement list) =
     match code with
     | Expression inner | Return inner -> An_expression inner :: rest
     | Effect w -> A_write w :: rest
+    | Declare_owned owned -> statement_parts (Ast.declared_view owned) rest
     | Declare (_, declarators) ->
       List.fold_left (fun pending (declarator : Ast.declarator) -> A_pattern declarator.pattern :: optional declarator.init pending) rest declarators
     | Function_declaration { definition; _ } -> function_parts definition rest

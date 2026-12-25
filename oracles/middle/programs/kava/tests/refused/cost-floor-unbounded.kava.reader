@@ -48,7 +48,6 @@ functions	0	{name="from_start", first=23, past=52}
 bodies_typed	2
 bodies_typed	0	{first=23, past=52, typed=true}
 bodies_typed	1	{first=59, past=66, typed=false}
-owned_declared	0
 argument_holds	0
 drafted	0
 contracts	Proved

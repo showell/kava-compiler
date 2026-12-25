@@ -30,7 +30,6 @@ functions	1
 functions	0	{name="head", first=12, past=29}
 bodies_typed	1
 bodies_typed	0	{first=12, past=29, typed=true}
-owned_declared	0
 argument_holds	0
 drafted	0
 contracts	Proved

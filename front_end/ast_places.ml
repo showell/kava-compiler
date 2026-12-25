@@ -22,6 +22,7 @@ let statement_form (s : statement) : string * Source_position.t option =
   | Expression e -> ("an expression statement", expression_place e)
   | Effect w -> ("an expression statement", Some (write_place w))
   | Declare (Self_name, _) -> ("a function's own name", None)
+  | Declare_owned owned -> ("an `own` declaration", Some owned.position)
   | Declare ((Let | Const), declarators) ->
       ("a `let` or `const` declaration", match declarators with (d : declarator) :: _ -> Some d.position | [] -> None)
   | Function_declaration { definition; _ } -> ("a function declaration", Some definition.position)

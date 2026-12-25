@@ -63,7 +63,7 @@ n	26	1	FunctionDefinition
 a	27	name	handed
 n	27	binding	Plain
 a	27	names	edges
-n	27	statements	Declare
+n	27	statements	DeclareOwned
 a	29	1	Let
 n	29	2	Declarator
 n	30	pattern	Leaf

@@ -159,6 +159,10 @@ and print_statement printer ~parent ~field (statement : Ast.js_statement) =
     let id = print_node printer ~parent ~field "Declare" in
     print_attribute printer ~parent:id ~field:"1" [ binding_text binding ];
     declarators |> List.iter (fun declarator -> print_declarator printer ~parent:id ~field:"2" declarator)
+  | Declare_owned owned ->
+    let id = print_node printer ~parent ~field "DeclareOwned" in
+    print_attribute printer ~parent:id ~field:"1" [ binding_text owned.binding ];
+    print_declarator printer ~parent:id ~field:"2" (Ast.owned_declarator owned)
   | Function_declaration { definition; slot; _ } ->
     let id = print_node printer ~parent ~field "FunctionDeclaration" in
     print_function printer ~parent:id ~field:"1" ~name_text:Fun.id definition;

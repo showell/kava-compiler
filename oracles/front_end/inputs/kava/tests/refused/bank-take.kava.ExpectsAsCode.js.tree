@@ -4,7 +4,7 @@ n	1	statements	TypeAlias
 a	2	name	Account
 a	2	body	{ balance: i64 }
 a	2	at	6	1
-n	1	statements	Declare
+n	1	statements	DeclareOwned
 a	3	1	Let
 n	3	2	Declarator
 n	4	pattern	Leaf
@@ -33,7 +33,7 @@ a	18	1	401c000000000000
 a	18	2	Integer
 a	8	2	8	31
 a	4	at	8	9
-n	1	statements	Declare
+n	1	statements	DeclareOwned
 a	19	1	Let
 n	19	2	Declarator
 n	20	pattern	Leaf
@@ -57,7 +57,7 @@ a	28	1	3ff0000000000000
 a	28	2	Integer
 a	24	3	9	39
 a	20	at	9	9
-n	1	statements	Declare
+n	1	statements	DeclareOwned
 a	29	1	Let
 n	29	2	Declarator
 n	30	pattern	Leaf

@@ -112,6 +112,7 @@ let tree_facts (program : Ast.program) : tree_facts =
       match Stack.pop statements with
       | Ast.Expression e -> expression e
       | Effect w -> written w
+      | Declare_owned owned -> statement (Ast.declared_view owned)
       | Declare (_, declarators) ->
         List.iter
           (fun (d : Ast.declarator) ->
@@ -168,18 +169,26 @@ let tree_facts (program : Ast.program) : tree_facts =
 
 let mode_text (m : Ownership_facts.held_mode) = match m with Owned -> "Owned" | Owned_const -> "Owned_const" | In_out -> "In_out" | Lent -> "Lent"
 
-let differences ~(reader : Reader_facts.t) ~(tree : Ast.program) ~(found : Ownership_facts.found) ~(spends : (Binding.t * int) list) =
+let owned_statements (tree : Ast.program) : Ast.statement list =
+  let found = ref [] in
+  Tree_nodes.iter (fun node -> match node with Tree_nodes.A_statement (Declare_owned _ as s) -> found := s :: !found | _ -> ()) tree.statements;
+  List.rev !found
+
+let differences ~(tree : Ast.program) ~(found : Ownership_facts.found) ~(spends : (Binding.t * int) list) =
   let facts = tree_facts tree in
   let out = ref [] in
   let differ why = out := why :: !out in
   let expected = Hashtbl.create 16 in
   let expect binding mode = Hashtbl.replace expected (Binding.to_int binding) mode in
   List.iter
-    (fun (d : Reader_facts.owned_declaration) ->
-      match Hashtbl.find_opt facts.declared d.name_offset with
-      | Some b -> expect b (if d.is_fixed then "Owned_const" else "Owned")
-      | None -> differ (Printf.sprintf "the `own` declaration at byte %d names no variable in the tree" d.name_offset))
-    reader.owned_declared;
+    (fun (s : Ast.statement) ->
+      match s with
+      | Declare_owned d -> (
+        match Hashtbl.find_opt facts.declared d.position.offset with
+        | Some b -> expect b (if d.binding = Const then "Owned_const" else "Owned")
+        | None -> differ (Printf.sprintf "the `own` declaration at byte %d names no variable in the tree" d.position.offset))
+      | _ -> ())
+    (owned_statements tree);
   Hashtbl.iter
     (fun function_offset (holds : Tree_types.parameter_hold list) ->
       match Hashtbl.find_opt facts.parameters function_offset with

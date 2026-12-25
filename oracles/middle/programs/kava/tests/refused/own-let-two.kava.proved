@@ -1,2 +1,2 @@
 kava-proved 1
-refused	found	1	9	`own let` and `own const` declare one name
+refused	tree	1	9	the program without its additions is not in the JavaScript subset: `own let` and `own const` declare one name

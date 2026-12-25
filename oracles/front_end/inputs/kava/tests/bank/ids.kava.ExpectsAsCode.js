@@ -81,14 +81,14 @@ function transfers(own accounts: Account[], inout ledger: Ledger, inout random: 
 }
 
 function race() {
-      let accounts: Account[] = [];
+  own let accounts: Account[] = [];
   let i: i64 = 0;
   while (i < COUNT) {
     accounts.push({ balance: opening(i), deposits: 0, withdrawals: 0, declined: 0 });
     i = i + 1;
   }
-      let ledger: Ledger = { total: audit(     accounts), audits: 0, unbalanced: 0 };
-      let random: Random = { seed: SEED };
+  own let ledger: Ledger = { total: audit(     accounts), audits: 0, unbalanced: 0 };
+  own let random: Random = { seed: SEED };
   accounts = transfers(    accounts,       ledger,       random, 0, CHECK_AT);
   const early: i64 = checksum(     accounts);
   accounts = transfers(    accounts,       ledger,       random, CHECK_AT, TRANSFERS);

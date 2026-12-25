@@ -4,12 +4,12 @@
 // near miss, an item of the lent parameter itself changed.
 function f(lent rows) {
   function g() {
-        let rows = [[1], [2]];
+    own let rows = [[1], [2]];
     for (const row of rows) row.push(3);
     return rows[0].length + rows[1].length;
   }
   return g() + rows.length;
 }
 
-    const table = [[1]];
+own const table = [[1]];
 print_line(`${f(     table)}`);

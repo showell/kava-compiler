@@ -77,7 +77,7 @@ function to_sub(v: number): Sub {
 function edge_setup(pts: number[]): Sub[] {
 	const subs: Sub[] = [];
 	for (const v of pts) subs.push(to_sub(v));
-	    let made: Sub[] = [];
+	own let made: Sub[] = [];
 	let first_x: Sub = 0;
 	let first_y: Sub = 0;
 	let ax: Sub = 0;
@@ -257,8 +257,8 @@ function fill_polygon(p: Poly, w: i64, h: i64, inout px: Pixel[]): i64 {
 	const g: Byte = byte_clamped(to_i32(p.g));
 	const b: Byte = byte_clamped(to_i32(p.b));
 	let filled: i64 = 0;
-	    let xs: Sub[] = [];
-	    let ws: i32[] = [];
+	own let xs: Sub[] = [];
+	own let ws: i32[] = [];
 	for (let y: i64 = y0; y < y1; ++y) {
 		const m: i64 = row_crossings(edges, y * RASTER_SUB + RASTER_HALF,       xs,       ws);
 		let winding: i32 = 0;
@@ -290,7 +290,7 @@ function raster(polys: Poly[], w: i64, h: i64, inout px: Pixel[]): i64 {
 
 // A buffer of w * h opaque black pixels.
 function raster_black(w: i64, h: i64): own Pixel[] {
-	    let px: Pixel[] = [];
+	own let px: Pixel[] = [];
 	const black: Pixel = pack(0, 0, 0, 255);
 	for (let i: i64 = 0; i < w * h; ++i) px.push(black);
 	return px;
@@ -343,7 +343,7 @@ function unit_poly(pts: number[], r: number, g: number, b: number, a: number, ad
 }
 
 function hashed(name: string, polys: Poly[], w: i64, h: i64): string {
-	    let px: Pixel[] = raster_black(w, h);
+	own let px: Pixel[] = raster_black(w, h);
 	raster(polys, w, h,       px);
 	return name + " fnv1a " + hex8(fnv1a(     px));
 }

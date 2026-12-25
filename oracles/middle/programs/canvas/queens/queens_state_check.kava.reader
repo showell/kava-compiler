@@ -35,7 +35,6 @@ functions	1
 functions	0	{name="state_main", first=7, past=104}
 bodies_typed	1
 bodies_typed	0	{first=7, past=104, typed=true}
-owned_declared	0
 argument_holds	0
 drafted	0
 contracts	Proved

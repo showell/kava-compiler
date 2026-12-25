@@ -28,7 +28,6 @@ loop_claims	0	3
 sizes	0
 functions	0
 bodies_typed	0
-owned_declared	0
 argument_holds	0
 drafted	1
 drafted	0	{what="a loop's `cost`", index=23}

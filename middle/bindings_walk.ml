@@ -252,6 +252,7 @@ let facts (resolved : Resolve.resolved_program) =
     match s with
     | Expression e | Return e -> next [ Expression e ]
     | Effect w -> written w
+    | Declare_owned owned -> next [ Statement (Ast.declared_view owned) ]
     | Declare (_, declarators) ->
       next
         (Long_lists.map

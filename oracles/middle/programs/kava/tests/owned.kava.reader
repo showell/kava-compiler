@@ -1,11 +1,9 @@
 kava-reader 1
 file	"owned.kava"
-strip_edits	5
-strip_edits	0	{start=464, end=468, text=""}
-strip_edits	1	{start=691, end=695, text=""}
-strip_edits	2	{start=723, end=729, text=""}
-strip_edits	3	{start=757, end=762, text=""}
-strip_edits	4	{start=808, end=812, text=""}
+strip_edits	3
+strip_edits	0	{start=723, end=729, text=""}
+strip_edits	1	{start=757, end=762, text=""}
+strip_edits	2	{start=808, end=812, text=""}
 uses	55
 uses	0	{name="push3", index=1, line=5, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=4, line=5, column=22, role=Bound, code=Ordinary}
@@ -96,9 +94,6 @@ bodies_typed	0	{first=7, past=14, typed=false}
 bodies_typed	1	{first=22, past=41, typed=false}
 bodies_typed	2	{first=49, past=54, typed=false}
 bodies_typed	3	{first=61, past=141, typed=false}
-owned_declared	2
-owned_declared	0	{index=63, fixed=false}
-owned_declared	1	{index=144, fixed=true}
 argument_holds	3
 argument_holds	0	{index=155, hold=InOut}
 argument_holds	1	{index=164, hold=Lent}

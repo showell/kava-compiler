@@ -1,6 +1,6 @@
 kava-reader 1
 file	"bank.kava"
-strip_edits	71
+strip_edits	69
 strip_edits	0	{start=1153, end=1158, text=""}
 strip_edits	1	{start=1183, end=1188, text=""}
 strip_edits	2	{start=1206, end=1211, text=""}
@@ -60,18 +60,16 @@ strip_edits	55	{start=3917, end=3923, text=""}
 strip_edits	56	{start=3984, end=3990, text=""}
 strip_edits	57	{start=4022, end=4028, text=""}
 strip_edits	58	{start=4154, end=4159, text=""}
-strip_edits	59	{start=4274, end=4278, text=""}
-strip_edits	60	{start=4290, end=4301, text=""}
-strip_edits	61	{start=4315, end=4320, text=""}
-strip_edits	62	{start=4439, end=4444, text=""}
-strip_edits	63	{start=4453, end=4458, text=""}
-strip_edits	64	{start=4471, end=4475, text=""}
-strip_edits	65	{start=4483, end=4489, text=""}
-strip_edits	66	{start=4611, end=4615, text=""}
-strip_edits	67	{start=4648, end=4653, text=""}
-strip_edits	68	{start=4665, end=4670, text=""}
-strip_edits	69	{start=4705, end=4709, text=""}
-strip_edits	70	{start=5093, end=5098, text=""}
+strip_edits	59	{start=4290, end=4301, text=""}
+strip_edits	60	{start=4315, end=4320, text=""}
+strip_edits	61	{start=4439, end=4444, text=""}
+strip_edits	62	{start=4453, end=4458, text=""}
+strip_edits	63	{start=4483, end=4489, text=""}
+strip_edits	64	{start=4611, end=4615, text=""}
+strip_edits	65	{start=4648, end=4653, text=""}
+strip_edits	66	{start=4665, end=4670, text=""}
+strip_edits	67	{start=4705, end=4709, text=""}
+strip_edits	68	{start=5093, end=5098, text=""}
 uses	216
 uses	0	{name="TRANSFERS", index=1, line=22, column=7, role=Bound, code=Ordinary}
 uses	1	{name="COUNT", index=8, line=23, column=7, role=Bound, code=Ordinary}
@@ -368,9 +366,6 @@ bodies_typed	7	{first=461, past=500, typed=true}
 bodies_typed	8	{first=520, past=563, typed=true}
 bodies_typed	9	{first=584, past=717, typed=true}
 bodies_typed	10	{first=723, past=921, typed=false}
-owned_declared	2
-owned_declared	0	{index=725, fixed=false}
-owned_declared	1	{index=785, fixed=false}
 argument_holds	13
 argument_holds	0	{index=488, hold=InOut}
 argument_holds	1	{index=547, hold=InOut}

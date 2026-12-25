@@ -17,6 +17,7 @@ let iter_top_level (met : function_definition -> unit) (statements : statement l
         | For_of f -> statement f.body
         | Block_statement b -> List.iter statement b.statements
         | Labelled (_, inner) -> statement inner
+        | Declare_owned owned -> statement (Ast.declared_view owned)
         | Switch sw -> List.iter (fun (c : case) -> List.iter statement c.statements) sw.cases
         | Function_declaration _ | Expression _ | Effect _ | Declare _ | Return _ | Break _ | Continue _ | Empty -> ())
   in

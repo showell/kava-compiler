@@ -331,7 +331,7 @@ a	117	3	79	39
 a	113	3	79	32
 a	108	capture	CapturesNothing
 a	108	at	79	13
-n	99	statements	Declare
+n	99	statements	DeclareOwned
 a	121	1	Let
 n	121	2	Declarator
 n	122	pattern	Leaf
@@ -3093,7 +3093,7 @@ n	1129	1	Number
 a	1130	1	0000000000000000
 a	1130	2	Integer
 a	1126	at	259	6
-n	898	statements	Declare
+n	898	statements	DeclareOwned
 a	1131	1	Let
 n	1131	2	Declarator
 n	1132	pattern	Leaf
@@ -3106,7 +3106,7 @@ n	1132	init	Initialized
 n	1135	1	ArrayLit
 a	1136	2	260	22
 a	1132	at	260	10
-n	898	statements	Declare
+n	898	statements	DeclareOwned
 a	1137	1	Let
 n	1137	2	Declarator
 n	1138	pattern	Leaf
@@ -3642,7 +3642,7 @@ a	1335	names	w
 a	1335	names	h
 a	1335	names	px
 a	1335	names	black
-n	1335	statements	Declare
+n	1335	statements	DeclareOwned
 a	1337	1	Let
 n	1337	2	Declarator
 n	1338	pattern	Leaf
@@ -4427,7 +4427,7 @@ a	1630	names	polys
 a	1630	names	w
 a	1630	names	h
 a	1630	names	px
-n	1630	statements	Declare
+n	1630	statements	DeclareOwned
 a	1632	1	Let
 n	1632	2	Declarator
 n	1633	pattern	Leaf

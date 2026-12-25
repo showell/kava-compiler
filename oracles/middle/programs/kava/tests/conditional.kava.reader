@@ -47,7 +47,6 @@ functions	1	{name="origin", first=63, past=78}
 bodies_typed	2
 bodies_typed	0	{first=31, past=48, typed=true}
 bodies_typed	1	{first=63, past=78, typed=true}
-owned_declared	0
 argument_holds	0
 drafted	0
 contracts	Proved

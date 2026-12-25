@@ -1157,7 +1157,7 @@ a	417	names	i
 a	417	names	ledger
 a	417	names	random
 a	417	names	early
-n	417	statements	Declare
+n	417	statements	DeclareOwned
 a	419	1	Let
 n	419	2	Declarator
 n	420	pattern	Leaf
@@ -1259,7 +1259,7 @@ a	455	4	107	5
 n	437	scoping	Unscoped
 a	437	capture	CapturesNothing
 a	432	order	TestFirst
-n	417	statements	Declare
+n	417	statements	DeclareOwned
 a	461	1	Let
 n	461	2	Declarator
 n	462	pattern	Leaf
@@ -1297,7 +1297,7 @@ n	477	value	Number
 a	478	1	0000000000000000
 a	478	2	Integer
 a	462	at	109	11
-n	417	statements	Declare
+n	417	statements	DeclareOwned
 a	479	1	Let
 n	479	2	Declarator
 n	480	pattern	Leaf

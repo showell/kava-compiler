@@ -29,7 +29,7 @@ let refusal (reader : Reader_facts.t) (resolved : Resolve.resolved_program) (sta
       | A_statement (Function_declaration { definition; _ }) ->
         Hashtbl.replace functions definition.position.offset { name = Some definition.name; names = (Ast.parameter_bindings definition.parameters) }
       | An_expression (Call { callee; arguments; _ }) -> calls := (callee, arguments) :: !calls
-      | A_statement (Declare (_, declarators)) ->
+      | A_statement ((Declare _ | Declare_owned _) as declaring) -> let declarators = Ast.declarators declaring in
         List.iter
           (fun (declarator : Ast.declarator) ->
             match (declarator.pattern, declarator.init) with
@@ -76,7 +76,7 @@ let refusal (reader : Reader_facts.t) (resolved : Resolve.resolved_program) (sta
   let declared_at = Hashtbl.create 32 in
   List.iter (fun ((at : Source_position.t), binding) -> Hashtbl.replace declared_at at.offset (at, binding)) state.declared;
   List.iter
-    (fun (owned : Reader_facts.owned_declaration) ->
+    (fun (owned : Tree_types.owned_declaration) ->
       match Hashtbl.find_opt declared_at owned.name_offset with
       | Some (at, binding) ->
         let literal_shape : Kava_types.shape option =
@@ -96,7 +96,7 @@ let refusal (reader : Reader_facts.t) (resolved : Resolve.resolved_program) (sta
                (Printf.sprintf "`own` on `%s`, %s, does nothing, since %s is copied: drop it, `%s %s`" name
                   (Typing_shapes.articled_name (Option.get shape)) (copied shape) (if owned.is_fixed then "const" else "let") name))
       | None -> ())
-    reader.owned_declared;
+    state.types.owned_declared;
   let operation operation (position : Source_position.t) =
     Typing_facts.Site_map.find_opt { operation; position } state.facts.operation_shapes
   in

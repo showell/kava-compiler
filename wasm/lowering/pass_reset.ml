@@ -108,6 +108,7 @@ and statement w (s : statement) =
   match s with
   | Expression e -> expression w e
   | Effect wr -> written w wr
+  | Declare_owned owned -> statement w (Ast.declared_view owned)
   | Declare (_, declarators) ->
       List.iter
         (fun (d : declarator) ->

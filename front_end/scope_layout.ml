@@ -27,8 +27,8 @@ let scope_names (leading_names : string list) (statements : Ast.js_statement lis
       if String_set.mem name layout.lexical_names then Error (redeclaration definition.position name)
       else if String_set.mem name layout.held then declare layout rest
       else declare { layout with names = name :: layout.names; held = String_set.add name layout.held } rest
-    | Declare (_, declarators) :: rest -> (
-      match declare_declarators layout declarators with Ok layout -> declare layout rest | Error _ as fault -> fault)
+    | ((Declare _ | Declare_owned _) as declaring) :: rest -> (
+      match declare_declarators layout (Ast.declarators declaring) with Ok layout -> declare layout rest | Error _ as fault -> fault)
     | _ :: rest -> declare layout rest
   in
   declare { names = List.rev leading_names; held = String_set.of_list leading_names; lexical_names = String_set.empty } statements
@@ -45,5 +45,5 @@ let repeated_name (names : string list) =
   found
 
 let statements_scope (statements : Ast.js_statement list) : (string list option, Lexer.fault) result =
-  let declares = statements |> List.exists (fun (listed : Ast.js_statement) -> match listed with Declare _ | Function_declaration _ -> true | _ -> false) in
+  let declares = statements |> List.exists (fun (listed : Ast.js_statement) -> match listed with Declare _ | Declare_owned _ | Function_declaration _ -> true | _ -> false) in
   if declares then Result.map Option.some (scope_names [] statements) else Ok None

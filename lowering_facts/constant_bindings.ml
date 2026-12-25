@@ -17,7 +17,8 @@ let of_statements ~(kind_of : Binding.t -> Value_kind.t option) (statements : st
   List.iter
     (fun (s : statement) ->
       match s with
-      | Declare (Const, declarators) ->
+      | (Declare (Const, _) | Declare_owned { binding = Const; _ }) as declaring ->
+          let declarators = Ast.declarators declaring in
           List.iter
             (fun (d : declarator) ->
               match d.pattern, d.init with

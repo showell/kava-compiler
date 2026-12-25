@@ -35,7 +35,7 @@ a	13	2	6	11
 a	9	at	6	7
 n	1	statements	BlockStatement
 n	16	1	Block
-n	17	statements	Declare
+n	17	statements	DeclareOwned
 a	18	1	Let
 n	18	2	Declarator
 n	19	pattern	Leaf

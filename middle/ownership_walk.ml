@@ -33,6 +33,7 @@ and statement (code : Ast.statement) (flow : flow) : out =
   match code with
   | Expression tree -> falling (expression tree Lent flow)
   | Effect w -> falling (write_walked w flow)
+  | Declare_owned owned -> statement (Ast.declared_view owned) flow
   | Declare (kind, declarators) ->
     falling
       (List.fold_left

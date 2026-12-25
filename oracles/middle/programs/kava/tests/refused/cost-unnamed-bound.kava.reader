@@ -49,7 +49,6 @@ functions	0	{name="count", first=25, past=58}
 bodies_typed	2
 bodies_typed	0	{first=25, past=58, typed=true}
 bodies_typed	1	{first=65, past=78, typed=false}
-owned_declared	0
 argument_holds	0
 drafted	0
 contracts	Proved

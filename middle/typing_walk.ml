@@ -1779,7 +1779,8 @@ and hoisted (state : State.t) (codes : Ast.statement list) =
         let signature = { (State.signature_at state definition.position) with name = Some definition.name } in
         named_function_noted state variable signature definition;
         State.bound state variable (Callable signature)
-      | Declare (_, declarators) ->
+      | (Declare _ | Declare_owned _) as declaring ->
+        let declarators = Ast.declarators declaring in
         List.iter
           (fun (declarator : Ast.declarator) ->
             match declarator.pattern with
@@ -1793,6 +1794,7 @@ and statement (state : State.t) (code : Ast.statement) =
   match code with
   | Expression value -> ignore (discarded state value)
   | Effect w -> ignore (written state w)
+  | Declare_owned owned -> statement state (Ast.declared_view owned)
   | Declare (binding, declarators) ->
     List.iter
       (fun (declarator : Ast.declarator) ->

@@ -169,11 +169,6 @@ let facts_lines (facts : Reader_facts.t) =
        (fun (body : Reader_facts.typed_body) ->
          record [ ("first", index_text body.body.first); ("past", index_text body.body.past); ("typed", bool_text body.is_typed) ])
        facts.bodies_typed);
-  section "owned_declared"
-    (Long_lists.map
-       (fun (owned : Reader_facts.owned_declaration) ->
-         record [ ("index", offset_index_text tokens owned.name_offset); ("fixed", bool_text owned.is_fixed) ])
-       facts.owned_declared);
   section "argument_holds"
     (Long_lists.map
        (fun (held : Reader_facts.argument_hold) -> record [ ("index", offset_index_text tokens held.argument_offset); ("hold", hold_text held.hold) ])

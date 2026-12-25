@@ -2432,7 +2432,8 @@ let rec statement ctx (s : statement) =
   match s with
   | Expression e -> with_frees ctx s (fun () -> statement_expression ctx e)
   | Effect w -> with_frees ctx s (fun () -> statement_write ctx w; counters_stepped ctx w)
-  | Declare (_, declarators) ->
+  | (Declare _ | Declare_owned _) as declaring ->
+      let declarators = Ast.declarators declaring in
       with_frees ctx s @@ fun () ->
       List.iter
         (fun (d : declarator) ->

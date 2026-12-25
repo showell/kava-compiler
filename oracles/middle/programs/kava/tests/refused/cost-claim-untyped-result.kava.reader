@@ -41,7 +41,6 @@ functions	0	{name="total", first=13, past=32}
 bodies_typed	2
 bodies_typed	0	{first=13, past=32, typed=false}
 bodies_typed	1	{first=39, past=47, typed=false}
-owned_declared	0
 argument_holds	0
 drafted	0
 contracts	Proved

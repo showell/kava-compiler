@@ -5,9 +5,9 @@
 // item out at all.
 type Account = { balance: i64 };
 
-    let accounts: Account[] = [{ balance: 5 }, { balance: 7 }];
-    let payee: Account = accounts.take(1);
-    let payer: Account = accounts.take(0);
+own let accounts: Account[] = [{ balance: 5 }, { balance: 7 }];
+own let payee: Account = accounts.take(1);
+own let payer: Account = accounts.take(0);
 payer.balance -= 2;
 payee.balance += 2;
 accounts.push(    payer);

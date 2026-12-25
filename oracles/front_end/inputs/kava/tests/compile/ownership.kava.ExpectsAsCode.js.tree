@@ -44,7 +44,7 @@ n	15	1	Number
 a	16	1	0000000000000000
 a	16	2	Integer
 a	12	at	21	7
-n	9	statements	Declare
+n	9	statements	DeclareOwned
 a	17	1	Let
 n	17	2	Declarator
 n	18	pattern	Leaf

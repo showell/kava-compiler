@@ -1,5 +1,5 @@
 function main() {
-      let s = "kava";
+  own let s = "kava";
   const f = () => { return s; };
   print_line(`${f()}`);
 }

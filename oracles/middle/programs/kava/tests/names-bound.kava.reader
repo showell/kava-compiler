@@ -1,20 +1,19 @@
 kava-reader 1
 file	"names-bound.kava"
-strip_edits	14
+strip_edits	13
 strip_edits	0	{start=227, end=237, text=""}
 strip_edits	1	{start=238, end=246, text=""}
-strip_edits	2	{start=363, end=367, text=""}
-strip_edits	3	{start=372, end=382, text=""}
-strip_edits	4	{start=403, end=413, text=""}
-strip_edits	5	{start=473, end=477, text=""}
-strip_edits	6	{start=563, end=571, text=""}
-strip_edits	7	{start=604, end=612, text=""}
-strip_edits	8	{start=652, end=660, text=""}
-strip_edits	9	{start=760, end=765, text=""}
-strip_edits	10	{start=766, end=771, text=""}
-strip_edits	11	{start=771, end=798, text=""}
-strip_edits	12	{start=798, end=833, text=""}
-strip_edits	13	{start=851, end=856, text=""}
+strip_edits	2	{start=372, end=382, text=""}
+strip_edits	3	{start=403, end=413, text=""}
+strip_edits	4	{start=473, end=477, text=""}
+strip_edits	5	{start=563, end=571, text=""}
+strip_edits	6	{start=604, end=612, text=""}
+strip_edits	7	{start=652, end=660, text=""}
+strip_edits	8	{start=760, end=765, text=""}
+strip_edits	9	{start=766, end=771, text=""}
+strip_edits	10	{start=771, end=798, text=""}
+strip_edits	11	{start=798, end=833, text=""}
+strip_edits	12	{start=851, end=856, text=""}
 uses	34
 uses	0	{name="keep", index=1, line=4, column=10, role=Bound, code=Ordinary}
 uses	1	{name="text", index=4, line=4, column=19, role=Bound, code=Ordinary}
@@ -76,8 +75,6 @@ bodies_typed	0	{first=13, past=21, typed=true}
 bodies_typed	1	{first=74, past=77, typed=true}
 bodies_typed	2	{first=87, past=88, typed=true}
 bodies_typed	3	{first=141, past=160, typed=true}
-owned_declared	1
-owned_declared	0	{index=24, fixed=false}
 argument_holds	1
 argument_holds	0	{index=62, hold=Owned}
 drafted	0

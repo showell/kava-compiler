@@ -102,7 +102,6 @@ functions	1	{name="mix32", first=142, past=210}
 bodies_typed	2
 bodies_typed	0	{first=14, past=104, typed=true}
 bodies_typed	1	{first=142, past=210, typed=true}
-owned_declared	0
 argument_holds	0
 drafted	0
 contracts	Proved

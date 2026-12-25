@@ -42,7 +42,6 @@ functions	1	{name="vowels", first=27, past=56}
 bodies_typed	2
 bodies_typed	0	{first=10, past=18, typed=true}
 bodies_typed	1	{first=27, past=56, typed=true}
-owned_declared	0
 argument_holds	0
 drafted	0
 contracts	Proved

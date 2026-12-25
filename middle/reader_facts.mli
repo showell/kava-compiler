@@ -54,8 +54,6 @@ type declared_function = { name : string; body : stretch }
 
 type typed_body = { body : stretch; is_typed : bool }
 
-type owned_declaration = { name_offset : int; is_fixed : bool }
-
 type argument_hold = { argument_offset : int; hold : Kava_types.hold }
 
 type drafted_addition =
@@ -107,7 +105,6 @@ type t = {
   sized_functions : string list;
   declared_functions : declared_function list;
   bodies_typed : typed_body list;
-  owned_declared : owned_declaration list;
   argument_holds : argument_hold list;
   owned_results : int list;
   drafted : draft list;

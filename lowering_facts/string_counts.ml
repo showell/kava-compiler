@@ -216,6 +216,7 @@ let parts (s : statement) : part list =
   match s with
   | Expression e -> [ Run_part e ]
   | Effect wr -> [ Write_part wr ]
+  | Declare_owned owned -> [ Declared (Ast.owned_declarator owned) ]
   | Declare (_, declarators) -> Long_lists.map (fun d -> Declared d) declarators
   | If (test, yes, no) -> [ Test test; Inner yes; Inner no ]
   | While { test; body; _ } -> [ Test test; Inner body ]

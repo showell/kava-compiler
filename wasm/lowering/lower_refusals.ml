@@ -387,6 +387,7 @@ let rec statement facts own ~result ~top ~at (s : statement) =
   match s with
   | Expression e -> statement_expression facts own ~at e
   | Effect w -> statement_write facts own ~at w
+  | Declare_owned owned -> statement facts own ~result ~top ~at (Ast.declared_view owned)
   | Declare (Self_name, _) -> refuse "a function's own name" at
   | Declare ((Let | Const), declarators) ->
       List.iter
@@ -548,6 +549,7 @@ and comparator_checked facts (comparator : declared_function) =
       match s with
       | Expression e | Return e -> expression e
       | Effect w -> written w
+      | Declare_owned owned -> statement (Ast.declared_view owned)
       | Declare (_, declarators) -> List.iter (fun (d : declarator) -> Option.iter expression d.init) declarators
       | If (test, yes, no) -> expression test; statement yes; statement no
       | While { test; body; _ } -> expression test; statement body

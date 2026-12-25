@@ -1,7 +1,6 @@
 kava-reader 1
 file	"owned-const-assigned.kava"
-strip_edits	1
-strip_edits	0	{start=0, end=4, text=""}
+strip_edits	0
 uses	2
 uses	0	{name="c", index=2, line=1, column=11, role=Bound, code=Ordinary}
 uses	1	{name="c", index=8, line=2, column=1, role=Assigned, code=Ordinary}
@@ -16,8 +15,6 @@ loop_claims	0
 sizes	0
 functions	0
 bodies_typed	0
-owned_declared	1
-owned_declared	0	{index=2, fixed=true}
 argument_holds	0
 drafted	0
 contracts	Proved

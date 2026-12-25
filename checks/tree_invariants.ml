@@ -106,6 +106,7 @@ and statement v (s : Ast.js_statement) =
       match s with
       | Expression e | Return e -> [ each e ]
       | Effect w -> [ each (Written (Nested w)) ]
+      | Declare_owned owned -> let d = Ast.owned_declarator owned in [ Work (fun () -> v.on_position None d.position; pattern v d.pattern :: optional_step each d.init) ]
       | Declare (_, declarators) ->
         Long_lists.map (fun (d : Ast.js_declarator) -> Work (fun () -> v.on_position None d.position; pattern v d.pattern :: optional_step each d.init)) declarators
       | Function_declaration { definition; _ } -> [ function_shape v definition ]
@@ -595,6 +596,7 @@ let check_operand_extents (tokens : Lexer.token array) index_starting (tree : As
     match s with
     | Expression e | Return e -> root e
     | Effect w -> root (Written (Nested w))
+    | Declare_owned owned -> let d = Ast.owned_declarator owned in Walk_pattern d.pattern :: (match d.init with Some e -> root e | None -> [])
     | Declare (_, declarators) ->
       Long_lists.concat_map (fun (d : Ast.js_declarator) -> Walk_pattern d.pattern :: (match d.init with Some e -> root e | None -> [])) declarators
     | Function_declaration { definition; _ } -> function_walks definition ~body_is_operand:false
@@ -840,6 +842,7 @@ let check_bindings (resolved : Resolve.js_resolved_program) =
         match s with
         | Expression e | Return e -> [ each e ]
         | Effect w -> [ each (Written (Nested w)) ]
+        | Declare_owned owned -> [ statement stack (Ast.declared_view owned) ]
         | Declare (_, declarators) -> Long_lists.concat_map (fun (d : Ast.js_declarator) -> pattern stack d.pattern :: optional_step each d.init) declarators
         | Function_declaration { definition; slot = s } -> slot stack definition.name s; [ function_shape stack definition ]
         | If (test, yes, no) -> [ each test; statement stack yes; statement stack no ]

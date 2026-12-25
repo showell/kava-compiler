@@ -31,7 +31,6 @@ functions	1
 functions	0	{name="lit", first=10, past=15}
 bodies_typed	1
 bodies_typed	0	{first=10, past=15, typed=true}
-owned_declared	0
 argument_holds	0
 drafted	0
 contracts	Proved

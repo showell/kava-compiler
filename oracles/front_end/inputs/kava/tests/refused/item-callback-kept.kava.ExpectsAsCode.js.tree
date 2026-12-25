@@ -1,6 +1,6 @@
 kava-tree 1
 n	0	program	Block
-n	1	statements	Declare
+n	1	statements	DeclareOwned
 a	2	1	Const
 n	2	2	Declarator
 n	3	pattern	Leaf

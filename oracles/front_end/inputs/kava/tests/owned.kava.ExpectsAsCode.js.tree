@@ -106,7 +106,7 @@ n	38	binding	Plain
 a	38	names	n
 a	38	names	s
 a	38	names	t
-n	38	statements	Declare
+n	38	statements	DeclareOwned
 a	40	1	Let
 n	40	2	Declarator
 n	41	pattern	Leaf
@@ -300,7 +300,7 @@ a	109	3	27	10
 a	38	capture	CapturesNothing
 a	38	at	19	1
 a	37	2	Local	0	3
-n	1	statements	Declare
+n	1	statements	DeclareOwned
 a	110	1	Const
 n	110	2	Declarator
 n	111	pattern	Leaf

@@ -51,9 +51,9 @@ let facts (reader : Reader_facts.t) (types : Tree_types.t) : facts =
   let parameter_shapes (signed : Typing_shapes.function_types) = Long_lists.map (fun (parameter : Typing_shapes.parameter_types) -> parameter.shape) signed.parameters in
   let owned = Hashtbl.create 64 in
   List.iter
-    (fun (declared : Reader_facts.owned_declaration) ->
+    (fun (declared : Tree_types.owned_declaration) ->
       added "owned declarations" owned declared.name_offset { is_fixed = declared.is_fixed; shape = Hashtbl.find_opt types.names declared.name_offset })
-    reader.owned_declared;
+    types.owned_declared;
   let parameters = Hashtbl.create 64 in
   List.iter
     (fun (held : Tree_types.held_function) ->

@@ -26,7 +26,6 @@ functions	0	{name="later", first=7, past=15}
 bodies_typed	2
 bodies_typed	0	{first=11, past=14, typed=false}
 bodies_typed	1	{first=7, past=15, typed=false}
-owned_declared	0
 argument_holds	1
 argument_holds	0	{index=26, hold=InOut}
 drafted	0

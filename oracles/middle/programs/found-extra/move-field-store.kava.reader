@@ -1,7 +1,6 @@
 kava-reader 1
 file	"move-field-store.kava"
-strip_edits	1
-strip_edits	0	{start=39, end=43, text=""}
+strip_edits	0
 uses	8
 uses	0	{name="s", index=2, line=2, column=9, role=Bound, code=Ordinary}
 uses	1	{name="o", index=7, line=3, column=7, role=Bound, code=Ordinary}
@@ -23,8 +22,6 @@ loop_claims	0
 sizes	0
 functions	0
 bodies_typed	0
-owned_declared	1
-owned_declared	0	{index=2, fixed=false}
 argument_holds	0
 drafted	0
 contracts	Proved

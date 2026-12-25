@@ -57,7 +57,6 @@ functions	1	{name="more", first=28, past=75}
 bodies_typed	2
 bodies_typed	0	{first=8, past=19, typed=false}
 bodies_typed	1	{first=28, past=75, typed=false}
-owned_declared	0
 argument_holds	0
 drafted	0
 contracts	Proved

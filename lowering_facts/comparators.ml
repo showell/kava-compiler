@@ -58,7 +58,7 @@ let lifted (read : Kava_program.read) : Kava_program.read =
     | Switch sw ->
         let cases = Long_lists.map (fun (c : case) -> { c with statements = Long_lists.map statement c.statements }) sw.cases in
         Switch { sw with cases; captures = sw.captures && holds_function (Long_lists.concat_map (fun (c : case) -> c.statements) cases) }
-    | Expression _ | Effect _ | Declare _ | Return _ | Break _ | Continue _ | Empty -> s
+    | Expression _ | Effect _ | Declare _ | Declare_owned _ | Return _ | Break _ | Continue _ | Empty -> s
   and block (b : block) : block =
     let statements = Long_lists.map statement b.statements in
     { b with statements; captures = b.captures && holds_function statements }

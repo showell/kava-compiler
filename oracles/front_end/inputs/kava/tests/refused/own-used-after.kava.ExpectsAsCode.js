@@ -3,7 +3,7 @@ function push(own xs: number[], x: number): own number[] {
   return xs;
 }
 
-    let a = [1, 2, 3];
+own let a = [1, 2, 3];
 let b = push(    a, 4);
 print_line(`${a}`);
 print_line(`${b}`);

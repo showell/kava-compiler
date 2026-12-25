@@ -35,7 +35,6 @@ bodies_typed	3
 bodies_typed	0	{first=20, past=24, typed=true}
 bodies_typed	1	{first=12, past=30, typed=true}
 bodies_typed	2	{first=38, past=53, typed=true}
-owned_declared	0
 argument_holds	0
 drafted	0
 contracts	Proved

@@ -1,4 +1,4 @@
-type t = Accessors | Generators | Computed_names | Private_names | Colon_expected | New | Exceptions | Hold_on_pattern of string | Alias_in_block of string | Alias_unended of string | Classes
+type t = Accessors | Generators | Computed_names | Private_names | Colon_expected | New | Exceptions | Hold_on_pattern of string | Owned_declares_name | Owned_declares_one | Alias_in_block of string | Alias_unended of string | Classes
 
 let refusal_text (refusal : t) =
   match refusal with
@@ -10,6 +10,8 @@ let refusal_text (refusal : t) =
   | New -> "unsupported: `new`: kava makes no object with `new`: write a record or an array literal, or `range(n)` for n items; Maps, Sets and Errors are not in kava yet"
   | Exceptions -> "unsupported: exceptions (`try`, `catch` and `throw`): kava has none yet: return a result the caller tests, such as `{ ok: false, why: \"...\" }`"
   | Hold_on_pattern word -> "`" ^ word ^ "` goes before a parameter's name, not a pattern"
+  | Owned_declares_name -> "`own let` and `own const` declare a name: write `own let <name> = ...`"
+  | Owned_declares_one -> "`own let` and `own const` declare one name"
   | Alias_in_block name -> "type: an alias stands at the top level: move `type " ^ name ^ "` out of its block"
   | Alias_unended name -> "expected `;` to end the alias `" ^ name ^ "`: write `type " ^ name ^ " = <type>;`"
   | Classes -> "unsupported: classes: Kava has no classes: use a record type and functions that take it"

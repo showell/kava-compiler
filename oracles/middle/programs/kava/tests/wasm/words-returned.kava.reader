@@ -125,7 +125,6 @@ bodies_typed	2	{first=45, past=52, typed=true}
 bodies_typed	3	{first=65, past=112, typed=true}
 bodies_typed	4	{first=137, past=144, typed=true}
 bodies_typed	5	{first=152, past=316, typed=true}
-owned_declared	0
 argument_holds	0
 drafted	0
 contracts	Proved

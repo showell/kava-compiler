@@ -134,6 +134,7 @@ let early_calls_held (resolved : Resolve.resolved_program) =
     match s with
     | Expression e | Return e -> next [ value region e ]
     | Effect w -> next (write_tasks region w)
+    | Declare_owned owned -> next [ statement region (Ast.declared_view owned) ]
     | Declare (kind, declarators) -> List.iter (declarator region kind) declarators
     | Function_declaration declared -> declared_function ~from:(existence region) declared
     | If (test, yes, no) -> next [ value region test; statement region yes; statement region no ]
@@ -159,7 +160,8 @@ let early_calls_held (resolved : Resolve.resolved_program) =
   List.iter
     (fun (s : Ast.statement) ->
       match s with
-      | Declare (kind, declarators) ->
+      | (Declare (kind, _) | Declare_owned { binding = kind; _ }) as declaring ->
+        let declarators = Ast.declarators declaring in
         List.iter
           (fun (d : Ast.declarator) ->
             let step = !steps in
@@ -315,7 +317,7 @@ let case_declarations_held (resolved : Resolve.resolved_program) : (unit, Refusa
             Option.iter declared rest
         in
         List.iter
-          (fun (s : Ast.statement) -> match s with Declare (_, declarators) -> List.iter (fun (d : Ast.declarator) -> declared d.pattern) declarators | _ -> ())
+          (fun (s : Ast.statement) -> List.iter (fun (d : Ast.declarator) -> declared d.pattern) (Ast.declarators s))
           case.statements)
       cases;
     if Hashtbl.length owners > 0 then

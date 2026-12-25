@@ -40,7 +40,6 @@ functions	1	{name="f", first=20, past=46}
 bodies_typed	2
 bodies_typed	0	{first=6, past=9, typed=false}
 bodies_typed	1	{first=20, past=46, typed=true}
-owned_declared	0
 argument_holds	0
 drafted	0
 contracts	Proved

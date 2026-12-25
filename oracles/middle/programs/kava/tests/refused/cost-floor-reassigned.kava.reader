@@ -80,7 +80,6 @@ functions	0	{name="pairs", first=25, past=96}
 bodies_typed	2
 bodies_typed	0	{first=25, past=96, typed=true}
 bodies_typed	1	{first=103, past=146, typed=false}
-owned_declared	0
 argument_holds	0
 drafted	0
 contracts	Proved

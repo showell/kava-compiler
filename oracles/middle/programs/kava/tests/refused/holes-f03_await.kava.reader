@@ -36,7 +36,6 @@ functions	0	{name="u", first=16, past=35}
 bodies_typed	2
 bodies_typed	0	{first=16, past=35, typed=false}
 bodies_typed	1	{first=45, past=53, typed=false}
-owned_declared	0
 argument_holds	0
 drafted	0
 contracts	Proved

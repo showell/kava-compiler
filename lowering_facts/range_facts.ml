@@ -139,7 +139,7 @@ let written_afar (statements : statement list) =
     parameters_declared declared f;
     Local_writes.iter
       ~each:(function
-        | Tree_nodes.A_statement (Declare (_, declarators)) -> List.iter (fun (d : declarator) -> pattern_leaves d.pattern declare) declarators
+        | Tree_nodes.A_statement ((Declare _ | Declare_owned _) as declaring) -> let declarators = Ast.declarators declaring in List.iter (fun (d : declarator) -> pattern_leaves d.pattern declare) declarators
         | Tree_nodes.A_statement (For_of { pattern; _ }) -> pattern_leaves pattern declare
         | Tree_nodes.A_statement (Function_declaration { definition; slot }) -> (
             parameters_declared declared definition;

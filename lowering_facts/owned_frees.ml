@@ -61,7 +61,7 @@ let of_program (read : Kava_program.read) (facts : Program_facts.t) (escapes : E
   in
   let visit (node : Tree_nodes.node) =
     match node with
-    | A_statement (Declare (_, declarators)) ->
+    | A_statement ((Declare _ | Declare_owned _) as declaring) -> let declarators = Ast.declarators declaring in
         List.iter
           (fun (d : Ast.declarator) ->
             match d.pattern, d.init with

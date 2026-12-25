@@ -6,7 +6,7 @@ a	3	name	main
 n	3	binding	Plain
 a	3	names	s
 a	3	names	t
-n	3	statements	Declare
+n	3	statements	DeclareOwned
 a	5	1	Let
 n	5	2	Declarator
 n	6	pattern	Leaf

@@ -68,7 +68,6 @@ functions	1
 functions	0	{name="label", first=130, past=137}
 bodies_typed	1
 bodies_typed	0	{first=130, past=137, typed=true}
-owned_declared	0
 argument_holds	0
 drafted	0
 contracts	Proved

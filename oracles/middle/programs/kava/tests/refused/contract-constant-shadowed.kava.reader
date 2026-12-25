@@ -43,7 +43,6 @@ functions	1	{name="shadowed", first=37, past=53}
 bodies_typed	2
 bodies_typed	0	{first=21, past=24, typed=true}
 bodies_typed	1	{first=37, past=53, typed=true}
-owned_declared	0
 argument_holds	0
 drafted	0
 contracts	Proved

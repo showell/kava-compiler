@@ -224,11 +224,12 @@ let statement_parts w (current : Binding.t option) (s : statement) =
   let facts = w.facts_w in
   (match s with
    | For_of { pattern = Leaf (To_name _); iterable; _ } -> array_allowed w iterable
-   | Declare (_, declarators) -> List.iter (fun (d : declarator) -> Option.iter (array_allowed w) d.init) declarators
+   | (Declare _ | Declare_owned _) as declaring -> List.iter (fun (d : declarator) -> Option.iter (array_allowed w) d.init) (Ast.declarators declaring)
    | Return e -> array_allowed w e
    | _ -> ());
   match s with
-  | Declare (_, declarators) ->
+  | (Declare _ | Declare_owned _) as declaring ->
+      let declarators = Ast.declarators declaring in
       List.iter
         (fun (d : declarator) ->
           match d.pattern, d.init with

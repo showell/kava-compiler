@@ -17,7 +17,7 @@ function keep(own list) {
 }
 
 function built(n) {
-      let s = "";
+  own let s = "";
   for (let i = 0; i < n; ++i) s = s + "ab";
   s += "!";
   print_line(`${s.length} ${s[0]} ${s.index_of("!")} ${"s is " + s}`);
@@ -27,7 +27,7 @@ function built(n) {
   return s;
 }
 
-    const items = [1, 2];
+own const items = [1, 2];
 push3(      items);
 print_line(`${total(     items)} ${items.length}`);
 print_line(`${keep(    items)}`);

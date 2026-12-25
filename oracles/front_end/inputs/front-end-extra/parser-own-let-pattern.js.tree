@@ -1,0 +1,2 @@
+kava-tree 1
+fault	2	9	`own let` and `own const` declare a name: write `own let <name> = ...`

@@ -1,8 +1,7 @@
 kava-reader 1
 file	"take-lent.kava"
-strip_edits	2
-strip_edits	0	{start=47, end=51, text=""}
-strip_edits	1	{start=93, end=98, text=""}
+strip_edits	1
+strip_edits	0	{start=93, end=98, text=""}
 uses	11
 uses	0	{name="first", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="q", index=4, line=1, column=21, role=Bound, code=Ordinary}
@@ -30,8 +29,6 @@ functions	1
 functions	0	{name="first", first=7, past=15}
 bodies_typed	1
 bodies_typed	0	{first=7, past=15, typed=false}
-owned_declared	1
-owned_declared	0	{index=18, fixed=true}
 argument_holds	1
 argument_holds	0	{index=36, hold=Lent}
 drafted	0

@@ -661,7 +661,7 @@ let () =
     (ownership_outcome (lent_found "kept.push(streets.find((s) => s.to === \"x\").inner);"))
     "found 5:13 `streets.inner` is lent by `streets`, which is lent, and this use would keep it: use it in place";
   same "`own let` of two names is refused" (ownership_outcome "own let a = \"x\", b = \"y\";\nprint_line(`${a} ${b}`);\n")
-    "found 1:9 `own let` and `own const` declare one name";
+    "tree 1:9 the program without its additions is not in the JavaScript subset: `own let` and `own const` declare one name";
   same "near miss: one name each" (ownership_outcome "own let a = \"x\";\nown let b = \"y\";\nprint_line(`${a} ${b}`);\n") "moves [] appends [] takes []";
   same "an owned `${n}`'s character is a value" (ownership_outcome "own let s = `${1}`;\nconst c = s[0];\ns = \"b\";\nprint_line(`${c}`);\n") "moves [] appends [] takes []";
   same "an owned typeof answer's character is a value" (ownership_outcome "own let s = typeof 1;\nconst c = s[0];\ns = \"b\";\nprint_line(`${c}`);\n") "moves [] appends [] takes []";
@@ -692,8 +692,8 @@ let () =
   same "near miss: a changing method called outside the `expect` is the program's own"
     (ownership_outcome "const q = [1];\nq.push?.(2);\nexpect q[\"at\"](0) === 1;\nprint_line(`${q.length}`);\n") "moves [] appends [] takes []";
   check "the blanked text keeps every byte's place"
-    (match Kava_reader.read ~file:"t.kava" "own let s = \"a\";\nprint_line(`${s}`);\n" with
-     | Ok reader -> Ownership.blanked_text reader = "    let s = \"a\";\nprint_line(`${s}`);\n"
+    (match Kava_reader.read ~file:"t.kava" "own let s = \"a\";\nown let t = own s;\nprint_line(`${t}`);\n" with
+     | Ok reader -> Ownership.blanked_text reader = "own let s = \"a\";\nown let t =     s;\nprint_line(`${t}`);\n"
      | Error _ -> false)
 
 let () =

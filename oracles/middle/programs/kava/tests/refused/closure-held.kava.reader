@@ -36,7 +36,6 @@ functions	0	{name="makeRandom", first=6, past=36}
 bodies_typed	2
 bodies_typed	0	{first=17, past=34, typed=false}
 bodies_typed	1	{first=6, past=36, typed=false}
-owned_declared	0
 argument_holds	0
 drafted	0
 contracts	Proved

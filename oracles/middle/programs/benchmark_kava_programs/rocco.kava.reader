@@ -1,6 +1,6 @@
 kava-reader 1
 file	"rocco.kava"
-strip_edits	157
+strip_edits	137
 strip_edits	0	{start=1870, end=1875, text=""}
 strip_edits	1	{start=1896, end=1901, text=""}
 strip_edits	2	{start=1920, end=1925, text=""}
@@ -31,133 +31,113 @@ strip_edits	26	{start=4194, end=4202, text=""}
 strip_edits	27	{start=4203, end=4217, text=""}
 strip_edits	28	{start=4234, end=4242, text=""}
 strip_edits	29	{start=4311, end=4319, text=""}
-strip_edits	30	{start=4396, end=4400, text=""}
-strip_edits	31	{start=4410, end=4418, text=""}
-strip_edits	32	{start=4532, end=4536, text=""}
-strip_edits	33	{start=4549, end=4557, text=""}
-strip_edits	34	{start=4675, end=4683, text=""}
-strip_edits	35	{start=4771, end=4779, text=""}
-strip_edits	36	{start=5021, end=5029, text=""}
-strip_edits	37	{start=5040, end=5050, text=""}
-strip_edits	38	{start=5051, end=5063, text=""}
-strip_edits	39	{start=5082, end=5090, text=""}
-strip_edits	40	{start=5132, end=5136, text=""}
-strip_edits	41	{start=5152, end=5160, text=""}
-strip_edits	42	{start=5541, end=5594, text=""}
-strip_edits	43	{start=5690, end=5696, text=""}
-strip_edits	44	{start=5708, end=5714, text=""}
-strip_edits	45	{start=5715, end=5725, text=""}
-strip_edits	46	{start=6184, end=6189, text=""}
-strip_edits	47	{start=6227, end=6232, text=""}
-strip_edits	48	{start=6233, end=6238, text=""}
-strip_edits	49	{start=6338, end=6343, text=""}
-strip_edits	50	{start=6344, end=6352, text=""}
-strip_edits	51	{start=6511, end=6521, text=""}
-strip_edits	52	{start=6522, end=6536, text=""}
-strip_edits	53	{start=6553, end=6561, text=""}
-strip_edits	54	{start=6915, end=7000, text=""}
-strip_edits	55	{start=7080, end=7126, text=""}
-strip_edits	56	{start=7147, end=7152, text=""}
-strip_edits	57	{start=7159, end=7164, text=""}
-strip_edits	58	{start=7165, end=7176, text=""}
-strip_edits	59	{start=7189, end=7194, text=""}
-strip_edits	60	{start=7205, end=7209, text=""}
-strip_edits	61	{start=7222, end=7232, text=""}
-strip_edits	62	{start=7251, end=7256, text=""}
-strip_edits	63	{start=7419, end=7429, text=""}
-strip_edits	64	{start=7436, end=7441, text=""}
-strip_edits	65	{start=7442, end=7454, text=""}
-strip_edits	66	{start=7558, end=7563, text=""}
-strip_edits	67	{start=7575, end=7580, text=""}
-strip_edits	68	{start=7581, end=7592, text=""}
-strip_edits	69	{start=7605, end=7610, text=""}
-strip_edits	70	{start=7625, end=7629, text=""}
-strip_edits	71	{start=7641, end=7649, text=""}
-strip_edits	72	{start=7658, end=7662, text=""}
-strip_edits	73	{start=7673, end=7685, text=""}
-strip_edits	74	{start=7694, end=7698, text=""}
-strip_edits	75	{start=7708, end=7718, text=""}
-strip_edits	76	{start=7727, end=7731, text=""}
-strip_edits	77	{start=7743, end=7753, text=""}
-strip_edits	78	{start=7772, end=7777, text=""}
-strip_edits	79	{start=7805, end=7809, text=""}
-strip_edits	80	{start=7820, end=7827, text=""}
-strip_edits	81	{start=7874, end=7878, text=""}
-strip_edits	82	{start=7892, end=7900, text=""}
-strip_edits	83	{start=7912, end=7917, text=""}
-strip_edits	84	{start=7940, end=7944, text=""}
-strip_edits	85	{start=7954, end=7962, text=""}
-strip_edits	86	{start=7990, end=7995, text=""}
-strip_edits	87	{start=8019, end=8023, text=""}
-strip_edits	88	{start=8031, end=8039, text=""}
-strip_edits	89	{start=8067, end=8072, text=""}
-strip_edits	90	{start=8174, end=8178, text=""}
-strip_edits	91	{start=8189, end=8197, text=""}
-strip_edits	92	{start=8221, end=8226, text=""}
-strip_edits	93	{start=8256, end=8260, text=""}
-strip_edits	94	{start=8272, end=8280, text=""}
-strip_edits	95	{start=8406, end=8411, text=""}
-strip_edits	96	{start=8449, end=8454, text=""}
-strip_edits	97	{start=8487, end=8491, text=""}
-strip_edits	98	{start=8502, end=8509, text=""}
-strip_edits	99	{start=8576, end=8581, text=""}
-strip_edits	100	{start=8762, end=8768, text=""}
-strip_edits	101	{start=8769, end=8779, text=""}
-strip_edits	102	{start=9090, end=9096, text=""}
-strip_edits	103	{start=9107, end=9117, text=""}
-strip_edits	104	{start=9118, end=9128, text=""}
-strip_edits	105	{start=9431, end=9437, text=""}
-strip_edits	106	{start=9448, end=9456, text=""}
-strip_edits	107	{start=9457, end=9471, text=""}
-strip_edits	108	{start=9643, end=9649, text=""}
-strip_edits	109	{start=9661, end=9669, text=""}
-strip_edits	110	{start=9670, end=9682, text=""}
-strip_edits	111	{start=10082, end=10090, text=""}
-strip_edits	112	{start=10104, end=10112, text=""}
-strip_edits	113	{start=10124, end=10131, text=""}
-strip_edits	114	{start=10138, end=10143, text=""}
-strip_edits	115	{start=10151, end=10156, text=""}
-strip_edits	116	{start=10157, end=10165, text=""}
-strip_edits	117	{start=10177, end=10185, text=""}
-strip_edits	118	{start=10203, end=10208, text=""}
-strip_edits	119	{start=10255, end=10260, text=""}
-strip_edits	120	{start=10271, end=10276, text=""}
-strip_edits	121	{start=10318, end=10323, text=""}
-strip_edits	122	{start=10347, end=10352, text=""}
-strip_edits	123	{start=10404, end=10409, text=""}
-strip_edits	124	{start=10438, end=10443, text=""}
-strip_edits	125	{start=10471, end=10476, text=""}
-strip_edits	126	{start=10504, end=10508, text=""}
-strip_edits	127	{start=10518, end=10528, text=""}
-strip_edits	128	{start=10541, end=10546, text=""}
-strip_edits	129	{start=10557, end=10562, text=""}
-strip_edits	130	{start=10645, end=10650, text=""}
-strip_edits	131	{start=10679, end=10683, text=""}
-strip_edits	132	{start=10694, end=10702, text=""}
-strip_edits	133	{start=10716, end=10721, text=""}
-strip_edits	134	{start=10740, end=10745, text=""}
-strip_edits	135	{start=11180, end=11185, text=""}
-strip_edits	136	{start=11191, end=11196, text=""}
-strip_edits	137	{start=11197, end=11202, text=""}
-strip_edits	138	{start=11314, end=11320, text=""}
-strip_edits	139	{start=11337, end=11342, text=""}
-strip_edits	140	{start=11380, end=11385, text=""}
-strip_edits	141	{start=11423, end=11428, text=""}
-strip_edits	142	{start=11587, end=11591, text=""}
-strip_edits	143	{start=11601, end=11608, text=""}
-strip_edits	144	{start=11765, end=11769, text=""}
-strip_edits	145	{start=11781, end=11789, text=""}
-strip_edits	146	{start=11798, end=11802, text=""}
-strip_edits	147	{start=11814, end=11822, text=""}
-strip_edits	148	{start=11841, end=11846, text=""}
-strip_edits	149	{start=11893, end=11898, text=""}
-strip_edits	150	{start=11939, end=11944, text=""}
-strip_edits	151	{start=11975, end=11983, text=""}
-strip_edits	152	{start=12001, end=12006, text=""}
-strip_edits	153	{start=12053, end=12059, text=""}
-strip_edits	154	{start=12067, end=12073, text=""}
-strip_edits	155	{start=12081, end=12086, text=""}
-strip_edits	156	{start=12199, end=12204, text=""}
+strip_edits	30	{start=4410, end=4418, text=""}
+strip_edits	31	{start=4549, end=4557, text=""}
+strip_edits	32	{start=4675, end=4683, text=""}
+strip_edits	33	{start=4771, end=4779, text=""}
+strip_edits	34	{start=5021, end=5029, text=""}
+strip_edits	35	{start=5040, end=5050, text=""}
+strip_edits	36	{start=5051, end=5063, text=""}
+strip_edits	37	{start=5082, end=5090, text=""}
+strip_edits	38	{start=5152, end=5160, text=""}
+strip_edits	39	{start=5541, end=5594, text=""}
+strip_edits	40	{start=5690, end=5696, text=""}
+strip_edits	41	{start=5708, end=5714, text=""}
+strip_edits	42	{start=5715, end=5725, text=""}
+strip_edits	43	{start=6184, end=6189, text=""}
+strip_edits	44	{start=6227, end=6232, text=""}
+strip_edits	45	{start=6233, end=6238, text=""}
+strip_edits	46	{start=6338, end=6343, text=""}
+strip_edits	47	{start=6344, end=6352, text=""}
+strip_edits	48	{start=6511, end=6521, text=""}
+strip_edits	49	{start=6522, end=6536, text=""}
+strip_edits	50	{start=6553, end=6561, text=""}
+strip_edits	51	{start=6915, end=7000, text=""}
+strip_edits	52	{start=7080, end=7126, text=""}
+strip_edits	53	{start=7147, end=7152, text=""}
+strip_edits	54	{start=7159, end=7164, text=""}
+strip_edits	55	{start=7165, end=7176, text=""}
+strip_edits	56	{start=7189, end=7194, text=""}
+strip_edits	57	{start=7222, end=7232, text=""}
+strip_edits	58	{start=7251, end=7256, text=""}
+strip_edits	59	{start=7419, end=7429, text=""}
+strip_edits	60	{start=7436, end=7441, text=""}
+strip_edits	61	{start=7442, end=7454, text=""}
+strip_edits	62	{start=7558, end=7563, text=""}
+strip_edits	63	{start=7575, end=7580, text=""}
+strip_edits	64	{start=7581, end=7592, text=""}
+strip_edits	65	{start=7605, end=7610, text=""}
+strip_edits	66	{start=7641, end=7649, text=""}
+strip_edits	67	{start=7673, end=7685, text=""}
+strip_edits	68	{start=7708, end=7718, text=""}
+strip_edits	69	{start=7743, end=7753, text=""}
+strip_edits	70	{start=7772, end=7777, text=""}
+strip_edits	71	{start=7820, end=7827, text=""}
+strip_edits	72	{start=7892, end=7900, text=""}
+strip_edits	73	{start=7912, end=7917, text=""}
+strip_edits	74	{start=7954, end=7962, text=""}
+strip_edits	75	{start=7990, end=7995, text=""}
+strip_edits	76	{start=8031, end=8039, text=""}
+strip_edits	77	{start=8067, end=8072, text=""}
+strip_edits	78	{start=8189, end=8197, text=""}
+strip_edits	79	{start=8221, end=8226, text=""}
+strip_edits	80	{start=8272, end=8280, text=""}
+strip_edits	81	{start=8406, end=8411, text=""}
+strip_edits	82	{start=8449, end=8454, text=""}
+strip_edits	83	{start=8502, end=8509, text=""}
+strip_edits	84	{start=8576, end=8581, text=""}
+strip_edits	85	{start=8762, end=8768, text=""}
+strip_edits	86	{start=8769, end=8779, text=""}
+strip_edits	87	{start=9090, end=9096, text=""}
+strip_edits	88	{start=9107, end=9117, text=""}
+strip_edits	89	{start=9118, end=9128, text=""}
+strip_edits	90	{start=9431, end=9437, text=""}
+strip_edits	91	{start=9448, end=9456, text=""}
+strip_edits	92	{start=9457, end=9471, text=""}
+strip_edits	93	{start=9643, end=9649, text=""}
+strip_edits	94	{start=9661, end=9669, text=""}
+strip_edits	95	{start=9670, end=9682, text=""}
+strip_edits	96	{start=10082, end=10090, text=""}
+strip_edits	97	{start=10104, end=10112, text=""}
+strip_edits	98	{start=10124, end=10131, text=""}
+strip_edits	99	{start=10138, end=10143, text=""}
+strip_edits	100	{start=10151, end=10156, text=""}
+strip_edits	101	{start=10157, end=10165, text=""}
+strip_edits	102	{start=10177, end=10185, text=""}
+strip_edits	103	{start=10203, end=10208, text=""}
+strip_edits	104	{start=10255, end=10260, text=""}
+strip_edits	105	{start=10271, end=10276, text=""}
+strip_edits	106	{start=10318, end=10323, text=""}
+strip_edits	107	{start=10347, end=10352, text=""}
+strip_edits	108	{start=10404, end=10409, text=""}
+strip_edits	109	{start=10438, end=10443, text=""}
+strip_edits	110	{start=10471, end=10476, text=""}
+strip_edits	111	{start=10518, end=10528, text=""}
+strip_edits	112	{start=10541, end=10546, text=""}
+strip_edits	113	{start=10557, end=10562, text=""}
+strip_edits	114	{start=10645, end=10650, text=""}
+strip_edits	115	{start=10694, end=10702, text=""}
+strip_edits	116	{start=10716, end=10721, text=""}
+strip_edits	117	{start=10740, end=10745, text=""}
+strip_edits	118	{start=11180, end=11185, text=""}
+strip_edits	119	{start=11191, end=11196, text=""}
+strip_edits	120	{start=11197, end=11202, text=""}
+strip_edits	121	{start=11314, end=11320, text=""}
+strip_edits	122	{start=11337, end=11342, text=""}
+strip_edits	123	{start=11380, end=11385, text=""}
+strip_edits	124	{start=11423, end=11428, text=""}
+strip_edits	125	{start=11601, end=11608, text=""}
+strip_edits	126	{start=11781, end=11789, text=""}
+strip_edits	127	{start=11814, end=11822, text=""}
+strip_edits	128	{start=11841, end=11846, text=""}
+strip_edits	129	{start=11893, end=11898, text=""}
+strip_edits	130	{start=11939, end=11944, text=""}
+strip_edits	131	{start=11975, end=11983, text=""}
+strip_edits	132	{start=12001, end=12006, text=""}
+strip_edits	133	{start=12053, end=12059, text=""}
+strip_edits	134	{start=12067, end=12073, text=""}
+strip_edits	135	{start=12081, end=12086, text=""}
+strip_edits	136	{start=12199, end=12204, text=""}
 uses	609
 uses	0	{name="ROUNDS", index=1, line=30, column=7, role=Bound, code=Ordinary}
 uses	1	{name="NODES", index=8, line=31, column=7, role=Bound, code=Ordinary}
@@ -891,27 +871,6 @@ bodies_typed	19	{first=1734, past=1751, typed=true}
 bodies_typed	20	{first=1785, past=2014, typed=true}
 bodies_typed	21	{first=2029, past=2057, typed=true}
 bodies_typed	22	{first=2065, past=2287, typed=true}
-owned_declared	20
-owned_declared	0	{index=594, fixed=true}
-owned_declared	1	{index=638, fixed=true}
-owned_declared	2	{index=771, fixed=true}
-owned_declared	3	{index=1115, fixed=true}
-owned_declared	4	{index=1242, fixed=true}
-owned_declared	5	{index=1253, fixed=true}
-owned_declared	6	{index=1264, fixed=true}
-owned_declared	7	{index=1275, fixed=true}
-owned_declared	8	{index=1303, fixed=true}
-owned_declared	9	{index=1322, fixed=true}
-owned_declared	10	{index=1338, fixed=true}
-owned_declared	11	{index=1357, fixed=true}
-owned_declared	12	{index=1396, fixed=true}
-owned_declared	13	{index=1417, fixed=true}
-owned_declared	14	{index=1481, fixed=true}
-owned_declared	15	{index=1910, fixed=true}
-owned_declared	16	{index=1971, fixed=true}
-owned_declared	17	{index=2126, fixed=true}
-owned_declared	18	{index=2139, fixed=true}
-owned_declared	19	{index=2150, fixed=true}
 argument_holds	20
 argument_holds	0	{index=1329, hold=Lent}
 argument_holds	1	{index=1347, hold=Lent}

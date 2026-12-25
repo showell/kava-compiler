@@ -1195,7 +1195,7 @@ a	436	names	i
 a	436	names	total
 a	436	names	bank
 a	436	names	early
-n	436	statements	Declare
+n	436	statements	DeclareOwned
 a	438	1	Let
 n	438	2	Declarator
 n	439	pattern	Leaf
@@ -1319,7 +1319,7 @@ a	488	2	Local	0	0
 a	488	3	135	33
 a	485	3	135	27
 a	481	at	135	9
-n	436	statements	Declare
+n	436	statements	DeclareOwned
 a	489	1	Let
 n	489	2	Declarator
 n	490	pattern	Leaf

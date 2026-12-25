@@ -49,7 +49,7 @@ and 'w source_property_pattern = { key : string; value : 'w source_defaulted_pat
 
 and 'w source_target = To_name of string * slot * Source_position.t | To_member of 'w source_expression * string | To_index of { receiver : 'w source_expression; key : 'w source_expression; position : Source_position.t; span : span }
 
-and 'w source_statement = Expression of 'w source_expression | Effect of 'w source_write | Declare of binding * 'w source_declarator list | Function_declaration of 'w source_function_declaration | If of 'w source_expression * 'w source_statement * 'w source_statement | While of 'w source_while_loop | For of 'w source_for_loop | For_of of 'w source_for_of_loop | Block_statement of 'w source_block | Return of 'w source_expression | Switch of 'w source_switch_statement | Break of label option | Continue of label option | Labelled of label * 'w source_statement | Empty
+and 'w source_statement = Expression of 'w source_expression | Effect of 'w source_write | Declare of binding * 'w source_declarator list | Declare_owned of 'w source_owned_declaration | Function_declaration of 'w source_function_declaration | If of 'w source_expression * 'w source_statement * 'w source_statement | While of 'w source_while_loop | For of 'w source_for_loop | For_of of 'w source_for_of_loop | Block_statement of 'w source_block | Return of 'w source_expression | Switch of 'w source_switch_statement | Break of label option | Continue of label option | Labelled of label * 'w source_statement | Empty
 
 and 'w source_loop_update = Stepped_by of 'w source_write | Evaluated of 'w source_expression
 
@@ -60,6 +60,8 @@ and label = int
 and scope = { names : string list; base : Binding.t }
 
 and 'w source_block = { statements : 'w source_statement list; scope : scope option; captures : bool }
+
+and 'w source_owned_declaration = { binding : binding; name : string; slot : slot; position : Source_position.t; written : Written_type.t option; value : 'w source_expression option }
 
 and 'w source_declarator = { pattern : 'w source_pattern; written : Written_type.t option; init : 'w source_expression option; position : Source_position.t }
 
@@ -117,6 +119,7 @@ type loop_update = kava source_loop_update
 type function_declaration = kava source_function_declaration
 type block = kava source_block
 type declarator = kava source_declarator
+type owned_declaration = kava source_owned_declaration
 type for_loop = kava source_for_loop
 type for_of_loop = kava source_for_of_loop
 type switch_statement = kava source_switch_statement
@@ -147,6 +150,7 @@ type js_loop_update = js source_loop_update
 type js_function_declaration = js source_function_declaration
 type js_block = js source_block
 type js_declarator = js source_declarator
+type js_owned_declaration = js source_owned_declaration
 type js_for_loop = js source_for_loop
 type js_for_of_loop = js source_for_of_loop
 type js_switch_statement = js source_switch_statement
@@ -170,6 +174,14 @@ let js_statement_made (e : js_expression) : js_statement = match e with Written 
 let js_update_expression (u : js_loop_update) : js_expression = match u with Stepped_by w -> Written (Nested w) | Evaluated e -> e
 
 let js_update_made (e : js_expression) : js_loop_update = match e with Written (Nested w) -> Stepped_by w | e -> Evaluated e
+
+let owned_declarator (owned : 'w source_owned_declaration) : 'w source_declarator =
+  { pattern = Leaf (To_name (owned.name, owned.slot, owned.position)); written = owned.written; init = owned.value; position = owned.position }
+
+let declared_view (owned : 'w source_owned_declaration) : 'w source_statement = Declare (owned.binding, [ owned_declarator owned ])
+
+let declarators (statement : 'w source_statement) : 'w source_declarator list =
+  match statement with Declare (_, declared) -> declared | Declare_owned owned -> [ owned_declarator owned ] | _ -> []
 
 let hold_spelling (hold : parameter_hold) : string = match hold with Own -> "own" | Lent -> "lent" | Inout -> "inout"
 

@@ -126,14 +126,14 @@ function transfers(own bank: Bank, from: i64, to: i64): own Bank {
 }
 
 function race() {
-      let accounts: Account[] = [];
+  own let accounts: Account[] = [];
   let i: i64 = 0;
   while (i < COUNT) {
     accounts.push(fresh_account("acct-" + i, opening(i)));
     i = i + 1;
   }
   const total: i64 = audit(     accounts);
-      let bank: Bank = { accounts: accounts, ledger: { total: total, audits: 0, unbalanced: 0 }, random: { seed: SEED } };
+  own let bank: Bank = { accounts: accounts, ledger: { total: total, audits: 0, unbalanced: 0 }, random: { seed: SEED } };
   bank = transfers(    bank, 0, CHECK_AT);
   const early: i64 = checksum(     bank.accounts);
   bank = transfers(    bank, CHECK_AT, TRANSFERS);

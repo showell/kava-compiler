@@ -34,7 +34,7 @@ let of_program (facts : Program_facts.t) (graph : Call_graph.t) (statements : st
   Local_writes.iter (fun b _ -> B.replace writes b (1 + Option.value ~default:0 (B.find_opt writes b))) statements;
   Tree_nodes.iter
     (function
-      | Tree_nodes.A_statement (Declare (_, declarators)) ->
+      | Tree_nodes.A_statement ((Declare _ | Declare_owned _) as declaring) -> let declarators = Ast.declarators declaring in
           List.iter
             (fun (d : declarator) ->
               match d.pattern, literal_items d.init with

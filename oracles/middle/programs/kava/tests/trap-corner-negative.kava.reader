@@ -70,7 +70,6 @@ functions	1
 functions	0	{name="below", first=28, past=90}
 bodies_typed	1
 bodies_typed	0	{first=28, past=90, typed=true}
-owned_declared	0
 argument_holds	0
 drafted	0
 contracts	Proved

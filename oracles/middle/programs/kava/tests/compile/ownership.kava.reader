@@ -1,13 +1,12 @@
 kava-reader 1
 file	"ownership.kava"
-strip_edits	7
+strip_edits	6
 strip_edits	0	{start=834, end=842, text=""}
 strip_edits	1	{start=843, end=848, text=""}
 strip_edits	2	{start=896, end=905, text=""}
 strip_edits	3	{start=906, end=911, text=""}
 strip_edits	4	{start=925, end=930, text=""}
-strip_edits	5	{start=949, end=953, text=""}
-strip_edits	6	{start=1055, end=1059, text=""}
+strip_edits	5	{start=1055, end=1059, text=""}
 uses	24
 uses	0	{name="written", index=1, line=16, column=10, role=Bound, code=Ordinary}
 uses	1	{name="text", index=4, line=16, column=22, role=Bound, code=Ordinary}
@@ -54,8 +53,6 @@ functions	1	{name="report", first=27, past=80}
 bodies_typed	2
 bodies_typed	0	{first=11, past=16, typed=true}
 bodies_typed	1	{first=27, past=80, typed=true}
-owned_declared	1
-owned_declared	0	{index=36, fixed=false}
 argument_holds	1
 argument_holds	0	{index=62, hold=Owned}
 drafted	0

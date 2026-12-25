@@ -7,7 +7,7 @@ n	3	binding	Plain
 a	3	result	i64
 a	3	names	xs
 a	3	names	v
-n	3	statements	Declare
+n	3	statements	DeclareOwned
 a	5	1	Const
 n	5	2	Declarator
 n	6	pattern	Leaf

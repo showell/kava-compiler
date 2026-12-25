@@ -91,7 +91,8 @@ let made ~(statements : statement list) ~(uses : Global_uses.t) ~(is_owned_at : 
   List.iter
     (fun (statement : statement) ->
       match statement with
-      | Declare (_, declarators) ->
+      | (Declare _ | Declare_owned _) as declaring ->
+        let declarators = Ast.declarators declaring in
         List.iter
           (fun (declarator : declarator) ->
             match declarator.pattern with
