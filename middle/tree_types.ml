@@ -16,6 +16,7 @@ type t = {
   mentions : mention list;
   parameter_holds : held_function list;
   owned_declared : owned_declaration list;
+  handed : int list;
 }
 
 let written_shape t (written : Written_type.t) =
@@ -81,9 +82,13 @@ let parameter_holds (parameters : Ast.parameters) : parameter_hold list =
 let of_program (reader : Reader_facts.t) (resolved : Resolve.resolved_program) : t =
   let t =
     { aliases = reader.aliases; names = Hashtbl.create 64; parameters = Hashtbl.create 64; signatures = Hashtbl.create 64; result_spellings = Hashtbl.create 16;
-      owned_results = []; mentions = []; parameter_holds = []; owned_declared = [] }
+      owned_results = []; mentions = []; parameter_holds = []; owned_declared = []; handed = [] }
   in
-  let mentions = ref [] and owned = ref [] and held = ref [] and owned_declared = ref [] in
+  let mentions = ref [] and owned = ref [] and held = ref [] and owned_declared = ref [] and handed = ref [] in
+  let handed_value (value : Ast.value option) = match value with Some (Handed_value (Name (_, _, at))) -> handed := at.offset :: !handed | _ -> () in
+  let parameter_defaults (parameters : Ast.parameters) =
+    List.iter (fun (parameter : Ast.parameter) -> match parameter with Named_parameter { default; _ } | Destructured_parameter { default; _ } -> handed_value default) parameters.each
+  in
   let mention offset shape = mentions := { shape; offset } :: !mentions in
   let name_typed offset shape =
     added "typed names" t.names offset shape;
@@ -99,6 +104,7 @@ let of_program (reader : Reader_facts.t) (resolved : Resolve.resolved_program) :
   in
   let definition_met : 'name. 'name Ast.function_shape -> unit =
    fun definition ->
+    parameter_defaults definition.parameters;
     if is_written definition.position then begin
       let offset = definition.position.offset in
       List.iter
@@ -123,7 +129,10 @@ let of_program (reader : Reader_facts.t) (resolved : Resolve.resolved_program) :
       match node with
       | A_statement ((Declare _ | Declare_owned _) as declaring) ->
         (match declaring with Declare_owned owned -> owned_declared := { name_offset = owned.position.offset; is_fixed = owned.binding = Const } :: !owned_declared | _ -> ());
-        let declarators = Ast.declarators declaring in List.iter (fun (declarator : Ast.declarator) -> bound declarator.pattern declarator.written) declarators
+        let declarators = Ast.declarators declaring in List.iter (fun (declarator : Ast.declarator) -> bound declarator.pattern declarator.written; handed_value declarator.init) declarators
+      | A_write (Assign { value; _ }) | A_write (Destructure (_, value, _)) -> handed_value (Some value)
+      | A_pattern (Array_pattern (items, _)) -> List.iter (fun (item : Ast.array_item) -> match item with Item d -> handed_value d.default | Hole -> ()) items
+      | A_pattern (Object_pattern (properties, _)) -> List.iter (fun (property : Ast.property_pattern) -> handed_value property.value.default) properties
       | A_statement (For_of loop) -> bound loop.pattern loop.written
       | An_expression (Function definition) -> definition_met definition
       | A_statement (Function_declaration { definition; _ }) -> definition_met definition
@@ -137,4 +146,5 @@ let of_program (reader : Reader_facts.t) (resolved : Resolve.resolved_program) :
     owned_results = List.sort_uniq Int.compare (Long_lists.append !owned reader.owned_results);
     mentions = List.stable_sort by_offset (List.rev !mentions);
     owned_declared = List.rev !owned_declared;
+    handed = List.rev !handed;
     parameter_holds = List.sort (fun (one : held_function) (other : held_function) -> Int.compare one.function_offset other.function_offset) !held }

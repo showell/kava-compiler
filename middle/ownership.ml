@@ -44,7 +44,7 @@ let declared_shapes_noted (resolved : Resolve.resolved_program) walk =
         List.iter
           (fun (declarator : Ast.declarator) ->
             match declarator.pattern with
-            | Leaf (To_name (_, slot, at)) -> ( match Ownership_names.variable slot with Some binding -> note binding at declarator.init | None -> ())
+            | Leaf (To_name (_, slot, at)) -> ( match Ownership_names.variable slot with Some binding -> note binding at (Option.map Ast.value_expression declarator.init) | None -> ())
             | _ -> ())
           declarators
       | An_expression (Function definition) -> parameters definition

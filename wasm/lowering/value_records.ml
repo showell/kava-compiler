@@ -178,9 +178,9 @@ let write_parts w (wr : write) =
     | _ -> ()
   in
   match wr with
-  | Assign { target = To_name (_, Local { binding; _ }, _); operator = Set; value; _ } -> placed w value (Bound binding)
-  | Assign { target = To_index { receiver; _ }; operator = Set; value; _ } -> placed w value (Held_item (item_kind facts receiver))
-  | Assign { target = To_member (receiver, key); operator; value; _ } ->
+  | Assign { target = To_name (_, Local { binding; _ }, _); operator = Set; value = (Plain_value value | Handed_value value); _ } -> placed w value (Bound binding)
+  | Assign { target = To_index { receiver; _ }; operator = Set; value = (Plain_value value | Handed_value value); _ } -> placed w value (Held_item (item_kind facts receiver))
+  | Assign { target = To_member (receiver, key); operator; value = (Plain_value value | Handed_value value); _ } ->
       receiver_written receiver;
       if operator = Set then
         placed w value
@@ -192,8 +192,8 @@ let array_allowed w (e : expression) = Nodes.replace w.w.arrays_ok e ()
 
 let write_array_uses w (wr : write) =
   match wr with
-  | Assign { target = To_index { receiver; _ }; value; _ } -> array_allowed w receiver; array_allowed w value
-  | Assign { target = To_name _ | To_member _; value; _ } -> array_allowed w value
+  | Assign { target = To_index { receiver; _ }; value = (Plain_value value | Handed_value value); _ } -> array_allowed w receiver; array_allowed w value
+  | Assign { target = To_name _ | To_member _; value = (Plain_value value | Handed_value value); _ } -> array_allowed w value
   | _ -> ()
 
 let array_uses w (e : expression) =
@@ -224,7 +224,7 @@ let statement_parts w (current : Binding.t option) (s : statement) =
   let facts = w.facts_w in
   (match s with
    | For_of { pattern = Leaf (To_name _); iterable; _ } -> array_allowed w iterable
-   | (Declare _ | Declare_owned _) as declaring -> List.iter (fun (d : declarator) -> Option.iter (array_allowed w) d.init) (Ast.declarators declaring)
+   | (Declare _ | Declare_owned _) as declaring -> List.iter (fun (d : declarator) -> Option.iter (array_allowed w) (Option.map Ast.value_expression d.init)) (Ast.declarators declaring)
    | Return e -> array_allowed w e
    | _ -> ());
   match s with
@@ -233,7 +233,7 @@ let statement_parts w (current : Binding.t option) (s : statement) =
       List.iter
         (fun (d : declarator) ->
           match d.pattern, d.init with
-          | Leaf (To_name (_, Local { binding; _ }, _)), Some init -> placed w init (Bound binding)
+          | Leaf (To_name (_, Local { binding; _ }, _)), Some (Plain_value init | Handed_value init) -> placed w init (Bound binding)
           | _ -> ())
         declarators
   | Expression e -> whole_statement w e

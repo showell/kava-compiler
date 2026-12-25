@@ -39,7 +39,7 @@ and statement (code : Ast.statement) (flow : flow) : out =
       (List.fold_left
          (fun (flow : flow) (declarator : Ast.declarator) ->
            (match (declarator.pattern, declarator.init) with
-            | Leaf (To_name (name, slot, name_at)), Some tree -> (
+            | Leaf (To_name (name, slot, name_at)), Some (Plain_value tree | Handed_value tree) -> (
               match Option.bind (variable slot) (tracked flow.path) with
               | Some ({ mode = Owned | Owned_const; _ } as held) -> Ownership_fresh.transfer ~into:("`" ^ name ^ "`") tree held.shape ~at:declarator.position flow
               | _ when is_made_once flow.walk name_at -> ()
@@ -47,7 +47,7 @@ and statement (code : Ast.statement) (flow : flow) : out =
                 let word = match kind with Let -> "let" | Const | Self_name -> "const" in
                 Ownership_fresh.plain_bound ~name ~fix:(Printf.sprintf "`own %s %s = ...`" word name) tree ~at:declarator.position flow)
             | _ -> ());
-           let flow = match declarator.init with Some tree -> expression tree (Moved (pattern_into declarator.pattern)) flow | None -> flow in
+           let flow = match declarator.init with Some (Plain_value tree | Handed_value tree) -> expression tree (Moved (pattern_into declarator.pattern)) flow | None -> flow in
            pattern_declared declarator.pattern flow)
          flow declarators)
   | Function_declaration { definition; _ } -> falling (function_made definition flow None)
@@ -308,7 +308,7 @@ and pattern_declared code flow = pattern_walked name_renewed code flow
 
 and pattern_assigned code flow = pattern_walked name_assigned code flow
 
-and default_walked pattern default flow = match default with Some tree -> expression tree (Moved (pattern_into pattern)) flow | None -> flow
+and default_walked pattern default flow = match default with Some (Plain_value tree | Handed_value tree) -> expression tree (Moved (pattern_into pattern)) flow | None -> flow
 
 and pattern_into (code : Ast.pattern) : Ownership_facts.into =
   match code with Leaf (To_name (_, slot, _)) -> Bound (variable slot) | _ -> Unpacked
@@ -462,7 +462,7 @@ and expression_walked (code : Ast.expression) handling (flow : flow) : flow =
 
 and write_walked (w : Ast.write) (flow : flow) : flow =
   match w with
-  | Assign { target; operator; value; position; _ } -> assignment target operator value position flow
+  | Assign { target; operator; value; position; _ } -> assignment target operator (Ast.value_expression value) position flow
   | Update { target; position = updated_at; _ } -> (
     match target with
     | To_name (name, slot, at) -> name_assigned ~name ~slot ~at (name_used ~name ~slot ~at ~handling:Lent flow)
@@ -472,7 +472,7 @@ and write_walked (w : Ast.write) (flow : flow) : flow =
     | To_index { receiver; key; _ } ->
       Ownership_holds.change_met ~receiver ~change:"this update" ~at:updated_at flow;
       operands receiver Lent key Lent flow)
-  | Destructure (pattern, given, _) -> pattern_assigned pattern (expression given (Moved (pattern_into pattern)) flow)
+  | Destructure (pattern, (Plain_value given | Handed_value given), _) -> pattern_assigned pattern (expression given (Moved (pattern_into pattern)) flow)
 
 and elements items handling flow =
   List.fold_left

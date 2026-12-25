@@ -13,7 +13,7 @@ type span = { start_offset : int; end_offset : int }
 type result_type = Unsaid | Void_said | Typed_said of Written_type.t
 
 type 'w source_expression = Number of float * Lexer.spelling * Source_position.t | Text of string | Template of string list * 'w source_expression list * Source_position.t list | Boolean of bool | Null | Undefined | Name of string * slot * Source_position.t | Array_lit of 'w source_element list * Source_position.t | Object_lit of 'w source_object_part list * Source_position.t | Unary of { operator : Operators.unary_operator; operand : 'w source_expression; position : Source_position.t; span : span } | Binary of { operator : Operators.binary_operator; left : 'w source_expression; right : 'w source_expression; position : Source_position.t; span : span } | Logical of Operators.logical_operator * 'w source_expression * 'w source_expression | Conditional of 'w source_expression * 'w source_expression * 'w source_expression | Written of 'w | Member of { receiver : 'w source_expression; key : string; position : Source_position.t; span : span } | Index of { receiver : 'w source_expression; key : 'w source_expression; position : Source_position.t; span : span } | Call of { callee : 'w source_expression; arguments : 'w source_element list; position : Source_position.t; span : span } | Optional_member of { receiver : 'w source_expression; key : string; position : Source_position.t; span : span } | Optional_index of { receiver : 'w source_expression; key : 'w source_expression; position : Source_position.t; span : span } | Optional_call of { callee : 'w source_expression; arguments : 'w source_element list; position : Source_position.t; span : span } | Chain of 'w source_expression | Function of 'w source_function_definition
-and 'w source_write = Assign of { target : 'w source_target; operator : assignment_operator; value : 'w source_expression; position : Source_position.t; operator_position : Source_position.t; span : span } | Update of { target : 'w source_target; step : Operators.step; position : Source_position.t; operator_position : Source_position.t; span : span } | Destructure of 'w source_pattern * 'w source_expression * Source_position.t
+and 'w source_write = Assign of { target : 'w source_target; operator : assignment_operator; value : 'w source_value; position : Source_position.t; operator_position : Source_position.t; span : span } | Update of { target : 'w source_target; step : Operators.step; position : Source_position.t; operator_position : Source_position.t; span : span } | Destructure of 'w source_pattern * 'w source_value * Source_position.t
 
 and js = Nested of js source_write [@@unboxed]
 
@@ -28,8 +28,8 @@ and 'w source_declared_function = ('w, string) source_function_shape
 and 'w source_parameters = { each : 'w source_parameter list; rest : 'w source_rest option }
 
 and 'w source_parameter =
-  | Named_parameter of { name : string; slot : slot; position : Source_position.t; hold : parameter_hold option; written : Written_type.t option; default : 'w source_expression option }
-  | Destructured_parameter of { pattern : 'w source_pattern; owned : bool; written : Written_type.t option; default : 'w source_expression option }
+  | Named_parameter of { name : string; slot : slot; position : Source_position.t; hold : parameter_hold option; written : Written_type.t option; default : 'w source_value option }
+  | Destructured_parameter of { pattern : 'w source_pattern; owned : bool; written : Written_type.t option; default : 'w source_value option }
 
 and 'w source_rest = Named_rest of { name : string; slot : slot; position : Source_position.t; hold : parameter_hold option; written : Written_type.t option } | Destructured_rest of { pattern : 'w source_pattern; owned : bool; written : Written_type.t option }
 
@@ -39,7 +39,9 @@ and parameter_name = { name : string; position : Source_position.t }
 
 and 'w source_parameter_binding = Plain | Patterned of { items : 'w source_defaulted_pattern list; rest : 'w source_pattern option }
 
-and 'w source_defaulted_pattern = { pattern : 'w source_pattern; default : 'w source_expression option }
+and 'w source_defaulted_pattern = { pattern : 'w source_pattern; default : 'w source_value option }
+
+and 'w source_value = Plain_value of 'w source_expression | Handed_value of 'w source_expression
 
 and 'w source_pattern = Leaf of 'w source_target | Array_pattern of 'w source_array_item list * 'w source_pattern option | Object_pattern of 'w source_property_pattern list * 'w source_pattern option
 
@@ -61,9 +63,9 @@ and scope = { names : string list; base : Binding.t }
 
 and 'w source_block = { statements : 'w source_statement list; scope : scope option; captures : bool }
 
-and 'w source_owned_declaration = { binding : binding; name : string; slot : slot; position : Source_position.t; written : Written_type.t option; value : 'w source_expression option }
+and 'w source_owned_declaration = { binding : binding; name : string; slot : slot; position : Source_position.t; written : Written_type.t option; value : 'w source_value option }
 
-and 'w source_declarator = { pattern : 'w source_pattern; written : Written_type.t option; init : 'w source_expression option; position : Source_position.t }
+and 'w source_declarator = { pattern : 'w source_pattern; written : Written_type.t option; init : 'w source_value option; position : Source_position.t }
 
 and 'w source_for_loop = { labels : int list; names : string list; base : Binding.t; init : 'w source_statement; test : 'w source_expression option; update : 'w source_loop_update option; body : 'w source_statement; captures : bool }
 
@@ -119,6 +121,7 @@ type loop_update = kava source_loop_update
 type function_declaration = kava source_function_declaration
 type block = kava source_block
 type declarator = kava source_declarator
+type value = kava source_value
 type owned_declaration = kava source_owned_declaration
 type for_loop = kava source_for_loop
 type for_of_loop = kava source_for_of_loop
@@ -150,6 +153,7 @@ type js_loop_update = js source_loop_update
 type js_function_declaration = js source_function_declaration
 type js_block = js source_block
 type js_declarator = js source_declarator
+type js_value = js source_value
 type js_owned_declaration = js source_owned_declaration
 type js_for_loop = js source_for_loop
 type js_for_of_loop = js source_for_of_loop
@@ -174,6 +178,8 @@ let js_statement_made (e : js_expression) : js_statement = match e with Written 
 let js_update_expression (u : js_loop_update) : js_expression = match u with Stepped_by w -> Written (Nested w) | Evaluated e -> e
 
 let js_update_made (e : js_expression) : js_loop_update = match e with Written (Nested w) -> Stepped_by w | e -> Evaluated e
+
+let value_expression (value : 'w source_value) : 'w source_expression = match value with Plain_value expression | Handed_value expression -> expression
 
 let owned_declarator (owned : 'w source_owned_declaration) : 'w source_declarator =
   { pattern = Leaf (To_name (owned.name, owned.slot, owned.position)); written = owned.written; init = owned.value; position = owned.position }

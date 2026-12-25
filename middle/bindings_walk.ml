@@ -172,8 +172,8 @@ let facts (resolved : Resolve.resolved_program) =
       next (Long_lists.append parts (rest_tasks rest write))
   and rest_tasks rest write = match rest with Some inner -> [ Action (fun () -> pattern inner write) ] | None -> []
   and defaulted_tasks (item : Ast.defaulted_pattern) write =
-    let walked = match item.default with Some default -> [ Expression default ] | None -> [] in
-    Action (fun () -> pattern item.pattern write) :: Action (fun () -> pattern_default item.pattern item.default) :: walked
+    let walked = match item.default with Some (Plain_value default | Handed_value default) -> [ Expression default ] | None -> [] in
+    Action (fun () -> pattern item.pattern write) :: Action (fun () -> pattern_default item.pattern (Option.map Ast.value_expression item.default)) :: walked
   in
   let function_walk ~(name : string option) (definition : _ Ast.function_shape) =
     let outer_position = st.pattern_position in
@@ -240,11 +240,11 @@ let facts (resolved : Resolve.resolved_program) =
   in
   let written (w : Ast.write) =
     match w with
-    | Assign { target = aimed; operator; value; position; _ } ->
+    | Assign { target = aimed; operator; value = (Plain_value value | Handed_value value); position; _ } ->
       let write = match operator with Set | Logically _ -> Given value | Combine operator -> Combined { operator; position } in
       next [ Expression value; Action (fun () -> target aimed (Writes write) position) ]
     | Update { target = aimed; step; position; _ } -> target aimed (Writes (Stepped { step; position })) position
-    | Destructure (bound, value, position) ->
+    | Destructure (bound, (Plain_value value | Handed_value value), position) ->
       st.pattern_position <- position;
       next [ Expression value; Action (fun () -> pattern bound (Writes (Destructured position))) ]
   in
@@ -262,8 +262,8 @@ let facts (resolved : Resolve.resolved_program) =
                     st.pattern_position <- declarator.position;
                     let bound =
                       match (declarator.pattern, declarator.init) with
-                      | Leaf _, Some value -> [ Expression value; Action (fun () -> pattern declarator.pattern (Writes (Given value))) ]
-                      | _, Some value ->
+                      | Leaf _, Some (Plain_value value | Handed_value value) -> [ Expression value; Action (fun () -> pattern declarator.pattern (Writes (Given value))) ]
+                      | _, Some (Plain_value value | Handed_value value) ->
                         [ Expression value; Action (fun () -> pattern declarator.pattern (Writes (Destructured declarator.position))) ]
                       | _, None -> [ Action (fun () -> pattern declarator.pattern Bare) ]
                     in

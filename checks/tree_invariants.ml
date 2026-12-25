@@ -40,7 +40,7 @@ let rec expression (v : visitor) (e : Ast.js_expression) =
       | Binary { left; right; position; _ } -> at position; [ each left; each right ]
       | Logical (_, left, right) -> [ each left; each right ]
       | Conditional (test, yes, no) -> [ each test; each yes; each no ]
-      | Written (Nested (Assign { target = written; value; position; operator_position; _ })) -> at position; at operator_position; [ target v written; each value ]
+      | Written (Nested (Assign { target = written; value = Plain_value value | Handed_value value; position; operator_position; _ })) -> at position; at operator_position; [ target v written; each value ]
       | Written (Nested (Update { target = written; position; operator_position; _ })) -> at position; at operator_position; [ target v written ]
       | Member { receiver; key; position; _ } | Optional_member { receiver; key; position; _ } -> v.on_position (Some key) position; [ each receiver ]
       | Index { receiver; key; position; _ } | Optional_index { receiver; key; position; _ } -> at position; [ each receiver; each key ]
@@ -48,7 +48,7 @@ let rec expression (v : visitor) (e : Ast.js_expression) =
         at position; each callee :: Long_lists.map (element v) arguments
       | Chain inner -> [ each inner ]
       | Function definition -> [ function_shape v definition ]
-      | Written (Nested (Destructure (bound, value, position))) -> at position; [ pattern v bound; each value ])
+      | Written (Nested (Destructure (bound, (Plain_value value | Handed_value value), position))) -> at position; [ pattern v bound; each value ])
 
 and element v (e : Ast.js_element) =
   match e with Single inner -> expression v inner | Spread (inner, position) -> Work (fun () -> v.on_position None position; [ expression v inner ])
@@ -74,7 +74,7 @@ and pattern v (p : Ast.js_pattern) =
       | Object_pattern (properties, rest) ->
         Long_lists.append (Long_lists.map (fun (property : Ast.js_property_pattern) -> defaulted v property.value) properties) (optional_step (pattern v) rest))
 
-and defaulted v (d : Ast.js_defaulted_pattern) = Work (fun () -> pattern v d.pattern :: optional_step (expression v) d.default)
+and defaulted v (d : Ast.js_defaulted_pattern) = Work (fun () -> pattern v d.pattern :: optional_step (expression v) (Option.map Ast.value_expression d.default))
 
 and function_shape : 'name. visitor -> 'name Ast.js_function_shape -> step =
  fun v f ->
@@ -106,9 +106,9 @@ and statement v (s : Ast.js_statement) =
       match s with
       | Expression e | Return e -> [ each e ]
       | Effect w -> [ each (Written (Nested w)) ]
-      | Declare_owned owned -> let d = Ast.owned_declarator owned in [ Work (fun () -> v.on_position None d.position; pattern v d.pattern :: optional_step each d.init) ]
+      | Declare_owned owned -> let d = Ast.owned_declarator owned in [ Work (fun () -> v.on_position None d.position; pattern v d.pattern :: optional_step each (Option.map Ast.value_expression d.init)) ]
       | Declare (_, declarators) ->
-        Long_lists.map (fun (d : Ast.js_declarator) -> Work (fun () -> v.on_position None d.position; pattern v d.pattern :: optional_step each d.init)) declarators
+        Long_lists.map (fun (d : Ast.js_declarator) -> Work (fun () -> v.on_position None d.position; pattern v d.pattern :: optional_step each (Option.map Ast.value_expression d.init))) declarators
       | Function_declaration { definition; _ } -> [ function_shape v definition ]
       | If (test, yes, no) -> [ each test; statement v yes; statement v no ]
       | While loop -> [ each loop.test; statement v loop.body ]
@@ -265,14 +265,14 @@ let operands (e : Ast.js_expression) : Ast.js_expression list =
   | Unary { operand; _ } -> [ operand ]
   | Binary { left; right; _ } | Logical (_, left, right) -> [ left; right ]
   | Conditional (test, yes, no) -> [ test; yes; no ]
-  | Written (Nested (Assign { target; value; _ })) -> Long_lists.append (target_operands target) [ value ]
+  | Written (Nested (Assign { target; value = (Plain_value value | Handed_value value); _ })) -> Long_lists.append (target_operands target) [ value ]
   | Written (Nested (Update { target; _ })) -> target_operands target
   | Member { receiver; _ } | Optional_member { receiver; _ } -> [ receiver ]
   | Index { receiver; key; _ } | Optional_index { receiver; key; _ } -> [ receiver; key ]
   | Call { callee; arguments; _ } | Optional_call { callee; arguments; _ } -> callee :: element_values arguments
   | Chain inner -> [ inner ]
   | Function definition -> (match definition.statements with [ Return body ] -> [ body ] | _ -> [])
-  | Written (Nested (Destructure (_, value, _))) -> [ value ]
+  | Written (Nested (Destructure (_, (Plain_value value | Handed_value value), _))) -> [ value ]
 
 let logical_spelling (operator : Operators.logical_operator) = match operator with And -> "&&" | Or -> "||" | Nullish -> "??"
 
@@ -498,12 +498,13 @@ let check_operand_extents (tokens : Lexer.token array) index_starting (tree : As
     | Chain _ -> extents.(0)
     | Logical (operator, _, _) -> sequence "a logical operator" operands extents [| logical_spelling operator |]
     | Conditional _ -> sequence "a conditional" operands extents [| "?"; ":" |]
-    | Written (Nested (Destructure (_, _, position))) ->
+    | Written (Nested (Destructure (_, assigned, position))) ->
       let what = where "a destructuring" position in
       let p = token_index what position in
       let closing = bracket_partner what p in
       expect what (closing + 1) (Punct "=");
-      (match starting 0 what ~own_paren:(-1) (closing + 2) with Some value -> placed p value.last | None -> Unwritten)
+      let handed_word = match assigned with Handed_value _ -> 1 | Plain_value _ -> 0 in
+      (match starting 0 what ~own_paren:(-1) (closing + 2 + handed_word) with Some value -> placed p value.last | None -> Unwritten)
     | Binary { position; _ } | Unary { position; _ } | Written (Nested (Assign { position; _ })) | Written (Nested (Update { position; _ })) | Member { position; _ } | Optional_member { position; _ }
     | Index { position; _ } | Optional_index { position; _ } | Call { position; _ } | Optional_call { position; _ }
       when position.origin = Desugared ->
@@ -520,12 +521,13 @@ let check_operand_extents (tokens : Lexer.token array) index_starting (tree : As
       let extent = match starting 0 what ~own_paren:(-1) (p + 1) with Some operand -> placed p operand.last | None -> Unwritten in
       held "a Unary" position span extent;
       extent
-    | Written (Nested (Assign { target; position; operator_position; span; _ })) ->
+    | Written (Nested (Assign { target; position; operator_position; span; value = assigned; _ })) ->
       let what = where "an Assign" position in
       let o = token_index what operator_position in
       let value = Array.length operands - 1 in
+      let handed_word = match assigned with Handed_value _ -> 1 | Plain_value _ -> 0 in
       let extent =
-        match (target_run what target operands extents ~target_first:(token_index what position) ~target_last:(Some (o - 1)), starting value what ~own_paren:(-1) (o + 1)) with
+        match (target_run what target operands extents ~target_first:(token_index what position) ~target_last:(Some (o - 1)), starting value what ~own_paren:(-1) (o + 1 + handed_word)) with
         | Some bare, Some value ->
           let run = wrapped ~own_paren:(-1) bare in
           if run.first <> token_index what position || run.last <> o - 1 then broken "F6: %s: its target is bytes %d to %d, not its position to its operator" what (byte run.first) (byte run.last);
@@ -585,7 +587,7 @@ let check_operand_extents (tokens : Lexer.token array) index_starting (tree : As
   let pending = ref [] in
   let schedule items = pending := List.rev_append (List.rev items) !pending in
   let root e = [ Evaluate e; Drop ] in
-  let defaulted_work (d : Ast.js_defaulted_pattern) = Walk_pattern d.pattern :: (match d.default with Some e -> root e | None -> []) in
+  let defaulted_work (d : Ast.js_defaulted_pattern) = Walk_pattern d.pattern :: (match d.default with Some (Plain_value e | Handed_value e) -> root e | None -> []) in
   let rest_work rest = match rest with Some inner -> [ Walk_pattern inner ] | None -> [] in
   let function_walks : 'name. 'name Ast.js_function_shape -> body_is_operand:bool -> extent_work list =
    fun f ~body_is_operand ->
@@ -596,9 +598,9 @@ let check_operand_extents (tokens : Lexer.token array) index_starting (tree : As
     match s with
     | Expression e | Return e -> root e
     | Effect w -> root (Written (Nested w))
-    | Declare_owned owned -> let d = Ast.owned_declarator owned in Walk_pattern d.pattern :: (match d.init with Some e -> root e | None -> [])
+    | Declare_owned owned -> let d = Ast.owned_declarator owned in Walk_pattern d.pattern :: (match d.init with Some (Plain_value e | Handed_value e) -> root e | None -> [])
     | Declare (_, declarators) ->
-      Long_lists.concat_map (fun (d : Ast.js_declarator) -> Walk_pattern d.pattern :: (match d.init with Some e -> root e | None -> [])) declarators
+      Long_lists.concat_map (fun (d : Ast.js_declarator) -> Walk_pattern d.pattern :: (match d.init with Some (Plain_value e | Handed_value e) -> root e | None -> [])) declarators
     | Function_declaration { definition; _ } -> function_walks definition ~body_is_operand:false
     | If (test, yes, no) -> Long_lists.append (root test) [ Walk_statement yes; Walk_statement no ]
     | While loop -> Long_lists.append (root loop.test) [ Walk_statement loop.body ]
@@ -626,7 +628,7 @@ let check_operand_extents (tokens : Lexer.token array) index_starting (tree : As
     let side =
       match e with
       | Function definition -> function_walks definition ~body_is_operand:(match definition.statements with [ Return _ ] -> true | _ -> false)
-      | Written (Nested (Destructure (bound, _, _))) -> [ Walk_pattern bound ]
+      | Written (Nested (Destructure (bound, (Plain_value _ | Handed_value _), _))) -> [ Walk_pattern bound ]
       | _ -> []
     in
     Long_lists.append (Long_lists.map (fun operand -> Evaluate operand) (operands e)) (Long_lists.append side [ Combine e ])
@@ -796,14 +798,14 @@ let check_bindings (resolved : Resolve.js_resolved_program) =
         | Unary { operand; _ } -> [ each operand ]
         | Binary { left; right; _ } | Logical (_, left, right) -> [ each left; each right ]
         | Conditional (test, yes, no) -> [ each test; each yes; each no ]
-        | Written (Nested (Assign { target = written; value; _ })) -> [ target stack written; each value ]
+        | Written (Nested (Assign { target = written; value = (Plain_value value | Handed_value value); _ })) -> [ target stack written; each value ]
         | Written (Nested (Update { target = written; _ })) -> [ target stack written ]
         | Member { receiver; _ } | Optional_member { receiver; _ } -> [ each receiver ]
         | Index { receiver; key; _ } | Optional_index { receiver; key; _ } -> [ each receiver; each key ]
         | Call { callee; arguments; _ } | Optional_call { callee; arguments; _ } -> each callee :: Long_lists.map (element stack) arguments
         | Chain inner -> [ each inner ]
         | Function definition -> [ function_shape stack definition ]
-        | Written (Nested (Destructure (bound, value, _))) -> [ pattern stack bound; each value ])
+        | Written (Nested (Destructure (bound, (Plain_value value | Handed_value value), _))) -> [ pattern stack bound; each value ])
   and element stack (e : Ast.js_element) = match e with Single inner | Spread (inner, _) -> expression stack inner
   and target stack (t : Ast.js_target) =
     Work
@@ -823,7 +825,7 @@ let check_bindings (resolved : Resolve.js_resolved_program) =
             (optional_step (pattern stack) rest)
         | Object_pattern (properties, rest) ->
           Long_lists.append (Long_lists.map (fun (property : Ast.js_property_pattern) -> defaulted stack property.value) properties) (optional_step (pattern stack) rest))
-  and defaulted stack (d : Ast.js_defaulted_pattern) = Work (fun () -> pattern stack d.pattern :: optional_step (expression stack) d.default)
+  and defaulted stack (d : Ast.js_defaulted_pattern) = Work (fun () -> pattern stack d.pattern :: optional_step (expression stack) (Option.map Ast.value_expression d.default))
   and function_shape : 'name. opened_scope list -> 'name Ast.js_function_shape -> step =
    fun stack f ->
     Work
@@ -843,7 +845,7 @@ let check_bindings (resolved : Resolve.js_resolved_program) =
         | Expression e | Return e -> [ each e ]
         | Effect w -> [ each (Written (Nested w)) ]
         | Declare_owned owned -> [ statement stack (Ast.declared_view owned) ]
-        | Declare (_, declarators) -> Long_lists.concat_map (fun (d : Ast.js_declarator) -> pattern stack d.pattern :: optional_step each d.init) declarators
+        | Declare (_, declarators) -> Long_lists.concat_map (fun (d : Ast.js_declarator) -> pattern stack d.pattern :: optional_step each (Option.map Ast.value_expression d.init)) declarators
         | Function_declaration { definition; slot = s } -> slot stack definition.name s; [ function_shape stack definition ]
         | If (test, yes, no) -> [ each test; statement stack yes; statement stack no ]
         | While loop -> [ each loop.test; statement stack loop.body ]

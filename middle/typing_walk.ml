@@ -320,9 +320,9 @@ and written (state : State.t) (w : Ast.write) : known =
   state.discarded_call <- None;
   let known =
     match w with
-    | Assign { target; operator; value; position; operator_position; span } -> assignment_type state ~target ~operator ~value ~at:position ~operator_at:operator_position ~span
+    | Assign { target; operator; value; position; operator_position; span } -> assignment_type state ~target ~operator ~value:(Ast.value_expression value) ~at:position ~operator_at:operator_position ~span
     | Update { target; step; position; operator_position; span } -> update state ~target ~step ~at:position ~operator_at:operator_position ~span
-    | Destructure (pattern, value, destructured_at) -> (
+    | Destructure (pattern, (Plain_value value | Handed_value value), destructured_at) -> (
       let value_known = free state value in
       List.iter (fun variable -> state.narrowed <- Typing_narrowing.killed state.narrowed variable) (Typing_narrowing.assigned [ Effect w ]);
       match value_known with
@@ -475,7 +475,7 @@ and take_apart (state : State.t) ~(pattern : Ast.pattern) ~shape ~at ~is_loop_he
       List.iter
         (fun (each : Ast.array_item) ->
           match each with
-          | Item { pattern = Leaf (To_name (_, slot, name_at)); default = Some default } when is_loop_head && Typing_shapes.is_literal_default default item -> (
+          | Item { pattern = Leaf (To_name (_, slot, name_at)); default = Some (Plain_value default | Handed_value default) } when is_loop_head && Typing_shapes.is_literal_default default item -> (
             match slot with
             | Local { binding = variable; _ } ->
               State.with_declared state name_at variable;
@@ -1694,29 +1694,29 @@ let declaration (state : State.t) ~(binding : Ast.binding) ~(declarator : Ast.de
     | Some (shape, bound) -> (
       State.bound state variable bound;
       match declarator.init with
-      | Some value -> place_held state ~code:value ~place:("`" ^ local ^ "`") ~shape
+      | Some (Plain_value value | Handed_value value) -> place_held state ~code:value ~place:("`" ^ local ^ "`") ~shape
       | None -> State.refused state at (Typing_texts.valueless_refusal local shape))
     | None -> (
       match declarator.init with
-      | Some (Function definition) when binding = Const ->
+      | Some (Plain_value (Function definition)) when binding = Const ->
         let signature = { (State.signature_at state definition.position) with name = Some local } in
         named_function_noted state variable signature definition;
         State.bound state variable (Callable signature);
         State.function_met state definition
-      | Some value ->
+      | Some (Plain_value value | Handed_value value) ->
         let known = free state value in
         State.bound state variable (Local known)
       | None -> State.bound state variable (Local Unassigned)))
   | Leaf (To_name (local, _, _)) -> (
     match declarator.init with
-    | Some value ->
+    | Some (Plain_value value | Handed_value value) ->
       let at = start_place value state.here in
       let known = free state value in
       Typing_locals.kept_typed state ~known ~text:(fun () -> spelling value) ~place:(Free_name local) ~at:(fun () -> at)
     | None -> ())
   | pattern -> (
     match declarator.init with
-    | Some value -> (
+    | Some (Plain_value value | Handed_value value) -> (
       match free state value with
       | Declared shape -> take_apart state ~pattern ~shape ~at:declarator.position ~is_loop_head:false
       | _ -> pattern_unknown state pattern Bound_by_pattern)

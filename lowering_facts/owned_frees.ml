@@ -65,11 +65,11 @@ let of_program (read : Kava_program.read) (facts : Program_facts.t) (escapes : E
         List.iter
           (fun (d : Ast.declarator) ->
             match d.pattern, d.init with
-            | Leaf (To_name (_, Local { binding; _ }, _)), Some init when B.mem owner_bindings binding -> new_value init
+            | Leaf (To_name (_, Local { binding; _ }, _)), Some (Plain_value init | Handed_value init) when B.mem owner_bindings binding -> new_value init
             | _ -> ())
           declarators
-    | A_write (Assign { target = To_name (_, Local { binding; _ }, _); value; _ }) when B.mem owner_bindings binding -> new_value value
-    | A_write (Assign { target = To_member (receiver, _) | To_index { receiver; _ }; value; _ })
+    | A_write (Assign { target = To_name (_, Local { binding; _ }, _); value = (Plain_value value | Handed_value value); _ }) when B.mem owner_bindings binding -> new_value value
+    | A_write (Assign { target = To_member (receiver, _) | To_index { receiver; _ }; value = (Plain_value value | Handed_value value); _ })
       when is_in_held held_bindings receiver -> new_value value
     | An_expression (Call { callee = Member { receiver; key; _ }; arguments; _ })
       when is_storing_method key && is_in_held held_bindings receiver ->

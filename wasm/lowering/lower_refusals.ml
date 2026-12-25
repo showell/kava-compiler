@@ -346,7 +346,7 @@ and arguments_checked facts own ~at arguments =
 
 let statement_write facts own ~at (w : write) =
   match w with
-  | Assign { target = To_name (_, Local { binding; _ }, _) as target; operator; value; position; _ } -> (
+  | Assign { target = To_name (_, Local { binding; _ }, _) as target; operator; value = (Plain_value value | Handed_value value); position; _ } -> (
       (match target with
        | To_name (name, slot, p) -> expression facts own ~at (Name (name, slot, p))
        | _ -> ());
@@ -355,9 +355,9 @@ let statement_write facts own ~at (w : write) =
       | Set -> expression facts own ~at value
       | Combine op when binary_name op = None && not (Node_kinds.is_comparison op) -> expression facts own ~at value
       | Combine _ | Logically _ -> refuse "this compound assignment" (Some position))
-  | Assign { target = To_index { receiver; key; position = bracket_at; _ }; operator = Set; value; _ } ->
+  | Assign { target = To_index { receiver; key; position = bracket_at; _ }; operator = Set; value = (Plain_value value | Handed_value value); _ } ->
       item_stored facts own ~at ~receiver ~key ~value ~bracket_at
-  | Assign { target = To_member (receiver, _); operator; value; position; _ } -> (
+  | Assign { target = To_member (receiver, _); operator; value = (Plain_value value | Handed_value value); position; _ } -> (
       object_read facts own ~at receiver (Some position);
       match operator with
       | Set -> expression facts own ~at value
@@ -367,7 +367,7 @@ let statement_write facts own ~at (w : write) =
   | Update { target = To_name (name, slot, p); _ } -> expression facts own ~at (Name (name, slot, p))
   | Update { target = To_member (receiver, _); position; _ } -> object_read facts own ~at receiver (Some position)
   | Update { position; _ } -> refuse "a step of an item" (Some position)
-  | Destructure (_, _, position) -> refuse "a destructuring" (Some position)
+  | Destructure (_, (Plain_value _ | Handed_value _), position) -> refuse "a destructuring" (Some position)
 
 let statement_expression facts own ~at (e : expression) =
   match e with
@@ -393,11 +393,11 @@ let rec statement facts own ~result ~top ~at (s : statement) =
       List.iter
         (fun (d : declarator) ->
           match d.pattern, d.init with
-          | Leaf (To_name (name, Local _, position)), Some (Array_lit ([], _) as init)
+          | Leaf (To_name (name, Local _, position)), Some (Plain_value (Array_lit ([], _) as init))
             when Node_kinds.natural facts init = None ->
               refuse (Printf.sprintf "`%s` has no type kava proves: type it (`%s: T[]`, T the type its items hold)" name name)
                 (Some position)
-          | Leaf (To_name (_, Local { binding; _ }, position)), Some init ->
+          | Leaf (To_name (_, Local { binding; _ }, position)), Some (Plain_value init | Handed_value init) ->
               expression facts own ~at:(Some position) init;
               kind_named facts binding (Some position)
           | Leaf (To_name _), None -> refuse "a declaration with no value" (Some d.position)
@@ -537,20 +537,20 @@ and comparator_checked facts (comparator : declared_function) =
     and arguments_read arguments = List.iter (function Single e | Spread (e, _) -> expression e) arguments in
     let written (w : write) =
       match w with
-      | Assign { target = To_name (_, Local { binding; _ }, _); value; position; operator; _ } when is_own binding ->
+      | Assign { target = To_name (_, Local { binding; _ }, _); value = (Plain_value value | Handed_value value); position; operator; _ } when is_own binding ->
           if operator = Combine Add && Program_facts.binding_kind facts binding = Some Value_kind.Text then
             refused "joins strings (it allocates)" (Some position);
           expression value
       | Update { target = To_name (_, Local { binding; _ }, _); _ } when is_own binding -> ()
       | Assign { position; _ } | Update { position; _ } -> refused "writes something but its own locals" (Some position)
-      | Destructure (_, _, position) -> refused "destructures" (Some position)
+      | Destructure (_, (Plain_value _ | Handed_value _), position) -> refused "destructures" (Some position)
     in
     let rec statement (s : statement) =
       match s with
       | Expression e | Return e -> expression e
       | Effect w -> written w
       | Declare_owned owned -> statement (Ast.declared_view owned)
-      | Declare (_, declarators) -> List.iter (fun (d : declarator) -> Option.iter expression d.init) declarators
+      | Declare (_, declarators) -> List.iter (fun (d : declarator) -> Option.iter expression (Option.map Ast.value_expression d.init)) declarators
       | If (test, yes, no) -> expression test; statement yes; statement no
       | While { test; body; _ } -> expression test; statement body
       | For { init; test; update; body; _ } -> statement init; Option.iter expression test; Option.iter (fun (u : loop_update) -> match u with Stepped_by w -> written w | Evaluated e -> expression e) update; statement body

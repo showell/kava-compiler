@@ -96,10 +96,10 @@ and kept_text w (x : expression) = if Node_kinds.natural w.facts x = Some Value_
 
 and written w (wr : write) =
   Option.iter (fun n -> met w (Site n)) (Escapes.write_site_index w.escapes wr);
-  (match wr with Assign { target = To_member _ | To_index _; value; _ } -> kept_text w value | _ -> ());
+  (match wr with Assign { target = To_member _ | To_index _; value = (Plain_value value | Handed_value value); _ } -> kept_text w value | _ -> ());
   match wr with
-  | Assign { target = To_name (_, Local _, _); value; _ } -> expression w value
-  | Assign { target = To_member (receiver, _); value; _ } -> List.iter (expression w) [ receiver; value ]
+  | Assign { target = To_name (_, Local _, _); value = (Plain_value value | Handed_value value); _ } -> expression w value
+  | Assign { target = To_member (receiver, _); value = (Plain_value value | Handed_value value); _ } -> List.iter (expression w) [ receiver; value ]
   | Update { target = To_name (_, Local _, _); _ } -> ()
   | Update { target = To_member (receiver, _); _ } -> expression w receiver
   | _ -> met w Off_list
@@ -113,7 +113,7 @@ and statement w (s : statement) =
       List.iter
         (fun (d : declarator) ->
           declared w d.pattern;
-          match d.init with Some init -> expression w init | None -> ())
+          match d.init with Some (Plain_value init | Handed_value init) -> expression w init | None -> ())
         declarators
   | Empty -> ()
   | If (test, yes, no) -> expression w test; statement w yes; statement w no

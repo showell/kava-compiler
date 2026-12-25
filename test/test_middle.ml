@@ -692,8 +692,8 @@ let () =
   same "near miss: a changing method called outside the `expect` is the program's own"
     (ownership_outcome "const q = [1];\nq.push?.(2);\nexpect q[\"at\"](0) === 1;\nprint_line(`${q.length}`);\n") "moves [] appends [] takes []";
   check "the blanked text keeps every byte's place"
-    (match Kava_reader.read ~file:"t.kava" "own let s = \"a\";\nown let t = own s;\nprint_line(`${t}`);\n" with
-     | Ok reader -> Ownership.blanked_text reader = "own let s = \"a\";\nown let t =     s;\nprint_line(`${t}`);\n"
+    (match Kava_reader.read ~file:"t.kava" "function f(own a: string): void {}\nown let s = \"a\";\nf(own s);\n" with
+     | Ok reader -> Ownership.blanked_text reader = "function f(own a: string): void {}\nown let s = \"a\";\nf(    s);\n"
      | Error _ -> false)
 
 let () =
@@ -1049,9 +1049,9 @@ let () =
      in
      let pinned (s : Ast.js_statement) : Ast.js_statement =
        match s with
-       | Declare (binding, [ ({ init = Some (Call ({ callee = Function wrapper; _ } as call)); _ } as declarator) ]) ->
+       | Declare (binding, [ ({ init = Some Plain_value (Call ({ callee = Function wrapper; _ } as call)); _ } as declarator) ]) ->
          let wrapper = { wrapper with statements = List.map pinned_return wrapper.statements } in
-         Declare (binding, [ { declarator with init = Some (Call { call with callee = Function wrapper }) } ])
+         Declare (binding, [ { declarator with init = Some (Plain_value (Call { call with callee = Function wrapper })) } ])
        | other -> other
      in
      let tree = { tree with statements = List.map pinned tree.statements } in

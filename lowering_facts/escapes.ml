@@ -489,24 +489,24 @@ and unboxed_value st u (e : expression) : int option =
 let rec written st u (w : write) : unit =
   let facts = st.facts in
   match w with
-  | Assign { target = To_name (_, Local { binding; _ }, _); operator = Set; value = right; position; _ } ->
+  | Assign { target = To_name (_, Local { binding; _ }, _); operator = Set; value = (Plain_value (right) | Handed_value (right)); position; _ } ->
       reassigned_noted st binding;
       st.near <- Some position;
       let v = value st u right in
       direct st right Use_bound ~is_known:true ~is_top_target:(Program_facts.Binding_table.mem facts.top_level binding);
       ignore (joined st (binding_node st u binding) v)
-  | Assign { target = To_name (_, Local { binding; _ }, _); operator = Combine Add; value = right; position; _ }
+  | Assign { target = To_name (_, Local { binding; _ }, _); operator = Combine Add; value = (Plain_value (right) | Handed_value (right)); position; _ }
     when Program_facts.binding_kind facts binding = Some Value_kind.Text ->
       reassigned_noted st binding;
       st.near <- Some position;
       ignore (value st u right);
       ignore (joined st (binding_node st u binding) (Some (written_site st u Text_appended position ~keys:[])))
-  | Assign { target = To_name (_, Local { binding; _ }, _); value = right; _ } ->
+  | Assign { target = To_name (_, Local { binding; _ }, _); value = (Plain_value (right) | Handed_value (right)); _ } ->
       reassigned_noted st binding;
       let v = value st u right in
       let x = binding_node st u binding in
       ignore (if is_heap_value facts right then joined st x v else x)
-  | Assign { target = To_member (receiver, field); operator; value = right; position; _ } ->
+  | Assign { target = To_member (receiver, field); operator; value = (Plain_value (right) | Handed_value (right)); position; _ } ->
       st.near <- Some position;
       let r = value st u receiver in
       let v = value st u right in
@@ -515,7 +515,7 @@ let rec written st u (w : write) : unit =
        | Combine Add, Some r when operation_kind facts Typing_facts.Binary_operation position = Some Value_kind.Text ->
            mutated st (written_site st u Text_appended position ~keys:[]) r ~key:field ~receiver ~stored_value:None
        | _ -> ())
-  | Assign { target = To_index { receiver; key; _ }; operator = Set; value = right; position; _ } ->
+  | Assign { target = To_index { receiver; key; _ }; operator = Set; value = (Plain_value (right) | Handed_value (right)); position; _ } ->
       st.near <- Some position;
       let r = value st u receiver in
       ignore (value st u key);
@@ -527,7 +527,7 @@ let rec written st u (w : write) : unit =
   | Update { target = To_member (receiver, _); _ } -> ignore (value st u receiver)
   | Update { target = To_name _; _ } -> ()
   | Update { position; _ } -> refused_form ~at:position "a step of an item"
-  | Destructure (_, _, p) -> refused_form ~at:p "a destructuring"
+  | Destructure (_, (Plain_value _ | Handed_value _), p) -> refused_form ~at:p "a destructuring"
 
 and statement st u (s : statement) =
   match s with
@@ -538,7 +538,7 @@ and statement st u (s : statement) =
       List.iter
         (fun (d : declarator) ->
           match d.pattern, d.init with
-          | Leaf (To_name (_, Local { binding; _ }, position)), Some init ->
+          | Leaf (To_name (_, Local { binding; _ }, position)), Some (Plain_value init | Handed_value init) ->
               st.near <- Some position;
               if u > 0 then Program_facts.Binding_table.replace st.local_inits binding init;
               let v = value st u init in

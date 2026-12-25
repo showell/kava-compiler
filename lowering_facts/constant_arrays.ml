@@ -37,7 +37,7 @@ let of_program (facts : Program_facts.t) (graph : Call_graph.t) (statements : st
       | Tree_nodes.A_statement ((Declare _ | Declare_owned _) as declaring) -> let declarators = Ast.declarators declaring in
           List.iter
             (fun (d : declarator) ->
-              match d.pattern, literal_items d.init with
+              match d.pattern, literal_items (Option.map Ast.value_expression d.init) with
               | Leaf (To_name (_, Local { binding; _ }, _)), Some items
                 when is_integer_array facts binding && (not (B.mem facts.top_level binding)) && B.find_opt writes binding = Some 1 ->
                   B.replace roots binding items

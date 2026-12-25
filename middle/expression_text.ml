@@ -93,7 +93,7 @@ type 'w piece = Spelled of string | Whole of 'w Ast.source_expression | Inner of
 
 let write_pieces (w : 'w Ast.source_write) : 'w piece list =
   match w with
-  | Assign { target; operator; value; _ } ->
+  | Assign { target; operator; value = (Plain_value value | Handed_value value); _ } ->
     [ Target target;
       Spelled (match operator with Set -> " = " | Combine binary -> " " ^ operator_spelling binary ^ "= " | Logically _ -> " ??= ");
       Inner value ]

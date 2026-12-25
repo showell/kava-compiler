@@ -33,7 +33,7 @@ let refusal (reader : Reader_facts.t) (resolved : Resolve.resolved_program) (sta
         List.iter
           (fun (declarator : Ast.declarator) ->
             match (declarator.pattern, declarator.init) with
-            | Leaf (To_name (_, _, at)), Some init -> Hashtbl.replace initializers at.offset init
+            | Leaf (To_name (_, _, at)), Some init -> Hashtbl.replace initializers at.offset (Ast.value_expression init)
             | _ -> ())
           declarators
       | _ -> ())
@@ -132,6 +132,7 @@ let refusal (reader : Reader_facts.t) (resolved : Resolve.resolved_program) (sta
     state.types.owned_results;
   let holds = Hashtbl.create 32 in
   List.iter (fun (held : Reader_facts.argument_hold) -> Hashtbl.replace holds held.argument_offset held.hold) reader.argument_holds;
+  List.iter (fun offset -> Hashtbl.replace holds offset Kava_types.Owned) state.types.handed;
   let constants = Hashtbl.create 32 in
   List.iter (fun index -> Hashtbl.replace constants (Tokens.start_offset reader.tokens index) ()) reader.constants;
   List.iter

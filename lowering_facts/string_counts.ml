@@ -132,7 +132,7 @@ let elements items = Long_lists.map (function Single x -> x | Spread (x, _) -> x
 
 let write_children (wr : write) : expression list =
   match wr with
-  | Assign { target; value; _ } -> (
+  | Assign { target; value = (Plain_value value | Handed_value value); _ } -> (
       match target with
       | To_name _ -> [ value ]
       | To_member (r, _) -> [ r; value ]
@@ -140,7 +140,7 @@ let write_children (wr : write) : expression list =
   | Update { target = To_member (r, _); _ } -> [ r ]
   | Update { target = To_index { receiver; key; _ }; _ } -> [ receiver; key ]
   | Update _ -> []
-  | Destructure (_, x, _) -> [ x ]
+  | Destructure (_, (Plain_value x | Handed_value x), _) -> [ x ]
 
 let dropping w (f : fn) = Hashtbl.replace w.dropping f.name ()
 
@@ -188,7 +188,7 @@ let rec scanned w (f : fn) (e : expression) =
 
 let scanned_write w (f : fn) (wr : write) =
   (match wr with
-   | Assign { target = To_member _ | To_index _; operator = Set; value; _ } -> taken w value
+   | Assign { target = To_member _ | To_index _; operator = Set; value = (Plain_value value | Handed_value value); _ } -> taken w value
    | Assign { target = To_member _; operator = Combine _; _ } -> taken_write w wr
    | _ -> ());
   (match wr with
@@ -247,25 +247,25 @@ let rec scanned_statement w (f : fn) (s : statement) =
       | Run_part e -> expr e
       | Write_part wr ->
           (match wr with
-           | Assign { target = To_name (_, Local { binding; _ }, _); operator = Combine Add; value; _ } when is_text_binding w binding ->
+           | Assign { target = To_name (_, Local { binding; _ }, _); operator = Combine Add; value = (Plain_value value | Handed_value value); _ } when is_text_binding w binding ->
                w.appends := (f, wr, binding, value) :: !(w.appends)
-           | Assign { target = To_name (_, Local { binding; _ }, _); operator = Set; value = Binary { right; _ } as value; _ }
+           | Assign { target = To_name (_, Local { binding; _ }, _); operator = Set; value = Plain_value (Binary { right; _ } as value); _ }
              when is_text_binding w binding && is_own_append binding value ->
                w.appends := (f, wr, binding, right) :: !(w.appends)
            | _ -> ());
           (match wr with
-           | Assign { target = To_name (_, Local { binding; _ }, _); operator; value; _ } when is_text_binding w binding && not (is_global w f binding) ->
+           | Assign { target = To_name (_, Local { binding; _ }, _); operator; value = (Plain_value value | Handed_value value); _ } when is_text_binding w binding && not (is_global w f binding) ->
                given w f binding (match operator with Set -> Value value | Combine _ | Logically _ -> Appended wr)
            | _ -> ());
           scanned_write w f wr
       | Declared d ->
           (match d.pattern, d.init with
-           | Leaf (To_name (_, Local { binding; _ }, _)), Some init when Program_facts.binding_kind w.facts binding = Some Value_kind.Text ->
+           | Leaf (To_name (_, Local { binding; _ }, _)), Some (Plain_value init | Handed_value init) when Program_facts.binding_kind w.facts binding = Some Value_kind.Text ->
                if Owned_frees.is_owner w.owned binding then dropping w f;
                if not (is_global w f binding) then given w f binding (Value init)
            | Leaf (To_name (_, Local { binding; _ }, _)), _ -> if Owned_frees.is_owner w.owned binding then dropping w f
            | _ -> ());
-          Option.iter expr d.init
+          Option.iter expr (Option.map Ast.value_expression d.init)
       | Test e | Subject e | Returned e -> expr e
       | Inner s -> scanned_statement w f s)
     (parts s)
@@ -381,14 +381,14 @@ and bound w (f : fn) binding value =
 and placed_write w (f : fn) (wr : write) =
   let use = placed w f Use and take = placed w f Take in
   match wr with
-  | Assign { target = To_member (r, _); operator = Set; value; _ } -> use r; take value
-  | Assign { target = To_index { receiver; key; _ }; operator = Set; value; _ } -> use receiver; use key; take value
-  | Assign { target = To_name (_, Local { binding; _ }, _); operator = Set; value; _ } -> bound w f binding value
+  | Assign { target = To_member (r, _); operator = Set; value = (Plain_value value | Handed_value value); _ } -> use r; take value
+  | Assign { target = To_index { receiver; key; _ }; operator = Set; value = (Plain_value value | Handed_value value); _ } -> use receiver; use key; take value
+  | Assign { target = To_name (_, Local { binding; _ }, _); operator = Set; value = (Plain_value value | Handed_value value); _ } -> bound w f binding value
   | _ -> List.iter use (write_children wr)
 
 let target_read_held w (f : fn) (wr : write) =
   match wr with
-  | Assign { target; operator = Combine _; value; _ } ->
+  | Assign { target; operator = Combine _; value = (Plain_value value | Handed_value value); _ } ->
       let counted_place =
         match target with
         | To_member _ -> is_text_store w wr
@@ -412,9 +412,9 @@ let rec risk_marked w (f : fn) (s : statement) =
       | Write_part wr -> (
           target_read_held w f wr;
           match wr with
-          | Assign { target = To_name _; value; _ } -> marked value
+          | Assign { target = To_name _; value = (Plain_value value | Handed_value value); _ } -> marked value
           | _ -> if write_contains_drop w f wr then List.iter (fun part -> let rec mark (e : expression) = Nodes.replace w.t.under_risk e (); List.iter mark (children e) in mark part) (write_children wr))
-      | Declared d -> Option.iter marked d.init
+      | Declared d -> Option.iter marked (Option.map Ast.value_expression d.init)
       | Test e | Subject e | Returned e -> marked e
       | Inner s -> risk_marked w f s)
     (parts s)
@@ -424,14 +424,14 @@ let rec placed_statement w (f : fn) ~result_text (s : statement) =
   List.iter
     (fun part ->
       match part with
-      | Write_part (Assign { target = To_name (_, Local { binding; _ }, _); operator = Set; value; _ }) -> bound w f binding value
-      | Write_part (Assign { target = To_name (_, Local { binding; _ }, _); operator = Combine _; value; _ }) when is_text_binding w binding -> use value
+      | Write_part (Assign { target = To_name (_, Local { binding; _ }, _); operator = Set; value = (Plain_value value | Handed_value value); _ }) -> bound w f binding value
+      | Write_part (Assign { target = To_name (_, Local { binding; _ }, _); operator = Combine _; value = (Plain_value value | Handed_value value); _ }) when is_text_binding w binding -> use value
       | Write_part wr -> placed_write w f wr
       | Run_part e -> use e
       | Declared d -> (
           match d.pattern, d.init with
-          | Leaf (To_name (_, Local { binding; _ }, _)), Some init -> bound w f binding init
-          | _, Some init -> use init
+          | Leaf (To_name (_, Local { binding; _ }, _)), Some (Plain_value init | Handed_value init) -> bound w f binding init
+          | _, Some (Plain_value init | Handed_value init) -> use init
           | _, None -> ())
       | Test e -> use e
       | Subject e -> placed w f (if is_text w e then Hold else Use) e
@@ -494,7 +494,7 @@ let of_program (read : Kava_program.read) (facts : Program_facts.t) ~escapes ~in
   List.iter
     (fun ((f : fn), (wr : write), binding, (right : expression)) ->
       if is_global w f binding || B.mem t.holding binding then begin
-        (match wr with Assign { operator = Set; value; _ } -> taken w value | _ -> taken_write w wr);
+        (match wr with Assign { operator = Set; value = (Plain_value value | Handed_value value); _ } -> taken w value | _ -> taken_write w wr);
         let old_held = Program_facts.Write_table.mem t.held_reads wr || (is_global w f binding && contains_drop w f right) in
         Program_facts.Write_table.replace t.appends wr { in_place = is_text w right && not old_held; old_held }
       end)

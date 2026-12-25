@@ -49,7 +49,7 @@ let spine_length (tree : Ast.js_expression) =
   down tree 0
 
 let declared_value program : Ast.js_expression option =
-  match program with Ok [ Ast.Declare (_, [ { init; _ } ]) ] -> init | _ -> None
+  match program with Ok [ Ast.Declare (_, [ { init; _ } ]) ] -> Option.map Ast.value_expression init | _ -> None
 
 let is_printed program : bool =
   let lines = Ast_lines.resolved_lines program in
@@ -77,7 +77,7 @@ let () =
   let program = "let a = [" ^ repeated items ~between:"," (fun _ -> "0") ^ "];" in
   held (Printf.sprintf "a %d-item array literal resolves, every item kept" items)
     (match resolved program with
-     | Ok [ Ast.Declare (_, [ { init = Some (Ast.Array_lit (elements, _)); _ } ]) ] -> List.length elements = items
+     | Ok [ Ast.Declare (_, [ { init = Some Plain_value (Ast.Array_lit (elements, _)); _ } ]) ] -> List.length elements = items
      | _ -> false);
   let operators = size_of 200_000 in
   let program = "let s = 1" ^ repeated operators ~between:"" (fun _ -> "+1") ^ ";" in
@@ -88,7 +88,7 @@ let () =
   let program = "let a = [1];\nlet b = a" ^ repeated links ~between:"" (fun _ -> ".map(f)") ^ ";" in
   held (Printf.sprintf "a chain of %d `.map(...)` links resolves, a member and a call each" links)
     (match resolved program with
-     | Ok [ _; Ast.Declare (_, [ { init = Some value; _ } ]) ] -> spine_length value = 2 * links
+     | Ok [ _; Ast.Declare (_, [ { init = Some (Plain_value (value) | Handed_value (value)); _ } ]) ] -> spine_length value = 2 * links
      | _ -> false)
 
 let () =

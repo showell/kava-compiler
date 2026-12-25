@@ -410,7 +410,7 @@ let unbuilt_write (w : Ast.write) =
       refuse "a compound assignment to something other than an integer or a string's `+=`" (Some position)
   | Assign { position; _ } -> refuse "an assignment other than to a local binding (=, +=, -=, *=, %= and the bitwise ones)" (Some position)
   | Update { position; _ } -> refuse "a step of anything but a local binding" (Some position)
-  | Destructure (_, _, position) -> refuse "a destructuring assignment" (Some position)
+  | Destructure (_, (Plain_value _ | Handed_value _), position) -> refuse "a destructuring assignment" (Some position)
 
 let unbuilt (e : Ast.expression) =
   match e with
@@ -835,15 +835,15 @@ and text_write b (w : Ast.write) name binding : statement =
   let counted : bool = String_counts.is_counted_name b.counts binding in
   let position = Ast_places.write_place w in
   match w, String_counts.append_plan b.counts w with
-  | Assign { operator = Combine Add; value; _ }, Some { in_place = true; _ }
-  | Assign { operator = Set; value = Binary { operator = Add; right = value; _ }; _ }, Some { in_place = true; _ } ->
+  | Assign { operator = Combine Add; value = (Plain_value value | Handed_value value); _ }, Some { in_place = true; _ }
+  | Assign { operator = Set; value = Plain_value (Binary { operator = Add; right = value; _ }); _ }, Some { in_place = true; _ } ->
       let r = text_piece_part b value in
       Text_append { place; right = fst r; then_dropped = snd r; append = In_place; position }
-  | Assign { operator = Combine Add; value; _ }, plan ->
+  | Assign { operator = Combine Add; value = (Plain_value value | Handed_value value); _ }, plan ->
       let old_held : bool = String_counts.is_target_read_held b.counts w || (match plan with Some p -> p.old_held | None -> false) in
       let r = text_piece_part b value in
       Text_append { place; right = fst r; then_dropped = snd r; append = Joined { old_held; old = (if counted then Old_dropped else Old_kept) }; position }
-  | Assign { operator = Set; value; _ }, _ -> Text_write { place; value = text_part value; old = (if counted then Old_dropped else Old_kept); position }
+  | Assign { operator = Set; value = (Plain_value value | Handed_value value); _ }, _ -> Text_write { place; value = text_part value; old = (if counted then Old_dropped else Old_kept); position }
   | _ -> refuse "a compound assignment to something other than an integer or a string's `+=`" (Some position)
 
 and written b (w : Ast.write) : statement = Write { write = part b (built_write b) w; position = Ast_places.write_place w }
@@ -852,19 +852,19 @@ and built_write b (w : Ast.write) : write =
   let place = Some (Ast_places.write_place w) in
   let cls = write_classified b w in
   match w, cls with
-  | Assign { target = To_name (name, Local { binding; _ }, _); operator = Set; value; _ }, _ -> Assigned { place = local b name binding; value = value_at b w cls value }
-  | Assign { target = To_index { receiver; key; _ }; operator = Set; value; _ }, _ ->
+  | Assign { target = To_name (name, Local { binding; _ }, _); operator = Set; value = (Plain_value value | Handed_value value); _ }, _ -> Assigned { place = local b name binding; value = value_at b w cls value }
+  | Assign { target = To_index { receiver; key; _ }; operator = Set; value = (Plain_value value | Handed_value value); _ }, _ ->
       let array = array b receiver in
       let index = integer b key in
       Stored
         { array; index; value = value_at b w cls value; old = (if is_text_array b receiver then Old_dropped else Old_kept);
           trapped = trapped_at b place (fun op -> op = Trap.Item_trap Trap.Stored); proved = proved_in_span b (Loop_spans.Store w) }
-  | Assign { target = To_name (name, Local { binding; _ }, _); operator = Combine operator; value; _ }, Some Integer_class ->
+  | Assign { target = To_name (name, Local { binding; _ }, _); operator = Combine operator; value = (Plain_value value | Handed_value value); _ }, Some Integer_class ->
       let trapped = trapped_at b ~operator place (is_integer_trap (function Trap.Compound _ -> true | _ -> false)) in
       Integer_compound { place = local b name binding; operator; value = integer b value; trapped }
-  | Assign { target = To_name (name, Local { binding; _ }, _); operator = Combine ((Add | Subtract | Multiply | Divide | Remainder) as operator); value; _ }, Some Number_class ->
+  | Assign { target = To_name (name, Local { binding; _ }, _); operator = Combine ((Add | Subtract | Multiply | Divide | Remainder) as operator); value = (Plain_value value | Handed_value value); _ }, Some Number_class ->
       Number_compound { place = local b name binding; operator; value = number b value }
-  | Assign { target = To_name (name, Local { binding; _ }, _); operator = Combine operator; value; _ }, Some Dynamic_class ->
+  | Assign { target = To_name (name, Local { binding; _ }, _); operator = Combine operator; value = (Plain_value value | Handed_value value); _ }, Some Dynamic_class ->
       Dynamic_compound { place = local b name binding; operator; value = dynamic b value }
   | Update { target = To_name (name, Local { binding; _ }, _); step; _ }, Some Integer_class ->
       let operator : Operators.binary_operator = match step with Increment -> Add | Decrement -> Subtract in
@@ -916,7 +916,7 @@ and statement b (s : Ast.statement) : statement list =
         (fun (d : Ast.declarator) ->
           match d.pattern, d.init with
           | Leaf (To_name (_, Local { binding; _ }, _)), Some _ when Constant_bindings.top_constant b.facts.constant_bindings binding <> None -> []
-          | Leaf (To_name (name, Local { binding; _ }, _)), Some init ->
+          | Leaf (To_name (name, Local { binding; _ }, _)), Some (Plain_value init | Handed_value init) ->
               let declared = local b name binding in
               let value = part b (slotted b ~into:declared.cls) init in
               let held =

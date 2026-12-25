@@ -90,13 +90,13 @@ and write_live w ~recording (wr : write) live =
   (if recording then match Escapes.write_site_index w.escapes wr with Some n -> w.answers.(n) <- Some (live_holders w live) | None -> ());
   let before_all items live = List.fold_left (fun live x -> expr w ~recording x live) live (List.rev items) in
   match wr with
-  | Assign { target = To_name (_, Local { binding; _ }, _); operator; value; _ } ->
+  | Assign { target = To_name (_, Local { binding; _ }, _); operator; value = (Plain_value value | Handed_value value); _ } ->
       let after = killed w binding live in
       let after = match operator with Set -> after | Combine _ | Logically _ -> gen_binding w binding after in
       expr w ~recording value after
-  | Assign { target = To_name _; value; _ } -> expr w ~recording value live
-  | Assign { target = To_member (receiver, _); value; _ } -> expr w ~recording receiver (expr w ~recording value live)
-  | Assign { target = To_index { receiver; key; _ }; value; _ } -> before_all [ receiver; key; value ] live
+  | Assign { target = To_name _; value = (Plain_value value | Handed_value value); _ } -> expr w ~recording value live
+  | Assign { target = To_member (receiver, _); value = (Plain_value value | Handed_value value); _ } -> expr w ~recording receiver (expr w ~recording value live)
+  | Assign { target = To_index { receiver; key; _ }; value = (Plain_value value | Handed_value value); _ } -> before_all [ receiver; key; value ] live
   | Update { target = To_member (receiver, _); _ } -> expr w ~recording receiver live
   | Update _ -> live
   | Destructure _ -> Facts_refusal.refuse "a function value, a destructuring or `new`"
@@ -129,8 +129,8 @@ let rec stmt w ~recording targets (s : statement) live =
       List.fold_left
         (fun live (d : declarator) ->
           match d.pattern, d.init with
-          | Leaf (To_name (_, Local { binding; _ }, _)), Some init -> expr w ~recording init (killed w binding live)
-          | _, Some init -> expr w ~recording init live
+          | Leaf (To_name (_, Local { binding; _ }, _)), Some (Plain_value init | Handed_value init) -> expr w ~recording init (killed w binding live)
+          | _, Some (Plain_value init | Handed_value init) -> expr w ~recording init live
           | _, None -> live)
         live (List.rev declarators)
   | Function_declaration _ | Empty -> live
@@ -304,9 +304,9 @@ let fresh_parts t (whole : expression) : expression list =
 
 let write_parts (wr : write) : expression list =
   match wr with
-  | Assign { target = To_name _; value; _ } -> [ value ]
-  | Assign { target = To_member (receiver, _); value; _ } -> [ receiver; value ]
-  | Assign { target = To_index { receiver; key; _ }; value; _ } -> [ receiver; key; value ]
+  | Assign { target = To_name _; value = (Plain_value value | Handed_value value); _ } -> [ value ]
+  | Assign { target = To_member (receiver, _); value = (Plain_value value | Handed_value value); _ } -> [ receiver; value ]
+  | Assign { target = To_index { receiver; key; _ }; value = (Plain_value value | Handed_value value); _ } -> [ receiver; key; value ]
   | Update { target = To_member (receiver, _); _ } -> [ receiver ]
   | Update _ | Destructure _ -> []
 
@@ -316,12 +316,12 @@ let freeable_after t (statement : statement) : (int * bool) list =
   | Some live ->
       let target, whole_value, whole_write =
         match (statement, Ast.declarators statement) with
-        | (Declare _ | Declare_owned _), [ { pattern = Leaf (To_name (_, Local { binding; _ }, _)); init = Some value; _ } ] -> (Some binding, Some value, None)
-        | Effect (Assign { target = To_name (_, Local { binding; _ }, _); operator = Set; value; _ }), _ -> (Some binding, Some value, None)
+        | (Declare _ | Declare_owned _), [ { pattern = Leaf (To_name (_, Local { binding; _ }, _)); init = Some (Plain_value (value) | Handed_value (value)); _ } ] -> (Some binding, Some value, None)
+        | Effect (Assign { target = To_name (_, Local { binding; _ }, _); operator = Set; value = (Plain_value value | Handed_value value); _ }), _ -> (Some binding, Some value, None)
         | Effect (Assign { target = To_name (_, Local { binding; _ }, _); operator = Combine _; _ } as appended), _ -> (Some binding, None, Some appended)
         | _ -> (None, None, None)
       in
-      let roots = match statement with Expression e -> [ e ] | Effect wr -> write_parts wr | Declare _ | Declare_owned _ -> List.filter_map (fun (d : declarator) -> d.init) (Ast.declarators statement) | _ -> [] in
+      let roots = match statement with Expression e -> [ e ] | Effect wr -> write_parts wr | Declare _ | Declare_owned _ -> List.filter_map (fun (d : declarator) -> Option.map Ast.value_expression d.init) (Ast.declarators statement) | _ -> [] in
       let written = match whole_value with Some v when Statements.mem t.looped statement -> fresh_parts t v | Some v -> [ v ] | None -> [] in
       let found = ref [] in
       let judged n ~is_whole =

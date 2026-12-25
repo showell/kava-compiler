@@ -99,7 +99,7 @@ and statement (scopes : scopes) (source : Ast.js_statement) : Ast.js_statement =
 and declarator (scopes : scopes) (given : Ast.js_declarator) : Ast.js_declarator =
   {
     given with
-    init = Option.map (expression scopes) given.init;
+    init = Option.map (given_value scopes) given.init;
     pattern = pattern scopes given.pattern;
   }
 
@@ -139,9 +139,9 @@ and expression (scopes : scopes) (tree : Ast.js_expression) : Ast.js_expression 
 
 and write (scopes : scopes) (given : Ast.js_write) : Ast.js_write =
   match given with
-  | Assign assign -> Assign { assign with target = target scopes assign.target; value = expression scopes assign.value }
+  | Assign assign -> Assign { assign with target = target scopes assign.target; value = given_value scopes assign.value }
   | Update update -> Update { update with target = target scopes update.target }
-  | Destructure (assigned, value, site) -> Destructure (pattern scopes assigned, expression scopes value, site)
+  | Destructure (assigned, value, site) -> Destructure (pattern scopes assigned, given_value scopes value, site)
 
 and element (scopes : scopes) (given : Ast.js_element) : Ast.js_element =
   match given with Single tree -> Single (expression scopes tree) | Spread (tree, site) -> Spread (expression scopes tree, site)
@@ -158,9 +158,9 @@ and function_definition : 'name. scopes -> 'name Ast.js_function_shape -> 'name 
           Long_lists.map
             (fun (parameter : Ast.js_parameter) : Ast.js_parameter ->
               match parameter with
-              | Named_parameter named -> Named_parameter { named with slot = slot inner named.name; default = Option.map (expression inner) named.default }
+              | Named_parameter named -> Named_parameter { named with slot = slot inner named.name; default = Option.map (given_value inner) named.default }
               | Destructured_parameter ({ pattern = given; default; _ } as destructured) ->
-                Destructured_parameter { destructured with pattern = pattern inner given; default = Option.map (expression inner) default })
+                Destructured_parameter { destructured with pattern = pattern inner given; default = Option.map (given_value inner) default })
             definition.parameters.each;
         rest =
           Option.map
@@ -186,7 +186,10 @@ and pattern (scopes : scopes) (given : Ast.js_pattern) : Ast.js_pattern =
     Object_pattern (Long_lists.map property properties, Option.map (pattern scopes) rest)
 
 and defaulted_pattern (scopes : scopes) ({ pattern = bound; default } : Ast.js_defaulted_pattern) : Ast.js_defaulted_pattern =
-  { pattern = pattern scopes bound; default = Option.map (expression scopes) default }
+  { pattern = pattern scopes bound; default = Option.map (given_value scopes) default }
+
+and given_value (scopes : scopes) (value : Ast.js_value) : Ast.js_value =
+  match value with Plain_value tree -> Plain_value (expression scopes tree) | Handed_value tree -> Handed_value (expression scopes tree)
 
 and target (scopes : scopes) (assigned : Ast.js_target) : Ast.js_target =
   match assigned with

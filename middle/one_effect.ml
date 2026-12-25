@@ -53,21 +53,23 @@ and statement (given : js_statement) : statement =
   | Continue label -> Continue label
   | Empty -> Empty
 
+and given_value (given : js_value) : value = match given with Plain_value tree -> Plain_value (expression tree) | Handed_value tree -> Handed_value (expression tree)
+
 and loop_update (given : js_loop_update) : loop_update = match given with Stepped_by w -> Stepped_by (write w) | Evaluated tree -> Evaluated (expression tree)
 
 and write (given : js_write) : write =
   match given with
   | Assign a ->
     let target = target a.target in
-    Assign { target; operator = a.operator; value = expression a.value; position = a.position; operator_position = a.operator_position; span = a.span }
+    Assign { target; operator = a.operator; value = given_value a.value; position = a.position; operator_position = a.operator_position; span = a.span }
   | Update u -> Update { target = target u.target; step = u.step; position = u.position; operator_position = u.operator_position; span = u.span }
   | Destructure (assigned, value, site) ->
     let assigned = pattern assigned in
-    Destructure (assigned, expression value, site)
+    Destructure (assigned, given_value value, site)
 
 and declarator (given : js_declarator) : declarator =
   let pattern = pattern given.pattern in
-  { pattern; written = given.written; init = Option.map expression given.init; position = given.position }
+  { pattern; written = given.written; init = Option.map given_value given.init; position = given.position }
 
 and function_shape : 'name. 'name js_function_shape -> 'name function_shape =
  fun given ->
@@ -78,8 +80,8 @@ and function_shape : 'name. 'name js_function_shape -> 'name function_shape =
 and parameters (given : js_parameters) : parameters =
   let each (parameter : js_parameter) : parameter =
     match parameter with
-    | Named_parameter { name; slot; position; hold; written; default } -> Named_parameter { name; slot; position; hold; written; default = Option.map expression default }
-    | Destructured_parameter { pattern = bound; owned; written; default } -> Destructured_parameter { pattern = pattern bound; owned; written; default = Option.map expression default }
+    | Named_parameter { name; slot; position; hold; written; default } -> Named_parameter { name; slot; position; hold; written; default = Option.map given_value default }
+    | Destructured_parameter { pattern = bound; owned; written; default } -> Destructured_parameter { pattern = pattern bound; owned; written; default = Option.map given_value default }
   in
   let rest (given : js_rest) : rest =
     match given with Named_rest { name; slot; position; hold; written } -> Named_rest { name; slot; position; hold; written } | Destructured_rest { pattern = bound; owned; written } -> Destructured_rest { pattern = pattern bound; owned; written }
@@ -88,7 +90,7 @@ and parameters (given : js_parameters) : parameters =
 
 and defaulted (given : js_defaulted_pattern) : defaulted_pattern =
   let pattern = pattern given.pattern in
-  { pattern; default = Option.map expression given.default }
+  { pattern; default = Option.map given_value given.default }
 
 and pattern (given : js_pattern) : pattern =
   match given with

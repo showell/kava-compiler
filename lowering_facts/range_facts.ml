@@ -166,7 +166,7 @@ let step_site (step : write) =
   match step with
   | Update { position; _ } -> Some ((position.offset, Step), Of_write step)
   | Assign { operator = Combine _; position; _ } -> Some ((position.offset, Compound), Of_write step)
-  | Assign { operator = Set; value = Binary { position; _ } as sum; _ } -> Some ((position.offset, Sum), Of_expression sum)
+  | Assign { operator = Set; value = Plain_value (Binary { position; _ } as sum); _ } -> Some ((position.offset, Sum), Of_expression sum)
   | _ -> None
 
 let writes_by_local (statements : statement list) =
@@ -251,11 +251,11 @@ let of_program (facts : Program_facts.t) ~(arrays : Constant_arrays.t) (statemen
   Tree_nodes.iter
     (function
       | Tree_nodes.An_expression (Binary { operator = Remainder; right; position; _ } as node) -> divisor position (Of_expression node) right
-      | Tree_nodes.A_write (Assign { operator = Combine Remainder; value; position; _ } as node) -> divisor position (Of_write node) value
+      | Tree_nodes.A_write (Assign { operator = Combine Remainder; value = (Plain_value value | Handed_value value); position; _ } as node) -> divisor position (Of_write node) value
       | Tree_nodes.An_expression (Call { callee = Name (("div_trunc" | "div_floor"), (Global _ | Undeclared), at); arguments = [ Single _; Single b ]; _ } as node) -> divisor at (Of_expression node) b
       | Tree_nodes.An_expression (Binary { operator = (Add | Subtract) as operator; left; right; position; _ } as node) ->
           site (position.offset, Sum) (Of_expression node) (expression_range t left) (expression_range t right) ~add:(operator = Add)
-      | Tree_nodes.A_write (Assign { target = To_name (_, Local { binding; _ }, _); operator = Combine ((Add | Subtract) as operator); value; position; _ } as node) ->
+      | Tree_nodes.A_write (Assign { target = To_name (_, Local { binding; _ }, _); operator = Combine ((Add | Subtract) as operator); value = (Plain_value value | Handed_value value); position; _ } as node) ->
           site (position.offset, Compound) (Of_write node) (local_range t binding) (expression_range t value) ~add:(operator = Add)
       | Tree_nodes.A_write (Update { target = To_name (_, Local { binding; _ }, _); step; position; _ } as node) ->
           site (position.offset, Step) (Of_write node) (local_range t binding) one ~add:(step = Increment)

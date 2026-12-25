@@ -266,12 +266,19 @@ and print_pattern printer ~parent ~field (pattern : Ast.js_pattern) =
         print_default printer ~parent:property_id ~field:"default" default);
     print_rest printer ~parent:id ~field:"2" rest
 
-and print_default printer ~parent ~field (default : Ast.js_expression option) =
+and print_default printer ~parent ~field (default : Ast.js_value option) =
   match default with
-  | Some expression ->
+  | Some value ->
     let id = print_node printer ~parent ~field "Defaulted" in
-    print_expression printer ~parent:id ~field:"1" expression
+    print_value printer ~parent:id ~field:"1" value
   | None -> print_leaf printer ~parent ~field "NoDefault"
+
+and print_value printer ~parent ~field (value : Ast.js_value) =
+  match value with
+  | Plain_value expression -> print_expression printer ~parent ~field expression
+  | Handed_value expression ->
+    let id = print_node printer ~parent ~field "Handed" in
+    print_expression printer ~parent:id ~field:"1" expression
 
 and print_expression printer ~parent ~field (expression : Ast.js_expression) = print_spine printer ~parent ~field expression []
 
@@ -374,7 +381,7 @@ and print_write printer ~parent ~field (w : Ast.js_write) =
     let id = print_node printer ~parent ~field "Assign" in
     print_target printer ~parent:id ~field:"1" written;
     print_attribute printer ~parent:id ~field:"2" (assignment_parts operator);
-    print_expression printer ~parent:id ~field:"3" assigned;
+    print_value printer ~parent:id ~field:"3" assigned;
     print_place printer ~parent:id ~field:"4" position
   | Update { target = written; step; position; operator_position = _ } ->
     let id = print_node printer ~parent ~field "Update" in
@@ -384,7 +391,7 @@ and print_write printer ~parent ~field (w : Ast.js_write) =
   | Destructure (written, assigned, position) ->
     let id = print_node printer ~parent ~field "Destructure" in
     print_pattern printer ~parent:id ~field:"1" written;
-    print_expression printer ~parent:id ~field:"2" assigned;
+    print_value printer ~parent:id ~field:"2" assigned;
     print_place printer ~parent:id ~field:"3" position
 
 and print_expressions printer ~parent ~field expressions =
@@ -479,9 +486,9 @@ and print_declarator printer ~parent ~field ({ pattern = declarator_pattern; wri
   print_pattern printer ~parent:id ~field:"pattern" declarator_pattern;
   print_written printer ~parent:id ~field:"written" declarator_written;
   (match declarator_init with
-   | Some expression ->
+   | Some value ->
      let id = print_node printer ~parent:id ~field:"init" "Initialized" in
-     print_expression printer ~parent:id ~field:"1" expression
+     print_value printer ~parent:id ~field:"1" value
    | None -> print_leaf printer ~parent:id ~field:"init" "Uninitialized");
   print_place printer ~parent:id ~field:"at" declarator_position
 

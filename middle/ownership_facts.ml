@@ -64,6 +64,7 @@ let facts (reader : Reader_facts.t) (types : Tree_types.t) : facts =
   List.iter
     (fun (held : Reader_facts.argument_hold) -> added "argument holds" arguments held.argument_offset held.hold)
     reader.argument_holds;
+  List.iter (fun offset -> added "argument holds" arguments offset Kava_types.Owned) types.handed;
   let results = Hashtbl.create 64 in
   Hashtbl.iter
     (fun offset (signed : Typing_shapes.function_types) ->

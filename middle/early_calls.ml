@@ -58,7 +58,7 @@ let early_calls_held (resolved : Resolve.resolved_program) =
         (Long_lists.concat_map (fun (property : Ast.property_pattern) -> defaulted_tasks region ~is_written property.value) properties)
         (match rest with Some inner -> pattern_tasks region ~is_written inner | None -> [])
   and defaulted_tasks region ~is_written (item : Ast.defaulted_pattern) =
-    Long_lists.append (pattern_tasks region ~is_written item.pattern) (match item.default with Some d -> [ value region d ] | None -> [])
+    Long_lists.append (pattern_tasks region ~is_written item.pattern) (match item.default with Some (Plain_value d | Handed_value d) -> [ value region d ] | None -> [])
   in
   let made ~from (definition : _ Ast.function_shape) display =
     let number = definition.number in
@@ -114,16 +114,16 @@ let early_calls_held (resolved : Resolve.resolved_program) =
   in
   let write_tasks region (w : Ast.write) =
     match w with
-    | Assign { target; value = given; _ } -> value region given :: pattern_tasks region ~is_written:true (Leaf target)
+    | Assign { target; value = Plain_value given | Handed_value given; _ } -> value region given :: pattern_tasks region ~is_written:true (Leaf target)
     | Update { target; _ } -> pattern_tasks region ~is_written:true (Leaf target)
-    | Destructure (bound, given, _) -> value region given :: pattern_tasks region ~is_written:true bound
+    | Destructure (bound, (Plain_value given | Handed_value given), _) -> value region given :: pattern_tasks region ~is_written:true bound
   in
   let declarator region (kind : Ast.binding) (d : Ast.declarator) =
     match (d.pattern, d.init, kind) with
-    | Leaf (To_name (name, Local { binding; _ }, _)), Some (Function definition), (Const | Self_name) ->
+    | Leaf (To_name (name, Local { binding; _ }, _)), Some (Plain_value (Function definition)), (Const | Self_name) ->
       let display = match definition.name with Some written -> Some written | None -> Some name in
       Hashtbl.replace function_bindings binding (made ~from:(existence region) definition display)
-    | _ -> next (Long_lists.append (match d.init with Some given -> [ value region given ] | None -> []) (pattern_tasks region ~is_written:false d.pattern))
+    | _ -> next (Long_lists.append (match d.init with Some (Plain_value given | Handed_value given) -> [ value region given ] | None -> []) (pattern_tasks region ~is_written:false d.pattern))
   in
   let declared_function ~from (declared : Ast.function_declaration) =
     let number = made ~from declared.definition (Some declared.definition.name) in

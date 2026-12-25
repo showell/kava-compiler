@@ -54,24 +54,26 @@ let add_argument_hold st index (hold : Kava_types.hold) =
   let held = { Reader_facts.argument_offset = Tokens.start_offset (S.tokens st) index; hold } in
   S.record st (fun b -> { b with argument_holds = held :: b.argument_holds })
 
-let handed_name st ~is_whole ~fix =
+let handed_name st ~is_assigned ~is_whole ~fix =
   let from = S.at st in
   let named = Tokens.next from in
   let name = match (S.token_at st named).kind with Name word when is_whole -> word | _ -> S.refuse st fix in
   (match S.code st with Ordinary -> () | Ghostly | Clausal -> S.refuse st "a ghost or a clause can't hand a value over");
-  S.add_cuts st [ word_cut st from ];
   S.add_use st ~index:named ~name ~role:Handed;
-  add_argument_hold st named Owned;
+  if not is_assigned then begin
+    S.add_cuts st [ word_cut st from ];
+    add_argument_hold st named Owned
+  end;
   S.set_place st (Tokens.plus from 2)
 
 let handover st =
   let is_whole : bool = match (S.token_at st (Tokens.plus (S.at st) 2)).kind with Punct ("," | ")") -> true | _ -> false in
-  handed_name st ~is_whole ~fix:"`own` hands over a variable: write `own <name>`"
+  handed_name st ~is_assigned:false ~is_whole ~fix:"`own` hands over a variable: write `own <name>`"
 
 let assigned_handover st =
   let after = S.token_at st (Tokens.plus (S.at st) 2) in
   let is_end : bool = match after.kind with Punct (";" | "," | ")" | "}") | End -> true | _ -> after.before = Lexer.New_line in
-  handed_name st ~is_whole:is_end ~fix:"`own` after `=` hands over a variable: write `= own <name>`"
+  handed_name st ~is_assigned:true ~is_whole:is_end ~fix:(Shared_refusal.refusal_text Assigned_handover)
 
 let lending_for_change st =
   let from = S.at st in

@@ -48,8 +48,8 @@ let hoisted_flow statements flow =
           (fun flow (declarator : Ast.declarator) ->
             match declarator.pattern with
             | Leaf (To_name (name, slot, at)) -> (
-              let flow = owned_declared ~name ~slot ~at ~init:declarator.init flow in
-              match declarator.init with Some (Function definition) -> callee_known ~name ~slot ~definition flow | _ -> flow)
+              let flow = owned_declared ~name ~slot ~at ~init:(Option.map Ast.value_expression declarator.init) flow in
+              match declarator.init with Some (Plain_value (Function definition)) -> callee_known ~name ~slot ~definition flow | _ -> flow)
             | _ -> flow)
           flow declarators
       | Function_declaration { definition; slot } -> callee_known ~name:definition.name ~slot ~definition flow

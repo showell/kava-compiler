@@ -1,7 +1,7 @@
 open Ast
 
 let write_place (w : 'w source_write) : Source_position.t =
-  match w with Assign { position; _ } | Update { position; _ } | Destructure (_, _, position) -> position
+  match w with Assign { position; _ } | Update { position; _ } | Destructure (_, (Plain_value _ | Handed_value _), position) -> position
 
 let rec expression_place (e : expression) : Source_position.t option =
   match e with

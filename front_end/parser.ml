@@ -261,11 +261,30 @@ and parameter_hold parser : Ast.parameter_hold option * state =
   | Name "inout" when is_bound -> (Some Ast.Inout, next_state parser)
   | _ -> (None, parser)
 
-and default_after parser bound : Ast.js_expression option * state =
+and default_after parser bound : Ast.js_value option * state =
   if is_punct parser "=" then
-    let value, after = assignment (next_state parser) in
-    (Some (with_pattern_name value bound), after)
+    let value, after = assigned_value (next_state parser) in
+    (Some (named_value value bound), after)
   else (None, parser)
+
+and named_value (value : Ast.js_value) bound : Ast.js_value = match value with Plain_value tree -> Plain_value (with_pattern_name tree bound) | Handed_value _ -> value
+
+and assigned_value parser : Ast.js_value * state =
+  let next = next_token parser in
+  let is_handover : bool =
+    is_word parser "own" && next.before = Lexer.Same_line && match next.kind with Name word -> not (is_infix_word word) | _ -> false
+  in
+  if is_handover then begin
+    let after = next_state (next_state parser) in
+    let ender = current_token after in
+    let is_end : bool = match ender.kind with Punct (";" | "," | ")" | "}") | End -> true | _ -> ender.before = Lexer.New_line in
+    match next.kind with
+    | Name word when is_end && not (is_reserved word) -> (Ast.Handed_value (Ast.Name (word, Unresolved, next.position)), after)
+    | _ -> refuse_here parser (Shared_refusal.refusal_text Assigned_handover)
+  end
+  else
+    let value, after = assignment parser in
+    (Ast.Plain_value value, after)
 
 and assignment parser : Ast.js_expression * state = nested parser assignment_form
 
@@ -275,7 +294,7 @@ and assignment_form parser : Ast.js_expression * state =
     let site = current_position parser in
     let bound, after_pattern = pattern parser Assigning in
     let onward = or_fault (expect_punct after_pattern "=") in
-    let value, after = assignment onward in
+    let value, after = assigned_value onward in
     (Ast.Written (Ast.Nested (Ast.Destructure (bound, value, site))), after)
   end
   else
@@ -286,8 +305,11 @@ and assignment_form parser : Ast.js_expression * state =
     | None -> (left, after_left)
     | Some operator ->
       let target = assignment_target left site in
-      let value, after = assignment (next_state after_left) in
-      let value = match target with To_name (text, _, _) -> with_name_given value text | To_member _ | To_index _ -> value in
+      let value, after =
+        if operator = Ast.Set then assigned_value (next_state after_left)
+        else let value, after = assignment (next_state after_left) in (Ast.Plain_value value, after)
+      in
+      let value : Ast.js_value = match (value, target) with Plain_value tree, To_name (text, _, _) -> Plain_value (with_name_given tree text) | _ -> value in
       (Ast.Written (Ast.Nested (Ast.Assign { target; operator; value; position = site; operator_position = operator_token.position; span = node_span parser after })), after)
 
 and arrow parser : Ast.js_expression * state =
@@ -517,7 +539,7 @@ and function_expression parser site : Ast.js_expression * state =
   | Some name ->
     let desugared_site = { site with origin = Desugared } in
     let self : Ast.js_declarator =
-      { pattern = Leaf (To_name (name, Unresolved, desugared_site)); written = None; init = Some (Function definition); position = site }
+      { pattern = Leaf (To_name (name, Unresolved, desugared_site)); written = None; init = Some (Plain_value (Function definition)); position = site }
     in
     let wrapper : Ast.js_function_definition =
       { name = None; parameters = { each = []; rest = None }; result = Ast.Unsaid; locals = [ name ]; base = Binding.unminted;
@@ -686,8 +708,8 @@ and declarators parser binding : Ast.js_declarator list * state =
     let written, after_pattern = written_after after_bound in
     let declarator, after =
       if is_punct after_pattern "=" then
-        let value, after = assignment (next_state after_pattern) in
-        ({ Ast.pattern = bound; written; init = Some (with_pattern_name value bound); position = site }, after)
+        let value, after = assigned_value (next_state after_pattern) in
+        ({ Ast.pattern = bound; written; init = Some (named_value value bound); position = site }, after)
       else if not (is_leaf bound) then refuse_here after_pattern "SyntaxError: Missing initializer in destructuring declaration"
       else if binding = Ast.Const then refuse_here after_pattern "a `const` without a value"
       else ({ Ast.pattern = bound; written; init = None; position = site }, after_pattern)

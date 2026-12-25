@@ -29,6 +29,7 @@ node	ForOfLoop
 node	Function
 node	FunctionDeclaration
 node	FunctionDefinition
+node	Handed
 node	Hole
 node	If
 node	Index

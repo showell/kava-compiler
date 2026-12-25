@@ -586,10 +586,10 @@ let bound = (pattern_bound (!state') (inner) (({ how = Declaring; origin = Value
 end))
 end
 
-and defaulted (state : state) (default : Ast.js_expression option) : compiled =
+and defaulted (state : state) (default : Ast.js_value option) : compiled =
 (match default with
 | None -> ((compiled (state) (Emitted_ops.empty)))
-| Some (tree) -> (begin
+| Some (Plain_value tree | Handed_value tree) -> (begin
 
 let done_ = (expression_compiled (state) (tree)) in
 (compiled ((done_ : compiled).state) ((Emitted_ops.concat ((Emitted_ops.of_list [ Do (Bytecode.Skip_if_not_undefined ((Emitted_ops.len ((done_ : compiled).ops)))) ])) ((done_ : compiled).ops))))
@@ -678,7 +678,7 @@ let then_ = (expression_compiled ((tested : compiled).state) (yes)) in
 let otherwise = (expression_compiled ((then_ : compiled).state) (no)) in
 (compiled ((otherwise : compiled).state) ((Emitted_ops.concat ((Emitted_ops.concat ((Emitted_ops.append ((tested : compiled).ops) (Do (Bytecode.Jump_if_false ((U64.plus ((Emitted_ops.len ((then_ : compiled).ops))) (1))))))) ((Emitted_ops.append ((then_ : compiled).ops) (Do (Bytecode.Jump ((Emitted_ops.len ((otherwise : compiled).ops))))))))) ((otherwise : compiled).ops))))
 end)
-| Ast.Written (Ast.Nested (Ast.Assign { target; operator; value; position = site; operator_position = _ })) -> ((assignment (state) ~target:(target) ~operator:(operator) ~value:(value) ~at:(site)))
+| Ast.Written (Ast.Nested (Ast.Assign { target; operator; value; position = site; operator_position = _ })) -> ((assignment (state) ~target:(target) ~operator:(operator) ~value:((Ast.value_expression value)) ~at:(site)))
 | Ast.Written (Ast.Nested (Ast.Update { target; step; position = site; operator_position = _ })) -> (begin
 let update = ({ delta = (match step with
 | Operators.Increment -> (1.0)
@@ -708,7 +708,7 @@ let done_ = (link_compiled (state) (chain)) in
 (compiled ((done_ : compiled).state) ((Emitted_ops.resolved_chain ((done_ : compiled).ops))))
 end)
 | (Ast.Optional_member _ | Ast.Optional_index _ | Ast.Optional_call _) -> ((Crash.crash "Compile.expression_compiled: Parser.call_or_member puts an optional link inside a Chain"))
-| Ast.Written (Ast.Nested (Ast.Destructure (pattern, value, site))) -> (begin
+| Ast.Written (Ast.Nested (Ast.Destructure (pattern, (Plain_value value | Handed_value value), site))) -> (begin
 let made = (expression_compiled (state) (value)) in
 let bound = (pattern_bound ((made : compiled).state) (pattern) (({ how = Assigning; origin = Value_rules.Written (value); at = site } : pattern_binding))) in
 (compiled ((bound : compiled).state) ((Emitted_ops.concat ((Emitted_ops.append ((made : compiled).ops) (Do (Bytecode.Duplicate)))) ((bound : compiled).ops))))
@@ -1159,7 +1159,7 @@ begin
 | (Ast.Leaf (Ast.To_name (_, slot, 
 at)), init) -> (begin
 let value = (match init with
-| Some (tree) -> ((expression_compiled (!state') (tree)))
+| Some (Plain_value tree | Handed_value tree) -> ((expression_compiled (!state') (tree)))
 | None -> (({ state = !state'; ops = (Emitted_ops.of_list [ Do (Bytecode.Push_undefined) ]) } : compiled))) in
 let declared = (name_declared ((value : compiled).state) ~slot:(slot) ~at:(at)) in
 state' := (with_ready ((declared : compiled).state) (slot));
@@ -1168,7 +1168,7 @@ ops :=
 (Emitted_ops.concat (!ops) ((value : compiled).ops))) ((declared : compiled).ops));
 ()
 end)
-| (pattern, Some (tree)) -> (begin
+| (pattern, Some (Plain_value tree | Handed_value tree)) -> (begin
 let value = (expression_compiled (!state') (tree)) in
 let bound = (pattern_bound ((value : compiled).state) (pattern) (({ how = Declaring; origin = Value_rules.Written (tree); at = declarator.position } : pattern_binding))) in
 state' := (bound : compiled).state;

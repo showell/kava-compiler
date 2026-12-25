@@ -1824,7 +1824,7 @@ and write_value ctx (w : write) : Value_kind.t option =
   let facts = ctx.shared.facts in
   let kind =
     match w with
-    | Assign { target = To_member (receiver, key); operator = Set; value = stored; _ } when is_scalar_receiver ctx receiver ->
+    | Assign { target = To_member (receiver, key); operator = Set; value = (Plain_value (stored) | Handed_value (stored)); _ } when is_scalar_receiver ctx receiver ->
         let l, field = scalar_field ctx receiver key in
         known ctx ~kind:field stored;
         add ctx (Wasm_instr.Local_tee (Local_index.of_int l));
@@ -1838,7 +1838,7 @@ and write_value ctx (w : write) : Value_kind.t option =
         binary_applied ~divisor:None ctx field operator ~position ~is_wanted;
         add ctx (Wasm_instr.Local_tee (Local_index.of_int l));
         Some field
-    | Assign { target = To_member (receiver, key); operator = Combine operator; value = right; position; _ } when is_scalar_receiver ctx receiver ->
+    | Assign { target = To_member (receiver, key); operator = Combine operator; value = (Plain_value (right) | Handed_value (right)); position; _ } when is_scalar_receiver ctx receiver ->
         let is_wanted (operation : Trap.operation) : bool = match operation with Trap.Integer_trap (Compound _, _) -> true | _ -> false in
         let l, field = scalar_field ctx receiver key in
         local_get ctx l;
@@ -1853,7 +1853,7 @@ and write_value ctx (w : write) : Value_kind.t option =
          end);
         add ctx (Wasm_instr.Local_tee (Local_index.of_int l));
         Some field
-    | Assign { target = To_member (receiver, key); operator = Set; value = stored; _ } ->
+    | Assign { target = To_member (receiver, key); operator = Set; value = (Plain_value (stored) | Handed_value (stored)); _ } ->
         let kind = Option.get (Node_kinds.natural facts receiver) in
         known ctx ~kind receiver;
         let o = new_local ctx kind in
@@ -1890,12 +1890,12 @@ and write_value ctx (w : write) : Value_kind.t option =
         let field = field_kind (Option.get (Node_kinds.natural facts receiver)) key in
         local_get ctx after;
         Some field
-    | Assign { target = To_member (receiver, key); operator = Combine operator; value = right; position; _ } ->
+    | Assign { target = To_member (receiver, key); operator = Combine operator; value = (Plain_value (right) | Handed_value (right)); position; _ } ->
         let is_wanted (operation : Trap.operation) : bool = match operation with Trap.Integer_trap (Compound _, _) -> true | _ -> false in
         let after = field_combined ~site:w ctx ~receiver ~key operator right ~position ~is_wanted in
         local_get ctx after;
         Some (field_kind (Option.get (Node_kinds.natural facts receiver)) key)
-    | Assign { target = To_index { receiver; key; _ }; operator = Set; value = stored; position; _ } ->
+    | Assign { target = To_index { receiver; key; _ }; operator = Set; value = (Plain_value (stored) | Handed_value (stored)); position; _ } ->
         item_stored ctx ~store:w ~receiver ~key ~stored ~position;
         Some (item_kind (array_kind facts receiver))
     | Assign _ | Update _ | Destructure _ -> invalid_arg "Lower: a write Lower_refusals refuses"
@@ -2260,9 +2260,9 @@ let appended_shape facts (w : write) =
   in
   match w with
   | Assign { target = To_name (_, Local { binding; _ }, _); operator = Set;
-             value = Binary { operator = Add; left = Name (_, Local { binding = read; _ }, _); right; _ } as site; _ }
+             value = Plain_value (Binary { operator = Add; left = Name (_, Local { binding = read; _ }, _); right; _ } as site); _ }
     when Binding.compare read binding = 0 && is_text binding right -> Some (Appended_value site, right)
-  | Assign { target = To_name (_, Local { binding; _ }, _); operator = Combine Add; value = right; _ } when is_text binding right -> Some (Appended_write, right)
+  | Assign { target = To_name (_, Local { binding; _ }, _); operator = Combine Add; value = (Plain_value (right) | Handed_value (right)); _ } when is_text binding right -> Some (Appended_write, right)
   | _ -> None
 
 let appended_site ctx (w : write) =
@@ -2327,13 +2327,13 @@ let statement_write ctx (w : write) =
       place_written ctx place
   | _ ->
   match w with
-  | Assign { target = To_name (_, Local { binding; _ }, _); operator = Set; value = right; _ } when Value_records.is_flat_binding ctx.shared.values binding ->
+  | Assign { target = To_name (_, Local { binding; _ }, _); operator = Set; value = (Plain_value (right) | Handed_value (right)); _ } when Value_records.is_flat_binding ctx.shared.values binding ->
       slots_copied ctx (slots ctx ~kind:(binding_kind_known ctx binding) right) (flat_slots ctx binding)
-  | Assign { target = To_name (_, slot, _); operator = Set; value = right; _ } when scalar_slot ctx slot <> None ->
+  | Assign { target = To_name (_, slot, _); operator = Set; value = (Plain_value (right) | Handed_value (right)); _ } when scalar_slot ctx slot <> None ->
       scalar_bound ctx (Option.get (scalar_slot ctx slot)) right
-  | Assign { target = To_name (_, slot, _); operator = Set; value = right; _ } when released_plan ctx (slot_binding slot) <> None ->
+  | Assign { target = To_name (_, slot, _); operator = Set; value = (Plain_value (right) | Handed_value (right)); _ } when released_plan ctx (slot_binding slot) <> None ->
       owner_given ctx (slot_binding slot) right
-  | Assign { target = To_name (_, slot, _); operator; value = right; position; _ } -> (
+  | Assign { target = To_name (_, slot, _); operator; value = (Plain_value (right) | Handed_value (right)); position; _ } -> (
       let place = place_of_binding ctx (slot_binding slot) in
       match operator with
       | Set ->
@@ -2348,7 +2348,7 @@ let statement_write ctx (w : write) =
       let place = place_of_binding ctx (slot_binding slot) in
       combined ctx place (match step with Increment -> Add | Decrement -> Subtract) (Number (1.0, Lexer.Integer, position))
         ~site:None ~position ~is_wanted:is_stepped_trap
-  | Assign { target = To_index { receiver; key; _ }; operator = Set; value = stored; position; _ }
+  | Assign { target = To_index { receiver; key; _ }; operator = Set; value = (Plain_value (stored) | Handed_value (stored)); position; _ }
     when (match Node_kinds.natural ctx.shared.facts receiver with Some (Array _ as k) -> is_inline ctx k | _ -> false) ->
       inline_stored ctx ~store:w ~receiver ~key ~stored ~position
   | _ -> ( match write_value ctx w with Some _ -> add ctx Wasm_instr.Drop | None -> ())
@@ -2438,10 +2438,10 @@ let rec statement ctx (s : statement) =
       List.iter
         (fun (d : declarator) ->
           match d.pattern, d.init with
-          | Leaf (To_name (_, Local { binding; _ }, _)), Some init when Value_records.is_flat_binding ctx.shared.values binding ->
+          | Leaf (To_name (_, Local { binding; _ }, _)), Some (Plain_value init | Handed_value init) when Value_records.is_flat_binding ctx.shared.values binding ->
               slots_copied ctx (slots ctx ~kind:(binding_kind_known ctx binding) init) (flat_slots ctx binding)
-          | Leaf (To_name (_, slot, _)), Some init when scalar_slot ctx slot <> None -> scalar_bound ctx (Option.get (scalar_slot ctx slot)) init
-          | Leaf (To_name (_, slot, _)), Some init ->
+          | Leaf (To_name (_, slot, _)), Some (Plain_value init | Handed_value init) when scalar_slot ctx slot <> None -> scalar_bound ctx (Option.get (scalar_slot ctx slot)) init
+          | Leaf (To_name (_, slot, _)), Some (Plain_value init | Handed_value init) ->
               let place = place_of_binding ctx (slot_binding slot) in
               known ctx ~kind:(place_kind place) init;
               if is_counted_place ctx (slot_binding slot) place then begin

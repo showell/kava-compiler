@@ -1,3 +1,3 @@
-type t = Accessors | Generators | Computed_names | Private_names | Colon_expected | New | Exceptions | Hold_on_pattern of string | Owned_declares_name | Owned_declares_one | Alias_in_block of string | Alias_unended of string | Classes
+type t = Accessors | Generators | Computed_names | Private_names | Colon_expected | New | Exceptions | Hold_on_pattern of string | Owned_declares_name | Owned_declares_one | Assigned_handover | Alias_in_block of string | Alias_unended of string | Classes
 
 val refusal_text : t -> string

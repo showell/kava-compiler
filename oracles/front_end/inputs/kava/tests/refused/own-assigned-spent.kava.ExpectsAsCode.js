@@ -1,4 +1,4 @@
 const o = {};
 let v = [1];
-o.k =     v;
+o.k = own v;
 print_line(`${v}`);

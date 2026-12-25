@@ -55,14 +55,14 @@ let literal_met w (e : expression) ~(is_bound : bool) =
 
 let write_children (wr : write) : expression list =
   match wr with
-  | Assign { target; value; _ } -> (
+  | Assign { target; value = (Plain_value value | Handed_value value); _ } -> (
       match target with
       | To_name _ -> [ value ]
       | To_member (receiver, _) -> [ receiver; value ]
       | To_index { receiver; key; _ } -> [ receiver; key; value ])
   | Update { target; _ } -> (
       match target with To_name _ -> [] | To_member (receiver, _) -> [ receiver ] | To_index { receiver; key; _ } -> [ receiver; key ])
-  | Destructure (_, x, _) -> [ x ]
+  | Destructure (_, (Plain_value x | Handed_value x), _) -> [ x ]
 
 let object_local w (e : expression) =
   match e with Name (_, Local { binding; _ }, _) when is_object w.facts binding -> Some binding | _ -> None
@@ -77,7 +77,7 @@ let rec expression w (e : expression) =
 
 and written w (wr : write) =
   match wr with
-  | Assign { target = To_member (receiver, key); value; operator; _ } ->
+  | Assign { target = To_member (receiver, key); value = (Plain_value value | Handed_value value); operator; _ } ->
       (match receiver with
        | Name (_, Local { binding; _ }, _) ->
            let given = match operator with Set -> Some value | Combine _ | Logically _ -> None in
@@ -86,7 +86,7 @@ and written w (wr : write) =
       received w receiver key;
       expression w value
   | Update { target = To_member (receiver, key); _ } -> received w receiver key
-  | Assign { target = To_name (_, Local { binding; _ }, _); value; _ } ->
+  | Assign { target = To_name (_, Local { binding; _ }, _); value = (Plain_value value | Handed_value value); _ } ->
       if is_object w.facts binding then add_source w binding From_other;
       expression w value
   | _ -> List.iter (expression w) (write_children wr)
@@ -103,7 +103,7 @@ and bound w b (v : expression) =
 and statement w (s : statement) =
   let looped walk = w.depth <- w.depth + 1; walk (); w.depth <- w.depth - 1 in
   match s with
-  | Effect (Assign { target = To_name (_, Local { binding; _ }, _); operator = Set; value; _ }) when is_object w.facts binding ->
+  | Effect (Assign { target = To_name (_, Local { binding; _ }, _); operator = Set; value = (Plain_value value | Handed_value value); _ }) when is_object w.facts binding ->
       bound w binding value
   | Effect wr -> written w wr
   | Expression e -> expression w e
@@ -112,9 +112,9 @@ and statement w (s : statement) =
       List.iter
         (fun (d : declarator) ->
           match d.pattern, d.init with
-          | Leaf (To_name (_, Local { binding; _ }, _)), Some init when is_object w.facts binding -> bound w binding init
+          | Leaf (To_name (_, Local { binding; _ }, _)), Some (Plain_value init | Handed_value init) when is_object w.facts binding -> bound w binding init
           | Leaf (To_name (_, Local { binding; _ }, _)), None when is_object w.facts binding -> add_source w binding From_other
-          | _, Some init -> expression w init
+          | _, Some (Plain_value init | Handed_value init) -> expression w init
           | _, None -> ())
         declarators
   | Function_declaration { definition; _ } -> nested_walk w definition.statements

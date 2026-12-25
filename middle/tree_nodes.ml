@@ -12,7 +12,7 @@ let iter visit (statements_given : Ast.statement list) =
   in
   let defaulted (item : Ast.defaulted_pattern) pending =
     let pending = A_pattern item.pattern :: pending in
-    match item.default with Some value -> An_expression value :: pending | None -> pending
+    match item.default with Some (Plain_value value | Handed_value value) -> An_expression value :: pending | None -> pending
   in
   let pattern_rest (rest : Ast.pattern option) pending = match rest with Some inner -> A_pattern inner :: pending | None -> pending in
   let statements items pending = List.fold_left (fun pending item -> A_statement item :: pending) pending items in
@@ -52,16 +52,16 @@ let iter visit (statements_given : Ast.statement list) =
     | Written _ -> .
   and write_parts (code : Ast.write) rest =
     match code with
-    | Assign { target = aimed; value; _ } -> target aimed (An_expression value :: rest)
+    | Assign { target = aimed; value = (Plain_value value | Handed_value value); _ } -> target aimed (An_expression value :: rest)
     | Update { target = aimed; _ } -> target aimed rest
-    | Destructure (bound, value, _) -> A_pattern bound :: An_expression value :: rest
+    | Destructure (bound, (Plain_value value | Handed_value value), _) -> A_pattern bound :: An_expression value :: rest
   and statement_parts (code : Ast.statement) rest =
     match code with
     | Expression inner | Return inner -> An_expression inner :: rest
     | Effect w -> A_write w :: rest
     | Declare_owned owned -> statement_parts (Ast.declared_view owned) rest
     | Declare (_, declarators) ->
-      List.fold_left (fun pending (declarator : Ast.declarator) -> A_pattern declarator.pattern :: optional declarator.init pending) rest declarators
+      List.fold_left (fun pending (declarator : Ast.declarator) -> A_pattern declarator.pattern :: optional (Option.map Ast.value_expression declarator.init) pending) rest declarators
     | Function_declaration { definition; _ } -> function_parts definition rest
     | If (test, yes, no) -> An_expression test :: A_statement yes :: A_statement no :: rest
     | While loop -> An_expression loop.test :: A_statement loop.body :: rest

@@ -22,7 +22,7 @@ let of_statements ~(kind_of : Binding.t -> Value_kind.t option) (statements : st
           List.iter
             (fun (d : declarator) ->
               match d.pattern, d.init with
-              | Leaf (To_name (_, Local { binding; _ }, _)), Some literal -> (
+              | Leaf (To_name (_, Local { binding; _ }, _)), Some (Plain_value literal) -> (
                   match literal_value literal, kind_of binding with
                   | Some value, Some Value_kind.Integer when Float.is_integer value -> Hashtbl.replace top (Binding.to_int binding) { literal; kind = Value_kind.Integer }
                   | Some _, Some Value_kind.Number -> Hashtbl.replace top (Binding.to_int binding) { literal; kind = Value_kind.Number }

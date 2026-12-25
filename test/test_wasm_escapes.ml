@@ -96,12 +96,12 @@ let live_names ?(nth = 0) text ~owner form =
          if !seen = nth then found := Liveness.live_after_index l n;
          incr seen
      | _ -> ());
-    match w with Assign { value; _ } -> walk_expression value | Update _ | Destructure _ -> ()
+    match w with Assign { value = (Plain_value value | Handed_value value); _ } -> walk_expression value | Update _ | Destructure _ -> ()
   and walk_statement (s : Ast.statement) =
     match s with
     | Expression x -> walk_expression x
     | Effect w -> walk_write w
-    | Declare (_, ds) -> List.iter (fun (d : Ast.declarator) -> Option.iter walk_expression d.init) ds
+    | Declare (_, ds) -> List.iter (fun (d : Ast.declarator) -> Option.iter walk_expression (Option.map Ast.value_expression d.init)) ds
     | Return x -> walk_expression x
     | If (t, a, b) -> walk_expression t; walk_statement a; walk_statement b
     | While { body; _ } | For_of { body; _ } -> walk_statement body
@@ -151,12 +151,12 @@ let holder_names ?(nth = 0) text ~owner form =
          if !seen = nth then found := Some (Escapes.holders_of_index e n);
          incr seen
      | _ -> ());
-    match w with Assign { value; _ } -> walk_expression value | Update _ | Destructure _ -> ()
+    match w with Assign { value = (Plain_value value | Handed_value value); _ } -> walk_expression value | Update _ | Destructure _ -> ()
   and walk_statement (s : Ast.statement) =
     match s with
     | Expression x -> walk_expression x
     | Effect w -> walk_write w
-    | Declare (_, ds) -> List.iter (fun (d : Ast.declarator) -> Option.iter walk_expression d.init) ds
+    | Declare (_, ds) -> List.iter (fun (d : Ast.declarator) -> Option.iter walk_expression (Option.map Ast.value_expression d.init)) ds
     | Return x -> walk_expression x
     | If (c, a, b) -> walk_expression c; walk_statement a; walk_statement b
     | While { body; _ } | For_of { body; _ } -> walk_statement body
@@ -257,7 +257,7 @@ let freeable_in_proved text =
   let found = ref [] in
   let rec walk (s : Ast.statement) =
     match s with
-    | Effect (Assign { value = Binary _ as site; _ }) ->
+    | Effect (Assign { value = Plain_value (Binary _ as site); _ }) ->
         List.iter (fun (n, ok) -> if Escapes.site_index e site = Some n then found := (ok, Pass_reset.is_in_proved_loop p n) :: !found)
           (Liveness.freeable_after l s)
     | While { body; _ } | For { body; _ } | For_of { body; _ } -> walk body

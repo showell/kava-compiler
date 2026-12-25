@@ -152,8 +152,8 @@ let root_handed ~(root : Binding.t) ~(argument_hold : Source_position.t -> Kava_
   Tree_nodes.iter
     (fun node ->
       match node with
-      | A_statement ((Declare _ | Declare_owned _) as declaring) -> let declarators = Ast.declarators declaring in List.iter (fun (d : Ast.declarator) -> Option.iter (fun init -> met init (Printf.sprintf "giving `%s` to a new name")) d.init) declarators
-      | A_write (Assign { target = To_name _; value; _ }) -> met value (Printf.sprintf "giving `%s` to another name")
+      | A_statement ((Declare _ | Declare_owned _) as declaring) -> let declarators = Ast.declarators declaring in List.iter (fun (d : Ast.declarator) -> Option.iter (fun init -> met (Ast.value_expression init) (Printf.sprintf "giving `%s` to a new name")) d.init) declarators
+      | A_write (Assign { target = To_name _; value = Plain_value value | Handed_value value; _ }) -> met value (Printf.sprintf "giving `%s` to another name")
       | An_expression (Array_lit (items, _)) -> List.iter (function Ast.Single x -> met x (Printf.sprintf "putting `%s` in an array") | Spread _ -> ()) items
       | An_expression (Object_lit (parts, _)) -> List.iter (function Ast.Field { value; _ } -> met value (Printf.sprintf "putting `%s` in a record") | Object_spread _ -> ()) parts
       | An_expression (Call { arguments; _ }) | An_expression (Optional_call { arguments; _ }) ->

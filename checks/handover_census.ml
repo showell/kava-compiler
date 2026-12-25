@@ -56,7 +56,7 @@ let tree_facts (program : Ast.program) : tree_facts =
       Option.iter pattern rest
   and defaulted (d : Ast.defaulted_pattern) =
     pattern d.pattern;
-    Option.iter (fun e -> expression ~into:(pattern_destination d.pattern) e) d.default
+    Option.iter (fun e -> expression ~into:(pattern_destination d.pattern) (Ast.value_expression e)) d.default
   in
   let func : 'name. 'name Ast.function_shape -> unit =
    fun definition ->
@@ -94,7 +94,7 @@ let tree_facts (program : Ast.program) : tree_facts =
   let block (b : Ast.block) = List.iter statement b.statements in
   let written (w : Ast.write) =
     match w with
-    | Assign { target; operator; value; _ } ->
+    | Assign { target; operator; value = (Plain_value value | Handed_value value); _ } ->
       let into : destination option =
         match (operator, target) with
         | Combine _, _ -> None
@@ -103,7 +103,7 @@ let tree_facts (program : Ast.program) : tree_facts =
       in
       pattern (Leaf target);
       expression ?into value
-    | Destructure (p, given, _) -> pattern p; expression ~into:(pattern_destination p) given
+    | Destructure (p, (Plain_value given | Handed_value given), _) -> pattern p; expression ~into:(pattern_destination p) given
     | Update { target; _ } -> pattern (Leaf target)
   in
   statement (Block_statement program);
@@ -117,7 +117,7 @@ let tree_facts (program : Ast.program) : tree_facts =
         List.iter
           (fun (d : Ast.declarator) ->
             pattern d.pattern;
-            Option.iter (fun e -> expression ~into:(pattern_destination d.pattern) e) d.init)
+            Option.iter (fun e -> expression ~into:(pattern_destination d.pattern) (Ast.value_expression e)) d.init)
           declarators
       | Function_declaration { definition; _ } -> func definition
       | If (test, yes, no) -> expression test; statement yes; statement no
