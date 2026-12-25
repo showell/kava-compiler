@@ -171,6 +171,7 @@ oracles/wasm/programs/wasm/tests/owned-walked-reassigned.kava	3 traps: 1 checked
 oracles/wasm/programs/wasm/tests/pose_tree.kava	25 traps: 13 checked, 2 kept, 10 elided
 oracles/wasm/programs/wasm/tests/print-i64-edges.kava	0 traps: 0 checked, 0 kept, 0 elided
 oracles/wasm/programs/wasm/tests/print-order.kava	0 traps: 0 checked, 0 kept, 0 elided
+oracles/wasm/programs/wasm/tests/push-held.kava	4 traps: 1 checked, 2 kept, 1 elided
 oracles/wasm/programs/wasm/tests/range-step-at-least.kava	1 traps: 1 checked, 0 kept, 0 elided
 oracles/wasm/programs/wasm/tests/range-step-at-most.kava	1 traps: 1 checked, 0 kept, 0 elided
 oracles/wasm/programs/wasm/tests/range-step-edges.kava	4 traps: 1 checked, 0 kept, 3 elided

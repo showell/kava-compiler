@@ -171,6 +171,7 @@ oracles/wasm/programs/wasm/tests/owned-walked-reassigned.kava	18911 bytes, md5 c
 oracles/wasm/programs/wasm/tests/pose_tree.kava	24477 bytes, md5 93e430ecbf9acc840a131bae3d2b3011
 oracles/wasm/programs/wasm/tests/print-i64-edges.kava	17368 bytes, md5 c36e86251ae7dbd503bfa4afd6348255
 oracles/wasm/programs/wasm/tests/print-order.kava	17286 bytes, md5 57fab3a476cc589a2e4eeefda0da51a3
+oracles/wasm/programs/wasm/tests/push-held.kava	23173 bytes, md5 d8d2bee134822731692e44533b586572
 oracles/wasm/programs/wasm/tests/range-step-at-least.kava	17527 bytes, md5 f37859c1ad4b739ad0a5c6bbca8b3efc
 oracles/wasm/programs/wasm/tests/range-step-at-most.kava	17520 bytes, md5 10e540f800eb0a16dcaea326c78f0068
 oracles/wasm/programs/wasm/tests/range-step-edges.kava	17870 bytes, md5 adb911156fc632ea1a3baaf36dae55e6

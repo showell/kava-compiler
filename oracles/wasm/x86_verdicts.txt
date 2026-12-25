@@ -174,6 +174,7 @@ wasm/tests/owned-walked-reassigned.kava	refused	band	-	an object literal
 wasm/tests/pose_tree.kava	refused	band	-	an object literal
 wasm/tests/print-i64-edges.kava	compiled
 wasm/tests/print-order.kava	compiled
+wasm/tests/push-held.kava	refused	band	11:15	a call of the method unshift
 wasm/tests/range-step-at-least.kava	compiled
 wasm/tests/range-step-at-most.kava	compiled
 wasm/tests/range-step-edges.kava	compiled

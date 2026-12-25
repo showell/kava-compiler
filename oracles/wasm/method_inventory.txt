@@ -1,5 +1,5 @@
-array	.length	302 sites in 92 programs	first benchmark_kava_programs/fibonacci_bignum.kava:49:25	-
-array	[]	661 sites in 105 programs	first benchmark_kava_programs/fibonacci_bignum.kava:54:21	-
+array	.length	303 sites in 93 programs	first benchmark_kava_programs/fibonacci_bignum.kava:49:25	-
+array	[]	662 sites in 106 programs	first benchmark_kava_programs/fibonacci_bignum.kava:54:21	-
 array	at()	no site	-	in the table
 array	concat()	no site	-	in the table
 array	every()	no site	-	in the table
@@ -15,7 +15,7 @@ array	join()	40 sites in 9 programs	first benchmark_kava_programs/fibonacci_bign
 array	last_index_of()	4 sites in 1 program	first wasm/tests/array-methods.kava:29:53	in the table
 array	map()	no site	-	in the table
 array	pop()	no site	-	in the table
-array	push()	360 sites in 62 programs	first benchmark_kava_programs/fibonacci_bignum.kava:62:6	in the table
+array	push()	361 sites in 63 programs	first benchmark_kava_programs/fibonacci_bignum.kava:62:6	in the table
 array	reduce()	no site	-	in the table
 array	reverse()	no site	-	in the table
 array	shift()	no site	-	in the table
@@ -24,7 +24,7 @@ array	some()	no site	-	in the table
 array	sort()	17 sites in 5 programs	first wasm/tests/sort-comparators.kava:23:5	in the table
 array	splice()	no site	-	in the table
 array	take()	no site	-	in the table
-array	unshift()	4 sites in 2 programs	first wasm/tests/array-methods.kava:40:59	in the table
+array	unshift()	5 sites in 3 programs	first wasm/tests/array-methods.kava:40:59	in the table
 global	Number()	26 sites in 15 programs	first benchmark_kava_programs/fibonacci_bignum.kava:111:49	in the table
 global	back()	no site	-	in the table
 global	background()	no site	-	in the table
@@ -58,7 +58,7 @@ global	parse_float()	no site	-	in the table
 global	parse_int()	no site	-	in the table
 global	penDown()	no site	-	in the table
 global	penUp()	no site	-	in the table
-global	print_line()	5564 sites in 333 programs	first benchmark_kava_programs/fibonacci_bignum.kava:136:3	in the table
+global	print_line()	5565 sites in 334 programs	first benchmark_kava_programs/fibonacci_bignum.kava:136:3	in the table
 global	range()	no site	-	in the table
 global	rect()	no site	-	in the table
 global	string_from_char_code()	no site	-	in the table
@@ -67,7 +67,7 @@ global	text()	no site	-	in the table
 global	to_i32()	34 sites in 18 programs	first benchmark_kava_programs/fibonacci_bignum.kava:111:42	not in the table
 global	to_i32_wrapped()	17 sites in 4 programs	first canvas/campfire_digest.kava:313:9	not in the table
 global	to_i64()	23 sites in 10 programs	first benchmark_kava_programs/rocco.kava:254:44	not in the table
-global	to_number()	173 sites in 58 programs	first benchmark_kava_programs/rocco.kava:136:10	not in the table
+global	to_number()	175 sites in 59 programs	first benchmark_kava_programs/rocco.kava:136:10	not in the table
 global	turn()	no site	-	in the table
 no kind	.length	1 site in 1 program	first kava/tests/wasm/array-empty-untyped.kava:8:21	-
 no kind	[]	2 sites in 1 program	first kava/tests/wasm/array-empty-untyped.kava:8:36	-

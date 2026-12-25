@@ -1,0 +1,20 @@
+// An array handed into another by `push(own row)` and `unshift(own row)`
+// (q356 4d's review: the lowering's push and unshift arms read a held
+// argument, and no run held one): the rows are the outer array's, read back.
+function main(): void {
+  own const rows: number[][] = [];
+  for (let i: i64 = 0; i < 4; ++i) {
+    own let row: number[] = [to_number(i), to_number(i) * 10];
+    rows.push(own row);
+  }
+  own let first: number[] = [-1];
+  rows.unshift(own first);
+  let s: number = 0;
+  let firsts: string = "";
+  for (const r of rows) {
+    firsts = `${firsts} ${r[0]}`;
+    for (const x of r) s = s + x;
+  }
+  print_line(`${rows.length}${firsts} ${s}`);
+}
+main();
