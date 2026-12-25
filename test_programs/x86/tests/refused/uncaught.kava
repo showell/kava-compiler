@@ -1,8 +1,0 @@
-// stops: x86: a throw that nothing catches, which node reports with its source line, is not compiled yet
-try {
-  print_line("tried");
-} catch (e) {
-  print_line(`caught ${e}`);
-}
-print_line("before");
-throw 1;

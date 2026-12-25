@@ -18,7 +18,6 @@ let binding_bound (program : program) =
       | Tree_nodes.A_statement (Function_declaration { definition; _ }) -> shape_met definition
       | Tree_nodes.A_statement (Block_statement { scope; _ }) | Tree_nodes.A_statement (Switch { scope; _ }) -> scope_met scope
       | Tree_nodes.A_statement (For { names; base; _ }) | Tree_nodes.A_statement (For_of { names; base; _ }) -> met base (List.length names)
-      | Tree_nodes.A_statement (Try { handler = Some { bound = Some (_, scope); _ }; _ }) -> scope_met (Some scope)
       | Tree_nodes.A_pattern (Leaf (To_name (_, Local { binding; _ }, _))) -> met binding 1
       | _ -> ())
     program.statements;
@@ -59,12 +58,7 @@ let lifted (read : Kava_program.read) : Kava_program.read =
     | Switch sw ->
         let cases = Long_lists.map (fun (c : case) -> { c with statements = Long_lists.map statement c.statements }) sw.cases in
         Switch { sw with cases; captures = sw.captures && holds_function (Long_lists.concat_map (fun (c : case) -> c.statements) cases) }
-    | Try t ->
-        Try
-          { block = block t.block;
-            handler = Option.map (fun (h : catch_clause) -> let body = block h.body in { h with body; captures = h.captures && holds_function body.statements }) t.handler;
-            finalizer = Option.map block t.finalizer }
-    | Expression _ | Effect _ | Declare _ | Return _ | Throw _ | Break _ | Continue _ | Empty -> s
+    | Expression _ | Effect _ | Declare _ | Return _ | Break _ | Continue _ | Empty -> s
   and block (b : block) : block =
     let statements = Long_lists.map statement b.statements in
     { b with statements; captures = b.captures && holds_function statements }

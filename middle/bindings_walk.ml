@@ -250,7 +250,7 @@ let facts (resolved : Resolve.resolved_program) =
   in
   let statement (s : Ast.statement) =
     match s with
-    | Expression e | Return e | Throw (e, _) -> next [ Expression e ]
+    | Expression e | Return e -> next [ Expression e ]
     | Effect w -> written w
     | Declare (_, declarators) ->
       next
@@ -293,18 +293,6 @@ let facts (resolved : Resolve.resolved_program) =
           Action (fun () -> st.pattern_position <- loop.position; pattern loop.pattern write);
           Statement loop.body ]
     | Block_statement b -> scope_declared st Block_scope b.scope; next (statements b.statements)
-    | Try t ->
-      let handler =
-        match t.handler with
-        | Some clause ->
-          let bound_names = [ Action (fun () -> scope_declared st Block_scope (Option.map snd clause.bound); scope_declared st Block_scope clause.body.scope) ] in
-          let bound = match clause.bound with Some (bound, _) -> [ Action (fun () -> st.pattern_position <- clause.position; pattern bound Bare) ] | None -> [] in
-          Long_lists.append bound_names (Long_lists.append bound (statements clause.body.statements))
-        | None -> []
-      in
-      let blocked (b : Ast.block) = Action (fun () -> scope_declared st Block_scope b.scope) :: statements b.statements in
-      let finalizer = match t.finalizer with Some final_block -> blocked final_block | None -> [] in
-      next (Long_lists.append (blocked t.block) (Long_lists.append handler finalizer))
     | Switch s ->
       scope_declared st Block_scope s.scope;
       next

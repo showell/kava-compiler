@@ -70,7 +70,7 @@ let () =
     (Known.described (Declared Text) = Described_shape Text && Known.described (Plain (Whole I64)) = Described_shape (Whole I64));
   check "a literal and nothing are described as such" (Known.described Literal = Described_literal && Known.described Unassigned = Described_unassigned);
   check "an unknown value is described as untyped, whatever its reason"
-    (Known.described (Known.unknown (Written (name "xs")) Caught) = Described_untyped && Known.described (Known.unknown Unnamed Builtin) = Described_untyped);
+    (Known.described (Known.unknown Unnamed Builtin) = Described_untyped);
   check "unknown keeps its subject and reason"
     (match Known.unknown (Named "null") Is_undefined with Unknown { subject = Named "null"; why = Is_undefined } -> true | _ -> false)
 
@@ -230,13 +230,13 @@ let () =
     "`a` is i64, and a pattern gives it a value with no known type: write `a` by itself, `a = ...`, where its value is held to its type, or bind the pattern's values to new names";
   let place_texts =
     Known.
-      [ Function_result (Named_function "u"); Untyped_parameters "keep"; Thrown; Enclosing_array; Enclosing_object; Untyped_code "Box.put"; Untyped_method "call";
+      [ Function_result (Named_function "u"); Untyped_parameters "keep"; Enclosing_array; Enclosing_object; Untyped_code "Box.put"; Untyped_method "call";
         Local_method ("set", "m"); Property_target (To_member (name "w", "a")); Accumulated; Function_value "compare";
         Joined { other = Array_lit ([], written_at 0); operator = Conditional_join; fix = Type_the_place }; Joined { other = name "ns"; operator = Nullish_join; fix = Other_type (Array_of (Whole I64)) } ]
   in
   same_text "the untyped places, as the corpus's refusals say them" (String.concat "|" (List.map Typing_texts.untyped_place_text place_texts))
     (String.concat "|"
-       [ "`u` has no result type"; "`keep`'s parameters have no type"; "a `throw` hands it to an untyped `catch`"; "the array it goes in has no type";
+       [ "`u` has no result type"; "`keep`'s parameters have no type"; "the array it goes in has no type";
          "the object it goes in has no type"; "`Box.put` is untyped code"; "`call` is a method of a value with no known type"; "`set` is a method of `m`, which has no type";
          "`w.a` is a property of a value with no known type"; "it would be `reduce`'s accumulator, an untyped parameter";
          "`compare` is a function value, which Kava can't type yet"; "it meets `[...]` at `?:` with no type in common"; "it meets `ns` at `??` with no type in common" ]);

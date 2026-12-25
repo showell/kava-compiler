@@ -1,8 +1,0 @@
-kava-proved 1
-traps	0
-bindings	1
-binding	0	5	10	number
-expressions	2
-expression	0	5	19	Binary	boolean
-expression	1	5	28	Step	number
-signatures	0

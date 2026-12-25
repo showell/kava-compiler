@@ -12,11 +12,11 @@ type census = {
   mutable census_differ : (string * string) list;
 }
 
-let into_names = [| "returned"; "thrown"; "bound"; "unpacked"; "stored"; "own arguments"; "printed"; "captured" |]
+let into_names = [| "returned"; "bound"; "unpacked"; "stored"; "own arguments"; "printed"; "captured" |]
 let hold_names = [| "owned"; "owned const"; "inout"; "lent" |]
 
 let into_index (into : Middle.Ownership_facts.into) =
-  match into with Returned -> 0 | Thrown -> 1 | Bound _ -> 2 | Unpacked -> 3 | Stored -> 4 | Own_argument _ -> 5 | Printed -> 6 | Captured -> 7
+  match into with Returned -> 0 | Bound _ -> 1 | Unpacked -> 2 | Stored -> 3 | Own_argument _ -> 4 | Printed -> 5 | Captured -> 6
 
 let hold_index (mode : Middle.Ownership_facts.held_mode) = match mode with Owned -> 0 | Owned_const -> 1 | In_out -> 2 | Lent -> 3
 

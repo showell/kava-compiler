@@ -229,7 +229,7 @@ let parts (s : statement) : part list =
       Subject discriminant
       :: Long_lists.concat_map (fun (c : case) -> Long_lists.append (Option.to_list (Option.map (fun t -> Test t) c.test)) (Long_lists.map (fun s -> Inner s) c.statements)) cases
   | Labelled (_, s) -> [ Inner s ]
-  | Function_declaration _ | Break _ | Continue _ | Empty | Throw _ | Try _ -> []
+  | Function_declaration _ | Break _ | Continue _ | Empty -> []
 
 let rec scanned_statement w (f : fn) (s : statement) =
   let expr = scanned w f in

@@ -82,8 +82,6 @@ val named_function_expression_refusal : string -> string
 val function_taken_refusal : string
 val reaches_end_refusal : Known.function_name -> Kava_types.shape -> string
 val valueless_refusal : string -> Kava_types.shape -> string
-val throw_refusal : string
-val try_refusal : string
 val comparator_answer_refusal : string -> string
 val void_return_refusal : Known.function_name -> string
 

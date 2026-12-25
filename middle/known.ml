@@ -10,7 +10,6 @@ type unknowing =
   | Given_by_pattern
   | Bound_by_pattern
   | Taken_apart
-  | Caught
   | Spread
   | Refused
   | Untyped_property
@@ -82,7 +81,6 @@ type untyped_place =
   | Untyped_parameter_place of string * string
   | Untyped_parameters of string
   | Parameter_missing of string
-  | Thrown
   | Accumulated
   | Free_name of string
   | Function_value of string

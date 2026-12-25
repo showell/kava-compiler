@@ -22,11 +22,6 @@ let thrown (status : t) (throw : throw) : t =
 let finished (status : t) : t =
   match status with Running -> Finished | Finished | Faulted _ | Thrown _ -> status
 
-let caught (status : t) : t =
-  match status with
-  | Thrown _ -> Running
-  | Running | Finished | Faulted _ -> Crash.crash "Run_status.caught: a handler catches only a throw in flight"
-
 let resumed_for_events (status : t) : t =
   match status with Finished -> Running | Running | Faulted _ | Thrown _ -> status
 

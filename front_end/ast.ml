@@ -47,7 +47,7 @@ and 'w source_property_pattern = { key : string; value : 'w source_defaulted_pat
 
 and 'w source_target = To_name of string * slot * Source_position.t | To_member of 'w source_expression * string | To_index of { receiver : 'w source_expression; key : 'w source_expression; position : Source_position.t; span : span }
 
-and 'w source_statement = Expression of 'w source_expression | Effect of 'w source_write | Declare of binding * 'w source_declarator list | Function_declaration of 'w source_function_declaration | If of 'w source_expression * 'w source_statement * 'w source_statement | While of 'w source_while_loop | For of 'w source_for_loop | For_of of 'w source_for_of_loop | Block_statement of 'w source_block | Return of 'w source_expression | Throw of 'w source_expression * Source_position.t | Try of 'w source_try_statement | Switch of 'w source_switch_statement | Break of label option | Continue of label option | Labelled of label * 'w source_statement | Empty
+and 'w source_statement = Expression of 'w source_expression | Effect of 'w source_write | Declare of binding * 'w source_declarator list | Function_declaration of 'w source_function_declaration | If of 'w source_expression * 'w source_statement * 'w source_statement | While of 'w source_while_loop | For of 'w source_for_loop | For_of of 'w source_for_of_loop | Block_statement of 'w source_block | Return of 'w source_expression | Switch of 'w source_switch_statement | Break of label option | Continue of label option | Labelled of label * 'w source_statement | Empty
 
 and 'w source_loop_update = Stepped_by of 'w source_write | Evaluated of 'w source_expression
 
@@ -68,10 +68,6 @@ and 'w source_for_of_loop = { labels : int list; binding : binding; pattern : 'w
 and 'w source_switch_statement = { discriminant : 'w source_expression; cases : 'w source_case list; scope : scope option; captures : bool }
 
 and 'w source_case = { test : 'w source_expression option; statements : 'w source_statement list }
-
-and 'w source_try_statement = { block : 'w source_block; handler : 'w source_catch_clause option; finalizer : 'w source_block option }
-
-and 'w source_catch_clause = { bound : ('w source_pattern * scope) option; body : 'w source_block; captures : bool; position : Source_position.t }
 
 and 'w source_while_loop = { test : 'w source_expression; body : 'w source_statement; order : test_placement; labels : int list }
 
@@ -123,8 +119,6 @@ type for_loop = kava source_for_loop
 type for_of_loop = kava source_for_of_loop
 type switch_statement = kava source_switch_statement
 type case = kava source_case
-type try_statement = kava source_try_statement
-type catch_clause = kava source_catch_clause
 type while_loop = kava source_while_loop
 type object_part = kava source_object_part
 type property = kava source_property
@@ -155,8 +149,6 @@ type js_for_loop = js source_for_loop
 type js_for_of_loop = js source_for_of_loop
 type js_switch_statement = js source_switch_statement
 type js_case = js source_case
-type js_try_statement = js source_try_statement
-type js_catch_clause = js source_catch_clause
 type js_while_loop = js source_while_loop
 type js_object_part = js source_object_part
 type js_property = js source_property

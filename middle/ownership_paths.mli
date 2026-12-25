@@ -108,7 +108,6 @@ val loop_out : entry:flow -> labels:int list -> pass:(flow -> pass) -> out
 
 val spent_count : walk -> int
 
-val caught_path : tried:out -> flow:flow -> spent_before:int -> path
 
 val add_move : walk -> Source_position.t -> unit
 val add_append : walk -> Ownership_facts.append -> unit

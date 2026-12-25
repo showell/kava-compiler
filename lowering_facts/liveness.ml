@@ -137,7 +137,6 @@ let rec stmt w ~recording targets (s : statement) live =
   | Block_statement { statements; _ } -> statements_before w ~recording targets statements live
   | Return Undefined -> Bits.empty w.count
   | Return e -> expr w ~recording e (Bits.empty w.count)
-  | Throw (e, _) -> expr w ~recording e (Bits.empty w.count)
   | Break label ->
       let t = jump_target targets ~is_continue:false label in
       w.lowest <- min w.lowest t.depth;
@@ -160,10 +159,6 @@ let rec stmt w ~recording targets (s : statement) live =
       let any = List.fold_left Bits.union live entries in
       let tests = List.fold_left (fun acc (case : case) -> match case.test with Some t -> t :: acc | None -> acc) [] cases in
       expr w ~recording discriminant (List.fold_left (fun live t -> expr w ~recording t live) any tests)
-  | Try { block; handler; finalizer } ->
-      let after = match finalizer with Some f -> statements_before w ~recording targets f.statements live | None -> live in
-      let handled = match handler with Some h -> statements_before w ~recording targets h.body.statements after | None -> after in
-      Bits.union handled (statements_before w ~recording targets block.statements after)
   | While _ | For _ | For_of _ -> loop w ~recording targets s live
 
 and statements_before w ~recording targets statements live =

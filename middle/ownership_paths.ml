@@ -77,10 +77,6 @@ let truncate appender length =
 
 let in_order appender = List.rev appender.newest_first
 
-let since appender length =
-  let rec take items n kept = if n <= 0 then kept else match items with [] -> kept | item :: rest -> take rest (n - 1) (item :: kept) in
-  take appender.newest_first (appender.length - length) []
-
 type captured_frame = { used : Binding.t appender; seen : (int, unit) Hashtbl.t }
 
 type loan_hooks = {
@@ -287,23 +283,6 @@ let loop_out ~(entry : flow) ~labels ~pass =
   round entry.path 0
 
 let spent_count walk = walk.gathered.spent.length
-
-let caught_path ~tried ~(flow : flow) ~spent_before =
-  let ways_out = Long_lists.append (falls_paths tried) (Long_lists.map (fun (jump : jump) -> jump.path) tried.jumps) in
-  let joined = join_all flow.path ways_out in
-  let gathered = flow.walk.gathered in
-  List.fold_left
-    (fun path (spent : tracked) ->
-      let line = match spent.status with Spent at | Maybe_spent at -> at | Live -> invalid_arg "Ownership_paths.caught_path: a variable spent is live" in
-      let is_open : bool =
-        match gathered.scope_bases.(Binding.to_int spent.binding) with
-        | Some base -> Int_set.mem (Binding.to_int base) flow.walk.open_scopes
-        | None -> false
-      in
-      if is_open then
-        with_tracked path { spent with status = Maybe_spent line }
-      else path)
-    joined (since gathered.spent spent_before)
 
 let add_move walk position = push walk.gathered.moves position
 

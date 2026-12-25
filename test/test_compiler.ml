@@ -156,14 +156,10 @@ let () =
   check_outcome "a case and a default in a switch inside a function expression" "let f = function () { switch (x) { case 1: default: } };" "parsed";
   check_outcome "a break in an arrow function inside a loop" "while (x) { (() => { break; })(); }" "1:22 SyntaxError: Illegal break statement";
   check_outcome "a break in a loop in an arrow function" "while (x) { (() => { while (y) { break; } })(); }" "parsed";
-  check_outcome "a try with neither catch nor finally" "try {} x();" "1:8 SyntaxError: Missing catch or finally after try";
-  check_outcome "a try with finally" "try {} finally {} x();" "parsed";
   check_outcome "a do loop without its while" "do x(); until (y);" "1:9 expected `while` after a `do` loop's body";
   check_outcome "a do loop with its while" "do x(); while (y);" "parsed";
   check_outcome "a block that never ends" "{ let a = 1;" "1:13 a block that never ends (expected `}`)";
   check_outcome "a block that ends" "{ let a = 1; }" "parsed";
-  check_outcome "a catch binding declared again in its block" "try {} catch (e) { let e = 1; }" "1:8 SyntaxError: Identifier 'e' has already been declared";
-  check_outcome "a catch binding assigned in its block" "try {} catch (e) { e = 1; }" "parsed";
   check_outcome "a label declared twice" "a: a: while (x) {}" "1:4 SyntaxError: Label 'a' has already been declared";
   check_outcome "two labels" "a: b: while (x) { continue a; }" "parsed";
   check_outcome "a for-of binding repeated" "for (const [a, a] of x) {}" "1:12 SyntaxError: Identifier 'a' has already been declared";
@@ -237,8 +233,6 @@ let () =
   check_outcome "a destructuring declaration with a value" "let [a] = b;" "parsed";
   check_outcome "a const without a value" "const a;" "1:8 a `const` without a value";
   check_outcome "a const with a value" "const a = 1;" "parsed";
-  check_outcome "a newline after throw" "throw\nx;" "2:1 SyntaxError: Illegal newline after throw";
-  check_outcome "a throw on one line" "throw x;" "parsed";
   check_outcome "continue to a block's label" "a: { continue a; }" "1:6 SyntaxError: Illegal continue statement: 'a' does not denote an iteration statement";
   check_outcome "continue to a loop's label" "a: while (x) { continue a; }" "parsed";
   check_outcome "break to an undefined label" "break b;" "1:1 SyntaxError: Undefined label 'b'";
@@ -292,8 +286,6 @@ let () =
   check "a local after two parameters is the third name" (slot_of Ast.Core "function f(p, q) { let r = 1; return r; }" "r" = "Local 0 2");
   check "the second parameter is the second name" (slot_of Ast.Core "function f(p, q) { let r = 1; return q; }" "q" = "Local 0 1");
   check "a block that declares no name but has a pattern is a scope" (slot_of Ast.Core "let a = 1; { let [] = []; a; }" "a" = "Local 1 0");
-  check "a catch with a binding is a scope" (slot_of Ast.Core "let a = 1; try {} catch (e) { a; }" "a" = "Local 1 0");
-  check "a catch without one is no scope" (slot_of Ast.Core "let a = 1; try {} catch { a; }" "a" = "Local 0 0");
   check "a for loop is a scope, even with no names" (slot_of Ast.Core "let a = 1; for (;;) { a; }" "a" = "Local 1 0");
   check "a while loop is no scope" (slot_of Ast.Core "let a = 1; while (x) { a; }" "a" = "Local 0 0");
   check "a switch whose cases declare is a scope" (slot_of Ast.Core "let a = 1; switch (x) { case 1: let b = 2; a; }" "a" = "Local 1 0");

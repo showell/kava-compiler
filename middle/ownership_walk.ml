@@ -68,10 +68,6 @@ and statement (code : Ast.statement) (flow : flow) : out =
      | _ -> ());
     let _given : flow = expression tree (Moved Returned) flow in
     { falls = None; jumps = [] }
-  | Throw (tree, _) ->
-    let _given : flow = expression tree (Moved Thrown) flow in
-    { falls = None; jumps = [] }
-  | Try tried -> try_statement tried flow
   | Switch switched -> switch_statement switched flow
   | Break label -> { falls = None; jumps = [ { kind = Breaks; label; path = flow.path } ] }
   | Continue label -> { falls = None; jumps = [ { kind = Continues; label; path = flow.path } ] }
@@ -259,33 +255,6 @@ and frozen_path_met (loop : Ast.for_of_loop) frozen (flow : flow) =
              (Printf.sprintf
                 "%s changes `%s` while its item `%s` is still in use (line %d): make the change after the loop, or keep what you need of `%s` in a new value before it"
                 live.change.what root_name live.item live.used_at.line live.item))))
-
-and try_statement (code : Ast.try_statement) (flow : flow) : out =
-  let spent_before = spent_count flow.walk in
-  let tried = block code.block flow in
-  let caught = caught_path ~tried ~flow ~spent_before in
-  let handled =
-    match code.handler with
-    | Some clause ->
-      let caught_flow : flow = { flow with path = caught } in
-      let out =
-        match clause.bound with
-        | Some (bound, declared) ->
-          let scope = Ownership_scopes.scope declared.base declared.names in
-          let given = pattern_declared bound (entered caught_flow scope) in
-          prune_out (block clause.body given) scope
-        | None -> block clause.body caught_flow
-      in
-      { falls = join_falls (Long_lists.append (falls_paths tried) (falls_paths out)); jumps = Long_lists.append tried.jumps out.jumps }
-    | None -> tried
-  in
-  match code.finalizer with
-  | Some final_block ->
-    let every = Long_lists.append (falls_paths handled) (jump_paths handled.jumps) in
-    let final_out = block final_block { flow with path = join_all caught every } in
-    let falls = match (handled.falls, final_out.falls) with Some _, Some path -> Some path | _ -> None in
-    { falls; jumps = Long_lists.append handled.jumps final_out.jumps }
-  | None -> handled
 
 and switch_statement (code : Ast.switch_statement) (flow : flow) : out =
   let compared = expression code.discriminant Lent flow in

@@ -8,7 +8,7 @@ let instruction_place (op : Bytecode.op) : (string * Source_position.t) option =
   | Load_local _ | Store_local _ | Set_local _ | Peek_boxed _ | Set_boxed _ | New_box _ | Copy_box _ | Load_builtin _ | Refuse _ | Jump _
   | Loop _ | Jump_if_false _ | Skip_if_falsy _ | Skip_if_truthy _ | Skip_if_defined _ | Skip_if_not_undefined _ | Jump_if_same _
   | Short_if_nullish _ | New_array | Append_item | New_object | Set_field _ | Iter_next _ | Item_of _
-  | Items_from _ | Enter_try _ | Leave_try | Rethrow | Return | Program_arguments | Finish ->
+  | Items_from _ | Return | Program_arguments | Finish ->
     None
   | Load_boxed named -> Some ("LoadBoxed", named.at)
   | Store_boxed assigned -> Some ("StoreBoxed", assigned.at)
@@ -43,7 +43,6 @@ let instruction_place (op : Bytecode.op) : (string * Source_position.t) option =
   | Check_destructurable { at; _ } -> Some ("CheckDestructurable", at)
   | Properties_left { at; _ } -> Some ("PropertiesLeft", at)
   | Rounded (_, at) -> Some ("Rounded", at)
-  | Throw at -> Some ("Throw", at)
 
 let program_text (program : Bytecode.program) : string =
   let out = Buffer.create 4096 in

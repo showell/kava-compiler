@@ -929,7 +929,7 @@ and statement b (s : Ast.statement) : statement list =
               [ Declare { local = declared; value; held; position = d.position } ]
           | _ -> refuse "a declaration other than one name with its value" (Some d.position))
         declarators
-  | Declare (Self_name, _) | Throw _ | Try _ -> refused_form s
+  | Declare (Self_name, _) -> refused_form s
   | If (condition, yes, no) ->
       let test = part b (test b) condition in
       let yes = nested_block b yes in
@@ -1298,10 +1298,6 @@ and statement_returns_one gives (s : Ast.statement) : bool =
   | While { body; _ } | For { body; _ } | For_of { body; _ } | Labelled (_, body) -> statement_returns_one gives body
   | Block_statement { statements; _ } -> returns_one gives statements
   | Switch { cases; _ } -> List.exists (fun (c : Ast.case) -> returns_one gives c.statements) cases
-  | Try { block; handler; finalizer } ->
-      returns_one gives block.statements
-      || (match handler with Some clause -> returns_one gives clause.body.statements | None -> false)
-      || (match finalizer with Some final -> returns_one gives final.statements | None -> false)
   | _ -> false
 
 let func_record (graph : Call_graph.t) i (binding, (f : Program_facts.top_function)) : func =

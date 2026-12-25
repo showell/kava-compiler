@@ -57,7 +57,7 @@ let iter visit (statements_given : Ast.statement list) =
     | Destructure (bound, value, _) -> A_pattern bound :: An_expression value :: rest
   and statement_parts (code : Ast.statement) rest =
     match code with
-    | Expression inner | Return inner | Throw (inner, _) -> An_expression inner :: rest
+    | Expression inner | Return inner -> An_expression inner :: rest
     | Effect w -> A_write w :: rest
     | Declare (_, declarators) ->
       List.fold_left (fun pending (declarator : Ast.declarator) -> A_pattern declarator.pattern :: optional declarator.init pending) rest declarators
@@ -70,14 +70,6 @@ let iter visit (statements_given : Ast.statement list) =
       A_statement loop.init :: optional loop.test after_test
     | For_of loop -> A_pattern loop.pattern :: An_expression loop.iterable :: A_statement loop.body :: rest
     | Block_statement inner -> statements inner.statements rest
-    | Try tried ->
-      let rest = statements tried.block.statements rest in
-      let rest =
-        match tried.handler with
-        | Some clause -> statements clause.body.statements (match clause.bound with Some (bound, _) -> A_pattern bound :: rest | None -> rest)
-        | None -> rest
-      in
-      (match tried.finalizer with Some final_block -> statements final_block.statements rest | None -> rest)
     | Switch switched ->
       An_expression switched.discriminant
       :: List.fold_left (fun pending (case : Ast.case) -> optional case.test (statements case.statements pending)) rest switched.cases

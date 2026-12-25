@@ -224,7 +224,7 @@ let agrees (into : Ownership_facts.into) ~(is_known : bool) use : bool =
   | Returned, Use_returned | Stored, Use_stored | Bound _, Use_bound | Printed, Use_printed -> true
   | Own_argument { callee = Some _; _ }, Use_argument -> is_known
   | Own_argument { callee = None; _ }, Use_argument -> not is_known
-  | (Returned | Stored | Bound _ | Printed | Own_argument _ | Thrown | Unpacked | Captured), _ -> false
+  | (Returned | Stored | Bound _ | Printed | Own_argument _ | Unpacked | Captured), _ -> false
 
 let use_text = function
   | Use_returned -> "returned" | Use_stored -> "stored" | Use_bound -> "bound"
@@ -577,8 +577,6 @@ and statement st u (s : statement) =
           Option.iter (fun e -> ignore (value st u e)) case.test;
           List.iter (statement st u) case.statements)
         cases
-  | Throw (_, p) -> refused_form ~at:p "throw"
-  | Try _ -> refused_form "try"
   | Labelled _ -> refused_form "a label on a statement that is not a loop"
 
 let flowed_down st =
@@ -662,7 +660,7 @@ let walked (context : context) (read : Kava_program.read) (facts : Program_facts
          (fun key (h : Ownership_facts.handover) ->
            if not (Hashtbl.mem st.met key) then
              match h.into with
-             | Thrown | Unpacked | Captured -> refused_form ~at:h.at (Printf.sprintf "the handover of `%s`" h.name)
+             | Unpacked | Captured -> refused_form ~at:h.at (Printf.sprintf "the handover of `%s`" h.name)
              | Own_argument _ | Returned | Stored | Bound _ | Printed ->
                  kava_fault (Printf.sprintf "the handover of `%s` at line %d, which the walk never met" h.name h.at.line))
          st.handovers

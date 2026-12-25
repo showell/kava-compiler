@@ -22,7 +22,6 @@ val thrown : t -> throw -> t
 
 val finished : t -> t
 
-val caught : t -> t
 
 val resumed_for_events : t -> t
 

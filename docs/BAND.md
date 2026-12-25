@@ -23,7 +23,7 @@ Claims carry LANGUAGE.md's status tags (its "How to read this document"). A clai
 
 ## Scope
 
-The band's breadth is wasm's language. Closures, function values, classes (desugared high when they come), bigint and exceptions are postponed, each a column of its own when it comes.
+The band's breadth is wasm's language. Closures, function values, classes (desugared high when they come), bigint and exceptions are postponed, each a column of its own when it comes; exceptions are refused by name until then.
 
 ## The order of work: layers first, then columns
 

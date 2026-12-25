@@ -212,24 +212,6 @@ and print_statement printer ~parent ~field (statement : Ast.js_statement) =
   | Return expression ->
     let id = print_node printer ~parent ~field "Return" in
     print_expression printer ~parent:id ~field:"1" expression
-  | Throw (expression, position) ->
-    let id = print_node printer ~parent ~field "Throw" in
-    print_expression printer ~parent:id ~field:"1" expression;
-    print_place printer ~parent:id ~field:"2" position
-  | Try { block; handler; finalizer } ->
-    let id = print_node printer ~parent ~field "Try" in
-    let id = print_node printer ~parent:id ~field:"1" "TryStatement" in
-    print_block printer ~parent:id ~field:"block" block;
-    (match handler with
-     | Some clause ->
-       let id = print_node printer ~parent:id ~field:"handler" "Caught" in
-       print_catch_clause printer ~parent:id ~field:"1" clause
-     | None -> print_leaf printer ~parent:id ~field:"handler" "Uncaught");
-    (match finalizer with
-     | Some finally_block ->
-       let id = print_node printer ~parent:id ~field:"finalizer" "Finally" in
-       print_block printer ~parent:id ~field:"1" finally_block
-     | None -> print_leaf printer ~parent:id ~field:"finalizer" "NoFinally")
   | Switch { discriminant = switch_discriminant; cases = switch_cases; scope = switch_scope; captures = switch_captures } ->
     let id = print_node printer ~parent ~field "Switch" in
     let id = print_node printer ~parent:id ~field:"1" "SwitchStatement" in
@@ -255,18 +237,6 @@ and print_statement printer ~parent ~field (statement : Ast.js_statement) =
     print_attribute printer ~parent:id ~field:"1" [ string_of_int number ];
     print_statement printer ~parent:id ~field:"2" inner
   | Empty -> print_leaf printer ~parent ~field "Empty"
-
-and print_catch_clause printer ~parent ~field ({ bound = catch_bound; body = catch_body; captures = catch_captures; position = catch_position } : Ast.js_catch_clause) =
-  let id = print_node printer ~parent ~field "CatchClause" in
-  (match catch_bound with
-   | Some (bound, _) ->
-     let id = print_node printer ~parent:id ~field:"parameter" "Bound" in
-     print_pattern printer ~parent:id ~field:"1" bound
-   | None -> print_leaf printer ~parent:id ~field:"parameter" "Unbound");
-  print_texts printer ~parent:id ~field:"names" (match catch_bound with Some (_, declared) -> declared.names | None -> []);
-  print_block printer ~parent:id ~field:"body" catch_body;
-  print_attribute printer ~parent:id ~field:"capture" [ capture_text catch_captures ];
-  print_place printer ~parent:id ~field:"at" catch_position
 
 and print_pattern printer ~parent ~field (pattern : Ast.js_pattern) =
   match pattern with

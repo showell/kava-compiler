@@ -79,7 +79,6 @@ and statement (scopes : scopes) (source : Ast.js_statement) : Ast.js_statement =
       }
   | Block_statement inner -> Block_statement (block scopes inner)
   | Return tree -> Return (expression scopes tree)
-  | Throw (tree, site) -> Throw (expression scopes tree, site)
   | Switch switch ->
     let inner, scope = entered_scope scopes switch.scope in
     let case (each : Ast.js_case) : Ast.js_case =
@@ -89,22 +88,6 @@ and statement (scopes : scopes) (source : Ast.js_statement) : Ast.js_statement =
       }
     in
     Switch { switch with scope; discriminant = expression scopes switch.discriminant; cases = Long_lists.map case switch.cases }
-  | Try { block = tried; handler; finalizer } ->
-    let handler =
-      match handler with
-      | Some (clause : Ast.js_catch_clause) ->
-        let inner, bound =
-          match clause.bound with
-          | Some (bound, declared) ->
-            let inner, base = enter scopes declared.names in
-            (inner, Some (pattern inner bound, { declared with base }))
-          | None -> (scopes, None)
-        in
-        Some { clause with bound; body = block inner clause.body }
-      | None -> None
-    in
-    let finalizer = Option.map (block scopes) finalizer in
-    Try { block = block scopes tried; handler; finalizer }
   | Labelled (label, body) -> Labelled (label, statement scopes body)
   | (Break _ | Continue _ | Empty) as unchanged -> unchanged
 

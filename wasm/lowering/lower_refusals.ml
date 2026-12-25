@@ -453,8 +453,6 @@ let rec statement facts own ~result ~top ~at (s : statement) =
           Option.iter (expression facts own ~at) case.test;
           List.iter (statement facts own ~result ~top:false ~at) case.statements)
         cases
-  | Throw (_, position) -> refuse "throw" (Some position)
-  | Try _ -> refuse "try" at
 
 and function_checked facts (f : declared_function) =
   let at = Some f.position in
@@ -561,8 +559,6 @@ and comparator_checked facts (comparator : declared_function) =
           expression discriminant;
           List.iter (fun (case : case) -> Option.iter expression case.test; List.iter statement case.statements) cases
       | Function_declaration { definition; _ } -> refused "declares a function" (Some definition.position)
-      | Throw (_, position) -> refused "throws" (Some position)
-      | Try _ -> refused "tries" (Some f.position)
       | Break _ | Continue _ | Empty -> ()
     in
     List.iter statement f.statements

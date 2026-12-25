@@ -1,4 +1,4 @@
-type t = Accessors | Generators | Computed_names | Private_names | Colon_expected | New | Alias_in_block of string | Alias_unended of string | Classes
+type t = Accessors | Generators | Computed_names | Private_names | Colon_expected | New | Exceptions | Alias_in_block of string | Alias_unended of string | Classes
 
 let refusal_text (refusal : t) =
   match refusal with
@@ -8,6 +8,7 @@ let refusal_text (refusal : t) =
   | Private_names -> "unsupported: private names"
   | Colon_expected -> "expected `:` after a property's name"
   | New -> "unsupported: `new`: kava makes no object with `new`: write a record or an array literal, or `range(n)` for n items; Maps, Sets and Errors are not in kava yet"
+  | Exceptions -> "unsupported: exceptions (`try`, `catch` and `throw`): kava has none yet: return a result the caller tests, such as `{ ok: false, why: \"...\" }`"
   | Alias_in_block name -> "type: an alias stands at the top level: move `type " ^ name ^ "` out of its block"
   | Alias_unended name -> "expected `;` to end the alias `" ^ name ^ "`: write `type " ^ name ^ " = <type>;`"
   | Classes -> "unsupported: classes: Kava has no classes: use a record type and functions that take it"

@@ -60,12 +60,8 @@ and statement st =
     loop_rest st first
   | Name "do" -> do_while st
   | Name "return" -> return_statement st
-  | Name "try" -> try_statement st
+  | Name ("try" | "catch" | "finally" | "throw") -> S.refuse st (Shared_refusal.refusal_text Exceptions)
   | Name "switch" -> switch_statement st
-  | Name "throw" ->
-    S.advance st;
-    expression st Sy.Statement_end;
-    Reader_syntax.statement_end st
   | Name ("break" | "continue") -> jump st
   | Name "ghost" when on_line && Reader_syntax.is_ghost_start next_kind -> ghost_statement st
   | Name "size" when on_line && Reader_syntax.is_size_start st -> size_generator st
@@ -104,23 +100,6 @@ and jump st =
   S.advance st;
   if label <> None then S.advance st;
   Reader_syntax.statement_end st
-
-and try_statement st =
-  S.advance st;
-  block st;
-  if S.is_word st "catch" then begin
-    S.advance st;
-    if S.is_punct st "(" then begin
-      S.advance st;
-      binding st;
-      S.expect_punct st ")"
-    end;
-    block st
-  end;
-  if S.is_word st "finally" then begin
-    S.advance st;
-    block st
-  end
 
 and switch_statement st =
   S.advance st;

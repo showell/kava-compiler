@@ -8,7 +8,6 @@ type held = { binding : Binding.t; name : string; mode : held_mode; owner : Ast.
 
 type into =
   | Returned
-  | Thrown
   | Bound of Binding.t option
   | Unpacked
   | Stored

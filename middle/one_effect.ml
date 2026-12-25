@@ -34,17 +34,6 @@ and statement (given : js_statement) : statement =
     For_of { labels = loop.labels; binding = loop.binding; pattern; written = loop.written; names = loop.names; base = loop.base; iterable; body; captures = loop.captures; position = loop.position }
   | Block_statement inner -> Block_statement (block inner)
   | Return tree -> Return (expression tree)
-  | Throw (tree, site) -> Throw (expression tree, site)
-  | Try { block = tried; handler; finalizer } ->
-    let tried = block tried in
-    let handler =
-      Option.map
-        (fun (clause : js_catch_clause) : catch_clause ->
-          let bound = Option.map (fun (bound, declared) -> (pattern bound, declared)) clause.bound in
-          { bound; body = block clause.body; captures = clause.captures; position = clause.position })
-        handler
-    in
-    Try { block = tried; handler; finalizer = Option.map block finalizer }
   | Switch { discriminant; cases; scope; captures } ->
     let discriminant = expression discriminant in
     let cases =

@@ -315,13 +315,7 @@ end));
 let op = 
 (let pc = Machine.pc !machine' in
  if pc >= 0 && pc < Array.length !ops then Array.unsafe_get !ops pc else Crash.crash "Vm.loop!: every code ends in a return or a finish") in
-machine' := (dispatch_effect (host) (program) ((Machine.advanced !machine')) (op));
-(match (Machine.status !machine') with
-| Run_status.Thrown (_) -> (begin
-machine' := (Machine.caught (!machine') ~floor);
-()
-end)
-| _ -> (()))
+machine' := (dispatch_effect (host) (program) ((Machine.advanced !machine')) (op))
 end
 done;
 !machine'
@@ -422,12 +416,7 @@ at; _ } -> ((Instructions.items_destructured (machine) (origin) (at)))
 | Bytecode.Check_destructurable (checked) -> ((Instructions.destructurable_checked (machine) (checked)))
 | Bytecode.Properties_left { keys = keys; at = 
 at; _ } -> ((Instructions.properties_left (machine) (keys) (at)))
-| Bytecode.Enter_try { handler = handler; kind = kind; _ } -> ((Instructions.try_entered (machine) (handler) (kind)))
-| Bytecode.Leave_try -> ((Machine.handler_left machine))
-| Bytecode.Rethrow -> ((Instructions.rethrown (machine)))
 | Bytecode.Return -> ((Instructions.returned (machine)))
-| Bytecode.Throw (
-at) -> ((Instructions.thrown (machine) (at)))
 | Bytecode.Finish -> ((Machine.finished machine)))
 
 and method_called_effect (host : Canvas.host) (program : Bytecode.program) (machine : Machine.machine) ~name:(name) ~site:(site) : Machine.machine =

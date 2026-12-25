@@ -10,8 +10,6 @@ type due = Doubling_at of int | Every_allocation_since of Heap_store.allocation_
 
 type collecting = { due : due; collections : int }
 
-type handler = { depth : int; code : int; pc : int; base : int; top : int; kind : Bytecode.handling }
-
 type machine = {
   mutable store : Heap_store.t;
   mutable stack : Heap.value array;
@@ -22,8 +20,6 @@ type machine = {
   mutable frame_bases : int array;
   mutable frame_results : int array;
   mutable depth : int;
-  mutable handlers : handler array;
-  mutable handler_count : int;
   mutable events : Events.queue;
   mutable code : int;
   mutable pc : int;
@@ -419,7 +415,6 @@ let with_value_at (machine : machine) (depth : int) (value : Heap.value) : machi
 
 let frames_start_capacity : int = 64
 
-let handlers_start_capacity : int = 16
 
 let int_array_grown (old : int array) (length : int) : int array =
   let grown = Array.make length 0 in
@@ -463,41 +458,6 @@ let frame_returned (machine : machine) : machine =
     back
   end
 
-let handler_entered (machine : machine) ~(handler_pc : int) (kind : Bytecode.handling) : machine =
-  let waiting = { depth = machine.depth; code = machine.code; pc = handler_pc; base = machine.base; top = machine.top; kind } in
-  let count = machine.handler_count in
-  if count = Array.length machine.handlers then begin
-    let grown = Array.make (2 * count) waiting in
-    Array.blit machine.handlers 0 grown 0 count;
-    machine.handlers <- grown
-  end;
-  Array.unsafe_set machine.handlers count waiting;
-  machine.handler_count <- count + 1;
-  machine
-
-let caught (machine : machine) ~(floor : int) : machine =
-  match machine.status with
-  | Run_status.Thrown { value; place } when machine.handler_count > 0 ->
-    let handler = Array.unsafe_get machine.handlers (machine.handler_count - 1) in
-    if handler.depth < floor then machine
-    else begin
-      machine.status <- Run_status.caught machine.status;
-      machine.handler_count <- machine.handler_count - 1;
-      machine.depth <- handler.depth;
-      machine.code <- handler.code;
-      machine.pc <- handler.pc;
-      machine.base <- handler.base;
-      let cleared = dropped machine (U64.minus machine.top handler.top) in
-      match handler.kind with
-      | Bytecode.Catching -> pushed cleared value
-      | Bytecode.Finishing ->
-        let line = pushed cleared (Heap.Number (U64.to_f64 place.line)) in
-        pushed (pushed line (Heap.Number (U64.to_f64 place.column))) value
-    end
-  | Run_status.Thrown _ -> machine
-  | Run_status.Running | Run_status.Finished | Run_status.Faulted _ ->
-    Crash.crash "Machine.caught: a handler catches only a throw in flight"
-
 let program_arguments (machine : machine) : string list = machine.program_arguments
 
 let started ~(store : Heap_store.t) ~(builtins : Heap.value Rlist.t) ~(program_arguments : string list) ~(main : int) ~(schedule : schedule)
@@ -506,12 +466,10 @@ let started ~(store : Heap_store.t) ~(builtins : Heap.value Rlist.t) ~(program_a
     | Doubling -> Doubling_at Collector.least_threshold
     | Every_allocation -> Every_allocation_since (Heap_store.allocation_mark store)
   in
-  let no_handler = { depth = 0; code = 0; pc = 0; base = 0; top = 0; kind = Bytecode.Catching } in
   let machine =
   { store; stack = Array.make stack_start_capacity Heap.Undefined; numbers = Array.make stack_start_capacity 0.0; top = 0;
     frame_codes = Array.make frames_start_capacity 0; frame_pcs = Array.make frames_start_capacity 0;
     frame_bases = Array.make frames_start_capacity 0; frame_results = Array.make frames_start_capacity 0; depth = 0;
-    handlers = Array.make handlers_start_capacity no_handler; handler_count = 0;
     events = Events.at_start; code = main; pc = 0; base = 0; builtins; program_arguments; start_up_cells = Heap_store.cells_issued store; collecting = { due; collections = 0 };
     status = Run_status.running; steps = 0; effects = 0; budget = { step_limit; effect_limit; budgeted = The_program };
     turtle = Canvas.turtle_start }
@@ -541,10 +499,6 @@ let builtin_at (machine : machine) (index : int) : Heap.value =
   match Rlist.get machine.builtins index with
   | Ok value -> value
   | Error _ -> Crash.crash "Machine.builtin_at: Resolve places a builtin the library has"
-
-let handler_left (machine : machine) : machine =
-  machine.handler_count <- U64.minus machine.handler_count 1;
-  machine
 
 let status (machine : machine) : Run_status.t = machine.status
 

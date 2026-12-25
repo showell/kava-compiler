@@ -38,7 +38,6 @@ let reason = function
   | Given_by_pattern -> "is given a value by a pattern"
   | Bound_by_pattern -> "is bound by a pattern"
   | Taken_apart -> "is a part of a typed value, taken apart"
-  | Caught -> "is what a `catch` caught"
   | Spread -> "is a spread"
   | Refused -> "is refused"
   | Untyped_property -> "is a property, whose type isn't known"
@@ -212,7 +211,6 @@ let untyped_place_text = function
   | Untyped_parameter_place (function_name, parameter) -> "`" ^ function_name ^ "`'s parameter `" ^ parameter ^ "` is untyped"
   | Untyped_parameters function_name -> "`" ^ function_name ^ "`'s parameters have no type"
   | Parameter_missing function_name -> "`" ^ function_name ^ "` has no parameter there"
-  | Thrown -> "a `throw` hands it to an untyped `catch`"
   | Accumulated -> "it would be `reduce`'s accumulator, an untyped parameter"
   | Free_name free -> "it is given to `" ^ free ^ "`, a name with no place the type rules see"
   | Function_value holder -> "`" ^ holder ^ "` is a function value, which Kava can't type yet"
@@ -422,9 +420,7 @@ let reaches_end_refusal function_name shape =
 
 let valueless_refusal local shape = "`" ^ local ^ "` is " ^ name shape ^ ", and it has no value: write `= <a value>`"
 
-let throw_refusal = "`throw` is refused in typed Kava, since a typed program catches nothing: return a value that says what went wrong, or let a trap stop the program"
 
-let try_refusal = "`try` is refused in typed Kava, since a trap can't be caught: return a value that says what went wrong, and test it where it is called"
 
 let comparator_answer_refusal text =
   "a comparator answers a number, which `sort` orders by, and `" ^ text ^ "` isn't one: write `(a, b) => a - b`, or `a < b ? -1 : 1`"

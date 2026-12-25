@@ -94,7 +94,7 @@ let of_program (read : Kava_program.read) (facts : Program_facts.t) (escapes : E
     (fun (h : Ownership_facts.handover) ->
       match h.into with
       | Captured -> ()
-      | Returned | Thrown | Bound _ | Unpacked | Stored | Own_argument _ | Printed -> Hashtbl.replace moved (Binding.to_int h.binding, h.at.offset) ())
+      | Returned | Bound _ | Unpacked | Stored | Own_argument _ | Printed -> Hashtbl.replace moved (Binding.to_int h.binding, h.at.offset) ())
     handovers;
   { owners; handovers; held_sites; owner_bindings; held_bindings; moved }
 
@@ -117,7 +117,6 @@ let mode_text (mode : Ownership_facts.held_mode) =
 let into_text (into : Ownership_facts.into) =
   match into with
   | Returned -> "returned"
-  | Thrown -> "thrown"
   | Bound _ -> "bound"
   | Unpacked -> "unpacked"
   | Stored -> "stored"

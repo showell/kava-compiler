@@ -145,13 +145,7 @@ and statement_form parser : Ast.js_statement * state =
       else
         let value, after = expression onward in
         (Ast.Return value, or_fault (end_of_statement after))
-    | Name "try" -> try_statement parser
     | Name "switch" -> switch_statement parser
-    | Name "throw" ->
-      let onward = next_state parser in
-      if (current_token onward).before = New_line then refuse_here onward "SyntaxError: Illegal newline after throw";
-      let value, after = expression onward in
-      (Ast.Throw (value, current.position), or_fault (end_of_statement after))
     | Name "break" -> jump parser Breaking
     | Name "continue" -> jump parser Continuing
     | _ ->
@@ -787,50 +781,6 @@ and switch_statement parser : Ast.js_statement * state =
     { discriminant = discriminant; cases = cases; scope; captures = capture_since closing functions_before }
   in
   (Ast.Switch switched, state_outside ~inner:(next_state closing) ~outer:parser)
-
-and try_statement parser : Ast.js_statement * state =
-  let tried, after_block = block (next_state parser) in
-  let handler, after_handler =
-    if is_word after_block "catch" then
-      let clause, after = catch_clause after_block in
-      (Some clause, after)
-    else (None, after_block)
-  in
-  let finalizer, after =
-    if is_word after_handler "finally" then
-      let final_block, after = block (next_state after_handler) in
-      (Some final_block, after)
-    else (None, after_handler)
-  in
-  match (handler, finalizer) with
-  | None, None -> refuse_here after "SyntaxError: Missing catch or finally after try"
-  | _ -> (Ast.Try { block = tried; handler; finalizer }, after)
-
-and catch_clause parser : Ast.js_catch_clause * state =
-  let site = current_position parser in
-  let functions_before = parser.functions in
-  let onward = next_state parser in
-  let redeclared name = raise (Fault (Scope_layout.redeclaration site name)) in
-  if is_punct onward "(" then begin
-    let bound, after_pattern = pattern (next_state onward) Declaring in
-    let closed = or_fault (expect_punct after_pattern ")") in
-    let names = Ast.pattern_names bound in
-    Option.iter redeclared (Scope_layout.repeated_name names);
-    let body, after = block closed in
-    (match body.scope with
-     | Some declared -> names |> List.iter (fun name -> if List.mem name declared.names then redeclared name)
-     | None -> ());
-    let clause : Ast.js_catch_clause =
-      { bound = Some (bound, Ast.parsed_scope names); body = body; captures = capture_since after functions_before; position = site }
-    in
-    (clause, after)
-  end
-  else
-    let body, after = block onward in
-    let clause : Ast.js_catch_clause =
-      { bound = None; body = body; captures = body.captures; position = site }
-    in
-    (clause, after)
 
 type parsed_program = { tree : Ast.js_written_program; function_count : int }
 

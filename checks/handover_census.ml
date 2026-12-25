@@ -1,11 +1,10 @@
 open Middle
 
-type destination = Returned | Thrown | Bound of Binding.t option | Unpacked | Stored | Own_argument | Printed
+type destination = Returned | Bound of Binding.t option | Unpacked | Stored | Own_argument | Printed
 
 let destination_of_into (into : Ownership_facts.into) =
   match into with
   | Returned -> Some Returned
-  | Thrown -> Some Thrown
   | Bound b -> Some (Bound b)
   | Unpacked -> Some Unpacked
   | Stored -> Some Stored
@@ -15,7 +14,6 @@ let destination_of_into (into : Ownership_facts.into) =
 
 let destination_text = function
   | Returned -> "Returned"
-  | Thrown -> "Thrown"
   | Bound (Some b) -> Printf.sprintf "Bound #%d" (Binding.to_int b)
   | Bound None -> "Bound none"
   | Unpacked -> "Unpacked"
@@ -129,11 +127,6 @@ let tree_facts (program : Ast.program) : tree_facts =
       | For_of loop -> pattern loop.pattern; expression loop.iterable; statement loop.body
       | Block_statement b -> block b
       | Return e -> expression ~into:Returned e
-      | Throw (e, _) -> expression ~into:Thrown e
-      | Try t ->
-        block t.block;
-        Option.iter (fun (c : Ast.catch_clause) -> Option.iter (fun (p, _) -> pattern p) c.bound; block c.body) t.handler;
-        Option.iter block t.finalizer
       | Switch s ->
         expression s.discriminant;
         List.iter (fun (c : Ast.case) -> Option.iter read c.test; List.iter statement c.statements) s.cases

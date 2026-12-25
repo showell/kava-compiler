@@ -76,10 +76,9 @@ let rec ends (codes : Ast.statement list) =
 
 and statement_ends (code : Ast.statement) =
   match code with
-  | Return _ | Throw _ -> true
+  | Return _ -> true
   | If (_, yes, no) -> statement_ends yes && statement_ends no
   | Block_statement inner -> ends inner.statements
-  | Try { block; handler = Some clause; _ } -> ends block.statements && ends clause.body.statements
   | Switch switch ->
     let has_default : bool = List.exists (fun (each : Ast.case) -> each.test = None) switch.cases in
     let last_ends = match List.rev switch.cases with last :: _ -> ends last.statements | [] -> false in
@@ -95,10 +94,6 @@ and breaks_out (code : Ast.statement) =
   | If (_, yes, no) -> breaks_out yes || breaks_out no
   | Block_statement inner -> inside inner.statements
   | Labelled (_, body) -> breaks_out body
-  | Try { block; handler; finalizer } ->
-    inside block.statements
-    || (match handler with Some clause -> inside clause.body.statements | None -> false)
-    || (match finalizer with Some final -> inside final.statements | None -> false)
   | _ -> false
 
 and breaks_label (code : Ast.statement) label =
@@ -110,10 +105,6 @@ and breaks_label (code : Ast.statement) label =
   | For loop -> breaks_label loop.body label
   | For_of loop -> breaks_label loop.body label
   | Block_statement inner -> inside inner.statements
-  | Try { block; handler; finalizer } ->
-    inside block.statements
-    || (match handler with Some clause -> inside clause.body.statements | None -> false)
-    || (match finalizer with Some final -> inside final.statements | None -> false)
   | Switch switch -> List.exists (fun (each : Ast.case) -> inside each.statements) switch.cases
   | Labelled (_, body) -> breaks_label body label
   | _ -> false
@@ -130,8 +121,6 @@ and statement_returns_closure (code : Ast.statement) =
   | For loop -> statement_returns_closure loop.body
   | For_of loop -> statement_returns_closure loop.body
   | Block_statement block -> inside block
-  | Try { block; handler; finalizer } ->
-    inside block || (match handler with Some clause -> inside clause.body | None -> false) || (match finalizer with Some final -> inside final | None -> false)
   | Switch switch -> List.exists (fun (each : Ast.case) -> returns_closure each.statements) switch.cases
   | Labelled (_, body) -> statement_returns_closure body
   | _ -> false
@@ -159,8 +148,6 @@ and statement_returns_only gives (code : Ast.statement) : bool =
   | For loop -> statement_returns_only gives loop.body
   | For_of loop -> statement_returns_only gives loop.body
   | Block_statement block -> inside block
-  | Try { block; handler; finalizer } ->
-    inside block && (match handler with Some clause -> inside clause.body | None -> true) && (match finalizer with Some final -> inside final | None -> true)
   | Switch switch -> List.for_all (fun (each : Ast.case) -> returns_only gives each.statements) switch.cases
   | Labelled (_, body) -> statement_returns_only gives body
   | _ -> true
@@ -1869,26 +1856,6 @@ and statement (state : State.t) (code : Ast.statement) =
     state.narrowed <- entry
   | Block_statement inner -> block state inner
   | Return value -> check_return state value
-  | Throw (value, at) when State.is_typed_code state ->
-    ignore (free state value);
-    State.refused state at Typing_texts.throw_refusal
-  | Throw (value, thrown_at) ->
-    let at = start_place value thrown_at in
-    let known = free state value in
-    Typing_locals.kept_typed state ~known ~text:(fun () -> spelling value) ~place:Thrown ~at:(fun () -> at)
-  | Try { handler; _ } when State.is_typed_code state ->
-    let at = match handler with Some clause -> clause.position | None -> state.here in
-    State.refused state at Typing_texts.try_refusal
-  | Try { block = tried; handler; finalizer } ->
-    state.narrowed <- loop_entered state (Typing_narrowing.assigned [ code ]);
-    block state tried;
-    (match handler with
-     | Some { bound = Some (pattern, _); body; _ } ->
-       pattern_unknown state pattern Caught;
-       block state body
-     | Some { bound = None; body; _ } -> block state body
-     | None -> ());
-    Option.iter (block state) finalizer
   | Switch switch ->
     let discriminant_known = free state switch.discriminant in
     (match (switch.discriminant, discriminant_known) with

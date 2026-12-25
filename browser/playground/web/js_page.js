@@ -72,7 +72,6 @@ const KAVA_FEATURES = [
 // it whole.
 const LANGUAGE = [
   ["let, const, if, while, do ... while, for, for ... of, switch", "for ... of over arrays, strings and their iterators; labelled break and continue"],
-  ["throw, try, catch, finally", "any value thrown; the interpreter's own TypeErrors and ReferenceErrors are caught the same way"],
   ["[a, , ...rest] = xs, { x, y: why = 2, ...others } = o", "destructuring in declarations, assignments, parameters and for ... of; default and rest parameters"],
   ["{ ...o }, a?.b, a?.[k], f?.(), ??=, ||=, &&=", "object spread, optional chaining and the logical assignments"],
   ["Math, Object.keys, Array.from, and the methods of arrays and strings", "map, filter, reduce, splice, flat, at, split, replace and the rest"],

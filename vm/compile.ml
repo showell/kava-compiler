@@ -3,7 +3,7 @@ open Roc
 type breakable_kind = 
 Loop | Switch | Labelled
 
-type breakable = { kind : breakable_kind; labels : int Rlist.t; tries : int }
+type breakable = { kind : breakable_kind; labels : int Rlist.t }
 
 type capture = { scope : int; index : int; slot : int; 
 from : int }
@@ -12,12 +12,7 @@ type function_ = { slots : int; captures : capture Rlist.t; entry : Bytecode.ent
 
 type scope = { level : int; places : Bytecode.program_frame_declared Rlist.t; kinds : Bytecode.kind Rlist.t; ready : bool Rlist.t }
 
-type try_region_handler = 
-Waiting | Gone
-
-type try_region = { handler : try_region_handler; finally : Ast.js_block option; scopes : int }
-
-type state = { codes : Bytecode.code Rlist.t; functions : function_ Rlist.t; scopes : scope Rlist.t; breakables : breakable Rlist.t; tries : try_region Rlist.t }
+type state = { codes : Bytecode.code Rlist.t; functions : function_ Rlist.t; scopes : scope Rlist.t; breakables : breakable Rlist.t }
 
 type pattern_binding_how = 
 Declaring | Assigning
@@ -109,9 +104,6 @@ compiled option
 
 type for_loop_not_boxed = 
 Not_boxed
-
-type try_compiled_caught_uncaught = 
-Caught of compiled | Uncaught
 
 type switch_compiled_default_tested = 
 Emitted_ops.t option
@@ -481,7 +473,7 @@ let left_scope (state : state) : state =
 let breakable_entered (state : state) ~kind:(kind) ~labels:(labels) : breakable_entered_result =
 begin
 let target = (Rlist.len ((state).breakables)) in
-let breakable = ({ kind = kind; labels = labels; tries = (Rlist.len ((state : state).tries)) } : breakable) in
+let breakable = ({ kind = kind; labels = labels } : breakable) in
 ({ state = ({ (state) with breakables = (Rlist.append ((state).breakables) (breakable)) } : state); target = target } : breakable_entered_result)
 end
 
@@ -545,7 +537,7 @@ begin
 let ready = (match Ast.parameter_binding definition.parameters with
 | Ast.Plain -> ((List.length ((Ast.parameter_bindings definition.parameters))))
 | Ast.Patterned (_) -> (0)) in
-let inner = ({ (state) with functions = (Rlist.append ((state).functions) (no_function_yet)); breakables = Rlist.empty; tries = Rlist.empty } : state) in
+let inner = ({ (state) with functions = (Rlist.append ((state).functions) (no_function_yet)); breakables = Rlist.empty } : state) in
 let names = Rlist.of_list definition.locals in
 let entered = (entered_scope (inner) (({ names = names; kinds = (kinds_of (names) (definition.statements)); parameters = ready; capture = definition.captures; boxes = At_call } : layout))) in
 let taken = (match Ast.parameter_binding definition.parameters with
@@ -564,7 +556,7 @@ let function_ =
 (match (Rlist.last ((done_).functions)) with Ok value -> value | Error _ -> (Crash.crash "Compile.function_made: the function is being compiled")) in
 ({ state = (let evaluated_2 = (Rlist.drop_last ((done_).functions) (1)) in
 let evaluated_3 = (Rlist.drop_last ((done_ : state).scopes) (1)) in
-({ codes = (Rlist.append ((done_).codes) (code)); functions = evaluated_2; scopes = evaluated_3; breakables = (state).breakables; tries = (state : state).tries } : state)); op = (Bytecode.Make_closure { code = (Rlist.len ((done_).codes)); captures = (Rlist.map ((function_).captures) ((fun c ->
+({ codes = (Rlist.append ((done_).codes) (code)); functions = evaluated_2; scopes = evaluated_3; breakables = (state).breakables } : state)); op = (Bytecode.Make_closure { code = (Rlist.len ((done_).codes)); captures = (Rlist.map ((function_).captures) ((fun c ->
 (c).from))); definition = definition }) } : function_made_result)
 end
 
@@ -1132,15 +1124,8 @@ end)
 | Ast.Return (tree) -> (begin
 
 let done_ = (expression_compiled (state) (tree)) in
-let leaving = (tries_left ((done_ : compiled).state) (0)) in
-(compiled ((leaving : compiled).state) ((Emitted_ops.append ((Emitted_ops.concat ((done_ : compiled).ops) ((leaving : compiled).ops))) (Do (Bytecode.Return)))))
+(compiled ((done_ : compiled).state) ((Emitted_ops.append ((done_ : compiled).ops) (Do (Bytecode.Return)))))
 end)
-| Ast.Throw (tree, site) -> (begin
-
-let done_ = (expression_compiled (state) (tree)) in
-(compiled ((done_ : compiled).state) ((Emitted_ops.append ((done_ : compiled).ops) (Do (Bytecode.Throw (site))))))
-end)
-| Ast.Try (tree) -> ((try_compiled (state) (tree)))
 | Ast.Switch (tree) -> ((switch_compiled (state) (tree)))
 | Ast.Break (label) -> ((exit_compiled (state) ~leaving:(Breaking) ~label:(label)))
 | Ast.Continue (label) -> ((exit_compiled (state) ~leaving:(Continuing) ~label:(label)))
@@ -1199,48 +1184,10 @@ end
 and exit_compiled (state : state) ~leaving:(leaving) ~label:(label) : compiled =
 begin
 let target = (exit_target (state) ~leaving:(leaving) ~label:(label)) in
-let breakable = 
-(match (Rlist.get ((state).breakables) (target)) with Ok value -> value | Error _ -> (Crash.crash "Compile.exit_compiled: a breakable the compiler has")) in
-let left = (tries_left (state) ((breakable : breakable).tries)) in
 let jump = (match leaving with
 | Breaking -> (Exit (target))
 | Continuing -> (Next (target))) in
-(compiled ((left : compiled).state) ((Emitted_ops.append ((left : compiled).ops) (jump))))
-end
-
-and tries_left (state : state) (down_to : int) : compiled =
-begin
-let tries = (state : state).tries in
-let state' = ref (state) in
-let ops = ref (Emitted_ops.empty) in
-let at = ((Rlist.len (tries))) in
-let rec loop_1 at =
-(if (U64.is_gt (at) (down_to)) then (begin
-let at = 
-(U64.minus (at) (1)) in
-let region = 
-(match (Rlist.get (tries) (at)) with Ok value -> value | Error _ -> (Crash.crash "Compile.tries_left: a try around the code")) in
-let leave = (match (region).handler with
-| Waiting -> ((Emitted_ops.of_list [ Do (Bytecode.Leave_try) ]))
-| Gone -> (Emitted_ops.empty)) in
-ops := (Emitted_ops.concat (!ops) (leave));
-(match (region).finally with
-| Some (final_block) -> (begin
-let scopes = (!state' : state).scopes in
-
-let done_ = (block ((let evaluated_2 = (Rlist.take_first (tries) (at)) in
-let evaluated_3 = (Rlist.take_first (scopes) ((region : try_region).scopes)) in
-({ (!state') with tries = evaluated_2; scopes = evaluated_3 } : state))) (final_block)) in
-state' := ({ ((done_ : compiled).state) with tries = tries; scopes = scopes } : state);
-ops := (Emitted_ops.concat (!ops) ((done_ : compiled).ops));
-()
-end)
-| None -> (()));
-(loop_1 (at))
-end)
-else ((compiled (!state') (!ops))))
-in
-loop_1 at
+(compiled (state) ((Emitted_ops.append (Emitted_ops.empty) (jump))))
 end
 
 and for_loop (state : state) (loop : Ast.js_for_loop) : compiled =
@@ -1413,87 +1360,6 @@ let head = (Emitted_ops.concat ((Emitted_ops.concat ((subject : compiled).ops) (
 (compiled (left) ((Emitted_ops.concat ((Emitted_ops.concat (head) (test_ops))) (body_ops))))
 end
 
-and try_compiled (state : state) (({ block = tried; handler = handler; finalizer = finalizer } : Ast.js_try_statement) : Ast.js_try_statement) : compiled =
-begin
-let outer = (state : state).tries in
-let has_finally = (match finalizer with
-| Some (_) -> (true)
-| None -> (false)) in
-let level = (Rlist.len ((state : state).scopes)) in
-let tried_done = (block (({ (state) with tries = (Rlist.append (outer) (({ handler = Waiting; finally = finalizer; scopes = level } : try_region))) } : state)) (tried)) in
-let after_tried = ({ ((tried_done : compiled).state) with tries = outer } : state) in
-let caught = (match handler with
-| Some (clause) -> (begin
-let waiting = (if has_finally then (begin
-Waiting
-end)
-else (begin
-Gone
-end)) in
-
-let done_ = (catch_compiled (({ (after_tried) with tries = (Rlist.append (outer) (({ handler = waiting; finally = finalizer; scopes = level } : try_region))) } : state)) (clause)) in
-(Caught { state = ({ ((done_ : compiled).state) with tries = outer } : state); ops = (done_ : compiled).ops })
-end)
-| None -> (Uncaught)) in
-let after_caught = (match caught with
-| Caught (
-done_) -> ((done_ : compiled).state)
-| Uncaught -> (after_tried)) in
-(match finalizer with
-| None -> ((match caught with
-| Caught (
-done_) -> (begin
-let a = (tried_done : compiled).ops in
-let b = (done_ : compiled).ops in
-let ops = (Emitted_ops.concat ((Emitted_ops.append ((Emitted_ops.append ((Emitted_ops.concat ((Emitted_ops.of_list [ Do ((Bytecode.Enter_try { handler = (U64.plus ((Emitted_ops.len (a))) (2)); kind = Bytecode.Catching })) ])) (a))) (Do (Bytecode.Leave_try)))) (Do (Bytecode.Jump ((Emitted_ops.len (b))))))) (b)) in
-(compiled (after_caught) (ops))
-end)
-| Uncaught -> ((Crash.crash "Compile.try_compiled: Parser.statement gives a try a catch or a finally"))))
-| Some (final_block) -> (begin
-let ({ state = placed; slot = held; _ } : with_hidden_slots_result) = (with_hidden_slots (after_caught) (3)) in
-let on_throw = (block (placed) (final_block)) in
-let on_end = (block ((on_throw : compiled).state) (final_block)) in
-let thrown = (Emitted_ops.append ((let evaluated_1 = (let evaluated_1 = (Emitted_ops.append ((Emitted_ops.concat ((ops_of ((let evaluated_1 = Bytecode.Set_local ((U64.plus (held) (2))) in
-let evaluated_2 = Bytecode.Set_local ((U64.plus (held) (1))) in
-(Rlist.of_list [ evaluated_1; evaluated_2; Bytecode.Set_local (held) ]))))) ((on_throw : compiled).ops))) (Do (Bytecode.Load_local (held)))) in
-let evaluated_2 = Do (Bytecode.Load_local ((U64.plus (held) (1)))) in
-(Emitted_ops.append (evaluated_1) (evaluated_2))) in
-let evaluated_2 = Do (Bytecode.Load_local ((U64.plus (held) (2)))) in
-(Emitted_ops.append (evaluated_1) (evaluated_2)))) (Do (Bytecode.Rethrow))) in
-let a = (tried_done : compiled).ops in
-let caught_ops = (match caught with
-| Caught (
-done_) -> (begin
-let b = (done_ : compiled).ops in
-(Emitted_ops.append ((Emitted_ops.append ((Emitted_ops.concat ((Emitted_ops.of_list [ Do ((Bytecode.Enter_try { handler = (U64.plus ((Emitted_ops.len (b))) (2)); kind = Bytecode.Finishing })) ])) (b))) (Do (Bytecode.Leave_try)))) (Do (Bytecode.Jump ((Emitted_ops.len (thrown))))))
-end)
-| Uncaught -> (Emitted_ops.empty)) in
-let first_kind = (match caught with
-| Caught (_) -> (Bytecode.Catching)
-| Uncaught -> (Bytecode.Finishing)) in
-let tried_ops = (let evaluated_1 = (Emitted_ops.append ((Emitted_ops.concat ((Emitted_ops.of_list [ Do ((Bytecode.Enter_try { handler = (U64.plus ((Emitted_ops.len (a))) (2)); kind = first_kind })) ])) (a))) (Do (Bytecode.Leave_try))) in
-let evaluated_2 = Do (Bytecode.Jump ((U64.plus ((Emitted_ops.len (caught_ops))) ((Emitted_ops.len (thrown)))))) in
-(Emitted_ops.append (evaluated_1) (evaluated_2))) in
-let ops = (Emitted_ops.concat ((Emitted_ops.concat ((Emitted_ops.concat (tried_ops) (caught_ops))) (thrown))) ((on_end : compiled).ops)) in
-(compiled ((on_end : compiled).state) (ops))
-end))
-end
-
-and catch_compiled (state : state) (clause : Ast.js_catch_clause) : compiled =
-(match clause.bound with
-| None -> (begin
-let body = (block (state) (clause.body)) in
-(compiled ((body : compiled).state) ((Emitted_ops.concat ((Emitted_ops.of_list [ Do (Bytecode.Pop) ])) ((body : compiled).ops))))
-end)
-| Some (pattern, _) -> (begin
-let names = Rlist.of_list (Ast.pattern_names pattern) in
-let entered = (entered_scope (state) (({ names = names; kinds = (Rlist.map (names) ((fun _ ->
-Bytecode.Mutable))); parameters = 0; capture = clause.captures; boxes = At_entry } : layout))) in
-let bound = (pattern_bound ((entered : compiled).state) (pattern) (({ how = Declaring; origin = Value_rules.Nested; at = clause.position } : pattern_binding))) in
-let body = (block ((bound : compiled).state) (clause.body)) in
-(compiled ((left_scope ((body : compiled).state))) ((Emitted_ops.concat ((Emitted_ops.concat ((entered : compiled).ops) ((bound : compiled).ops))) ((body : compiled).ops))))
-end))
-
 and while_loop (state : state) (({ test; body; order; labels } : Ast.js_while_loop) : Ast.js_while_loop) : compiled =
 begin
 let tested = (expression_compiled (state) (test)) in
@@ -1520,7 +1386,7 @@ let program (tree : Ast.js_program) : (Bytecode.program, program_error) result =
 let names = (match tree.scope with
 | Some { Ast.names = scope_names; _ } -> (Rlist.of_list scope_names)
 | None -> ((Crash.crash "Compile.program: Parser.program_of gives a program its own scope"))) in
-let begun = ({ codes = Rlist.empty; functions = (Rlist.of_list [ no_function_yet ]); scopes = Rlist.empty; breakables = Rlist.empty; tries = Rlist.empty } : state) in
+let begun = ({ codes = Rlist.empty; functions = (Rlist.of_list [ no_function_yet ]); scopes = Rlist.empty; breakables = Rlist.empty } : state) in
 let entered = (entered_scope (begun) (({ names = names; kinds = (kinds_of (names) (tree.statements)); parameters = 0; capture = tree.captures; boxes = At_call } : layout))) in
 let frame = (match (Rlist.find_first_index (names) ((fun name ->
 (Rstr.is_eq (name) ("frame"))))) with

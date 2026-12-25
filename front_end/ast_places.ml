@@ -31,8 +31,6 @@ let statement_form (s : statement) : string * Source_position.t option =
   | For_of { position; _ } -> ("a `for-of` loop", Some position)
   | Block_statement _ -> ("a block", None)
   | Return e -> ("a `return`", expression_place e)
-  | Throw (_, position) -> ("a `throw`", Some position)
-  | Try _ -> ("a `try`", None)
   | Switch { discriminant; _ } -> ("a `switch`", expression_place discriminant)
   | Break _ -> ("a `break`", None)
   | Continue _ -> ("a `continue`", None)

@@ -7,12 +7,9 @@ node	Binary
 node	Block
 node	BlockStatement
 node	Boolean
-node	Bound
 node	Break
 node	Call
 node	Case
-node	CatchClause
-node	Caught
 node	Chain
 node	Conditional
 node	Continue
@@ -24,7 +21,6 @@ node	Empty
 node	Expect
 node	Expression
 node	Field
-node	Finally
 node	For
 node	ForLoop
 node	ForOf
@@ -44,7 +40,6 @@ node	Matches
 node	Member
 node	Name
 node	NoDefault
-node	NoFinally
 node	NoRest
 node	NoUpdate
 node	Null
@@ -70,16 +65,11 @@ node	SwitchStatement
 node	Template
 node	Tested
 node	Text
-node	Throw
 node	ToIndex
 node	ToMember
 node	ToName
-node	Try
-node	TryStatement
 node	TypeAlias
 node	Unary
-node	Unbound
-node	Uncaught
 node	Undefined
 node	Uninitialized
 node	Unscoped

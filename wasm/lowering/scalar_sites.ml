@@ -130,11 +130,7 @@ and statement w (s : statement) =
        | _ -> ());
       looped (fun () -> statement w body)
   | Block_statement { statements; _ } -> List.iter (statement w) statements
-  | Return e | Throw (e, _) -> expression w e
-  | Try { block; handler; finalizer } ->
-      List.iter (statement w) block.statements;
-      Option.iter (fun (c : catch_clause) -> List.iter (statement w) c.body.statements) handler;
-      Option.iter (fun (b : block) -> List.iter (statement w) b.statements) finalizer
+  | Return e -> expression w e
   | Switch { discriminant; cases; _ } ->
       expression w discriminant;
       List.iter (fun (c : case) -> Option.iter (expression w) c.test; List.iter (statement w) c.statements) cases

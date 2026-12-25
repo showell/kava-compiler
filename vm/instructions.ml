@@ -201,23 +201,6 @@ else (begin
 machine
 end))
 
-let try_entered (machine : Machine.machine) (handler : int) (kind : Bytecode.handling) : Machine.machine =
-(Machine.handler_entered machine ~handler_pc:(U64.plus ((Machine.pc machine)) (handler)) kind)
-
-let held_place (held : Heap.value) : int =
-(match held with
-| Heap.Number (number) -> (
-(match (F64.to_u64_try (number)) with Ok value -> value | Error _ -> (Crash.crash "Instructions.held_place: a throw's line and column are whole numbers")))
-| _ -> ((Crash.crash "Instructions.held_place: a finally holds a throw's line and column as numbers")))
-
-let rethrown (machine : Machine.machine) : Machine.machine =
-begin
-let value = (Machine.value_at (machine) (1)) in
-let place : Run_status.throw_place = { line = held_place (Machine.value_at machine 3); column = held_place (Machine.value_at machine 2) } in
-let dropped = (Machine.dropped (machine) (3)) in
-(Machine.with_thrown dropped (({ value = value; place } : Run_status.throw)))
-end
-
 let items_destructured (machine : Machine.machine) (origin : Value_rules.origin) (
 at : Source_position.t) : Machine.machine =
 begin
@@ -587,13 +570,6 @@ end))
 end
 
 let returned (machine : Machine.machine) : Machine.machine = Machine.frame_returned machine
-
-let thrown (machine : Machine.machine) (
-at : Source_position.t) : Machine.machine =
-begin
-let value = (Machine.value_at (machine) (1)) in
-(Machine.with_thrown machine (({ value = value; place = Run_status.throw_place at } : Run_status.throw)))
-end
 
 let spread_unpacked (machine : Machine.machine) : received =
 begin

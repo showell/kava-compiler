@@ -141,7 +141,7 @@ and statement w (s : statement) =
           if Node_kinds.natural w.facts iterable = Some Value_kind.Text then met w Off_list;
           declared w pattern;
           statement w body)
-  | Function_declaration _ | Break (Some _) | Continue (Some _) | Labelled _ | Throw _ | Try _ -> met w Off_list
+  | Function_declaration _ | Break (Some _) | Continue (Some _) | Labelled _ -> met w Off_list
 
 and inside w loop walk_pass =
   let around = w.node in

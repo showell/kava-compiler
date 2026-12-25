@@ -517,17 +517,7 @@ let () =
   check "loop_out: the head settles with the variable maybe spent"
     (match out.falls with Some path -> status_of path 0 = Some (Maybe_spent 3) | None -> false);
   check "loop_out: two passes settle it" (!passes = 2);
-  check "the spends are gathered" (Ownership_paths.spent_count walk = 2);
-  let walk = Ownership_paths.started (ownership_facts_read "") ~literal_methods:(Hashtbl.create 1) ~loan_hooks:Ownership_paths.loanless_hooks ~binding_count:4 in
-  let empty_open = Ownership_paths.scope_entered walk { base = binding 2; count = 0 } in
-  let inner = Ownership_paths.scope_entered empty_open { base = binding 2; count = 1 } in
-  let before = Ownership_paths.spent_count inner in
-  let _spent : Ownership_paths.flow = Ownership_paths.spend { path = path_of [ tracked 2 Live ]; walk = inner } (tracked 2 Live) ~line:5 in
-  let nothing_out : Ownership_paths.out = { falls = None; jumps = [] } in
-  check "caught_path: a variable of a scope closed at the `try` isn't the catch's, though an empty scope there shares its base"
-    (status_of (Ownership_paths.caught_path ~tried:nothing_out ~flow:{ path = Ownership_paths.empty_path; walk = empty_open } ~spent_before:before) 2 = None);
-  check "near miss: with its own scope open at the `try`, it is maybe spent in the catch"
-    (status_of (Ownership_paths.caught_path ~tried:nothing_out ~flow:{ path = Ownership_paths.empty_path; walk = inner } ~spent_before:before) 2 = Some (Maybe_spent 5))
+  check "the spends are gathered" (Ownership_paths.spent_count walk = 2)
 
 let handovers_outcome text =
   match Kava_reader.read ~file:"t.kava" text with
@@ -545,7 +535,6 @@ let handovers_outcome text =
         let into (i : Ownership_facts.into) =
           match i with
           | Returned -> "Returned"
-          | Thrown -> "Thrown"
           | Bound (Some b) -> "Bound " ^ id b
           | Bound None -> "Bound none"
           | Unpacked -> "Unpacked"
@@ -597,8 +586,6 @@ let () =
   same "near miss: a spread into a shared parameter is given"
     (handovers_outcome "function look(y) { return y.length; }\nlet v = [1];\nconst args = [v];\nprint_line(`${look(...args)}`);\n")
     "held [] handovers []";
-  same "a throw hands it out: Thrown" (handovers_outcome "own let s = [1];\nthrow s;\n") "held [s#0 Owned top] handovers [s 2:7 Thrown]";
-  same "near miss: a plain value thrown is no handover" (handovers_outcome "let s = [1];\nthrow s;\n") "held [] handovers []";
   same "a pattern's default is bound to its name: Bound, not Unpacked"
     (handovers_outcome "own let s = [1];\nconst [a = s] = [];\nprint_line(`${a}`);\n") "held [s#0 Owned top] handovers [s 2:12 Bound #1]";
   same "near miss: given to a nested pattern, it is Unpacked"
@@ -1098,22 +1085,6 @@ let () =
   same "400 nested parentheses around a literal hold" (spans_outcome ("x = 0 + " ^ String.make 400 '(' ^ "1" ^ String.make 400 ')' ^ ";\n")) "holds"
 
 let () =
-  let bindings_outcome ?(pin = fun (tree : Ast.js_program) -> tree) text =
-    match Parser.parsed_program text with
-    | Ok parsed ->
-      let pinned = pin (Ast.as_block parsed.tree) in
-      let tree = { parsed.tree with items = List.map (fun s -> Ast.Statement s) pinned.statements } in
-      (match Tree_invariants.check_bindings (Resolve.program { parsed with tree } Ast.Core) with _ -> "holds" | exception Tree_invariants.Broken why -> why)
-    | Error _ -> "no parse"
-  in
-  let text = "try {\n  f();\n} catch (e) {\n  g(e);\n}\n" in
-  same "near miss: a catch clause binding `e`, resolved, holds" (bindings_outcome text) "holds";
-  let unscoped (tree : Ast.js_program) : Ast.js_program =
-    match tree.statements with
-    | Try ({ handler = Some clause; _ } as tried) :: rest -> { tree with statements = Try { tried with handler = Some { clause with bound = Option.map (fun (bound, (declared : Ast.scope)) -> (bound, { declared with names = [] })) clause.bound } } :: rest }
-    | _ -> invalid_arg "unscoped: no try first"
-  in
-  same "a catch clause whose scope lacks its binding's names breaks F7" (bindings_outcome ~pin:unscoped text) "F7: a catch clause at 3:3 has a scope that is not its binding's names";
   (match Parser.parsed_program "{\n  f();\n}\nswitch (x) {\n  case 1:\n    f();\n}\n" with
    | Ok parsed ->
      let resolved = Resolve.program parsed Ast.Core in

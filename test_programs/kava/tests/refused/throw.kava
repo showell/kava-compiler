@@ -1,0 +1,9 @@
+// Kava has no exceptions (Steve 12-25: "we don't have a fundamentally good
+// design for try/catch/throw in the compiler"). `try`, `catch` and `throw`
+// are refused by name until they come back as a column with a design, and
+// the refusal names the fix: a result the caller tests.
+function half(n: i64): i64 {
+  if (n % 2 !== 0) throw "odd";
+  return div_trunc(n, 2);
+}
+print_line(`${half(4)}`);

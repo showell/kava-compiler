@@ -52,9 +52,6 @@ val builtin_arguments : machine -> int -> Builtin_arguments.t
 
 val frame_entered : machine -> code:int -> base:int -> result_at:int -> machine
 val frame_returned : machine -> machine
-val handler_entered : machine -> handler_pc:int -> Bytecode.handling -> machine
-val handler_left : machine -> machine
-val caught : machine -> floor:int -> machine
 
 val status : machine -> Run_status.t
 val is_running : machine -> bool

@@ -16,7 +16,7 @@
 // vm/vm.ml, and of wasm_of_ocaml.
 export const STRATEGY = [
   "Every value a program shares by reference, an object, an array, a closure, a Map or a Set, a captured variable, lives in one list of cells, the heap, and a JavaScript reference is a cell's index.",
-  "A collection is a mark and sweep that moves nothing: it runs between two instructions, where every value the program holds is in the machine, and marks each cell its roots reach (the operand stack, the builtins, a throw in flight and the event queue's callbacks).",
+  "A collection is a mark and sweep that moves nothing: it runs between two instructions, where every value the program holds is in the machine, and marks each cell its roots reach (the operand stack, the builtins, an uncaught error in flight and the event queue's callbacks).",
   "The sweep turns each cell left unmarked into a link of a free list, and the next allocations take their cells from that list before the heap grows.",
   "A collection is due once no cell is free and the heap holds twice the cells the last collection kept, and never fewer than 1,024, so a cell costs amortized constant time.",
   "A freed cell keeps its place, so no reference ever moves, and the heap's length, the faint line in the top chart, never falls; the cells in use, the heap less its free list, climb as the program allocates and drop at each collection to the dot, what it found live.",

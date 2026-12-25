@@ -362,8 +362,6 @@ let () =
   pin "an argument to a lent parameter is passed down" lent ~owner:"f" Text_joined "passed down";
   pin "an owned value returned: its handover"
     "function f(t: string): string { own let s: string = t + \"!\"; return s; }\nprint_line(`${f(\"a\")}`);" ~owner:"f" Text_joined "returned";
-  same "a thrown owned value is refused before escapes runs" (outcome "own let s: number[] = [1];\nthrow s;\n")
-    "kava refused: type: `s` is number[], and a `throw` hands it to an untyped `catch`, so untyped code could change it: type that value as the type it holds, or keep `s` from it (line 2, column 7)";
   same "an unpacked owned value is refused before escapes runs"
     (outcome "own let s: number[] = [1, 2];\nconst [x, y] = s;\nprint_line(\"done\");\n") "a destructuring";
   same "a captured owned value is refused before escapes runs"

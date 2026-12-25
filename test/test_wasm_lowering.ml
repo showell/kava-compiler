@@ -162,7 +162,6 @@ let () =
   compiled "const z: number = 1;\nconst e: number[] = [];\ne.push(z);\nprint_line(`${e.length}`);";
   compiled "const xs: i32[] = [1];\nxs[1] = 2;\nfor (const x of xs) print_line(`${x}`);";
   refused "print_line(`${null}`);" "null or undefined";
-  refused "try { print_line(`${1}`); } catch (e) { }" "try";
   refused "let x;\nx = 1;\nprint_line(`${x}`);" "a declaration with no value";
   compiled "const x: i32 = 1;\nprint_line(`${~x}`);";
   compiled "for (let i: number = 0; i < 2; ++i) { inner: for (;;) { break inner; } }";

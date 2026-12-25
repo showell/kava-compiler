@@ -132,7 +132,7 @@ let early_calls_held (resolved : Resolve.resolved_program) =
   let block_tasks region (b : Ast.block) = Long_lists.map (statement region) b.statements in
   let statement_walked region (s : Ast.statement) =
     match s with
-    | Expression e | Return e | Throw (e, _) -> next [ value region e ]
+    | Expression e | Return e -> next [ value region e ]
     | Effect w -> next (write_tasks region w)
     | Declare (kind, declarators) -> List.iter (declarator region kind) declarators
     | Function_declaration declared -> declared_function ~from:(existence region) declared
@@ -143,13 +143,6 @@ let early_calls_held (resolved : Resolve.resolved_program) =
       next (statement region loop.init :: Long_lists.append (optional loop.test) (Long_lists.append (match loop.update with Some (Stepped_by w) -> write_tasks region w | Some (Evaluated e) -> [ value region e ] | None -> []) [ statement region loop.body ]))
     | For_of loop -> next (value region loop.iterable :: Long_lists.append (pattern_tasks region ~is_written:false loop.pattern) [ statement region loop.body ])
     | Block_statement b -> next (block_tasks region b)
-    | Try t ->
-      let handler =
-        match t.handler with
-        | Some clause -> Long_lists.append (match clause.bound with Some (bound, _) -> pattern_tasks region ~is_written:false bound | None -> []) (block_tasks region clause.body)
-        | None -> []
-      in
-      next (Long_lists.append (block_tasks region t.block) (Long_lists.append handler (match t.finalizer with Some b -> block_tasks region b | None -> [])))
     | Switch s ->
       next
         (value region s.discriminant

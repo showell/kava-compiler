@@ -106,7 +106,6 @@ and statement v (s : Ast.js_statement) =
       match s with
       | Expression e | Return e -> [ each e ]
       | Effect w -> [ each (Written (Nested w)) ]
-      | Throw (e, position) -> v.on_position None position; [ each e ]
       | Declare (_, declarators) ->
         Long_lists.map (fun (d : Ast.js_declarator) -> Work (fun () -> v.on_position None d.position; pattern v d.pattern :: optional_step each d.init)) declarators
       | Function_declaration { definition; _ } -> [ function_shape v definition ]
@@ -115,15 +114,6 @@ and statement v (s : Ast.js_statement) =
       | For loop -> Long_lists.append (statement v loop.init :: optional_step each loop.test) (Long_lists.append (optional_step each (Option.map Ast.js_update_expression loop.update)) [ statement v loop.body ])
       | For_of loop -> v.on_position None loop.position; [ pattern v loop.pattern; each loop.iterable; statement v loop.body ]
       | Block_statement b -> Long_lists.map (statement v) b.statements
-      | Try t ->
-        let handler =
-          optional_step
-            (fun (handler : Ast.js_catch_clause) ->
-              Work (fun () -> v.on_position None handler.position; Long_lists.append (optional_step (fun (bound, _) -> pattern v bound) handler.bound) (Long_lists.map (statement v) handler.body.statements)))
-            t.handler
-        in
-        let finalizer = match t.finalizer with Some final_block -> Long_lists.map (statement v) final_block.statements | None -> [] in
-        Long_lists.append (Long_lists.map (statement v) t.block.statements) (Long_lists.append handler finalizer)
       | Switch s ->
         each s.discriminant
         :: Long_lists.concat_map (fun (c : Ast.js_case) -> Long_lists.append (optional_step each c.test) (Long_lists.map (statement v) c.statements)) s.cases
@@ -603,7 +593,7 @@ let check_operand_extents (tokens : Lexer.token array) index_starting (tree : As
   in
   let statement_work (s : Ast.js_statement) : extent_work list =
     match s with
-    | Expression e | Return e | Throw (e, _) -> root e
+    | Expression e | Return e -> root e
     | Effect w -> root (Written (Nested w))
     | Declare (_, declarators) ->
       Long_lists.concat_map (fun (d : Ast.js_declarator) -> Walk_pattern d.pattern :: (match d.init with Some e -> root e | None -> [])) declarators
@@ -615,14 +605,6 @@ let check_operand_extents (tokens : Lexer.token array) index_starting (tree : As
       :: Long_lists.append (match loop.test with Some e -> root e | None -> []) (Long_lists.append (match loop.update with Some u -> root (Ast.js_update_expression u) | None -> []) [ Walk_statement loop.body ])
     | For_of loop -> Walk_pattern loop.pattern :: Long_lists.append (root loop.iterable) [ Walk_statement loop.body ]
     | Block_statement b -> Long_lists.map (fun s -> Walk_statement s) b.statements
-    | Try t ->
-      let handler =
-        match t.handler with
-        | Some handler -> Long_lists.append (match handler.bound with Some (p, _) -> [ Walk_pattern p ] | None -> []) (Long_lists.map (fun s -> Walk_statement s) handler.body.statements)
-        | None -> []
-      in
-      let finalizer = match t.finalizer with Some final_block -> Long_lists.map (fun s -> Walk_statement s) final_block.statements | None -> [] in
-      Long_lists.append (Long_lists.map (fun s -> Walk_statement s) t.block.statements) (Long_lists.append handler finalizer)
     | Switch switched ->
       Long_lists.append (root switched.discriminant)
         (Long_lists.concat_map (fun (c : Ast.js_case) -> Long_lists.append (match c.test with Some e -> root e | None -> []) (Long_lists.map (fun s -> Walk_statement s) c.statements)) switched.cases)
@@ -856,7 +838,7 @@ let check_bindings (resolved : Resolve.js_resolved_program) =
       (fun () ->
         let each = expression stack in
         match s with
-        | Expression e | Return e | Throw (e, _) -> [ each e ]
+        | Expression e | Return e -> [ each e ]
         | Effect w -> [ each (Written (Nested w)) ]
         | Declare (_, declarators) -> Long_lists.concat_map (fun (d : Ast.js_declarator) -> pattern stack d.pattern :: optional_step each d.init) declarators
         | Function_declaration { definition; slot = s } -> slot stack definition.name s; [ function_shape stack definition ]
@@ -870,21 +852,6 @@ let check_bindings (resolved : Resolve.js_resolved_program) =
           let inner = open_scope stack loop.names loop.base "a for-of loop" in
           [ pattern inner loop.pattern; each loop.iterable; statement inner loop.body ]
         | Block_statement b -> [ block stack b ]
-        | Try t ->
-          let handler =
-            optional_step
-              (fun (handler : Ast.js_catch_clause) ->
-                Work
-                  (fun () ->
-                    (match handler.bound with
-                     | Some (bound, declared) when Ast.pattern_names bound <> declared.names ->
-                       broken "F7: a catch clause at %d:%d has a scope that is not its binding's names" handler.position.line handler.position.column
-                     | _ -> ());
-                    let inner = open_if stack (Option.map snd handler.bound) "a catch clause" in
-                    Long_lists.append (optional_step (fun (bound, _) -> pattern inner bound) handler.bound) [ block inner handler.body ]))
-              t.handler
-          in
-          block stack t.block :: Long_lists.append handler (optional_step (block stack) t.finalizer)
         | Switch switched ->
           let discriminant = each switched.discriminant in
           let cases =
