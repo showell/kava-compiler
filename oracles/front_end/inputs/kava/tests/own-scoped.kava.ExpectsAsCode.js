@@ -13,7 +13,7 @@ function sorted() {
 
 function handed() {
   own let edges = [1, 2];
-  return count(    edges);
+  return count(own edges);
 }
 
 print_line(`${sorted()} ${handed()}`);

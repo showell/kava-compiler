@@ -64,7 +64,6 @@ functions	0	{name="window_sums", first=25, past=69}
 bodies_typed	2
 bodies_typed	0	{first=25, past=69, typed=true}
 bodies_typed	1	{first=76, past=126, typed=false}
-argument_holds	0
 drafted	0
 contracts	Proved
 contracted_functions	0

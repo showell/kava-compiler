@@ -30,7 +30,6 @@ functions	1
 functions	0	{name="u", first=24, past=40}
 bodies_typed	1
 bodies_typed	0	{first=24, past=40, typed=false}
-argument_holds	0
 drafted	0
 contracts	Proved
 contracted_functions	0

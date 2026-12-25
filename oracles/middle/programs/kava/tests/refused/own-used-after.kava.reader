@@ -1,10 +1,9 @@
 kava-reader 1
 file	"own-used-after.kava"
-strip_edits	4
+strip_edits	3
 strip_edits	0	{start=20, end=30, text=""}
 strip_edits	1	{start=33, end=41, text=""}
 strip_edits	2	{start=42, end=56, text=""}
-strip_edits	3	{start=125, end=129, text=""}
 uses	15
 uses	0	{name="push", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=4, line=1, column=19, role=Bound, code=Ordinary}
@@ -36,8 +35,6 @@ functions	1
 functions	0	{name="push", first=20, past=30}
 bodies_typed	1
 bodies_typed	0	{first=20, past=30, typed=true}
-argument_holds	1
-argument_holds	0	{index=49, hold=Owned}
 drafted	0
 contracts	Proved
 contracted_functions	0

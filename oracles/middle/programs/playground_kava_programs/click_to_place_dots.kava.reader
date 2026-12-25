@@ -94,7 +94,6 @@ functions	0	{name="draw", first=41, past=203}
 bodies_typed	2
 bodies_typed	0	{first=41, past=203, typed=false}
 bodies_typed	1	{first=213, past=253, typed=false}
-argument_holds	0
 drafted	0
 contracts	Proved
 contracted_functions	0

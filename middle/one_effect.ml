@@ -112,6 +112,14 @@ and target (given : js_target) : target =
 
 and element (given : js_element) : element = match given with Single tree -> Single (expression tree) | Spread (tree, site) -> Spread (expression tree, site)
 
+and argument (given : js_argument) : argument =
+  match given with
+  | Single tree -> Single (expression tree)
+  | Spread (tree, site) -> Spread (expression tree, site)
+  | Handed_argument tree -> Handed_argument (expression tree)
+  | Inout_argument tree -> Inout_argument (expression tree)
+  | Lent_argument { place; at } -> Lent_argument { place = expression place; at }
+
 and expression (tree : js_expression) : expression =
   let rec down (tree : js_expression) (above : (expression -> expression) list) : expression =
     let up foot = List.fold_left (fun built rebuild -> rebuild built) foot above in
@@ -120,11 +128,11 @@ and expression (tree : js_expression) : expression =
     | Logical (operator, left, right) -> down left ((fun left -> Logical (operator, left, expression right)) :: above)
     | Member m -> down m.receiver ((fun receiver -> Member { receiver; key = m.key; position = m.position; span = m.span }) :: above)
     | Index i -> down i.receiver ((fun receiver -> Index { receiver; key = expression i.key; position = i.position; span = i.span }) :: above)
-    | Call c -> down c.callee ((fun callee -> Call { callee; arguments = Long_lists.map element c.arguments; position = c.position; span = c.span }) :: above)
+    | Call c -> down c.callee ((fun callee -> Call { callee; arguments = Long_lists.map argument c.arguments; position = c.position; span = c.span }) :: above)
     | Optional_member m -> down m.receiver ((fun receiver -> Optional_member { receiver; key = m.key; position = m.position; span = m.span }) :: above)
     | Optional_index i -> down i.receiver ((fun receiver -> Optional_index { receiver; key = expression i.key; position = i.position; span = i.span }) :: above)
     | Optional_call c ->
-      down c.callee ((fun callee -> Optional_call { callee; arguments = Long_lists.map element c.arguments; position = c.position; span = c.span }) :: above)
+      down c.callee ((fun callee -> Optional_call { callee; arguments = Long_lists.map argument c.arguments; position = c.position; span = c.span }) :: above)
     | Chain inner -> down inner ((fun inner -> Chain inner) :: above)
     | Number (value, spelling, site) -> up (Number (value, spelling, site))
     | Text text -> up (Text text)

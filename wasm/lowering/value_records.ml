@@ -153,10 +153,10 @@ let expression_parts w (current : Binding.t option) (e : expression) =
   let facts = w.facts_w in
   ignore current;
   match e with
-  | Call { callee = Member { receiver; key = "push" | "unshift"; _ }; arguments = [ Single pushed ]; _ }
+  | Call { callee = Member { receiver; key = "push" | "unshift"; _ }; arguments = [ (Single pushed | Handed_argument pushed | Inout_argument pushed | Lent_argument { place = pushed; _ }) ]; _ }
     when (match Node_kinds.natural facts receiver with Some (Value_kind.Array _) -> true | _ -> false) ->
       placed w pushed (Held_item (item_kind facts receiver))
-  | Call { callee = Name (_, Local { binding; _ }, _); arguments; _ } when B.mem facts.functions binding ->
+  | Call { callee = Name (_, Local { binding; _ }, _); arguments; _ } when B.mem facts.functions binding -> let arguments = Ast.argument_elements arguments in
       List.iteri (fun i (a : element) -> match a with Single x -> placed w x (Argument (binding, i)) | Spread _ -> ()) arguments
   | Object_lit (parts, _) -> List.iter (function Field { key; value } -> placed w value (Field_of (e, key)) | Object_spread _ -> ()) parts
   | Array_lit (items, _) ->
@@ -199,10 +199,10 @@ let write_array_uses w (wr : write) =
 let array_uses w (e : expression) =
   match e with
   | Index { receiver; _ } -> array_allowed w receiver
-  | Call { callee = Member { receiver; key = "push"; _ }; arguments = [ Single pushed ]; _ } -> array_allowed w receiver; array_allowed w pushed
-  | Call { callee = Member { receiver; key = "slice"; _ }; arguments = [ Single _; Single _ ]; _ } -> array_allowed w receiver
+  | Call { callee = Member { receiver; key = "push"; _ }; arguments = [ (Single pushed | Handed_argument pushed | Inout_argument pushed | Lent_argument { place = pushed; _ }) ]; _ } -> array_allowed w receiver; array_allowed w pushed
+  | Call { callee = Member { receiver; key = "slice"; _ }; arguments = [ (Single _ | Handed_argument _ | Inout_argument _ | Lent_argument { place = _; _ }); (Single _ | Handed_argument _ | Inout_argument _ | Lent_argument { place = _; _ }) ]; _ } -> array_allowed w receiver
   | Member { receiver; key = "length"; _ } -> array_allowed w receiver
-  | Call { callee = Name (_, Local { binding; _ }, _); arguments; _ } when B.mem w.facts_w.functions binding ->
+  | Call { callee = Name (_, Local { binding; _ }, _); arguments; _ } when B.mem w.facts_w.functions binding -> let arguments = Ast.argument_elements arguments in
       List.iter (function Single x -> array_allowed w x | Spread _ -> ()) arguments
   | Object_lit (parts, _) -> List.iter (function Field { value; _ } -> array_allowed w value | Object_spread _ -> ()) parts
   | Array_lit (items, _) -> List.iter (function Single x -> array_allowed w x | Spread _ -> ()) items

@@ -66,7 +66,7 @@ let of_program (facts : Program_facts.t) (graph : Call_graph.t) (statements : st
       | Tree_nodes.A_statement (For_of { iterable; _ }) -> allow iterable
       | Tree_nodes.An_expression (Index { receiver; _ }) -> allow receiver
       | Tree_nodes.An_expression (Member { receiver; key = "length"; _ }) -> allow receiver
-      | Tree_nodes.An_expression (Call { callee = Name (_, Local { binding = g; _ }, _); arguments; _ }) when Call_graph.directly_called graph g <> None ->
+      | Tree_nodes.An_expression (Call { callee = Name (_, Local { binding = g; _ }, _); arguments; _ }) when Call_graph.directly_called graph g <> None -> let arguments = Ast.argument_elements arguments in
           List.iteri
             (fun i (argument : element) ->
               match argument with

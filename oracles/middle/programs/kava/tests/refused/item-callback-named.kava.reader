@@ -26,7 +26,6 @@ functions	1
 functions	0	{name="keep", first=6, past=11}
 bodies_typed	1
 bodies_typed	0	{first=6, past=11, typed=false}
-argument_holds	0
 drafted	0
 contracts	Proved
 contracted_functions	0

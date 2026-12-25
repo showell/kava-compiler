@@ -115,7 +115,6 @@ functions	0	{name="count_squares", first=25, past=179}
 bodies_typed	2
 bodies_typed	0	{first=25, past=179, typed=true}
 bodies_typed	1	{first=186, past=229, typed=false}
-argument_holds	0
 drafted	0
 contracts	Proved
 contracted_functions	0

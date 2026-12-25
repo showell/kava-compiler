@@ -91,7 +91,7 @@ let () =
     | Error why -> why
     | Ok (read, facts, _) -> (
         match List.rev read.compilers_tree.statements with
-        | Ast.Expression (Call { arguments = [ Single (Template (_, slots, _)) ]; _ }) :: _ ->
+        | Ast.Expression (Call { arguments = [ (Single (Template (_, slots, _)) | Handed_argument (Template (_, slots, _)) | Inout_argument (Template (_, slots, _)) | Lent_argument { place = (Template (_, slots, _)); _ }) ]; _ }) :: _ ->
             String.concat ","
               (List.map
                  (fun e -> match Node_kinds.natural facts e with Some Value_kind.Number -> "f64" | Some Integer -> "i64" | Some _ -> "other" | None -> "none")

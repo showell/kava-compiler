@@ -60,7 +60,7 @@ n	26	1	Name
 a	27	1	keep
 a	27	2	Local	0	0
 a	27	3	4	3
-n	26	2	Single
+n	26	2	HandedArgument
 n	28	1	Name
 a	29	1	xs
 a	29	2	Local	0	1

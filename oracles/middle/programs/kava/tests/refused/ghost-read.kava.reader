@@ -38,7 +38,6 @@ functions	1
 functions	0	{name="post", first=6, past=45}
 bodies_typed	1
 bodies_typed	0	{first=6, past=45, typed=false}
-argument_holds	0
 drafted	0
 contracts	Proved
 contracted_functions	0

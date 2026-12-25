@@ -89,7 +89,7 @@ function checksum(lent accounts: Account[]): i64 {
 function withdrawn(inout bank: Bank, payer: i64, amount: i64): boolean {
   let k: i64 = 0;
   for (const account of bank.accounts) {
-    if (k === payer) return withdraw(      account, amount);
+    if (k === payer) return withdraw(inout account, amount);
     ++k;
   }
   return false;
@@ -99,7 +99,7 @@ function deposited(inout bank: Bank, payee: i64, amount: i64): boolean {
   let k: i64 = 0;
   for (const account of bank.accounts) {
     if (k === payee) {
-      deposit(      account, amount);
+      deposit(inout account, amount);
       return true;
     }
     ++k;
@@ -112,14 +112,14 @@ function deposited(inout bank: Bank, payee: i64, amount: i64): boolean {
 function transfers(own bank: Bank, from: i64, to: i64): own Bank {
   let step: i64 = from;
   while (step < to) {
-    const payer: i64 = drawn(      bank) % COUNT;
-    const payee: i64 = drawn(      bank) % COUNT;
-    const amount: i64 = drawn(      bank) % MAX_AMOUNT + 1;
-    if (payer !== payee && withdrawn(      bank, payer, amount)) deposited(      bank, payee, amount);
+    const payer: i64 = drawn(inout bank) % COUNT;
+    const payee: i64 = drawn(inout bank) % COUNT;
+    const amount: i64 = drawn(inout bank) % MAX_AMOUNT + 1;
+    if (payer !== payee && withdrawn(inout bank, payer, amount)) deposited(inout bank, payee, amount);
     step = step + 1;
     if (step % AUDIT_EVERY === 0) {
       bank.ledger.audits += 1;
-      if (audit(     bank.accounts) !== bank.ledger.total) bank.ledger.unbalanced += 1;
+      if (audit(lent bank.accounts) !== bank.ledger.total) bank.ledger.unbalanced += 1;
     }
   }
   return bank;
@@ -132,15 +132,15 @@ function race() {
     accounts.push(fresh_account("acct-" + i, opening(i)));
     i = i + 1;
   }
-  const total: i64 = audit(     accounts);
+  const total: i64 = audit(lent accounts);
   own let bank: Bank = { accounts: accounts, ledger: { total: total, audits: 0, unbalanced: 0 }, random: { seed: SEED } };
-  bank = transfers(    bank, 0, CHECK_AT);
-  const early: i64 = checksum(     bank.accounts);
-  bank = transfers(    bank, CHECK_AT, TRANSFERS);
+  bank = transfers(own bank, 0, CHECK_AT);
+  const early: i64 = checksum(lent bank.accounts);
+  bank = transfers(own bank, CHECK_AT, TRANSFERS);
 
   print_line(early === CHECKSUM_AT ? "checksum after " + CHECK_AT + " transfers " + early + ", as expected" : "checksum after " + CHECK_AT + " transfers " + early + ", not " + CHECKSUM_AT);
   print_line("audits " + bank.ledger.audits + ", unbalanced " + bank.ledger.unbalanced);
-  print_line("made " + TRANSFERS + " transfers, final checksum " + checksum(     bank.accounts));
+  print_line("made " + TRANSFERS + " transfers, final checksum " + checksum(lent bank.accounts));
 }
 
 race();

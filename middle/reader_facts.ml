@@ -54,8 +54,6 @@ type declared_function = { name : string; body : stretch }
 
 type typed_body = { body : stretch; is_typed : bool }
 
-type argument_hold = { argument_offset : int; hold : Kava_types.hold }
-
 type drafted_addition =
   | Type_annotation of { written : string }
   | Invariant_clause
@@ -105,7 +103,6 @@ type t = {
   sized_functions : string list;
   declared_functions : declared_function list;
   bodies_typed : typed_body list;
-  argument_holds : argument_hold list;
   owned_results : int list;
   drafted : draft list;
   contracted_functions : contracted list;

@@ -232,8 +232,8 @@ let facts (resolved : Resolve.resolved_program) =
     | Index { receiver; key; position; _ } | Optional_index { receiver; key; position; _ } ->
       (match constant_key key with Some named -> member_key named position | None -> ());
       next [ Expression receiver; Expression key ]
-    | Call { callee; arguments; position; _ } -> builtin_called callee arguments position; next (Expression callee :: elements arguments)
-    | Optional_call { callee; arguments; _ } -> next (Expression callee :: elements arguments)
+    | Call { callee; arguments; position; _ } -> let arguments = Ast.argument_elements arguments in builtin_called callee arguments position; next (Expression callee :: elements arguments)
+    | Optional_call { callee; arguments; _ } -> let arguments = Ast.argument_elements arguments in next (Expression callee :: elements arguments)
     | Chain inner -> next [ Expression inner ]
     | Function definition -> function_walk ~name:definition.name definition
     | Written _ -> .

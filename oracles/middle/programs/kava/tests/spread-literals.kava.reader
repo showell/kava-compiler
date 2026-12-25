@@ -153,7 +153,6 @@ sizes	0
 functions	0
 bodies_typed	1
 bodies_typed	0	{first=354, past=370, typed=false}
-argument_holds	0
 drafted	0
 contracts	Proved
 contracted_functions	0

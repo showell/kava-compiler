@@ -740,7 +740,7 @@ n	266	1	Name
 a	267	1	withdraw
 a	267	2	Local	2	12
 a	267	3	92	29
-n	266	2	Single
+n	266	2	InoutArgument
 n	268	1	Name
 a	269	1	account
 a	269	2	Local	0	0
@@ -838,7 +838,7 @@ n	303	1	Name
 a	304	1	deposit
 a	304	2	Local	2	11
 a	304	3	102	7
-n	303	2	Single
+n	303	2	InoutArgument
 n	305	1	Name
 a	306	1	account
 a	306	2	Local	0	0
@@ -936,7 +936,7 @@ n	341	1	Name
 a	342	1	drawn
 a	342	2	Local	2	13
 a	342	3	115	24
-n	341	2	Single
+n	341	2	InoutArgument
 n	343	1	Name
 a	344	1	bank
 a	344	2	Local	1	0
@@ -965,7 +965,7 @@ n	352	1	Name
 a	353	1	drawn
 a	353	2	Local	2	13
 a	353	3	116	24
-n	352	2	Single
+n	352	2	InoutArgument
 n	354	1	Name
 a	355	1	bank
 a	355	2	Local	1	0
@@ -996,7 +996,7 @@ n	364	1	Name
 a	365	1	drawn
 a	365	2	Local	2	13
 a	365	3	117	25
-n	364	2	Single
+n	364	2	InoutArgument
 n	366	1	Name
 a	367	1	bank
 a	367	2	Local	1	0
@@ -1031,7 +1031,7 @@ n	375	1	Name
 a	376	1	withdrawn
 a	376	2	Local	2	17
 a	376	3	118	28
-n	375	2	Single
+n	375	2	InoutArgument
 n	377	1	Name
 a	378	1	bank
 a	378	2	Local	1	0
@@ -1053,7 +1053,7 @@ n	384	1	Name
 a	385	1	deposited
 a	385	2	Local	2	18
 a	385	3	118	66
-n	384	2	Single
+n	384	2	InoutArgument
 n	386	1	Name
 a	387	1	bank
 a	387	2	Local	1	0
@@ -1132,7 +1132,7 @@ n	415	1	Name
 a	416	1	audit
 a	416	2	Local	2	15
 a	416	3	122	11
-n	415	2	Single
+n	415	2	LentArgument
 n	417	1	Member
 n	418	1	Name
 a	419	1	bank
@@ -1140,6 +1140,7 @@ a	419	2	Local	1	0
 a	419	3	122	22
 a	418	2	accounts
 a	418	3	122	26
+a	417	2	122	22
 a	415	3	122	16
 n	414	3	Member
 n	420	1	Member
@@ -1312,11 +1313,12 @@ n	485	1	Name
 a	486	1	audit
 a	486	2	Local	1	15
 a	486	3	135	22
-n	485	2	Single
+n	485	2	LentArgument
 n	487	1	Name
 a	488	1	accounts
 a	488	2	Local	0	0
 a	488	3	135	33
+a	487	2	135	33
 a	485	3	135	27
 a	481	at	135	9
 n	436	statements	DeclareOwned
@@ -1384,7 +1386,7 @@ n	519	1	Name
 a	520	1	transfers
 a	520	2	Local	1	19
 a	520	3	137	10
-n	519	2	Single
+n	519	2	HandedArgument
 n	521	1	Name
 a	522	1	bank
 a	522	2	Local	0	3
@@ -1415,7 +1417,7 @@ n	532	1	Name
 a	533	1	checksum
 a	533	2	Local	1	16
 a	533	3	138	22
-n	532	2	Single
+n	532	2	LentArgument
 n	534	1	Member
 n	535	1	Name
 a	536	1	bank
@@ -1423,6 +1425,7 @@ a	536	2	Local	0	3
 a	536	3	138	36
 a	535	2	accounts
 a	535	3	138	40
+a	534	2	138	36
 a	532	3	138	30
 a	528	at	138	9
 n	436	statements	Expression
@@ -1437,7 +1440,7 @@ n	540	1	Name
 a	541	1	transfers
 a	541	2	Local	1	19
 a	541	3	139	10
-n	540	2	Single
+n	540	2	HandedArgument
 n	542	1	Name
 a	543	1	bank
 a	543	2	Local	0	3
@@ -1602,7 +1605,7 @@ n	601	1	Name
 a	602	1	checksum
 a	602	2	Local	1	16
 a	602	3	143	68
-n	601	2	Single
+n	601	2	LentArgument
 n	603	1	Member
 n	604	1	Name
 a	605	1	bank
@@ -1610,6 +1613,7 @@ a	605	2	Local	0	3
 a	605	3	143	82
 a	604	2	accounts
 a	604	3	143	86
+a	603	2	143	82
 a	601	3	143	76
 a	595	4	143	66
 a	592	3	143	13

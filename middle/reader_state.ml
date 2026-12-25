@@ -12,7 +12,6 @@ type building = {
   sized_functions : string list;
   declared_functions : Reader_facts.declared_function list;
   bodies_typed : Reader_facts.typed_body list;
-  argument_holds : Reader_facts.argument_hold list;
   owned_results : int list;
   drafted : Reader_facts.draft list;
   contracted_functions : Reader_facts.contracted list;
@@ -27,7 +26,7 @@ let nothing_built =
     strip_cuts = []; uses = []; constants = []; ghost_names = [];
     loops = []; bodies = []; loop_bodies = []; sites = []; cost_claims = []; loop_claim_words = [];
     sized_functions = []; declared_functions = []; bodies_typed = [];
-    argument_holds = []; owned_results = []; drafted = []; contracted_functions = []; typed_names = []; signatures = []; typed_parameters = [];
+    owned_results = []; drafted = []; contracted_functions = []; typed_names = []; signatures = []; typed_parameters = [];
     expect_keywords = [];
   }
 
@@ -168,7 +167,6 @@ let facts st : Reader_facts.t =
     sites = List.rev b.sites; cost_claims = List.rev b.cost_claims; loop_claim_words = List.rev b.loop_claim_words;
     sized_functions = List.rev b.sized_functions; declared_functions = List.rev b.declared_functions;
     bodies_typed = List.rev b.bodies_typed;
-    argument_holds = List.rev b.argument_holds;
     owned_results = List.rev b.owned_results; drafted = List.rev b.drafted;
     contracted_functions = List.rev b.contracted_functions; typed_names = List.rev b.typed_names; signatures = List.rev b.signatures;
     typed_parameters = List.rev b.typed_parameters;

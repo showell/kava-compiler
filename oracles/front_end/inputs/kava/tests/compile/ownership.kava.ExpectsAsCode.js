@@ -24,7 +24,7 @@ function report(flag: boolean): i64 {
   part_K = part_K + "ab";
   part_K += "c";
   if (flag) {
-    total = total + written(    part_K);
+    total = total + written(own part_K);
   } else {
     total = total + part_K.length;
   }

@@ -107,7 +107,7 @@ let planned text ~caller =
       Middle.Tree_nodes.iter
         (function
           | Middle.Tree_nodes.An_expression (Ast.Call { callee = Name (_, Local { binding; _ }, _); arguments; _ } as call)
-            when !first = None && Program_facts.Binding_table.mem facts.functions binding ->
+            when !first = None && Program_facts.Binding_table.mem facts.functions binding -> let arguments = Ast.argument_elements arguments in
               first := Some (binding, arguments, call)
           | _ -> ())
         f.definition.statements;

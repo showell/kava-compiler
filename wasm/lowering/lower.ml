@@ -1121,7 +1121,7 @@ and lowered ctx (e : expression) : Value_kind.t option =
       text_query ctx Builtin_table.Char_at ~receiver ~arguments:[ Single key ] ~position
   | Call { callee = Member { receiver; key; _ }; arguments; position; _ }
     when Node_kinds.natural facts receiver = Some Value_kind.Text
-         && (match Builtin_table.text_method_named key with Some (Char_at | At | Code_point_at | Last_index_of | Starts_with | Ends_with) -> true | _ -> false) ->
+         && (match Builtin_table.text_method_named key with Some (Char_at | At | Code_point_at | Last_index_of | Starts_with | Ends_with) -> true | _ -> false) -> let arguments = Ast.argument_elements arguments in
       text_query ctx (Option.get (Builtin_table.text_method_named key)) ~receiver ~arguments ~position
   | Index { receiver; _ } when (match Node_kinds.natural facts receiver with Some (Array _ as k) -> is_inline ctx k | _ -> false) ->
       invalid_arg "Lower: an inline array's item read as one value"
@@ -1147,12 +1147,12 @@ and lowered ctx (e : expression) : Value_kind.t option =
       item_address ctx ~array:a ~index:(Index_i64 i) layout;
       item_loaded ctx layout ~offset:0;
       Some (item_kind kind)
-  | Call { callee = Member { receiver; key = "join"; _ }; arguments = [ Single separator ]; _ } ->
+  | Call { callee = Member { receiver; key = "join"; _ }; arguments = [ (Single separator | Handed_argument separator | Inout_argument separator | Lent_argument { place = separator; _ }) ]; _ } ->
       known ctx ~kind:(array_kind facts receiver) receiver;
       known ctx ~kind:Value_kind.Text separator;
       array_call ctx Runtime.join_routine;
       Some Value_kind.Text
-  | Call { callee = Member { receiver; key = "push"; _ }; arguments = [ Single pushed ]; _ }
+  | Call { callee = Member { receiver; key = "push"; _ }; arguments = [ (Single pushed | Handed_argument pushed | Inout_argument pushed | Lent_argument { place = pushed; _ }) ]; _ }
     when (match Node_kinds.natural facts receiver with Some (Array _ as k) -> is_inline ctx k | _ -> false) ->
       let kind = array_kind facts receiver in
       let item, shift = Option.get (inline_items ctx kind) in
@@ -1165,7 +1165,7 @@ and lowered ctx (e : expression) : Value_kind.t option =
       item_slots_stored ctx ~at s;
       local_get ctx length;
       Some Value_kind.Integer
-  | Call { callee = Member { receiver; key = "push"; _ }; arguments = [ Single pushed ]; _ } ->
+  | Call { callee = Member { receiver; key = "push"; _ }; arguments = [ (Single pushed | Handed_argument pushed | Inout_argument pushed | Lent_argument { place = pushed; _ }) ]; _ } ->
       let kind = array_kind facts receiver in
       let layout = item_layout kind in
       known ctx ~kind receiver;
@@ -1173,7 +1173,7 @@ and lowered ctx (e : expression) : Value_kind.t option =
       array_call ctx (Item_layout.push_routine layout);
       numeric ctx Numeric_op.I64_trunc_sat_f64_s;
       Some Value_kind.Integer
-  | Call { callee = Member { receiver; key = "slice"; _ }; arguments = [ Single start; Single stop ]; _ }
+  | Call { callee = Member { receiver; key = "slice"; _ }; arguments = [ (Single start | Handed_argument start | Inout_argument start | Lent_argument { place = start; _ }); (Single stop | Handed_argument stop | Inout_argument stop | Lent_argument { place = stop; _ }) ]; _ }
     when (match Node_kinds.natural facts receiver with Some (Array _) -> true | _ -> false) ->
       let kind = array_kind facts receiver in
       let shift, code =
@@ -1189,7 +1189,7 @@ and lowered ctx (e : expression) : Value_kind.t option =
       array_method_call ctx Array_methods.slice_routine;
       texts_copied ctx kind;
       Some kind
-  | Call { callee = Member { receiver; key = "unshift"; _ }; arguments = [ Single pushed ]; _ }
+  | Call { callee = Member { receiver; key = "unshift"; _ }; arguments = [ (Single pushed | Handed_argument pushed | Inout_argument pushed | Lent_argument { place = pushed; _ }) ]; _ }
     when (match Node_kinds.natural facts receiver with Some (Array _) -> true | _ -> false) ->
       let kind = array_kind facts receiver in
       let layout = item_layout kind in
@@ -1207,13 +1207,13 @@ and lowered ctx (e : expression) : Value_kind.t option =
       local_get ctx length;
       numeric ctx Numeric_op.I64_trunc_sat_f64_s;
       Some Value_kind.Integer
-  | Call { callee = Member { receiver; key = "last_index_of"; _ }; arguments = [ Single sought ]; _ }
+  | Call { callee = Member { receiver; key = "last_index_of"; _ }; arguments = [ (Single sought | Handed_argument sought | Inout_argument sought | Lent_argument { place = sought; _ }) ]; _ }
     when (match Node_kinds.natural facts receiver with Some (Array _) -> true | _ -> false) ->
       known ctx ~kind:(array_kind facts receiver) receiver;
       known ctx ~kind:Value_kind.Boolean sought;
       array_method_call ctx Array_methods.byte_last_index_routine;
       Some Value_kind.Integer
-  | Call { callee = Member { receiver; key = "slice"; _ }; arguments; _ } ->
+  | Call { callee = Member { receiver; key = "slice"; _ }; arguments; _ } -> let arguments = Ast.argument_elements arguments in
       known ctx ~kind:Value_kind.Text receiver;
       (match arguments with
        | [ Single start; Single stop ] -> known ctx ~kind:Value_kind.Number start; known ctx ~kind:Value_kind.Number stop
@@ -1221,7 +1221,7 @@ and lowered ctx (e : expression) : Value_kind.t option =
       runtime_call ctx Runtime.slice_routine;
       Some Value_kind.Text
   | Call { callee = Member { receiver; key; _ }; arguments; position; _ }
-    when Option.is_some (String_methods.routine_of_key key) && Node_kinds.natural facts receiver = Some Value_kind.Text ->
+    when Option.is_some (String_methods.routine_of_key key) && Node_kinds.natural facts receiver = Some Value_kind.Text -> let arguments = Ast.argument_elements arguments in
       known ctx ~kind:Value_kind.Text receiver;
       let text_handed text =
         i32_const ctx (constant_address ctx.shared text);
@@ -1240,7 +1240,7 @@ and lowered ctx (e : expression) : Value_kind.t option =
       if String_methods.is_bounded key then text_handed (String_methods.too_long_text ~line:position.line);
       method_call ctx (Option.get (String_methods.routine_of_key key));
       Some (if key = "split" then Value_kind.Array Kava_types.Text else Value_kind.Text)
-  | Call { callee = Member { receiver; key = "char_code_at"; _ }; arguments = [ Single index ]; position; _ } ->
+  | Call { callee = Member { receiver; key = "char_code_at"; _ }; arguments = [ (Single index | Handed_argument index | Inout_argument index | Lent_argument { place = index; _ }) ]; position; _ } ->
       known ctx ~kind:Value_kind.Text receiver;
       known ctx ~kind:Value_kind.Number index;
       read_call ctx String_reads.char_code_at_routine;
@@ -1254,14 +1254,14 @@ and lowered ctx (e : expression) : Value_kind.t option =
       Lower_traps.unit_checked (emitter ctx) ctx.shared.traps trap ~unit:u;
       numeric ctx Numeric_op.I64_trunc_f64_s;
       Some Value_kind.Integer
-  | Call { callee = Member { receiver; key = ("index_of" | "includes") as key; _ }; arguments = [ Single sought ]; _ } ->
+  | Call { callee = Member { receiver; key = ("index_of" | "includes") as key; _ }; arguments = [ (Single sought | Handed_argument sought | Inout_argument sought | Lent_argument { place = sought; _ }) ]; _ } ->
       known ctx ~kind:Value_kind.Text receiver;
       known ctx ~kind:Value_kind.Text sought;
       add ctx (Wasm_instr.F64_const 0.0);
       read_call ctx String_reads.index_of_routine;
       if key = "includes" then (add ctx (Wasm_instr.I64_const 0L); numeric ctx Numeric_op.I64_ge_s; Some Value_kind.Boolean)
       else Some Value_kind.Integer
-  | Call { callee = Name ("index_of_starting_at", (Global _ | Undeclared), _); arguments = [ Single s; Single sought; Single from ]; _ } ->
+  | Call { callee = Name ("index_of_starting_at", (Global _ | Undeclared), _); arguments = [ (Single s | Handed_argument s | Inout_argument s | Lent_argument { place = s; _ }); (Single sought | Handed_argument sought | Inout_argument sought | Lent_argument { place = sought; _ }); (Single from | Handed_argument from | Inout_argument from | Lent_argument { place = from; _ }) ]; _ } ->
       known ctx ~kind:Value_kind.Text s;
       known ctx ~kind:Value_kind.Text sought;
       known ctx ~kind:Value_kind.Number from;
@@ -1352,7 +1352,7 @@ and lowered ctx (e : expression) : Value_kind.t option =
                add ctx Wasm_instr.Select
            | Too_costly -> branched ~yes:(fun () -> Array.iter (add ctx) yes_span) ~no:(fun () -> Array.iter (add ctx) no_span)));
       Some kind
-  | Call { callee = Name (math_name, Global _, _); arguments; position; _ } when Builtin_table.is_math_function math_name -> (
+  | Call { callee = Name (math_name, Global _, _); arguments; position; _ } when Builtin_table.is_math_function math_name -> let arguments = Ast.argument_elements arguments in (
       let key = Option.get (Builtin_table.math_key math_name) in
       let singles = Long_lists.map (function Single a -> a | Spread _ -> invalid_arg "Lower: a spread") arguments in
       match number_or (Node_kinds.natural facts e) with
@@ -1406,11 +1406,11 @@ and lowered ctx (e : expression) : Value_kind.t option =
            | _ -> invalid_arg "Lower: a Math method Lower_refusals refuses");
           Some Value_kind.Number
       | Boolean | Text | Array _ | Object _ -> failwith "kava bug: a Math method's answer is no number")
-  | Call { callee = Name ("to_number", (Global _ | Undeclared), at); arguments = [ Single a ]; _ } ->
+  | Call { callee = Name ("to_number", (Global _ | Undeclared), at); arguments = [ (Single a | Handed_argument a | Inout_argument a | Lent_argument { place = a; _ }) ]; _ } ->
       kept_recorded ctx at;
       known ctx ~kind:Value_kind.Number a;
       Some Value_kind.Number
-  | Call { callee = Name (("to_i32" | "to_i64"), (Global _ | Undeclared), at); arguments = [ Single a ]; _ } -> (
+  | Call { callee = Name (("to_i32" | "to_i64"), (Global _ | Undeclared), at); arguments = [ (Single a | Handed_argument a | Inout_argument a | Lent_argument { place = a; _ }) ]; _ } -> (
       let is_converted (operation : Trap.operation) : bool = match operation with Trap.Integer_trap (Converted, _) -> true | _ -> false in
       match trap_found ctx at ~is_wanted:is_converted with
       | Some trap ->
@@ -1421,7 +1421,7 @@ and lowered ctx (e : expression) : Value_kind.t option =
           kept_recorded ctx at;
           known ctx ~kind:Value_kind.Integer a;
           Some Value_kind.Integer)
-  | Call { callee = Name ("to_i32_wrapped", (Global _ | Undeclared), at); arguments = [ Single a ]; _ } ->
+  | Call { callee = Name ("to_i32_wrapped", (Global _ | Undeclared), at); arguments = [ (Single a | Handed_argument a | Inout_argument a | Lent_argument { place = a; _ }) ]; _ } ->
       (match trap_found ctx at ~is_wanted:(function Trap.Integer_trap (Wrapped, _) -> true | _ -> false) with
        | Some trap -> Lower_traps.wrapped ctx.shared.traps trap
        | None -> failwith "kava bug: a to_i32_wrapped with no trap proved");
@@ -1443,7 +1443,7 @@ and lowered ctx (e : expression) : Value_kind.t option =
       numeric ctx Numeric_op.I32_wrap_i64;
       numeric ctx Numeric_op.I64_extend_i32_s;
       Some Value_kind.Integer
-  | Call { callee = Name ((("div_trunc" | "div_floor") as name), (Global _ | Undeclared), at); arguments = [ Single a; Single b ]; _ } -> (
+  | Call { callee = Name ((("div_trunc" | "div_floor") as name), (Global _ | Undeclared), at); arguments = [ (Single a | Handed_argument a | Inout_argument a | Lent_argument { place = a; _ }); (Single b | Handed_argument b | Inout_argument b | Lent_argument { place = b; _ }) ]; _ } -> (
       known ctx ~kind:Value_kind.Integer a;
       known ctx ~kind:Value_kind.Integer b;
       let is_wanted (operation : Trap.operation) : bool =
@@ -1454,7 +1454,7 @@ and lowered ctx (e : expression) : Value_kind.t option =
       match trap_found ctx at ~is_wanted with
       | Some trap -> Lower_traps.divided_recorded (emitter ctx) ctx.shared.traps trap ~constant_divisor:(is_carried_constant ctx b); Some Value_kind.Integer
       | None -> failwith "kava bug: a division with no trap proved")
-  | Call { callee = Name (_, slot, _); arguments; _ } -> (
+  | Call { callee = Name (_, slot, _); arguments; _ } -> let arguments = Ast.argument_elements arguments in (
       let binding = slot_binding slot in
       if Value_records.is_flat_result ctx.shared.values binding then invalid_arg "Lower: a call answering slots read as one value";
       match Inlining.plan ctx.shared.inlining ~context:ctx.inline_context ~in_start:ctx.is_start ~read_literal:(fun b -> Option.map (fun (c : Constant_bindings.constant) -> c.literal) (read_constant ctx b)) ~call:e binding arguments with
@@ -1623,7 +1623,7 @@ and flat_lowered ctx ~kind (e : expression) : slots =
       let latest = List.rev values in
       List.concat_map (fun name -> List.assoc name latest) (Record_layout.order ctx.shared.facts.records (object_fields kind))
   | Name (_, Local { binding; _ }, _) -> flat_slots ctx binding
-  | Call { callee = Name (_, slot, _); arguments; _ } -> (
+  | Call { callee = Name (_, slot, _); arguments; _ } -> let arguments = Ast.argument_elements arguments in (
       let binding = slot_binding slot in
       let into = fresh_slots ctx kind in
       match Inlining.plan ctx.shared.inlining ~context:ctx.inline_context ~in_start:ctx.is_start ~read_literal:(fun b -> Option.map (fun (c : Constant_bindings.constant) -> c.literal) (read_constant ctx b)) ~call:e binding arguments with
@@ -2355,11 +2355,11 @@ let statement_write ctx (w : write) =
 
 let statement_expression ctx (e : expression) =
   match e with
-  | Call { callee; arguments; _ } when Ast.is_print_line callee ->
+  | Call { callee; arguments; _ } when Ast.is_print_line callee -> let arguments = Ast.argument_elements arguments in
       printed ctx arguments
   | Call { callee = Name (_, Local { binding; _ }, _); _ } when Value_records.is_flat_result ctx.shared.values binding ->
       ignore (flat_lowered ctx ~kind:(Option.get (Program_facts.result_kind ctx.shared.facts binding)) e)
-  | Call { callee = Member { receiver; key = "sort"; _ }; arguments = [ Single (Name (_, Local { binding; _ }, _)) ]; _ }
+  | Call { callee = Member { receiver; key = "sort"; _ }; arguments = [ (Single (Name (_, Local { binding; _ }, _)) | Handed_argument (Name (_, Local { binding; _ }, _)) | Inout_argument (Name (_, Local { binding; _ }, _)) | Lent_argument { place = (Name (_, Local { binding; _ }, _)); _ }) ]; _ }
     when Program_facts.is_comparator ctx.shared.facts binding ->
       known ctx ~kind:(array_kind ctx.shared.facts receiver) receiver;
       add ctx (Wasm_instr.Call (Func_index.of_int (sort_index ctx.shared binding)))

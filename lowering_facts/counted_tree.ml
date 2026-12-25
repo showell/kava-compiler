@@ -539,7 +539,7 @@ and common : 'form. builder -> (Ast.expression -> 'form node) -> Ast.expression 
  fun b build e ->
   match e with
   | Name (name, Local { binding; _ }, _) -> Some (Read (local b name binding))
-  | Call { callee = Name (_, Local { binding; _ }, _); arguments; _ } when Program_facts.Binding_table.mem b.facts.functions binding ->
+  | Call { callee = Name (_, Local { binding; _ }, _); arguments; _ } when Program_facts.Binding_table.mem b.facts.functions binding -> let arguments = Ast.argument_elements arguments in
       let site = listed_site b e in
       let arguments_built = passed b site.callee arguments in
       Some (Call { site; arguments = arguments_built; passing = passing b binding arguments })
@@ -588,7 +588,7 @@ and integer_node b (e : Ast.expression) : integer =
       | Member { receiver; key = "length"; _ } when Node_kinds.natural facts receiver = Some Value_kind.Text -> node e (Text_length (text b receiver))
       | Member { receiver; key = "length"; _ } when (match Node_kinds.natural facts receiver with Some (Value_kind.Array _) -> true | _ -> false) ->
           node e (Array_length (array b receiver))
-      | Call { callee = Name ((("div_trunc" | "div_floor") as name), (Global _ | Undeclared), at); arguments = [ Single l; Single r ]; _ } ->
+      | Call { callee = Name ((("div_trunc" | "div_floor") as name), (Global _ | Undeclared), at); arguments = [ (Single l | Handed_argument l | Inout_argument l | Lent_argument { place = l; _ }); (Single r | Handed_argument r | Inout_argument r | Lent_argument { place = r; _ }) ]; _ } ->
           let left = integer b l in
           let floored = name = "div_floor" in
           let trapped =
@@ -597,11 +597,11 @@ and integer_node b (e : Ast.expression) : integer =
             | None -> failwith "kava bug: a division with no trap stated"
           in
           node e (Divided { floored; left; right = integer b r; at; trapped })
-      | Call { callee = Name ("to_i32_wrapped", (Global _ | Undeclared), at); arguments = [ Single a ]; _ } -> (
+      | Call { callee = Name ("to_i32_wrapped", (Global _ | Undeclared), at); arguments = [ (Single a | Handed_argument a | Inout_argument a | Lent_argument { place = a; _ }) ]; _ } -> (
           match classified b a with
           | Some Integer_class -> node e (Wrapped { value = integer_node b a; at; trapped = trapped_at b (Some at) (is_integer_trap (fun o -> o = Trap.Wrapped)) })
           | _ -> node e (Number_wrapped { value = number b a; at; trapped = trapped_at b (Some at) (is_integer_trap (fun o -> o = Trap.Wrapped)) }))
-      | Call { callee = Name ((("to_i32" | "to_i64") as name), (Global _ | Undeclared), at); arguments = [ Single a ]; _ } ->
+      | Call { callee = Name ((("to_i32" | "to_i64") as name), (Global _ | Undeclared), at); arguments = [ (Single a | Handed_argument a | Inout_argument a | Lent_argument { place = a; _ }) ]; _ } ->
           let width : Kava_integers.integer_type = if name = "to_i32" then I32 else I64 in
           let source =
             match classified b a with
@@ -613,11 +613,11 @@ and integer_node b (e : Ast.expression) : integer =
             match trapped_at b (Some at) (is_integer_trap (fun o -> o = Trap.Converted)) with Some t -> Some t | None -> trapped_at b (Some at) is_kept_trap
           in
           node e (Converted { width; source; at; trapped })
-      | Call { callee = Name (math_name, (Global _ | Undeclared), _); arguments; _ } when Builtin_table.is_math_function math_name ->
+      | Call { callee = Name (math_name, (Global _ | Undeclared), _); arguments; _ } when Builtin_table.is_math_function math_name -> let arguments = Ast.argument_elements arguments in
           let math = Option.get (Builtin_table.math_function math_name) in
           let trapped = if math = Abs then trapped_at b place (is_integer_trap (fun o -> o = Trap.Absolute)) else None in
           node e (Integer_math { math; arguments = Long_lists.map (integer b) (singles "a spread argument of Math's" arguments); trapped })
-      | Call { callee = Member { receiver; key = "push"; _ }; arguments = [ Single x ]; _ }
+      | Call { callee = Member { receiver; key = "push"; _ }; arguments = [ (Single x | Handed_argument x | Inout_argument x | Lent_argument { place = x; _ }) ]; _ }
         when (match Node_kinds.natural facts receiver with Some (Value_kind.Array _) -> true | _ -> false) ->
           let array = array b receiver in
           node e (Pushed { array; value = slotted b ~into:(Some (Static array.form.items)) x })
@@ -645,10 +645,10 @@ and number_node b (e : Ast.expression) : number =
           let l = number b left in
           node e (Number_arithmetic (operator, l, number b right))
       | Binary _ -> refuse "a number (f64) operation" place
-      | Call { callee = Name ("to_number", (Global _ | Undeclared), at); arguments = [ Single a ]; _ } -> node e (To_number { value = number b a; at; trapped = trapped_at b (Some at) is_kept_trap })
-      | Call { callee = Name ("Number", (Global _ | Undeclared), _); arguments = [ Single s ]; _ } when Node_kinds.natural facts s = Some Value_kind.Text -> node e (Text_read (text_node b s))
-      | Call { callee = Name ("Number", (Global _ | Undeclared), _); arguments = [ Single s ]; _ } when classified b s = Some Dynamic_class -> node e (Number_of_dynamic (dynamic_node b s))
-      | Call { callee = Name (math_name, (Global _ | Undeclared), _); arguments; _ } when Builtin_table.is_math_function math_name ->
+      | Call { callee = Name ("to_number", (Global _ | Undeclared), at); arguments = [ (Single a | Handed_argument a | Inout_argument a | Lent_argument { place = a; _ }) ]; _ } -> node e (To_number { value = number b a; at; trapped = trapped_at b (Some at) is_kept_trap })
+      | Call { callee = Name ("Number", (Global _ | Undeclared), _); arguments = [ (Single s | Handed_argument s | Inout_argument s | Lent_argument { place = s; _ }) ]; _ } when Node_kinds.natural facts s = Some Value_kind.Text -> node e (Text_read (text_node b s))
+      | Call { callee = Name ("Number", (Global _ | Undeclared), _); arguments = [ (Single s | Handed_argument s | Inout_argument s | Lent_argument { place = s; _ }) ]; _ } when classified b s = Some Dynamic_class -> node e (Number_of_dynamic (dynamic_node b s))
+      | Call { callee = Name (math_name, (Global _ | Undeclared), _); arguments; _ } when Builtin_table.is_math_function math_name -> let arguments = Ast.argument_elements arguments in
           let math = Option.get (Builtin_table.math_function math_name) in
           node e (Number_math { math; arguments = Long_lists.map (number b) (singles "a spread argument of Math's" arguments) })
       | _ -> unbuilt e)
@@ -706,12 +706,12 @@ and text_node b (e : Ast.expression) : text =
             | Binary { operator = Add; left; right; _ } ->
                 let l = piece b left in
                 node e (Joined_text (l, piece b right))
-            | Call { callee = Member { receiver; key = "slice"; position = at; _ }; arguments = [ Single a; Single z ]; _ }
+            | Call { callee = Member { receiver; key = "slice"; position = at; _ }; arguments = [ (Single a | Handed_argument a | Inout_argument a | Lent_argument { place = a; _ }); (Single z | Handed_argument z | Inout_argument z | Lent_argument { place = z; _ }) ]; _ }
               when Node_kinds.natural facts receiver = Some Value_kind.Text ->
                 let t = text b receiver in
                 let from = slice_end b ~at a in
                 node e (Text_slice { text = t; from; upto = slice_end b ~at z })
-            | Call { callee = Member { receiver; key = "join"; position = at; _ }; arguments = [ Single separator ]; _ }
+            | Call { callee = Member { receiver; key = "join"; position = at; _ }; arguments = [ (Single separator | Handed_argument separator | Inout_argument separator | Lent_argument { place = separator; _ }) ]; _ }
               when Node_kinds.natural facts receiver = Some (Value_kind.Array Kava_types.Text) -> (
                 let a = array b receiver in
                 match classified b separator with
@@ -748,7 +748,7 @@ and array_node b items (e : Ast.expression) : array =
 
 and effect_node b (e : Ast.expression) : effect =
   match e with
-  | Call { callee = Name (_, Local { binding; _ }, _); arguments; _ } when Program_facts.Binding_table.mem b.facts.functions binding ->
+  | Call { callee = Name (_, Local { binding; _ }, _); arguments; _ } when Program_facts.Binding_table.mem b.facts.functions binding -> let arguments = Ast.argument_elements arguments in
       let site = listed_site b e in
       let arguments_built = passed b site.callee arguments in
       node e (Effect_call { site; arguments = arguments_built; passing = passing b binding arguments })
@@ -782,7 +782,7 @@ and dynamic_node b (e : Ast.expression) : dynamic =
       | Logical (operator, left, right) ->
           let l = dynamic b left in
           node e (Dynamic_logical { operator; left = l; right = part b (dynamic b) right })
-      | Call { callee = Name (math_name, (Global _ | Undeclared), _); arguments; _ } when Builtin_table.is_math_function math_name ->
+      | Call { callee = Name (math_name, (Global _ | Undeclared), _); arguments; _ } when Builtin_table.is_math_function math_name -> let arguments = Ast.argument_elements arguments in
           let math = Option.get (Builtin_table.math_function math_name) in
           let arguments = Long_lists.map (number b) (singles "a spread argument of Math's" arguments) in
           node e (Boxed (Number (node e (Number_math { math; arguments }))))
@@ -903,9 +903,9 @@ and spanned : 'a. builder -> Ast.statement -> (span option -> 'a) -> 'a =
 
 and statement b (s : Ast.statement) : statement list =
   match s with
-  | Expression (Call { callee; arguments = [ Single printed ]; _ }) when is_print_line callee && classified b printed = Some Dynamic_class ->
+  | Expression (Call { callee; arguments = [ (Single printed | Handed_argument printed | Inout_argument printed | Lent_argument { place = printed; _ }) ]; _ }) when is_print_line callee && classified b printed = Some Dynamic_class ->
       [ Print_dynamic (part b (dynamic b) printed) ]
-  | Expression (Call { callee; arguments = [ Single printed ]; _ }) when is_print_line callee -> [ Print (part b (text b ~what:"print_line of a value other than a string") printed) ]
+  | Expression (Call { callee; arguments = [ (Single printed | Handed_argument printed | Inout_argument printed | Lent_argument { place = printed; _ }) ]; _ }) when is_print_line callee -> [ Print (part b (text b ~what:"print_line of a value other than a string") printed) ]
   | Expression (Call { callee; position; _ }) when is_print_line callee -> refuse "print_line of other than one string" (Some position)
   | Effect (Assign { target = To_name (name, Local { binding; _ }, _); _ } as w) when is_text_binding b binding -> [ text_write b w name binding ]
   | Effect w -> [ written b w ]

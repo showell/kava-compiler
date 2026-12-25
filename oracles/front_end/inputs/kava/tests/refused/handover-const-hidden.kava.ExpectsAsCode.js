@@ -8,4 +8,4 @@ const x = ["a"];
   own let x = ["b"];
   print_line(`${x.length}`);
 }
-print_line(`${keep(    x)}`);
+print_line(`${keep(own x)}`);

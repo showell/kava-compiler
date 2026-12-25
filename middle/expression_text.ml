@@ -120,10 +120,10 @@ let pieces ~(nested : 'w -> 'w Ast.source_write) (code : 'w Ast.source_expressio
   | Written n -> [ Write (nested n) ]
   | Member { receiver; key; _ } -> [ Inner receiver; Spelled ("." ^ key) ]
   | Index { receiver; key; _ } -> [ Inner receiver; Spelled "["; Whole key; Spelled "]" ]
-  | Call { callee; arguments; _ } -> [ Inner callee; Listed arguments ]
+  | Call { callee; arguments; _ } -> let arguments = Ast.argument_elements arguments in [ Inner callee; Listed arguments ]
   | Optional_member { receiver; key; _ } -> [ Inner receiver; Spelled ("?." ^ key) ]
   | Optional_index { receiver; key; _ } -> [ Inner receiver; Spelled "?.["; Whole key; Spelled "]" ]
-  | Optional_call { callee; arguments; _ } -> [ Inner callee; Spelled "?."; Listed arguments ]
+  | Optional_call { callee; arguments; _ } -> let arguments = Ast.argument_elements arguments in [ Inner callee; Spelled "?."; Listed arguments ]
   | Chain chain -> [ Whole chain ]
   | Function _ -> [ Spelled "a function" ]
 

@@ -471,16 +471,48 @@ and call_or_member parser : Ast.js_expression * state =
   let first, after = primary parser in
   more first after ~optional:false
 
-and arguments parser = expression_list (next_state parser) ~close:")" ~what:"an argument"
+and arguments parser : Ast.js_argument list * state = listed (next_state parser) ~close:")" ~what:"an argument" ~item:argument_at
 
-and expression_list parser ~close ~what : Ast.js_element list * state =
+and argument_at state : Ast.js_argument * state =
+  let next = next_token state in
+  let is_held word : bool =
+    is_word state word && next.before = Lexer.Same_line
+    && match next.kind with Name name -> not (is_infix_word name) | Number _ | Text _ | Punct ("!" | "~") -> true | _ -> false
+  in
+  if is_held "own" || is_held "inout" then begin
+    let is_own : bool = is_word state "own" in
+    let after = next_state (next_state state) in
+    match next.kind with
+    | Name word when (is_punct after "," || is_punct after ")") && not (is_reserved word) ->
+      let name = Ast.Name (word, Unresolved, next.position) in
+      ((if is_own then Ast.Handed_argument name else Ast.Inout_argument name), after)
+    | _ -> refuse_here state (Shared_refusal.refusal_text (if is_own then Handed_argument_name else Inout_argument_name))
+  end
+  else if is_held "lent" then
+    let first = next_state state in
+    let place, after = assignment first in
+    (Ast.Lent_argument { place; at = (current_token first).position }, after)
+  else if is_punct state "..." then
+    let value, after = assignment (next_state state) in
+    (Ast.Spread (value, current_position state), after)
+  else
+    let value, after = assignment state in
+    (Ast.Single value, after)
+
+and expression_list parser ~close ~what : Ast.js_element list * state = listed parser ~close ~what ~item:element_at
+
+and element_at state : Ast.js_element * state =
+  let spreads = is_punct state "..." in
+  let value, after = assignment (if spreads then next_state state else state) in
+  ((if spreads then Ast.Spread (value, current_position state) else Ast.Single value), after)
+
+and listed : 'item. state -> close:string -> what:string -> item:(state -> 'item * state) -> 'item list * state =
+ fun parser ~close ~what ~item ->
   let rec more state items =
     if is_punct state close then (List.rev items, next_state state)
     else begin
       if is_punct state "," then refuse_here state ("unsupported: holes in an array (`,,`), or a missing " ^ what);
-      let spreads = is_punct state "..." in
-      let value, after = assignment (if spreads then next_state state else state) in
-      let element = if spreads then Ast.Spread (value, current_position state) else Ast.Single value in
+      let element, after = item state in
       if is_punct after "," then more (next_state after) (element :: items)
       else if is_punct after close then more after (element :: items)
       else refuse_here after ("expected `,` or `" ^ close ^ "`, found " ^ token_text (current_token after).kind)

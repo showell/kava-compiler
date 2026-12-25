@@ -32,7 +32,6 @@ functions	0	{name="countDown", first=15, past=34}
 bodies_typed	2
 bodies_typed	0	{first=15, past=34, typed=true}
 bodies_typed	1	{first=41, past=46, typed=false}
-argument_holds	0
 drafted	0
 contracts	Proved
 contracted_functions	0

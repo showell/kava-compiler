@@ -2,7 +2,7 @@ open Ast
 
 let sort_comparator (s : statement) =
   match s with
-  | Expression (Call { callee = Member { key = "sort"; _ }; arguments = [ Single (Name (_, Local { binding; _ }, _)) ]; _ }) -> Some binding
+  | Expression (Call { callee = Member { key = "sort"; _ }; arguments = [ (Single (Name (_, Local { binding; _ }, _)) | Handed_argument (Name (_, Local { binding; _ }, _)) | Inout_argument (Name (_, Local { binding; _ }, _)) | Lent_argument { place = (Name (_, Local { binding; _ }, _)); _ }) ]; _ }) -> Some binding
   | _ -> None
 
 let binding_bound (program : program) =
@@ -36,7 +36,7 @@ let lifted (read : Kava_program.read) : Kava_program.read =
   let added = ref [] in
   let rec statement (s : statement) : statement =
     match s with
-    | Expression (Call ({ arguments = [ Single (Function f) ]; _ } as call)) when Sort_comparators.written s <> None ->
+    | Expression (Call ({ arguments = [ (Single (Function f) | Handed_argument (Function f) | Inout_argument (Function f) | Lent_argument { place = (Function f); _ }) ]; _ } as call)) when Sort_comparators.written s <> None ->
         let binding = Binding.nth Binding.first !next in
         incr next;
         let statements = Long_lists.map statement f.statements in

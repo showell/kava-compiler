@@ -15,7 +15,7 @@ let ownership_outcome text =
     match read_only with
     | Error refusal -> refused refusal
     | Ok tree -> (
-        match Ownership.found reader (Tree_types.of_program reader tree) tree ~uses:(Global_uses.of_program (Ast.as_block tree.tree)) with
+        match Ownership.found (Tree_types.of_program reader tree) tree ~uses:(Global_uses.of_program (Ast.as_block tree.tree)) with
         | Error refusal -> refused refusal
         | Ok found ->
           let places items = String.concat "," (List.map place items) in

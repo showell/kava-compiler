@@ -89,7 +89,7 @@ n	40	1	Name
 a	41	1	count
 a	41	2	Local	1	0
 a	41	3	16	10
-n	40	2	Single
+n	40	2	HandedArgument
 n	42	1	Name
 a	43	1	edges
 a	43	2	Local	0	0

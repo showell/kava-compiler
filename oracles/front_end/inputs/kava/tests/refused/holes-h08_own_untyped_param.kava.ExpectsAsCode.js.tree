@@ -48,7 +48,7 @@ n	20	1	Name
 a	21	1	f
 a	21	2	Local	1	0
 a	21	3	6	3
-n	20	2	Single
+n	20	2	HandedArgument
 n	22	1	Name
 a	23	1	xs
 a	23	2	Local	0	0

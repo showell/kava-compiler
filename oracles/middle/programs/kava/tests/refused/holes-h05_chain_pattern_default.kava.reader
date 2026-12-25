@@ -31,7 +31,6 @@ functions	1
 functions	0	{name="w", first=23, past=43}
 bodies_typed	1
 bodies_typed	0	{first=23, past=43, typed=false}
-argument_holds	0
 drafted	0
 contracts	Proved
 contracted_functions	0

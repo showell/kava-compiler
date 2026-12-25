@@ -56,7 +56,6 @@ functions	0	{name="count_K", first=19, past=50}
 bodies_typed	2
 bodies_typed	0	{first=19, past=50, typed=true}
 bodies_typed	1	{first=57, past=91, typed=false}
-argument_holds	0
 drafted	0
 contracts	Proved
 contracted_functions	0

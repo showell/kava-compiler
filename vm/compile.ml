@@ -697,7 +697,7 @@ let first = (expression_compiled (state) (object_)) in
 let second = (expression_compiled ((first : compiled).state) (key)) in
 (compiled ((second : compiled).state) ((Emitted_ops.append ((Emitted_ops.concat ((first : compiled).ops) ((second : compiled).ops))) (Do (Bytecode.Get_index (site))))))
 end)
-| Ast.Call { callee; arguments; position = site; _ } -> ((call_compiled (state) (({ callee = callee; arguments = arguments; at = site } : call_compiled_argument))))
+| Ast.Call { callee; arguments; position = site; _ } -> let arguments = Ast.argument_elements arguments in ((call_compiled (state) (({ callee = callee; arguments = arguments; at = site } : call_compiled_argument))))
 | Ast.Function (definition) -> (begin
 let made = (function_made (state) (definition)) in
 (compiled ((made : function_made_result).state) ((Emitted_ops.of_list [ Do ((made).op) ])))
@@ -902,7 +902,7 @@ let holder = (link_compiled (state) (object_)) in
 let keyed = (expression_compiled ((holder : compiled).state) (key)) in
 (compiled ((keyed : compiled).state) ((Emitted_ops.append ((Emitted_ops.concat ((Emitted_ops.concat ((holder : compiled).ops) ((short_if_optional (tree))))) ((keyed : compiled).ops))) (Do (Bytecode.Get_index (site))))))
 end)
-| (Ast.Call { callee; arguments; position = site; _ } | Ast.Optional_call { callee; arguments; position = site; _ }) -> ((chain_call (state) ~callee:(callee) ~arguments:(arguments) ~optional:((is_optional_link (tree))) ~at:(site)))
+| (Ast.Call { callee; arguments; position = site; _ } | Ast.Optional_call { callee; arguments; position = site; _ }) -> let arguments = Ast.argument_elements arguments in ((chain_call (state) ~callee:(callee) ~arguments:(arguments) ~optional:((is_optional_link (tree))) ~at:(site)))
 | _ -> ((expression_compiled (state) (tree))))
 
 and chain_call (state : state) ~callee:(callee) ~arguments:(arguments) ~optional:(optional) ~at:(

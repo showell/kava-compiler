@@ -73,7 +73,7 @@ let direct_functions (facts : Program_facts.t) (program : program) =
   Tree_nodes.iter
     (function
       | Tree_nodes.An_expression (Name (_, Local { binding; _ }, _)) when B.mem facts.functions binding -> Program_facts.count_one named binding
-      | Tree_nodes.An_expression (Call { callee = Name (_, Local { binding; _ }, _); arguments; _ }) when B.mem facts.functions binding ->
+      | Tree_nodes.An_expression (Call { callee = Name (_, Local { binding; _ }, _); arguments; _ }) when B.mem facts.functions binding -> let arguments = Ast.argument_elements arguments in
           Program_facts.count_one called binding;
           B.replace calls binding (arguments :: Option.value ~default:[] (B.find_opt calls binding))
       | _ -> ())

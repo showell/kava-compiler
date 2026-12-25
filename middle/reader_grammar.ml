@@ -284,11 +284,8 @@ and arguments st =
   S.expect_punct st ")"
 
 and lending st =
-  let keyword = S.at st in
   S.advance st;
-  let first = S.at st in
-  expression st Sy.Element_end;
-  Reader_holds.lent_marked st ~keyword ~first
+  expression st Sy.Element_end
 
 and array_literal st =
   let opener = S.at st in

@@ -81,7 +81,6 @@ functions	1	{name="point", first=39, past=50}
 bodies_typed	2
 bodies_typed	0	{first=8, past=30, typed=false}
 bodies_typed	1	{first=39, past=50, typed=false}
-argument_holds	0
 drafted	0
 contracts	Proved
 contracted_functions	0

@@ -2,7 +2,7 @@ open Ast
 
 let written (s : statement) : function_definition option =
   match s with
-  | Expression (Call { callee = Member { key = "sort"; _ }; arguments = [ Single (Function f) ]; _ }) -> Some f
+  | Expression (Call { callee = Member { key = "sort"; _ }; arguments = [ (Single (Function f) | Handed_argument (Function f) | Inout_argument (Function f) | Lent_argument { place = (Function f); _ }) ]; _ }) -> Some f
   | _ -> None
 
 let iter_top_level (met : function_definition -> unit) (statements : statement list) =

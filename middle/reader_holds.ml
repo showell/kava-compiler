@@ -48,32 +48,22 @@ let loan_outside_call_fault st =
     Refusal_kinds.said Wrong
       "a loan lives only for its call, so it can't be returned, stored, written in a literal or used as an operand: pass the loan to a function, and build a new value there"
 
-let word_cut st index = Edits.deletion (S.text st) { start = Tokens.start_offset (S.tokens st) index; stop = Tokens.end_offset (S.tokens st) index } Edits.Spaces_after
-
-let add_argument_hold st index (hold : Kava_types.hold) =
-  let held = { Reader_facts.argument_offset = Tokens.start_offset (S.tokens st) index; hold } in
-  S.record st (fun b -> { b with argument_holds = held :: b.argument_holds })
-
-let handed_name st ~is_assigned ~is_whole ~fix =
+let handed_name st ~is_whole ~fix =
   let from = S.at st in
   let named = Tokens.next from in
   let name = match (S.token_at st named).kind with Name word when is_whole -> word | _ -> S.refuse st fix in
   (match S.code st with Ordinary -> () | Ghostly | Clausal -> S.refuse st "a ghost or a clause can't hand a value over");
   S.add_use st ~index:named ~name ~role:Handed;
-  if not is_assigned then begin
-    S.add_cuts st [ word_cut st from ];
-    add_argument_hold st named Owned
-  end;
   S.set_place st (Tokens.plus from 2)
 
 let handover st =
   let is_whole : bool = match (S.token_at st (Tokens.plus (S.at st) 2)).kind with Punct ("," | ")") -> true | _ -> false in
-  handed_name st ~is_assigned:false ~is_whole ~fix:"`own` hands over a variable: write `own <name>`"
+  handed_name st ~is_whole ~fix:(Shared_refusal.refusal_text Handed_argument_name)
 
 let assigned_handover st =
   let after = S.token_at st (Tokens.plus (S.at st) 2) in
   let is_end : bool = match after.kind with Punct (";" | "," | ")" | "}") | End -> true | _ -> after.before = Lexer.New_line in
-  handed_name st ~is_assigned:true ~is_whole:is_end ~fix:(Shared_refusal.refusal_text Assigned_handover)
+  handed_name st ~is_whole:is_end ~fix:(Shared_refusal.refusal_text Assigned_handover)
 
 let lending_for_change st =
   let from = S.at st in
@@ -81,12 +71,10 @@ let lending_for_change st =
   let name =
     match ((S.token_at st named).kind, (S.token_at st (Tokens.plus from 2)).kind) with
     | Name word, Punct ("," | ")") -> word
-    | _ -> S.refuse st "`inout` lends a variable for change: write `inout <name>`"
+    | _ -> S.refuse st (Shared_refusal.refusal_text Inout_argument_name)
   in
   (match S.code st with Ordinary -> () | Ghostly | Clausal -> S.refuse st "a ghost or a clause can't lend a value for change");
-  S.add_cuts st [ word_cut st from ];
   S.add_use st ~index:named ~name ~role:Read;
-  add_argument_hold st named In_out;
   S.set_place st (Tokens.plus from 2)
 
 let owned_marked st =
@@ -105,6 +93,3 @@ let held_word st =
   else if S.is_word st "inout" then In_out
   else Unheld
 
-let lent_marked st ~keyword ~first =
-  S.add_cuts st [ word_cut st keyword ];
-  add_argument_hold st first Lent

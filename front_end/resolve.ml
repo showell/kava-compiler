@@ -112,11 +112,11 @@ and expression (scopes : scopes) (tree : Ast.js_expression) : Ast.js_expression 
     | Logical (operator, left, right) -> down left ((fun left -> Logical (operator, left, each right)) :: above)
     | Member member -> down member.receiver ((fun receiver -> Member { member with receiver }) :: above)
     | Index index -> down index.receiver ((fun receiver -> Index { index with receiver; key = each index.key }) :: above)
-    | Call call -> down call.callee ((fun callee -> Call { call with callee; arguments = Long_lists.map (element scopes) call.arguments }) :: above)
+    | Call call -> down call.callee ((fun callee -> Call { call with callee; arguments = Long_lists.map (argument scopes) call.arguments }) :: above)
     | Optional_member member -> down member.receiver ((fun receiver -> Optional_member { member with receiver }) :: above)
     | Optional_index index -> down index.receiver ((fun receiver -> Optional_index { index with receiver; key = each index.key }) :: above)
     | Optional_call call ->
-      down call.callee ((fun callee -> Optional_call { call with callee; arguments = Long_lists.map (element scopes) call.arguments }) :: above)
+      down call.callee ((fun callee -> Optional_call { call with callee; arguments = Long_lists.map (argument scopes) call.arguments }) :: above)
     | Chain chain -> down chain ((fun chain -> Chain chain) :: above)
     | (Number _ | Text _ | Boolean _ | Null | Undefined) as unchanged -> up unchanged
     | Template (texts, parts, places) -> up (Template (texts, Long_lists.map each parts, places))
@@ -145,6 +145,14 @@ and write (scopes : scopes) (given : Ast.js_write) : Ast.js_write =
 
 and element (scopes : scopes) (given : Ast.js_element) : Ast.js_element =
   match given with Single tree -> Single (expression scopes tree) | Spread (tree, site) -> Spread (expression scopes tree, site)
+
+and argument (scopes : scopes) (given : Ast.js_argument) : Ast.js_argument =
+  match given with
+  | Single tree -> Single (expression scopes tree)
+  | Spread (tree, site) -> Spread (expression scopes tree, site)
+  | Handed_argument tree -> Handed_argument (expression scopes tree)
+  | Inout_argument tree -> Inout_argument (expression scopes tree)
+  | Lent_argument { place; at } -> Lent_argument { place = expression scopes place; at }
 
 and function_definition : 'name. scopes -> 'name Ast.js_function_shape -> 'name Ast.js_function_shape =
  fun scopes definition ->

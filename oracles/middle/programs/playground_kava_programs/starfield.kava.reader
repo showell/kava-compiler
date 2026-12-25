@@ -99,7 +99,6 @@ functions	1	{name="frame", first=112, past=254}
 bodies_typed	2
 bodies_typed	0	{first=35, past=50, typed=false}
 bodies_typed	1	{first=112, past=254, typed=false}
-argument_holds	0
 drafted	0
 contracts	Proved
 contracted_functions	0

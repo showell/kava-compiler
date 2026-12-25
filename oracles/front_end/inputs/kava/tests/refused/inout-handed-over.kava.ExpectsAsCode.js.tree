@@ -37,7 +37,7 @@ n	16	1	Name
 a	17	1	grab
 a	17	2	Local	0	0
 a	17	3	5	1
-n	16	2	Single
+n	16	2	InoutArgument
 n	18	1	Name
 a	19	1	items
 a	19	2	Local	0	1

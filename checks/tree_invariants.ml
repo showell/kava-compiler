@@ -44,7 +44,7 @@ let rec expression (v : visitor) (e : Ast.js_expression) =
       | Written (Nested (Update { target = written; position; operator_position; _ })) -> at position; at operator_position; [ target v written ]
       | Member { receiver; key; position; _ } | Optional_member { receiver; key; position; _ } -> v.on_position (Some key) position; [ each receiver ]
       | Index { receiver; key; position; _ } | Optional_index { receiver; key; position; _ } -> at position; [ each receiver; each key ]
-      | Call { callee; arguments; position; _ } | Optional_call { callee; arguments; position; _ } ->
+      | Call { callee; arguments; position; _ } | Optional_call { callee; arguments; position; _ } -> let arguments = Ast.argument_elements arguments in
         at position; each callee :: Long_lists.map (element v) arguments
       | Chain inner -> [ each inner ]
       | Function definition -> [ function_shape v definition ]
@@ -269,7 +269,7 @@ let operands (e : Ast.js_expression) : Ast.js_expression list =
   | Written (Nested (Update { target; _ })) -> target_operands target
   | Member { receiver; _ } | Optional_member { receiver; _ } -> [ receiver ]
   | Index { receiver; key; _ } | Optional_index { receiver; key; _ } -> [ receiver; key ]
-  | Call { callee; arguments; _ } | Optional_call { callee; arguments; _ } -> callee :: element_values arguments
+  | Call { callee; arguments; _ } | Optional_call { callee; arguments; _ } -> let arguments = Ast.argument_elements arguments in callee :: element_values arguments
   | Chain inner -> [ inner ]
   | Function definition -> (match definition.statements with [ Return body ] -> [ body ] | _ -> [])
   | Written (Nested (Destructure (_, (Plain_value value | Handed_value value), _))) -> [ value ]
@@ -802,7 +802,7 @@ let check_bindings (resolved : Resolve.js_resolved_program) =
         | Written (Nested (Update { target = written; _ })) -> [ target stack written ]
         | Member { receiver; _ } | Optional_member { receiver; _ } -> [ each receiver ]
         | Index { receiver; key; _ } | Optional_index { receiver; key; _ } -> [ each receiver; each key ]
-        | Call { callee; arguments; _ } | Optional_call { callee; arguments; _ } -> each callee :: Long_lists.map (element stack) arguments
+        | Call { callee; arguments; _ } | Optional_call { callee; arguments; _ } -> let arguments = Ast.argument_elements arguments in each callee :: Long_lists.map (element stack) arguments
         | Chain inner -> [ each inner ]
         | Function definition -> [ function_shape stack definition ]
         | Written (Nested (Destructure (bound, (Plain_value value | Handed_value value), _))) -> [ pattern stack bound; each value ])

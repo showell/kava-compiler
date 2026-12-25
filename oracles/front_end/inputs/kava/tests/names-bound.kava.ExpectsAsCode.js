@@ -11,7 +11,7 @@ own let x: string[] = ["a"];
   const x: string[] = ["b"];
   print_line(`${x.length}`);
 }
-print_line(`${keep(    x)}`);
+print_line(`${keep(own x)}`);
 
 // The block's `f` is called early; the top-level `f`, after `K`.
 function f(): number {

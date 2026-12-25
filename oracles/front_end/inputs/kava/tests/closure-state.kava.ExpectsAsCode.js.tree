@@ -177,7 +177,7 @@ n	65	1	Name
 a	66	1	add
 a	66	2	Local	0	0
 a	66	3	27	1
-n	65	2	Single
+n	65	2	InoutArgument
 n	67	1	Name
 a	68	1	checksum
 a	68	2	Local	0	3

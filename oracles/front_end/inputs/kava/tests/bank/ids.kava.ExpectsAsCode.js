@@ -49,9 +49,9 @@ function checksum(lent accounts: Account[]): i64 {
 function transfers(own accounts: Account[], inout ledger: Ledger, inout random: Random, from: i64, to: i64): own Account[] {
   let step: i64 = from;
   while (step < to) {
-    const payer: i64 = next(      random) % COUNT;
-    const payee: i64 = next(      random) % COUNT;
-    const amount: i64 = next(      random) % MAX_AMOUNT + 1;
+    const payer: i64 = next(inout random) % COUNT;
+    const payee: i64 = next(inout random) % COUNT;
+    const amount: i64 = next(inout random) % MAX_AMOUNT + 1;
     if (payer !== payee) {
       // Copies of the two accounts, by one walk: an item read
       // `accounts[k]` isn't proved yet, and a helper would take `lent
@@ -74,7 +74,7 @@ function transfers(own accounts: Account[], inout ledger: Ledger, inout random: 
     step = step + 1;
     if (step % AUDIT_EVERY === 0) {
       ledger.audits += 1;
-      if (audit(     accounts) !== ledger.total) ledger.unbalanced += 1;
+      if (audit(lent accounts) !== ledger.total) ledger.unbalanced += 1;
     }
   }
   return accounts;
@@ -87,15 +87,15 @@ function race() {
     accounts.push({ balance: opening(i), deposits: 0, withdrawals: 0, declined: 0 });
     i = i + 1;
   }
-  own let ledger: Ledger = { total: audit(     accounts), audits: 0, unbalanced: 0 };
+  own let ledger: Ledger = { total: audit(lent accounts), audits: 0, unbalanced: 0 };
   own let random: Random = { seed: SEED };
-  accounts = transfers(    accounts,       ledger,       random, 0, CHECK_AT);
-  const early: i64 = checksum(     accounts);
-  accounts = transfers(    accounts,       ledger,       random, CHECK_AT, TRANSFERS);
+  accounts = transfers(own accounts, inout ledger, inout random, 0, CHECK_AT);
+  const early: i64 = checksum(lent accounts);
+  accounts = transfers(own accounts, inout ledger, inout random, CHECK_AT, TRANSFERS);
 
   print_line(early === CHECKSUM_AT ? "checksum after " + CHECK_AT + " transfers " + early + ", as expected" : "checksum after " + CHECK_AT + " transfers " + early + ", not " + CHECKSUM_AT);
   print_line("audits " + ledger.audits + ", unbalanced " + ledger.unbalanced);
-  print_line("made " + TRANSFERS + " transfers, final checksum " + checksum(     accounts));
+  print_line("made " + TRANSFERS + " transfers, final checksum " + checksum(lent accounts));
 }
 
 race();

@@ -425,7 +425,7 @@ and spine_step (code : Ast.expression) handling ~(below : Ownership_holds.reachi
   | Index { key; _ } | Optional_index { key; _ } -> (Lent, fun read -> expression key Lent read)
   | Chain _ -> (handling, Fun.id)
   | Optional_call { callee = Member { key = "take"; position = at; _ }; _ } -> refuse at "a `take` is called with its arguments at once: write `xs.take(i)`"
-  | Call { callee; arguments; position; _ } | Optional_call { callee; arguments; position; _ } ->
+  | Call { callee; arguments; position; _ } | Optional_call { callee; arguments; position; _ } -> let arguments = Ast.argument_elements arguments in
     let receiver_handling = match callee with Member { key; _ } when Ownership_handlings.is_self_giving_method key -> Kept | _ -> Lent in
     (receiver_handling, fun called -> call callee arguments position ~receiver:below ~callee_ids:(fun () -> Ownership_handlings.callee_ids callee ~child_ids) flow called)
   | _ -> invalid_arg "Ownership_walk.spine_step: a spine's foot has no child"

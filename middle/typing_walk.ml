@@ -379,7 +379,7 @@ and expression_walked (state : State.t) (code : Ast.expression) (want : want) : 
     let known = either state ~left:yes ~left_known:yes_known ~right:no ~right_known:otherwise_known ~want ~operator:Conditional_join in
     (match (known, test_end) with Literal, Some test_end -> State.literal_end_kept state ~bucket:(literal_bucket code) code test_end | _ -> ());
     known
-  | Call { callee; arguments; position; span } ->
+  | Call { callee; arguments; position; span } -> let arguments = Ast.argument_elements arguments in
     let known = call_type state ~code ~callee ~arguments ~at:position ~span:(edits_span span) in
     site_kept state Call position known;
     known
@@ -429,7 +429,7 @@ and spine (state : State.t) (code : Ast.expression) (want : want) : known =
         let known = index_known state ~code:node ~receiver ~key ~at:position ~span ~here left_known in
         site_kept state Index_read position known;
         known
-      | Call { callee = Member { receiver; key; _ }; arguments; position; span } ->
+      | Call { callee = Member { receiver; key; _ }; arguments; position; span } -> let arguments = Ast.argument_elements arguments in
         let known = method_call ~receiver_known:left_known state ~code:node ~receiver ~method_name:key ~arguments ~at:position ~span:(edits_span span) in
         site_kept state Call position known;
         known

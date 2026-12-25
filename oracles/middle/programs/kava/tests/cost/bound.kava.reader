@@ -367,7 +367,6 @@ bodies_typed	17	{first=651, past=656, typed=true}
 bodies_typed	18	{first=629, past=665, typed=true}
 bodies_typed	19	{first=693, past=699, typed=true}
 bodies_typed	20	{first=706, past=713, typed=false}
-argument_holds	0
 drafted	0
 contracts	Proved
 contracted_functions	5

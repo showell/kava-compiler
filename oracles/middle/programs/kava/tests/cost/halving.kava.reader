@@ -72,7 +72,6 @@ functions	0	{name="first_at_least", first=23, past=89}
 bodies_typed	2
 bodies_typed	0	{first=23, past=89, typed=true}
 bodies_typed	1	{first=96, past=132, typed=false}
-argument_holds	0
 drafted	0
 contracts	Proved
 contracted_functions	0

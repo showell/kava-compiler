@@ -33,7 +33,6 @@ functions	1	{name="g", first=21, past=41}
 bodies_typed	2
 bodies_typed	0	{first=6, past=13, typed=false}
 bodies_typed	1	{first=21, past=41, typed=true}
-argument_holds	0
 drafted	0
 contracts	Proved
 contracted_functions	0

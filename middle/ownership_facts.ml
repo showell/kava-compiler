@@ -47,7 +47,7 @@ let added what table key item =
   if Hashtbl.mem table key then invalid_arg (Printf.sprintf "Ownership_facts: two %s at byte %d, a fault of kava's own" what key);
   Hashtbl.add table key item
 
-let facts (reader : Reader_facts.t) (types : Tree_types.t) : facts =
+let facts (types : Tree_types.t) : facts =
   let parameter_shapes (signed : Typing_shapes.function_types) = Long_lists.map (fun (parameter : Typing_shapes.parameter_types) -> parameter.shape) signed.parameters in
   let owned = Hashtbl.create 64 in
   List.iter
@@ -61,10 +61,7 @@ let facts (reader : Reader_facts.t) (types : Tree_types.t) : facts =
       added "functions' parameter holds" parameters held.function_offset { holds = held.holds; shapes })
     types.parameter_holds;
   let arguments = Hashtbl.create 64 in
-  List.iter
-    (fun (held : Reader_facts.argument_hold) -> added "argument holds" arguments held.argument_offset held.hold)
-    reader.argument_holds;
-  List.iter (fun offset -> added "argument holds" arguments offset Kava_types.Owned) types.handed;
+  List.iter (fun (offset, hold) -> added "argument holds" arguments offset hold) types.argument_holds;
   let results = Hashtbl.create 64 in
   Hashtbl.iter
     (fun offset (signed : Typing_shapes.function_types) ->

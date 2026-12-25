@@ -53,11 +53,12 @@ n	23	1	Name
 a	24	1	keep
 a	24	2	Local	0	0
 a	24	3	3	15
-n	23	2	Single
+n	23	2	LentArgument
 n	25	1	Name
 a	26	1	items
 a	26	2	Local	0	1
 a	26	3	3	25
+a	25	2	3	25
 a	23	3	3	19
 a	22	3	3	13
 a	19	3	3	11

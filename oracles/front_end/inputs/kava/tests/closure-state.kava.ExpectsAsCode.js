@@ -24,7 +24,7 @@ function counter() {
 }
 
 const checksum: Checksum = { sum: 7 };
-add(      checksum, "harbor");
+add(inout checksum, "harbor");
 const ticks = counter();
 ticks();
 print_untyped(checksum.sum, ticks(), byAge(40, 30));

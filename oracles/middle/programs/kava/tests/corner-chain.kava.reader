@@ -173,7 +173,6 @@ bodies_typed	3
 bodies_typed	0	{first=28, past=76, typed=true}
 bodies_typed	1	{first=105, past=140, typed=true}
 bodies_typed	2	{first=157, past=304, typed=true}
-argument_holds	0
 drafted	0
 contracts	Proved
 contracted_functions	0

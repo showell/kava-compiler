@@ -72,9 +72,9 @@ let of_program (read : Kava_program.read) (facts : Program_facts.t) (escapes : E
     | A_write (Assign { target = To_member (receiver, _) | To_index { receiver; _ }; value = (Plain_value value | Handed_value value); _ })
       when is_in_held held_bindings receiver -> new_value value
     | An_expression (Call { callee = Member { receiver; key; _ }; arguments; _ })
-      when is_storing_method key && is_in_held held_bindings receiver ->
+      when is_storing_method key && is_in_held held_bindings receiver -> let arguments = Ast.argument_elements arguments in
         List.iter (function Ast.Single x -> new_value x | Spread _ -> ()) arguments
-    | An_expression (Call { callee = Name (_, Local { binding; _ }, _); arguments; _ }) when Program_facts.Binding_table.mem facts.functions binding ->
+    | An_expression (Call { callee = Name (_, Local { binding; _ }, _); arguments; _ }) when Program_facts.Binding_table.mem facts.functions binding -> let arguments = Ast.argument_elements arguments in
         let _, (f : Program_facts.top_function) = Program_facts.Binding_table.find facts.functions binding in
         List.iteri
           (fun i argument -> match argument with Ast.Single x when B.mem owner_bindings (Binding.nth f.definition.base i) -> new_value x | _ -> ())
@@ -82,7 +82,7 @@ let of_program (read : Kava_program.read) (facts : Program_facts.t) (escapes : E
     | _ -> ()
   in
   Tree_nodes.iter visit read.compilers_tree.statements;
-  let ownership = Ownership_facts.facts read.typed.ruled.owned.reader read.typed.ruled.owned.types in
+  let ownership = Ownership_facts.facts read.typed.ruled.owned.types in
   List.iter
     (fun (f : Program_facts.top_function) ->
       if (Ownership_facts.result_at ownership f.definition.position).is_owned then

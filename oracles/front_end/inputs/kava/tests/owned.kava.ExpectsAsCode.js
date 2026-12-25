@@ -28,7 +28,7 @@ function built(n) {
 }
 
 own const items = [1, 2];
-push3(      items);
-print_line(`${total(     items)} ${items.length}`);
-print_line(`${keep(    items)}`);
+push3(inout items);
+print_line(`${total(lent items)} ${items.length}`);
+print_line(`${keep(own items)}`);
 print_line(`${built(3)}`);

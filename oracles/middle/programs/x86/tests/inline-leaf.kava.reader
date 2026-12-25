@@ -111,7 +111,6 @@ bodies_typed	0	{first=11, past=32, typed=false}
 bodies_typed	1	{first=41, past=57, typed=false}
 bodies_typed	2	{first=64, past=85, typed=false}
 bodies_typed	3	{first=91, past=271, typed=false}
-argument_holds	0
 drafted	0
 contracts	Proved
 contracted_functions	0

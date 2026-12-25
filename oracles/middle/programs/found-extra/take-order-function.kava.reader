@@ -1,7 +1,6 @@
 kava-reader 1
 file	"take-order-function.kava"
-strip_edits	1
-strip_edits	0	{start=256, end=262, text=""}
+strip_edits	0
 uses	14
 uses	0	{name="xs", index=2, line=2, column=11, role=Bound, code=Ordinary}
 uses	1	{name="a", index=19, line=3, column=7, role=Bound, code=Ordinary}
@@ -34,8 +33,6 @@ functions	1
 functions	0	{name="pop", first=35, past=43}
 bodies_typed	1
 bodies_typed	0	{first=35, past=43, typed=false}
-argument_holds	1
-argument_holds	0	{index=54, hold=InOut}
 drafted	0
 contracts	Proved
 contracted_functions	0

@@ -173,7 +173,6 @@ functions	1
 functions	0	{name="hash", first=152, past=201}
 bodies_typed	1
 bodies_typed	0	{first=152, past=201, typed=false}
-argument_holds	0
 drafted	0
 contracts	Proved
 contracted_functions	0

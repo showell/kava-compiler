@@ -154,7 +154,7 @@ let tree_facts (program : Ast.program) : tree_facts =
           else match callee with Member _ | Optional_member _ -> Stored | _ -> Own_argument
         in
         expression callee;
-        arguments ~into items
+        arguments ~into (Ast.argument_elements items)
       | Function definition -> func definition
       | Template (_, parts, _) -> List.iter read parts
       | Unary { operand; _ } -> expression operand

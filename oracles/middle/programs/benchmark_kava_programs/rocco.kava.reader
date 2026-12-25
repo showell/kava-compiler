@@ -1,6 +1,6 @@
 kava-reader 1
 file	"rocco.kava"
-strip_edits	137
+strip_edits	117
 strip_edits	0	{start=1870, end=1875, text=""}
 strip_edits	1	{start=1896, end=1901, text=""}
 strip_edits	2	{start=1920, end=1925, text=""}
@@ -74,70 +74,50 @@ strip_edits	69	{start=7743, end=7753, text=""}
 strip_edits	70	{start=7772, end=7777, text=""}
 strip_edits	71	{start=7820, end=7827, text=""}
 strip_edits	72	{start=7892, end=7900, text=""}
-strip_edits	73	{start=7912, end=7917, text=""}
-strip_edits	74	{start=7954, end=7962, text=""}
-strip_edits	75	{start=7990, end=7995, text=""}
-strip_edits	76	{start=8031, end=8039, text=""}
-strip_edits	77	{start=8067, end=8072, text=""}
-strip_edits	78	{start=8189, end=8197, text=""}
-strip_edits	79	{start=8221, end=8226, text=""}
-strip_edits	80	{start=8272, end=8280, text=""}
-strip_edits	81	{start=8406, end=8411, text=""}
-strip_edits	82	{start=8449, end=8454, text=""}
-strip_edits	83	{start=8502, end=8509, text=""}
-strip_edits	84	{start=8576, end=8581, text=""}
-strip_edits	85	{start=8762, end=8768, text=""}
-strip_edits	86	{start=8769, end=8779, text=""}
-strip_edits	87	{start=9090, end=9096, text=""}
-strip_edits	88	{start=9107, end=9117, text=""}
-strip_edits	89	{start=9118, end=9128, text=""}
-strip_edits	90	{start=9431, end=9437, text=""}
-strip_edits	91	{start=9448, end=9456, text=""}
-strip_edits	92	{start=9457, end=9471, text=""}
-strip_edits	93	{start=9643, end=9649, text=""}
-strip_edits	94	{start=9661, end=9669, text=""}
-strip_edits	95	{start=9670, end=9682, text=""}
-strip_edits	96	{start=10082, end=10090, text=""}
-strip_edits	97	{start=10104, end=10112, text=""}
-strip_edits	98	{start=10124, end=10131, text=""}
-strip_edits	99	{start=10138, end=10143, text=""}
-strip_edits	100	{start=10151, end=10156, text=""}
-strip_edits	101	{start=10157, end=10165, text=""}
-strip_edits	102	{start=10177, end=10185, text=""}
-strip_edits	103	{start=10203, end=10208, text=""}
-strip_edits	104	{start=10255, end=10260, text=""}
-strip_edits	105	{start=10271, end=10276, text=""}
-strip_edits	106	{start=10318, end=10323, text=""}
-strip_edits	107	{start=10347, end=10352, text=""}
-strip_edits	108	{start=10404, end=10409, text=""}
-strip_edits	109	{start=10438, end=10443, text=""}
-strip_edits	110	{start=10471, end=10476, text=""}
-strip_edits	111	{start=10518, end=10528, text=""}
-strip_edits	112	{start=10541, end=10546, text=""}
-strip_edits	113	{start=10557, end=10562, text=""}
-strip_edits	114	{start=10645, end=10650, text=""}
-strip_edits	115	{start=10694, end=10702, text=""}
-strip_edits	116	{start=10716, end=10721, text=""}
-strip_edits	117	{start=10740, end=10745, text=""}
-strip_edits	118	{start=11180, end=11185, text=""}
-strip_edits	119	{start=11191, end=11196, text=""}
-strip_edits	120	{start=11197, end=11202, text=""}
-strip_edits	121	{start=11314, end=11320, text=""}
-strip_edits	122	{start=11337, end=11342, text=""}
-strip_edits	123	{start=11380, end=11385, text=""}
-strip_edits	124	{start=11423, end=11428, text=""}
-strip_edits	125	{start=11601, end=11608, text=""}
-strip_edits	126	{start=11781, end=11789, text=""}
-strip_edits	127	{start=11814, end=11822, text=""}
-strip_edits	128	{start=11841, end=11846, text=""}
-strip_edits	129	{start=11893, end=11898, text=""}
-strip_edits	130	{start=11939, end=11944, text=""}
-strip_edits	131	{start=11975, end=11983, text=""}
-strip_edits	132	{start=12001, end=12006, text=""}
-strip_edits	133	{start=12053, end=12059, text=""}
-strip_edits	134	{start=12067, end=12073, text=""}
-strip_edits	135	{start=12081, end=12086, text=""}
-strip_edits	136	{start=12199, end=12204, text=""}
+strip_edits	73	{start=7954, end=7962, text=""}
+strip_edits	74	{start=8031, end=8039, text=""}
+strip_edits	75	{start=8189, end=8197, text=""}
+strip_edits	76	{start=8272, end=8280, text=""}
+strip_edits	77	{start=8449, end=8454, text=""}
+strip_edits	78	{start=8502, end=8509, text=""}
+strip_edits	79	{start=8762, end=8768, text=""}
+strip_edits	80	{start=8769, end=8779, text=""}
+strip_edits	81	{start=9090, end=9096, text=""}
+strip_edits	82	{start=9107, end=9117, text=""}
+strip_edits	83	{start=9118, end=9128, text=""}
+strip_edits	84	{start=9431, end=9437, text=""}
+strip_edits	85	{start=9448, end=9456, text=""}
+strip_edits	86	{start=9457, end=9471, text=""}
+strip_edits	87	{start=9643, end=9649, text=""}
+strip_edits	88	{start=9661, end=9669, text=""}
+strip_edits	89	{start=9670, end=9682, text=""}
+strip_edits	90	{start=10082, end=10090, text=""}
+strip_edits	91	{start=10104, end=10112, text=""}
+strip_edits	92	{start=10124, end=10131, text=""}
+strip_edits	93	{start=10138, end=10143, text=""}
+strip_edits	94	{start=10151, end=10156, text=""}
+strip_edits	95	{start=10157, end=10165, text=""}
+strip_edits	96	{start=10177, end=10185, text=""}
+strip_edits	97	{start=10203, end=10208, text=""}
+strip_edits	98	{start=10347, end=10352, text=""}
+strip_edits	99	{start=10471, end=10476, text=""}
+strip_edits	100	{start=10518, end=10528, text=""}
+strip_edits	101	{start=10645, end=10650, text=""}
+strip_edits	102	{start=10694, end=10702, text=""}
+strip_edits	103	{start=11180, end=11185, text=""}
+strip_edits	104	{start=11191, end=11196, text=""}
+strip_edits	105	{start=11197, end=11202, text=""}
+strip_edits	106	{start=11314, end=11320, text=""}
+strip_edits	107	{start=11337, end=11342, text=""}
+strip_edits	108	{start=11380, end=11385, text=""}
+strip_edits	109	{start=11423, end=11428, text=""}
+strip_edits	110	{start=11601, end=11608, text=""}
+strip_edits	111	{start=11781, end=11789, text=""}
+strip_edits	112	{start=11814, end=11822, text=""}
+strip_edits	113	{start=11841, end=11846, text=""}
+strip_edits	114	{start=11975, end=11983, text=""}
+strip_edits	115	{start=12001, end=12006, text=""}
+strip_edits	116	{start=12199, end=12204, text=""}
 uses	609
 uses	0	{name="ROUNDS", index=1, line=30, column=7, role=Bound, code=Ordinary}
 uses	1	{name="NODES", index=8, line=31, column=7, role=Bound, code=Ordinary}
@@ -871,27 +851,6 @@ bodies_typed	19	{first=1734, past=1751, typed=true}
 bodies_typed	20	{first=1785, past=2014, typed=true}
 bodies_typed	21	{first=2029, past=2057, typed=true}
 bodies_typed	22	{first=2065, past=2287, typed=true}
-argument_holds	20
-argument_holds	0	{index=1329, hold=Lent}
-argument_holds	1	{index=1347, hold=Lent}
-argument_holds	2	{index=1366, hold=Lent}
-argument_holds	3	{index=1405, hold=Lent}
-argument_holds	4	{index=1452, hold=Lent}
-argument_holds	5	{index=1505, hold=Lent}
-argument_holds	6	{index=1817, hold=Lent}
-argument_holds	7	{index=1823, hold=Lent}
-argument_holds	8	{index=1840, hold=Lent}
-argument_holds	9	{index=1871, hold=Lent}
-argument_holds	10	{index=1884, hold=Lent}
-argument_holds	11	{index=1917, hold=Lent}
-argument_holds	12	{index=1923, hold=Lent}
-argument_holds	13	{index=1978, hold=Lent}
-argument_holds	14	{index=1986, hold=Lent}
-argument_holds	15	{index=2183, hold=Lent}
-argument_holds	16	{index=2199, hold=Lent}
-argument_holds	17	{index=2240, hold=InOut}
-argument_holds	18	{index=2243, hold=InOut}
-argument_holds	19	{index=2246, hold=Lent}
 drafted	0
 contracts	Proved
 contracted_functions	0

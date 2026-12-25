@@ -68,7 +68,7 @@ n	25	1	Name
 a	26	1	append
 a	26	2	Local	0	0
 a	26	3	5	1
-n	25	2	Single
+n	25	2	InoutArgument
 n	27	1	Name
 a	28	1	items
 a	28	2	Local	0	1

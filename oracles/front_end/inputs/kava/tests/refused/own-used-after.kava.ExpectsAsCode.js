@@ -4,6 +4,6 @@ function push(own xs: number[], x: number): own number[] {
 }
 
 own let a = [1, 2, 3];
-let b = push(    a, 4);
+let b = push(own a, 4);
 print_line(`${a}`);
 print_line(`${b}`);

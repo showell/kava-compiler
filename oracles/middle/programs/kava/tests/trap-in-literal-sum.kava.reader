@@ -47,7 +47,6 @@ functions	1	{name="doubled", first=63, past=78}
 bodies_typed	2
 bodies_typed	0	{first=10, past=52, typed=true}
 bodies_typed	1	{first=63, past=78, typed=true}
-argument_holds	0
 drafted	0
 contracts	Proved
 contracted_functions	0

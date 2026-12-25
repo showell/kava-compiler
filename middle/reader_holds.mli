@@ -16,4 +16,3 @@ val held_word : Reader_state.t -> held_word
 
 val loan_outside_call_fault : Reader_state.t -> string
 
-val lent_marked : Reader_state.t -> keyword:Tokens.index -> first:Tokens.index -> unit

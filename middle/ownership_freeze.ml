@@ -37,7 +37,7 @@ let rec reached (code : Ast.expression) : reach =
   | Index { receiver; _ } | Optional_index { receiver; _ } -> stepped receiver Item
   | Chain inner -> reached inner
   | Call { callee = Member { receiver; key; _ }; _ } when Ownership_holds.is_part_method key -> stepped receiver Item
-  | Call { callee = Member { receiver; key; _ }; arguments; _ } when is_items_method key ->
+  | Call { callee = Member { receiver; key; _ }; arguments; _ } when is_items_method key -> let arguments = Ast.argument_elements arguments in
     union (reached receiver :: (if key = "concat" then elements arguments else []))
   | Conditional (_, yes, no) -> union [ reached yes; reached no ]
   | Logical (_, left, right) -> union [ reached left; reached right ]
@@ -121,7 +121,7 @@ let changes ~(frozen : Binding.t * step list) ~(judged : judged) (statements : A
       match node with
       | A_write (Assign { target; position; span; _ }) -> stored target position span "this assignment"
       | A_write (Update { target; position; span; _ }) -> stored target position span "this update"
-      | An_expression (Call { callee; arguments; span; _ }) | An_expression (Optional_call { callee; arguments; span; _ }) ->
+      | An_expression (Call { callee; arguments; span; _ }) | An_expression (Optional_call { callee; arguments; span; _ }) -> let arguments = Ast.argument_elements arguments in
         (match called_method callee with
          | Some (receiver, key, position)
            when Ownership_holds.is_changing_method key && reaches ~item_roots:judged.item_roots frozen receiver [] ->
@@ -156,7 +156,7 @@ let root_handed ~(root : Binding.t) ~(argument_hold : Source_position.t -> Kava_
       | A_write (Assign { target = To_name _; value = Plain_value value | Handed_value value; _ }) -> met value (Printf.sprintf "giving `%s` to another name")
       | An_expression (Array_lit (items, _)) -> List.iter (function Ast.Single x -> met x (Printf.sprintf "putting `%s` in an array") | Spread _ -> ()) items
       | An_expression (Object_lit (parts, _)) -> List.iter (function Ast.Field { value; _ } -> met value (Printf.sprintf "putting `%s` in a record") | Object_spread _ -> ()) parts
-      | An_expression (Call { arguments; _ }) | An_expression (Optional_call { arguments; _ }) ->
+      | An_expression (Call { arguments; _ }) | An_expression (Optional_call { arguments; _ }) -> let arguments = Ast.argument_elements arguments in
         List.iter
           (fun (argument : Ast.element) ->
             match argument with

@@ -1,6 +1,6 @@
 kava-reader 1
 file	"bank.kava"
-strip_edits	69
+strip_edits	56
 strip_edits	0	{start=1153, end=1158, text=""}
 strip_edits	1	{start=1183, end=1188, text=""}
 strip_edits	2	{start=1206, end=1211, text=""}
@@ -39,37 +39,24 @@ strip_edits	34	{start=3131, end=3136, text=""}
 strip_edits	35	{start=3144, end=3149, text=""}
 strip_edits	36	{start=3150, end=3159, text=""}
 strip_edits	37	{start=3169, end=3174, text=""}
-strip_edits	38	{start=3258, end=3264, text=""}
-strip_edits	39	{start=3343, end=3349, text=""}
-strip_edits	40	{start=3356, end=3361, text=""}
-strip_edits	41	{start=3369, end=3374, text=""}
-strip_edits	42	{start=3375, end=3384, text=""}
-strip_edits	43	{start=3394, end=3399, text=""}
-strip_edits	44	{start=3483, end=3489, text=""}
-strip_edits	45	{start=3701, end=3707, text=""}
-strip_edits	46	{start=3713, end=3718, text=""}
-strip_edits	47	{start=3722, end=3727, text=""}
-strip_edits	48	{start=3728, end=3738, text=""}
-strip_edits	49	{start=3751, end=3756, text=""}
-strip_edits	50	{start=3802, end=3807, text=""}
-strip_edits	51	{start=3816, end=3822, text=""}
-strip_edits	52	{start=3852, end=3857, text=""}
-strip_edits	53	{start=3866, end=3872, text=""}
-strip_edits	54	{start=3903, end=3908, text=""}
-strip_edits	55	{start=3917, end=3923, text=""}
-strip_edits	56	{start=3984, end=3990, text=""}
-strip_edits	57	{start=4022, end=4028, text=""}
-strip_edits	58	{start=4154, end=4159, text=""}
-strip_edits	59	{start=4290, end=4301, text=""}
-strip_edits	60	{start=4315, end=4320, text=""}
-strip_edits	61	{start=4439, end=4444, text=""}
-strip_edits	62	{start=4453, end=4458, text=""}
-strip_edits	63	{start=4483, end=4489, text=""}
-strip_edits	64	{start=4611, end=4615, text=""}
-strip_edits	65	{start=4648, end=4653, text=""}
-strip_edits	66	{start=4665, end=4670, text=""}
-strip_edits	67	{start=4705, end=4709, text=""}
-strip_edits	68	{start=5093, end=5098, text=""}
+strip_edits	38	{start=3343, end=3349, text=""}
+strip_edits	39	{start=3356, end=3361, text=""}
+strip_edits	40	{start=3369, end=3374, text=""}
+strip_edits	41	{start=3375, end=3384, text=""}
+strip_edits	42	{start=3394, end=3399, text=""}
+strip_edits	43	{start=3701, end=3707, text=""}
+strip_edits	44	{start=3713, end=3718, text=""}
+strip_edits	45	{start=3722, end=3727, text=""}
+strip_edits	46	{start=3728, end=3738, text=""}
+strip_edits	47	{start=3751, end=3756, text=""}
+strip_edits	48	{start=3802, end=3807, text=""}
+strip_edits	49	{start=3852, end=3857, text=""}
+strip_edits	50	{start=3903, end=3908, text=""}
+strip_edits	51	{start=4290, end=4301, text=""}
+strip_edits	52	{start=4315, end=4320, text=""}
+strip_edits	53	{start=4439, end=4444, text=""}
+strip_edits	54	{start=4483, end=4489, text=""}
+strip_edits	55	{start=4648, end=4653, text=""}
 uses	216
 uses	0	{name="TRANSFERS", index=1, line=22, column=7, role=Bound, code=Ordinary}
 uses	1	{name="COUNT", index=8, line=23, column=7, role=Bound, code=Ordinary}
@@ -366,20 +353,6 @@ bodies_typed	7	{first=461, past=500, typed=true}
 bodies_typed	8	{first=520, past=563, typed=true}
 bodies_typed	9	{first=584, past=717, typed=true}
 bodies_typed	10	{first=723, past=921, typed=false}
-argument_holds	13
-argument_holds	0	{index=488, hold=InOut}
-argument_holds	1	{index=547, hold=InOut}
-argument_holds	2	{index=606, hold=InOut}
-argument_holds	3	{index=619, hold=InOut}
-argument_holds	4	{index=632, hold=InOut}
-argument_holds	5	{index=648, hold=InOut}
-argument_holds	6	{index=658, hold=InOut}
-argument_holds	7	{index=693, hold=Lent}
-argument_holds	8	{index=780, hold=Lent}
-argument_holds	9	{index=824, hold=Owned}
-argument_holds	10	{index=839, hold=Lent}
-argument_holds	11	{index=849, hold=Owned}
-argument_holds	12	{index=915, hold=Lent}
 drafted	0
 contracts	Proved
 contracted_functions	0

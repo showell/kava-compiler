@@ -58,7 +58,7 @@ let rec expression w (e : expression) =
   (match e with
    | Array_lit (items, _) -> List.iter (function Single x -> kept x | Spread _ -> ()) items
    | Object_lit (parts, _) -> List.iter (function Field { value; _ } -> kept value | Object_spread _ -> ()) parts
-   | Call { callee = Member { key = "push" | "unshift"; _ }; arguments; _ } -> List.iter (function Single x -> kept x | Spread _ -> ()) arguments
+   | Call { callee = Member { key = "push" | "unshift"; _ }; arguments; _ } -> let arguments = Ast.argument_elements arguments in List.iter (function Single x -> kept x | Spread _ -> ()) arguments
    | Call { callee = Member { receiver; key = "slice"; _ }; _ } when Node_kinds.natural w.facts receiver = Some (Value_kind.Array Kava_types.Text) -> met w Off_list
    | _ -> ());
   match e with
@@ -74,20 +74,20 @@ let rec expression w (e : expression) =
   | Index { receiver; key; _ } -> each [ receiver; key ]
   | Array_lit (items, _) -> elements items
   | Object_lit (parts, _) -> List.iter (function Field { value; _ } -> expression w value | Object_spread _ -> met w Off_list) parts
-  | Call { callee = Name (_, Local { binding; _ }, _); arguments; _ } when B.mem w.facts.functions binding ->
+  | Call { callee = Name (_, Local { binding; _ }, _); arguments; _ } when B.mem w.facts.functions binding -> let arguments = Ast.argument_elements arguments in
       let _, (f : Program_facts.top_function) = B.find w.facts.functions binding in
       met w (Call f.definition.name);
       elements arguments
-  | Call { arguments; _ } when Option.is_some (Global_conversions.number_argument e) -> elements arguments
-  | Call { callee = Name (("to_number" | "to_i32" | "to_i64" | "to_i32_wrapped" | "div_trunc" | "div_floor" | "index_of_starting_at"), (Global _ | Undeclared), _); arguments; _ } -> elements arguments
-  | Call { callee = Name (math_name, Global _, _); arguments; _ } when Builtin_table.is_math_function math_name -> elements arguments
-  | Call { callee; arguments; _ } when Ast.is_print_line callee ->
+  | Call { arguments; _ } when Option.is_some (Global_conversions.number_argument e) -> let arguments = Ast.argument_elements arguments in elements arguments
+  | Call { callee = Name (("to_number" | "to_i32" | "to_i64" | "to_i32_wrapped" | "div_trunc" | "div_floor" | "index_of_starting_at"), (Global _ | Undeclared), _); arguments; _ } -> let arguments = Ast.argument_elements arguments in elements arguments
+  | Call { callee = Name (math_name, Global _, _); arguments; _ } when Builtin_table.is_math_function math_name -> let arguments = Ast.argument_elements arguments in elements arguments
+  | Call { callee; arguments; _ } when Ast.is_print_line callee -> let arguments = Ast.argument_elements arguments in
       elements arguments
-  | Call { callee = Member { receiver; key = "push" | "unshift"; _ }; arguments; _ } ->
+  | Call { callee = Member { receiver; key = "push" | "unshift"; _ }; arguments; _ } -> let arguments = Ast.argument_elements arguments in
       expression w receiver;
       elements arguments
   | Call { callee = Member { key; _ }; _ } when Builtin_table.text_method_named key = Some Builtin_table.Split -> met w Off_list
-  | Call { callee = Member { receiver; key; _ }; arguments; _ } when Receiver_writes.keeps_nothing key ->
+  | Call { callee = Member { receiver; key; _ }; arguments; _ } when Receiver_writes.keeps_nothing key -> let arguments = Ast.argument_elements arguments in
       expression w receiver;
       elements arguments
   | _ -> met w Off_list

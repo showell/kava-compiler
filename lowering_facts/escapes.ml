@@ -403,7 +403,7 @@ and unboxed_value st u (e : expression) : int option =
         parts;
       Some n
   | Call { callee = Name (_, Local { binding; _ }, _); arguments; position; _ }
-    when Program_facts.Binding_table.mem st.function_units binding ->
+    when Program_facts.Binding_table.mem st.function_units binding -> let arguments = Ast.argument_elements arguments in
       st.near <- Some position;
       let callee = Program_facts.Binding_table.find st.function_units binding in
       let me = st.units.(u) in
@@ -421,12 +421,12 @@ and unboxed_value st u (e : expression) : int option =
            | None -> ());
           plain st a Use_argument);
       if is_heap (Program_facts.result_kind facts binding) then Some st.units.(callee).return_node else None
-  | Call { callee; arguments; position; _ } when Ast.is_print_line callee ->
+  | Call { callee; arguments; position; _ } when Ast.is_print_line callee -> let arguments = Ast.argument_elements arguments in
       st.near <- Some position;
       elements_walked arguments ~each:(fun _ a -> ignore (value st u a); plain st a Use_printed);
       None
   | Call { callee = Member { receiver; key; _ }; arguments; position; _ }
-    when (match Node_kinds.natural facts receiver with Some (Array _) -> true | _ -> false) && (let w = array_method_write key in w.stores_arguments || w.grows <> Never) ->
+    when (match Node_kinds.natural facts receiver with Some (Array _) -> true | _ -> false) && (let w = array_method_write key in w.stores_arguments || w.grows <> Never) -> let arguments = Ast.argument_elements arguments in
       st.near <- Some position;
       let r = Option.get (value st u receiver) in
       elements_walked arguments ~each:(fun _ stored_value ->
@@ -434,11 +434,11 @@ and unboxed_value st u (e : expression) : int option =
           plain st stored_value Use_stored);
       receiver_written st u e ~receiver ~r:(Some r) ~position:(Some position) (array_method_write key);
       None
-  | Call { callee = Member { receiver; key = "sort"; _ }; arguments = [ Single (Name (_, Local { binding; _ }, _)) ]; _ }
+  | Call { callee = Member { receiver; key = "sort"; _ }; arguments = [ (Single (Name (_, Local { binding; _ }, _)) | Handed_argument (Name (_, Local { binding; _ }, _)) | Inout_argument (Name (_, Local { binding; _ }, _)) | Lent_argument { place = (Name (_, Local { binding; _ }, _)); _ }) ]; _ }
     when Program_facts.is_comparator facts binding ->
       ignore (value st u receiver);
       None
-  | Call { callee = Member { receiver; key = "slice"; _ }; arguments = [ Single a; Single b ]; position; _ }
+  | Call { callee = Member { receiver; key = "slice"; _ }; arguments = [ (Single a | Handed_argument a | Inout_argument a | Lent_argument { place = a; _ }); (Single b | Handed_argument b | Inout_argument b | Lent_argument { place = b; _ }) ]; position; _ }
     when (match Node_kinds.natural facts receiver with Some (Array _) -> true | _ -> false) ->
       let r = value st u receiver in
       ignore (value st u a);
@@ -446,18 +446,18 @@ and unboxed_value st u (e : expression) : int option =
       let n = site st u Array_sliced ~position:(Some position) e ~keys:[] in
       Option.iter (fun r -> union st (contents_class st r ~key:"") (contents_class st n ~key:"")) r;
       Some n
-  | Call { callee = Member { receiver; key = "join"; _ }; arguments = [ Single separator ]; position; _ } ->
+  | Call { callee = Member { receiver; key = "join"; _ }; arguments = [ (Single separator | Handed_argument separator | Inout_argument separator | Lent_argument { place = separator; _ }) ]; position; _ } ->
       ignore (value st u receiver);
       ignore (value st u separator);
       Some (site st u Joined ~position:(Some position) e ~keys:[])
-  | Call { callee = Member { receiver; key = "slice"; _ }; arguments = [ Single a; Single b ]; position; _ }
+  | Call { callee = Member { receiver; key = "slice"; _ }; arguments = [ (Single a | Handed_argument a | Inout_argument a | Lent_argument { place = a; _ }); (Single b | Handed_argument b | Inout_argument b | Lent_argument { place = b; _ }) ]; position; _ }
     when Node_kinds.natural facts receiver = Some Value_kind.Text ->
       ignore (value st u receiver);
       ignore (value st u a);
       ignore (value st u b);
       Some (site st u Sliced ~position:(Some position) e ~keys:[])
   | Call { callee = Member { receiver; key; _ }; arguments; position; _ }
-    when st.answers.fresh_string_method key && Node_kinds.natural facts receiver = Some Value_kind.Text ->
+    when st.answers.fresh_string_method key && Node_kinds.natural facts receiver = Some Value_kind.Text -> let arguments = Ast.argument_elements arguments in
       ignore (value st u receiver);
       elements_walked arguments ~each:(fun _ a -> ignore (value st u a));
       Some (site st u (if key = "split" then Split else Remade) ~position:(Some position) e ~keys:[])
@@ -467,14 +467,14 @@ and unboxed_value st u (e : expression) : int option =
       direct st a Use_argument ~is_known:false ~is_top_target:false;
       None
   | Call { callee = Name (name, (Global _ | Undeclared), _); arguments; _ }
-    when (match name with "to_number" | "to_i32" | "to_i64" | "to_i32_wrapped" | "div_trunc" | "div_floor" | "index_of_starting_at" -> true | _ -> Builtin_table.is_math_function name) && not (is_heap_value facts e) ->
+    when (match name with "to_number" | "to_i32" | "to_i64" | "to_i32_wrapped" | "div_trunc" | "div_floor" | "index_of_starting_at" -> true | _ -> Builtin_table.is_math_function name) && not (is_heap_value facts e) -> let arguments = Ast.argument_elements arguments in
       elements_walked arguments ~each:(fun _ a -> ignore (value st u a); direct st a Use_argument ~is_known:false ~is_top_target:false);
       None
-  | Call { callee = Member { receiver; key; _ }; arguments; _ } when Receiver_writes.keeps_nothing key && not (is_heap_value facts e) ->
+  | Call { callee = Member { receiver; key; _ }; arguments; _ } when Receiver_writes.keeps_nothing key && not (is_heap_value facts e) -> let arguments = Ast.argument_elements arguments in
       ignore (value st u receiver);
       elements_walked arguments ~each:(fun _ a -> ignore (value st u a); direct st a Use_argument ~is_known:false ~is_top_target:false);
       None
-  | Call { callee; arguments; _ } ->
+  | Call { callee; arguments; _ } -> let arguments = Ast.argument_elements arguments in
       (match callee with Member { receiver; _ } -> ignore (value st u receiver) | _ -> ());
       let answer = if is_heap_value facts e then Some (fresh st flag_unknown) else None in
       elements_walked arguments ~each:(fun _ a ->

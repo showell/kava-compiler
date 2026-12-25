@@ -1,6 +1,6 @@
 kava-reader 1
 file	"closure-state.kava"
-strip_edits	9
+strip_edits	8
 strip_edits	0	{start=461, end=490, text=""}
 strip_edits	1	{start=519, end=529, text=""}
 strip_edits	2	{start=535, end=543, text=""}
@@ -9,7 +9,6 @@ strip_edits	4	{start=672, end=677, text=""}
 strip_edits	5	{start=680, end=685, text=""}
 strip_edits	6	{start=686, end=691, text=""}
 strip_edits	7	{start=821, end=831, text=""}
-strip_edits	8	{start=850, end=856, text=""}
 uses	37
 uses	0	{name="add", index=10, line=10, column=10, role=Bound, code=Ordinary}
 uses	1	{name="checksum", index=13, line=10, column=20, role=Bound, code=Ordinary}
@@ -80,8 +79,6 @@ bodies_typed	1	{first=70, past=75, typed=true}
 bodies_typed	2	{first=91, past=97, typed=false}
 bodies_typed	3	{first=81, past=99, typed=false}
 bodies_typed	4	{first=155, past=165, typed=false}
-argument_holds	1
-argument_holds	0	{index=114, hold=InOut}
 drafted	0
 contracts	Proved
 contracted_functions	0

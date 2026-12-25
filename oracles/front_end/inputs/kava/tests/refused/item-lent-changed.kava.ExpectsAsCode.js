@@ -6,4 +6,4 @@ function f(lent rows) {
 }
 
 own const table = [[1]];
-print_line(`${f(     table)}`);
+print_line(`${f(lent table)}`);

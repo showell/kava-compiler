@@ -48,7 +48,6 @@ functions	0	{name="f", first=23, past=58}
 bodies_typed	2
 bodies_typed	0	{first=23, past=58, typed=true}
 bodies_typed	1	{first=65, past=70, typed=false}
-argument_holds	0
 drafted	0
 contracts	Proved
 contracted_functions	1

@@ -1,6 +1,6 @@
 kava-reader 1
 file	"shopping_cart_ownership.kava"
-strip_edits	16
+strip_edits	11
 strip_edits	0	{start=566, end=576, text=""}
 strip_edits	1	{start=582, end=590, text=""}
 strip_edits	2	{start=591, end=597, text=""}
@@ -11,12 +11,7 @@ strip_edits	6	{start=755, end=760, text=""}
 strip_edits	7	{start=1024, end=1034, text=""}
 strip_edits	8	{start=1035, end=1043, text=""}
 strip_edits	9	{start=1147, end=1157, text=""}
-strip_edits	10	{start=1168, end=1174, text=""}
-strip_edits	11	{start=1195, end=1201, text=""}
-strip_edits	12	{start=1221, end=1227, text=""}
-strip_edits	13	{start=1272, end=1277, text=""}
-strip_edits	14	{start=1469, end=1477, text=""}
-strip_edits	15	{start=1489, end=1493, text=""}
+strip_edits	10	{start=1469, end=1477, text=""}
 uses	42
 uses	0	{name="add", index=1, line=11, column=10, role=Bound, code=Ordinary}
 uses	1	{name="cart", index=4, line=11, column=20, role=Bound, code=Ordinary}
@@ -89,12 +84,6 @@ bodies_typed	3
 bodies_typed	0	{first=17, past=24, typed=true}
 bodies_typed	1	{first=42, past=68, typed=true}
 bodies_typed	2	{first=82, past=104, typed=true}
-argument_holds	5
-argument_holds	0	{index=119, hold=InOut}
-argument_holds	1	{index=127, hold=InOut}
-argument_holds	2	{index=135, hold=InOut}
-argument_holds	3	{index=146, hold=Lent}
-argument_holds	4	{index=170, hold=Owned}
 drafted	0
 contracts	Proved
 contracted_functions	0

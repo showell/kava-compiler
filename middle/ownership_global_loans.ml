@@ -44,7 +44,7 @@ let item_containers (statements : statement list) : Binding.t -> Binding.t list 
       match node with
       | Tree_nodes.A_statement (For_of loop) -> (
         match loop.pattern with Leaf (To_name (_, slot, _)) -> Option.iter (fun item -> add item (Ownership_freeze.roots loop.iterable)) (local slot) | _ -> ())
-      | An_expression (Call { callee; arguments; _ }) -> (
+      | An_expression (Call { callee; arguments; _ }) -> let arguments = Ast.argument_elements arguments in (
         match Ownership_freeze.called_method callee with
         | Some (receiver, _, _) ->
           List.iter
@@ -204,7 +204,7 @@ let loans_across t ~is_builtin_method ~argument_hold statements =
   Tree_nodes.iter
     (fun node ->
       match node with
-      | Tree_nodes.An_expression (Call { callee; arguments; _ } as call) ->
+      | Tree_nodes.An_expression (Call { callee; arguments; _ } as call) -> let arguments = Ast.argument_elements arguments in
         List.iter
           (fun (argument : element) ->
             match argument with

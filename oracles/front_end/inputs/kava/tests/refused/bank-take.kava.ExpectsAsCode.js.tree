@@ -116,7 +116,7 @@ a	52	2	Local	0	0
 a	52	3	13	1
 a	51	2	push
 a	51	3	13	9
-n	50	2	Single
+n	50	2	HandedArgument
 n	53	1	Name
 a	54	1	payer
 a	54	2	Local	0	2
@@ -131,7 +131,7 @@ a	58	2	Local	0	0
 a	58	3	14	1
 a	57	2	push
 a	57	3	14	9
-n	56	2	Single
+n	56	2	HandedArgument
 n	59	1	Name
 a	60	1	payee
 a	60	2	Local	0	1

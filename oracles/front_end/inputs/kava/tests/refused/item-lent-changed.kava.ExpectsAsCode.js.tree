@@ -81,11 +81,12 @@ n	34	1	Name
 a	35	1	f
 a	35	2	Local	0	0
 a	35	3	9	15
-n	34	2	Single
+n	34	2	LentArgument
 n	36	1	Name
 a	37	1	table
 a	37	2	Local	0	1
 a	37	3	9	22
+a	36	2	9	22
 a	34	3	9	16
 a	33	3	9	13
 a	30	3	9	11

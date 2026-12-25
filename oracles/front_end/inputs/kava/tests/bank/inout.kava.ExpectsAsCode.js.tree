@@ -724,7 +724,7 @@ n	261	1	Name
 a	262	1	withdraw
 a	262	2	Local	2	12
 a	262	3	73	29
-n	261	2	Single
+n	261	2	InoutArgument
 n	263	1	Name
 a	264	1	account
 a	264	2	Local	0	0
@@ -817,7 +817,7 @@ n	295	1	Name
 a	296	1	deposit
 a	296	2	Local	2	11
 a	296	3	82	22
-n	295	2	Single
+n	295	2	InoutArgument
 n	297	1	Name
 a	298	1	account
 a	298	2	Local	0	0
@@ -915,7 +915,7 @@ n	328	1	Name
 a	329	1	next
 a	329	2	Local	2	13
 a	329	3	90	24
-n	328	2	Single
+n	328	2	InoutArgument
 n	330	1	Name
 a	331	1	random
 a	331	2	Local	1	2
@@ -944,7 +944,7 @@ n	339	1	Name
 a	340	1	next
 a	340	2	Local	2	13
 a	340	3	91	24
-n	339	2	Single
+n	339	2	InoutArgument
 n	341	1	Name
 a	342	1	random
 a	342	2	Local	1	2
@@ -975,7 +975,7 @@ n	351	1	Name
 a	352	1	next
 a	352	2	Local	2	13
 a	352	3	92	25
-n	351	2	Single
+n	351	2	InoutArgument
 n	353	1	Name
 a	354	1	random
 a	354	2	Local	1	2
@@ -1010,7 +1010,7 @@ n	362	1	Name
 a	363	1	withdrawn
 a	363	2	Local	2	17
 a	363	3	93	28
-n	362	2	Single
+n	362	2	InoutArgument
 n	364	1	Name
 a	365	1	accounts
 a	365	2	Local	1	0
@@ -1032,7 +1032,7 @@ n	371	1	Name
 a	372	1	deposited
 a	372	2	Local	2	18
 a	372	3	93	70
-n	371	2	Single
+n	371	2	InoutArgument
 n	373	1	Name
 a	374	1	accounts
 a	374	2	Local	1	0
@@ -1108,11 +1108,12 @@ n	401	1	Name
 a	402	1	audit
 a	402	2	Local	2	15
 a	402	3	97	11
-n	401	2	Single
+n	401	2	LentArgument
 n	403	1	Name
 a	404	1	accounts
 a	404	2	Local	1	0
 a	404	3	97	22
+a	403	2	97	22
 a	401	3	97	16
 n	400	3	Member
 n	405	1	Name
@@ -1278,11 +1279,12 @@ n	469	1	Name
 a	470	1	audit
 a	470	2	Local	1	15
 a	470	3	109	37
-n	469	2	Single
+n	469	2	LentArgument
 n	471	1	Name
 a	472	1	accounts
 a	472	2	Local	0	0
 a	472	3	109	48
+a	471	2	109	48
 a	469	3	109	42
 n	466	1	Field
 n	473	1	Property
@@ -1322,17 +1324,17 @@ n	489	1	Name
 a	490	1	transfers
 a	490	2	Local	1	19
 a	490	3	111	3
-n	489	2	Single
+n	489	2	InoutArgument
 n	491	1	Name
 a	492	1	accounts
 a	492	2	Local	0	0
 a	492	3	111	19
-n	489	2	Single
+n	489	2	InoutArgument
 n	493	1	Name
 a	494	1	ledger
 a	494	2	Local	0	2
 a	494	3	111	35
-n	489	2	Single
+n	489	2	InoutArgument
 n	495	1	Name
 a	496	1	random
 a	496	2	Local	0	3
@@ -1362,11 +1364,12 @@ n	506	1	Name
 a	507	1	checksum
 a	507	2	Local	1	16
 a	507	3	112	22
-n	506	2	Single
+n	506	2	LentArgument
 n	508	1	Name
 a	509	1	accounts
 a	509	2	Local	0	0
 a	509	3	112	36
+a	508	2	112	36
 a	506	3	112	30
 a	502	at	112	9
 n	417	statements	Expression
@@ -1375,17 +1378,17 @@ n	511	1	Name
 a	512	1	transfers
 a	512	2	Local	1	19
 a	512	3	113	3
-n	511	2	Single
+n	511	2	InoutArgument
 n	513	1	Name
 a	514	1	accounts
 a	514	2	Local	0	0
 a	514	3	113	19
-n	511	2	Single
+n	511	2	InoutArgument
 n	515	1	Name
 a	516	1	ledger
 a	516	2	Local	0	2
 a	516	3	113	35
-n	511	2	Single
+n	511	2	InoutArgument
 n	517	1	Name
 a	518	1	random
 a	518	2	Local	0	3
@@ -1543,11 +1546,12 @@ n	574	1	Name
 a	575	1	checksum
 a	575	2	Local	1	16
 a	575	3	117	68
-n	574	2	Single
+n	574	2	LentArgument
 n	576	1	Name
 a	577	1	accounts
 a	577	2	Local	0	0
 a	577	3	117	82
+a	576	2	117	82
 a	574	3	117	76
 a	568	4	117	66
 a	565	3	117	13

@@ -3,5 +3,5 @@ function grow(inout xs) {
   return xs.length;
 }
 let ys = [];
-expect grow(      ys) === 1;
+expect grow(inout ys) === 1;
 print_line(`${ys.length}`);

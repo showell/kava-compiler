@@ -26,7 +26,7 @@ let owned ~file text =
   let* () = Builtin_spellings.spellings_held reader in
   let uses = Global_uses.of_program (Ast.as_block tree.tree) in
   let types = Tree_types.of_program reader tree in
-  let* found = Ownership.found reader types tree ~uses in
+  let* found = Ownership.found types tree ~uses in
   Ok { reader; types; tree; bindings; kinds; uses; found }
 
 type ruled = { owned : owned }

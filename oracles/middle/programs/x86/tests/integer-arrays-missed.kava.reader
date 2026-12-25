@@ -80,7 +80,6 @@ functions	1	{name="main", first=50, past=228}
 bodies_typed	2
 bodies_typed	0	{first=6, past=44, typed=false}
 bodies_typed	1	{first=50, past=228, typed=false}
-argument_holds	0
 drafted	0
 contracts	Proved
 contracted_functions	0

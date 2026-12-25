@@ -1,6 +1,6 @@
 kava-reader 1
 file	"inout.kava"
-strip_edits	74
+strip_edits	57
 strip_edits	0	{start=274, end=279, text=""}
 strip_edits	1	{start=304, end=309, text=""}
 strip_edits	2	{start=327, end=332, text=""}
@@ -38,43 +38,26 @@ strip_edits	33	{start=2041, end=2046, text=""}
 strip_edits	34	{start=2054, end=2059, text=""}
 strip_edits	35	{start=2060, end=2069, text=""}
 strip_edits	36	{start=2079, end=2084, text=""}
-strip_edits	37	{start=2163, end=2169, text=""}
-strip_edits	38	{start=2252, end=2263, text=""}
-strip_edits	39	{start=2270, end=2275, text=""}
-strip_edits	40	{start=2283, end=2288, text=""}
-strip_edits	41	{start=2289, end=2295, text=""}
-strip_edits	42	{start=2305, end=2310, text=""}
-strip_edits	43	{start=2381, end=2387, text=""}
-strip_edits	44	{start=2454, end=2465, text=""}
-strip_edits	45	{start=2479, end=2487, text=""}
-strip_edits	46	{start=2501, end=2509, text=""}
-strip_edits	47	{start=2515, end=2520, text=""}
-strip_edits	48	{start=2524, end=2529, text=""}
-strip_edits	49	{start=2530, end=2536, text=""}
-strip_edits	50	{start=2549, end=2554, text=""}
-strip_edits	51	{start=2600, end=2605, text=""}
-strip_edits	52	{start=2613, end=2619, text=""}
-strip_edits	53	{start=2651, end=2656, text=""}
-strip_edits	54	{start=2664, end=2670, text=""}
-strip_edits	55	{start=2703, end=2708, text=""}
-strip_edits	56	{start=2716, end=2722, text=""}
-strip_edits	57	{start=2785, end=2791, text=""}
-strip_edits	58	{start=2827, end=2833, text=""}
-strip_edits	59	{start=2958, end=2963, text=""}
-strip_edits	60	{start=3064, end=3075, text=""}
-strip_edits	61	{start=3089, end=3094, text=""}
-strip_edits	62	{start=3216, end=3224, text=""}
-strip_edits	63	{start=3242, end=3247, text=""}
-strip_edits	64	{start=3302, end=3310, text=""}
-strip_edits	65	{start=3341, end=3347, text=""}
-strip_edits	66	{start=3357, end=3363, text=""}
-strip_edits	67	{start=3371, end=3377, text=""}
-strip_edits	68	{start=3412, end=3417, text=""}
-strip_edits	69	{start=3429, end=3434, text=""}
-strip_edits	70	{start=3457, end=3463, text=""}
-strip_edits	71	{start=3473, end=3479, text=""}
-strip_edits	72	{start=3487, end=3493, text=""}
-strip_edits	73	{start=3869, end=3874, text=""}
+strip_edits	37	{start=2252, end=2263, text=""}
+strip_edits	38	{start=2270, end=2275, text=""}
+strip_edits	39	{start=2283, end=2288, text=""}
+strip_edits	40	{start=2289, end=2295, text=""}
+strip_edits	41	{start=2305, end=2310, text=""}
+strip_edits	42	{start=2454, end=2465, text=""}
+strip_edits	43	{start=2479, end=2487, text=""}
+strip_edits	44	{start=2501, end=2509, text=""}
+strip_edits	45	{start=2515, end=2520, text=""}
+strip_edits	46	{start=2524, end=2529, text=""}
+strip_edits	47	{start=2530, end=2536, text=""}
+strip_edits	48	{start=2549, end=2554, text=""}
+strip_edits	49	{start=2600, end=2605, text=""}
+strip_edits	50	{start=2651, end=2656, text=""}
+strip_edits	51	{start=2703, end=2708, text=""}
+strip_edits	52	{start=3064, end=3075, text=""}
+strip_edits	53	{start=3089, end=3094, text=""}
+strip_edits	54	{start=3216, end=3224, text=""}
+strip_edits	55	{start=3302, end=3310, text=""}
+strip_edits	56	{start=3412, end=3417, text=""}
 uses	204
 uses	0	{name="TRANSFERS", index=1, line=6, column=7, role=Bound, code=Ordinary}
 uses	1	{name="COUNT", index=8, line=7, column=7, role=Bound, code=Ordinary}
@@ -358,24 +341,6 @@ bodies_typed	7	{first=438, past=475, typed=true}
 bodies_typed	8	{first=497, past=530, typed=true}
 bodies_typed	9	{first=562, past=684, typed=true}
 bodies_typed	10	{first=690, past=877, typed=false}
-argument_holds	17
-argument_holds	0	{index=463, hold=InOut}
-argument_holds	1	{index=521, hold=InOut}
-argument_holds	2	{index=584, hold=InOut}
-argument_holds	3	{index=597, hold=InOut}
-argument_holds	4	{index=610, hold=InOut}
-argument_holds	5	{index=626, hold=InOut}
-argument_holds	6	{index=636, hold=InOut}
-argument_holds	7	{index=669, hold=Lent}
-argument_holds	8	{index=751, hold=Lent}
-argument_holds	9	{index=778, hold=InOut}
-argument_holds	10	{index=781, hold=InOut}
-argument_holds	11	{index=784, hold=InOut}
-argument_holds	12	{index=799, hold=Lent}
-argument_holds	13	{index=805, hold=InOut}
-argument_holds	14	{index=808, hold=InOut}
-argument_holds	15	{index=811, hold=InOut}
-argument_holds	16	{index=873, hold=Lent}
 drafted	0
 contracts	Proved
 contracted_functions	0

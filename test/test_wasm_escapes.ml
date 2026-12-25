@@ -84,7 +84,7 @@ let live_names ?(nth = 0) text ~owner form =
      | _ -> ());
     match x with
     | Binary { left; right; _ } -> walk_expression left; walk_expression right
-    | Call { arguments; callee; _ } ->
+    | Call { arguments; callee; _ } -> let arguments = Ast.argument_elements arguments in
         walk_expression callee;
         List.iter (function Ast.Single a | Spread (a, _) -> walk_expression a) arguments
     | Member { receiver; _ } -> walk_expression receiver
@@ -140,7 +140,7 @@ let holder_names ?(nth = 0) text ~owner form =
      | _ -> ());
     match x with
     | Binary { left; right; _ } -> walk_expression left; walk_expression right
-    | Call { arguments; callee; _ } -> walk_expression callee; List.iter (function Ast.Single a | Spread (a, _) -> walk_expression a) arguments
+    | Call { arguments; callee; _ } -> let arguments = Ast.argument_elements arguments in walk_expression callee; List.iter (function Ast.Single a | Spread (a, _) -> walk_expression a) arguments
     | Member { receiver; _ } -> walk_expression receiver
     | Array_lit (items, _) -> List.iter (function Ast.Single a | Spread (a, _) -> walk_expression a) items
     | Object_lit (parts, _) -> List.iter (function Ast.Field { value; _ } | Object_spread (value, _) -> walk_expression value) parts
@@ -669,7 +669,7 @@ let () =
         String.trim (Scalar_sites.dump (Scalar_sites.of_program { read with compilers_tree = tree } facts e))
       in
       match read.compilers_tree.statements with
-      | [ (Declare _ as declared); (Expression (Call { arguments = [ Single (Template (_, [ Member { position; _ } as field ], _)) ]; _ }) as printed) ] ->
+      | [ (Declare _ as declared); (Expression (Call { arguments = [ (Single (Template (_, [ Member { position; _ } as field ], _)) | Handed_argument (Template (_, [ Member { position; _ } as field ], _)) | Inout_argument (Template (_, [ Member { position; _ } as field ], _)) | Lent_argument { place = (Template (_, [ Member { position; _ } as field ], _)); _ }) ]; _ }) as printed) ] ->
           let arrow = arrow position in
           same "the closure-free program: replaced" (decided [ declared; printed ]) "_start {x} replaced";
           same "near miss: an arrow reading `o.x` keeps o allocated"

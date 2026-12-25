@@ -47,7 +47,6 @@ functions	1	{name="half", first=18, past=23}
 bodies_typed	2
 bodies_typed	0	{first=6, past=11, typed=false}
 bodies_typed	1	{first=18, past=23, typed=false}
-argument_holds	0
 drafted	0
 contracts	Proved
 contracted_functions	0

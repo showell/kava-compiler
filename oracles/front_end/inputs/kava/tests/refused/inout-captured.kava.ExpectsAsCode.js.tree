@@ -47,7 +47,7 @@ n	21	1	Name
 a	22	1	later
 a	22	2	Local	0	0
 a	22	3	5	1
-n	21	2	Single
+n	21	2	InoutArgument
 n	23	1	Name
 a	24	1	items
 a	24	2	Local	0	1

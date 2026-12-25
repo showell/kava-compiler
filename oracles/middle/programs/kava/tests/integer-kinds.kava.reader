@@ -231,7 +231,6 @@ bodies_typed	5	{first=256, past=292, typed=true}
 bodies_typed	6	{first=373, past=426, typed=true}
 bodies_typed	7	{first=504, past=509, typed=true}
 bodies_typed	8	{first=525, past=556, typed=true}
-argument_holds	0
 drafted	0
 contracts	Proved
 contracted_functions	0

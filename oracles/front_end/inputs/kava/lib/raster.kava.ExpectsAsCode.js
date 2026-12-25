@@ -92,14 +92,14 @@ function edge_setup(pts: number[]): Sub[] {
 				first_x = bx;
 				first_y = s;
 			} else {
-				made = edge_push(    made, ax, ay, bx, s);
+				made = edge_push(own made, ax, ay, bx, s);
 			}
 			ax = bx;
 			ay = s;
 		}
 		++k;
 	}
-	if (k >= 2) made = edge_push(    made, ax, ay, first_x, first_y);
+	if (k >= 2) made = edge_push(own made, ax, ay, first_x, first_y);
 	return made;
 }
 
@@ -260,7 +260,7 @@ function fill_polygon(p: Poly, w: i64, h: i64, inout px: Pixel[]): i64 {
 	own let xs: Sub[] = [];
 	own let ws: i32[] = [];
 	for (let y: i64 = y0; y < y1; ++y) {
-		const m: i64 = row_crossings(edges, y * RASTER_SUB + RASTER_HALF,       xs,       ws);
+		const m: i64 = row_crossings(edges, y * RASTER_SUB + RASTER_HALF, inout xs, inout ws);
 		let winding: i32 = 0;
 		let from: Sub = 0;
 		for (let c: i64 = 0; c < m; ++c) {
@@ -271,7 +271,7 @@ function fill_polygon(p: Poly, w: i64, h: i64, inout px: Pixel[]): i64 {
 				if (x0 < 0) x0 = 0;
 				let x1: Sub = x;
 				if (x1 > w) x1 = w;
-				if (x0 < x1) filled += span_fill(      px, w, h, y, x0, x1, r, g, b, alpha, p.add);
+				if (x0 < x1) filled += span_fill(inout px, w, h, y, x0, x1, r, g, b, alpha, p.add);
 			}
 			winding += ws[c];
 			from = x;
@@ -284,7 +284,7 @@ function fill_polygon(p: Poly, w: i64, h: i64, inout px: Pixel[]): i64 {
 // of pixels blended.
 function raster(polys: Poly[], w: i64, h: i64, inout px: Pixel[]): i64 {
 	let filled: i64 = 0;
-	for (const p of polys) filled += fill_polygon(p, w, h,       px);
+	for (const p of polys) filled += fill_polygon(p, w, h, inout px);
 	return filled;
 }
 
@@ -344,8 +344,8 @@ function unit_poly(pts: number[], r: number, g: number, b: number, a: number, ad
 
 function hashed(name: string, polys: Poly[], w: i64, h: i64): string {
 	own let px: Pixel[] = raster_black(w, h);
-	raster(polys, w, h,       px);
-	return name + " fnv1a " + hex8(fnv1a(     px));
+	raster(polys, w, h, inout px);
+	return name + " fnv1a " + hex8(fnv1a(lent px));
 }
 
 // raster_check.mjs's hand-worked cases: one line each, the buffer's hash.

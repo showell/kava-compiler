@@ -168,7 +168,7 @@ let rec expression facts own ~at (e : expression) =
        | None, Some k when is_bare_number yes && not (is_numeric k) -> refuse "a conditional whose arms are values of different kinds" at
        | _ -> ())
   | Call { callee = Name (_, Local { binding; _ }, _); arguments; position; _ }
-    when Program_facts.Binding_table.mem facts.functions binding ->
+    when Program_facts.Binding_table.mem facts.functions binding -> let arguments = Ast.argument_elements arguments in
       arguments_checked facts own ~at:(Some position) arguments;
       let f = snd (Program_facts.Binding_table.find facts.functions binding) in
       let kinds = Array.of_list (Program_facts.parameter_kinds f) in
@@ -181,20 +181,20 @@ let rec expression facts own ~at (e : expression) =
               operand_wanted facts a ~wanted ~what:"an argument that is not of its parameter's kind" (Some position)
           | _ -> ())
         arguments
-  | Call { callee = Name (math_name, Global _, _); arguments; position; _ } when Builtin_table.is_math_function math_name ->
+  | Call { callee = Name (math_name, Global _, _); arguments; position; _ } when Builtin_table.is_math_function math_name -> let arguments = Ast.argument_elements arguments in
       let key = Option.get (Builtin_table.math_key math_name) in
       if not (List.mem key math_methods) then refuse (Printf.sprintf "`%s`" math_name) (Some position);
       arguments_checked facts own ~at:(Some position) arguments;
       numeric_arguments facts arguments ~what:(Printf.sprintf "`%s` of a value that is not a number or an integer" math_name) (Some position)
   | Call { callee; position; _ } when Ast.is_print_line callee ->
       refuse "print_line used as a value" (Some position)
-  | Call { callee = Name ((("to_number" | "to_i32" | "to_i64" | "to_i32_wrapped") as name), (Global _ | Undeclared), _); arguments = [ Single a ]; position; _ } ->
+  | Call { callee = Name ((("to_number" | "to_i32" | "to_i64" | "to_i32_wrapped") as name), (Global _ | Undeclared), _); arguments = [ (Single a | Handed_argument a | Inout_argument a | Lent_argument { place = a; _ }) ]; position; _ } ->
       expression facts own ~at:(Some position) a;
       numeric_operand facts a ~what:(Printf.sprintf "`%s` of a value that is not a number or an integer" name) (Some position)
-  | Call { callee = Name ((("div_trunc" | "div_floor") as name), (Global _ | Undeclared), _); arguments = [ Single a; Single b ] as arguments; position; _ } ->
+  | Call { callee = Name ((("div_trunc" | "div_floor") as name), (Global _ | Undeclared), _); arguments = [ (Single a | Handed_argument a | Inout_argument a | Lent_argument { place = a; _ }); (Single b | Handed_argument b | Inout_argument b | Lent_argument { place = b; _ }) ] as arguments; position; _ } -> let arguments = Ast.argument_elements arguments in
       arguments_checked facts own ~at:(Some position) arguments;
       List.iter (fun side -> operand_wanted facts side ~wanted:Integer ~what:(Printf.sprintf "`%s` of a value that is not an integer" name) (Some position)) [ a; b ]
-  | Call { callee = Name ("index_of_starting_at", (Global _ | Undeclared), _); arguments = [ Single s; Single sought; Single from ] as arguments; position; _ } ->
+  | Call { callee = Name ("index_of_starting_at", (Global _ | Undeclared), _); arguments = [ (Single s | Handed_argument s | Inout_argument s | Lent_argument { place = s; _ }); (Single sought | Handed_argument sought | Inout_argument sought | Lent_argument { place = sought; _ }); (Single from | Handed_argument from | Inout_argument from | Lent_argument { place = from; _ }) ] as arguments; position; _ } -> let arguments = Ast.argument_elements arguments in
       arguments_checked facts own ~at:(Some position) arguments;
       List.iter (fun side -> operand_wanted facts side ~wanted:Text ~what:"`index_of_starting_at` of a value that is not a string" (Some position)) [ s; sought ];
       numeric_operand facts from ~what:"`index_of_starting_at` from a place that is not a number or an integer" (Some position)
@@ -205,7 +205,7 @@ let rec expression facts own ~at (e : expression) =
   | Member { receiver = Name ("process", (Global _ | Undeclared), _); key = "argv"; position; _ } ->
       if Program_facts.is_exported facts then refuse "process.argv in a module with exports (a page passes no arguments)" (Some position)
   | Call { callee = Member { receiver; key; position = member_at; _ }; arguments; position; _ }
-    when (match Node_kinds.natural facts receiver with Some (Array _) -> true | _ -> false) ->
+    when (match Node_kinds.natural facts receiver with Some (Array _) -> true | _ -> false) -> let arguments = Ast.argument_elements arguments in
       let item = lowered_items facts receiver ~what:"" (Some member_at) in
       expression facts own ~at receiver;
       (match receiver with
@@ -226,7 +226,7 @@ let rec expression facts own ~at (e : expression) =
        | _ -> refuse (array_method_text key) (Some member_at));
       arguments_checked facts own ~at:(Some position) arguments
   | Call { callee = Member { receiver; key; position = member_at; _ }; arguments; position; _ }
-    when Node_kinds.natural facts receiver = Some Value_kind.Text ->
+    when Node_kinds.natural facts receiver = Some Value_kind.Text -> let arguments = Ast.argument_elements arguments in
       expression facts own ~at receiver;
       let count = List.length arguments in
       if not (List.mem key text_methods) then refuse (text_method_text key count) (Some member_at);
@@ -337,7 +337,7 @@ and item_stored facts own ~at ~receiver ~key ~value ~bracket_at =
 and numeric_arguments facts arguments ~what position =
   List.iter (function Single a -> numeric_operand facts a ~what position | Spread _ -> ()) arguments
 
-and arguments_checked facts own ~at arguments =
+and arguments_checked facts own ~at (arguments : element list) =
   List.iter
     (function
       | Single e -> expression facts own ~at e
@@ -371,13 +371,13 @@ let statement_write facts own ~at (w : write) =
 
 let statement_expression facts own ~at (e : expression) =
   match e with
-  | Call { callee = Member { receiver; key = "sort"; position = member_at; _ }; arguments = [ Single (Name (_, Local { binding; _ }, _)) ]; _ }
+  | Call { callee = Member { receiver; key = "sort"; position = member_at; _ }; arguments = [ (Single (Name (_, Local { binding; _ }, _)) | Handed_argument (Name (_, Local { binding; _ }, _)) | Inout_argument (Name (_, Local { binding; _ }, _)) | Lent_argument { place = (Name (_, Local { binding; _ }, _)); _ }) ]; _ }
     when Program_facts.is_comparator facts binding -> (
       expression facts own ~at receiver;
       match Node_kinds.natural facts receiver with
       | Some (Array item as kind) when is_lowered_kind kind && item <> Kava_types.Boolean -> ()
       | _ -> refuse "a sort of anything but an array of numbers, integers, strings, arrays or objects" (Some member_at))
-  | Call { callee; arguments; position; _ } when Ast.is_print_line callee -> (
+  | Call { callee; arguments; position; _ } when Ast.is_print_line callee -> let arguments = Ast.argument_elements arguments in (
       match arguments with
       | [ Single e ] -> expression facts own ~at:(Some position) e
       | _ -> refuse "print_line of other than one string" (Some position))
@@ -509,7 +509,7 @@ and comparator_checked facts (comparator : declared_function) =
       | Conditional (test, yes, no) -> expression test; expression yes; expression no
       | Member { receiver; _ } -> expression receiver
       | Index { receiver; key; _ } -> expression receiver; expression key
-      | Call { callee = Name (_, Local { binding; _ }, _); arguments; _ } when Program_facts.Binding_table.mem facts.functions binding ->
+      | Call { callee = Name (_, Local { binding; _ }, _); arguments; _ } when Program_facts.Binding_table.mem facts.functions binding -> let arguments = Ast.argument_elements arguments in
           arguments_read arguments;
           if not (Program_facts.Binding_table.mem visited binding) then begin
             Program_facts.Binding_table.replace visited binding ();
@@ -517,10 +517,10 @@ and comparator_checked facts (comparator : declared_function) =
           end
       | Call { callee; position; _ } when Ast.is_print_line callee -> refused "prints" (Some position)
       | Call { callee = Member { key = "sort"; _ }; position; _ } -> refused "sorts" (Some position)
-      | Call { callee = Name (math_name, Global _, _); arguments; _ } when Builtin_table.is_math_function math_name -> arguments_read arguments
-      | Call { callee = Name (("to_number" | "to_i32" | "to_i64" | "to_i32_wrapped" | "div_trunc" | "div_floor" | "index_of_starting_at"), (Global _ | Undeclared), _); arguments; _ } ->
+      | Call { callee = Name (math_name, Global _, _); arguments; _ } when Builtin_table.is_math_function math_name -> let arguments = Ast.argument_elements arguments in arguments_read arguments
+      | Call { callee = Name (("to_number" | "to_i32" | "to_i64" | "to_i32_wrapped" | "div_trunc" | "div_floor" | "index_of_starting_at"), (Global _ | Undeclared), _); arguments; _ } -> let arguments = Ast.argument_elements arguments in
           arguments_read arguments
-      | Call { callee = Member { receiver; key = "char_code_at" | "index_of" | "includes"; _ }; arguments; _ } when is_text receiver ->
+      | Call { callee = Member { receiver; key = "char_code_at" | "index_of" | "includes"; _ }; arguments; _ } when is_text receiver -> let arguments = Ast.argument_elements arguments in
           expression receiver;
           arguments_read arguments
       | Call { position; _ } ->

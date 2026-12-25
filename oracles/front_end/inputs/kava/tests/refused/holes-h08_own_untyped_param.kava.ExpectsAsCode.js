@@ -3,7 +3,7 @@ function f(own a) {
 }
 function g(): i64 {
   own const xs: i64[] = [];
-  f(    xs);
+  f(own xs);
   return 0;
 }
 print_line(`${g()}`);

@@ -126,11 +126,11 @@ let rec shared_refusal ?given_back ?lending (code : Ast.expression) (shape : Kav
     | Call { callee = Member { receiver; key = "take"; _ }; _ } -> (
       match Ownership_holds.held receiver flow with Some _ -> None | None -> part_of_plain ())
     | Call { callee = Name ("range", (Global _ | Undeclared), _); _ } -> None
-    | Call { callee = Member { receiver = Name ("Array", Global _, _); key = "from"; _ }; arguments; _ } -> (
+    | Call { callee = Member { receiver = Name ("Array", Global _, _); key = "from"; _ }; arguments; _ } -> let arguments = Ast.argument_elements arguments in (
       match (callback_answer (List.filteri (fun i _ -> i > 0) arguments), item_shape) with
       | Some made, _ -> shared_refusal made item_shape ~into flow
       | _ -> if is_of_scalars shape then None else unseen ())
-    | Call { callee = Member { receiver; key = "map"; _ }; arguments; _ } when is_builtin_receiver receiver "map" flow -> (
+    | Call { callee = Member { receiver; key = "map"; _ }; arguments; _ } when is_builtin_receiver receiver "map" flow -> let arguments = Ast.argument_elements arguments in (
       match callback_answer arguments with
       | Some made -> shared_refusal made item_shape ~into flow
       | _ -> if is_of_scalars shape then None else unseen ())

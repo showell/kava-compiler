@@ -561,7 +561,7 @@ n	198	1	Name
 a	199	1	next
 a	199	2	Local	2	10
 a	199	3	52	24
-n	198	2	Single
+n	198	2	InoutArgument
 n	200	1	Name
 a	201	1	random
 a	201	2	Local	1	2
@@ -590,7 +590,7 @@ n	209	1	Name
 a	210	1	next
 a	210	2	Local	2	10
 a	210	3	53	24
-n	209	2	Single
+n	209	2	InoutArgument
 n	211	1	Name
 a	212	1	random
 a	212	2	Local	1	2
@@ -621,7 +621,7 @@ n	221	1	Name
 a	222	1	next
 a	222	2	Local	2	10
 a	222	3	54	25
-n	221	2	Single
+n	221	2	InoutArgument
 n	223	1	Name
 a	224	1	random
 a	224	2	Local	1	2
@@ -1170,11 +1170,12 @@ n	446	1	Name
 a	447	1	audit
 a	447	2	Local	2	12
 a	447	3	77	11
-n	446	2	Single
+n	446	2	LentArgument
 n	448	1	Name
 a	449	1	accounts
 a	449	2	Local	1	0
 a	449	3	77	22
+a	448	2	77	22
 a	446	3	77	16
 n	445	3	Member
 n	450	1	Name
@@ -1350,11 +1351,12 @@ n	521	1	Name
 a	522	1	audit
 a	522	2	Local	1	12
 a	522	3	90	37
-n	521	2	Single
+n	521	2	LentArgument
 n	523	1	Name
 a	524	1	accounts
 a	524	2	Local	0	0
 a	524	3	90	48
+a	523	2	90	48
 a	521	3	90	42
 n	518	1	Field
 n	525	1	Property
@@ -1400,17 +1402,17 @@ n	543	1	Name
 a	544	1	transfers
 a	544	2	Local	1	14
 a	544	3	92	14
-n	543	2	Single
+n	543	2	HandedArgument
 n	545	1	Name
 a	546	1	accounts
 a	546	2	Local	0	0
 a	546	3	92	28
-n	543	2	Single
+n	543	2	InoutArgument
 n	547	1	Name
 a	548	1	ledger
 a	548	2	Local	0	2
 a	548	3	92	44
-n	543	2	Single
+n	543	2	InoutArgument
 n	549	1	Name
 a	550	1	random
 a	550	2	Local	0	3
@@ -1441,11 +1443,12 @@ n	560	1	Name
 a	561	1	checksum
 a	561	2	Local	1	13
 a	561	3	93	22
-n	560	2	Single
+n	560	2	LentArgument
 n	562	1	Name
 a	563	1	accounts
 a	563	2	Local	0	0
 a	563	3	93	36
+a	562	2	93	36
 a	560	3	93	30
 a	556	at	93	9
 n	464	statements	Expression
@@ -1460,17 +1463,17 @@ n	567	1	Name
 a	568	1	transfers
 a	568	2	Local	1	14
 a	568	3	94	14
-n	567	2	Single
+n	567	2	HandedArgument
 n	569	1	Name
 a	570	1	accounts
 a	570	2	Local	0	0
 a	570	3	94	28
-n	567	2	Single
+n	567	2	InoutArgument
 n	571	1	Name
 a	572	1	ledger
 a	572	2	Local	0	2
 a	572	3	94	44
-n	567	2	Single
+n	567	2	InoutArgument
 n	573	1	Name
 a	574	1	random
 a	574	2	Local	0	3
@@ -1629,11 +1632,12 @@ n	630	1	Name
 a	631	1	checksum
 a	631	2	Local	1	13
 a	631	3	98	68
-n	630	2	Single
+n	630	2	LentArgument
 n	632	1	Name
 a	633	1	accounts
 a	633	2	Local	0	0
 a	633	3	98	82
+a	632	2	98	82
 a	630	3	98	76
 a	624	4	98	66
 a	621	3	98	13

@@ -42,7 +42,7 @@ n	18	1	Name
 a	19	1	reset
 a	19	2	Local	0	0
 a	19	3	5	1
-n	18	2	Single
+n	18	2	InoutArgument
 n	20	1	Name
 a	21	1	items
 a	21	2	Local	0	1

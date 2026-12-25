@@ -77,8 +77,8 @@ let rec expr w ~recording (e : expression) live =
   | Template (_, items, _) -> before_all items live
   | Member { receiver; _ } | Optional_member { receiver; _ } -> expr w ~recording receiver live
   | Index { receiver; key; _ } | Optional_index { receiver; key; _ } -> before_all [ receiver; key ] live
-  | Call { callee = Member { receiver; _ }; arguments; _ } -> before_all (receiver :: elements arguments) live
-  | Call { arguments; _ } | Optional_call { arguments; _ } -> before_all (elements arguments) live
+  | Call { callee = Member { receiver; _ }; arguments; _ } -> let arguments = Ast.argument_elements arguments in before_all (receiver :: elements arguments) live
+  | Call { arguments; _ } | Optional_call { arguments; _ } -> let arguments = Ast.argument_elements arguments in before_all (elements arguments) live
   | Array_lit (items, _) -> before_all (elements items) live
   | Object_lit (parts, _) ->
       before_all (List.rev (List.fold_left (fun acc part -> match part with Field { value; _ } | Object_spread (value, _) -> value :: acc) [] parts)) live

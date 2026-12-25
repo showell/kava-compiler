@@ -28,7 +28,7 @@ let refusal (reader : Reader_facts.t) (resolved : Resolve.resolved_program) (sta
         Hashtbl.replace functions definition.position.offset { name = definition.name; names = (Ast.parameter_bindings definition.parameters) }
       | A_statement (Function_declaration { definition; _ }) ->
         Hashtbl.replace functions definition.position.offset { name = Some definition.name; names = (Ast.parameter_bindings definition.parameters) }
-      | An_expression (Call { callee; arguments; _ }) -> calls := (callee, arguments) :: !calls
+      | An_expression (Call { callee; arguments; _ }) -> let arguments = Ast.argument_elements arguments in calls := (callee, arguments) :: !calls
       | A_statement ((Declare _ | Declare_owned _) as declaring) -> let declarators = Ast.declarators declaring in
         List.iter
           (fun (declarator : Ast.declarator) ->
@@ -131,8 +131,7 @@ let refusal (reader : Reader_facts.t) (resolved : Resolve.resolved_program) (sta
       | _ -> ())
     state.types.owned_results;
   let holds = Hashtbl.create 32 in
-  List.iter (fun (held : Reader_facts.argument_hold) -> Hashtbl.replace holds held.argument_offset held.hold) reader.argument_holds;
-  List.iter (fun offset -> Hashtbl.replace holds offset Kava_types.Owned) state.types.handed;
+  List.iter (fun (offset, hold) -> Hashtbl.replace holds offset hold) state.types.argument_holds;
   let constants = Hashtbl.create 32 in
   List.iter (fun index -> Hashtbl.replace constants (Tokens.start_offset reader.tokens index) ()) reader.constants;
   List.iter

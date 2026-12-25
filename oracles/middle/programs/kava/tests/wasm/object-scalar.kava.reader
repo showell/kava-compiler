@@ -96,7 +96,6 @@ functions	1	{name="point", first=69, past=80}
 bodies_typed	2
 bodies_typed	0	{first=14, past=46, typed=true}
 bodies_typed	1	{first=69, past=80, typed=true}
-argument_holds	0
 drafted	0
 contracts	Proved
 contracted_functions	0

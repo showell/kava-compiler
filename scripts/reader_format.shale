@@ -12,7 +12,6 @@ const READER_FIELDS = {
   "file", "strip_edits", "uses", "constants",
   "ghost_names", "loops", "bodies", "loop_bodies", "sites",
   "cost_claims", "loop_claims", "sizes", "functions", "bodies_typed",
-  "argument_holds",
   "drafted", "contracts", "contracted_functions", "typed_names",
   "signatures", "typed_parameters",
 }

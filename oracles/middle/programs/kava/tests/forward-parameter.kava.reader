@@ -37,7 +37,6 @@ functions	1	{name="draw", first=40, past=43}
 bodies_typed	2
 bodies_typed	0	{first=10, past=15, typed=true}
 bodies_typed	1	{first=40, past=43, typed=true}
-argument_holds	0
 drafted	0
 contracts	Proved
 contracted_functions	0

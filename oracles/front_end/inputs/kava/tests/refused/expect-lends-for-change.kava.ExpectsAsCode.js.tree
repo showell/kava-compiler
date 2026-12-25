@@ -52,7 +52,7 @@ n	22	1	Name
 a	23	1	grow
 a	23	2	Local	0	0
 a	23	3	6	8
-n	22	2	Single
+n	22	2	InoutArgument
 n	24	1	Name
 a	25	1	ys
 a	25	2	Local	0	1

@@ -163,12 +163,12 @@ let rec scanned w (f : fn) (e : expression) =
   (match e with
    | Array_lit (items, _) -> List.iter (function Single x -> taken w x | Spread _ -> ()) items
    | Object_lit (parts, _) -> List.iter (function Field { value; _ } -> taken w value | Object_spread _ -> ()) parts
-   | Call { callee = Member { key = "push" | "unshift"; _ }; arguments; _ } -> List.iter (function Single x -> taken w x | Spread _ -> ()) arguments
+   | Call { callee = Member { key = "push" | "unshift"; _ }; arguments; _ } -> let arguments = Ast.argument_elements arguments in List.iter (function Single x -> taken w x | Spread _ -> ()) arguments
    | _ -> ());
   (match e with
    | Call { callee = Name (_, Local { binding; _ }, _); _ } -> (
        match function_name w binding with Some g -> Hashtbl.replace w.called f.name (g :: Option.value ~default:[] (Hashtbl.find_opt w.called f.name)) | None -> ())
-   | Call { callee = Member { key = "sort"; _ }; arguments = [ Single (Name (_, Local { binding; _ }, _)) ]; _ } -> (
+   | Call { callee = Member { key = "sort"; _ }; arguments = [ (Single (Name (_, Local { binding; _ }, _)) | Handed_argument (Name (_, Local { binding; _ }, _)) | Inout_argument (Name (_, Local { binding; _ }, _)) | Lent_argument { place = (Name (_, Local { binding; _ }, _)); _ }) ]; _ } -> (
        match function_name w binding with Some g -> Hashtbl.replace w.called f.name (g :: Option.value ~default:[] (Hashtbl.find_opt w.called f.name)) | None -> ())
    | _ -> ());
   (match Escapes.site_index w.escapes e with
@@ -362,10 +362,10 @@ and inner w (f : fn) (e : expression) =
   match e with
   | Array_lit (items, _) -> List.iter (function Single x -> take x | Spread (x, _) -> use x) items
   | Object_lit (parts, _) -> List.iter (function Field { value; _ } -> take value | Object_spread (x, _) -> use x) parts
-  | Call { callee = Name (_, Local { binding; _ }, _); arguments; _ } when B.mem w.facts.functions binding ->
+  | Call { callee = Name (_, Local { binding; _ }, _); arguments; _ } when B.mem w.facts.functions binding -> let arguments = Ast.argument_elements arguments in
       let g = Option.get (function_name w binding) in
       List.iter (placed w f (Argument g)) (elements arguments)
-  | Call { callee = Member { receiver; key = "push" | "unshift"; _ }; arguments; _ } ->
+  | Call { callee = Member { receiver; key = "push" | "unshift"; _ }; arguments; _ } -> let arguments = Ast.argument_elements arguments in
       use receiver;
       List.iter take (elements arguments)
   | Conditional (test, a, b) -> use test; use a; use b

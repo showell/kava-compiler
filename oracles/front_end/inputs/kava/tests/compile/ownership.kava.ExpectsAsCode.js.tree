@@ -108,7 +108,7 @@ n	42	1	Name
 a	43	1	written
 a	43	2	Local	1	0
 a	43	3	27	21
-n	42	2	Single
+n	42	2	HandedArgument
 n	44	1	Name
 a	45	1	part_K
 a	45	2	Local	0	2

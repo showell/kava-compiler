@@ -133,7 +133,6 @@ functions	1	{name="lines", first=286, past=318}
 bodies_typed	2
 bodies_typed	0	{first=6, past=27, typed=false}
 bodies_typed	1	{first=286, past=318, typed=false}
-argument_holds	0
 drafted	0
 contracts	Proved
 contracted_functions	0

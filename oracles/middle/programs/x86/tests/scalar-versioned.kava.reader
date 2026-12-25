@@ -65,7 +65,6 @@ functions	1
 functions	0	{name="weighted", first=8, past=103}
 bodies_typed	1
 bodies_typed	0	{first=8, past=103, typed=false}
-argument_holds	0
 drafted	0
 contracts	Proved
 contracted_functions	0

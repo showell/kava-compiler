@@ -28,7 +28,6 @@ functions	1
 functions	0	{name="powI32", first=14, past=19}
 bodies_typed	1
 bodies_typed	0	{first=14, past=19, typed=true}
-argument_holds	0
 drafted	0
 contracts	Proved
 contracted_functions	0

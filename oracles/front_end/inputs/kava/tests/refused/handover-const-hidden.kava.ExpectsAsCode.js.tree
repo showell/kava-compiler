@@ -87,7 +87,7 @@ n	39	1	Name
 a	40	1	keep
 a	40	2	Local	0	0
 a	40	3	11	15
-n	39	2	Single
+n	39	2	HandedArgument
 n	41	1	Name
 a	42	1	x
 a	42	2	Local	0	1

@@ -166,7 +166,6 @@ bodies_typed	2	{first=153, past=179, typed=false}
 bodies_typed	3	{first=222, past=234, typed=false}
 bodies_typed	4	{first=273, past=285, typed=false}
 bodies_typed	5	{first=349, past=379, typed=false}
-argument_holds	0
 drafted	0
 contracts	Proved
 contracted_functions	0

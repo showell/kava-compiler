@@ -415,7 +415,7 @@ let facts_of text = match Kava_reader.read ~file:"t.kava" text with Ok facts -> 
 
 let tree_types reader = match Ownership.parse_blanked reader with Ok tree -> Tree_types.of_program reader tree | Error (refusal : Refusal.t) -> failwith ("refused: " ^ refusal.why)
 
-let ownership_facts_read text = let reader = facts_of text in Ownership_facts.facts reader (tree_types reader)
+let ownership_facts_read text = Ownership_facts.facts (tree_types (facts_of text))
 
 let () =
   let old = "`cost O(...)` is the old spelling of a claim: write " in
@@ -476,7 +476,7 @@ let () =
   check "two facts at one offset are kava's fault, never one hiding the other"
     (let reader = facts_of "function f(own a) { return a; }\n" in
      let types = tree_types reader in
-     match Ownership_facts.facts reader { types with parameter_holds = types.parameter_holds @ types.parameter_holds } with
+     match Ownership_facts.facts { types with parameter_holds = types.parameter_holds @ types.parameter_holds } with
      | _ -> false
      | exception Invalid_argument _ -> true);
   check "an `own` argument's hold, by its first token after the word" (Ownership_facts.argument_hold_at held 46 = Owned);
@@ -526,7 +526,7 @@ let handovers_outcome text =
     match Ownership.parse_blanked reader with
     | Error refusal -> "parse: " ^ refusal.why
     | Ok tree -> (
-      match Ownership.found reader (Tree_types.of_program reader tree) tree ~uses:(Global_uses.of_program (Ast.as_block tree.tree)) with
+      match Ownership.found (Tree_types.of_program reader tree) tree ~uses:(Global_uses.of_program (Ast.as_block tree.tree)) with
       | Error refusal -> "found: " ^ refusal.why
       | Ok found ->
         let id binding = "#" ^ string_of_int (Binding.to_int binding) in
@@ -691,11 +691,11 @@ let () =
   same "near miss: a changing method read, not called, only reads" (expecting "q.push !== undefined") "moves [] appends [] takes []";
   same "near miss: a changing method called outside the `expect` is the program's own"
     (ownership_outcome "const q = [1];\nq.push?.(2);\nexpect q[\"at\"](0) === 1;\nprint_line(`${q.length}`);\n") "moves [] appends [] takes []";
-  check "the blanked text keeps every byte's place"
-    (match Kava_reader.read ~file:"t.kava" "function f(own a: string): void {}\nown let s = \"a\";\nf(own s);\n" with
-     | Ok reader -> Ownership.blanked_text reader = "function f(own a: string): void {}\nown let s = \"a\";\nf(    s);\n"
-     | Error _ -> false)
-
+  same "the blanked text keeps every byte's place"
+    (match Kava_reader.read ~file:"t.kava" "function f(a: i32): i32 requires a > 0 {\n  return a;\n}\nprint_line(`${f(1)}`);\n" with
+     | Ok reader -> Ownership.blanked_text reader
+     | Error _ -> "no read")
+    "function f(a: i32): i32                {\n  return a;\n}\nprint_line(`${f(1)}`);\n"
 let () =
   same "a spread of an owned container of arrays is refused"
     (ownership_outcome "own const xs = [[1]];\nconst ys = [...xs];\nprint_line(`${ys.length}`);\n")
@@ -756,7 +756,7 @@ let found_words text =
   let uses = Global_uses.of_program (Ast.as_block tree.tree) in
   let types = Tree_types.of_program reader tree in
   let before = Gc.minor_words () in
-  let _ : (Ownership_facts.found, Refusal.t) result = Ownership.found reader types tree ~uses in
+  let _ : (Ownership_facts.found, Refusal.t) result = Ownership.found types tree ~uses in
   Gc.minor_words () -. before
 
 let words_ratio_bound = 5.0
@@ -1987,7 +1987,7 @@ let () =
   let slot_text (slot : Ast.slot) = match slot with Local _ -> "local" | Global _ -> "global" | Undeclared -> "undeclared" | Unresolved -> "unresolved" in
   let logged_slot (read : Kava_program.read) =
     match List.rev read.compilers_tree.statements with
-    | Expression (Call { arguments = [ Single (Template (_, [ Unary { operand = Name ("x", slot, _); _ } ], _)) ]; _ }) :: _ -> slot_text slot
+    | Expression (Call { arguments = [ (Single (Template (_, [ Unary { operand = Name ("x", slot, _); _ } ], _)) | Handed_argument (Template (_, [ Unary { operand = Name ("x", slot, _); _ } ], _)) | Inout_argument (Template (_, [ Unary { operand = Name ("x", slot, _); _ } ], _)) | Lent_argument { place = (Template (_, [ Unary { operand = Name ("x", slot, _); _ } ], _)); _ }) ]; _ }) :: _ -> slot_text slot
     | _ -> "no such statement"
   in
   let outcome text = match Kava_program.read ~file:"pin.kava" text with Ok read -> logged_slot read | Error (refusal : Refusal.t) -> "refused: " ^ refusal.why in

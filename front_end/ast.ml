@@ -12,10 +12,12 @@ type span = { start_offset : int; end_offset : int }
 
 type result_type = Unsaid | Void_said | Typed_said of Written_type.t
 
-type 'w source_expression = Number of float * Lexer.spelling * Source_position.t | Text of string | Template of string list * 'w source_expression list * Source_position.t list | Boolean of bool | Null | Undefined | Name of string * slot * Source_position.t | Array_lit of 'w source_element list * Source_position.t | Object_lit of 'w source_object_part list * Source_position.t | Unary of { operator : Operators.unary_operator; operand : 'w source_expression; position : Source_position.t; span : span } | Binary of { operator : Operators.binary_operator; left : 'w source_expression; right : 'w source_expression; position : Source_position.t; span : span } | Logical of Operators.logical_operator * 'w source_expression * 'w source_expression | Conditional of 'w source_expression * 'w source_expression * 'w source_expression | Written of 'w | Member of { receiver : 'w source_expression; key : string; position : Source_position.t; span : span } | Index of { receiver : 'w source_expression; key : 'w source_expression; position : Source_position.t; span : span } | Call of { callee : 'w source_expression; arguments : 'w source_element list; position : Source_position.t; span : span } | Optional_member of { receiver : 'w source_expression; key : string; position : Source_position.t; span : span } | Optional_index of { receiver : 'w source_expression; key : 'w source_expression; position : Source_position.t; span : span } | Optional_call of { callee : 'w source_expression; arguments : 'w source_element list; position : Source_position.t; span : span } | Chain of 'w source_expression | Function of 'w source_function_definition
+type 'w source_expression = Number of float * Lexer.spelling * Source_position.t | Text of string | Template of string list * 'w source_expression list * Source_position.t list | Boolean of bool | Null | Undefined | Name of string * slot * Source_position.t | Array_lit of 'w source_element list * Source_position.t | Object_lit of 'w source_object_part list * Source_position.t | Unary of { operator : Operators.unary_operator; operand : 'w source_expression; position : Source_position.t; span : span } | Binary of { operator : Operators.binary_operator; left : 'w source_expression; right : 'w source_expression; position : Source_position.t; span : span } | Logical of Operators.logical_operator * 'w source_expression * 'w source_expression | Conditional of 'w source_expression * 'w source_expression * 'w source_expression | Written of 'w | Member of { receiver : 'w source_expression; key : string; position : Source_position.t; span : span } | Index of { receiver : 'w source_expression; key : 'w source_expression; position : Source_position.t; span : span } | Call of { callee : 'w source_expression; arguments : 'w source_argument list; position : Source_position.t; span : span } | Optional_member of { receiver : 'w source_expression; key : string; position : Source_position.t; span : span } | Optional_index of { receiver : 'w source_expression; key : 'w source_expression; position : Source_position.t; span : span } | Optional_call of { callee : 'w source_expression; arguments : 'w source_argument list; position : Source_position.t; span : span } | Chain of 'w source_expression | Function of 'w source_function_definition
 and 'w source_write = Assign of { target : 'w source_target; operator : assignment_operator; value : 'w source_value; position : Source_position.t; operator_position : Source_position.t; span : span } | Update of { target : 'w source_target; step : Operators.step; position : Source_position.t; operator_position : Source_position.t; span : span } | Destructure of 'w source_pattern * 'w source_value * Source_position.t
 
 and js = Nested of js source_write [@@unboxed]
+
+and 'w source_argument = Single of 'w source_expression | Spread of 'w source_expression * Source_position.t | Handed_argument of 'w source_expression | Inout_argument of 'w source_expression | Lent_argument of { place : 'w source_expression; at : Source_position.t }
 
 and 'w source_element = Single of 'w source_expression | Spread of 'w source_expression * Source_position.t
 
@@ -104,6 +106,7 @@ type kava = |
 type expression = kava source_expression
 type write = kava source_write
 type element = kava source_element
+type argument = kava source_argument
 type 'name function_shape = (kava, 'name) source_function_shape
 type function_definition = kava source_function_definition
 type declared_function = kava source_declared_function
@@ -136,6 +139,7 @@ type written_program = kava source_written_program
 type js_expression = js source_expression
 type js_write = js source_write
 type js_element = js source_element
+type js_argument = js source_argument
 type 'name js_function_shape = (js, 'name) source_function_shape
 type js_function_definition = js source_function_definition
 type js_declared_function = js source_declared_function
@@ -178,6 +182,16 @@ let js_statement_made (e : js_expression) : js_statement = match e with Written 
 let js_update_expression (u : js_loop_update) : js_expression = match u with Stepped_by w -> Written (Nested w) | Evaluated e -> e
 
 let js_update_made (e : js_expression) : js_loop_update = match e with Written (Nested w) -> Stepped_by w | e -> Evaluated e
+
+let argument_element (argument : 'w source_argument) : 'w source_element =
+  match argument with
+  | Single expression | Handed_argument expression | Inout_argument expression | Lent_argument { place = expression; _ } -> Single expression
+  | Spread (expression, at) -> Spread (expression, at)
+
+let argument_elements (arguments : 'w source_argument list) : 'w source_element list = Long_lists.map argument_element arguments
+
+let argument_expression (argument : 'w source_argument) : 'w source_expression =
+  match argument with Single expression | Spread (expression, _) | Handed_argument expression | Inout_argument expression | Lent_argument { place = expression; _ } -> expression
 
 let value_expression (value : 'w source_value) : 'w source_expression = match value with Plain_value expression | Handed_value expression -> expression
 
@@ -265,7 +279,7 @@ let global_names (library : library) : string list =
 let is_print_line (callee : 'w source_expression) : bool = match callee with Name ("print_line", Global _, _) -> true | _ -> false
 
 let children (e : expression) : expression list =
-  let elements items = Long_lists.map (function Single x | Spread (x, _) -> x) items in
+  let elements (items : element list) = Long_lists.map (fun (item : element) -> match item with Single x | Spread (x, _) -> x) items in
   match e with
   | Number _ | Text _ | Boolean _ | Null | Undefined | Name _ | Function _ -> []
   | Template (_, xs, _) -> xs
@@ -276,7 +290,7 @@ let children (e : expression) : expression list =
   | Conditional (a, b, c) -> [ a; b; c ]
   | Member { receiver; _ } | Optional_member { receiver; _ } -> [ receiver ]
   | Index { receiver; key; _ } | Optional_index { receiver; key; _ } -> [ receiver; key ]
-  | Call { callee; arguments; _ } | Optional_call { callee; arguments; _ } -> callee :: elements arguments
+  | Call { callee; arguments; _ } | Optional_call { callee; arguments; _ } -> callee :: Long_lists.map argument_expression arguments
   | Chain x -> [ x ]
   | Written _ -> .
 

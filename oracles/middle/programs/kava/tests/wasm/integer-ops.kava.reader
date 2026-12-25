@@ -190,7 +190,6 @@ functions	1	{name="count_below", first=41, past=80}
 bodies_typed	2
 bodies_typed	0	{first=14, past=30, typed=true}
 bodies_typed	1	{first=41, past=80, typed=true}
-argument_holds	0
 drafted	0
 contracts	Proved
 contracted_functions	0

@@ -486,7 +486,6 @@ bodies_typed	8	{first=944, past=952, typed=true}
 bodies_typed	9	{first=963, past=974, typed=true}
 bodies_typed	10	{first=985, past=1126, typed=true}
 bodies_typed	11	{first=1141, past=1224, typed=true}
-argument_holds	0
 drafted	0
 contracts	Proved
 contracted_functions	0

@@ -10,5 +10,5 @@ own let payee: Account = accounts.take(1);
 own let payer: Account = accounts.take(0);
 payer.balance -= 2;
 payee.balance += 2;
-accounts.push(    payer);
-accounts.push(    payee);
+accounts.push(own payer);
+accounts.push(own payee);

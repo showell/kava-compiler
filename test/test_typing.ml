@@ -143,7 +143,7 @@ let () =
   check "kava's own names are reserved: `print_line` and the conversions" (List.hd Typing_shapes.reserved_names = "print_line" && List.tl Typing_shapes.reserved_names = Typing_shapes.conversions && List.length Typing_shapes.conversions = 8)
 
 let no_span : Ast.span = { start_offset = 0; end_offset = 0 }
-let call callee arguments : Ast.expression = Call { callee; arguments = List.map (fun argument -> Ast.Single argument) arguments; position = written_at 0; span = no_span }
+let call callee arguments : Ast.expression = Call { callee; arguments = List.map (fun argument : Ast.argument -> Ast.Single argument) arguments; position = written_at 0; span = no_span }
 let member receiver key : Ast.expression = Member { receiver; key; position = written_at 0; span = no_span }
 let index receiver key : Ast.expression = Index { receiver; key; position = written_at 0; span = no_span }
 let binary operator left right : Ast.expression = Binary { operator; left; right; position = written_at 0; span = no_span }

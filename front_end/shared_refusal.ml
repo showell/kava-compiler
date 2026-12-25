@@ -1,4 +1,4 @@
-type t = Accessors | Generators | Computed_names | Private_names | Colon_expected | New | Exceptions | Hold_on_pattern of string | Owned_declares_name | Owned_declares_one | Assigned_handover | Alias_in_block of string | Alias_unended of string | Classes
+type t = Accessors | Generators | Computed_names | Private_names | Colon_expected | New | Exceptions | Hold_on_pattern of string | Owned_declares_name | Owned_declares_one | Assigned_handover | Handed_argument_name | Inout_argument_name | Alias_in_block of string | Alias_unended of string | Classes
 
 let refusal_text (refusal : t) =
   match refusal with
@@ -13,6 +13,8 @@ let refusal_text (refusal : t) =
   | Owned_declares_name -> "`own let` and `own const` declare a name: write `own let <name> = ...`"
   | Owned_declares_one -> "`own let` and `own const` declare one name"
   | Assigned_handover -> "`own` after `=` hands over a variable: write `= own <name>`"
+  | Handed_argument_name -> "`own` hands over a variable: write `own <name>`"
+  | Inout_argument_name -> "`inout` lends a variable for change: write `inout <name>`"
   | Alias_in_block name -> "type: an alias stands at the top level: move `type " ^ name ^ "` out of its block"
   | Alias_unended name -> "expected `;` to end the alias `" ^ name ^ "`: write `type " ^ name ^ " = <type>;`"
   | Classes -> "unsupported: classes: Kava has no classes: use a record type and functions that take it"

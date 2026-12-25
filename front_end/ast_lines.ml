@@ -358,7 +358,7 @@ and print_call printer ~parent ~field ~kind ~callee ~arguments ~position rests =
   let id = print_node printer ~parent ~field kind in
   print_spine printer ~parent:id ~field:"1" callee
     ((fun () ->
-       print_elements printer ~parent:id ~field:"2" arguments;
+       print_arguments printer ~parent:id ~field:"2" arguments;
        print_place printer ~parent:id ~field:"3" position)
     :: rests)
 
@@ -369,6 +369,24 @@ and print_elements printer ~parent ~field elements =
         let id = print_node printer ~parent ~field "Single" in
         print_expression printer ~parent:id ~field:"1" expression
       | Spread (expression, position) -> print_spread printer ~parent ~field ~expression ~position)
+
+and print_arguments printer ~parent ~field arguments =
+  arguments |> List.iter (fun (argument : Ast.js_argument) ->
+      match argument with
+      | Single expression ->
+        let id = print_node printer ~parent ~field "Single" in
+        print_expression printer ~parent:id ~field:"1" expression
+      | Spread (expression, position) -> print_spread printer ~parent ~field ~expression ~position
+      | Handed_argument expression ->
+        let id = print_node printer ~parent ~field "HandedArgument" in
+        print_expression printer ~parent:id ~field:"1" expression
+      | Inout_argument expression ->
+        let id = print_node printer ~parent ~field "InoutArgument" in
+        print_expression printer ~parent:id ~field:"1" expression
+      | Lent_argument { place; at } ->
+        let id = print_node printer ~parent ~field "LentArgument" in
+        print_expression printer ~parent:id ~field:"1" place;
+        print_place printer ~parent:id ~field:"2" at)
 
 and print_spread printer ~parent ~field ~expression ~position =
   let id = print_node printer ~parent ~field "Spread" in

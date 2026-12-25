@@ -1,7 +1,6 @@
 kava-reader 1
 file	"expect-lends-for-change.kava"
-strip_edits	1
-strip_edits	0	{start=87, end=93, text=""}
+strip_edits	0
 uses	12
 uses	0	{name="grow", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=4, line=1, column=21, role=Bound, code=Ordinary}
@@ -30,8 +29,6 @@ functions	1
 functions	0	{name="grow", first=7, past=19}
 bodies_typed	1
 bodies_typed	0	{first=7, past=19, typed=false}
-argument_holds	1
-argument_holds	0	{index=30, hold=InOut}
 drafted	0
 contracts	Proved
 contracted_functions	0

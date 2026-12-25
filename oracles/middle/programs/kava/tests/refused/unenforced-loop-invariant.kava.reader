@@ -22,7 +22,6 @@ loop_claims	0
 sizes	0
 functions	0
 bodies_typed	0
-argument_holds	0
 drafted	1
 drafted	0	{what="`invariant`", index=11}
 contracts	Proved

@@ -115,7 +115,6 @@ functions	1	{name="kept32", first=24, past=27}
 bodies_typed	2
 bodies_typed	0	{first=10, past=13, typed=true}
 bodies_typed	1	{first=24, past=27, typed=true}
-argument_holds	0
 drafted	0
 contracts	Proved
 contracted_functions	0

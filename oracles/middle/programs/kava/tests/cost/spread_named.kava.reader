@@ -61,7 +61,6 @@ functions	0	{name="main", first=19, past=77}
 bodies_typed	2
 bodies_typed	0	{first=19, past=77, typed=true}
 bodies_typed	1	{first=84, past=92, typed=false}
-argument_holds	0
 drafted	0
 contracts	Proved
 contracted_functions	0

@@ -22,7 +22,7 @@ let names_met (code : Ast.expression) (met : Binding.t -> bool) : bool =
       | Conditional (test, yes, no) -> any (test :: yes :: no :: rest)
       | Member { receiver; _ } -> any (receiver :: rest)
       | Index { receiver; key; _ } -> any (receiver :: key :: rest)
-      | Call { callee; arguments; _ } -> any (callee :: elements arguments rest)
+      | Call { callee; arguments; _ } -> let arguments = Ast.argument_elements arguments in any (callee :: elements arguments rest)
       | Chain chain -> any (chain :: rest)
       | _ -> any rest)
   in
@@ -129,8 +129,8 @@ let spine_node_ids (node : Ast.expression) ~(child_ids : unit -> Id_set.t) =
   | Binary { right; _ } | Logical (_, _, right) -> ids_added (child_ids ()) right
   | Member _ | Chain _ -> child_ids ()
   | Index { key; _ } -> ids_added (child_ids ()) key
-  | Call { callee = Optional_member _; arguments; _ } -> arguments_added Id_set.empty arguments
-  | Call { arguments; _ } -> arguments_added (child_ids ()) arguments
+  | Call { callee = Optional_member _; arguments; _ } -> let arguments = Ast.argument_elements arguments in arguments_added Id_set.empty arguments
+  | Call { arguments; _ } -> let arguments = Ast.argument_elements arguments in arguments_added (child_ids ()) arguments
   | Optional_member _ | Optional_index _ | Optional_call _ -> Id_set.empty
   | _ -> invalid_arg "Ownership_handlings.spine_node_ids: a spine's node is a call, a member, an index, a chain or an operator"
 
