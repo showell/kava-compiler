@@ -62,7 +62,6 @@ functions	0	{name="kept", first=24, past=84}
 bodies_typed	1
 bodies_typed	0	{first=24, past=84, typed=true}
 owned_declared	0
-parameter_holds	0
 argument_holds	0
 drafted	0
 contracts	Proved

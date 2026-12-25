@@ -27,7 +27,7 @@ type found = {
   bare_items : int list;
 }
 
-type parameter_hold = { name : string; hold : Kava_types.hold }
+type parameter_hold = Tree_types.parameter_hold = { name : string; hold : Kava_types.hold }
 
 type owned = { is_fixed : bool; shape : Kava_types.shape option }
 
@@ -52,8 +52,6 @@ val parameters_at : facts -> Source_position.t -> parameters option
 val argument_hold_at : facts -> int -> Kava_types.hold
 
 val parameter_offsets : facts -> int list
-
-val parameter_name_text : Reader_facts.parameter_name -> string
 
 val is_scalar : Kava_types.shape option -> bool
 

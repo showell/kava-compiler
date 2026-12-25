@@ -1,4 +1,4 @@
-function push2(      xs) {
+function push2(inout xs) {
   xs.push(2);
 }
 let items = [1];

@@ -27,7 +27,7 @@ type found = {
   loans : int list;
   bare_items : int list;
 }
-type parameter_hold = { name : string; hold : Kava_types.hold }
+type parameter_hold = Tree_types.parameter_hold = { name : string; hold : Kava_types.hold }
 type owned = { is_fixed : bool; shape : Kava_types.shape option }
 type parameters = { holds : parameter_hold list; shapes : Kava_types.shape option list }
 
@@ -43,8 +43,6 @@ type facts = {
   parameter_offsets : int list;
 }
 
-let parameter_name_text (name : Reader_facts.parameter_name) = match name with Named text -> text | Patterned -> ""
-
 let added what table key item =
   if Hashtbl.mem table key then invalid_arg (Printf.sprintf "Ownership_facts: two %s at byte %d, a fault of kava's own" what key);
   Hashtbl.add table key item
@@ -58,15 +56,10 @@ let facts (reader : Reader_facts.t) (types : Tree_types.t) : facts =
     reader.owned_declared;
   let parameters = Hashtbl.create 64 in
   List.iter
-    (fun (held : Reader_facts.parameter_holds) ->
-      begin
-        let shapes = match Hashtbl.find_opt types.signatures held.function_offset with Some signed -> parameter_shapes signed | None -> [] in
-        let holds =
-          Long_lists.map (fun (each : Reader_facts.parameter_hold) : parameter_hold -> { name = parameter_name_text each.parameter; hold = each.hold }) held.holds
-        in
-        added "functions' parameter holds" parameters held.function_offset { holds; shapes }
-      end)
-    reader.parameter_holds;
+    (fun (held : Tree_types.held_function) ->
+      let shapes = match Hashtbl.find_opt types.signatures held.function_offset with Some signed -> parameter_shapes signed | None -> [] in
+      added "functions' parameter holds" parameters held.function_offset { holds = held.holds; shapes })
+    types.parameter_holds;
   let arguments = Hashtbl.create 64 in
   List.iter
     (fun (held : Reader_facts.argument_hold) -> added "argument holds" arguments held.argument_offset held.hold)
@@ -87,7 +80,7 @@ let facts (reader : Reader_facts.t) (types : Tree_types.t) : facts =
   let signed_shapes = Hashtbl.create 64 in
   Hashtbl.iter (fun offset signed -> Hashtbl.replace signed_shapes offset (parameter_shapes signed)) types.signatures;
   { owned; declared_types; results; signed_shapes; parameters; arguments;
-    parameter_offsets = Long_lists.map (fun (held : Reader_facts.parameter_holds) -> held.function_offset) reader.parameter_holds }
+    parameter_offsets = Long_lists.map (fun (held : Tree_types.held_function) -> held.function_offset) types.parameter_holds }
 
 let owned_at facts offset = Hashtbl.find_opt facts.owned offset
 

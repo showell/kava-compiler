@@ -1,9 +1,8 @@
 kava-reader 1
 file	"take-order-function.kava"
-strip_edits	3
+strip_edits	2
 strip_edits	0	{start=126, end=130, text=""}
-strip_edits	1	{start=193, end=199, text=""}
-strip_edits	2	{start=256, end=262, text=""}
+strip_edits	1	{start=256, end=262, text=""}
 uses	14
 uses	0	{name="xs", index=2, line=2, column=11, role=Bound, code=Ordinary}
 uses	1	{name="a", index=19, line=3, column=7, role=Bound, code=Ordinary}
@@ -38,8 +37,6 @@ bodies_typed	1
 bodies_typed	0	{first=35, past=43, typed=false}
 owned_declared	1
 owned_declared	0	{index=2, fixed=true}
-parameter_holds	1
-parameter_holds	0	{site=28, holds=[{name="q", hold=InOut}]}
 argument_holds	1
 argument_holds	0	{index=54, hold=InOut}
 drafted	0

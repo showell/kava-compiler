@@ -12,8 +12,6 @@ type costing = {
 
 val binding_name : Reader_state.t -> placing -> string option
 
-val add_holds : Reader_state.t -> site:Tokens.index -> Reader_facts.parameter list -> unit
-
 val add_contracted :
   Reader_state.t -> site:Tokens.index -> name:string option -> Reader_facts.parameter list -> Reader_facts.proved_clause list -> unit
 

@@ -1,6 +1,6 @@
 // An item of a lent parameter changed in a loop: the near miss of
 // kava/tests/lent-shadowed.kava, whose nested function changes its own.
-function f(     rows) {
+function f(lent rows) {
   for (const row of rows) row.push(3);
   return rows.length;
 }

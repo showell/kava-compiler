@@ -33,7 +33,6 @@ functions	0	{name="low", first=10, past=13}
 bodies_typed	1
 bodies_typed	0	{first=10, past=13, typed=true}
 owned_declared	0
-parameter_holds	0
 argument_holds	0
 drafted	0
 contracts	Proved

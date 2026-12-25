@@ -20,14 +20,14 @@ function fresh_account(name: string, balance: i64): own Account {
   return { name: name, balance: balance, deposits: 0, withdrawals: 0, declined: 0 };
 }
 
-function deposit(      account: Account, amount: i64): void {
+function deposit(inout account: Account, amount: i64): void {
   account.balance += amount;
   account.deposits += 1;
 }
 
 // Whether the money left: false, and a decline counted, when the balance
 // is short.
-function withdraw(      account: Account, amount: i64): boolean {
+function withdraw(inout account: Account, amount: i64): boolean {
   if (amount > account.balance) {
     account.declined += 1;
     return false;
@@ -39,7 +39,7 @@ function withdraw(      account: Account, amount: i64): boolean {
 
 type Random = { seed: i64 };
 
-function next(      random: Random): i64 {
+function next(inout random: Random): i64 {
   random.seed = (random.seed * MULTIPLIER) % MODULUS;
   return random.seed;
 }
@@ -50,13 +50,13 @@ function opening(i: i64): i64 {
   return 10000 + (i * 7919) % 90000;
 }
 
-function audit(     accounts: Account[]): i64 {
+function audit(lent accounts: Account[]): i64 {
   let total: i64 = 0;
   for (const account of accounts) total += account.balance;
   return total;
 }
 
-function checksum(     accounts: Account[]): i64 {
+function checksum(lent accounts: Account[]): i64 {
   let h: i64 = 0;
   for (const account of accounts) {
     h = (h * 31 + account.balance) % PRIME;
@@ -67,7 +67,7 @@ function checksum(     accounts: Account[]): i64 {
   return h;
 }
 
-function withdrawn(      accounts: Account[], payer: i64, amount: i64): boolean {
+function withdrawn(inout accounts: Account[], payer: i64, amount: i64): boolean {
   let k: i64 = 0;
   for (const account of accounts) {
     if (k === payer) return withdraw(      account, amount);
@@ -76,7 +76,7 @@ function withdrawn(      accounts: Account[], payer: i64, amount: i64): boolean 
   return false;
 }
 
-function deposited(      accounts: Account[], payee: i64, amount: i64): void {
+function deposited(inout accounts: Account[], payee: i64, amount: i64): void {
   let k: i64 = 0;
   for (const account of accounts) {
     if (k === payee) deposit(      account, amount);
@@ -84,7 +84,7 @@ function deposited(      accounts: Account[], payee: i64, amount: i64): void {
   }
 }
 
-function transfers(      accounts: Account[],       ledger: Ledger,       random: Random, from: i64, to: i64): void {
+function transfers(inout accounts: Account[], inout ledger: Ledger, inout random: Random, from: i64, to: i64): void {
   let step: i64 = from;
   while (step < to) {
     const payer: i64 = next(      random) % COUNT;

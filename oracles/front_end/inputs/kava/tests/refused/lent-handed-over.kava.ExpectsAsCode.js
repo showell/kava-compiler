@@ -1,4 +1,4 @@
-function copy(     xs) {
+function copy(lent xs) {
   const ys = xs;
   return ys.length;
 }

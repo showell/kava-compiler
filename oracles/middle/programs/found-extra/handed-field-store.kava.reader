@@ -28,7 +28,6 @@ functions	0
 bodies_typed	0
 owned_declared	1
 owned_declared	0	{index=2, fixed=false}
-parameter_holds	0
 argument_holds	1
 argument_holds	0	{index=24, hold=Owned}
 drafted	0

@@ -6,6 +6,7 @@ a	3	name	written
 a	3	parameters	text
 n	3	binding	Plain
 a	3	parameter_type	0	string
+a	3	parameter_hold	0	own
 a	3	result	i64
 a	3	names	text
 n	3	statements	Return

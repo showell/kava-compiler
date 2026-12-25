@@ -47,7 +47,6 @@ functions	0	{name="plusBase", first=62, past=67}
 bodies_typed	1
 bodies_typed	0	{first=62, past=67, typed=false}
 owned_declared	0
-parameter_holds	0
 argument_holds	0
 drafted	0
 contracts	Proved

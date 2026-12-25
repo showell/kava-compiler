@@ -7,7 +7,7 @@
 // refused/closure-typed-maker.kava.
 type Checksum = { sum: i32 };
 
-function add(      checksum: Checksum, text: string): void {
+function add(inout checksum: Checksum, text: string): void {
   for (const ch of text) checksum.sum = (checksum.sum * 31 + to_i32(ch.char_code_at(0))) % 1000003;
 }
 

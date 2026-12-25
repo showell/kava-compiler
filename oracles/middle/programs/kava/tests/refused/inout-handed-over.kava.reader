@@ -1,8 +1,7 @@
 kava-reader 1
 file	"inout-handed-over.kava"
-strip_edits	2
-strip_edits	0	{start=14, end=20, text=""}
-strip_edits	1	{start=63, end=69, text=""}
+strip_edits	1
+strip_edits	0	{start=63, end=69, text=""}
 uses	6
 uses	0	{name="grab", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=4, line=1, column=21, role=Bound, code=Ordinary}
@@ -25,8 +24,6 @@ functions	0	{name="grab", first=7, past=10}
 bodies_typed	1
 bodies_typed	0	{first=7, past=10, typed=false}
 owned_declared	0
-parameter_holds	1
-parameter_holds	0	{site=0, holds=[{name="xs", hold=InOut}]}
 argument_holds	1
 argument_holds	0	{index=21, hold=InOut}
 drafted	0

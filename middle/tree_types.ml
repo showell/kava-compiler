@@ -1,5 +1,9 @@
 type mention = { shape : Kava_types.shape; offset : int }
 
+type parameter_hold = { name : string; hold : Kava_types.hold }
+
+type held_function = { function_offset : int; holds : parameter_hold list }
+
 type t = {
   aliases : Type_aliases.t;
   names : (int, Kava_types.shape) Hashtbl.t;
@@ -8,6 +12,7 @@ type t = {
   result_spellings : (int, string) Hashtbl.t;
   owned_results : int list;
   mentions : mention list;
+  parameter_holds : held_function list;
 }
 
 let written_shape t (written : Written_type.t) =
@@ -52,12 +57,30 @@ let function_types t (definition : 'name Ast.function_shape) : Typing_shapes.fun
   let is_said : bool = match result with Untyped_result -> false | Typed_result _ | Void_result -> true in
   if is_said || List.exists (fun (parameter : Typing_shapes.parameter_types) -> parameter.shape <> None) parameters then Some { name = None; parameters; result } else None
 
+let kava_hold (hold : Ast.parameter_hold option) : Kava_types.hold =
+  match hold with Some Own -> Owned | Some Lent -> Lent | Some Inout -> In_out | None -> Shared
+
+let parameter_holds (parameters : Ast.parameters) : parameter_hold list =
+  let owned_or_shared owned : Kava_types.hold = if owned then Owned else Shared in
+  let each (parameter : Ast.parameter) : parameter_hold =
+    match parameter with
+    | Named_parameter { name; hold; _ } -> { name; hold = kava_hold hold }
+    | Destructured_parameter { owned; _ } -> { name = ""; hold = owned_or_shared owned }
+  in
+  let rest : parameter_hold list =
+    match parameters.rest with
+    | Some (Named_rest { name; hold; _ }) -> [ { name; hold = kava_hold hold } ]
+    | Some (Destructured_rest { owned; _ }) -> [ { name = ""; hold = owned_or_shared owned } ]
+    | None -> []
+  in
+  Long_lists.append (Long_lists.map each parameters.each) rest
+
 let of_program (reader : Reader_facts.t) (resolved : Resolve.resolved_program) : t =
   let t =
     { aliases = reader.aliases; names = Hashtbl.create 64; parameters = Hashtbl.create 64; signatures = Hashtbl.create 64; result_spellings = Hashtbl.create 16;
-      owned_results = []; mentions = [] }
+      owned_results = []; mentions = []; parameter_holds = [] }
   in
-  let mentions = ref [] and owned = ref [] in
+  let mentions = ref [] and owned = ref [] and held = ref [] in
   let mention offset shape = mentions := { shape; offset } :: !mentions in
   let name_typed offset shape =
     added "typed names" t.names offset shape;
@@ -80,6 +103,8 @@ let of_program (reader : Reader_facts.t) (resolved : Resolve.resolved_program) :
         definition.parameters.each;
       (match definition.parameters.rest with Some (Named_rest { position; written; _ }) -> parameter_typed position written | Some (Destructured_rest _) | None -> ());
       Option.iter (signed offset) (function_types t definition);
+      let holds = parameter_holds definition.parameters in
+      if List.exists (fun (each : parameter_hold) -> each.hold <> Shared) holds then held := { function_offset = offset; holds } :: !held;
       match definition.result with
       | Typed_said written ->
         Hashtbl.replace t.result_spellings offset (Ast_lines.written_text written);
@@ -105,4 +130,5 @@ let of_program (reader : Reader_facts.t) (resolved : Resolve.resolved_program) :
   let by_offset (one : mention) (other : mention) = Int.compare one.offset other.offset in
   { t with
     owned_results = List.sort_uniq Int.compare (Long_lists.append !owned reader.owned_results);
-    mentions = List.stable_sort by_offset (List.rev !mentions) }
+    mentions = List.stable_sort by_offset (List.rev !mentions);
+    parameter_holds = List.sort (fun (one : held_function) (other : held_function) -> Int.compare one.function_offset other.function_offset) !held }

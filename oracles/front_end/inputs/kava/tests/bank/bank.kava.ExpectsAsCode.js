@@ -36,14 +36,14 @@ function fresh_account(name: string, balance: i64): own Account {
   return { name: name, balance: balance, deposits: 0, withdrawals: 0, declined: 0 };
 }
 
-function deposit(      account: Account, amount: i64): void {
+function deposit(inout account: Account, amount: i64): void {
   account.balance += amount;
   account.deposits += 1;
 }
 
 // Whether the money left: false, and a decline counted, when the balance
 // is short.
-function withdraw(      account: Account, amount: i64): boolean {
+function withdraw(inout account: Account, amount: i64): boolean {
   if (amount > account.balance) {
     account.declined += 1;
     return false;
@@ -59,7 +59,7 @@ type Ledger = { total: i64, audits: i64, unbalanced: i64 };
 type Bank = { accounts: Account[], ledger: Ledger, random: Random };
 
 // The generator's next number, drawn from the bank's own.
-function drawn(      bank: Bank): i64 {
+function drawn(inout bank: Bank): i64 {
   bank.random.seed = (bank.random.seed * MULTIPLIER) % MODULUS;
   return bank.random.seed;
 }
@@ -68,13 +68,13 @@ function opening(i: i64): i64 {
   return 10000 + (i * 7919) % 90000;
 }
 
-function audit(     accounts: Account[]): i64 {
+function audit(lent accounts: Account[]): i64 {
   let total: i64 = 0;
   for (const account of accounts) total += account.balance;
   return total;
 }
 
-function checksum(     accounts: Account[]): i64 {
+function checksum(lent accounts: Account[]): i64 {
   let h: i64 = 0;
   for (const account of accounts) {
     h = (h * 31 + account.balance) % PRIME;
@@ -86,7 +86,7 @@ function checksum(     accounts: Account[]): i64 {
 }
 
 // Whether the account at `payer` paid `amount`: its withdraw, found by a walk.
-function withdrawn(      bank: Bank, payer: i64, amount: i64): boolean {
+function withdrawn(inout bank: Bank, payer: i64, amount: i64): boolean {
   let k: i64 = 0;
   for (const account of bank.accounts) {
     if (k === payer) return withdraw(      account, amount);
@@ -95,7 +95,7 @@ function withdrawn(      bank: Bank, payer: i64, amount: i64): boolean {
   return false;
 }
 
-function deposited(      bank: Bank, payee: i64, amount: i64): boolean {
+function deposited(inout bank: Bank, payee: i64, amount: i64): boolean {
   let k: i64 = 0;
   for (const account of bank.accounts) {
     if (k === payee) {
@@ -109,7 +109,7 @@ function deposited(      bank: Bank, payee: i64, amount: i64): boolean {
 
 // The bank after the transfers numbered from + 1 to `to`. An audit follows
 // every AUDIT_EVERY-th transfer.
-function transfers(    bank: Bank, from: i64, to: i64): own Bank {
+function transfers(own bank: Bank, from: i64, to: i64): own Bank {
   let step: i64 = from;
   while (step < to) {
     const payer: i64 = drawn(      bank) % COUNT;

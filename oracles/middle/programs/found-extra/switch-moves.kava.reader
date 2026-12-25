@@ -1,7 +1,6 @@
 kava-reader 1
 file	"switch-moves.kava"
-strip_edits	1
-strip_edits	0	{start=65, end=69, text=""}
+strip_edits	0
 uses	10
 uses	0	{name="f", index=1, line=2, column=10, role=Bound, code=Ordinary}
 uses	1	{name="s", index=4, line=2, column=16, role=Bound, code=Ordinary}
@@ -28,8 +27,6 @@ functions	0	{name="f", first=9, past=30}
 bodies_typed	1
 bodies_typed	0	{first=9, past=30, typed=false}
 owned_declared	0
-parameter_holds	1
-parameter_holds	0	{site=0, holds=[{name="s", hold=Owned}, {name="k", hold=Shared}]}
 argument_holds	0
 drafted	0
 contracts	Proved

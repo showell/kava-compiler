@@ -1,6 +1,6 @@
 kava-reader 1
 file	"bank.kava"
-strip_edits	79
+strip_edits	71
 strip_edits	0	{start=1153, end=1158, text=""}
 strip_edits	1	{start=1183, end=1188, text=""}
 strip_edits	2	{start=1206, end=1211, text=""}
@@ -15,71 +15,63 @@ strip_edits	10	{start=1449, end=1543, text=""}
 strip_edits	11	{start=1572, end=1580, text=""}
 strip_edits	12	{start=1589, end=1594, text=""}
 strip_edits	13	{start=1595, end=1608, text=""}
-strip_edits	14	{start=1716, end=1722, text=""}
-strip_edits	15	{start=1729, end=1738, text=""}
-strip_edits	16	{start=1746, end=1751, text=""}
-strip_edits	17	{start=1752, end=1758, text=""}
-strip_edits	18	{start=1923, end=1929, text=""}
-strip_edits	19	{start=1936, end=1945, text=""}
-strip_edits	20	{start=1953, end=1958, text=""}
-strip_edits	21	{start=1959, end=1968, text=""}
-strip_edits	22	{start=2129, end=2157, text=""}
-strip_edits	23	{start=2159, end=2218, text=""}
-strip_edits	24	{start=2219, end=2287, text=""}
-strip_edits	25	{start=2363, end=2369, text=""}
-strip_edits	26	{start=2373, end=2379, text=""}
-strip_edits	27	{start=2380, end=2385, text=""}
-strip_edits	28	{start=2500, end=2505, text=""}
-strip_edits	29	{start=2506, end=2511, text=""}
-strip_edits	30	{start=2569, end=2574, text=""}
-strip_edits	31	{start=2582, end=2593, text=""}
-strip_edits	32	{start=2594, end=2599, text=""}
-strip_edits	33	{start=2613, end=2618, text=""}
-strip_edits	34	{start=2721, end=2726, text=""}
-strip_edits	35	{start=2734, end=2745, text=""}
-strip_edits	36	{start=2746, end=2751, text=""}
-strip_edits	37	{start=2761, end=2766, text=""}
-strip_edits	38	{start=3108, end=3114, text=""}
-strip_edits	39	{start=3118, end=3124, text=""}
-strip_edits	40	{start=3131, end=3136, text=""}
-strip_edits	41	{start=3144, end=3149, text=""}
-strip_edits	42	{start=3150, end=3159, text=""}
-strip_edits	43	{start=3169, end=3174, text=""}
-strip_edits	44	{start=3258, end=3264, text=""}
-strip_edits	45	{start=3333, end=3339, text=""}
-strip_edits	46	{start=3343, end=3349, text=""}
-strip_edits	47	{start=3356, end=3361, text=""}
-strip_edits	48	{start=3369, end=3374, text=""}
-strip_edits	49	{start=3375, end=3384, text=""}
-strip_edits	50	{start=3394, end=3399, text=""}
-strip_edits	51	{start=3483, end=3489, text=""}
-strip_edits	52	{start=3693, end=3697, text=""}
-strip_edits	53	{start=3701, end=3707, text=""}
-strip_edits	54	{start=3713, end=3718, text=""}
-strip_edits	55	{start=3722, end=3727, text=""}
-strip_edits	56	{start=3728, end=3738, text=""}
-strip_edits	57	{start=3751, end=3756, text=""}
-strip_edits	58	{start=3802, end=3807, text=""}
-strip_edits	59	{start=3816, end=3822, text=""}
-strip_edits	60	{start=3852, end=3857, text=""}
-strip_edits	61	{start=3866, end=3872, text=""}
-strip_edits	62	{start=3903, end=3908, text=""}
-strip_edits	63	{start=3917, end=3923, text=""}
-strip_edits	64	{start=3984, end=3990, text=""}
-strip_edits	65	{start=4022, end=4028, text=""}
-strip_edits	66	{start=4154, end=4159, text=""}
-strip_edits	67	{start=4274, end=4278, text=""}
-strip_edits	68	{start=4290, end=4301, text=""}
-strip_edits	69	{start=4315, end=4320, text=""}
-strip_edits	70	{start=4439, end=4444, text=""}
-strip_edits	71	{start=4453, end=4458, text=""}
-strip_edits	72	{start=4471, end=4475, text=""}
-strip_edits	73	{start=4483, end=4489, text=""}
-strip_edits	74	{start=4611, end=4615, text=""}
-strip_edits	75	{start=4648, end=4653, text=""}
-strip_edits	76	{start=4665, end=4670, text=""}
-strip_edits	77	{start=4705, end=4709, text=""}
-strip_edits	78	{start=5093, end=5098, text=""}
+strip_edits	14	{start=1729, end=1738, text=""}
+strip_edits	15	{start=1746, end=1751, text=""}
+strip_edits	16	{start=1752, end=1758, text=""}
+strip_edits	17	{start=1936, end=1945, text=""}
+strip_edits	18	{start=1953, end=1958, text=""}
+strip_edits	19	{start=1959, end=1968, text=""}
+strip_edits	20	{start=2129, end=2157, text=""}
+strip_edits	21	{start=2159, end=2218, text=""}
+strip_edits	22	{start=2219, end=2287, text=""}
+strip_edits	23	{start=2373, end=2379, text=""}
+strip_edits	24	{start=2380, end=2385, text=""}
+strip_edits	25	{start=2500, end=2505, text=""}
+strip_edits	26	{start=2506, end=2511, text=""}
+strip_edits	27	{start=2582, end=2593, text=""}
+strip_edits	28	{start=2594, end=2599, text=""}
+strip_edits	29	{start=2613, end=2618, text=""}
+strip_edits	30	{start=2734, end=2745, text=""}
+strip_edits	31	{start=2746, end=2751, text=""}
+strip_edits	32	{start=2761, end=2766, text=""}
+strip_edits	33	{start=3118, end=3124, text=""}
+strip_edits	34	{start=3131, end=3136, text=""}
+strip_edits	35	{start=3144, end=3149, text=""}
+strip_edits	36	{start=3150, end=3159, text=""}
+strip_edits	37	{start=3169, end=3174, text=""}
+strip_edits	38	{start=3258, end=3264, text=""}
+strip_edits	39	{start=3343, end=3349, text=""}
+strip_edits	40	{start=3356, end=3361, text=""}
+strip_edits	41	{start=3369, end=3374, text=""}
+strip_edits	42	{start=3375, end=3384, text=""}
+strip_edits	43	{start=3394, end=3399, text=""}
+strip_edits	44	{start=3483, end=3489, text=""}
+strip_edits	45	{start=3701, end=3707, text=""}
+strip_edits	46	{start=3713, end=3718, text=""}
+strip_edits	47	{start=3722, end=3727, text=""}
+strip_edits	48	{start=3728, end=3738, text=""}
+strip_edits	49	{start=3751, end=3756, text=""}
+strip_edits	50	{start=3802, end=3807, text=""}
+strip_edits	51	{start=3816, end=3822, text=""}
+strip_edits	52	{start=3852, end=3857, text=""}
+strip_edits	53	{start=3866, end=3872, text=""}
+strip_edits	54	{start=3903, end=3908, text=""}
+strip_edits	55	{start=3917, end=3923, text=""}
+strip_edits	56	{start=3984, end=3990, text=""}
+strip_edits	57	{start=4022, end=4028, text=""}
+strip_edits	58	{start=4154, end=4159, text=""}
+strip_edits	59	{start=4274, end=4278, text=""}
+strip_edits	60	{start=4290, end=4301, text=""}
+strip_edits	61	{start=4315, end=4320, text=""}
+strip_edits	62	{start=4439, end=4444, text=""}
+strip_edits	63	{start=4453, end=4458, text=""}
+strip_edits	64	{start=4471, end=4475, text=""}
+strip_edits	65	{start=4483, end=4489, text=""}
+strip_edits	66	{start=4611, end=4615, text=""}
+strip_edits	67	{start=4648, end=4653, text=""}
+strip_edits	68	{start=4665, end=4670, text=""}
+strip_edits	69	{start=4705, end=4709, text=""}
+strip_edits	70	{start=5093, end=5098, text=""}
 uses	216
 uses	0	{name="TRANSFERS", index=1, line=22, column=7, role=Bound, code=Ordinary}
 uses	1	{name="COUNT", index=8, line=23, column=7, role=Bound, code=Ordinary}
@@ -379,15 +371,6 @@ bodies_typed	10	{first=723, past=921, typed=false}
 owned_declared	2
 owned_declared	0	{index=725, fixed=false}
 owned_declared	1	{index=785, fixed=false}
-parameter_holds	8
-parameter_holds	0	{site=134, holds=[{name="account", hold=InOut}, {name="amount", hold=Shared}]}
-parameter_holds	1	{site=162, holds=[{name="account", hold=InOut}, {name="amount", hold=Shared}]}
-parameter_holds	2	{site=257, holds=[{name="bank", hold=InOut}]}
-parameter_holds	3	{site=316, holds=[{name="accounts", hold=Lent}]}
-parameter_holds	4	{site=353, holds=[{name="accounts", hold=Lent}]}
-parameter_holds	5	{site=442, holds=[{name="bank", hold=InOut}, {name="payer", hold=Shared}, {name="amount", hold=Shared}]}
-parameter_holds	6	{site=501, holds=[{name="bank", hold=InOut}, {name="payee", hold=Shared}, {name="amount", hold=Shared}]}
-parameter_holds	7	{site=564, holds=[{name="bank", hold=Owned}, {name="from", hold=Shared}, {name="to", hold=Shared}]}
 argument_holds	13
 argument_holds	0	{index=488, hold=InOut}
 argument_holds	1	{index=547, hold=InOut}

@@ -1,7 +1,6 @@
 kava-reader 1
 file	"move-if-arms.kava"
-strip_edits	1
-strip_edits	0	{start=95, end=99, text=""}
+strip_edits	0
 uses	11
 uses	0	{name="pick", index=1, line=2, column=10, role=Bound, code=Ordinary}
 uses	1	{name="s", index=4, line=2, column=19, role=Bound, code=Ordinary}
@@ -30,8 +29,6 @@ functions	0	{name="pick", first=9, past=29}
 bodies_typed	1
 bodies_typed	0	{first=9, past=29, typed=false}
 owned_declared	0
-parameter_holds	1
-parameter_holds	0	{site=0, holds=[{name="s", hold=Owned}, {name="flag", hold=Shared}]}
 argument_holds	0
 drafted	0
 contracts	Proved

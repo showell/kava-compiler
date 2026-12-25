@@ -5,6 +5,7 @@ n	2	1	FunctionDefinition
 a	3	name	push3
 a	3	parameters	xs
 n	3	binding	Plain
+a	3	parameter_hold	0	inout
 a	3	names	xs
 n	3	statements	Expression
 n	5	1	Call
@@ -28,6 +29,7 @@ n	11	1	FunctionDefinition
 a	12	name	total
 a	12	parameters	xs
 n	12	binding	Plain
+a	12	parameter_hold	0	lent
 a	12	names	xs
 a	12	names	t
 n	12	statements	Declare
@@ -83,6 +85,7 @@ n	31	1	FunctionDefinition
 a	32	name	keep
 a	32	parameters	list
 n	32	binding	Plain
+a	32	parameter_hold	0	own
 a	32	names	list
 n	32	statements	Return
 n	34	1	Member

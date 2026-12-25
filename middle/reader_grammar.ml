@@ -12,8 +12,6 @@ let end_offset st index = Tokens.end_offset (S.tokens st) index
 
 let add_drafted st addition index = S.record st (fun b -> { b with drafted = { addition; index } :: b.drafted })
 
-let word_deletion st index = Edits.deletion (S.text st) { start = start_offset st index; stop = end_offset st index } Edits.Spaces_after
-
 let rec statements st =
   while not (S.is_punct st "}" || is_end st) do
     statement st
@@ -377,7 +375,6 @@ and method_rest st (placing : F.placing) =
   function_body st { F.parameters; result = head.result; kind = placing.kind; binding_name; name = placing.name; claims = head.claims }
 
 and contract_head st ~site ~name ~parameters =
-  F.add_holds st ~site parameters;
   if S.is_punct st ":" && (S.next_token st).kind = Name "own" && S.is_out_of_tree st then begin
     let offset = Tokens.start_offset (S.tokens st) site in
     S.record st (fun b -> { b with owned_results = offset :: b.owned_results })
@@ -406,7 +403,6 @@ and parameter_list st =
   let rec each parameters_newest_first =
     if S.is_punct st ")" || is_end st then List.rev parameters_newest_first
     else begin
-      let first = S.at st in
       let is_hold_word : bool = S.is_word st "own" || S.is_word st "lent" || S.is_word st "inout" in
       let held_kind = (S.next_token st).kind in
       let is_pattern : bool = match held_kind with Punct ("{" | "[" | "...") -> true | _ -> false in
@@ -415,16 +411,13 @@ and parameter_list st =
       let hold : Kava_types.hold =
         if not is_held then Shared else if S.is_word st "own" then Owned else if S.is_word st "inout" then In_out else Lent
       in
-      if is_held then begin
-        S.add_cuts st [ word_deletion st first ];
-        S.advance st
-      end;
+      if is_held then S.advance st;
       let is_rest : bool = S.is_punct st "..." in
       if is_rest then S.advance st;
       let name : Reader_facts.parameter_name = match (S.token st).kind with Name word -> Named word | _ -> Patterned in
       (match (name, hold) with
-       | Patterned, In_out -> S.refuse st "`inout` goes before a parameter's name, not a pattern"
-       | Patterned, Lent -> S.refuse st "`lent` goes before a parameter's name, not a pattern"
+       | Patterned, In_out -> S.refuse st (Shared_refusal.refusal_text (Hold_on_pattern "inout"))
+       | Patterned, Lent -> S.refuse st (Shared_refusal.refusal_text (Hold_on_pattern "lent"))
        | _ -> ());
       let name_index = S.at st in
       binding st;

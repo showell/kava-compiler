@@ -47,7 +47,6 @@ owned_declared	3
 owned_declared	0	{index=11, fixed=false}
 owned_declared	1	{index=33, fixed=false}
 owned_declared	2	{index=46, fixed=false}
-parameter_holds	0
 argument_holds	2
 argument_holds	0	{index=74, hold=Owned}
 argument_holds	1	{index=82, hold=Owned}

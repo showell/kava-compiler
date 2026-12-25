@@ -56,10 +56,6 @@ type typed_body = { body : stretch; is_typed : bool }
 
 type owned_declaration = { name_offset : int; is_fixed : bool }
 
-type parameter_hold = { parameter : parameter_name; hold : Kava_types.hold }
-
-type parameter_holds = { function_offset : int; holds : parameter_hold list }
-
 type argument_hold = { argument_offset : int; hold : Kava_types.hold }
 
 type drafted_addition =
@@ -112,7 +108,6 @@ type t = {
   declared_functions : declared_function list;
   bodies_typed : typed_body list;
   owned_declared : owned_declaration list;
-  parameter_holds : parameter_holds list;
   argument_holds : argument_hold list;
   owned_results : int list;
   drafted : draft list;
@@ -123,7 +118,6 @@ type t = {
 }
 
 val drafted_text : drafted_addition -> string
-
 
 val vm_spans : t -> Edits.span list
 

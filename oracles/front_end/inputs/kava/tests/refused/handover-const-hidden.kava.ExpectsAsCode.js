@@ -1,5 +1,5 @@
 // LIE? `own x` hands over the top-level const x; a block's own let x, bound textually later, hides it.
-function keep(    text) {
+function keep(own text) {
   return text.length;
 }
 

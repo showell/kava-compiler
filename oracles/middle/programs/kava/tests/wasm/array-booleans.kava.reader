@@ -107,7 +107,6 @@ functions	0	{name="sieve", first=12, past=107}
 bodies_typed	1
 bodies_typed	0	{first=12, past=107, typed=true}
 owned_declared	0
-parameter_holds	0
 argument_holds	0
 drafted	0
 contracts	Proved

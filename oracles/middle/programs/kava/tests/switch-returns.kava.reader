@@ -26,7 +26,6 @@ functions	0	{name="sectorOf", first=10, past=36}
 bodies_typed	1
 bodies_typed	0	{first=10, past=36, typed=true}
 owned_declared	0
-parameter_holds	0
 argument_holds	0
 drafted	0
 contracts	Proved

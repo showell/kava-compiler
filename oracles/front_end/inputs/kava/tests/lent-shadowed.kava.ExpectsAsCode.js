@@ -2,7 +2,7 @@
 // items are its own to change, since the container is found by its
 // variable, not its name. kava/tests/refused/item-lent-kept.kava is the
 // near miss, an item of the lent parameter itself changed.
-function f(     rows) {
+function f(lent rows) {
   function g() {
         let rows = [[1], [2]];
     for (const row of rows) row.push(3);

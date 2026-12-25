@@ -1,4 +1,4 @@
-function grow(      xs) {
+function grow(inout xs) {
   xs.push(1);
   return xs.length;
 }

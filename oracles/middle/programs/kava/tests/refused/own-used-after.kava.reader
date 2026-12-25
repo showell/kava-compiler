@@ -1,12 +1,11 @@
 kava-reader 1
 file	"own-used-after.kava"
-strip_edits	6
-strip_edits	0	{start=14, end=18, text=""}
-strip_edits	1	{start=20, end=30, text=""}
-strip_edits	2	{start=33, end=41, text=""}
-strip_edits	3	{start=42, end=56, text=""}
-strip_edits	4	{start=89, end=93, text=""}
-strip_edits	5	{start=125, end=129, text=""}
+strip_edits	5
+strip_edits	0	{start=20, end=30, text=""}
+strip_edits	1	{start=33, end=41, text=""}
+strip_edits	2	{start=42, end=56, text=""}
+strip_edits	3	{start=89, end=93, text=""}
+strip_edits	4	{start=125, end=129, text=""}
 uses	15
 uses	0	{name="push", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=4, line=1, column=19, role=Bound, code=Ordinary}
@@ -40,8 +39,6 @@ bodies_typed	1
 bodies_typed	0	{first=20, past=30, typed=true}
 owned_declared	1
 owned_declared	0	{index=33, fixed=false}
-parameter_holds	1
-parameter_holds	0	{site=0, holds=[{name="xs", hold=Owned}, {name="x", hold=Shared}]}
 argument_holds	1
 argument_holds	0	{index=49, hold=Owned}
 drafted	0

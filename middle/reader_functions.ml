@@ -1,6 +1,5 @@
 module S = Reader_state
 
-
 type placing = { kind : Reader_facts.function_kind; name : string option; site : Tokens.index }
 
 type costing = {
@@ -17,13 +16,6 @@ let binding_name st (placing : placing) =
   let is_expression : bool = placing.kind = Function && placing.name = None && (placing.site :> int) >= 2 in
   let is_assigned : bool = kind_at placing.site = Lexer.Name "function" && kind_at (Tokens.previous placing.site) = Lexer.Punct "=" in
   if is_expression && is_assigned then match kind_at (Tokens.back placing.site 2) with Name word -> Some word | _ -> None else None
-
-let add_holds st ~site (parameters : Reader_facts.parameter list) =
-  if not (List.for_all (fun (parameter : Reader_facts.parameter) -> parameter.hold = Kava_types.Shared) parameters) then begin
-    let holds = Long_lists.map (fun (parameter : Reader_facts.parameter) -> { Reader_facts.parameter = parameter.name; hold = parameter.hold }) parameters in
-    let held = { Reader_facts.function_offset = Tokens.start_offset (S.tokens st) site; holds } in
-    S.record st (fun b -> { b with parameter_holds = held :: b.parameter_holds })
-  end
 
 let add_contracted st ~site ~name (parameters : Reader_facts.parameter list) clauses =
   if clauses <> [] then begin

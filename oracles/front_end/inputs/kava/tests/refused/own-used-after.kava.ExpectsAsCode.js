@@ -1,4 +1,4 @@
-function push(    xs: number[], x: number): own number[] {
+function push(own xs: number[], x: number): own number[] {
   xs.push(x);
   return xs;
 }

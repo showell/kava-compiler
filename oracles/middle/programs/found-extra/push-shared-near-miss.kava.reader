@@ -33,7 +33,6 @@ bodies_typed	0
 owned_declared	2
 owned_declared	0	{index=2, fixed=true}
 owned_declared	1	{index=9, fixed=false}
-parameter_holds	0
 argument_holds	1
 argument_holds	0	{index=20, hold=Owned}
 drafted	0

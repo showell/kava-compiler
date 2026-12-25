@@ -104,7 +104,7 @@ function edge_setup(pts: number[]): Sub[] {
 }
 
 // `edges` with the edge from (ax, ay) to (bx, by) pushed on, handed back.
-function edge_push(    edges: Sub[], ax: Sub, ay: Sub, bx: Sub, by: Sub): own Sub[] {
+function edge_push(own edges: Sub[], ax: Sub, ay: Sub, bx: Sub, by: Sub): own Sub[] {
 	if (ay === by) return edges;
 	if (ay < by) {
 		edges.push(ax);
@@ -135,7 +135,7 @@ function edge_column(x0: Sub, y0: Sub, dx: Sub, dy: Sub, yc: Sub): Sub          
 // their items past the count are an earlier row's. Each edge's top and
 // height are read first, as raster.js reads them, and its other three
 // numbers only when it crosses the row: most of a polygon's edges miss it.
-function row_crossings(edges: Sub[], yc: Sub,       xs: Sub[],       ws: i32[]): i64 {
+function row_crossings(edges: Sub[], yc: Sub, inout xs: Sub[], inout ws: i32[]): i64 {
 	let m: i64 = 0;
 	for (let k: i64 = 0; k < edges.length; k += 5) {
 		const y0: Sub = edges[k + 1];
@@ -189,7 +189,7 @@ function byte_clamped(v: i32): Byte                                      {
 // `requires` says) is
 // (s * 255 + 127) div 255, which is s, whatever d was: the span is one
 // pixel written, none read.
-function span_fill(      px: Pixel[], w: i64, h: i64, y: i64, from: Sub, to: Sub, r: Byte, g: Byte, b: Byte, alpha: Byte, add: i32): i64
+function span_fill(inout px: Pixel[], w: i64, h: i64, y: i64, from: Sub, to: Sub, r: Byte, g: Byte, b: Byte, alpha: Byte, add: i32): i64
                                                                
                                                                                                       
                     
@@ -230,7 +230,7 @@ function span_fill(      px: Pixel[], w: i64, h: i64, y: i64, from: Sub, to: Sub
  
 
 // One polygon, every row it covers, and the count of pixels it blended.
-function fill_polygon(p: Poly, w: i64, h: i64,       px: Pixel[]): i64 {
+function fill_polygon(p: Poly, w: i64, h: i64, inout px: Pixel[]): i64 {
 	const edges: Sub[] = edge_setup(p.pts);
 	if (edges.length === 0) return 0;
 	let top: Sub = edges[1];
@@ -282,7 +282,7 @@ function fill_polygon(p: Poly, w: i64, h: i64,       px: Pixel[]): i64 {
 
 // Every polygon in order, painter's order being the caller's, and the count
 // of pixels blended.
-function raster(polys: Poly[], w: i64, h: i64,       px: Pixel[]): i64 {
+function raster(polys: Poly[], w: i64, h: i64, inout px: Pixel[]): i64 {
 	let filled: i64 = 0;
 	for (const p of polys) filled += fill_polygon(p, w, h,       px);
 	return filled;

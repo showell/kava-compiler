@@ -3,7 +3,7 @@
 // city port's ledgers do (benchmark_kava_programs/city.kava).
 type Checksum = { sum: i32 };
 
-function add(      checksum: Checksum, text: string): void {
+function add(inout checksum: Checksum, text: string): void {
   checksum.sum = checksum.sum + to_i32(text.length);
 }
 

@@ -399,6 +399,12 @@ and print_function : 'name. printer -> parent:int -> field:string -> name_text:(
   (match function_parameters.rest with
    | Some (Named_rest { written; _ } | Destructured_rest { written; _ }) -> print_written printer ~parent:id ~field:"rest_type" written
    | None -> ());
+  let parameter_held (parameter : Ast.js_parameter) = match parameter with Named_parameter { hold; _ } -> hold | Destructured_parameter { owned; _ } -> if owned then Some Ast.Own else None in
+  List.iteri (fun number parameter -> match parameter_held parameter with Some held -> print_attribute printer ~parent:id ~field:"parameter_hold" [ string_of_int number; Ast.hold_spelling held ] | None -> ()) function_parameters.each;
+  (match function_parameters.rest with
+   | Some (Named_rest { hold = Some held; _ }) -> print_attribute printer ~parent:id ~field:"rest_hold" [ Ast.hold_spelling held ]
+   | Some (Destructured_rest { owned = true; _ }) -> print_attribute printer ~parent:id ~field:"rest_hold" [ Ast.hold_spelling Own ]
+   | Some (Named_rest { hold = None; _ } | Destructured_rest { owned = false; _ }) | None -> ());
   (match function_result with
    | Unsaid -> ()
    | Void_said -> print_attribute printer ~parent:id ~field:"result" [ "void" ]

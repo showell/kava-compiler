@@ -1,4 +1,4 @@
-function grab(      xs) {
+function grab(inout xs) {
   return xs;
 }
 let items = [1];

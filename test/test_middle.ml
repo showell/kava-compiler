@@ -475,13 +475,13 @@ let () =
     (Ownership_facts.parameters_at held { line = 1; column = 1; offset = 0; origin = Desugared } = None);
   check "two facts at one offset are kava's fault, never one hiding the other"
     (let reader = facts_of "function f(own a) { return a; }\n" in
-     match Ownership_facts.facts { reader with parameter_holds = reader.parameter_holds @ reader.parameter_holds } (tree_types reader) with
+     let types = tree_types reader in
+     match Ownership_facts.facts reader { types with parameter_holds = types.parameter_holds @ types.parameter_holds } with
      | _ -> false
      | exception Invalid_argument _ -> true);
   check "an `own` argument's hold, by its first token after the word" (Ownership_facts.argument_hold_at held 46 = Owned);
   check "a `lent` argument's" (Ownership_facts.argument_hold_at held 54 = Lent);
-  check "the functions' offsets, in order" (Ownership_facts.parameter_offsets held = [ 0 ]);
-  check "a pattern's parameter name is empty" (Ownership_facts.parameter_name_text Patterned = "" && Ownership_facts.parameter_name_text (Named "a") = "a")
+  check "the functions' offsets, in order" (Ownership_facts.parameter_offsets held = [ 0 ])
 
 let () =
   let binding n = Binding.nth Binding.first n in

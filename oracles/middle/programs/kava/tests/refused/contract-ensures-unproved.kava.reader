@@ -28,7 +28,6 @@ functions	0	{name="positive", first=14, past=27}
 bodies_typed	1
 bodies_typed	0	{first=14, past=27, typed=true}
 owned_declared	0
-parameter_holds	0
 argument_holds	0
 drafted	0
 contracts	Proved

@@ -1,4 +1,4 @@
-function f(    a) {
+function f(own a) {
   a.length = 9;
 }
 function g(): i64 {

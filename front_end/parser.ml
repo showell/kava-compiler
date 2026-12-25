@@ -214,8 +214,13 @@ and parameter_list parser : Ast.js_parameters * state =
   let rec more state ~seen ~each ~rest =
     if is_punct state ")" then (({ each = List.rev each; rest } : Ast.js_parameters), next_state state)
     else begin
+      let hold, state = parameter_hold state in
       let rests = is_punct state "..." in
       let bound, after_bound = pattern (if rests then next_state state else state) Declaring in
+      let owned : bool = hold = Some Ast.Own in
+      (match (bound, hold) with
+       | Leaf (To_name _), _ | _, (None | Some Ast.Own) -> ()
+       | _, Some ((Ast.Lent | Ast.Inout) as held) -> refuse_here state (Shared_refusal.refusal_text (Hold_on_pattern (Ast.hold_spelling held))));
       let written, after_pattern = written_after after_bound in
       let add seen (bound : Ast.parameter_name) =
         if Name_set.mem bound.name seen then refuse_here state ("unsupported: two parameters named `" ^ bound.name ^ "`")
@@ -225,7 +230,7 @@ and parameter_list parser : Ast.js_parameters * state =
       if rests then begin
         if not (is_punct after_pattern ")") then refuse_here after_pattern "SyntaxError: Rest parameter must be last formal parameter";
         let rest : Ast.js_rest =
-          match bound with Leaf (To_name (name, slot, position)) -> Named_rest { name; slot; position; written } | _ -> Destructured_rest { pattern = bound; written }
+          match bound with Leaf (To_name (name, slot, position)) -> Named_rest { name; slot; position; hold; written } | _ -> Destructured_rest { pattern = bound; owned; written }
         in
         more after_pattern ~seen ~each ~rest:(Some rest)
       end
@@ -233,13 +238,24 @@ and parameter_list parser : Ast.js_parameters * state =
         let default, after_default = default_after after_pattern bound in
         let parameter : Ast.js_parameter =
           match bound with
-          | Leaf (To_name (name, slot, position)) -> Named_parameter { name; slot; position; written; default }
-          | _ -> Destructured_parameter { pattern = bound; written; default }
+          | Leaf (To_name (name, slot, position)) -> Named_parameter { name; slot; position; hold; written; default }
+          | _ -> Destructured_parameter { pattern = bound; owned; written; default }
         in
         more (or_fault (after_part after_default ")" "the parameters")) ~seen ~each:(parameter :: each) ~rest
     end
   in
   more (or_fault (expect_punct parser "(")) ~seen:Name_set.empty ~each:[] ~rest:None
+
+and parameter_hold parser : Ast.parameter_hold option * state =
+  let next = next_token parser in
+  let is_bound : bool =
+    next.before = Lexer.Same_line && match next.kind with Name word -> not (is_infix_word word) | Punct ("{" | "[" | "...") -> true | _ -> false
+  in
+  match (current_token parser).kind with
+  | Name "own" when is_bound -> (Some Ast.Own, next_state parser)
+  | Name "lent" when is_bound -> (Some Ast.Lent, next_state parser)
+  | Name "inout" when is_bound -> (Some Ast.Inout, next_state parser)
+  | _ -> (None, parser)
 
 and default_after parser bound : Ast.js_expression option * state =
   if is_punct parser "=" then
@@ -277,7 +293,7 @@ and arrow parser : Ast.js_expression * state =
     match (current_token parser).kind with
     | Name _ ->
       let name, after = or_fault (name_here parser "a parameter's name") in
-      (({ each = [ Named_parameter { name; slot = Unresolved; position = site; written = None; default = None } ]; rest = None } : Ast.js_parameters), after)
+      (({ each = [ Named_parameter { name; slot = Unresolved; position = site; hold = None; written = None; default = None } ]; rest = None } : Ast.js_parameters), after)
     | _ -> parameter_list parser
   in
   let result, after_result = result_after after_parameters in

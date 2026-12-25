@@ -32,7 +32,6 @@ functions	0	{name="f", first=18, past=25}
 bodies_typed	1
 bodies_typed	0	{first=18, past=25, typed=true}
 owned_declared	0
-parameter_holds	0
 argument_holds	0
 drafted	0
 contracts	Proved

@@ -17,7 +17,7 @@ const PRIME: i64 = 1000000007;
 
 type Random = { seed: i64 };
 
-function next(      random: Random): i64 {
+function next(inout random: Random): i64 {
   random.seed = (random.seed * MULTIPLIER) % MODULUS;
   return random.seed;
 }
@@ -29,13 +29,13 @@ function opening(i: i64): i64 {
   return 10000 + (i * 7919) % 90000;
 }
 
-function audit(     accounts: Account[]): i64 {
+function audit(lent accounts: Account[]): i64 {
   let total: i64 = 0;
   for (const account of accounts) total += account.balance;
   return total;
 }
 
-function checksum(     accounts: Account[]): i64 {
+function checksum(lent accounts: Account[]): i64 {
   let h: i64 = 0;
   for (const account of accounts) {
     h = (h * 31 + account.balance) % PRIME;
@@ -46,7 +46,7 @@ function checksum(     accounts: Account[]): i64 {
   return h;
 }
 
-function transfers(    accounts: Account[],       ledger: Ledger,       random: Random, from: i64, to: i64): own Account[] {
+function transfers(own accounts: Account[], inout ledger: Ledger, inout random: Random, from: i64, to: i64): own Account[] {
   let step: i64 = from;
   while (step < to) {
     const payer: i64 = next(      random) % COUNT;

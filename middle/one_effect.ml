@@ -74,11 +74,11 @@ and function_shape : 'name. 'name js_function_shape -> 'name function_shape =
 and parameters (given : js_parameters) : parameters =
   let each (parameter : js_parameter) : parameter =
     match parameter with
-    | Named_parameter { name; slot; position; written; default } -> Named_parameter { name; slot; position; written; default = Option.map expression default }
-    | Destructured_parameter { pattern = bound; written; default } -> Destructured_parameter { pattern = pattern bound; written; default = Option.map expression default }
+    | Named_parameter { name; slot; position; hold; written; default } -> Named_parameter { name; slot; position; hold; written; default = Option.map expression default }
+    | Destructured_parameter { pattern = bound; owned; written; default } -> Destructured_parameter { pattern = pattern bound; owned; written; default = Option.map expression default }
   in
   let rest (given : js_rest) : rest =
-    match given with Named_rest { name; slot; position; written } -> Named_rest { name; slot; position; written } | Destructured_rest { pattern = bound; written } -> Destructured_rest { pattern = pattern bound; written }
+    match given with Named_rest { name; slot; position; hold; written } -> Named_rest { name; slot; position; hold; written } | Destructured_rest { pattern = bound; owned; written } -> Destructured_rest { pattern = pattern bound; owned; written }
   in
   { each = Long_lists.map each given.each; rest = Option.map rest given.rest }
 

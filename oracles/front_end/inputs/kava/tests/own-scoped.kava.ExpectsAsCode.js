@@ -2,7 +2,7 @@
 // `const` of the same name: `own` asks about the name it hands, not every
 // name it is spelled like. The raster port (kava/lib/raster.kava)
 // had `const edges` in one function and `own let edges` in another.
-function count(    list) {
+function count(own list) {
   return list.length;
 }
 

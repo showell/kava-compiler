@@ -12,6 +12,7 @@ a	4	parameters	text
 n	4	binding	Plain
 a	4	parameter_type	0	Checksum
 a	4	parameter_type	1	string
+a	4	parameter_hold	0	inout
 a	4	result	void
 a	4	names	checksum
 a	4	names	text

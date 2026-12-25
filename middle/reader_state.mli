@@ -15,7 +15,6 @@ type building = {
   declared_functions : Reader_facts.declared_function list;
   bodies_typed : Reader_facts.typed_body list;
   owned_declared : Reader_facts.owned_declaration list;
-  parameter_holds : Reader_facts.parameter_holds list;
   argument_holds : Reader_facts.argument_hold list;
   owned_results : int list;
   drafted : Reader_facts.draft list;

@@ -1,27 +1,24 @@
 kava-reader 1
 file	"shopping_cart_ownership.kava"
-strip_edits	21
-strip_edits	0	{start=556, end=562, text=""}
-strip_edits	1	{start=566, end=576, text=""}
-strip_edits	2	{start=582, end=590, text=""}
-strip_edits	3	{start=591, end=597, text=""}
-strip_edits	4	{start=706, end=711, text=""}
-strip_edits	5	{start=715, end=725, text=""}
-strip_edits	6	{start=731, end=739, text=""}
-strip_edits	7	{start=740, end=745, text=""}
-strip_edits	8	{start=755, end=760, text=""}
-strip_edits	9	{start=1016, end=1020, text=""}
-strip_edits	10	{start=1024, end=1034, text=""}
-strip_edits	11	{start=1035, end=1043, text=""}
-strip_edits	12	{start=1048, end=1052, text=""}
-strip_edits	13	{start=1135, end=1139, text=""}
-strip_edits	14	{start=1147, end=1157, text=""}
-strip_edits	15	{start=1168, end=1174, text=""}
-strip_edits	16	{start=1195, end=1201, text=""}
-strip_edits	17	{start=1221, end=1227, text=""}
-strip_edits	18	{start=1272, end=1277, text=""}
-strip_edits	19	{start=1469, end=1477, text=""}
-strip_edits	20	{start=1489, end=1493, text=""}
+strip_edits	18
+strip_edits	0	{start=566, end=576, text=""}
+strip_edits	1	{start=582, end=590, text=""}
+strip_edits	2	{start=591, end=597, text=""}
+strip_edits	3	{start=715, end=725, text=""}
+strip_edits	4	{start=731, end=739, text=""}
+strip_edits	5	{start=740, end=745, text=""}
+strip_edits	6	{start=755, end=760, text=""}
+strip_edits	7	{start=1024, end=1034, text=""}
+strip_edits	8	{start=1035, end=1043, text=""}
+strip_edits	9	{start=1048, end=1052, text=""}
+strip_edits	10	{start=1135, end=1139, text=""}
+strip_edits	11	{start=1147, end=1157, text=""}
+strip_edits	12	{start=1168, end=1174, text=""}
+strip_edits	13	{start=1195, end=1201, text=""}
+strip_edits	14	{start=1221, end=1227, text=""}
+strip_edits	15	{start=1272, end=1277, text=""}
+strip_edits	16	{start=1469, end=1477, text=""}
+strip_edits	17	{start=1489, end=1493, text=""}
 uses	42
 uses	0	{name="add", index=1, line=11, column=10, role=Bound, code=Ordinary}
 uses	1	{name="cart", index=4, line=11, column=20, role=Bound, code=Ordinary}
@@ -97,10 +94,6 @@ bodies_typed	2	{first=82, past=104, typed=true}
 owned_declared	2
 owned_declared	0	{index=84, fixed=false}
 owned_declared	1	{index=107, fixed=false}
-parameter_holds	3
-parameter_holds	0	{site=0, holds=[{name="cart", hold=InOut}, {name="item", hold=Shared}]}
-parameter_holds	1	{site=25, holds=[{name="cart", hold=Lent}, {name="item", hold=Shared}]}
-parameter_holds	2	{site=69, holds=[{name="cart", hold=Owned}]}
 argument_holds	5
 argument_holds	0	{index=119, hold=InOut}
 argument_holds	1	{index=127, hold=InOut}

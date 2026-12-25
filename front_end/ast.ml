@@ -28,10 +28,12 @@ and 'w source_declared_function = ('w, string) source_function_shape
 and 'w source_parameters = { each : 'w source_parameter list; rest : 'w source_rest option }
 
 and 'w source_parameter =
-  | Named_parameter of { name : string; slot : slot; position : Source_position.t; written : Written_type.t option; default : 'w source_expression option }
-  | Destructured_parameter of { pattern : 'w source_pattern; written : Written_type.t option; default : 'w source_expression option }
+  | Named_parameter of { name : string; slot : slot; position : Source_position.t; hold : parameter_hold option; written : Written_type.t option; default : 'w source_expression option }
+  | Destructured_parameter of { pattern : 'w source_pattern; owned : bool; written : Written_type.t option; default : 'w source_expression option }
 
-and 'w source_rest = Named_rest of { name : string; slot : slot; position : Source_position.t; written : Written_type.t option } | Destructured_rest of { pattern : 'w source_pattern; written : Written_type.t option }
+and 'w source_rest = Named_rest of { name : string; slot : slot; position : Source_position.t; hold : parameter_hold option; written : Written_type.t option } | Destructured_rest of { pattern : 'w source_pattern; owned : bool; written : Written_type.t option }
+
+and parameter_hold = Own | Lent | Inout
 
 and parameter_name = { name : string; position : Source_position.t }
 
@@ -168,6 +170,8 @@ let js_statement_made (e : js_expression) : js_statement = match e with Written 
 let js_update_expression (u : js_loop_update) : js_expression = match u with Stepped_by w -> Written (Nested w) | Evaluated e -> e
 
 let js_update_made (e : js_expression) : js_loop_update = match e with Written (Nested w) -> Stepped_by w | e -> Evaluated e
+
+let hold_spelling (hold : parameter_hold) : string = match hold with Own -> "own" | Lent -> "lent" | Inout -> "inout"
 
 let pattern_bindings (pattern : 'w source_pattern) : parameter_name list =
   let rec add names (pattern : 'w source_pattern) =

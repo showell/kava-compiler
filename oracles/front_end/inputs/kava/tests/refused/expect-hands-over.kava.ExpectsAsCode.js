@@ -1,4 +1,4 @@
-function kept(    t) {
+function kept(own t) {
   return t.length;
 }
     let s = "a";

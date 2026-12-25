@@ -177,7 +177,6 @@ bodies_typed	7	{first=267, past=280, typed=false}
 bodies_typed	8	{first=304, past=335, typed=true}
 bodies_typed	9	{first=342, past=349, typed=false}
 owned_declared	0
-parameter_holds	0
 argument_holds	0
 drafted	0
 contracts	Proved

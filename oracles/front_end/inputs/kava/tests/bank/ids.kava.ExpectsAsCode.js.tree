@@ -150,6 +150,7 @@ a	64	name	next
 a	64	parameters	random
 n	64	binding	Plain
 a	64	parameter_type	0	Random
+a	64	parameter_hold	0	inout
 a	64	result	i64
 a	64	names	random
 n	64	statements	Expression
@@ -242,6 +243,7 @@ a	93	name	audit
 a	93	parameters	accounts
 n	93	binding	Plain
 a	93	parameter_type	0	Account[]
+a	93	parameter_hold	0	lent
 a	93	result	i64
 a	93	names	accounts
 a	93	names	total
@@ -303,6 +305,7 @@ a	114	name	checksum
 a	114	parameters	accounts
 n	114	binding	Plain
 a	114	parameter_type	0	Account[]
+a	114	parameter_hold	0	lent
 a	114	result	i64
 a	114	names	accounts
 a	114	names	h
@@ -501,6 +504,9 @@ a	177	parameter_type	1	Ledger
 a	177	parameter_type	2	Random
 a	177	parameter_type	3	i64
 a	177	parameter_type	4	i64
+a	177	parameter_hold	0	own
+a	177	parameter_hold	1	inout
+a	177	parameter_hold	2	inout
 a	177	result	own Account[]
 a	177	names	accounts
 a	177	names	ledger

@@ -1,10 +1,9 @@
 kava-reader 1
 file	"lent-shadowed.kava"
-strip_edits	4
-strip_edits	0	{start=285, end=290, text=""}
-strip_edits	1	{start=319, end=323, text=""}
-strip_edits	2	{start=466, end=470, text=""}
-strip_edits	3	{start=507, end=512, text=""}
+strip_edits	3
+strip_edits	0	{start=319, end=323, text=""}
+strip_edits	1	{start=466, end=470, text=""}
+strip_edits	2	{start=507, end=512, text=""}
 uses	19
 uses	0	{name="f", index=1, line=5, column=10, role=Bound, code=Ordinary}
 uses	1	{name="rows", index=4, line=5, column=17, role=Bound, code=Ordinary}
@@ -49,8 +48,6 @@ bodies_typed	1	{first=7, past=65, typed=false}
 owned_declared	2
 owned_declared	0	{index=14, fixed=false}
 owned_declared	1	{index=68, fixed=true}
-parameter_holds	1
-parameter_holds	0	{site=0, holds=[{name="rows", hold=Lent}]}
 argument_holds	1
 argument_holds	0	{index=82, hold=Lent}
 drafted	0

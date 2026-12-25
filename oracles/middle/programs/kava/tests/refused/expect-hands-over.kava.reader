@@ -1,9 +1,8 @@
 kava-reader 1
 file	"expect-hands-over.kava"
-strip_edits	3
-strip_edits	0	{start=14, end=18, text=""}
-strip_edits	1	{start=44, end=48, text=""}
-strip_edits	2	{start=73, end=77, text=""}
+strip_edits	2
+strip_edits	0	{start=44, end=48, text=""}
+strip_edits	1	{start=73, end=77, text=""}
 uses	9
 uses	0	{name="kept", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="t", index=4, line=1, column=19, role=Bound, code=Ordinary}
@@ -30,8 +29,6 @@ bodies_typed	1
 bodies_typed	0	{first=7, past=12, typed=false}
 owned_declared	1
 owned_declared	0	{index=15, fixed=false}
-parameter_holds	1
-parameter_holds	0	{site=0, holds=[{name="t", hold=Owned}]}
 argument_holds	1
 argument_holds	0	{index=23, hold=Owned}
 drafted	0

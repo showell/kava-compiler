@@ -1,12 +1,11 @@
 kava-reader 1
 file	"inout-item.kava"
-strip_edits	6
+strip_edits	5
 strip_edits	0	{start=214, end=243, text=""}
-strip_edits	1	{start=258, end=264, text=""}
-strip_edits	2	{start=272, end=282, text=""}
-strip_edits	3	{start=288, end=296, text=""}
-strip_edits	4	{start=297, end=303, text=""}
-strip_edits	5	{start=375, end=387, text=""}
+strip_edits	1	{start=272, end=282, text=""}
+strip_edits	2	{start=288, end=296, text=""}
+strip_edits	3	{start=297, end=303, text=""}
+strip_edits	4	{start=375, end=387, text=""}
 uses	16
 uses	0	{name="add", index=10, line=6, column=10, role=Bound, code=Ordinary}
 uses	1	{name="checksum", index=13, line=6, column=20, role=Bound, code=Ordinary}
@@ -40,8 +39,6 @@ functions	0	{name="add", first=24, past=39}
 bodies_typed	1
 bodies_typed	0	{first=24, past=39, typed=true}
 owned_declared	0
-parameter_holds	1
-parameter_holds	0	{site=9, holds=[{name="checksum", hold=InOut}, {name="text", hold=Shared}]}
 argument_holds	0
 drafted	0
 contracts	Proved

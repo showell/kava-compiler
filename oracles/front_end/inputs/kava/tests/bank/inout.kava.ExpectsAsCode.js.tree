@@ -200,6 +200,7 @@ a	84	parameters	amount
 n	84	binding	Plain
 a	84	parameter_type	0	Account
 a	84	parameter_type	1	i64
+a	84	parameter_hold	0	inout
 a	84	result	void
 a	84	names	account
 a	84	names	amount
@@ -241,6 +242,7 @@ a	97	parameters	amount
 n	97	binding	Plain
 a	97	parameter_type	0	Account
 a	97	parameter_type	1	i64
+a	97	parameter_hold	0	inout
 a	97	result	boolean
 a	97	names	account
 a	97	names	amount
@@ -323,6 +325,7 @@ a	129	name	next
 a	129	parameters	random
 n	129	binding	Plain
 a	129	parameter_type	0	Random
+a	129	parameter_hold	0	inout
 a	129	result	i64
 a	129	names	random
 n	129	statements	Expression
@@ -411,6 +414,7 @@ a	157	name	audit
 a	157	parameters	accounts
 n	157	binding	Plain
 a	157	parameter_type	0	Account[]
+a	157	parameter_hold	0	lent
 a	157	result	i64
 a	157	names	accounts
 a	157	names	total
@@ -472,6 +476,7 @@ a	178	name	checksum
 a	178	parameters	accounts
 n	178	binding	Plain
 a	178	parameter_type	0	Account[]
+a	178	parameter_hold	0	lent
 a	178	result	i64
 a	178	names	accounts
 a	178	names	h
@@ -666,6 +671,7 @@ n	241	binding	Plain
 a	241	parameter_type	0	Account[]
 a	241	parameter_type	1	i64
 a	241	parameter_type	2	i64
+a	241	parameter_hold	0	inout
 a	241	result	boolean
 a	241	names	accounts
 a	241	names	payer
@@ -758,6 +764,7 @@ n	275	binding	Plain
 a	275	parameter_type	0	Account[]
 a	275	parameter_type	1	i64
 a	275	parameter_type	2	i64
+a	275	parameter_hold	0	inout
 a	275	result	void
 a	275	names	accounts
 a	275	names	payee
@@ -851,6 +858,9 @@ a	307	parameter_type	1	Ledger
 a	307	parameter_type	2	Random
 a	307	parameter_type	3	i64
 a	307	parameter_type	4	i64
+a	307	parameter_hold	0	inout
+a	307	parameter_hold	1	inout
+a	307	parameter_hold	2	inout
 a	307	result	void
 a	307	names	accounts
 a	307	names	ledger

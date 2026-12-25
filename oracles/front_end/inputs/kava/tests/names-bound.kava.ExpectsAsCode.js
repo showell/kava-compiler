@@ -1,7 +1,7 @@
 // Names found by their bindings, not their spelling: the near misses of
 // refused/handover-const-hidden.kava, early-call-hidden.kava,
 // early-call-closure-param.kava and contract-ensures-shadowed.kava.
-function keep(    text: string[]): number {
+function keep(own text: string[]): number {
   return to_number(text.length);
 }
 

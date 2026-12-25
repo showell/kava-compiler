@@ -154,13 +154,13 @@ and function_definition : 'name. scopes -> 'name Ast.js_function_shape -> 'name 
             (fun (parameter : Ast.js_parameter) : Ast.js_parameter ->
               match parameter with
               | Named_parameter named -> Named_parameter { named with slot = slot inner named.name; default = Option.map (expression inner) named.default }
-              | Destructured_parameter { pattern = given; written; default } ->
-                Destructured_parameter { pattern = pattern inner given; written; default = Option.map (expression inner) default })
+              | Destructured_parameter ({ pattern = given; default; _ } as destructured) ->
+                Destructured_parameter { destructured with pattern = pattern inner given; default = Option.map (expression inner) default })
             definition.parameters.each;
         rest =
           Option.map
             (fun (rest : Ast.js_rest) : Ast.js_rest ->
-              match rest with Named_rest named -> Named_rest { named with slot = slot inner named.name } | Destructured_rest { pattern = given; written } -> Destructured_rest { pattern = pattern inner given; written })
+              match rest with Named_rest named -> Named_rest { named with slot = slot inner named.name } | Destructured_rest ({ pattern = given; _ } as destructured) -> Destructured_rest { destructured with pattern = pattern inner given })
             definition.parameters.rest;
       };
     statements = Long_lists.map (statement inner) definition.statements;

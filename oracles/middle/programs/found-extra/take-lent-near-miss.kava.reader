@@ -1,9 +1,8 @@
 kava-reader 1
 file	"take-lent-near-miss.kava"
-strip_edits	3
-strip_edits	0	{start=94, end=100, text=""}
-strip_edits	1	{start=127, end=131, text=""}
-strip_edits	2	{start=173, end=179, text=""}
+strip_edits	2
+strip_edits	0	{start=127, end=131, text=""}
+strip_edits	1	{start=173, end=179, text=""}
 uses	11
 uses	0	{name="first", index=1, line=2, column=10, role=Bound, code=Ordinary}
 uses	1	{name="q", index=4, line=2, column=22, role=Bound, code=Ordinary}
@@ -33,8 +32,6 @@ bodies_typed	1
 bodies_typed	0	{first=7, past=15, typed=false}
 owned_declared	1
 owned_declared	0	{index=18, fixed=true}
-parameter_holds	1
-parameter_holds	0	{site=0, holds=[{name="q", hold=InOut}]}
 argument_holds	1
 argument_holds	0	{index=36, hold=InOut}
 drafted	0

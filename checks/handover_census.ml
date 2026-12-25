@@ -28,6 +28,7 @@ type tree_facts = {
   declared : (int, Binding.t) Hashtbl.t;
   functions : (int, unit) Hashtbl.t;
   parameters : (int, Binding.t option list) Hashtbl.t;
+  holds : (int, Tree_types.parameter_hold list) Hashtbl.t;
 }
 
 let pattern_destination (pattern : Ast.pattern) = match pattern with Leaf (To_name (_, slot, _)) -> Bound (variable slot) | _ -> Unpacked
@@ -37,7 +38,7 @@ let first_index name names =
   go 0 names
 
 let tree_facts (program : Ast.program) : tree_facts =
-  let facts = { destinations = Hashtbl.create 64; declared = Hashtbl.create 16; functions = Hashtbl.create 16; parameters = Hashtbl.create 16 } in
+  let facts = { destinations = Hashtbl.create 64; declared = Hashtbl.create 16; functions = Hashtbl.create 16; parameters = Hashtbl.create 16; holds = Hashtbl.create 16 } in
   let expressions = Stack.create () and statements = Stack.create () in
   let expression ?into e = Stack.push (e, into) expressions in
   let statement s = Stack.push s statements in
@@ -79,7 +80,8 @@ let tree_facts (program : Ast.program) : tree_facts =
                | _ -> Some None)
              (Long_lists.append (Long_lists.map (fun (d : Ast.defaulted_pattern) -> d.pattern) items) (Option.to_list rest))
        in
-       Hashtbl.replace facts.parameters definition.position.offset bindings
+       Hashtbl.replace facts.parameters definition.position.offset bindings;
+       Hashtbl.replace facts.holds definition.position.offset (Tree_types.parameter_holds definition.parameters)
      | Desugared -> ());
     (match Ast.parameter_binding definition.parameters with
      | Plain -> ()
@@ -178,14 +180,14 @@ let differences ~(reader : Reader_facts.t) ~(tree : Ast.program) ~(found : Owner
       | Some b -> expect b (if d.is_fixed then "Owned_const" else "Owned")
       | None -> differ (Printf.sprintf "the `own` declaration at byte %d names no variable in the tree" d.name_offset))
     reader.owned_declared;
-  List.iter
-    (fun (held : Reader_facts.parameter_holds) ->
-      match Hashtbl.find_opt facts.parameters held.function_offset with
-      | None -> differ (Printf.sprintf "the parameters' holds at byte %d match no written function" held.function_offset)
+  Hashtbl.iter
+    (fun function_offset (holds : Tree_types.parameter_hold list) ->
+      match Hashtbl.find_opt facts.parameters function_offset with
+      | None -> ()
       | Some bindings ->
         let rec pair holds bindings =
           match (holds, bindings) with
-          | (h : Reader_facts.parameter_hold) :: holds, b :: bindings ->
+          | (h : Tree_types.parameter_hold) :: holds, b :: bindings ->
             (match (b, h.hold) with
              | None, _ | _, Shared -> ()
              | Some b, Owned -> expect b "Owned"
@@ -194,8 +196,8 @@ let differences ~(reader : Reader_facts.t) ~(tree : Ast.program) ~(found : Owner
             pair holds bindings
           | _ -> ()
         in
-        pair held.holds bindings)
-    reader.parameter_holds;
+        pair holds bindings)
+    facts.holds;
   let proved = Hashtbl.create 16 in
   List.iter (fun (h : Ownership_facts.held) -> Hashtbl.replace proved (Binding.to_int h.binding) (h.name, mode_text h.mode)) found.held;
   Hashtbl.iter

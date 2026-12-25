@@ -40,7 +40,7 @@ let refusal (reader : Reader_facts.t) (resolved : Resolve.resolved_program) (sta
     (Ast.program_statements resolved.tree);
   let signatures = state.types.signatures in
   List.iter
-    (fun (held : Reader_facts.parameter_holds) ->
+    (fun (held : Tree_types.held_function) ->
       match Hashtbl.find_opt functions held.function_offset with
       | None -> ()
       | Some written ->
@@ -51,7 +51,7 @@ let refusal (reader : Reader_facts.t) (resolved : Resolve.resolved_program) (sta
           | None -> []
         in
         List.iteri
-          (fun number (each : Reader_facts.parameter_hold) ->
+          (fun number (each : Tree_types.parameter_hold) ->
             let shape = Option.join (List.nth_opt shapes number) in
             match (each.hold, List.nth_opt names number) with
             | In_out, Some named when Ownership_facts.is_unchanging shape ->
@@ -72,7 +72,7 @@ let refusal (reader : Reader_facts.t) (resolved : Resolve.resolved_program) (sta
                       (Typing_shapes.articled_name (Option.get shape)) (copied shape) (named.name ^ ": " ^ spelled shape)))
             | _ -> ())
           held.holds)
-    reader.parameter_holds;
+    state.types.parameter_holds;
   let declared_at = Hashtbl.create 32 in
   List.iter (fun ((at : Source_position.t), binding) -> Hashtbl.replace declared_at at.offset (at, binding)) state.declared;
   List.iter

@@ -13,7 +13,7 @@
 //
 //@ n 2
 //@ bound 2.15
-function written(    text: string): i64 {
+function written(own text: string): i64 {
   return text.length;
 }
 

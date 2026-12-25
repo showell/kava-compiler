@@ -1,11 +1,10 @@
 kava-reader 1
 file	"holes-h08_own_untyped_param.kava"
-strip_edits	5
-strip_edits	0	{start=11, end=15, text=""}
-strip_edits	1	{start=50, end=55, text=""}
-strip_edits	2	{start=60, end=64, text=""}
-strip_edits	3	{start=72, end=79, text=""}
-strip_edits	4	{start=90, end=94, text=""}
+strip_edits	4
+strip_edits	0	{start=50, end=55, text=""}
+strip_edits	1	{start=60, end=64, text=""}
+strip_edits	2	{start=72, end=79, text=""}
+strip_edits	3	{start=90, end=94, text=""}
 uses	10
 uses	0	{name="f", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="a", index=4, line=1, column=16, role=Bound, code=Ordinary}
@@ -36,8 +35,6 @@ bodies_typed	0	{first=7, past=13, typed=false}
 bodies_typed	1	{first=21, past=41, typed=true}
 owned_declared	1
 owned_declared	0	{index=23, fixed=true}
-parameter_holds	1
-parameter_holds	0	{site=0, holds=[{name="a", hold=Owned}]}
 argument_holds	1
 argument_holds	0	{index=35, hold=Owned}
 drafted	0

@@ -1,6 +1,6 @@
 kava-reader 1
 file	"inout.kava"
-strip_edits	87
+strip_edits	77
 strip_edits	0	{start=274, end=279, text=""}
 strip_edits	1	{start=304, end=309, text=""}
 strip_edits	2	{start=327, end=332, text=""}
@@ -15,79 +15,69 @@ strip_edits	10	{start=570, end=664, text=""}
 strip_edits	11	{start=693, end=701, text=""}
 strip_edits	12	{start=710, end=715, text=""}
 strip_edits	13	{start=716, end=729, text=""}
-strip_edits	14	{start=837, end=843, text=""}
-strip_edits	15	{start=850, end=859, text=""}
-strip_edits	16	{start=867, end=872, text=""}
-strip_edits	17	{start=873, end=879, text=""}
-strip_edits	18	{start=1044, end=1050, text=""}
-strip_edits	19	{start=1057, end=1066, text=""}
-strip_edits	20	{start=1074, end=1079, text=""}
-strip_edits	21	{start=1080, end=1089, text=""}
-strip_edits	22	{start=1250, end=1278, text=""}
-strip_edits	23	{start=1294, end=1300, text=""}
-strip_edits	24	{start=1306, end=1314, text=""}
-strip_edits	25	{start=1315, end=1320, text=""}
-strip_edits	26	{start=1402, end=1461, text=""}
-strip_edits	27	{start=1481, end=1486, text=""}
-strip_edits	28	{start=1487, end=1492, text=""}
-strip_edits	29	{start=1550, end=1555, text=""}
-strip_edits	30	{start=1563, end=1574, text=""}
-strip_edits	31	{start=1575, end=1580, text=""}
-strip_edits	32	{start=1594, end=1599, text=""}
-strip_edits	33	{start=1702, end=1707, text=""}
-strip_edits	34	{start=1715, end=1726, text=""}
-strip_edits	35	{start=1727, end=1732, text=""}
-strip_edits	36	{start=1742, end=1747, text=""}
-strip_edits	37	{start=2009, end=2015, text=""}
-strip_edits	38	{start=2023, end=2034, text=""}
-strip_edits	39	{start=2041, end=2046, text=""}
-strip_edits	40	{start=2054, end=2059, text=""}
-strip_edits	41	{start=2060, end=2069, text=""}
-strip_edits	42	{start=2079, end=2084, text=""}
-strip_edits	43	{start=2163, end=2169, text=""}
-strip_edits	44	{start=2238, end=2244, text=""}
-strip_edits	45	{start=2252, end=2263, text=""}
-strip_edits	46	{start=2270, end=2275, text=""}
-strip_edits	47	{start=2283, end=2288, text=""}
-strip_edits	48	{start=2289, end=2295, text=""}
-strip_edits	49	{start=2305, end=2310, text=""}
-strip_edits	50	{start=2381, end=2387, text=""}
-strip_edits	51	{start=2440, end=2446, text=""}
-strip_edits	52	{start=2454, end=2465, text=""}
-strip_edits	53	{start=2467, end=2473, text=""}
-strip_edits	54	{start=2479, end=2487, text=""}
-strip_edits	55	{start=2489, end=2495, text=""}
-strip_edits	56	{start=2501, end=2509, text=""}
-strip_edits	57	{start=2515, end=2520, text=""}
-strip_edits	58	{start=2524, end=2529, text=""}
-strip_edits	59	{start=2530, end=2536, text=""}
-strip_edits	60	{start=2549, end=2554, text=""}
-strip_edits	61	{start=2600, end=2605, text=""}
-strip_edits	62	{start=2613, end=2619, text=""}
-strip_edits	63	{start=2651, end=2656, text=""}
-strip_edits	64	{start=2664, end=2670, text=""}
-strip_edits	65	{start=2703, end=2708, text=""}
-strip_edits	66	{start=2716, end=2722, text=""}
-strip_edits	67	{start=2785, end=2791, text=""}
-strip_edits	68	{start=2827, end=2833, text=""}
-strip_edits	69	{start=2958, end=2963, text=""}
-strip_edits	70	{start=3048, end=3052, text=""}
-strip_edits	71	{start=3064, end=3075, text=""}
-strip_edits	72	{start=3089, end=3094, text=""}
-strip_edits	73	{start=3202, end=3206, text=""}
-strip_edits	74	{start=3216, end=3224, text=""}
-strip_edits	75	{start=3242, end=3247, text=""}
-strip_edits	76	{start=3288, end=3292, text=""}
-strip_edits	77	{start=3302, end=3310, text=""}
-strip_edits	78	{start=3341, end=3347, text=""}
-strip_edits	79	{start=3357, end=3363, text=""}
-strip_edits	80	{start=3371, end=3377, text=""}
-strip_edits	81	{start=3412, end=3417, text=""}
-strip_edits	82	{start=3429, end=3434, text=""}
-strip_edits	83	{start=3457, end=3463, text=""}
-strip_edits	84	{start=3473, end=3479, text=""}
-strip_edits	85	{start=3487, end=3493, text=""}
-strip_edits	86	{start=3869, end=3874, text=""}
+strip_edits	14	{start=850, end=859, text=""}
+strip_edits	15	{start=867, end=872, text=""}
+strip_edits	16	{start=873, end=879, text=""}
+strip_edits	17	{start=1057, end=1066, text=""}
+strip_edits	18	{start=1074, end=1079, text=""}
+strip_edits	19	{start=1080, end=1089, text=""}
+strip_edits	20	{start=1250, end=1278, text=""}
+strip_edits	21	{start=1306, end=1314, text=""}
+strip_edits	22	{start=1315, end=1320, text=""}
+strip_edits	23	{start=1402, end=1461, text=""}
+strip_edits	24	{start=1481, end=1486, text=""}
+strip_edits	25	{start=1487, end=1492, text=""}
+strip_edits	26	{start=1563, end=1574, text=""}
+strip_edits	27	{start=1575, end=1580, text=""}
+strip_edits	28	{start=1594, end=1599, text=""}
+strip_edits	29	{start=1715, end=1726, text=""}
+strip_edits	30	{start=1727, end=1732, text=""}
+strip_edits	31	{start=1742, end=1747, text=""}
+strip_edits	32	{start=2023, end=2034, text=""}
+strip_edits	33	{start=2041, end=2046, text=""}
+strip_edits	34	{start=2054, end=2059, text=""}
+strip_edits	35	{start=2060, end=2069, text=""}
+strip_edits	36	{start=2079, end=2084, text=""}
+strip_edits	37	{start=2163, end=2169, text=""}
+strip_edits	38	{start=2252, end=2263, text=""}
+strip_edits	39	{start=2270, end=2275, text=""}
+strip_edits	40	{start=2283, end=2288, text=""}
+strip_edits	41	{start=2289, end=2295, text=""}
+strip_edits	42	{start=2305, end=2310, text=""}
+strip_edits	43	{start=2381, end=2387, text=""}
+strip_edits	44	{start=2454, end=2465, text=""}
+strip_edits	45	{start=2479, end=2487, text=""}
+strip_edits	46	{start=2501, end=2509, text=""}
+strip_edits	47	{start=2515, end=2520, text=""}
+strip_edits	48	{start=2524, end=2529, text=""}
+strip_edits	49	{start=2530, end=2536, text=""}
+strip_edits	50	{start=2549, end=2554, text=""}
+strip_edits	51	{start=2600, end=2605, text=""}
+strip_edits	52	{start=2613, end=2619, text=""}
+strip_edits	53	{start=2651, end=2656, text=""}
+strip_edits	54	{start=2664, end=2670, text=""}
+strip_edits	55	{start=2703, end=2708, text=""}
+strip_edits	56	{start=2716, end=2722, text=""}
+strip_edits	57	{start=2785, end=2791, text=""}
+strip_edits	58	{start=2827, end=2833, text=""}
+strip_edits	59	{start=2958, end=2963, text=""}
+strip_edits	60	{start=3048, end=3052, text=""}
+strip_edits	61	{start=3064, end=3075, text=""}
+strip_edits	62	{start=3089, end=3094, text=""}
+strip_edits	63	{start=3202, end=3206, text=""}
+strip_edits	64	{start=3216, end=3224, text=""}
+strip_edits	65	{start=3242, end=3247, text=""}
+strip_edits	66	{start=3288, end=3292, text=""}
+strip_edits	67	{start=3302, end=3310, text=""}
+strip_edits	68	{start=3341, end=3347, text=""}
+strip_edits	69	{start=3357, end=3363, text=""}
+strip_edits	70	{start=3371, end=3377, text=""}
+strip_edits	71	{start=3412, end=3417, text=""}
+strip_edits	72	{start=3429, end=3434, text=""}
+strip_edits	73	{start=3457, end=3463, text=""}
+strip_edits	74	{start=3473, end=3479, text=""}
+strip_edits	75	{start=3487, end=3493, text=""}
+strip_edits	76	{start=3869, end=3874, text=""}
 uses	204
 uses	0	{name="TRANSFERS", index=1, line=6, column=7, role=Bound, code=Ordinary}
 uses	1	{name="COUNT", index=8, line=7, column=7, role=Bound, code=Ordinary}
@@ -375,15 +365,6 @@ owned_declared	3
 owned_declared	0	{index=692, fixed=false}
 owned_declared	1	{index=741, fixed=false}
 owned_declared	2	{index=765, fixed=false}
-parameter_holds	8
-parameter_holds	0	{site=134, holds=[{name="account", hold=InOut}, {name="amount", hold=Shared}]}
-parameter_holds	1	{site=162, holds=[{name="account", hold=InOut}, {name="amount", hold=Shared}]}
-parameter_holds	2	{site=221, holds=[{name="random", hold=InOut}]}
-parameter_holds	3	{site=291, holds=[{name="accounts", hold=Lent}]}
-parameter_holds	4	{site=328, holds=[{name="accounts", hold=Lent}]}
-parameter_holds	5	{site=417, holds=[{name="accounts", hold=InOut}, {name="payer", hold=Shared}, {name="amount", hold=Shared}]}
-parameter_holds	6	{site=476, holds=[{name="accounts", hold=InOut}, {name="payee", hold=Shared}, {name="amount", hold=Shared}]}
-parameter_holds	7	{site=531, holds=[{name="accounts", hold=InOut}, {name="ledger", hold=InOut}, {name="random", hold=InOut}, {name="from", hold=Shared}, {name="to", hold=Shared}]}
 argument_holds	17
 argument_holds	0	{index=463, hold=InOut}
 argument_holds	1	{index=521, hold=InOut}

@@ -1,4 +1,4 @@
-function count(     cart: string[], item: string): i64 {
+function count(lent cart: string[], item: string): i64 {
   cart.push(item);
   return cart.length;
 }

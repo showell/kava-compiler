@@ -1,4 +1,4 @@
-function reset(      xs) {
+function reset(inout xs) {
   xs = [];
 }
 let items = [1];

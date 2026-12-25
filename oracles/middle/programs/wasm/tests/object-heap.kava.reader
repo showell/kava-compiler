@@ -44,7 +44,6 @@ functions	0	{name="point", first=6, past=25}
 bodies_typed	1
 bodies_typed	0	{first=6, past=25, typed=false}
 owned_declared	0
-parameter_holds	0
 argument_holds	0
 drafted	0
 contracts	Proved

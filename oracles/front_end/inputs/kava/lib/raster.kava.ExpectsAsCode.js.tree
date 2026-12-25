@@ -671,6 +671,7 @@ a	254	parameter_type	1	Sub
 a	254	parameter_type	2	Sub
 a	254	parameter_type	3	Sub
 a	254	parameter_type	4	Sub
+a	254	parameter_hold	0	own
 a	254	result	own Sub[]
 a	254	names	edges
 a	254	names	ax
@@ -996,6 +997,8 @@ a	367	parameter_type	0	Sub[]
 a	367	parameter_type	1	Sub
 a	367	parameter_type	2	Sub[]
 a	367	parameter_type	3	i32[]
+a	367	parameter_hold	2	inout
+a	367	parameter_hold	3	inout
 a	367	result	i64
 a	367	names	edges
 a	367	names	yc
@@ -1621,6 +1624,7 @@ a	582	parameter_type	7	Byte
 a	582	parameter_type	8	Byte
 a	582	parameter_type	9	Byte
 a	582	parameter_type	10	i32
+a	582	parameter_hold	0	inout
 a	582	result	i64
 a	582	names	px
 a	582	names	w
@@ -2478,6 +2482,7 @@ a	898	parameter_type	0	Poly
 a	898	parameter_type	1	i64
 a	898	parameter_type	2	i64
 a	898	parameter_type	3	Pixel[]
+a	898	parameter_hold	3	inout
 a	898	result	i64
 a	898	names	p
 a	898	names	w
@@ -3546,6 +3551,7 @@ a	1306	parameter_type	0	Poly[]
 a	1306	parameter_type	1	i64
 a	1306	parameter_type	2	i64
 a	1306	parameter_type	3	Pixel[]
+a	1306	parameter_hold	3	inout
 a	1306	result	i64
 a	1306	names	polys
 a	1306	names	w

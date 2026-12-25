@@ -2,17 +2,17 @@
 // over and given a new value; an owned `const` array lent for change, lent,
 // then handed over. The static rules let all of it be, and node prints the
 // same in strip and checked modes.
-function push3(      xs) {
+function push3(inout xs) {
   xs.push(3);
 }
 
-function total(     xs) {
+function total(lent xs) {
   let t = 0;
   for (const x of xs) t += x;
   return t;
 }
 
-function keep(    list) {
+function keep(own list) {
   return list.length;
 }
 

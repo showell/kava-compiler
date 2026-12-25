@@ -35,7 +35,6 @@ bodies_typed	1
 bodies_typed	0	{first=6, past=44, typed=false}
 owned_declared	1
 owned_declared	0	{index=8, fixed=false}
-parameter_holds	0
 argument_holds	0
 drafted	0
 contracts	Proved

@@ -200,6 +200,7 @@ a	84	parameters	amount
 n	84	binding	Plain
 a	84	parameter_type	0	Account
 a	84	parameter_type	1	i64
+a	84	parameter_hold	0	inout
 a	84	result	void
 a	84	names	account
 a	84	names	amount
@@ -241,6 +242,7 @@ a	97	parameters	amount
 n	97	binding	Plain
 a	97	parameter_type	0	Account
 a	97	parameter_type	1	i64
+a	97	parameter_hold	0	inout
 a	97	result	boolean
 a	97	names	account
 a	97	names	amount
@@ -331,6 +333,7 @@ a	131	name	drawn
 a	131	parameters	bank
 n	131	binding	Plain
 a	131	parameter_type	0	Bank
+a	131	parameter_hold	0	inout
 a	131	result	i64
 a	131	names	bank
 n	131	statements	Expression
@@ -424,6 +427,7 @@ a	161	name	audit
 a	161	parameters	accounts
 n	161	binding	Plain
 a	161	parameter_type	0	Account[]
+a	161	parameter_hold	0	lent
 a	161	result	i64
 a	161	names	accounts
 a	161	names	total
@@ -485,6 +489,7 @@ a	182	name	checksum
 a	182	parameters	accounts
 n	182	binding	Plain
 a	182	parameter_type	0	Account[]
+a	182	parameter_hold	0	lent
 a	182	result	i64
 a	182	names	accounts
 a	182	names	h
@@ -679,6 +684,7 @@ n	245	binding	Plain
 a	245	parameter_type	0	Bank
 a	245	parameter_type	1	i64
 a	245	parameter_type	2	i64
+a	245	parameter_hold	0	inout
 a	245	result	boolean
 a	245	names	bank
 a	245	names	payer
@@ -774,6 +780,7 @@ n	280	binding	Plain
 a	280	parameter_type	0	Bank
 a	280	parameter_type	1	i64
 a	280	parameter_type	2	i64
+a	280	parameter_hold	0	inout
 a	280	result	boolean
 a	280	names	bank
 a	280	names	payee
@@ -876,6 +883,7 @@ n	320	binding	Plain
 a	320	parameter_type	0	Bank
 a	320	parameter_type	1	i64
 a	320	parameter_type	2	i64
+a	320	parameter_hold	0	own
 a	320	result	own Bank
 a	320	names	bank
 a	320	names	from

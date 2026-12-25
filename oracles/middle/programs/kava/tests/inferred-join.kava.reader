@@ -51,7 +51,6 @@ functions	0	{name="pick", first=14, past=66}
 bodies_typed	1
 bodies_typed	0	{first=14, past=66, typed=true}
 owned_declared	0
-parameter_holds	0
 argument_holds	0
 drafted	0
 contracts	Proved

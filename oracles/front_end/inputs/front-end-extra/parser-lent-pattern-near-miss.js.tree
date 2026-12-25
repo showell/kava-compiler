@@ -1,0 +1,50 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	FunctionDeclaration
+n	2	1	FunctionDefinition
+a	3	name	total
+a	3	parameters	a
+a	3	parameters	b
+n	3	binding	Patterned
+n	4	items	Parameter
+n	5	pattern	ObjectPattern
+n	6	1	PropertyPattern
+a	7	key	a
+n	7	pattern	Leaf
+n	8	1	ToName
+a	9	1	a
+a	9	2	Local	0	0
+a	9	3	1	22
+n	7	default	NoDefault
+n	6	1	PropertyPattern
+a	11	key	b
+n	11	pattern	Leaf
+n	12	1	ToName
+a	13	1	b
+a	13	2	Local	0	1
+a	13	3	1	25
+n	11	default	NoDefault
+n	6	2	NoRest
+n	5	default	NoDefault
+n	4	rest	NoRest
+a	3	parameter_hold	0	own
+a	3	names	a
+a	3	names	b
+n	3	statements	Return
+n	18	1	Binary
+a	19	1	Add
+n	19	2	Name
+a	20	1	a
+a	20	2	Local	0	0
+a	20	3	2	10
+n	19	3	Name
+a	21	1	b
+a	21	2	Local	0	1
+a	21	3	2	14
+a	19	4	2	12
+a	3	capture	CapturesNothing
+a	3	at	1	1
+a	2	2	Local	0	0
+n	1	scoping	Scoped
+a	22	1	total
+a	1	capture	Captures
