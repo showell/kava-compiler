@@ -42,6 +42,25 @@ The compiler is a grid. Its rows are layers (parsing, the middle, the band, the 
 
 A builtin is no column: it joins its receiver's column, as one closed variant typed by `Builtin_table.signature`.
 
+**The grid** (Steve, 12-25: "Let's formalize that grid to some degree. For each checkin, let's say explicitly which squares of the grid we are effecting."). This table is the grid's one home. Its rows are named as the first column spells them, and its columns are the families above:
+
+| row | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|---|---|
+| front-end | two | two | two | two | two | two | two | two |
+| middle | ✓ | ✓ | ✓ | ✓ | records | ✓ | ✓ | ✓ |
+| band | ✓ | ✓ | part | part | — | — | — | — |
+| x86 | ✓ | ✓ | part | part | — | — | — | — |
+| wasm | old | old | old | old | old | old | old | old |
+| vm | js | js | js | js | js | js | js | js |
+
+- **✓** built; **part** begun; **—** refused by name.
+- **two:** read by two grammars, the parser and the middle's reader, until q356 makes them one (FRONT_END.md).
+- **records:** records are checked; tagged unions are decided, not built (LANGUAGE.md section 3).
+- **old:** wasm runs it from the typed tree, not the band, until q282.
+- **js:** the VM runs the program as plain JavaScript, without kava's checks first (q339).
+
+**Every commit names its squares** on a `Grid:` line, as `row/column`, with `row/*` for a whole row, comma-separated: `Grid: band/2, x86/2`. A commit that touches no square (tooling, docs, the queue) says `Grid: none` and why. A commit that changes a square's state updates its cell in this table. `scripts/commit_check.shale` refuses a commit without the line, or with a square this table doesn't name. It doesn't check that the squares named are the right ones: that part is the author's judgment.
+
 Each column has two steps. **Build:** the tree takes the family, and its chosen dumps join `oracles/tree/`. **Fold:** x86 lowers it, and its verdict lines turn from refused to compiled. Once wasm moves onto the tree (q282), Fold is both backends' step.
 
 **The process** (Steve, 12-25): "I do think a column-by-column approach should be the general process after we remove some of the most obvious debt. The idea would be to have a very simple subset of kava (like numbers, conditionals, loops, and functions) that runs on all three backends. And then progressively add back language functionality." So a backend takes the built columns and refuses the rest by name, wasm included (Steve, 12-25: "yes, let wasm refuse outside the built columns"): when wasm moves onto the tree, a program outside the built columns is refused there until its column lands, and no old route is kept alive to keep it running.

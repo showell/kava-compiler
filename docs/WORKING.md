@@ -198,7 +198,8 @@ From a kava-compiler checkout, all through Shale:
 - **Commit and push:** stage everything, pass the gates (full=1 before a
   push), then
   `shale scripts/commit.shale message=<file> all=1` (commit_check wants
-  "Refused for now:" and "Expected:" lines for moved artifacts) and
+  "Refused for now:" and "Expected:" lines for moved artifacts, and a
+  "Grid:" line naming the squares of BAND.md's grid the commit moves) and
   `shale scripts/push.shale` (it pushes only a gated tree; q307: the first
   push right after a gate run may fail, and a retry passes).
 - **Races:** `shale benchmark_races/run_wasm_race.shale race=<name>`

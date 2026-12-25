@@ -20,7 +20,11 @@
 --   "Refused for now:" that names the program (its key, the verdict line's
 --   first column) and the queue item that restores it (qNNN);
 -- - a changed tree dump (oracles/tree/) not named after the message's
---   "Expected:" line.
+--   "Expected:" line;
+-- - a staged commit whose message has no "Grid:" line, and any commit whose
+--   "Grid:" line names a square docs/BAND.md's grid table doesn't (Steve
+--   12-25: "For each checkin, let's say explicitly which squares of the
+--   grid we are effecting."): `row/column`, `row/*`, or `none` and why.
 --
 -- A verdict line of the file's first form (69bb96b0) named its program by
 -- its oracle path (OLD_KEY and the key) and said `refused by <layer>` in
@@ -32,6 +36,58 @@ const OLD_KEY = "oracles/wasm/programs/"
 -- Past this many artifacts, each kind is counted instead of each listed,
 -- so a commit regenerating every oracle stays inside the output budget.
 const LISTED = 60
+const GRID = "docs/BAND.md"
+
+-- The grid table's row names and column names, read from GRID: the table
+-- whose header starts "| row |".
+function grid_names()
+  local rows = {}
+  local columns = {}
+  local in_table = false
+  for l in lines(read(GRID)) do
+    if starts_with(l, "| row |") then
+      in_table = true
+      local cells = split(l, "|")
+      for i = 3, #cells do
+        local c = trim(cells[i])
+        if c ~= "" then columns[c] = true end
+      end
+    elseif in_table and starts_with(l, "|---") then
+    elseif in_table and starts_with(l, "| ") then
+      rows[trim(split(l, "|")[2])] = true
+    elseif in_table then
+      in_table = false
+    end
+  end
+  return {rows = rows, columns = columns}
+end
+
+-- The problems in a message's "Grid:" line; is_required when the commit is
+-- being made.
+function grid_problems(message, is_required)
+  local said = nil
+  for l in lines(message) do
+    if starts_with(l, "Grid:") then said = trim(split(l, "Grid:")[2]) end
+  end
+  if said == nil then
+    if is_required then
+      print("no 'Grid:' line: name the squares of " .. GRID .. "'s grid this commit moves (row/column, row/*), or 'Grid: none' and why")
+      return 1
+    end
+    return 0
+  end
+  if starts_with(said, "none") then return 0 end
+  local names = grid_names()
+  local problems = 0
+  for item in split(said, ",") do
+    local square = split(trim(item), "/")
+    if #square ~= 2 or not has_key(names.rows, square[1]) or not (square[2] == "*" or has_key(names.columns, square[2])) then
+      print("'Grid:' names " .. trim(item) .. ", no square of " .. GRID .. "'s grid (row/column, row/*, or none)")
+      problems = problems + 1
+    end
+  end
+  return problems
+end
 
 -- A file's text at a revision, or "" where it doesn't exist.
 function shown(revision, path)
@@ -100,7 +156,7 @@ function main()
     if starts_with(l, "Expected:") then after_expected = true end
     if after_expected then expected = expected .. l .. "\n" end
   end
-  local problems = 0
+  local problems = grid_problems(message, arg("staged", "0") == "1")
   for path in paths do
     if path == VERDICTS then
       local held_before = shown(before_revision, VERDICTS)
