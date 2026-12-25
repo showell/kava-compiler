@@ -1,6 +1,8 @@
 type counts_line = Printed | Left_out
 
-type js_vm_options = { collecting : Vm.settings_collecting; counts_line : counts_line }
+type js_vm_options = { collecting : Vm.settings_collecting; counts_line : counts_line; program_arguments : string list }
+
+let default_js_vm_options = { collecting = Vm.Doubling; counts_line = Left_out; program_arguments = [] }
 
 let js_vm_options words =
   List.fold_left
@@ -10,7 +12,7 @@ let js_vm_options words =
       | Ok options, "--counts" -> Ok { options with counts_line = Printed }
       | Ok _, _ -> Error word
       | (Error _ as unknown), _ -> unknown)
-    (Ok { collecting = Vm.Doubling; counts_line = Left_out })
+    (Ok default_js_vm_options)
     words
 
 let js_vm_usage = "usage: js-vm \"<program>\" [--collect-at-every-allocation] [--counts]\n"
@@ -45,7 +47,7 @@ let js_vm ~out src options =
   | Ok program -> (
     let outcome =
       Vm.run_effect (command_host out) program
-        { library = Ast.Core; steps = 200000000; effects = console_line_limit; collecting = options.collecting }
+        { library = Ast.Core; steps = 200000000; effects = console_line_limit; collecting = options.collecting; arguments = options.program_arguments }
     in
     (match options.counts_line with
      | Printed ->
@@ -106,7 +108,7 @@ let js_canvas ~out ~frames ~keys ~clicks src =
   | Ok program -> (
     let limits (l : Canvas.run_limits_argument) : Vm.limits = { steps = l.steps; effects = l.effects } in
     let settings : Vm.settings =
-      { library = Ast.Canvas; steps = Canvas.run_limits.steps; effects = Canvas.run_limits.effects; collecting = Vm.Doubling }
+      { library = Ast.Canvas; steps = Canvas.run_limits.steps; effects = Canvas.run_limits.effects; collecting = Vm.Doubling; arguments = [] }
     in
     let session = ref (Vm.start_effect (recording_host out []) program settings) in
     let n = ref 0 in

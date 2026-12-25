@@ -1,3 +1,10 @@
+let text path =
+  if Filename.check_suffix path ".kava" then
+    match Middle.Kava_reader.read ~file:(Filename.basename path) (Corpus.read_source path) with
+    | Ok reader -> Middle.Ownership.vm_text reader
+    | Error (refusal : Middle.Refusal.t) -> failwith (Printf.sprintf "%s: the reader refuses it: %s" path refusal.why)
+  else Oracle_compare.text path
+
 let captured run =
   let buffer = Buffer.create 4096 in
   match run (Buffer.add_string buffer) with

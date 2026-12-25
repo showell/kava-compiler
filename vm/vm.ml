@@ -5,7 +5,7 @@ type ending = Finished | Faulted of Rstr.t | Uncaught of Rstr.t
 type settings_collecting = 
 Doubling | Every_allocation
 
-type settings = { library : Ast.library; steps : int; effects : int; collecting : settings_collecting }
+type settings = { library : Ast.library; steps : int; effects : int; collecting : settings_collecting; arguments : string list }
 
 type limits = { steps : int; effects : int }
 
@@ -425,6 +425,8 @@ at; _ } -> ((spread_method_called_effect (host) (program) (machine) ~name:(name)
 | Bytecode.Construct { count = count; callee = callee; at = 
 at; _ } -> ((Instructions.constructed (machine) ~count:(count) ~callee:(callee) ~at:(at)))
 | Bytecode.Array_of_length (at) -> ((Instructions.array_of_length (machine) (at)))
+| Bytecode.Rounded (rounding, at) -> Instructions.rounded machine rounding at
+| Bytecode.Program_arguments -> Instructions.program_arguments machine
 | Bytecode.Iter_start { source = source; at = 
 at; _ } -> ((Instructions.iteration_started (machine) (source) (at)))
 | Bytecode.Iter_next { slot = slot; exit = exit; _ } -> ((Instructions.iterated (machine) (slot) (exit)))
@@ -1153,7 +1155,7 @@ let ({ store = store; values = builtins; _ } : Builtin_rules.globals_result) = (
 let schedule = (match (settings).collecting with
 | Doubling -> (Machine.Doubling : Machine.schedule)
 | Every_allocation -> Machine.Every_allocation) in
-(Machine.started ~store ~builtins ~main:(program : Bytecode.program).main ~schedule ~step_limit:(settings : settings).steps ~effect_limit:(settings : settings).effects)
+(Machine.started ~store ~builtins ~program_arguments:(settings : settings).arguments ~main:(program : Bytecode.program).main ~schedule ~step_limit:(settings : settings).steps ~effect_limit:(settings : settings).effects)
 
 let start_effect_from (host : Canvas.host) (program : Bytecode.program) (settings : settings) (begun : Machine.machine) : session =
 begin

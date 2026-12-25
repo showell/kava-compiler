@@ -696,6 +696,8 @@ let update = ({ delta = (match step with
 | Operators.Decrement -> (-1.0)); at = site } : Bytecode.update) in
 (update_compiled (state) ~target:(target) ~update:(update))
 end)
+| Ast.Member { receiver = Ast.Name ("process", slot, _); key = "argv"; _ } when is_undeclared state slot ->
+  compiled state (Emitted_ops.of_list [ Do Bytecode.Program_arguments ])
 | Ast.Member { receiver = object_; key; position = site; _ } -> (begin
 
 let done_ = (expression_compiled (state) (object_)) in
@@ -828,6 +830,21 @@ let read = (Emitted_ops.append ((Emitted_ops.concat ((Emitted_ops.append ((holde
 let site = ({ count = (List.length (arguments)); callee = callee; at = at } : Bytecode.call_site) in
 (compiled ((given : compiled).state) ((Emitted_ops.append ((Emitted_ops.concat (read) ((given : compiled).ops))) (Do (Bytecode.Call_indexed (site))))))
 end)
+| Ast.Name (("to_i32" | "to_i64" | "to_number" | "to_i32_wrapped" | "div_trunc" | "div_floor") as name, slot, _) when (not spreads) && is_undeclared state slot -> (
+  let taking count = raise (Fault (Unsupported ("unsupported: `" ^ name ^ "` takes exactly " ^ count ^ Value_rules.line_note at))) in
+  match (name, arguments) with
+  | ("to_i32" | "to_i64" | "to_number"), [ Ast.Single value ] -> expression_compiled state value
+  | "to_i32_wrapped", [ Ast.Single value ] ->
+    let made = expression_compiled state value in
+    compiled made.state (Emitted_ops.append (Emitted_ops.append made.ops (Do (Bytecode.Push_number 0.0))) (Do (Bytecode.Binary (Operators.Bit_or, at))))
+  | ("div_trunc" | "div_floor"), [ Ast.Single dividend; Ast.Single divisor ] ->
+    let first = expression_compiled state dividend in
+    let second = expression_compiled first.state divisor in
+    let rounding : Bytecode.rounding = if name = "div_trunc" then Truncated else Floored in
+    compiled second.state
+      (Emitted_ops.append (Emitted_ops.append (Emitted_ops.concat first.ops second.ops) (Do (Bytecode.Binary (Operators.Divide, at)))) (Do (Bytecode.Rounded (rounding, at))))
+  | ("div_trunc" | "div_floor"), _ -> taking "two arguments"
+  | _ -> taking "one argument")
 | Ast.Name ("index_of_starting_at", slot, name_at) when (((not (spreads))) && ((is_undeclared (state) (slot)))) -> ((match arguments with
 | [Ast.Single (receiver); target; 
 from] -> (begin

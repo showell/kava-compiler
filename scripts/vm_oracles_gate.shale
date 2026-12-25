@@ -11,8 +11,8 @@
 -- line a check:
 --
 -- Each input is its outputs' stem; its text is the program's one source
--- (checks/corpus.ml: test_programs/<key>, or a playground kava program's
--- strip, the middle's output).
+-- (checks/corpus.ml: test_programs/<key>), and checks/vm_runs.ml reads a
+-- kava program as the VM runs it.
 --
 -- - counts: every console input has exactly its `.out`, `.counts` and
 --   `.every.counts`, every canvas input its `.log`, and nothing else is
@@ -29,8 +29,7 @@
 --   program's `.log`, ends with a `js: ` line and exit 1 (the frozen file is
 --   the refusal or stop itself);
 -- - playground: each program the MANIFEST's `playground <kind> <file>` lines
---   name has its oracle (`.out`, a kava program's strip's `.out`, a canvas
---   program's `.log`);
+--   name has its oracle (`.out`, or a canvas program's `.log`);
 
 const WHO = "scripts/vm_oracles_gate.shale"
 const SOURCES = corpus_sources()
@@ -179,7 +178,6 @@ function check_playground()
     if not has_key(by, p.kind) then fail(WHO .. ": 3 vm playground: " .. p.file .. " is of no kind the gate knows, " .. p.kind) end
     by[p.kind] = by[p.kind] + 1
     local oracle = PROGRAMS .. "/" .. p.file .. ".out"
-    if p.kind == "kava" then oracle = PROGRAMS .. "/" .. p.file .. ".strip.js.out" end
     if p.kind == "canvas" then oracle = PROGRAMS .. "/" .. p.file .. ".log" end
     if not exists(oracle) then push(missing, oracle) end
   end

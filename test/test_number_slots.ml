@@ -21,7 +21,7 @@ let shown (v : Heap.value) : string =
   | Heap.Reference id -> Printf.sprintf "Reference %d" id
 
 let started () : Machine.machine =
-  Machine.started ~store:(Heap_store.created ()) ~builtins:Rlist.empty ~main:0 ~schedule:Machine.Doubling
+  Machine.started ~store:(Heap_store.created ()) ~builtins:Rlist.empty ~program_arguments:[] ~main:0 ~schedule:Machine.Doubling
     ~step_limit:1_000_000 ~effect_limit:1_000_000
 
 let numbers =

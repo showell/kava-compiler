@@ -2,20 +2,22 @@ type expects = Expects_as_code | Expects_cut
 
 let subset_refusal = "the program without its additions is not in the JavaScript subset"
 
+let expect_cuts (reader : Reader_facts.t) expects =
+  match expects with
+  | Expects_as_code ->
+    Long_lists.map
+      (fun (expected : Reader_facts.expected) ->
+        Edits.deletion reader.text
+          { start = Tokens.start_offset reader.tokens expected.keyword; stop = Tokens.end_offset reader.tokens expected.keyword }
+          Spaces_after)
+      reader.expects
+  | Expects_cut ->
+    Long_lists.map (fun expected -> Edits.deletion reader.text (Reader_facts.expect_span reader expected) Spaces_after) reader.expects
+
 let blanked_text (reader : Reader_facts.t) expects =
-  let expect_cuts =
-    match expects with
-    | Expects_as_code ->
-      Long_lists.map
-        (fun (expected : Reader_facts.expected) ->
-          Edits.deletion reader.text
-            { start = Tokens.start_offset reader.tokens expected.keyword; stop = Tokens.end_offset reader.tokens expected.keyword }
-            Spaces_after)
-        reader.expects
-    | Expects_cut ->
-      Long_lists.map (fun expected -> Edits.deletion reader.text (Reader_facts.expect_span reader expected) Spaces_after) reader.expects
-  in
-  Edits.blanked reader.text (Long_lists.append reader.strip_cuts (Long_lists.append (Reader_facts.tree_cut_spans reader) expect_cuts))
+  Edits.blanked reader.text (Long_lists.append reader.strip_cuts (Long_lists.append (Reader_facts.tree_cut_spans reader) (expect_cuts reader expects)))
+
+let vm_text (reader : Reader_facts.t) = Edits.blanked reader.text (Long_lists.append reader.strip_cuts (expect_cuts reader Expects_cut))
 
 let parse_blanked reader expects =
   match Front_end.resolved_program (blanked_text reader expects) Ast.Core with

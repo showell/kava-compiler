@@ -12,25 +12,23 @@ declaration 8 24:12
 19  MethodLookup 19:15
 21  CallMethod 19:15
 23  UpdateLocal 20:7
-32  Binary 24:34
-34  UpdateLocal 24:54
-38  Binary 24:39
+32  Binary 24:39
+34  UpdateLocal 24:59
+38  Binary 24:44
 code 1: form Ordinary
 2  Binary 31:13
-5  MethodLookup 32:16
-8  TemplatePart 32:18
-9  LoadBoxed 32:45
-12  Call 32:49
-13  TemplatePart 32:43
-14  CallMethod 32:16
-18  MethodLookup 34:16
-21  TemplatePart 34:18
-22  CallMethod 34:16
+7  TemplatePart 32:17
+8  LoadBoxed 32:44
+11  Call 32:48
+12  TemplatePart 32:42
+13  Call 32:15
+19  TemplatePart 34:17
+20  Call 34:15
 code 2 (main): form Ordinary
 declaration 2 45:7
 0  MakeClosure 9:1
 2  MakeClosure 28:1
-15  MakeArray 45:15
+15  MakeArray 45:25
 17  LoadBoxed 48:1
 18  LoadBoxed 48:8
 20  Call 48:7

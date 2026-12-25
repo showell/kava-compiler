@@ -29,6 +29,7 @@ type machine = {
   mutable pc : int;
   mutable base : int;
   builtins : Heap.value Rlist.t;
+  program_arguments : string list;
   start_up_cells : int;
   mutable collecting : collecting;
   mutable status : Run_status.t;
@@ -497,7 +498,9 @@ let caught (machine : machine) ~(floor : int) : machine =
   | Run_status.Running | Run_status.Finished | Run_status.Faulted _ ->
     Crash.crash "Machine.caught: a handler catches only a throw in flight"
 
-let started ~(store : Heap_store.t) ~(builtins : Heap.value Rlist.t) ~(main : int) ~(schedule : schedule)
+let program_arguments (machine : machine) : string list = machine.program_arguments
+
+let started ~(store : Heap_store.t) ~(builtins : Heap.value Rlist.t) ~(program_arguments : string list) ~(main : int) ~(schedule : schedule)
     ~(step_limit : int) ~(effect_limit : int) : machine =
   let due = match schedule with
     | Doubling -> Doubling_at Collector.least_threshold
@@ -509,7 +512,7 @@ let started ~(store : Heap_store.t) ~(builtins : Heap.value Rlist.t) ~(main : in
     frame_codes = Array.make frames_start_capacity 0; frame_pcs = Array.make frames_start_capacity 0;
     frame_bases = Array.make frames_start_capacity 0; frame_results = Array.make frames_start_capacity 0; depth = 0;
     handlers = Array.make handlers_start_capacity no_handler; handler_count = 0;
-    events = Events.at_start; code = main; pc = 0; base = 0; builtins; start_up_cells = Heap_store.cells_issued store; collecting = { due; collections = 0 };
+    events = Events.at_start; code = main; pc = 0; base = 0; builtins; program_arguments; start_up_cells = Heap_store.cells_issued store; collecting = { due; collections = 0 };
     status = Run_status.running; steps = 0; effects = 0; budget = { step_limit; effect_limit; budgeted = The_program };
     turtle = Canvas.turtle_start }
   in

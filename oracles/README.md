@@ -87,8 +87,8 @@ rules' steps beside its near miss):
 Checked by `scripts/vm_oracles_gate.shale`. Each output is what the command
 printed, then `[exit <code>]`.
 
-- Console inputs (tests, refused tests, the playground's console programs,
-  its kava programs' strips): `.out`, `.counts` and `.every.counts` (the
+- Console inputs (tests, refused tests, the playground's console and kava
+  programs): `.out`, `.counts` and `.every.counts` (the
   `--counts` lines on the doubling schedule and collecting at every
   allocation; `none` for a program that never runs), and `.places` for one
   that compiles (checks/bytecode_places.ml).

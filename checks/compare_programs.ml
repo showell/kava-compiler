@@ -77,36 +77,6 @@ let composed_text ~inputs manifest =
   if lines = [] then failwith (manifest ^ " names no file");
   String.concat "" (Long_lists.map piece lines)
 
-let with_arguments ~name arguments text =
-  let inner =
-    let t = String.trim arguments in
-    let n = String.length t in
-    if n < 2 || t.[0] <> '[' || t.[n - 1] <> ']' then failwith ("arguments `" ^ arguments ^ "` are no JSON array")
-    else String.trim (String.sub t 1 (n - 2))
-  in
-  if String.exists (fun c -> c = '"' || c = '\\' || Char.code c >= 128) name then
-    failwith ("the program's name `" ^ name ^ "` holds a quote, a backslash or a non-ASCII byte, which the array's text would have to escape");
-  let literal = "([\"node\", \"" ^ name ^ "\"" ^ (if inner = "" then "" else ", " ^ inner) ^ "])" in
-  let key = "process.argv" in
-  let is_name_char c : bool = match c with 'a' .. 'z' | 'A' .. 'Z' | '0' .. '9' | '_' | '$' -> true | _ -> false in
-  let is_whole at : bool =
-    let after = at + String.length key in
-    (after >= String.length text || not (is_name_char text.[after])) && (at = 0 || not (is_name_char text.[at - 1] || text.[at - 1] = '.'))
-  in
-  let found = List.filter is_whole (places_found text key) in
-  if found = [] then failwith "the program has arguments but reads no `process.argv`";
-  let out = Buffer.create (String.length text + 64) in
-  let last =
-    List.fold_left
-      (fun from at ->
-        Buffer.add_string out (String.sub text from (at - from));
-        Buffer.add_string out literal;
-        at + String.length key)
-      0 found
-  in
-  Buffer.add_string out (String.sub text last (String.length text - last));
-  Buffer.contents out
-
 let canvas_oracle_path source ~expected =
   let tested = "test_programs/" in
   if Filename.check_suffix source ".program" then (
@@ -147,15 +117,17 @@ let outcome ~inputs ~goldens ~out_folder ~index (p : listed) =
   | Error r, None -> Printf.sprintf "fail refused at %s: %s" (Middle.Refusal.step_word r.rule) (one_line r.why)
   | Ok _, Some step -> "fail accepted, where it is refused at " ^ step
   | Ok typed, None ->
-    let strip = Middle.Kava_output.strip typed in
-    let vm_text = match p.arguments with None -> strip | Some arguments -> with_arguments ~name arguments strip in
+    let vm_text = Middle.Ownership.vm_text typed.ruled.owned.reader in
+    let given = match p.arguments with None -> [] | Some json -> Program_arguments.texts_of_json json in
+    if p.kind = `Canvas && given <> [] then failwith "a canvas program takes no arguments";
+    let program_arguments = "node" :: name :: given in
     let canvas_arguments () =
       let path = canvas_oracle_path p.source ~expected:p.expected in
       if p.expected <> path ^ ".log" then failwith ("a canvas program's expected file is " ^ path ^ ".log, not " ^ p.expected);
       Oracle_compare.canvas_arguments goldens ~path vm_text
     in
     let canvas_log () = printed_with_exit (fun out -> Vm_commands.js_canvas_main ~out (canvas_arguments ())) in
-    let console_out () = printed_with_exit (fun out -> Vm_commands.js_vm_main ~out [ vm_text ]) in
+    let console_out () = printed_with_exit (fun out -> Vm_commands.js_vm ~out vm_text { Vm_commands.default_js_vm_options with program_arguments }) in
     if not (Sys.file_exists p.expected) then (
       match p.kind with
       | `Console ->
@@ -167,7 +139,7 @@ let outcome ~inputs ~goldens ~out_folder ~index (p : listed) =
         write (kept ^ ".js") vm_text;
         write (kept ^ ".log") (canvas_log ());
 
-        Printf.sprintf "fail no expected file %s; the VM's log is %s.log, of the strip text %s.js" p.expected kept kept)
+        Printf.sprintf "fail no expected file %s; the VM's log is %s.log, of the VM's text %s.js" p.expected kept kept)
     else
       let got =
         match p.kind with

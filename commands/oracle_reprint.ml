@@ -24,7 +24,7 @@ let console_run path =
   match Hashtbl.find_opt console_runs path with
   | Some run -> run
   | None -> (
-    match Vm_runs.console (Oracle_compare.text path) with
+    match Vm_runs.console (Vm_runs.text path) with
     | Ok run -> Hashtbl.add console_runs path run; run
     | Error why -> fail_with 3 (path ^ ": " ^ why))
 
@@ -71,7 +71,7 @@ let rec printed layer kind path =
     let is_canvas : bool = Sys.file_exists (path ^ ".log") in
     if is_canvas <> (kind = ".canvas-places") then None
     else (
-      match Oracle_texts.places_outcome (if is_canvas then Ast.Canvas else Ast.Core) text with
+      match Oracle_texts.places_outcome (if is_canvas then Ast.Canvas else Ast.Core) (Vm_runs.text path) with
       | Ok _ as compiled -> Some (Oracle_texts.places_text compiled)
       | Error _ -> None)
   | "vm", (".out" | ".counts" | ".every.counts") ->
@@ -81,7 +81,7 @@ let rec printed layer kind path =
       Some (match kind with ".out" -> run.out | ".counts" -> run.counts | _ -> run.every_counts)
   | "vm", ".log" ->
     if not (Sys.file_exists (path ^ ".log")) then None
-    else (match Vm_runs.canvas (Lazy.force goldens) ~path (Oracle_compare.text path) with Ok log -> Some log | Error why -> fail_with 3 (path ^ ": " ^ why))
+    else (match Vm_runs.canvas (Lazy.force goldens) ~path (Vm_runs.text path) with Ok log -> Some log | Error why -> fail_with 3 (path ^ ": " ^ why))
   | "wasm", ".wasm-exports" -> (
     match List.find_opt (fun (c : Oracle_texts.canvas) -> c.input = path) (Oracle_texts.canvas_modules "oracles/wasm") with
     | None -> None

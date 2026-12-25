@@ -676,6 +676,22 @@ let below = (U64.minus ((Machine.top machine)) (1)) in
 let made = (Builtin_rules.array_of_length ((Machine.rules_view machine)) (length) (at)) in
 (Machine.with_rule_answer (machine) (made) (below))
 
+let rounded (machine : Machine.machine) (rounding : Bytecode.rounding) (at : Source_position.t) : Machine.machine =
+  let quotient = Machine.value_at machine 1 in
+  let below = U64.minus (Machine.top machine) 1 in
+  let view = Machine.rules_view machine in
+  let got : Value_rules.got =
+    match (quotient, rounding) with
+    | Heap.Number x, Truncated -> { machine = view; value = Heap.Number (Builtin_rules.truncated x) }
+    | Heap.Number x, Floored -> { machine = view; value = Heap.Number (Builtin_rules.floor x) }
+    | _ -> Value_rules.fault_got view ("unsupported: an integer division whose quotient is no number" ^ Value_rules.line_note at)
+  in
+  Machine.with_rule_answer machine got below
+
+let program_arguments (machine : Machine.machine) : Machine.machine =
+  let texts = Long_lists.map (fun argument -> Heap.Text (Text_value.of_string argument)) (Machine.program_arguments machine) in
+  Machine.allocated machine (Heap.array_of (Rlist.of_list texts))
+
 let constructed (machine : Machine.machine) ~count:(count) ~callee:(callee) ~at:(
 at) : Machine.machine =
 begin

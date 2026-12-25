@@ -64,6 +64,8 @@ function_ : (float -> float)) (site : Source_position.t) : Value_rules.got =
 | Some (number) -> (({ machine = machine; value = Heap.Number ((function_ (number))) } : Value_rules.got))
 | None -> ((Value_rules.fault_got (machine) (("unsupported: Math." ^ (name) ^ " of anything but a number" ^ ((Value_rules.line_note (site))))))))
 
+let truncated (x : float) : float = if F64.is_nan x || F64.is_infinite x then x else F64.div_trunc_by x 1.0
+
 let floor (number : float) : float =
 (if (((F64.is_nan (number))) || ((((F64.is_infinite (number))) || ((F64.is_eq (number) (0.0)))))) then (begin
 number
@@ -223,13 +225,7 @@ else (begin
 floored
 end))
 end)) (site)))
-| Heap.Trunc -> ((math (machine) ("trunc") (arguments) ((fun x ->
-(if (((F64.is_nan (x))) || ((F64.is_infinite (x)))) then (begin
-x
-end)
-else (begin
-(F64.div_trunc_by (x) (1.0))
-end)))) (site)))
+| Heap.Trunc -> ((math (machine) ("trunc") (arguments) (truncated) (site)))
 | Heap.Abs -> ((math (machine) ("abs") (arguments) ((fun x ->
 (F64.abs (x)))) (site)))
 | Heap.Sign -> ((math (machine) ("sign") (arguments) ((fun x ->

@@ -4,15 +4,14 @@
 --   shale scripts/programs_compare_slow.shale
 --
 -- Run it after any change to the VM (vm/, commands/vm_commands.ml), to
--- strip mode (middle/kava_output.ml and the edits it writes), or to the
--- programs it holds. The gates run the fast tier
+-- the text it reads (Ownership.vm_text), or to the programs it holds. The gates run the fast tier
 -- (scripts/programs_compare.shale); this runs oracles/programs-extra/PROGRAMS'
 -- `slow` ones the same way (scripts/programs_tiers.shale says how): the
 -- canvas scenes' digests, the corner's page, the campfire's raster report
 -- and the x86 sum kernel. It prints one line, `programs, slow tier: N of M
 -- match (...); F fail`, then each failing program, each program's time in
 -- the check, and the total. It fails nothing itself.
--- on demand: after any change to the VM, to strip mode, or to the programs it holds.
+-- on demand: after any change to the VM, to the text it reads, or to the programs it holds.
 
 use("./programs_tiers.shale")
 

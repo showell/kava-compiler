@@ -27,61 +27,8 @@ let program_exports canvases source =
       | Some names -> List.filter (( <> ) "") (Long_lists.map String.trim (String.split_on_char ',' names))
       | None -> [])
 
-type json = Literal of string | Text of string | Items of json list | Fields of (string * json) list
-
-let json_value text =
-  let n = String.length text in
-  let at = ref 0 in
-  let stop why = failwith (Printf.sprintf "the export-calls-json line `%s`: %s at character %d" text why !at) in
-  let rec skip () = if !at < n && (text.[!at] = ' ' || text.[!at] = '\t') then (incr at; skip ()) in
-  let expect c = skip (); if !at < n && text.[!at] = c then incr at else stop (Printf.sprintf "no `%c`" c) in
-  let text_at () =
-    expect '"';
-    let b = Buffer.create 16 in
-    while !at < n && text.[!at] <> '"' do
-      if text.[!at] = '\\' && !at + 1 < n then (Buffer.add_char b text.[!at + 1]; at := !at + 2)
-      else (Buffer.add_char b text.[!at]; incr at)
-    done;
-    expect '"';
-    Buffer.contents b
-  in
-  let rec value () =
-    skip ();
-    if !at >= n then stop "no value"
-    else
-      match text.[!at] with
-      | '"' -> Text (text_at ())
-      | '[' ->
-          incr at;
-          skip ();
-          if !at < n && text.[!at] = ']' then (incr at; Items [])
-          else
-            let items = ref [ value () ] in
-            skip ();
-            while !at < n && text.[!at] = ',' do incr at; items := value () :: !items; skip () done;
-            expect ']';
-            Items (List.rev !items)
-      | '{' ->
-          incr at;
-          skip ();
-          if !at < n && text.[!at] = '}' then (incr at; Fields [])
-          else
-            let field () = let name = text_at () in expect ':'; (name, value ()) in
-            let fields = ref [ field () ] in
-            skip ();
-            while !at < n && text.[!at] = ',' do incr at; skip (); fields := field () :: !fields; skip () done;
-            expect '}';
-            Fields (List.rev !fields)
-      | _ ->
-          let start = !at in
-          while !at < n && not (String.contains ",]} \t" text.[!at]) do incr at done;
-          if !at = start then stop "no value" else Literal (String.sub text start (!at - start))
-  in
-  let v = value () in
-  skip ();
-  if !at <> n then stop "text past the value" else v
-
 let keep_of_calls text =
+  let open Program_arguments in
   let frames = match json_value text with Items frames -> frames | _ -> failwith ("the export-calls-json line `" ^ text ^ "` is not a list of frames") in
   let met = Hashtbl.create 8 in
   List.rev

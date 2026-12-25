@@ -6,7 +6,7 @@
 -- compare_tier(who, tier, head) builds checks/compare_programs.exe and runs
 -- it on oracles/programs-extra/PROGRAMS' programs of [tier] (its header
 -- says the fields): each program through the middle, accepted or refused
--- exactly as listed, and an accepted one's strip text on the VM, its output
+-- exactly as listed, and an accepted one on the VM, its output
 -- held to the expected file, kava's own frozen output (node is in no gate,
 -- Steve 12-21).
 --

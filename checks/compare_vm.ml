@@ -19,7 +19,7 @@ let () =
     let out_differ = ref 0 and counts_differ = ref 0 and every_differ = ref 0 in
     List.iter
       (fun path ->
-        match Vm_runs.console (Oracle_compare.text path) with
+        match Vm_runs.console (Vm_runs.text path) with
         | Error why ->
           out_differ := !out_differ + note (Some (path ^ ", " ^ why));
           incr counts_differ;
@@ -33,7 +33,7 @@ let () =
     let logs_differ =
       List.fold_left
         (fun differ path ->
-          match Vm_runs.canvas goldens ~path (Oracle_compare.text path) with
+          match Vm_runs.canvas goldens ~path (Vm_runs.text path) with
           | Ok printed -> differ + note (verdict path (path ^ ".log") printed)
           | Error why -> differ + note (Some (path ^ ", " ^ why)))
         0 canvas

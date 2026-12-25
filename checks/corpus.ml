@@ -20,7 +20,6 @@ let source path =
   | Some (root, key) ->
     let tested = root ^ "test_programs/" ^ key in
     if Sys.file_exists path && not (Sys.is_directory path) then path
-    else if Filename.check_suffix key ".kava.strip.js" then root ^ "oracles/middle/programs/" ^ key
     else if Sys.file_exists tested then tested
     else root ^ key
 

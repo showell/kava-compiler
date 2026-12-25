@@ -7,8 +7,10 @@ type schedule = Doubling | Every_allocation
 type placed = { machine : machine; id : int }
 type collected = { machine : machine; heard : Canvas.sweep }
 
+val program_arguments : machine -> string list
+
 val started :
-  store:Heap_store.t -> builtins:Heap.value Rlist.t -> main:int -> schedule:schedule -> step_limit:int ->
+  store:Heap_store.t -> builtins:Heap.value Rlist.t -> program_arguments:string list -> main:int -> schedule:schedule -> step_limit:int ->
   effect_limit:int -> machine
 
 val code_of : Bytecode.program -> int -> Bytecode.code

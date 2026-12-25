@@ -47,7 +47,7 @@ let start_javascript src =
       Refused
     | Ok program ->
       let settings : Vm.settings =
-        { library = Ast.Canvas; steps = Canvas.run_limits.steps; effects = Canvas.run_limits.effects; collecting = Vm.Doubling }
+        { library = Ast.Canvas; steps = Canvas.run_limits.steps; effects = Canvas.run_limits.effects; collecting = Vm.Doubling; arguments = [] }
       in
       let session = Vm.start_effect page_host program settings in
       report_ending session;
@@ -58,7 +58,7 @@ let kava_marker = "// Kava:"
 let start src =
   model :=
     if String.starts_with ~prefix:kava_marker src then begin
-      emit "end refused kava: this build has no kava yet: a Kava program waits for the middle's strip";
+      emit "end refused kava: this build has no kava yet: a Kava program waits for the playground to run kava's checks";
       Refused
     end
     else start_javascript src

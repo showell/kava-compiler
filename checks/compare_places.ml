@@ -12,7 +12,7 @@ let () =
       List.filter_map
         (fun (path, oracle_path, library) ->
           let oracle = read oracle_path in
-          match port_places library (Oracle_compare.text path) with
+          match port_places library (Vm_runs.text path) with
           | got when got = oracle -> None
           | got -> (
             match Oracle_compare.first_difference oracle got with
