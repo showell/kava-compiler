@@ -5,16 +5,6 @@ strip_edits	0	{start=16, end=21, text=""}
 strip_edits	1	{start=22, end=27, text=""}
 strip_edits	2	{start=27, end=43, text=""}
 strip_edits	3	{start=77, end=82, text=""}
-checked_edits	8
-checked_edits	0	{start=16, end=21, text=""}
-checked_edits	1	{start=22, end=27, text=""}
-checked_edits	2	{start=27, end=43, text=""}
-checked_edits	3	{start=48, end=54, text="{ const result ="}
-checked_edits	4	{start=57, end=57, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (contract-call-result.kava, line 1)\"); return result; }"}
-checked_edits	5	{start=77, end=82, text=""}
-checked_edits	6	{start=87, end=93, text="{ const result ="}
-checked_edits	7	{start=96, end=96, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (contract-call-result.kava, line 4)\"); return result; }"}
-body_wraps	0
 uses	8
 uses	0	{name="index", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="n", index=3, line=1, column=16, role=Bound, code=Ordinary}
@@ -42,8 +32,6 @@ functions	1	{name="source", first=25, past=28}
 bodies_typed	2
 bodies_typed	0	{first=14, past=17, typed=true}
 bodies_typed	1	{first=25, past=28, typed=true}
-edge_guards	1
-edge_guards	0	{name="index", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type n: i32", line=1}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

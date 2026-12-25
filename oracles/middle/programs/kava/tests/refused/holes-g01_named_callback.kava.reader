@@ -3,13 +3,6 @@ file	"holes-g01_named_callback.kava"
 strip_edits	2
 strip_edits	0	{start=56, end=61, text=""}
 strip_edits	1	{start=74, end=81, text=""}
-checked_edits	5
-checked_edits	0	{start=56, end=61, text=""}
-checked_edits	1	{start=74, end=81, text=""}
-checked_edits	2	{start=88, end=88, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type xs: i64[] failed (holes-g01_named_callback.kava, line 5)\");"}
-checked_edits	3	{start=109, end=115, text="{ const result ="}
-checked_edits	4	{start=126, end=126, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (holes-g01_named_callback.kava, line 4)\"); return result; }"}
-body_wraps	0
 uses	15
 uses	0	{name="u", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="v", index=3, line=1, column=12, role=Bound, code=Ordinary}
@@ -46,7 +39,6 @@ functions	1	{name="g", first=24, past=47}
 bodies_typed	2
 bodies_typed	0	{first=10, past=16, typed=false}
 bodies_typed	1	{first=24, past=47, typed=true}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

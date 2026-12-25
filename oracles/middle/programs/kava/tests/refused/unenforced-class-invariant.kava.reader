@@ -2,10 +2,6 @@ kava-reader 1
 file	"unenforced-class-invariant.kava"
 strip_edits	1
 strip_edits	0	{start=16, end=44, text=""}
-checked_edits	2
-checked_edits	0	{start=16, end=44, text=""}
-checked_edits	1	{start=85, end=85, text="{ const result = undefined; if (!(this.count >= 0)) $kava_fail(\"kava: invariant this.count >= 0 failed (unenforced-class-invariant.kava, line 2)\"); } "}
-body_wraps	0
 uses	6
 uses	0	{name="Counter", index=1, line=1, column=7, role=Bound, code=Ordinary}
 uses	1	{name="count", index=6, line=2, column=18, role=Field, code=Clausal}
@@ -27,7 +23,6 @@ sizes	0
 functions	0
 bodies_typed	1
 bodies_typed	0	{first=14, past=20, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

@@ -38,67 +38,6 @@ strip_edits	33	{start=1435, end=1440, text=""}
 strip_edits	34	{start=1470, end=1475, text=""}
 strip_edits	35	{start=1493, end=1498, text=""}
 strip_edits	36	{start=1601, end=1612, text=""}
-checked_edits	59
-checked_edits	0	{start=443, end=454, text=""}
-checked_edits	1	{start=457, end=462, text=""}
-checked_edits	2	{start=465, end=470, text=""}
-checked_edits	3	{start=473, end=478, text=""}
-checked_edits	4	{start=479, end=484, text=""}
-checked_edits	5	{start=496, end=501, text=""}
-checked_edits	6	{start=519, end=519, text=" if (!($kava_is_i64(a))) $kava_fail(\"kava: type a: i64 failed (hoisted-products.kava, line 8)\");"}
-checked_edits	7	{start=529, end=534, text=""}
-checked_edits	8	{start=552, end=552, text=" if (!($kava_is_i64(b))) $kava_fail(\"kava: type b: i64 failed (hoisted-products.kava, line 9)\");"}
-checked_edits	9	{start=564, end=569, text=""}
-checked_edits	10	{start=574, end=574, text=" if (!($kava_is_i64(count))) $kava_fail(\"kava: type count: i64 failed (hoisted-products.kava, line 10)\");"}
-checked_edits	11	{start=587, end=592, text=""}
-checked_edits	12	{start=626, end=633, text=""}
-checked_edits	13	{start=647, end=647, text=" if (!((Array.isArray(pair) && pair.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type pair: i64[] failed (hoisted-products.kava, line 12)\");"}
-checked_edits	14	{start=710, end=716, text="{ const result ="}
-checked_edits	15	{start=723, end=723, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (hoisted-products.kava, line 7)\"); return result; }"}
-checked_edits	16	{start=748, end=759, text=""}
-checked_edits	17	{start=762, end=767, text=""}
-checked_edits	18	{start=770, end=775, text=""}
-checked_edits	19	{start=778, end=783, text=""}
-checked_edits	20	{start=784, end=789, text=""}
-checked_edits	21	{start=801, end=806, text=""}
-checked_edits	22	{start=824, end=824, text=" if (!($kava_is_i64(a))) $kava_fail(\"kava: type a: i64 failed (hoisted-products.kava, line 18)\");"}
-checked_edits	23	{start=834, end=839, text=""}
-checked_edits	24	{start=857, end=857, text=" if (!($kava_is_i64(b))) $kava_fail(\"kava: type b: i64 failed (hoisted-products.kava, line 19)\");"}
-checked_edits	25	{start=869, end=874, text=""}
-checked_edits	26	{start=879, end=879, text=" if (!($kava_is_i64(count))) $kava_fail(\"kava: type count: i64 failed (hoisted-products.kava, line 20)\");"}
-checked_edits	27	{start=892, end=897, text=""}
-checked_edits	28	{start=967, end=973, text="{ const result ="}
-checked_edits	29	{start=980, end=980, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (hoisted-products.kava, line 17)\"); return result; }"}
-checked_edits	30	{start=1062, end=1067, text=""}
-checked_edits	31	{start=1070, end=1075, text=""}
-checked_edits	32	{start=1078, end=1083, text=""}
-checked_edits	33	{start=1084, end=1089, text=""}
-checked_edits	34	{start=1101, end=1106, text=""}
-checked_edits	35	{start=1124, end=1124, text=" if (!($kava_is_i64(a))) $kava_fail(\"kava: type a: i64 failed (hoisted-products.kava, line 28)\");"}
-checked_edits	36	{start=1134, end=1139, text=""}
-checked_edits	37	{start=1157, end=1157, text=" if (!($kava_is_i64(b))) $kava_fail(\"kava: type b: i64 failed (hoisted-products.kava, line 29)\");"}
-checked_edits	38	{start=1169, end=1174, text=""}
-checked_edits	39	{start=1179, end=1179, text=" if (!($kava_is_i64(total))) $kava_fail(\"kava: type total: i64 failed (hoisted-products.kava, line 30)\");"}
-checked_edits	40	{start=1192, end=1197, text=""}
-checked_edits	41	{start=1250, end=1256, text="{ const result ="}
-checked_edits	42	{start=1263, end=1263, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (hoisted-products.kava, line 27)\"); return result; }"}
-checked_edits	43	{start=1351, end=1362, text=""}
-checked_edits	44	{start=1365, end=1370, text=""}
-checked_edits	45	{start=1373, end=1378, text=""}
-checked_edits	46	{start=1381, end=1386, text=""}
-checked_edits	47	{start=1387, end=1392, text=""}
-checked_edits	48	{start=1402, end=1407, text=""}
-checked_edits	49	{start=1425, end=1425, text=" if (!($kava_is_i64(a))) $kava_fail(\"kava: type a: i64 failed (hoisted-products.kava, line 38)\");"}
-checked_edits	50	{start=1435, end=1440, text=""}
-checked_edits	51	{start=1458, end=1458, text=" if (!($kava_is_i64(b))) $kava_fail(\"kava: type b: i64 failed (hoisted-products.kava, line 39)\");"}
-checked_edits	52	{start=1470, end=1475, text=""}
-checked_edits	53	{start=1480, end=1480, text=" if (!($kava_is_i64(count))) $kava_fail(\"kava: type count: i64 failed (hoisted-products.kava, line 40)\");"}
-checked_edits	54	{start=1493, end=1498, text=""}
-checked_edits	55	{start=1574, end=1580, text="{ const result ="}
-checked_edits	56	{start=1587, end=1587, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (hoisted-products.kava, line 37)\"); return result; }"}
-checked_edits	57	{start=1601, end=1612, text=""}
-checked_edits	58	{start=1660, end=1660, text=" if (!((Array.isArray(cells) && cells.every(($kava_item_1) => typeof $kava_item_1 === \"boolean\")))) $kava_fail(\"kava: type cells: boolean[] failed (hoisted-products.kava, line 47)\");"}
-body_wraps	0
 uses	101
 uses	0	{name="kept", index=1, line=7, column=10, role=Bound, code=Ordinary}
 uses	1	{name="cells", index=3, line=7, column=15, role=Bound, code=Ordinary}
@@ -243,11 +182,6 @@ bodies_typed	0	{first=24, past=109, typed=true}
 bodies_typed	1	{first=134, past=198, typed=true}
 bodies_typed	2	{first=217, past=271, typed=true}
 bodies_typed	3	{first=296, past=362, typed=true}
-edge_guards	4
-edge_guards	0	{name="kept", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => typeof $kava_item_1 === \"boolean\"))", what="type cells: boolean[]", line=7}, {position=1, test="$kava_is_i64($kava_a[1])", what="type x: i64", line=7}, {position=2, test="$kava_is_i64($kava_a[2])", what="type y: i64", line=7}, {position=3, test="$kava_is_i64($kava_a[3])", what="type n: i64", line=7}]}
-edge_guards	1	{name="skipped", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => typeof $kava_item_1 === \"boolean\"))", what="type cells: boolean[]", line=17}, {position=1, test="$kava_is_i64($kava_a[1])", what="type x: i64", line=17}, {position=2, test="$kava_is_i64($kava_a[2])", what="type y: i64", line=17}, {position=3, test="$kava_is_i64($kava_a[3])", what="type n: i64", line=17}]}
-edge_guards	2	{name="alone", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type x: i64", line=27}, {position=1, test="$kava_is_i64($kava_a[1])", what="type y: i64", line=27}, {position=2, test="$kava_is_i64($kava_a[2])", what="type n: i64", line=27}]}
-edge_guards	3	{name="written", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => typeof $kava_item_1 === \"boolean\"))", what="type cells: boolean[]", line=37}, {position=1, test="$kava_is_i64($kava_a[1])", what="type x: i64", line=37}, {position=2, test="$kava_is_i64($kava_a[2])", what="type y: i64", line=37}, {position=3, test="$kava_is_i64($kava_a[3])", what="type n: i64", line=37}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

@@ -2,10 +2,6 @@ kava-reader 1
 file	"number-text.kava"
 strip_edits	1
 strip_edits	0	{start=143, end=153, text=""}
-checked_edits	2
-checked_edits	0	{start=143, end=153, text=""}
-checked_edits	1	{start=169, end=169, text=" if (!((Array.isArray(args) && args.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type args: string[] failed (number-text.kava, line 4)\");"}
-body_wraps	0
 uses	6
 uses	0	{name="args", index=1, line=4, column=7, role=Bound, code=Ordinary}
 uses	1	{name="process", index=7, line=4, column=24, role=Read, code=Ordinary}
@@ -26,7 +22,6 @@ loop_claims	0
 sizes	0
 functions	0
 bodies_typed	0
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

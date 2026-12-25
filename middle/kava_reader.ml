@@ -25,7 +25,8 @@ let statements st () =
     if S.is_punct st "}" then S.refuse st "a `}` that closes nothing";
     if S.is_word st "expect" then expect_statement st else Reader_grammar.statement st
   done;
-  Reader_expects.check_kept_apart st
+  Reader_expects.check_kept_apart st;
+  Reader_functions.check_result_unnamed st
 
 exception Crashed of string
 

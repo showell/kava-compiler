@@ -1,8 +1,6 @@
 kava-reader 1
 file	"integer-arrays.kava"
 strip_edits	0
-checked_edits	0
-body_wraps	0
 uses	112
 uses	0	{name="ops", index=1, line=8, column=10, role=Bound, code=Ordinary}
 uses	1	{name="program", index=3, line=8, column=14, role=Bound, code=Ordinary}
@@ -171,7 +169,6 @@ bodies_typed	3	{first=112, past=120, typed=false}
 bodies_typed	4	{first=127, past=155, typed=false}
 bodies_typed	5	{first=162, past=196, typed=false}
 bodies_typed	6	{first=202, past=425, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

@@ -2,10 +2,6 @@ kava-reader 1
 file	"comparator-three.kava"
 strip_edits	1
 strip_edits	0	{start=229, end=236, text=""}
-checked_edits	2
-checked_edits	0	{start=229, end=236, text=""}
-checked_edits	1	{start=249, end=249, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail(\"kava: type xs: i32[] failed (comparator-three.kava, line 4)\");"}
-body_wraps	0
 uses	11
 uses	0	{name="xs", index=1, line=4, column=7, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=15, line=5, column=1, role=Read, code=Ordinary}
@@ -35,7 +31,6 @@ sizes	0
 functions	0
 bodies_typed	1
 bodies_typed	0	{first=27, past=30, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

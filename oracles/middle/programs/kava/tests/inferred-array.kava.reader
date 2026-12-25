@@ -8,20 +8,6 @@ strip_edits	3	{start=590, end=595, text=""}
 strip_edits	4	{start=668, end=673, text=""}
 strip_edits	5	{start=676, end=681, text=""}
 strip_edits	6	{start=682, end=687, text=""}
-checked_edits	12
-checked_edits	0	{start=509, end=514, text=""}
-checked_edits	1	{start=515, end=520, text=""}
-checked_edits	2	{start=534, end=539, text=""}
-checked_edits	3	{start=544, end=544, text=" if (!($kava_is_i64(count))) $kava_fail(\"kava: type count: i64 failed (inferred-array.kava, line 8)\");"}
-checked_edits	4	{start=590, end=595, text=""}
-checked_edits	5	{start=635, end=641, text="{ const result ="}
-checked_edits	6	{start=648, end=648, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (inferred-array.kava, line 7)\"); return result; }"}
-checked_edits	7	{start=668, end=673, text=""}
-checked_edits	8	{start=676, end=681, text=""}
-checked_edits	9	{start=682, end=687, text=""}
-checked_edits	10	{start=718, end=724, text="{ const result ="}
-checked_edits	11	{start=757, end=757, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (inferred-array.kava, line 14)\"); return result; }"}
-body_wraps	0
 uses	36
 uses	0	{name="counted", index=1, line=7, column=10, role=Bound, code=Ordinary}
 uses	1	{name="n", index=3, line=7, column=18, role=Bound, code=Ordinary}
@@ -90,9 +76,6 @@ bodies_typed	0	{first=10, past=52, typed=true}
 bodies_typed	1	{first=67, past=91, typed=true}
 bodies_typed	2	{first=98, past=106, typed=false}
 bodies_typed	3	{first=143, past=153, typed=false}
-edge_guards	2
-edge_guards	0	{name="counted", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type n: i64", line=7}]}
-edge_guards	1	{name="sized", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type a: i32", line=14}, {position=1, test="$kava_is_i32($kava_a[1])", what="type b: i32", line=14}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

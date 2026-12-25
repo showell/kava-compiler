@@ -10,20 +10,6 @@ strip_edits	5	{start=115, end=121, text=""}
 strip_edits	6	{start=155, end=162, text=""}
 strip_edits	7	{start=163, end=169, text=""}
 strip_edits	8	{start=186, end=194, text=""}
-checked_edits	12
-checked_edits	0	{start=0, end=27, text=""}
-checked_edits	1	{start=47, end=52, text=""}
-checked_edits	2	{start=53, end=58, text=""}
-checked_edits	3	{start=58, end=74, text=""}
-checked_edits	4	{start=79, end=85, text="{ const result ="}
-checked_edits	5	{start=88, end=88, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (contract-length-holder.kava, line 2)\"); return result; }"}
-checked_edits	6	{start=106, end=114, text=""}
-checked_edits	7	{start=115, end=121, text=""}
-checked_edits	8	{start=155, end=162, text=""}
-checked_edits	9	{start=163, end=169, text=""}
-checked_edits	10	{start=186, end=194, text=""}
-checked_edits	11	{start=207, end=207, text=" if (!(($kava_is_record(holder, [\"a\"]) && (Array.isArray(holder.a) && holder.a.every(($kava_item_1) => $kava_is_i32($kava_item_1)))))) $kava_fail(\"kava: type holder: Holder failed (contract-length-holder.kava, line 9)\");"}
-body_wraps	0
 uses	23
 uses	0	{name="positive", index=12, line=2, column=10, role=Bound, code=Ordinary}
 uses	1	{name="n", index=14, line=2, column=19, role=Bound, code=Ordinary}
@@ -71,10 +57,6 @@ bodies_typed	3
 bodies_typed	0	{first=25, past=28, typed=true}
 bodies_typed	1	{first=39, past=47, typed=true}
 bodies_typed	2	{first=60, past=101, typed=true}
-edge_guards	3
-edge_guards	0	{name="positive", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type n: i32", line=2}]}
-edge_guards	1	{name="drop", guards=[{position=0, test="($kava_is_record($kava_a[0], [\"a\"]) && (Array.isArray($kava_a[0].a) && $kava_a[0].a.every(($kava_item_1) => $kava_is_i32($kava_item_1))))", what="type h: Holder", line=5}]}
-edge_guards	2	{name="main", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i32($kava_item_1)))", what="type xs: i32[]", line=8}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

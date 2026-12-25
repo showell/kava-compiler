@@ -7,18 +7,6 @@ strip_edits	2	{start=447, end=452, text=""}
 strip_edits	3	{start=501, end=506, text=""}
 strip_edits	4	{start=509, end=514, text=""}
 strip_edits	5	{start=515, end=520, text=""}
-checked_edits	10
-checked_edits	0	{start=433, end=438, text=""}
-checked_edits	1	{start=441, end=446, text=""}
-checked_edits	2	{start=447, end=452, text=""}
-checked_edits	3	{start=457, end=463, text="{ const result ="}
-checked_edits	4	{start=480, end=480, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (quotient-edges.kava, line 7)\"); return result; }"}
-checked_edits	5	{start=501, end=506, text=""}
-checked_edits	6	{start=509, end=514, text=""}
-checked_edits	7	{start=515, end=520, text=""}
-checked_edits	8	{start=525, end=531, text="{ const result ="}
-checked_edits	9	{start=548, end=548, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (quotient-edges.kava, line 10)\"); return result; }"}
-body_wraps	0
 uses	25
 uses	0	{name="truncated", index=1, line=7, column=10, role=Bound, code=Ordinary}
 uses	1	{name="a", index=3, line=7, column=20, role=Bound, code=Ordinary}
@@ -63,9 +51,6 @@ functions	1	{name="floored", first=37, past=45}
 bodies_typed	2
 bodies_typed	0	{first=14, past=22, typed=true}
 bodies_typed	1	{first=37, past=45, typed=true}
-edge_guards	2
-edge_guards	0	{name="truncated", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type a: i64", line=7}, {position=1, test="$kava_is_i64($kava_a[1])", what="type b: i64", line=7}]}
-edge_guards	1	{name="floored", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type a: i64", line=10}, {position=1, test="$kava_is_i64($kava_a[1])", what="type b: i64", line=10}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

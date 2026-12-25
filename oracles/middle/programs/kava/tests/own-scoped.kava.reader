@@ -4,11 +4,6 @@ strip_edits	3
 strip_edits	0	{start=295, end=299, text=""}
 strip_edits	1	{start=427, end=431, text=""}
 strip_edits	2	{start=466, end=470, text=""}
-checked_edits	3
-checked_edits	0	{start=295, end=299, text=""}
-checked_edits	1	{start=427, end=431, text=""}
-checked_edits	2	{start=466, end=475, text="((v) => (edges = $kava_poison(\"kava: edges is spent: it was handed over (own-scoped.kava, line 16)\"), v))($kava_live(edges))"}
-body_wraps	0
 uses	15
 uses	0	{name="count", index=1, line=5, column=10, role=Bound, code=Ordinary}
 uses	1	{name="list", index=4, line=5, column=20, role=Bound, code=Ordinary}
@@ -47,7 +42,6 @@ bodies_typed	3
 bodies_typed	0	{first=7, past=12, typed=false}
 bodies_typed	1	{first=18, past=34, typed=false}
 bodies_typed	2	{first=40, past=57, typed=false}
-edge_guards	0
 owned_declared	1
 owned_declared	0	{index=42, fixed=false}
 parameter_holds	1

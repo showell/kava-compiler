@@ -15,33 +15,6 @@ strip_edits	10	{start=1610, end=1615, text=""}
 strip_edits	11	{start=1631, end=1636, text=""}
 strip_edits	12	{start=1717, end=1722, text=""}
 strip_edits	13	{start=1738, end=1743, text=""}
-checked_edits	25
-checked_edits	0	{start=700, end=705, text=""}
-checked_edits	1	{start=719, end=719, text=" if (!($kava_is_i64(big))) $kava_fail(\"kava: type big: i64 failed (integer-edges.kava, line 12)\");"}
-checked_edits	2	{start=789, end=797, text=""}
-checked_edits	3	{start=817, end=817, text=" if (!(typeof edge === \"number\")) $kava_fail(\"kava: type edge: number failed (integer-edges.kava, line 14)\");"}
-checked_edits	4	{start=891, end=896, text=""}
-checked_edits	5	{start=901, end=901, text=" if (!($kava_is_i64(zero))) $kava_fail(\"kava: type zero: i64 failed (integer-edges.kava, line 16)\");"}
-checked_edits	6	{start=1150, end=1155, text=""}
-checked_edits	7	{start=1169, end=1169, text=" if (!($kava_is_i64(i))) $kava_fail(\"kava: type i: i64 failed (integer-edges.kava, line 20)\");"}
-checked_edits	8	{start=1179, end=1184, text=""}
-checked_edits	9	{start=1189, end=1189, text=" if (!($kava_is_i32(steps))) $kava_fail(\"kava: type steps: i32 failed (integer-edges.kava, line 21)\");"}
-checked_edits	10	{start=1269, end=1274, text=""}
-checked_edits	11	{start=1289, end=1289, text=" if (!($kava_is_i64(j))) $kava_fail(\"kava: type j: i64 failed (integer-edges.kava, line 27)\");"}
-checked_edits	12	{start=1406, end=1414, text=""}
-checked_edits	13	{start=1434, end=1434, text=" if (!(typeof k === \"number\")) $kava_fail(\"kava: type k: number failed (integer-edges.kava, line 33)\");"}
-checked_edits	14	{start=1440, end=1445, text=""}
-checked_edits	15	{start=1450, end=1450, text=" if (!($kava_is_i32(n))) $kava_fail(\"kava: type n: i32 failed (integer-edges.kava, line 34)\");"}
-checked_edits	16	{start=1520, end=1528, text=""}
-checked_edits	17	{start=1533, end=1533, text=" if (!(typeof p === \"number\")) $kava_fail(\"kava: type p: number failed (integer-edges.kava, line 40)\");"}
-checked_edits	18	{start=1544, end=1549, text=""}
-checked_edits	19	{start=1610, end=1615, text=""}
-checked_edits	20	{start=1620, end=1620, text=" if (!($kava_is_i32(m))) $kava_fail(\"kava: type m: i32 failed (integer-edges.kava, line 45)\");"}
-checked_edits	21	{start=1631, end=1636, text=""}
-checked_edits	22	{start=1717, end=1722, text=""}
-checked_edits	23	{start=1727, end=1727, text=" if (!($kava_is_i32(down))) $kava_fail(\"kava: type down: i32 failed (integer-edges.kava, line 50)\");"}
-checked_edits	24	{start=1738, end=1743, text=""}
-body_wraps	0
 uses	78
 uses	0	{name="big", index=1, line=12, column=5, role=Bound, code=Ordinary}
 uses	1	{name="print_line", index=7, line=13, column=1, role=Read, code=Ordinary}
@@ -146,7 +119,6 @@ loop_claims	0
 sizes	0
 functions	0
 bodies_typed	0
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

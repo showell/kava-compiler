@@ -12,27 +12,6 @@ strip_edits	7	{start=322, end=327, text=""}
 strip_edits	8	{start=327, end=359, text=""}
 strip_edits	9	{start=393, end=398, text=""}
 strip_edits	10	{start=399, end=404, text=""}
-checked_edits	19
-checked_edits	0	{start=163, end=168, text=""}
-checked_edits	1	{start=169, end=174, text=""}
-checked_edits	2	{start=174, end=205, text=""}
-checked_edits	3	{start=210, end=216, text="{ const result ="}
-checked_edits	4	{start=219, end=219, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (contract-offsets-small.kava, line 3)\"); return result; }"}
-checked_edits	5	{start=240, end=245, text=""}
-checked_edits	6	{start=246, end=251, text=""}
-checked_edits	7	{start=251, end=282, text=""}
-checked_edits	8	{start=287, end=293, text="{ const result ="}
-checked_edits	9	{start=296, end=296, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (contract-offsets-small.kava, line 6)\"); return result; }"}
-checked_edits	10	{start=316, end=321, text=""}
-checked_edits	11	{start=322, end=327, text=""}
-checked_edits	12	{start=327, end=359, text=""}
-checked_edits	13	{start=364, end=370, text="{ const result ="}
-checked_edits	14	{start=373, end=373, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (contract-offsets-small.kava, line 9)\"); return result; }"}
-checked_edits	15	{start=393, end=398, text=""}
-checked_edits	16	{start=399, end=404, text=""}
-checked_edits	17	{start=409, end=415, text="{ const result ="}
-checked_edits	18	{start=449, end=449, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (contract-offsets-small.kava, line 12)\"); return result; }"}
-body_wraps	0
 uses	25
 uses	0	{name="less", index=1, line=3, column=10, role=Bound, code=Ordinary}
 uses	1	{name="w", index=3, line=3, column=15, role=Bound, code=Ordinary}
@@ -83,11 +62,6 @@ bodies_typed	0	{first=22, past=25, typed=true}
 bodies_typed	1	{first=48, past=51, typed=true}
 bodies_typed	2	{first=74, past=77, typed=true}
 bodies_typed	3	{first=88, past=104, typed=true}
-edge_guards	4
-edge_guards	0	{name="less", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type w: i64", line=3}]}
-edge_guards	1	{name="greater", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type w: i64", line=6}]}
-edge_guards	2	{name="atMost", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type w: i64", line=9}]}
-edge_guards	3	{name="caller", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type v: i64", line=12}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

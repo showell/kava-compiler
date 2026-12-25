@@ -3,10 +3,6 @@ file	"handed-field-store.kava"
 strip_edits	2
 strip_edits	0	{start=95, end=99, text=""}
 strip_edits	1	{start=150, end=154, text=""}
-checked_edits	2
-checked_edits	0	{start=95, end=99, text=""}
-checked_edits	1	{start=150, end=155, text="((v) => (s = $kava_poison(\"kava: s is spent: it was handed over (handed-field-store.kava, line 5)\"), v))($kava_live(s))"}
-body_wraps	0
 uses	9
 uses	0	{name="s", index=2, line=2, column=9, role=Bound, code=Ordinary}
 uses	1	{name="s", index=6, line=3, column=1, role=Updated, code=Ordinary}
@@ -31,7 +27,6 @@ loop_claims	0
 sizes	0
 functions	0
 bodies_typed	0
-edge_guards	0
 owned_declared	1
 owned_declared	0	{index=2, fixed=false}
 parameter_holds	0

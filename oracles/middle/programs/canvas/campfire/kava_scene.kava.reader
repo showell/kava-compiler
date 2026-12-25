@@ -17,31 +17,6 @@ strip_edits	12	{start=1364, end=1368, text=""}
 strip_edits	13	{start=1376, end=1385, text=""}
 strip_edits	14	{start=1414, end=1419, text=""}
 strip_edits	15	{start=1430, end=1436, text=""}
-checked_edits	23
-checked_edits	0	{start=770, end=775, text=""}
-checked_edits	1	{start=778, end=783, text=""}
-checked_edits	2	{start=784, end=797, text=""}
-checked_edits	3	{start=801, end=807, text="{ const result ="}
-checked_edits	4	{start=827, end=827, text=" if (!((Array.isArray(result) && result.every(($kava_item_1) => $kava_item_1 instanceof Pixel)))) $kava_fail(\"kava: type result: own Pixel[] failed (kava_scene.kava, line 13)\"); return result; }"}
-checked_edits	5	{start=953, end=961, text=""}
-checked_edits	6	{start=963, end=969, text=""}
-checked_edits	7	{start=971, end=980, text=""}
-checked_edits	8	{start=983, end=988, text=""}
-checked_edits	9	{start=991, end=996, text=""}
-checked_edits	10	{start=997, end=1002, text=""}
-checked_edits	11	{start=1017, end=1024, text=""}
-checked_edits	12	{start=1046, end=1046, text=" if (!(black instanceof Pixel)) $kava_fail(\"kava: type black: Pixel failed (kava_scene.kava, line 20)\");"}
-checked_edits	13	{start=1058, end=1063, text=""}
-checked_edits	14	{start=1159, end=1165, text=""}
-checked_edits	15	{start=1101, end=1107, text="{ const result ="}
-checked_edits	16	{start=1169, end=1169, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (kava_scene.kava, line 19)\"); return result; }"}
-checked_edits	17	{start=1364, end=1368, text=""}
-checked_edits	18	{start=1376, end=1385, text=""}
-checked_edits	19	{start=1401, end=1401, text=" if (!((Array.isArray(warm) && warm.every(($kava_item_1) => $kava_item_1 instanceof Pixel)))) $kava_fail(\"kava: type warm: Pixel[] failed (kava_scene.kava, line 28)\");"}
-checked_edits	20	{start=1414, end=1419, text=""}
-checked_edits	21	{start=1430, end=1436, text=""}
-checked_edits	22	{start=1448, end=1448, text=" if (!($kava_is_i64(warmed))) $kava_fail(\"kava: type warmed: i64 failed (kava_scene.kava, line 29)\");"}
-body_wraps	0
 uses	36
 uses	0	{name="buffer", index=1, line=13, column=10, role=Bound, code=Ordinary}
 uses	1	{name="w", index=3, line=13, column=17, role=Bound, code=Ordinary}
@@ -101,9 +76,6 @@ functions	1	{name="draw", first=51, past=118}
 bodies_typed	2
 bodies_typed	0	{first=17, past=25, typed=true}
 bodies_typed	1	{first=51, past=118, typed=true}
-edge_guards	2
-edge_guards	0	{name="buffer", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type w: i64", line=13}, {position=1, test="$kava_is_i64($kava_a[1])", what="type h: i64", line=13}]}
-edge_guards	1	{name="draw", guards=[{position=0, test="typeof $kava_a[0] === \"number\"", what="type t: number", line=19}, {position=1, test="(Array.isArray($kava_a[1]) && $kava_a[1].every(($kava_item_1) => $kava_item_1 instanceof Pixel))", what="type px: Pixel[]", line=19}, {position=2, test="$kava_is_i64($kava_a[2])", what="type w: i64", line=19}, {position=3, test="$kava_is_i64($kava_a[3])", what="type h: i64", line=19}]}
 owned_declared	1
 owned_declared	0	{index=121, fixed=false}
 parameter_holds	1

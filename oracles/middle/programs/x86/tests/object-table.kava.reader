@@ -1,8 +1,6 @@
 kava-reader 1
 file	"object-table.kava"
 strip_edits	0
-checked_edits	0
-body_wraps	0
 uses	123
 uses	0	{name="big", index=1, line=6, column=7, role=Bound, code=Ordinary}
 uses	1	{name="i", index=7, line=7, column=5, role=Bound, code=Ordinary}
@@ -171,7 +169,6 @@ functions	0
 bodies_typed	2
 bodies_typed	0	{first=383, past=437, typed=false}
 bodies_typed	1	{first=442, past=489, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

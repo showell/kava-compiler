@@ -12,26 +12,6 @@ strip_edits	7	{start=281, end=288, text=""}
 strip_edits	8	{start=289, end=294, text=""}
 strip_edits	9	{start=294, end=317, text=""}
 strip_edits	10	{start=342, end=376, text=""}
-checked_edits	18
-checked_edits	0	{start=12, end=19, text=""}
-checked_edits	1	{start=22, end=29, text=""}
-checked_edits	2	{start=30, end=35, text=""}
-checked_edits	3	{start=36, end=36, text="/* "}
-checked_edits	4	{start=57, end=57, text=" */"}
-checked_edits	5	{start=105, end=110, text=""}
-checked_edits	6	{start=115, end=115, text=" if (!($kava_is_i64(s))) $kava_fail(\"kava: type s: i64 failed (cost-guarded-alias.kava, line 4)\");"}
-checked_edits	7	{start=128, end=133, text=""}
-checked_edits	8	{start=217, end=223, text="{ const result ="}
-checked_edits	9	{start=226, end=226, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-guarded-alias.kava, line 1)\"); return result; }"}
-checked_edits	10	{start=229, end=235, text="function $kava_size_g"}
-checked_edits	11	{start=281, end=288, text=""}
-checked_edits	12	{start=289, end=294, text=""}
-checked_edits	13	{start=295, end=295, text="/* "}
-checked_edits	14	{start=317, end=317, text=" */"}
-checked_edits	15	{start=322, end=328, text="{ const result ="}
-checked_edits	16	{start=339, end=339, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-guarded-alias.kava, line 14)\"); return result; }"}
-checked_edits	17	{start=342, end=348, text="function $kava_size_f"}
-body_wraps	0
 uses	39
 uses	0	{name="g", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="a", index=3, line=1, column=12, role=Bound, code=Ordinary}
@@ -90,8 +70,8 @@ sites	2
 sites	0	{index=63, kind=Grown("s")}
 sites	1	{index=79, kind=Called("push")}
 cost_claims	2
-cost_claims	0	{name="g", claim={over=Over({class=Linear, size={text="a.length", terms=[Plain({root="a", measure=Length})]}}), token=17, line=1, column=37}, body=Framed({open=59, close=227}), kind=Function, parameters=[{name=Named("a"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=1, index=3}, {name=Named("b"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=1, index=9}], result_said=true, bound_to=""}
-cost_claims	1	{name="f", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=118, line=14, column=28}, body=Framed({open=319, close=340}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=14, index=110}], result_said=true, bound_to=""}
+cost_claims	0	{name="g", claim={over=Over({class=Linear, size={text="a.length", terms=[Plain({root="a", measure=Length})]}}), token=17, line=1, column=37}, body=Framed({open=59, close=227}), kind=Function, parameters=[{name=Named("a"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, index=3}, {name=Named("b"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, index=9}], result_said=true, bound_to=""}
+cost_claims	1	{name="f", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=118, line=14, column=28}, body=Framed({open=319, close=340}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, index=110}], result_said=true, bound_to=""}
 loop_claims	0
 sizes	2
 sizes	0	"g"
@@ -104,9 +84,6 @@ bodies_typed	0	{first=25, past=88, typed=true}
 bodies_typed	1	{first=95, past=106, typed=false}
 bodies_typed	2	{first=126, past=134, typed=true}
 bodies_typed	3	{first=141, past=149, typed=false}
-edge_guards	2
-edge_guards	0	{name="g", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type a: i64[]", line=1}, {position=1, test="(Array.isArray($kava_a[1]) && $kava_a[1].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type b: i64[]", line=1}]}
-edge_guards	1	{name="f", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type xs: i64[]", line=14}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

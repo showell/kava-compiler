@@ -67,8 +67,10 @@ commits, so the slow tier runs once a clump.
    front end and the middle (docs/ARCHITECTURE.md).
 2. **Tests**: `dune test` (the support library, the compiler, the middle,
    the VM, the backends' pins), then the lints: stack safety,
-   scans in walks, product purity, and no comments in OCaml but debt
-   markers naming open queue items (scripts/no_comments_lint.shale).
+   scans in walks, product purity, no comments in OCaml but debt
+   markers naming open queue items (scripts/no_comments_lint.shale), and
+   no JavaScript written by the compiler's layers
+   (scripts/no_javascript_lint.shale).
 3. **Oracle compares**: every layer held to its oracles (oracles/README.md),
    byte for byte: the front end's trees, tokens and tree invariants, the cut
    fuzz and the fault texts; the middle's reader, Found, proved facts and

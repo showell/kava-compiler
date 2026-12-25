@@ -1,8 +1,6 @@
 kava-reader 1
 file	"timers.kava"
 strip_edits	0
-checked_edits	0
-body_wraps	0
 uses	18
 uses	0	{name="TICKS", index=1, line=3, column=7, role=Bound, code=Ordinary}
 uses	1	{name="TICK_MS", index=6, line=4, column=7, role=Bound, code=Ordinary}
@@ -43,7 +41,6 @@ bodies_typed	3
 bodies_typed	0	{first=15, past=19, typed=false}
 bodies_typed	1	{first=28, past=32, typed=false}
 bodies_typed	2	{first=50, past=71, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

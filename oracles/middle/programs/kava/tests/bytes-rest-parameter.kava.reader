@@ -5,15 +5,6 @@ strip_edits	0	{start=482, end=493, text=""}
 strip_edits	1	{start=494, end=503, text=""}
 strip_edits	2	{start=602, end=608, text=""}
 strip_edits	3	{start=624, end=635, text=""}
-checked_edits	7
-checked_edits	0	{start=482, end=493, text=""}
-checked_edits	1	{start=494, end=503, text=""}
-checked_edits	2	{start=571, end=577, text="{ const result ="}
-checked_edits	3	{start=584, end=584, text=" if (!(typeof result === \"boolean\")) $kava_fail(\"kava: type result: boolean failed (bytes-rest-parameter.kava, line 8)\"); return result; }"}
-checked_edits	4	{start=602, end=608, text=""}
-checked_edits	5	{start=624, end=635, text=""}
-checked_edits	6	{start=652, end=652, text=" if (!((Array.isArray(flags) && flags.every(($kava_item_1) => typeof $kava_item_1 === \"boolean\")))) $kava_fail(\"kava: type flags: boolean[] failed (bytes-rest-parameter.kava, line 15)\");"}
-body_wraps	0
 uses	18
 uses	0	{name="first", index=1, line=8, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=4, line=8, column=19, role=Bound, code=Ordinary}
@@ -55,8 +46,6 @@ functions	1	{name="main", first=51, past=82}
 bodies_typed	2
 bodies_typed	0	{first=13, past=43, typed=true}
 bodies_typed	1	{first=51, past=82, typed=true}
-edge_guards	1
-edge_guards	0	{name="first", guards=[{position=0, test="(Array.isArray($kava_a.slice(0)) && $kava_a.slice(0).every(($kava_item_1) => typeof $kava_item_1 === \"boolean\"))", what="type xs: boolean[]", line=8}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

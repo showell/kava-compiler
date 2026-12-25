@@ -6,18 +6,6 @@ strip_edits	1	{start=157, end=162, text=""}
 strip_edits	2	{start=189, end=194, text=""}
 strip_edits	3	{start=230, end=235, text=""}
 strip_edits	4	{start=254, end=259, text=""}
-checked_edits	10
-checked_edits	0	{start=151, end=156, text=""}
-checked_edits	1	{start=157, end=162, text=""}
-checked_edits	2	{start=167, end=173, text="{ const result ="}
-checked_edits	3	{start=176, end=176, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (trap-integer-chain.kava, line 3)\"); return result; }"}
-checked_edits	4	{start=189, end=194, text=""}
-checked_edits	5	{start=220, end=220, text=" if (!($kava_is_i64(near))) $kava_fail(\"kava: type near: i64 failed (trap-integer-chain.kava, line 6)\");"}
-checked_edits	6	{start=230, end=235, text=""}
-checked_edits	7	{start=246, end=246, text=" if (!($kava_is_i64(one))) $kava_fail(\"kava: type one: i64 failed (trap-integer-chain.kava, line 7)\");"}
-checked_edits	8	{start=254, end=259, text=""}
-checked_edits	9	{start=273, end=273, text=" if (!($kava_is_i64(sum))) $kava_fail(\"kava: type sum: i64 failed (trap-integer-chain.kava, line 8)\");"}
-body_wraps	0
 uses	18
 uses	0	{name="kept", index=1, line=3, column=10, role=Bound, code=Ordinary}
 uses	1	{name="x", index=3, line=3, column=15, role=Bound, code=Ordinary}
@@ -54,8 +42,6 @@ functions	1
 functions	0	{name="kept", first=10, past=13}
 bodies_typed	1
 bodies_typed	0	{first=10, past=13, typed=true}
-edge_guards	1
-edge_guards	0	{name="kept", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type x: i64", line=3}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

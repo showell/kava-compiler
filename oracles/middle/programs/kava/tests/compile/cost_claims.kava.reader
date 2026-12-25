@@ -6,17 +6,6 @@ strip_edits	1	{start=772, end=777, text=""}
 strip_edits	2	{start=777, end=800, text=""}
 strip_edits	3	{start=813, end=818, text=""}
 strip_edits	4	{start=902, end=999, text=""}
-checked_edits	9
-checked_edits	0	{start=764, end=771, text=""}
-checked_edits	1	{start=772, end=777, text=""}
-checked_edits	2	{start=778, end=778, text="/* "}
-checked_edits	3	{start=800, end=800, text=" */"}
-checked_edits	4	{start=813, end=818, text=""}
-checked_edits	5	{start=823, end=823, text=" if (!($kava_is_i32(hits))) $kava_fail(\"kava: type hits: i32 failed (cost_claims.kava, line 18)\");"}
-checked_edits	6	{start=886, end=892, text="{ const result ="}
-checked_edits	7	{start=898, end=898, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (cost_claims.kava, line 17)\"); return result; }"}
-checked_edits	8	{start=902, end=914, text="function $kava_size_count_K"}
-body_wraps	0
 uses	23
 uses	0	{name="count_K", index=1, line=17, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=17, column=18, role=Bound, code=Ordinary}
@@ -59,7 +48,7 @@ sites	2
 sites	0	{index=42, kind=GrownBy("hits")}
 sites	1	{index=79, kind=Called("push")}
 cost_claims	1
-cost_claims	0	{name="count_K", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=11, line=17, column=34}, body=Framed({open=802, close=899}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i32), "i32[]"), hold=Shared, rest=false, line=17, index=3}], result_said=true, bound_to=""}
+cost_claims	0	{name="count_K", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=11, line=17, column=34}, body=Framed({open=802, close=899}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i32), "i32[]"), hold=Shared, rest=false, index=3}], result_said=true, bound_to=""}
 loop_claims	0
 sizes	1
 sizes	0	"count_K"
@@ -68,8 +57,6 @@ functions	0	{name="count_K", first=19, past=50}
 bodies_typed	2
 bodies_typed	0	{first=19, past=50, typed=true}
 bodies_typed	1	{first=57, past=91, typed=false}
-edge_guards	1
-edge_guards	0	{name="count_K", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i32($kava_item_1)))", what="type xs: i32[]", line=17}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

@@ -5,17 +5,6 @@ strip_edits	0	{start=18, end=25, text=""}
 strip_edits	1	{start=26, end=31, text=""}
 strip_edits	2	{start=79, end=84, text=""}
 strip_edits	3	{start=97, end=104, text=""}
-checked_edits	9
-checked_edits	0	{start=18, end=25, text=""}
-checked_edits	1	{start=26, end=31, text=""}
-checked_edits	2	{start=55, end=61, text="{ const result ="}
-checked_edits	3	{start=64, end=64, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (holes-a16_index_then_shrink.kava, line 1)\"); return result; }"}
-checked_edits	4	{start=79, end=84, text=""}
-checked_edits	5	{start=97, end=104, text=""}
-checked_edits	6	{start=117, end=117, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type xs: i64[] failed (holes-a16_index_then_shrink.kava, line 6)\");"}
-checked_edits	7	{start=154, end=160, text="{ const result ="}
-checked_edits	8	{start=171, end=171, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (holes-a16_index_then_shrink.kava, line 5)\"); return result; }"}
-body_wraps	0
 uses	15
 uses	0	{name="shrink", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=1, column=17, role=Bound, code=Ordinary}
@@ -52,8 +41,6 @@ functions	1	{name="g", first=32, past=66}
 bodies_typed	2
 bodies_typed	0	{first=12, past=24, typed=true}
 bodies_typed	1	{first=32, past=66, typed=true}
-edge_guards	1
-edge_guards	0	{name="shrink", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type xs: i64[]", line=1}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

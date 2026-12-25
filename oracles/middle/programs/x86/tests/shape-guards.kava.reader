@@ -1,8 +1,6 @@
 kava-reader 1
 file	"shape-guards.kava"
 strip_edits	0
-checked_edits	0
-body_wraps	0
 uses	313
 uses	0	{name="State", index=1, line=10, column=7, role=Bound, code=Ordinary}
 uses	1	{name="n", index=5, line=11, column=15, role=Bound, code=Ordinary}
@@ -408,7 +406,6 @@ bodies_typed	10	{first=696, past=741, typed=false}
 bodies_typed	11	{first=792, past=849, typed=false}
 bodies_typed	12	{first=876, past=931, typed=false}
 bodies_typed	13	{first=964, past=1041, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

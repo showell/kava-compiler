@@ -1,8 +1,6 @@
 kava-reader 1
 file	"header-reads.kava"
 strip_edits	0
-checked_edits	0
-body_wraps	0
 uses	157
 uses	0	{name="total", index=1, line=7, column=10, role=Bound, code=Ordinary}
 uses	1	{name="a", index=3, line=7, column=16, role=Bound, code=Ordinary}
@@ -223,7 +221,6 @@ bodies_typed	4	{first=205, past=240, typed=false}
 bodies_typed	5	{first=249, past=292, typed=false}
 bodies_typed	6	{first=301, past=350, typed=false}
 bodies_typed	7	{first=359, past=409, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

@@ -1,8 +1,6 @@
 kava-reader 1
 file	"type-conversion-unknown.kava"
 strip_edits	0
-checked_edits	0
-body_wraps	0
 uses	6
 uses	0	{name="f", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="x", index=3, line=1, column=12, role=Bound, code=Ordinary}
@@ -25,7 +23,6 @@ functions	1
 functions	0	{name="f", first=6, past=12}
 bodies_typed	1
 bodies_typed	0	{first=6, past=12, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

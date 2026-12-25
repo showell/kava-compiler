@@ -5,15 +5,6 @@ strip_edits	0	{start=264, end=270, text=""}
 strip_edits	1	{start=287, end=294, text=""}
 strip_edits	2	{start=315, end=322, text=""}
 strip_edits	3	{start=352, end=359, text=""}
-checked_edits	6
-checked_edits	0	{start=264, end=270, text=""}
-checked_edits	1	{start=287, end=294, text=""}
-checked_edits	2	{start=315, end=322, text=""}
-checked_edits	3	{start=329, end=329, text=" if (!((Array.isArray(a) && a.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type a: i64[] failed (words-fallback-call.kava, line 7)\");"}
-checked_edits	4	{start=352, end=359, text=""}
-checked_edits	5	{start=369, end=369, text=" if (!((Array.isArray(b) && b.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type b: i64[] failed (words-fallback-call.kava, line 9)\");"}
-body_wraps	1
-body_wraps	0	{opened={start=298, end=298, text="{  const result = ("}, ended={start=304, end=304, text="); if (!((Array.isArray(result) && result.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type result: i64[] failed (words-fallback-call.kava, line 6)\"); return result; }"}}
 uses	15
 uses	0	{name="main", index=1, line=5, column=10, role=Bound, code=Ordinary}
 uses	1	{name="g", index=8, line=6, column=9, role=Bound, code=Ordinary}
@@ -51,7 +42,6 @@ functions	0	{name="main", first=7, past=83}
 bodies_typed	2
 bodies_typed	0	{first=17, past=22, typed=true}
 bodies_typed	1	{first=7, past=83, typed=true}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

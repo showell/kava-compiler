@@ -1,8 +1,6 @@
 kava-reader 1
 file	"click_to_place_dots.kava"
 strip_edits	0
-checked_edits	0
-body_wraps	0
 uses	67
 uses	0	{name="DOT_COLORS", index=1, line=3, column=7, role=Bound, code=Ordinary}
 uses	1	{name="DOT_RADIUS", index=16, line=4, column=7, role=Bound, code=Ordinary}
@@ -97,7 +95,6 @@ functions	0	{name="draw", first=41, past=203}
 bodies_typed	2
 bodies_typed	0	{first=41, past=203, typed=false}
 bodies_typed	1	{first=213, past=253, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

@@ -8,22 +8,6 @@ strip_edits	3	{start=751, end=756, text=""}
 strip_edits	4	{start=821, end=826, text=""}
 strip_edits	5	{start=827, end=832, text=""}
 strip_edits	6	{start=846, end=851, text=""}
-checked_edits	14
-checked_edits	0	{start=683, end=688, text=""}
-checked_edits	1	{start=689, end=694, text=""}
-checked_edits	2	{start=699, end=705, text="{ const result ="}
-checked_edits	3	{start=712, end=712, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (calls.kava, line 14)\"); return result; }"}
-checked_edits	4	{start=745, end=750, text=""}
-checked_edits	5	{start=751, end=756, text=""}
-checked_edits	6	{start=761, end=767, text="{ const result ="}
-checked_edits	7	{start=792, end=792, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (calls.kava, line 19)\"); return result; }"}
-checked_edits	8	{start=821, end=826, text=""}
-checked_edits	9	{start=827, end=832, text=""}
-checked_edits	10	{start=846, end=851, text=""}
-checked_edits	11	{start=856, end=856, text=" if (!($kava_is_i32(total))) $kava_fail(\"kava: type total: i32 failed (calls.kava, line 25)\");"}
-checked_edits	12	{start=915, end=921, text="{ const result ="}
-checked_edits	13	{start=928, end=928, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (calls.kava, line 24)\"); return result; }"}
-body_wraps	0
 uses	19
 uses	0	{name="stage_0", index=1, line=14, column=10, role=Bound, code=Ordinary}
 uses	1	{name="x", index=3, line=14, column=18, role=Bound, code=Ordinary}
@@ -65,10 +49,6 @@ bodies_typed	3
 bodies_typed	0	{first=10, past=15, typed=true}
 bodies_typed	1	{first=26, past=37, typed=true}
 bodies_typed	2	{first=48, past=69, typed=true}
-edge_guards	3
-edge_guards	0	{name="stage_0", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type x: i32", line=14}]}
-edge_guards	1	{name="stage_K", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type x: i32", line=19}]}
-edge_guards	2	{name="driver", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type x: i32", line=24}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

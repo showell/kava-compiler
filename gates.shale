@@ -694,6 +694,10 @@ function main()
   -- OCaml file holds a comment; a module's contract is its types (Steve
   -- 12-18).
   lint("no-comments lint", "scripts/no_comments_lint.shale")
+  -- The no-JavaScript lint (scripts/no_javascript_lint.shale): the
+  -- compiler's layers write no JavaScript and no strip output is tracked
+  -- (q341); about 0.2 s.
+  lint("no-JavaScript lint", "scripts/no_javascript_lint.shale")
   -- The no-warn lint (scripts/no_warn_lint.shale): no tracked code prints
   -- a warning line; each is a failure or a held fact; about 0.1 s.
   lint("no-warn lint", "scripts/no_warn_lint.shale")

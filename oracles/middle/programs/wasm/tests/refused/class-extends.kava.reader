@@ -1,8 +1,6 @@
 kava-reader 1
 file	"class-extends.kava"
 strip_edits	0
-checked_edits	0
-body_wraps	0
 uses	12
 uses	0	{name="P", index=1, line=1, column=7, role=Bound, code=Ordinary}
 uses	1	{name="x", index=5, line=2, column=15, role=Bound, code=Ordinary}
@@ -32,7 +30,6 @@ functions	0
 bodies_typed	2
 bodies_typed	0	{first=8, past=14, typed=false}
 bodies_typed	1	{first=26, past=37, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

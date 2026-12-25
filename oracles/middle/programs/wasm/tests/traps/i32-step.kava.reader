@@ -2,10 +2,6 @@ kava-reader 1
 file	"i32-step.kava"
 strip_edits	1
 strip_edits	0	{start=43, end=48, text=""}
-checked_edits	2
-checked_edits	0	{start=43, end=48, text=""}
-checked_edits	1	{start=62, end=62, text=" if (!($kava_is_i32(i))) $kava_fail(\"kava: type i: i32 failed (i32-step.kava, line 2)\");"}
-body_wraps	0
 uses	7
 uses	0	{name="i", index=1, line=2, column=5, role=Bound, code=Ordinary}
 uses	1	{name="i", index=8, line=3, column=3, role=Updated, code=Ordinary}
@@ -26,7 +22,6 @@ loop_claims	0
 sizes	0
 functions	0
 bodies_typed	0
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

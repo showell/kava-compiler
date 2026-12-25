@@ -15,40 +15,6 @@ strip_edits	10	{start=601, end=606, text=""}
 strip_edits	11	{start=700, end=705, text=""}
 strip_edits	12	{start=773, end=778, text=""}
 strip_edits	13	{start=779, end=784, text=""}
-checked_edits	32
-checked_edits	0	{start=291, end=296, text=""}
-checked_edits	1	{start=301, end=301, text=" if (!($kava_is_i32(LIMIT))) $kava_fail(\"kava: type LIMIT: i32 failed (top-level-constants.kava, line 5)\");"}
-checked_edits	2	{start=313, end=318, text=""}
-checked_edits	3	{start=331, end=331, text=" if (!($kava_is_i32(TWICE))) $kava_fail(\"kava: type TWICE: i32 failed (top-level-constants.kava, line 6)\");"}
-checked_edits	4	{start=342, end=350, text=""}
-checked_edits	5	{start=364, end=364, text=" if (!(typeof NAME === \"string\")) $kava_fail(\"kava: type NAME: string failed (top-level-constants.kava, line 7)\");"}
-checked_edits	6	{start=377, end=384, text=""}
-checked_edits	7	{start=413, end=413, text=" if (!((Array.isArray(PLACES) && PLACES.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail(\"kava: type PLACES: i32[] failed (top-level-constants.kava, line 8)\");"}
-checked_edits	8	{start=425, end=430, text=""}
-checked_edits	9	{start=435, end=435, text=" if (!($kava_is_i32(started))) $kava_fail(\"kava: type started: i32 failed (top-level-constants.kava, line 9)\");"}
-checked_edits	10	{start=454, end=459, text=""}
-checked_edits	11	{start=460, end=465, text=""}
-checked_edits	12	{start=470, end=476, text="{ const result ="}
-checked_edits	13	{start=497, end=497, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (top-level-constants.kava, line 11)\"); return result; }"}
-checked_edits	14	{start=524, end=529, text=""}
-checked_edits	15	{start=530, end=535, text=""}
-checked_edits	16	{start=540, end=546, text="{ const result ="}
-checked_edits	17	{start=557, end=557, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (top-level-constants.kava, line 15)\"); return result; }"}
-checked_edits	18	{start=582, end=587, text=""}
-checked_edits	19	{start=601, end=606, text=""}
-checked_edits	20	{start=611, end=611, text=" if (!($kava_is_i32(total))) $kava_fail(\"kava: type total: i32 failed (top-level-constants.kava, line 20)\");"}
-checked_edits	21	{start=667, end=673, text="{ const result ="}
-checked_edits	22	{start=680, end=680, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (top-level-constants.kava, line 19)\"); return result; }"}
-checked_edits	23	{start=700, end=705, text=""}
-checked_edits	24	{start=732, end=738, text="{ const result ="}
-checked_edits	25	{start=753, end=753, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (top-level-constants.kava, line 25)\"); return result; }"}
-checked_edits	26	{start=773, end=778, text=""}
-checked_edits	27	{start=779, end=784, text=""}
-checked_edits	28	{start=804, end=810, text="{ const result ="}
-checked_edits	29	{start=821, end=821, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (top-level-constants.kava, line 30)\"); return result; }"}
-checked_edits	30	{start=824, end=830, text="{ const result ="}
-checked_edits	31	{start=833, end=833, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (top-level-constants.kava, line 30)\"); return result; }"}
-body_wraps	0
 uses	53
 uses	0	{name="LIMIT", index=1, line=5, column=7, role=Bound, code=Ordinary}
 uses	1	{name="TWICE", index=8, line=6, column=7, role=Bound, code=Ordinary}
@@ -142,10 +108,6 @@ bodies_typed	2	{first=92, past=115, typed=true}
 bodies_typed	3	{first=123, past=135, typed=true}
 bodies_typed	4	{first=146, past=161, typed=true}
 bodies_typed	5	{first=167, past=180, typed=false}
-edge_guards	3
-edge_guards	0	{name="scaled", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type x: i32", line=11}]}
-edge_guards	1	{name="shadowed", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type LIMIT: i32", line=15}]}
-edge_guards	2	{name="outer", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type n: i32", line=30}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

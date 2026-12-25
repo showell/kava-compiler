@@ -1,8 +1,6 @@
 kava-reader 1
 file	"classes.kava"
 strip_edits	0
-checked_edits	0
-body_wraps	0
 uses	87
 uses	0	{name="Point", index=1, line=3, column=7, role=Bound, code=Ordinary}
 uses	1	{name="x", index=5, line=4, column=15, role=Bound, code=Ordinary}
@@ -124,7 +122,6 @@ bodies_typed	2	{first=54, past=65, typed=false}
 bodies_typed	3	{first=71, past=80, typed=false}
 bodies_typed	4	{first=96, past=109, typed=false}
 bodies_typed	5	{first=114, past=127, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

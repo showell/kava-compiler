@@ -4,14 +4,6 @@ strip_edits	3
 strip_edits	0	{start=247, end=252, text=""}
 strip_edits	1	{start=253, end=258, text=""}
 strip_edits	2	{start=268, end=273, text=""}
-checked_edits	6
-checked_edits	0	{start=247, end=252, text=""}
-checked_edits	1	{start=253, end=258, text=""}
-checked_edits	2	{start=268, end=273, text=""}
-checked_edits	3	{start=278, end=278, text=" if (!($kava_is_i64(c))) $kava_fail(\"kava: type c: i64 failed (select-product.kava, line 5)\");"}
-checked_edits	4	{start=302, end=308, text="{ const result ="}
-checked_edits	5	{start=330, end=330, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (select-product.kava, line 4)\"); return result; }"}
-body_wraps	0
 uses	10
 uses	0	{name="grown", index=1, line=4, column=10, role=Bound, code=Ordinary}
 uses	1	{name="k", index=3, line=4, column=16, role=Bound, code=Ordinary}
@@ -38,8 +30,6 @@ functions	1
 functions	0	{name="grown", first=10, past=32}
 bodies_typed	1
 bodies_typed	0	{first=10, past=32, typed=true}
-edge_guards	1
-edge_guards	0	{name="grown", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type k: i64", line=4}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

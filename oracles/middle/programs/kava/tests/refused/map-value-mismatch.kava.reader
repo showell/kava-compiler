@@ -2,10 +2,6 @@ kava-reader 1
 file	"map-value-mismatch.kava"
 strip_edits	1
 strip_edits	0	{start=60, end=78, text=""}
-checked_edits	2
-checked_edits	0	{start=60, end=78, text=""}
-checked_edits	1	{start=91, end=91, text=" if (!((m instanceof Map && Array.from(m).every(([$kava_key_1, $kava_value_1]) => typeof $kava_key_1 === \"string\" && $kava_is_i32($kava_value_1))))) $kava_fail(\"kava: type m: Map<string, i32> failed (map-value-mismatch.kava, line 2)\");"}
-body_wraps	0
 uses	7
 uses	0	{name="m", index=1, line=2, column=7, role=Bound, code=Ordinary}
 uses	1	{name="Map", index=11, line=2, column=33, role=Read, code=Ordinary}
@@ -28,7 +24,6 @@ loop_claims	0
 sizes	0
 functions	0
 bodies_typed	0
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

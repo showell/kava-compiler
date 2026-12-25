@@ -1,8 +1,6 @@
 kava-reader 1
 file	"loop-invariant.kava"
 strip_edits	0
-checked_edits	0
-body_wraps	0
 uses	66
 uses	0	{name="grid", index=1, line=5, column=10, role=Bound, code=Ordinary}
 uses	1	{name="rows", index=3, line=5, column=15, role=Bound, code=Ordinary}
@@ -109,7 +107,6 @@ bodies_typed	0	{first=8, past=56, typed=false}
 bodies_typed	1	{first=65, past=99, typed=false}
 bodies_typed	2	{first=110, past=142, typed=false}
 bodies_typed	3	{first=151, past=191, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

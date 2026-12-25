@@ -1,8 +1,6 @@
 kava-reader 1
 file	"method_near_misses.kava"
 strip_edits	0
-checked_edits	0
-body_wraps	0
 uses	140
 uses	0	{name="Account", index=1, line=5, column=7, role=Bound, code=Ordinary}
 uses	1	{name="name", index=5, line=6, column=15, role=Bound, code=Ordinary}
@@ -222,7 +220,6 @@ bodies_typed	8	{first=391, past=397, typed=false}
 bodies_typed	9	{first=402, past=413, typed=false}
 bodies_typed	10	{first=384, past=421, typed=false}
 bodies_typed	11	{first=475, past=478, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

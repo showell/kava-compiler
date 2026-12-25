@@ -10,24 +10,6 @@ strip_edits	5	{start=352, end=357, text=""}
 strip_edits	6	{start=1154, end=1159, text=""}
 strip_edits	7	{start=1176, end=1181, text=""}
 strip_edits	8	{start=1200, end=1205, text=""}
-checked_edits	16
-checked_edits	0	{start=281, end=286, text=""}
-checked_edits	1	{start=289, end=294, text=""}
-checked_edits	2	{start=295, end=300, text=""}
-checked_edits	3	{start=304, end=310, text="{ const result ="}
-checked_edits	4	{start=318, end=318, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (integer-power.kava, line 5)\"); return result; }"}
-checked_edits	5	{start=338, end=343, text=""}
-checked_edits	6	{start=346, end=351, text=""}
-checked_edits	7	{start=352, end=357, text=""}
-checked_edits	8	{start=361, end=367, text="{ const result ="}
-checked_edits	9	{start=375, end=375, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (integer-power.kava, line 8)\"); return result; }"}
-checked_edits	10	{start=1154, end=1159, text=""}
-checked_edits	11	{start=1164, end=1164, text=" if (!($kava_is_i32(two))) $kava_fail(\"kava: type two: i32 failed (integer-power.kava, line 21)\");"}
-checked_edits	12	{start=1176, end=1181, text=""}
-checked_edits	13	{start=1186, end=1186, text=" if (!($kava_is_i64(three))) $kava_fail(\"kava: type three: i64 failed (integer-power.kava, line 22)\");"}
-checked_edits	14	{start=1200, end=1205, text=""}
-checked_edits	15	{start=1216, end=1216, text=" if (!($kava_is_i32(literal))) $kava_fail(\"kava: type literal: i32 failed (integer-power.kava, line 23)\");"}
-body_wraps	0
 uses	43
 uses	0	{name="powI32", index=1, line=5, column=10, role=Bound, code=Ordinary}
 uses	1	{name="b", index=3, line=5, column=17, role=Bound, code=Ordinary}
@@ -93,9 +75,6 @@ functions	1	{name="powI64", first=34, past=39}
 bodies_typed	2
 bodies_typed	0	{first=14, past=19, typed=true}
 bodies_typed	1	{first=34, past=39, typed=true}
-edge_guards	2
-edge_guards	0	{name="powI32", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type b: i32", line=5}, {position=1, test="$kava_is_i32($kava_a[1])", what="type e: i32", line=5}]}
-edge_guards	1	{name="powI64", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type b: i64", line=8}, {position=1, test="$kava_is_i64($kava_a[1])", what="type e: i64", line=8}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

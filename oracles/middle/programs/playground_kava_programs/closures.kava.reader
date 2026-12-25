@@ -1,8 +1,6 @@
 kava-reader 1
 file	"closures.kava"
 strip_edits	0
-checked_edits	0
-body_wraps	0
 uses	29
 uses	0	{name="counter", index=1, line=2, column=10, role=Bound, code=Ordinary}
 uses	1	{name="count", index=6, line=3, column=7, role=Bound, code=Ordinary}
@@ -67,7 +65,6 @@ bodies_typed	1	{first=28, past=29, typed=false}
 bodies_typed	2	{first=5, past=32, typed=false}
 bodies_typed	3	{first=96, past=99, typed=false}
 bodies_typed	4	{first=111, past=114, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

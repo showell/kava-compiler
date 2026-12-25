@@ -8,20 +8,6 @@ strip_edits	3	{start=126, end=134, text=""}
 strip_edits	4	{start=152, end=157, text=""}
 strip_edits	5	{start=191, end=199, text=""}
 strip_edits	6	{start=262, end=267, text=""}
-checked_edits	12
-checked_edits	0	{start=81, end=86, text=""}
-checked_edits	1	{start=87, end=95, text=""}
-checked_edits	2	{start=105, end=113, text=""}
-checked_edits	3	{start=118, end=118, text=" if (!(typeof a === \"number\")) $kava_fail(\"kava: type a: number failed (fib-iterative.kava, line 3)\");"}
-checked_edits	4	{start=126, end=134, text=""}
-checked_edits	5	{start=139, end=139, text=" if (!(typeof b === \"number\")) $kava_fail(\"kava: type b: number failed (fib-iterative.kava, line 4)\");"}
-checked_edits	6	{start=152, end=157, text=""}
-checked_edits	7	{start=191, end=199, text=""}
-checked_edits	8	{start=208, end=208, text=" if (!(typeof next === \"number\")) $kava_fail(\"kava: type next: number failed (fib-iterative.kava, line 6)\");"}
-checked_edits	9	{start=240, end=246, text="{ const result ="}
-checked_edits	10	{start=249, end=249, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (fib-iterative.kava, line 2)\"); return result; }"}
-checked_edits	11	{start=262, end=267, text=""}
-body_wraps	0
 uses	26
 uses	0	{name="fib", index=1, line=2, column=10, role=Bound, code=Ordinary}
 uses	1	{name="n", index=3, line=2, column=14, role=Bound, code=Ordinary}
@@ -70,8 +56,6 @@ functions	1
 functions	0	{name="fib", first=10, past=62}
 bodies_typed	1
 bodies_typed	0	{first=10, past=62, typed=true}
-edge_guards	1
-edge_guards	0	{name="fib", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type n: i32", line=2}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

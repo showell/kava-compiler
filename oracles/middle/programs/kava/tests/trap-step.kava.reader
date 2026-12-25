@@ -7,18 +7,6 @@ strip_edits	2	{start=195, end=200, text=""}
 strip_edits	3	{start=210, end=215, text=""}
 strip_edits	4	{start=236, end=241, text=""}
 strip_edits	5	{start=293, end=298, text=""}
-checked_edits	10
-checked_edits	0	{start=177, end=182, text=""}
-checked_edits	1	{start=189, end=194, text=""}
-checked_edits	2	{start=195, end=200, text=""}
-checked_edits	3	{start=210, end=215, text=""}
-checked_edits	4	{start=223, end=223, text=" if (!($kava_is_i32(n))) $kava_fail(\"kava: type n: i32 failed (trap-step.kava, line 4)\");"}
-checked_edits	5	{start=236, end=241, text=""}
-checked_edits	6	{start=270, end=276, text="{ const result ="}
-checked_edits	7	{start=279, end=279, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (trap-step.kava, line 3)\"); return result; }"}
-checked_edits	8	{start=293, end=298, text=""}
-checked_edits	9	{start=312, end=312, text=" if (!($kava_is_i32(most))) $kava_fail(\"kava: type most: i32 failed (trap-step.kava, line 9)\");"}
-body_wraps	0
 uses	18
 uses	0	{name="count", index=1, line=3, column=10, role=Bound, code=Ordinary}
 uses	1	{name="from", index=3, line=3, column=16, role=Bound, code=Ordinary}
@@ -56,8 +44,6 @@ functions	1
 functions	0	{name="count", first=14, past=43}
 bodies_typed	1
 bodies_typed	0	{first=14, past=43, typed=true}
-edge_guards	1
-edge_guards	0	{name="count", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type from: i32", line=3}, {position=1, test="$kava_is_i32($kava_a[1])", what="type steps: i32", line=3}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

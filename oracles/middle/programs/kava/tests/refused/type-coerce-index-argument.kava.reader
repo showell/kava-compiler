@@ -4,13 +4,6 @@ strip_edits	3
 strip_edits	0	{start=13, end=23, text=""}
 strip_edits	1	{start=27, end=37, text=""}
 strip_edits	2	{start=38, end=48, text=""}
-checked_edits	5
-checked_edits	0	{start=13, end=23, text=""}
-checked_edits	1	{start=27, end=37, text=""}
-checked_edits	2	{start=38, end=48, text=""}
-checked_edits	3	{start=53, end=59, text="{ const result ="}
-checked_edits	4	{start=84, end=84, text=" if (!((Array.isArray(result) && result.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type result: number[] failed (type-coerce-index-argument.kava, line 1)\"); return result; }"}
-body_wraps	0
 uses	10
 uses	0	{name="f", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=1, column=12, role=Bound, code=Ordinary}
@@ -38,8 +31,6 @@ functions	1
 functions	0	{name="f", first=20, past=32}
 bodies_typed	1
 bodies_typed	0	{first=20, past=32, typed=true}
-edge_guards	1
-edge_guards	0	{name="f", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => typeof $kava_item_1 === \"number\"))", what="type xs: number[]", line=1}, {position=1, test="(Array.isArray($kava_a[1]) && $kava_a[1].every(($kava_item_1) => typeof $kava_item_1 === \"number\"))", what="type ks: number[]", line=1}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

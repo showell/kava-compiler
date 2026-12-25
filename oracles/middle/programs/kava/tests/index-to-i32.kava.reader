@@ -3,12 +3,6 @@ file	"index-to-i32.kava"
 strip_edits	2
 strip_edits	0	{start=172, end=180, text=""}
 strip_edits	1	{start=194, end=201, text=""}
-checked_edits	4
-checked_edits	0	{start=172, end=180, text=""}
-checked_edits	1	{start=185, end=185, text=" if (!(typeof n === \"number\")) $kava_fail(\"kava: type n: number failed (index-to-i32.kava, line 4)\");"}
-checked_edits	2	{start=194, end=201, text=""}
-checked_edits	3	{start=214, end=214, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type xs: i64[] failed (index-to-i32.kava, line 5)\");"}
-body_wraps	0
 uses	26
 uses	0	{name="t", index=1, line=3, column=7, role=Bound, code=Ordinary}
 uses	1	{name="n", index=6, line=4, column=7, role=Bound, code=Ordinary}
@@ -56,7 +50,6 @@ loop_claims	0
 sizes	0
 functions	0
 bodies_typed	0
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

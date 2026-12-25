@@ -63,110 +63,6 @@ strip_edits	58	{start=5903, end=5909, text=""}
 strip_edits	59	{start=5934, end=5940, text=""}
 strip_edits	60	{start=5966, end=5972, text=""}
 strip_edits	61	{start=5997, end=6003, text=""}
-checked_edits	102
-checked_edits	0	{start=730, end=735, text=""}
-checked_edits	1	{start=738, end=743, text=""}
-checked_edits	2	{start=744, end=757, text=""}
-checked_edits	3	{start=761, end=767, text="{ const result ="}
-checked_edits	4	{start=787, end=787, text=" if (!((Array.isArray(result) && result.every(($kava_item_1) => $kava_item_1 instanceof Pixel)))) $kava_fail(\"kava: type result: own Pixel[] failed (kava_scene.kava, line 12)\"); return result; }"}
-checked_edits	5	{start=1085, end=1094, text=""}
-checked_edits	6	{start=1120, end=1120, text=" if (!((Array.isArray(HELD) && HELD.every(($kava_item_1) => $kava_item_1 instanceof Pixel)))) $kava_fail(\"kava: type HELD: Pixel[] failed (kava_scene.kava, line 20)\");"}
-checked_edits	7	{start=1134, end=1144, text=""}
-checked_edits	8	{start=1156, end=1156, text=" if (!((Array.isArray(HELD_AT) && HELD_AT.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type HELD_AT: number[] failed (kava_scene.kava, line 21)\");"}
-checked_edits	9	{start=1539, end=1548, text=""}
-checked_edits	10	{start=1574, end=1574, text=" if (!((Array.isArray(NEXT) && NEXT.every(($kava_item_1) => $kava_item_1 instanceof Pixel)))) $kava_fail(\"kava: type NEXT: Pixel[] failed (kava_scene.kava, line 28)\");"}
-checked_edits	11	{start=1588, end=1598, text=""}
-checked_edits	12	{start=1613, end=1613, text=" if (!((Array.isArray(NEXT_AT) && NEXT_AT.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type NEXT_AT: number[] failed (kava_scene.kava, line 29)\");"}
-checked_edits	13	{start=1999, end=2007, text=""}
-checked_edits	14	{start=2015, end=2015, text=" if (!(typeof SLICE_FROM === \"number\")) $kava_fail(\"kava: type SLICE_FROM: number failed (kava_scene.kava, line 35)\");"}
-checked_edits	15	{start=2030, end=2038, text=""}
-checked_edits	16	{start=2045, end=2045, text=" if (!(typeof SLICE_TO === \"number\")) $kava_fail(\"kava: type SLICE_TO: number failed (kava_scene.kava, line 36)\");"}
-checked_edits	17	{start=2058, end=2066, text=""}
-checked_edits	18	{start=2071, end=2071, text=" if (!(typeof SLICES === \"number\")) $kava_fail(\"kava: type SLICES: number failed (kava_scene.kava, line 37)\");"}
-checked_edits	19	{start=2243, end=2249, text=""}
-checked_edits	20	{start=2255, end=2263, text=""}
-checked_edits	21	{start=2264, end=2272, text=""}
-checked_edits	22	{start=2286, end=2294, text=""}
-checked_edits	23	{start=2356, end=2364, text=""}
-checked_edits	24	{start=2403, end=2403, text=" if (!(typeof cut === \"number\")) $kava_fail(\"kava: type cut: number failed (kava_scene.kava, line 43)\");"}
-checked_edits	25	{start=2413, end=2421, text=""}
-checked_edits	26	{start=2455, end=2455, text=" if (!(typeof u === \"number\")) $kava_fail(\"kava: type u: number failed (kava_scene.kava, line 44)\");"}
-checked_edits	27	{start=2491, end=2497, text="{ const result ="}
-checked_edits	28	{start=2520, end=2520, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (kava_scene.kava, line 41)\"); return result; }"}
-checked_edits	29	{start=2525, end=2531, text="{ const result ="}
-checked_edits	30	{start=2535, end=2535, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (kava_scene.kava, line 41)\"); return result; }"}
-checked_edits	31	{start=2787, end=2795, text=""}
-checked_edits	32	{start=2802, end=2810, text=""}
-checked_edits	33	{start=2813, end=2818, text=""}
-checked_edits	34	{start=2821, end=2826, text=""}
-checked_edits	35	{start=2829, end=2834, text=""}
-checked_edits	36	{start=2835, end=2841, text=""}
-checked_edits	37	{start=2916, end=2923, text=""}
-checked_edits	38	{start=2945, end=2945, text=" if (!(black instanceof Pixel)) $kava_fail(\"kava: type black: Pixel failed (kava_scene.kava, line 55)\");"}
-checked_edits	39	{start=2958, end=2963, text=""}
-checked_edits	40	{start=3115, end=3126, text=""}
-checked_edits	41	{start=3147, end=3147, text=" if (!((Array.isArray(scene) && scene.every(($kava_item_1) => $kava_item_1 instanceof Polygon)))) $kava_fail(\"kava: type scene: Polygon[] failed (kava_scene.kava, line 62)\");"}
-checked_edits	42	{start=3160, end=3168, text=""}
-checked_edits	43	{start=3195, end=3195, text=" if (!(typeof total === \"number\")) $kava_fail(\"kava: type total: number failed (kava_scene.kava, line 63)\");"}
-checked_edits	44	{start=3207, end=3215, text=""}
-checked_edits	45	{start=3248, end=3248, text=" if (!(typeof from === \"number\")) $kava_fail(\"kava: type from: number failed (kava_scene.kava, line 64)\");"}
-checked_edits	46	{start=3260, end=3268, text=""}
-checked_edits	47	{start=3317, end=3317, text=" if (!(typeof upto === \"number\")) $kava_fail(\"kava: type upto: number failed (kava_scene.kava, line 65)\");"}
-checked_edits	48	{start=3329, end=3340, text=""}
-checked_edits	49	{start=3346, end=3346, text=" if (!((Array.isArray(part) && part.every(($kava_item_1) => $kava_item_1 instanceof Polygon)))) $kava_fail(\"kava: type part: Polygon[] failed (kava_scene.kava, line 66)\");"}
-checked_edits	50	{start=3353, end=3361, text=""}
-checked_edits	51	{start=3366, end=3366, text=" if (!(typeof k === \"number\")) $kava_fail(\"kava: type k: number failed (kava_scene.kava, line 67)\");"}
-checked_edits	52	{start=3487, end=3493, text=""}
-checked_edits	53	{start=4130, end=4138, text=""}
-checked_edits	54	{start=4140, end=4146, text=""}
-checked_edits	55	{start=4148, end=4157, text=""}
-checked_edits	56	{start=4160, end=4165, text=""}
-checked_edits	57	{start=4168, end=4173, text=""}
-checked_edits	58	{start=4174, end=4179, text=""}
-checked_edits	59	{start=4190, end=4195, text=""}
-checked_edits	60	{start=4204, end=4204, text=" if (!($kava_is_i64(n))) $kava_fail(\"kava: type n: i64 failed (kava_scene.kava, line 86)\");"}
-checked_edits	61	{start=4216, end=4224, text=""}
-checked_edits	62	{start=4254, end=4254, text=" if (!(typeof wall === \"number\")) $kava_fail(\"kava: type wall: number failed (kava_scene.kava, line 87)\");"}
-checked_edits	63	{start=4266, end=4274, text=""}
-checked_edits	64	{start=4306, end=4306, text=" if (!(typeof hold === \"number\")) $kava_fail(\"kava: type hold: number failed (kava_scene.kava, line 88)\");"}
-checked_edits	65	{start=4391, end=4396, text=""}
-checked_edits	66	{start=4443, end=4451, text=""}
-checked_edits	67	{start=4483, end=4483, text=" if (!(typeof next === \"number\")) $kava_fail(\"kava: type next: number failed (kava_scene.kava, line 91)\");"}
-checked_edits	68	{start=4499, end=4507, text=""}
-checked_edits	69	{start=4599, end=4599, text=" if (!(typeof reached === \"number\")) $kava_fail(\"kava: type reached: number failed (kava_scene.kava, line 92)\");"}
-checked_edits	70	{start=4613, end=4621, text=""}
-checked_edits	71	{start=4665, end=4665, text=" if (!(typeof share === \"number\")) $kava_fail(\"kava: type share: number failed (kava_scene.kava, line 93)\");"}
-checked_edits	72	{start=4766, end=4772, text=""}
-checked_edits	73	{start=4895, end=4900, text=""}
-checked_edits	74	{start=5053, end=5059, text=""}
-checked_edits	75	{start=5079, end=5086, text=""}
-checked_edits	76	{start=5108, end=5108, text=" if (!(black instanceof Pixel)) $kava_fail(\"kava: type black: Pixel failed (kava_scene.kava, line 107)\");"}
-checked_edits	77	{start=5120, end=5125, text=""}
-checked_edits	78	{start=5203, end=5209, text=""}
-checked_edits	79	{start=5227, end=5232, text=""}
-checked_edits	80	{start=5267, end=5273, text=""}
-checked_edits	81	{start=5277, end=5277, text=" if (!($kava_is_i64(filled))) $kava_fail(\"kava: type filled: i64 failed (kava_scene.kava, line 110)\");"}
-checked_edits	82	{start=5289, end=5294, text=""}
-checked_edits	83	{start=5422, end=5428, text=""}
-checked_edits	84	{start=4731, end=4737, text="{ const result ="}
-checked_edits	85	{start=4776, end=4776, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (kava_scene.kava, line 85)\"); return result; }"}
-checked_edits	86	{start=5018, end=5024, text="{ const result ="}
-checked_edits	87	{start=5063, end=5063, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (kava_scene.kava, line 85)\"); return result; }"}
-checked_edits	88	{start=5173, end=5179, text="{ const result ="}
-checked_edits	89	{start=5213, end=5213, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (kava_scene.kava, line 85)\"); return result; }"}
-checked_edits	90	{start=5378, end=5384, text="{ const result ="}
-checked_edits	91	{start=5432, end=5432, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (kava_scene.kava, line 85)\"); return result; }"}
-checked_edits	92	{start=5808, end=5812, text=""}
-checked_edits	93	{start=5820, end=5829, text=""}
-checked_edits	94	{start=5845, end=5845, text=" if (!((Array.isArray(warm) && warm.every(($kava_item_1) => $kava_item_1 instanceof Pixel)))) $kava_fail(\"kava: type warm: Pixel[] failed (kava_scene.kava, line 123)\");"}
-checked_edits	95	{start=5858, end=5863, text=""}
-checked_edits	96	{start=5874, end=5880, text=""}
-checked_edits	97	{start=5903, end=5909, text=""}
-checked_edits	98	{start=5934, end=5940, text=""}
-checked_edits	99	{start=5966, end=5972, text=""}
-checked_edits	100	{start=5997, end=6003, text=""}
-checked_edits	101	{start=6015, end=6015, text=" if (!($kava_is_i64(warmed))) $kava_fail(\"kava: type warmed: i64 failed (kava_scene.kava, line 124)\");"}
-body_wraps	0
 uses	260
 uses	0	{name="buffer", index=1, line=12, column=10, role=Bound, code=Ordinary}
 uses	1	{name="w", index=3, line=12, column=17, role=Bound, code=Ordinary}
@@ -492,11 +388,6 @@ bodies_typed	0	{first=17, past=25, typed=true}
 bodies_typed	1	{first=121, past=203, typed=true}
 bodies_typed	2	{first=230, past=447, typed=true}
 bodies_typed	3	{first=473, past=903, typed=true}
-edge_guards	4
-edge_guards	0	{name="buffer", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type w: i64", line=12}, {position=1, test="$kava_is_i64($kava_a[1])", what="type h: i64", line=12}]}
-edge_guards	1	{name="stinger_next", guards=[{position=0, test="$kava_a[0] instanceof Play", what="type S: Play", line=41}, {position=1, test="typeof $kava_a[1] === \"number\"", what="type wall: number", line=41}]}
-edge_guards	2	{name="fill_next", guards=[{position=0, test="typeof $kava_a[0] === \"number\"", what="type hold: number", line=53}, {position=1, test="typeof $kava_a[1] === \"number\"", what="type share: number", line=53}, {position=2, test="$kava_is_i64($kava_a[2])", what="type n: i64", line=53}, {position=3, test="$kava_is_i64($kava_a[3])", what="type w: i64", line=53}, {position=4, test="$kava_is_i64($kava_a[4])", what="type h: i64", line=53}]}
-edge_guards	3	{name="draw", guards=[{position=0, test="typeof $kava_a[0] === \"number\"", what="type t: number", line=85}, {position=1, test="(Array.isArray($kava_a[1]) && $kava_a[1].every(($kava_item_1) => $kava_item_1 instanceof Pixel))", what="type px: Pixel[]", line=85}, {position=2, test="$kava_is_i64($kava_a[2])", what="type w: i64", line=85}, {position=3, test="$kava_is_i64($kava_a[3])", what="type h: i64", line=85}]}
 owned_declared	1
 owned_declared	0	{index=906, fixed=false}
 parameter_holds	1

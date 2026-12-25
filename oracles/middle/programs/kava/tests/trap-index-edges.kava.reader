@@ -13,28 +13,6 @@ strip_edits	8	{start=623, end=628, text=""}
 strip_edits	9	{start=629, end=634, text=""}
 strip_edits	10	{start=648, end=653, text=""}
 strip_edits	11	{start=671, end=676, text=""}
-checked_edits	20
-checked_edits	0	{start=243, end=254, text=""}
-checked_edits	1	{start=257, end=262, text=""}
-checked_edits	2	{start=263, end=268, text=""}
-checked_edits	3	{start=282, end=287, text=""}
-checked_edits	4	{start=292, end=292, text=" if (!($kava_is_i64(count))) $kava_fail(\"kava: type count: i64 failed (trap-index-edges.kava, line 5)\");"}
-checked_edits	5	{start=305, end=310, text=""}
-checked_edits	6	{start=506, end=512, text="{ const result ="}
-checked_edits	7	{start=519, end=519, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (trap-index-edges.kava, line 4)\"); return result; }"}
-checked_edits	8	{start=541, end=552, text=""}
-checked_edits	9	{start=553, end=558, text=""}
-checked_edits	10	{start=563, end=569, text="{ const result ="}
-checked_edits	11	{start=587, end=587, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (trap-index-edges.kava, line 15)\"); return result; }"}
-checked_edits	12	{start=609, end=620, text=""}
-checked_edits	13	{start=623, end=628, text=""}
-checked_edits	14	{start=629, end=634, text=""}
-checked_edits	15	{start=648, end=653, text=""}
-checked_edits	16	{start=658, end=658, text=" if (!($kava_is_i64(count))) $kava_fail(\"kava: type count: i64 failed (trap-index-edges.kava, line 19)\");"}
-checked_edits	17	{start=671, end=676, text=""}
-checked_edits	18	{start=730, end=736, text="{ const result ="}
-checked_edits	19	{start=743, end=743, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (trap-index-edges.kava, line 18)\"); return result; }"}
-body_wraps	0
 uses	47
 uses	0	{name="edges", index=1, line=4, column=10, role=Bound, code=Ordinary}
 uses	1	{name="cells", index=3, line=4, column=16, role=Bound, code=Ordinary}
@@ -109,10 +87,6 @@ bodies_typed	3
 bodies_typed	0	{first=16, past=102, typed=true}
 bodies_typed	1	{first=115, past=122, typed=true}
 bodies_typed	2	{first=139, past=177, typed=true}
-edge_guards	3
-edge_guards	0	{name="edges", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => typeof $kava_item_1 === \"boolean\"))", what="type cells: boolean[]", line=4}, {position=1, test="$kava_is_i64($kava_a[1])", what="type n: i64", line=4}]}
-edge_guards	1	{name="last", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => typeof $kava_item_1 === \"boolean\"))", what="type cells: boolean[]", line=15}]}
-edge_guards	2	{name="upto", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => typeof $kava_item_1 === \"boolean\"))", what="type cells: boolean[]", line=18}, {position=1, test="$kava_is_i64($kava_a[1])", what="type n: i64", line=18}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

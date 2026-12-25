@@ -11,26 +11,6 @@ strip_edits	6	{start=149, end=174, text=""}
 strip_edits	7	{start=184, end=189, text=""}
 strip_edits	8	{start=252, end=288, text=""}
 strip_edits	9	{start=290, end=328, text=""}
-checked_edits	18
-checked_edits	0	{start=15, end=22, text=""}
-checked_edits	1	{start=23, end=28, text=""}
-checked_edits	2	{start=29, end=29, text="/* "}
-checked_edits	3	{start=51, end=51, text=" */"}
-checked_edits	4	{start=61, end=66, text=""}
-checked_edits	5	{start=71, end=71, text=" if (!($kava_is_i64(s))) $kava_fail(\"kava: type s: i64 failed (cost-claimed-callee.kava, line 2)\");"}
-checked_edits	6	{start=104, end=110, text="{ const result ="}
-checked_edits	7	{start=113, end=113, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-claimed-callee.kava, line 1)\"); return result; }"}
-checked_edits	8	{start=136, end=143, text=""}
-checked_edits	9	{start=144, end=149, text=""}
-checked_edits	10	{start=150, end=150, text="/* "}
-checked_edits	11	{start=174, end=174, text=" */"}
-checked_edits	12	{start=184, end=189, text=""}
-checked_edits	13	{start=194, end=194, text=" if (!($kava_is_i64(t))) $kava_fail(\"kava: type t: i64 failed (cost-claimed-callee.kava, line 8)\");"}
-checked_edits	14	{start=239, end=245, text="{ const result ="}
-checked_edits	15	{start=248, end=248, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-claimed-callee.kava, line 7)\"); return result; }"}
-checked_edits	16	{start=252, end=260, text="function $kava_size_sum"}
-checked_edits	17	{start=290, end=300, text="function $kava_size_total"}
-body_wraps	0
 uses	27
 uses	0	{name="sum", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=1, column=14, role=Bound, code=Ordinary}
@@ -79,8 +59,8 @@ sites	2
 sites	0	{index=33, kind=Grown("s")}
 sites	1	{index=74, kind=Grown("t")}
 cost_claims	2
-cost_claims	0	{name="sum", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=11, line=1, column=30}, body=Framed({open=53, close=114}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=1, index=3}], result_said=true, bound_to=""}
-cost_claims	1	{name="total", claim={over=Over({class=Linear, size={text="rows.length", terms=[Plain({root="rows", measure=Length})]}}), token=52, line=7, column=34}, body=Framed({open=176, close=249}), kind=Function, parameters=[{name=Named("rows"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=7, index=44}], result_said=true, bound_to=""}
+cost_claims	0	{name="sum", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=11, line=1, column=30}, body=Framed({open=53, close=114}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, index=3}], result_said=true, bound_to=""}
+cost_claims	1	{name="total", claim={over=Over({class=Linear, size={text="rows.length", terms=[Plain({root="rows", measure=Length})]}}), token=52, line=7, column=34}, body=Framed({open=176, close=249}), kind=Function, parameters=[{name=Named("rows"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, index=44}], result_said=true, bound_to=""}
 loop_claims	0
 sizes	2
 sizes	0	"sum"
@@ -93,9 +73,6 @@ bodies_typed	0	{first=19, past=40, typed=true}
 bodies_typed	1	{first=60, past=84, typed=true}
 bodies_typed	2	{first=91, past=99, typed=false}
 bodies_typed	3	{first=106, past=114, typed=false}
-edge_guards	2
-edge_guards	0	{name="sum", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type xs: i64[]", line=1}]}
-edge_guards	1	{name="total", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type rows: i64[]", line=7}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

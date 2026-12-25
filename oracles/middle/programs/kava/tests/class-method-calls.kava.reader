@@ -3,13 +3,6 @@ file	"class-method-calls.kava"
 strip_edits	2
 strip_edits	0	{start=232, end=237, text=""}
 strip_edits	1	{start=277, end=282, text=""}
-checked_edits	5
-checked_edits	0	{start=232, end=237, text=""}
-checked_edits	1	{start=244, end=250, text="{ const result ="}
-checked_edits	2	{start=253, end=253, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (class-method-calls.kava, line 5)\"); return result; }"}
-checked_edits	3	{start=277, end=282, text=""}
-checked_edits	4	{start=296, end=296, text=" if (!($kava_is_i32(x))) $kava_fail(\"kava: type x: i32 failed (class-method-calls.kava, line 9)\");"}
-body_wraps	0
 uses	27
 uses	0	{name="A", index=1, line=4, column=7, role=Bound, code=Ordinary}
 uses	1	{name="x", index=18, line=9, column=11, role=Bound, code=Ordinary}
@@ -77,7 +70,6 @@ bodies_typed	3	{first=59, past=64, typed=false}
 bodies_typed	4	{first=92, past=97, typed=false}
 bodies_typed	5	{first=110, past=115, typed=false}
 bodies_typed	6	{first=125, past=135, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

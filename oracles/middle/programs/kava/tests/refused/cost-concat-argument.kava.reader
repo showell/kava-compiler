@@ -13,29 +13,6 @@ strip_edits	8	{start=197, end=220, text=""}
 strip_edits	9	{start=230, end=235, text=""}
 strip_edits	10	{start=273, end=280, text=""}
 strip_edits	11	{start=332, end=379, text=""}
-checked_edits	21
-checked_edits	0	{start=17, end=24, text=""}
-checked_edits	1	{start=25, end=30, text=""}
-checked_edits	2	{start=31, end=31, text="/* "}
-checked_edits	3	{start=53, end=53, text=" */"}
-checked_edits	4	{start=63, end=68, text=""}
-checked_edits	5	{start=73, end=73, text=" if (!($kava_is_i64(s))) $kava_fail(\"kava: type s: i64 failed (cost-concat-argument.kava, line 2)\");"}
-checked_edits	6	{start=106, end=112, text="{ const result ="}
-checked_edits	7	{start=115, end=115, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-concat-argument.kava, line 1)\"); return result; }"}
-checked_edits	8	{start=118, end=128, text="function $kava_size_total"}
-checked_edits	9	{start=173, end=180, text=""}
-checked_edits	10	{start=184, end=191, text=""}
-checked_edits	11	{start=192, end=197, text=""}
-checked_edits	12	{start=198, end=198, text="/* "}
-checked_edits	13	{start=220, end=220, text=" */"}
-checked_edits	14	{start=230, end=235, text=""}
-checked_edits	15	{start=240, end=240, text=" if (!($kava_is_i64(t))) $kava_fail(\"kava: type t: i64 failed (cost-concat-argument.kava, line 10)\");"}
-checked_edits	16	{start=273, end=280, text=""}
-checked_edits	17	{start=287, end=287, text=" if (!((Array.isArray(xa) && xa.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type xa: i64[] failed (cost-concat-argument.kava, line 11)\");"}
-checked_edits	18	{start=319, end=325, text="{ const result ="}
-checked_edits	19	{start=328, end=328, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-concat-argument.kava, line 9)\"); return result; }"}
-checked_edits	20	{start=332, end=341, text="function $kava_size_work"}
-body_wraps	0
 uses	35
 uses	0	{name="total", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="vs", index=3, line=1, column=16, role=Bound, code=Ordinary}
@@ -94,8 +71,8 @@ sites	0	{index=33, kind=Grown("s")}
 sites	1	{index=107, kind=Grown("t")}
 sites	2	{index=111, kind=Called("concat")}
 cost_claims	2
-cost_claims	0	{name="total", claim={over=Over({class=Linear, size={text="vs.length", terms=[Plain({root="vs", measure=Length})]}}), token=11, line=1, column=32}, body=Framed({open=55, close=116}), kind=Function, parameters=[{name=Named("vs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=1, index=3}], result_said=true, bound_to=""}
-cost_claims	1	{name="work", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=73, line=9, column=42}, body=Framed({open=222, close=329}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=9, index=59}, {name=Named("ys"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=9, index=65}], result_said=true, bound_to=""}
+cost_claims	0	{name="total", claim={over=Over({class=Linear, size={text="vs.length", terms=[Plain({root="vs", measure=Length})]}}), token=11, line=1, column=32}, body=Framed({open=55, close=116}), kind=Function, parameters=[{name=Named("vs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, index=3}], result_said=true, bound_to=""}
+cost_claims	1	{name="work", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=73, line=9, column=42}, body=Framed({open=222, close=329}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, index=59}, {name=Named("ys"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, index=65}], result_said=true, bound_to=""}
 loop_claims	0
 sizes	2
 sizes	0	"total"
@@ -108,9 +85,6 @@ bodies_typed	0	{first=19, past=40, typed=true}
 bodies_typed	1	{first=47, past=55, typed=false}
 bodies_typed	2	{first=81, past=122, typed=true}
 bodies_typed	3	{first=129, past=142, typed=false}
-edge_guards	2
-edge_guards	0	{name="total", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type vs: i64[]", line=1}]}
-edge_guards	1	{name="work", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type xs: i64[]", line=9}, {position=1, test="(Array.isArray($kava_a[1]) && $kava_a[1].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type ys: i64[]", line=9}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

@@ -1,8 +1,6 @@
 kava-reader 1
 file	"whole-counters.kava"
 strip_edits	0
-checked_edits	0
-body_wraps	0
 uses	54
 uses	0	{name="sums", index=1, line=6, column=10, role=Bound, code=Ordinary}
 uses	1	{name="a", index=3, line=6, column=15, role=Bound, code=Ordinary}
@@ -96,7 +94,6 @@ bodies_typed	3
 bodies_typed	0	{first=6, past=108, typed=false}
 bodies_typed	1	{first=115, past=153, typed=false}
 bodies_typed	2	{first=159, past=212, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

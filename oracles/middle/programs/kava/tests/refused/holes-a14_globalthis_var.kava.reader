@@ -2,11 +2,6 @@ kava-reader 1
 file	"holes-a14_globalthis_var.kava"
 strip_edits	1
 strip_edits	0	{start=73, end=78, text=""}
-checked_edits	3
-checked_edits	0	{start=73, end=78, text=""}
-checked_edits	1	{start=90, end=96, text="{ const result ="}
-checked_edits	2	{start=107, end=107, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (holes-a14_globalthis_var.kava, line 5)\"); return result; }"}
-body_wraps	0
 uses	11
 uses	0	{name="XS", index=1, line=1, column=5, role=Read, code=Ordinary}
 uses	1	{name="i64", index=3, line=1, column=9, role=Read, code=Ordinary}
@@ -37,7 +32,6 @@ functions	1	{name="g", first=32, past=41}
 bodies_typed	2
 bodies_typed	0	{first=15, past=24, typed=false}
 bodies_typed	1	{first=32, past=41, typed=true}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

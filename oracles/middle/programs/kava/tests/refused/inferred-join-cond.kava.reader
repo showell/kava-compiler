@@ -5,15 +5,6 @@ strip_edits	0	{start=195, end=205, text=""}
 strip_edits	1	{start=208, end=217, text=""}
 strip_edits	2	{start=218, end=226, text=""}
 strip_edits	3	{start=278, end=288, text=""}
-checked_edits	7
-checked_edits	0	{start=195, end=205, text=""}
-checked_edits	1	{start=208, end=217, text=""}
-checked_edits	2	{start=218, end=226, text=""}
-checked_edits	3	{start=278, end=288, text=""}
-checked_edits	4	{start=304, end=304, text=" if (!((Array.isArray(out) && out.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type out: string[] failed (inferred-join-cond.kava, line 7)\");"}
-checked_edits	5	{start=307, end=313, text="{ const result ="}
-checked_edits	6	{start=321, end=321, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (inferred-join-cond.kava, line 4)\"); return result; }"}
-body_wraps	0
 uses	17
 uses	0	{name="bad", index=1, line=3, column=10, role=Bound, code=Ordinary}
 uses	1	{name="v", index=3, line=3, column=14, role=Bound, code=Ordinary}
@@ -53,8 +44,6 @@ functions	1	{name="g", first=30, past=63}
 bodies_typed	2
 bodies_typed	0	{first=6, past=13, typed=false}
 bodies_typed	1	{first=30, past=63, typed=true}
-edge_guards	1
-edge_guards	0	{name="g", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => typeof $kava_item_1 === \"string\"))", what="type ys: string[]", line=4}, {position=1, test="typeof $kava_a[1] === \"boolean\"", what="type c: boolean", line=4}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

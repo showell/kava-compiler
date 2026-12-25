@@ -13,29 +13,6 @@ strip_edits	8	{start=578, end=586, text=""}
 strip_edits	9	{start=603, end=608, text=""}
 strip_edits	10	{start=639, end=659, text=""}
 strip_edits	11	{start=688, end=738, text=""}
-checked_edits	21
-checked_edits	0	{start=372, end=377, text=""}
-checked_edits	1	{start=380, end=385, text=""}
-checked_edits	2	{start=386, end=391, text=""}
-checked_edits	3	{start=403, end=423, text=""}
-checked_edits	4	{start=441, end=441, text=" if (!(($kava_is_record(r, [\"w\", \"h\"]) && $kava_is_i32(r.w) && $kava_is_i32(r.h)))) $kava_fail(\"kava: type r: { w: i32, h: i32 } failed (object-scalar.kava, line 7)\");"}
-checked_edits	5	{start=444, end=450, text="{ const result ="}
-checked_edits	6	{start=461, end=461, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (object-scalar.kava, line 6)\"); return result; }"}
-checked_edits	7	{start=481, end=486, text=""}
-checked_edits	8	{start=489, end=494, text=""}
-checked_edits	9	{start=495, end=515, text=""}
-checked_edits	10	{start=520, end=526, text="{ const result ="}
-checked_edits	11	{start=542, end=542, text=" if (!(($kava_is_record(result, [\"x\", \"y\"]) && $kava_is_i32(result.x) && $kava_is_i32(result.y)))) $kava_fail(\"kava: type result: { x: i32, y: i32 } failed (object-scalar.kava, line 11)\"); return result; }"}
-checked_edits	12	{start=555, end=563, text=""}
-checked_edits	13	{start=568, end=568, text=" if (!(typeof total === \"number\")) $kava_fail(\"kava: type total: number failed (object-scalar.kava, line 15)\");"}
-checked_edits	14	{start=578, end=586, text=""}
-checked_edits	15	{start=592, end=592, text=" if (!(typeof names === \"string\")) $kava_fail(\"kava: type names: string failed (object-scalar.kava, line 16)\");"}
-checked_edits	16	{start=603, end=608, text=""}
-checked_edits	17	{start=639, end=659, text=""}
-checked_edits	18	{start=678, end=678, text=" if (!(($kava_is_record(p, [\"x\", \"y\"]) && $kava_is_i32(p.x) && $kava_is_i32(p.y)))) $kava_fail(\"kava: type p: { x: i32, y: i32 } failed (object-scalar.kava, line 18)\");"}
-checked_edits	19	{start=688, end=738, text=""}
-checked_edits	20	{start=809, end=809, text=" if (!(($kava_is_record(q, [\"x\", \"y\", \"on\", \"name\"]) && $kava_is_i32(q.x) && typeof q.y === \"number\" && typeof q.on === \"boolean\" && typeof q.name === \"string\"))) $kava_fail(\"kava: type q: { x: i32, y: number, on: boolean, name: string } failed (object-scalar.kava, line 19)\");"}
-body_wraps	0
 uses	56
 uses	0	{name="area", index=1, line=6, column=10, role=Bound, code=Ordinary}
 uses	1	{name="w", index=3, line=6, column=15, role=Bound, code=Ordinary}
@@ -120,9 +97,6 @@ functions	1	{name="point", first=69, past=80}
 bodies_typed	2
 bodies_typed	0	{first=14, past=46, typed=true}
 bodies_typed	1	{first=69, past=80, typed=true}
-edge_guards	2
-edge_guards	0	{name="area", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type w: i32", line=6}, {position=1, test="$kava_is_i32($kava_a[1])", what="type h: i32", line=6}]}
-edge_guards	1	{name="point", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type x: i32", line=11}, {position=1, test="$kava_is_i32($kava_a[1])", what="type y: i32", line=11}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

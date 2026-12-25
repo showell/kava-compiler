@@ -15,29 +15,6 @@ strip_edits	10	{start=208, end=213, text=""}
 strip_edits	11	{start=213, end=244, text=""}
 strip_edits	12	{start=244, end=267, text=""}
 strip_edits	13	{start=310, end=353, text=""}
-checked_edits	21
-checked_edits	0	{start=15, end=20, text=""}
-checked_edits	1	{start=21, end=26, text=""}
-checked_edits	2	{start=26, end=42, text=""}
-checked_edits	3	{start=43, end=43, text="/* "}
-checked_edits	4	{start=57, end=57, text=" */"}
-checked_edits	5	{start=67, end=72, text=""}
-checked_edits	6	{start=77, end=77, text=" if (!($kava_is_i32(t))) $kava_fail(\"kava: type t: i32 failed (cost-required-field-word.kava, line 2)\");"}
-checked_edits	7	{start=90, end=95, text=""}
-checked_edits	8	{start=120, end=126, text="{ const result ="}
-checked_edits	9	{start=129, end=129, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (cost-required-field-word.kava, line 1)\"); return result; }"}
-checked_edits	10	{start=132, end=141, text="function $kava_size_scan"}
-checked_edits	11	{start=179, end=186, text=""}
-checked_edits	12	{start=189, end=194, text=""}
-checked_edits	13	{start=202, end=207, text=""}
-checked_edits	14	{start=208, end=213, text=""}
-checked_edits	15	{start=213, end=244, text=""}
-checked_edits	16	{start=245, end=245, text="/* "}
-checked_edits	17	{start=267, end=267, text=" */"}
-checked_edits	18	{start=272, end=278, text="{ const result ="}
-checked_edits	19	{start=307, end=307, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (cost-required-field-word.kava, line 9)\"); return result; }"}
-checked_edits	20	{start=310, end=319, text="function $kava_size_rows"}
-body_wraps	0
 uses	35
 uses	0	{name="scan", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="k", index=3, line=1, column=15, role=Bound, code=Ordinary}
@@ -88,8 +65,8 @@ loop_bodies	1
 loop_bodies	0	{line=3, first=42, past=45}
 sites	0
 cost_claims	2
-cost_claims	0	{name="scan", claim={over=Over({class=Linear, size={text="k", terms=[Plain({root="k", measure=Value})]}}), token=13, line=1, column=44}, body=Framed({open=59, close=130}), kind=Function, parameters=[{name=Named("k"), shape=Typed(i32, "i32"), hold=Shared, rest=false, line=1, index=3}], result_said=true, bound_to=""}
-cost_claims	1	{name="rows", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=88, line=9, column=83}, body=Framed({open=269, close=308}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i32), "i32[]"), hold=Shared, rest=false, line=9, index=64}, {name=Named("k"), shape=Typed(i32, "i32"), hold=Shared, rest=false, line=9, index=70}, {name=Named("length"), shape=Typed(i32, "i32"), hold=Shared, rest=false, line=9, index=74}], result_said=true, bound_to=""}
+cost_claims	0	{name="scan", claim={over=Over({class=Linear, size={text="k", terms=[Plain({root="k", measure=Value})]}}), token=13, line=1, column=44}, body=Framed({open=59, close=130}), kind=Function, parameters=[{name=Named("k"), shape=Typed(i32, "i32"), hold=Shared, rest=false, index=3}], result_said=true, bound_to=""}
+cost_claims	1	{name="rows", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=88, line=9, column=83}, body=Framed({open=269, close=308}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i32), "i32[]"), hold=Shared, rest=false, index=64}, {name=Named("k"), shape=Typed(i32, "i32"), hold=Shared, rest=false, index=70}, {name=Named("length"), shape=Typed(i32, "i32"), hold=Shared, rest=false, index=74}], result_said=true, bound_to=""}
 loop_claims	0
 sizes	2
 sizes	0	"scan"
@@ -102,9 +79,6 @@ bodies_typed	0	{first=19, past=48, typed=true}
 bodies_typed	1	{first=55, past=60, typed=false}
 bodies_typed	2	{first=96, past=109, typed=true}
 bodies_typed	3	{first=116, past=128, typed=false}
-edge_guards	2
-edge_guards	0	{name="scan", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type k: i32", line=1}]}
-edge_guards	1	{name="rows", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i32($kava_item_1)))", what="type xs: i32[]", line=9}, {position=1, test="$kava_is_i32($kava_a[1])", what="type k: i32", line=9}, {position=2, test="$kava_is_i32($kava_a[2])", what="type length: i32", line=9}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

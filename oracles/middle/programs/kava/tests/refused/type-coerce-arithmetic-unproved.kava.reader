@@ -3,12 +3,6 @@ file	"type-coerce-arithmetic-unproved.kava"
 strip_edits	2
 strip_edits	0	{start=42, end=47, text=""}
 strip_edits	1	{start=48, end=53, text=""}
-checked_edits	4
-checked_edits	0	{start=42, end=47, text=""}
-checked_edits	1	{start=48, end=53, text=""}
-checked_edits	2	{start=113, end=119, text="{ const result ="}
-checked_edits	3	{start=122, end=122, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (type-coerce-arithmetic-unproved.kava, line 4)\"); return result; }"}
-body_wraps	0
 uses	16
 uses	0	{name="g", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="a", index=3, line=1, column=12, role=Bound, code=Ordinary}
@@ -47,8 +41,6 @@ functions	1	{name="f", first=20, past=46}
 bodies_typed	2
 bodies_typed	0	{first=6, past=9, typed=false}
 bodies_typed	1	{first=20, past=46, typed=true}
-edge_guards	1
-edge_guards	0	{name="f", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type n: i64", line=4}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

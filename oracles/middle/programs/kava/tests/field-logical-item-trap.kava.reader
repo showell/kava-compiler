@@ -7,19 +7,6 @@ strip_edits	2	{start=326, end=344, text=""}
 strip_edits	3	{start=347, end=352, text=""}
 strip_edits	4	{start=353, end=369, text=""}
 strip_edits	5	{start=422, end=427, text=""}
-checked_edits	11
-checked_edits	0	{start=250, end=268, text=""}
-checked_edits	1	{start=286, end=286, text=" if (!((Array.isArray(rs) && rs.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"f\"]) && typeof $kava_item_1.f === \"boolean\"))))) $kava_fail(\"kava: type rs: { f: boolean }[] failed (field-logical-item-trap.kava, line 5)\");"}
-checked_edits	2	{start=295, end=302, text=""}
-checked_edits	3	{start=309, end=309, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail(\"kava: type xs: i32[] failed (field-logical-item-trap.kava, line 6)\");"}
-checked_edits	4	{start=326, end=344, text=""}
-checked_edits	5	{start=347, end=352, text=""}
-checked_edits	6	{start=353, end=369, text=""}
-checked_edits	7	{start=401, end=407, text="{ const result ="}
-checked_edits	8	{start=414, end=414, text=" if (!(($kava_is_record(result, [\"f\"]) && typeof result.f === \"boolean\"))) $kava_fail(\"kava: type result: { f: boolean } failed (field-logical-item-trap.kava, line 7)\"); return result; }"}
-checked_edits	9	{start=422, end=427, text=""}
-checked_edits	10	{start=432, end=432, text=" if (!($kava_is_i32(i))) $kava_fail(\"kava: type i: i32 failed (field-logical-item-trap.kava, line 11)\");"}
-body_wraps	0
 uses	17
 uses	0	{name="rs", index=1, line=5, column=7, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=20, line=6, column=7, role=Bound, code=Ordinary}
@@ -55,8 +42,6 @@ functions	1
 functions	0	{name="pick", first=54, past=67}
 bodies_typed	1
 bodies_typed	0	{first=54, past=67, typed=true}
-edge_guards	1
-edge_guards	0	{name="pick", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"f\"]) && typeof $kava_item_1.f === \"boolean\")))", what="type ys: { f: boolean }[]", line=7}, {position=1, test="$kava_is_i32($kava_a[1])", what="type k: i32", line=7}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

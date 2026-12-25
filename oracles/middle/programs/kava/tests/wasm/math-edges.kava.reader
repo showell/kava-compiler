@@ -10,24 +10,6 @@ strip_edits	5	{start=575, end=583, text=""}
 strip_edits	6	{start=602, end=610, text=""}
 strip_edits	7	{start=638, end=646, text=""}
 strip_edits	8	{start=647, end=653, text=""}
-checked_edits	16
-checked_edits	0	{start=297, end=305, text=""}
-checked_edits	1	{start=325, end=325, text=" if (!(typeof big === \"number\")) $kava_fail(\"kava: type big: number failed (math-edges.kava, line 5)\");"}
-checked_edits	2	{start=336, end=344, text=""}
-checked_edits	3	{start=353, end=353, text=" if (!(typeof huge === \"number\")) $kava_fail(\"kava: type huge: number failed (math-edges.kava, line 6)\");"}
-checked_edits	4	{start=364, end=372, text=""}
-checked_edits	5	{start=382, end=382, text=" if (!(typeof tiny === \"number\")) $kava_fail(\"kava: type tiny: number failed (math-edges.kava, line 7)\");"}
-checked_edits	6	{start=391, end=399, text=""}
-checked_edits	7	{start=404, end=404, text=" if (!(typeof zero === \"number\")) $kava_fail(\"kava: type zero: number failed (math-edges.kava, line 8)\");"}
-checked_edits	8	{start=422, end=430, text=""}
-checked_edits	9	{start=439, end=439, text=" if (!(typeof negative_zero === \"number\")) $kava_fail(\"kava: type negative_zero: number failed (math-edges.kava, line 9)\");"}
-checked_edits	10	{start=575, end=583, text=""}
-checked_edits	11	{start=592, end=592, text=" if (!(typeof infinity === \"number\")) $kava_fail(\"kava: type infinity: number failed (math-edges.kava, line 12)\");"}
-checked_edits	12	{start=602, end=610, text=""}
-checked_edits	13	{start=619, end=619, text=" if (!(typeof nan === \"number\")) $kava_fail(\"kava: type nan: number failed (math-edges.kava, line 13)\");"}
-checked_edits	14	{start=638, end=646, text=""}
-checked_edits	15	{start=647, end=653, text=""}
-body_wraps	0
 uses	122
 uses	0	{name="big", index=1, line=5, column=7, role=Bound, code=Ordinary}
 uses	1	{name="huge", index=8, line=6, column=7, role=Bound, code=Ordinary}
@@ -171,8 +153,6 @@ functions	1
 functions	0	{name="rounded", first=64, past=84}
 bodies_typed	1
 bodies_typed	0	{first=64, past=84, typed=true}
-edge_guards	1
-edge_guards	0	{name="rounded", guards=[{position=0, test="typeof $kava_a[0] === \"number\"", what="type x: number", line=14}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

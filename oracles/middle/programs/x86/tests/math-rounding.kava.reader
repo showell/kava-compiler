@@ -1,8 +1,6 @@
 kava-reader 1
 file	"math-rounding.kava"
 strip_edits	0
-checked_edits	0
-body_wraps	0
 uses	84
 uses	0	{name="numbers", index=1, line=6, column=7, role=Bound, code=Ordinary}
 uses	1	{name="rounded", index=62, line=8, column=10, role=Bound, code=Ordinary}
@@ -120,7 +118,6 @@ functions	1	{name="first", first=332, past=338}
 bodies_typed	2
 bodies_typed	0	{first=67, past=85, typed=false}
 bodies_typed	1	{first=332, past=338, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

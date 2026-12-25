@@ -19,39 +19,6 @@ strip_edits	14	{start=1060, end=1066, text=""}
 strip_edits	15	{start=1090, end=1096, text=""}
 strip_edits	16	{start=1216, end=1223, text=""}
 strip_edits	17	{start=1398, end=1404, text=""}
-checked_edits	31
-checked_edits	0	{start=261, end=291, text=""}
-checked_edits	1	{start=292, end=344, text=""}
-checked_edits	2	{start=345, end=396, text=""}
-checked_edits	3	{start=397, end=596, text=""}
-checked_edits	4	{start=612, end=621, text=""}
-checked_edits	5	{start=622, end=631, text=""}
-checked_edits	6	{start=652, end=658, text="{ const result ="}
-checked_edits	7	{start=661, end=661, text=" if (!(($kava_is_record(result, [\"count\"]) && $kava_is_i32(result.count)))) $kava_fail(\"kava: type result: Counter failed (object-functions.kava, line 9)\"); return result; }"}
-checked_edits	8	{start=679, end=684, text=""}
-checked_edits	9	{start=687, end=692, text=""}
-checked_edits	10	{start=693, end=699, text=""}
-checked_edits	11	{start=704, end=710, text="{ const result ="}
-checked_edits	12	{start=749, end=749, text=" if (!(($kava_is_record(result, [\"x\", \"y\", \"inner\"]) && $kava_is_i32(result.x) && $kava_is_i32(result.y) && ($kava_is_record(result.inner, [\"sum\"]) && $kava_is_i32(result.inner.sum))))) $kava_fail(\"kava: type result: Made failed (object-functions.kava, line 13)\"); return result; }"}
-checked_edits	13	{start=767, end=774, text=""}
-checked_edits	14	{start=775, end=780, text=""}
-checked_edits	15	{start=790, end=795, text=""}
-checked_edits	16	{start=800, end=800, text=" if (!($kava_is_i32(t))) $kava_fail(\"kava: type t: i32 failed (object-functions.kava, line 17)\");"}
-checked_edits	17	{start=842, end=848, text="{ const result ="}
-checked_edits	18	{start=866, end=866, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (object-functions.kava, line 16)\"); return result; }"}
-checked_edits	19	{start=896, end=905, text=""}
-checked_edits	20	{start=921, end=921, text=" if (!(($kava_is_record(c, [\"count\"]) && $kava_is_i32(c.count)))) $kava_fail(\"kava: type c: Counter failed (object-functions.kava, line 22)\");"}
-checked_edits	21	{start=934, end=943, text=""}
-checked_edits	22	{start=960, end=960, text=" if (!(($kava_is_record(same, [\"count\"]) && $kava_is_i32(same.count)))) $kava_fail(\"kava: type same: Counter failed (object-functions.kava, line 23)\");"}
-checked_edits	23	{start=1060, end=1066, text=""}
-checked_edits	24	{start=1080, end=1080, text=" if (!(($kava_is_record(p, [\"x\", \"y\", \"inner\"]) && $kava_is_i32(p.x) && $kava_is_i32(p.y) && ($kava_is_record(p.inner, [\"sum\"]) && $kava_is_i32(p.inner.sum))))) $kava_fail(\"kava: type p: Made failed (object-functions.kava, line 25)\");"}
-checked_edits	25	{start=1090, end=1096, text=""}
-checked_edits	26	{start=1110, end=1110, text=" if (!(($kava_is_record(q, [\"x\", \"y\", \"inner\"]) && $kava_is_i32(q.x) && $kava_is_i32(q.y) && ($kava_is_record(q.inner, [\"sum\"]) && $kava_is_i32(q.inner.sum))))) $kava_fail(\"kava: type q: Made failed (object-functions.kava, line 26)\");"}
-checked_edits	27	{start=1216, end=1223, text=""}
-checked_edits	28	{start=1263, end=1263, text=" if (!(($kava_is_record(st, [\"items\", \"inner\"]) && (Array.isArray(st.items) && st.items.every(($kava_item_1) => $kava_is_i32($kava_item_1))) && ($kava_is_record(st.inner, [\"sum\"]) && $kava_is_i32(st.inner.sum))))) $kava_fail(\"kava: type st: Stack failed (object-functions.kava, line 28)\");"}
-checked_edits	29	{start=1398, end=1404, text=""}
-checked_edits	30	{start=1565, end=1565, text=" if (!(($kava_is_record(wide, [\"k0\", \"k1\", \"k2\", \"k3\", \"k4\", \"k5\", \"k6\", \"k7\", \"k8\", \"k9\", \"k10\", \"k11\", \"k12\", \"k13\", \"k14\", \"k15\", \"k16\", \"k17\", \"last\"]) && $kava_is_i32(wide.k0) && $kava_is_i32(wide.k1) && $kava_is_i32(wide.k2) && $kava_is_i32(wide.k3) && $kava_is_i32(wide.k4) && $kava_is_i32(wide.k5) && $kava_is_i32(wide.k6) && $kava_is_i32(wide.k7) && $kava_is_i32(wide.k8) && $kava_is_i32(wide.k9) && $kava_is_i32(wide.k10) && $kava_is_i32(wide.k11) && $kava_is_i32(wide.k12) && $kava_is_i32(wide.k13) && $kava_is_i32(wide.k14) && $kava_is_i32(wide.k15) && $kava_is_i32(wide.k16) && $kava_is_i32(wide.k17) && typeof wide.last === \"string\"))) $kava_fail(\"kava: type wide: Wide failed (object-functions.kava, line 32)\");"}
-body_wraps	0
 uses	91
 uses	0	{name="bump", index=131, line=9, column=10, role=Bound, code=Ordinary}
 uses	1	{name="c", index=133, line=9, column=15, role=Bound, code=Ordinary}
@@ -178,10 +145,6 @@ bodies_typed	0	{first=140, past=149, typed=true}
 bodies_typed	1	{first=164, past=185, typed=true}
 bodies_typed	2	{first=196, past=227, typed=true}
 bodies_typed	3	{first=233, past=530, typed=false}
-edge_guards	3
-edge_guards	0	{name="bump", guards=[{position=0, test="($kava_is_record($kava_a[0], [\"count\"]) && $kava_is_i32($kava_a[0].count))", what="type c: Counter", line=9}]}
-edge_guards	1	{name="made", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type x: i32", line=13}, {position=1, test="$kava_is_i32($kava_a[1])", what="type y: i32", line=13}]}
-edge_guards	2	{name="sum", guards=[{position=0, test="($kava_is_record($kava_a[0], [\"items\", \"inner\"]) && (Array.isArray($kava_a[0].items) && $kava_a[0].items.every(($kava_item_1) => $kava_is_i32($kava_item_1))) && ($kava_is_record($kava_a[0].inner, [\"sum\"]) && $kava_is_i32($kava_a[0].inner.sum)))", what="type st: Stack", line=16}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

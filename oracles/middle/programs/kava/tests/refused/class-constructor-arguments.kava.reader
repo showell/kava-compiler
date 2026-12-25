@@ -3,11 +3,6 @@ file	"class-constructor-arguments.kava"
 strip_edits	2
 strip_edits	0	{start=13, end=21, text=""}
 strip_edits	1	{start=42, end=50, text=""}
-checked_edits	3
-checked_edits	0	{start=13, end=21, text=""}
-checked_edits	1	{start=42, end=50, text=""}
-checked_edits	2	{start=53, end=53, text=" if (!(typeof n === \"number\")) $kava_fail(\"kava: type n: number failed (class-constructor-arguments.kava, line 3)\");"}
-body_wraps	0
 uses	6
 uses	0	{name="C", index=1, line=1, column=7, role=Bound, code=Ordinary}
 uses	1	{name="n", index=11, line=3, column=15, role=Bound, code=Ordinary}
@@ -29,7 +24,6 @@ sizes	0
 functions	0
 bodies_typed	1
 bodies_typed	0	{first=16, past=22, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

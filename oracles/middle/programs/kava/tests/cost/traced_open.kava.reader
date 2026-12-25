@@ -61,108 +61,6 @@ strip_edits	56	{start=2504, end=2532, text=""}
 strip_edits	57	{start=2543, end=2548, text=""}
 strip_edits	58	{start=2562, end=2567, text=""}
 strip_edits	59	{start=2710, end=2751, text=""}
-checked_edits	100
-checked_edits	0	{start=736, end=743, text=""}
-checked_edits	1	{start=744, end=749, text=""}
-checked_edits	2	{start=750, end=750, text="/* "}
-checked_edits	3	{start=772, end=772, text=" */"}
-checked_edits	4	{start=785, end=792, text=""}
-checked_edits	5	{start=803, end=803, text=" if (!((Array.isArray(zs) && zs.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type zs: i64[] failed (traced_open.kava, line 11)\");"}
-checked_edits	6	{start=811, end=816, text=""}
-checked_edits	7	{start=821, end=821, text=" if (!($kava_is_i64(s))) $kava_fail(\"kava: type s: i64 failed (traced_open.kava, line 12)\");"}
-checked_edits	8	{start=854, end=860, text="{ const result ="}
-checked_edits	9	{start=863, end=863, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (traced_open.kava, line 10)\"); return result; }"}
-checked_edits	10	{start=867, end=878, text="function $kava_size_copied"}
-checked_edits	11	{start=926, end=933, text=""}
-checked_edits	12	{start=937, end=944, text=""}
-checked_edits	13	{start=945, end=950, text=""}
-checked_edits	14	{start=951, end=951, text="/* "}
-checked_edits	15	{start=985, end=985, text=" */"}
-checked_edits	16	{start=1041, end=1046, text=""}
-checked_edits	17	{start=1051, end=1051, text=" if (!($kava_is_i64(s))) $kava_fail(\"kava: type s: i64 failed (traced_open.kava, line 23)\");"}
-checked_edits	18	{start=1084, end=1090, text="{ const result ="}
-checked_edits	19	{start=1093, end=1093, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (traced_open.kava, line 21)\"); return result; }"}
-checked_edits	20	{start=1097, end=1108, text="function $kava_size_chosen"}
-checked_edits	21	{start=1174, end=1181, text=""}
-checked_edits	22	{start=1182, end=1187, text=""}
-checked_edits	23	{start=1188, end=1188, text="/* "}
-checked_edits	24	{start=1210, end=1210, text=" */"}
-checked_edits	25	{start=1260, end=1265, text=""}
-checked_edits	26	{start=1270, end=1270, text=" if (!($kava_is_i64(s))) $kava_fail(\"kava: type s: i64 failed (traced_open.kava, line 34)\");"}
-checked_edits	27	{start=1283, end=1288, text=""}
-checked_edits	28	{start=1323, end=1329, text="{ const result ="}
-checked_edits	29	{start=1332, end=1332, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (traced_open.kava, line 32)\"); return result; }"}
-checked_edits	30	{start=1336, end=1347, text="function $kava_size_halved"}
-checked_edits	31	{start=1396, end=1403, text=""}
-checked_edits	32	{start=1404, end=1409, text=""}
-checked_edits	33	{start=1410, end=1410, text="/* "}
-checked_edits	34	{start=1432, end=1432, text=" */"}
-checked_edits	35	{start=1442, end=1447, text=""}
-checked_edits	36	{start=1452, end=1452, text=" if (!($kava_is_i64(n))) $kava_fail(\"kava: type n: i64 failed (traced_open.kava, line 44)\");"}
-checked_edits	37	{start=1465, end=1470, text=""}
-checked_edits	38	{start=1508, end=1513, text=""}
-checked_edits	39	{start=1518, end=1518, text=" if (!($kava_is_i64(s))) $kava_fail(\"kava: type s: i64 failed (traced_open.kava, line 46)\");"}
-checked_edits	40	{start=1531, end=1536, text=""}
-checked_edits	41	{start=1568, end=1574, text="{ const result ="}
-checked_edits	42	{start=1577, end=1577, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (traced_open.kava, line 43)\"); return result; }"}
-checked_edits	43	{start=1581, end=1593, text="function $kava_size_counted"}
-checked_edits	44	{start=1641, end=1646, text=""}
-checked_edits	45	{start=1650, end=1655, text=""}
-checked_edits	46	{start=1656, end=1661, text=""}
-checked_edits	47	{start=1661, end=1694, text=""}
-checked_edits	48	{start=1695, end=1695, text="/* "}
-checked_edits	49	{start=1717, end=1717, text=" */"}
-checked_edits	50	{start=1727, end=1732, text=""}
-checked_edits	51	{start=1737, end=1737, text=" if (!($kava_is_i32(t))) $kava_fail(\"kava: type t: i32 failed (traced_open.kava, line 56)\");"}
-checked_edits	52	{start=1750, end=1755, text=""}
-checked_edits	53	{start=1784, end=1790, text="{ const result ="}
-checked_edits	54	{start=1793, end=1793, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (traced_open.kava, line 55)\"); return result; }"}
-checked_edits	55	{start=1797, end=1806, text="function $kava_size_span"}
-checked_edits	56	{start=1850, end=1857, text=""}
-checked_edits	57	{start=1863, end=1868, text=""}
-checked_edits	58	{start=1872, end=1877, text=""}
-checked_edits	59	{start=1878, end=1883, text=""}
-checked_edits	60	{start=1883, end=1916, text=""}
-checked_edits	61	{start=1917, end=1917, text="/* "}
-checked_edits	62	{start=1939, end=1939, text=" */"}
-checked_edits	63	{start=1952, end=1959, text=""}
-checked_edits	64	{start=1981, end=1981, text=" if (!((Array.isArray(ys) && ys.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail(\"kava: type ys: i32[] failed (traced_open.kava, line 66)\");"}
-checked_edits	65	{start=1984, end=1990, text="{ const result ="}
-checked_edits	66	{start=2009, end=2009, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (traced_open.kava, line 65)\"); return result; }"}
-checked_edits	67	{start=2013, end=2024, text="function $kava_size_sliced"}
-checked_edits	68	{start=2077, end=2084, text=""}
-checked_edits	69	{start=2085, end=2090, text=""}
-checked_edits	70	{start=2091, end=2091, text="/* "}
-checked_edits	71	{start=2113, end=2113, text=" */"}
-checked_edits	72	{start=2127, end=2134, text=""}
-checked_edits	73	{start=2149, end=2149, text=" if (!((Array.isArray(box) && box.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type box: i64[] failed (traced_open.kava, line 75)\");"}
-checked_edits	74	{start=2157, end=2162, text=""}
-checked_edits	75	{start=2167, end=2167, text=" if (!($kava_is_i64(s))) $kava_fail(\"kava: type s: i64 failed (traced_open.kava, line 76)\");"}
-checked_edits	76	{start=2201, end=2207, text="{ const result ="}
-checked_edits	77	{start=2210, end=2210, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (traced_open.kava, line 74)\"); return result; }"}
-checked_edits	78	{start=2214, end=2224, text="function $kava_size_boxed"}
-checked_edits	79	{start=2272, end=2279, text=""}
-checked_edits	80	{start=2280, end=2285, text=""}
-checked_edits	81	{start=2286, end=2286, text="/* "}
-checked_edits	82	{start=2308, end=2308, text=" */"}
-checked_edits	83	{start=2318, end=2323, text=""}
-checked_edits	84	{start=2328, end=2328, text=" if (!($kava_is_i64(s))) $kava_fail(\"kava: type s: i64 failed (traced_open.kava, line 86)\");"}
-checked_edits	85	{start=2376, end=2381, text=""}
-checked_edits	86	{start=2417, end=2423, text="{ const result ="}
-checked_edits	87	{start=2426, end=2426, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (traced_open.kava, line 85)\"); return result; }"}
-checked_edits	88	{start=2430, end=2441, text="function $kava_size_listed"}
-checked_edits	89	{start=2491, end=2498, text=""}
-checked_edits	90	{start=2499, end=2504, text=""}
-checked_edits	91	{start=2505, end=2505, text="/* "}
-checked_edits	92	{start=2532, end=2532, text=" */"}
-checked_edits	93	{start=2543, end=2548, text=""}
-checked_edits	94	{start=2553, end=2553, text=" if (!($kava_is_i64(lo))) $kava_fail(\"kava: type lo: i64 failed (traced_open.kava, line 98)\");"}
-checked_edits	95	{start=2562, end=2567, text=""}
-checked_edits	96	{start=2580, end=2580, text=" if (!($kava_is_i64(hi))) $kava_fail(\"kava: type hi: i64 failed (traced_open.kava, line 99)\");"}
-checked_edits	97	{start=2696, end=2702, text="{ const result ="}
-checked_edits	98	{start=2706, end=2706, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (traced_open.kava, line 97)\"); return result; }"}
-checked_edits	99	{start=2710, end=2723, text="function $kava_size_searched"}
-body_wraps	0
 uses	190
 uses	0	{name="copied", index=1, line=10, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=10, column=17, role=Bound, code=Ordinary}
@@ -418,15 +316,15 @@ sites	5	{index=451, kind=Called("slice")}
 sites	6	{index=532, kind=Grown("s")}
 sites	7	{index=609, kind=Grown("s")}
 cost_claims	9
-cost_claims	0	{name="copied", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=11, line=10, column=33}, body=Framed({open=774, close=864}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=10, index=3}], result_said=true, bound_to=""}
-cost_claims	1	{name="chosen", claim={over=Over({class=Linear, size={text="xs.length + ys.length", terms=[Plain({root="xs", measure=Length}), Plain({root="ys", measure=Length})]}}), token=85, line=21, column=44}, body=Framed({open=987, close=1094}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=21, index=71}, {name=Named("ys"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=21, index=77}], result_said=true, bound_to=""}
-cost_claims	2	{name="halved", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=169, line=32, column=33}, body=Framed({open=1212, close=1333}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=32, index=161}], result_said=true, bound_to=""}
-cost_claims	3	{name="counted", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=249, line=43, column=34}, body=Framed({open=1434, close=1578}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=43, index=241}], result_said=true, bound_to=""}
-cost_claims	4	{name="span", claim={over=Over({class=Linear, size={text="to - from", terms=[Difference({larger={root="to", measure=Value}, smaller="from"})]}}), token=355, line=55, column=73}, body=Framed({open=1719, close=1794}), kind=Function, parameters=[{name=Named("from"), shape=Typed(i32, "i32"), hold=Shared, rest=false, line=55, index=337}, {name=Named("to"), shape=Typed(i32, "i32"), hold=Shared, rest=false, line=55, index=341}], result_said=true, bound_to=""}
-cost_claims	5	{name="sliced", claim={over=Over({class=Linear, size={text="to - from", terms=[Difference({larger={root="to", measure=Value}, smaller="from"})]}}), token=434, line=65, column=86}, body=Framed({open=1941, close=2010}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i32), "i32[]"), hold=Shared, rest=false, line=65, index=410}, {name=Named("from"), shape=Typed(i32, "i32"), hold=Shared, rest=false, line=65, index=416}, {name=Named("to"), shape=Typed(i32, "i32"), hold=Shared, rest=false, line=65, index=420}], result_said=true, bound_to=""}
-cost_claims	6	{name="boxed", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=497, line=74, column=32}, body=Framed({open=2115, close=2211}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=74, index=489}], result_said=true, bound_to=""}
-cost_claims	7	{name="listed", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=566, line=85, column=33}, body=Framed({open=2310, close=2427}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=85, index=558}], result_said=true, bound_to=""}
-cost_claims	8	{name="searched", claim={over=Over({class=Logarithmic, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=647, line=97, column=35}, body=Framed({open=2534, close=2707}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=97, index=639}], result_said=true, bound_to=""}
+cost_claims	0	{name="copied", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=11, line=10, column=33}, body=Framed({open=774, close=864}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, index=3}], result_said=true, bound_to=""}
+cost_claims	1	{name="chosen", claim={over=Over({class=Linear, size={text="xs.length + ys.length", terms=[Plain({root="xs", measure=Length}), Plain({root="ys", measure=Length})]}}), token=85, line=21, column=44}, body=Framed({open=987, close=1094}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, index=71}, {name=Named("ys"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, index=77}], result_said=true, bound_to=""}
+cost_claims	2	{name="halved", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=169, line=32, column=33}, body=Framed({open=1212, close=1333}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, index=161}], result_said=true, bound_to=""}
+cost_claims	3	{name="counted", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=249, line=43, column=34}, body=Framed({open=1434, close=1578}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, index=241}], result_said=true, bound_to=""}
+cost_claims	4	{name="span", claim={over=Over({class=Linear, size={text="to - from", terms=[Difference({larger={root="to", measure=Value}, smaller="from"})]}}), token=355, line=55, column=73}, body=Framed({open=1719, close=1794}), kind=Function, parameters=[{name=Named("from"), shape=Typed(i32, "i32"), hold=Shared, rest=false, index=337}, {name=Named("to"), shape=Typed(i32, "i32"), hold=Shared, rest=false, index=341}], result_said=true, bound_to=""}
+cost_claims	5	{name="sliced", claim={over=Over({class=Linear, size={text="to - from", terms=[Difference({larger={root="to", measure=Value}, smaller="from"})]}}), token=434, line=65, column=86}, body=Framed({open=1941, close=2010}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i32), "i32[]"), hold=Shared, rest=false, index=410}, {name=Named("from"), shape=Typed(i32, "i32"), hold=Shared, rest=false, index=416}, {name=Named("to"), shape=Typed(i32, "i32"), hold=Shared, rest=false, index=420}], result_said=true, bound_to=""}
+cost_claims	6	{name="boxed", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=497, line=74, column=32}, body=Framed({open=2115, close=2211}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, index=489}], result_said=true, bound_to=""}
+cost_claims	7	{name="listed", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=566, line=85, column=33}, body=Framed({open=2310, close=2427}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, index=558}], result_said=true, bound_to=""}
+cost_claims	8	{name="searched", claim={over=Over({class=Logarithmic, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=647, line=97, column=35}, body=Framed({open=2534, close=2707}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, index=639}], result_said=true, bound_to=""}
 loop_claims	0
 sizes	9
 sizes	0	"copied"
@@ -467,16 +365,6 @@ bodies_typed	14	{first=574, past=620, typed=true}
 bodies_typed	15	{first=627, past=635, typed=false}
 bodies_typed	16	{first=655, past=713, typed=true}
 bodies_typed	17	{first=720, past=728, typed=false}
-edge_guards	9
-edge_guards	0	{name="copied", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type xs: i64[]", line=10}]}
-edge_guards	1	{name="chosen", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type xs: i64[]", line=21}, {position=1, test="(Array.isArray($kava_a[1]) && $kava_a[1].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type ys: i64[]", line=21}]}
-edge_guards	2	{name="halved", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type xs: i64[]", line=32}]}
-edge_guards	3	{name="counted", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type xs: i64[]", line=43}]}
-edge_guards	4	{name="span", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type from: i32", line=55}, {position=1, test="$kava_is_i32($kava_a[1])", what="type to: i32", line=55}]}
-edge_guards	5	{name="sliced", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i32($kava_item_1)))", what="type xs: i32[]", line=65}, {position=1, test="$kava_is_i32($kava_a[1])", what="type from: i32", line=65}, {position=2, test="$kava_is_i32($kava_a[2])", what="type to: i32", line=65}]}
-edge_guards	6	{name="boxed", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type xs: i64[]", line=74}]}
-edge_guards	7	{name="listed", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type xs: i64[]", line=85}]}
-edge_guards	8	{name="searched", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type xs: i64[]", line=97}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

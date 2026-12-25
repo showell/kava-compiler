@@ -4,15 +4,6 @@ strip_edits	3
 strip_edits	0	{start=125, end=133, text=""}
 strip_edits	1	{start=151, end=159, text=""}
 strip_edits	2	{start=237, end=245, text=""}
-checked_edits	7
-checked_edits	0	{start=125, end=133, text=""}
-checked_edits	1	{start=151, end=159, text=""}
-checked_edits	2	{start=164, end=164, text=" if (!(typeof K === \"number\")) $kava_fail(\"kava: type K: number failed (early-call-hidden.kava, line 4)\");"}
-checked_edits	3	{start=195, end=201, text="{ const result ="}
-checked_edits	4	{start=204, end=204, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (early-call-hidden.kava, line 2)\"); return result; }"}
-checked_edits	5	{start=237, end=245, text=""}
-checked_edits	6	{start=250, end=250, text=" if (!(typeof K === \"number\")) $kava_fail(\"kava: type K: number failed (early-call-hidden.kava, line 11)\");"}
-body_wraps	0
 uses	8
 uses	0	{name="f", index=1, line=2, column=10, role=Bound, code=Ordinary}
 uses	1	{name="K", index=9, line=4, column=11, role=Bound, code=Ordinary}
@@ -39,7 +30,6 @@ functions	1
 functions	0	{name="f", first=7, past=26}
 bodies_typed	1
 bodies_typed	0	{first=7, past=26, typed=true}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

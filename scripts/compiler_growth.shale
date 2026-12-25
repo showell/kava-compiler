@@ -63,12 +63,12 @@ const PROBES = {
   -- down the chain again at each call and each definition (the settling
   -- off), read 2095.0. Catches a re-walk a fifth as costly.
   -- Kava's reader alone (Kava_reader.read) on a record of N fields that
-  -- N functions take (q174): each function's edge guard spelled its
+  -- N functions take (q174): checked mode's edge guards once spelled the
   -- type's whole check, width at each use, and read 1264.4 at N = 40.
   -- Pristine 6.1 in this order, -0.8 alone (-23.4 at 20, -10.3 at 80); a
   -- visit of the record's fields at each use read 23.6 alone (24.4 over
   -- pristine). Catches 9 a pair of fields and uses in this order.
-  {name = "reader:wide", n = 40, k_bar_tenths = 150, holds = "a wide record's uses cost the reader no more than its width once (Check_texts.edge_guard_test spells a guard's test only when printed)"},
+  {name = "reader:wide", n = 40, k_bar_tenths = 150, holds = "a wide record's uses cost the reader no more than its width once"},
   {name = "return_chain", n = 100, k_bar_tenths = 4000, holds = "each function's void answer is settled once (Typing_walk.is_valueless; state.valueless_settled)"},
   -- The escape analyses (Escapes, Liveness, Pass_reset) on
   -- test/growth_shapes.ml's programs, as test_wasm_escapes.ml holds their

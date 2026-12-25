@@ -2,10 +2,6 @@ kava-reader 1
 file	"holes-h05_chain_pattern_default.kava"
 strip_edits	1
 strip_edits	0	{start=7, end=22, text=""}
-checked_edits	2
-checked_edits	0	{start=7, end=22, text=""}
-checked_edits	1	{start=36, end=36, text=" if (!(($kava_is_record(R, [\"xs\"]) && (Array.isArray(R.xs) && R.xs.every(($kava_item_1) => $kava_is_i64($kava_item_1)))))) $kava_fail(\"kava: type R: { xs: i64[] } failed (holes-h05_chain_pattern_default.kava, line 1)\");"}
-body_wraps	0
 uses	13
 uses	0	{name="R", index=1, line=1, column=7, role=Bound, code=Ordinary}
 uses	1	{name="w", index=19, line=2, column=10, role=Bound, code=Ordinary}
@@ -36,7 +32,6 @@ functions	1
 functions	0	{name="w", first=23, past=43}
 bodies_typed	1
 bodies_typed	0	{first=23, past=43, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

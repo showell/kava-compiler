@@ -26,53 +26,6 @@ strip_edits	21	{start=1441, end=1450, text=""}
 strip_edits	22	{start=1745, end=1754, text=""}
 strip_edits	23	{start=1784, end=1789, text=""}
 strip_edits	24	{start=1807, end=1812, text=""}
-checked_edits	45
-checked_edits	0	{start=323, end=331, text=""}
-checked_edits	1	{start=347, end=352, text=""}
-checked_edits	2	{start=368, end=373, text=""}
-checked_edits	3	{start=392, end=397, text=""}
-checked_edits	4	{start=413, end=418, text=""}
-checked_edits	5	{start=430, end=439, text=""}
-checked_edits	6	{start=468, end=476, text=""}
-checked_edits	7	{start=485, end=490, text=""}
-checked_edits	8	{start=493, end=493, text=" if (!(typeof name === \"string\")) $kava_fail(\"kava: type name: string failed (classes.kava, line 14)\"); if (!($kava_is_i32(balance))) $kava_fail(\"kava: type balance: i32 failed (classes.kava, line 14)\");"}
-checked_edits	9	{start=659, end=664, text=""}
-checked_edits	10	{start=665, end=671, text=""}
-checked_edits	11	{start=673, end=673, text=" if (!($kava_is_i32(amount))) $kava_fail(\"kava: type amount: i32 failed (classes.kava, line 23)\");"}
-checked_edits	12	{start=748, end=753, text=""}
-checked_edits	13	{start=754, end=763, text=""}
-checked_edits	14	{start=765, end=765, text=" if (!($kava_is_i32(amount))) $kava_fail(\"kava: type amount: i32 failed (classes.kava, line 28)\");"}
-checked_edits	15	{start=831, end=837, text="{ const result ="}
-checked_edits	16	{start=844, end=844, text=" if (!(typeof result === \"boolean\")) $kava_fail(\"kava: type result: boolean failed (classes.kava, line 28)\"); return result; }"}
-checked_edits	17	{start=910, end=916, text="{ const result ="}
-checked_edits	18	{start=922, end=922, text=" if (!(typeof result === \"boolean\")) $kava_fail(\"kava: type result: boolean failed (classes.kava, line 28)\"); return result; }"}
-checked_edits	19	{start=937, end=945, text=""}
-checked_edits	20	{start=952, end=958, text="{ const result ="}
-checked_edits	21	{start=991, end=991, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (classes.kava, line 38)\"); return result; }"}
-checked_edits	22	{start=1022, end=1027, text=""}
-checked_edits	23	{start=1053, end=1058, text=""}
-checked_edits	24	{start=1061, end=1061, text=" if (!($kava_is_i64(start))) $kava_fail(\"kava: type start: i64 failed (classes.kava, line 46)\");"}
-checked_edits	25	{start=1099, end=1104, text=""}
-checked_edits	26	{start=1163, end=1169, text="{ const result ="}
-checked_edits	27	{start=1181, end=1181, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (classes.kava, line 50)\"); return result; }"}
-checked_edits	28	{start=1208, end=1217, text=""}
-checked_edits	29	{start=1221, end=1230, text=""}
-checked_edits	30	{start=1238, end=1243, text=""}
-checked_edits	31	{start=1244, end=1253, text=""}
-checked_edits	32	{start=1330, end=1336, text="{ const result ="}
-checked_edits	33	{start=1342, end=1342, text=" if (!(typeof result === \"boolean\")) $kava_fail(\"kava: type result: boolean failed (classes.kava, line 56)\"); return result; }"}
-checked_edits	34	{start=1349, end=1355, text="{ const result ="}
-checked_edits	35	{start=1362, end=1362, text=" if (!(typeof result === \"boolean\")) $kava_fail(\"kava: type result: boolean failed (classes.kava, line 56)\"); return result; }"}
-checked_edits	36	{start=1393, end=1402, text=""}
-checked_edits	37	{start=1431, end=1431, text=" if (!(a instanceof Account)) $kava_fail(\"kava: type a: Account failed (classes.kava, line 65)\");"}
-checked_edits	38	{start=1441, end=1450, text=""}
-checked_edits	39	{start=1475, end=1475, text=" if (!(b instanceof Account)) $kava_fail(\"kava: type b: Account failed (classes.kava, line 66)\");"}
-checked_edits	40	{start=1745, end=1754, text=""}
-checked_edits	41	{start=1772, end=1772, text=" if (!(c instanceof Counter)) $kava_fail(\"kava: type c: Counter failed (classes.kava, line 71)\");"}
-checked_edits	42	{start=1784, end=1789, text=""}
-checked_edits	43	{start=1794, end=1794, text=" if (!($kava_is_i64(total))) $kava_fail(\"kava: type total: i64 failed (classes.kava, line 72)\");"}
-checked_edits	44	{start=1807, end=1812, text=""}
-body_wraps	0
 uses	101
 uses	0	{name="Account", index=1, line=6, column=7, role=Bound, code=Ordinary}
 uses	1	{name="name", index=41, line=14, column=15, role=Bound, code=Ordinary}
@@ -217,8 +170,6 @@ bodies_typed	4	{first=188, past=194, typed=false}
 bodies_typed	5	{first=201, past=220, typed=true}
 bodies_typed	6	{first=240, past=268, typed=true}
 bodies_typed	7	{first=274, past=467, typed=false}
-edge_guards	1
-edge_guards	0	{name="moved", guards=[{position=0, test="$kava_a[0] instanceof Account", what="type from: Account", line=56}, {position=1, test="$kava_a[1] instanceof Account", what="type to: Account", line=56}, {position=2, test="$kava_is_i32($kava_a[2])", what="type amount: i32", line=56}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

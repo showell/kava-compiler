@@ -8,19 +8,6 @@ strip_edits	3	{start=78, end=83, text=""}
 strip_edits	4	{start=86, end=91, text=""}
 strip_edits	5	{start=92, end=97, text=""}
 strip_edits	6	{start=97, end=125, text=""}
-checked_edits	11
-checked_edits	0	{start=16, end=21, text=""}
-checked_edits	1	{start=22, end=27, text=""}
-checked_edits	2	{start=27, end=45, text=""}
-checked_edits	3	{start=50, end=56, text="{ const result ="}
-checked_edits	4	{start=59, end=59, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (contract-divisor-unknown.kava, line 1)\"); return result; }"}
-checked_edits	5	{start=78, end=83, text=""}
-checked_edits	6	{start=86, end=91, text=""}
-checked_edits	7	{start=92, end=97, text=""}
-checked_edits	8	{start=97, end=125, text=""}
-checked_edits	9	{start=130, end=136, text="{ const result ="}
-checked_edits	10	{start=160, end=160, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (contract-divisor-unknown.kava, line 4)\"); return result; }"}
-body_wraps	0
 uses	15
 uses	0	{name="small", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="q", index=3, line=1, column=16, role=Bound, code=Ordinary}
@@ -55,9 +42,6 @@ functions	1	{name="share", first=40, past=51}
 bodies_typed	2
 bodies_typed	0	{first=14, past=17, typed=true}
 bodies_typed	1	{first=40, past=51, typed=true}
-edge_guards	2
-edge_guards	0	{name="small", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type q: i64", line=1}]}
-edge_guards	1	{name="share", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type a: i64", line=4}, {position=1, test="$kava_is_i64($kava_a[1])", what="type b: i64", line=4}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

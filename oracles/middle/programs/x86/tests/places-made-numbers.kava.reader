@@ -1,8 +1,6 @@
 kava-reader 1
 file	"places-made-numbers.kava"
 strip_edits	0
-checked_edits	0
-body_wraps	0
 uses	40
 uses	0	{name="p", index=3, line=7, column=12, role=Bound, code=Ordinary}
 uses	1	{name="undefined", index=16, line=7, column=48, role=Read, code=Ordinary}
@@ -77,7 +75,6 @@ loop_claims	0
 sizes	0
 functions	0
 bodies_typed	0
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

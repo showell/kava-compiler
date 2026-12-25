@@ -3,13 +3,6 @@ file	"holes-p45_pattern_local.kava"
 strip_edits	2
 strip_edits	0	{start=12, end=17, text=""}
 strip_edits	1	{start=27, end=32, text=""}
-checked_edits	5
-checked_edits	0	{start=12, end=17, text=""}
-checked_edits	1	{start=27, end=32, text=""}
-checked_edits	2	{start=37, end=37, text=" if (!($kava_is_i64(a))) $kava_fail(\"kava: type a: i64 failed (holes-p45_pattern_local.kava, line 2)\");"}
-checked_edits	3	{start=55, end=61, text="{ const result ="}
-checked_edits	4	{start=64, end=64, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (holes-p45_pattern_local.kava, line 1)\"); return result; }"}
-body_wraps	0
 uses	6
 uses	0	{name="g", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="a", index=8, line=2, column=7, role=Bound, code=Ordinary}
@@ -32,7 +25,6 @@ functions	1
 functions	0	{name="g", first=7, past=25}
 bodies_typed	1
 bodies_typed	0	{first=7, past=25, typed=true}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

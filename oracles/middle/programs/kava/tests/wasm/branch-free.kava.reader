@@ -40,72 +40,6 @@ strip_edits	35	{start=2020, end=2025, text=""}
 strip_edits	36	{start=2043, end=2048, text=""}
 strip_edits	37	{start=2141, end=2151, text=""}
 strip_edits	38	{start=2216, end=2227, text=""}
-checked_edits	64
-checked_edits	0	{start=492, end=503, text=""}
-checked_edits	1	{start=509, end=518, text=""}
-checked_edits	2	{start=521, end=526, text=""}
-checked_edits	3	{start=527, end=532, text=""}
-checked_edits	4	{start=546, end=551, text=""}
-checked_edits	5	{start=556, end=556, text=" if (!($kava_is_i64(count))) $kava_fail(\"kava: type count: i64 failed (branch-free.kava, line 9)\");"}
-checked_edits	6	{start=569, end=574, text=""}
-checked_edits	7	{start=649, end=655, text="{ const result ="}
-checked_edits	8	{start=662, end=662, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (branch-free.kava, line 8)\"); return result; }"}
-checked_edits	9	{start=684, end=689, text=""}
-checked_edits	10	{start=693, end=698, text=""}
-checked_edits	11	{start=699, end=704, text=""}
-checked_edits	12	{start=717, end=722, text=""}
-checked_edits	13	{start=729, end=729, text=" if (!($kava_is_i64(left))) $kava_fail(\"kava: type left: i64 failed (branch-free.kava, line 16)\");"}
-checked_edits	14	{start=742, end=747, text=""}
-checked_edits	15	{start=820, end=826, text="{ const result ="}
-checked_edits	16	{start=832, end=832, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (branch-free.kava, line 15)\"); return result; }"}
-checked_edits	17	{start=852, end=863, text=""}
-checked_edits	18	{start=864, end=869, text=""}
-checked_edits	19	{start=879, end=884, text=""}
-checked_edits	20	{start=889, end=889, text=" if (!($kava_is_i32(n))) $kava_fail(\"kava: type n: i32 failed (branch-free.kava, line 23)\");"}
-checked_edits	21	{start=902, end=907, text=""}
-checked_edits	22	{start=951, end=957, text="{ const result ="}
-checked_edits	23	{start=960, end=960, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (branch-free.kava, line 22)\"); return result; }"}
-checked_edits	24	{start=977, end=982, text=""}
-checked_edits	25	{start=983, end=992, text=""}
-checked_edits	26	{start=997, end=1003, text="{ const result ="}
-checked_edits	27	{start=1016, end=1016, text=" if (!(typeof result === \"boolean\")) $kava_fail(\"kava: type result: boolean failed (branch-free.kava, line 27)\"); return result; }"}
-checked_edits	28	{start=1035, end=1046, text=""}
-checked_edits	29	{start=1047, end=1052, text=""}
-checked_edits	30	{start=1067, end=1072, text=""}
-checked_edits	31	{start=1077, end=1077, text=" if (!($kava_is_i64(called))) $kava_fail(\"kava: type called: i64 failed (branch-free.kava, line 31)\");"}
-checked_edits	32	{start=1088, end=1093, text=""}
-checked_edits	33	{start=1098, end=1098, text=" if (!($kava_is_i64(next))) $kava_fail(\"kava: type next: i64 failed (branch-free.kava, line 32)\");"}
-checked_edits	34	{start=1110, end=1115, text=""}
-checked_edits	35	{start=1120, end=1120, text=" if (!($kava_is_i64(twice))) $kava_fail(\"kava: type twice: i64 failed (branch-free.kava, line 33)\");"}
-checked_edits	36	{start=1133, end=1138, text=""}
-checked_edits	37	{start=1282, end=1288, text="{ const result ="}
-checked_edits	38	{start=1325, end=1325, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (branch-free.kava, line 30)\"); return result; }"}
-checked_edits	39	{start=1336, end=1347, text=""}
-checked_edits	40	{start=1389, end=1389, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => typeof $kava_item_1 === \"boolean\")))) $kava_fail(\"kava: type xs: boolean[] failed (branch-free.kava, line 41)\");"}
-checked_edits	41	{start=1770, end=1781, text=""}
-checked_edits	42	{start=1787, end=1796, text=""}
-checked_edits	43	{start=1802, end=1807, text=""}
-checked_edits	44	{start=1810, end=1815, text=""}
-checked_edits	45	{start=1816, end=1821, text=""}
-checked_edits	46	{start=1835, end=1840, text=""}
-checked_edits	47	{start=1845, end=1845, text=" if (!($kava_is_i64(count))) $kava_fail(\"kava: type count: i64 failed (branch-free.kava, line 49)\");"}
-checked_edits	48	{start=1858, end=1863, text=""}
-checked_edits	49	{start=1931, end=1937, text="{ const result ="}
-checked_edits	50	{start=1944, end=1944, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (branch-free.kava, line 48)\"); return result; }"}
-checked_edits	51	{start=1967, end=1977, text=""}
-checked_edits	52	{start=1983, end=1992, text=""}
-checked_edits	53	{start=1995, end=2000, text=""}
-checked_edits	54	{start=2001, end=2006, text=""}
-checked_edits	55	{start=2020, end=2025, text=""}
-checked_edits	56	{start=2030, end=2030, text=" if (!($kava_is_i64(count))) $kava_fail(\"kava: type count: i64 failed (branch-free.kava, line 56)\");"}
-checked_edits	57	{start=2043, end=2048, text=""}
-checked_edits	58	{start=2110, end=2116, text="{ const result ="}
-checked_edits	59	{start=2123, end=2123, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (branch-free.kava, line 55)\"); return result; }"}
-checked_edits	60	{start=2141, end=2151, text=""}
-checked_edits	61	{start=2157, end=2157, text=" if (!((Array.isArray(noNumbers) && noNumbers.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type noNumbers: number[] failed (branch-free.kava, line 62)\");"}
-checked_edits	62	{start=2216, end=2227, text=""}
-checked_edits	63	{start=2233, end=2233, text=" if (!((Array.isArray(last) && last.every(($kava_item_1) => typeof $kava_item_1 === \"boolean\")))) $kava_fail(\"kava: type last: boolean[] failed (branch-free.kava, line 64)\");"}
-body_wraps	0
 uses	133
 uses	0	{name="bounded", index=1, line=8, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=8, column=18, role=Bound, code=Ordinary}
@@ -289,14 +223,6 @@ bodies_typed	3	{first=188, past=195, typed=true}
 bodies_typed	4	{first=208, past=306, typed=true}
 bodies_typed	5	{first=436, past=478, typed=true}
 bodies_typed	6	{first=499, past=541, typed=true}
-edge_guards	7
-edge_guards	0	{name="bounded", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => typeof $kava_item_1 === \"boolean\"))", what="type xs: boolean[]", line=8}, {position=1, test="typeof $kava_a[1] === \"boolean\"", what="type flag: boolean", line=8}, {position=2, test="$kava_is_i64($kava_a[2])", what="type n: i64", line=8}]}
-edge_guards	1	{name="between", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type lo: i64", line=15}, {position=1, test="$kava_is_i64($kava_a[1])", what="type hi: i64", line=15}]}
-edge_guards	2	{name="trees", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => typeof $kava_item_1 === \"boolean\"))", what="type xs: boolean[]", line=22}]}
-edge_guards	3	{name="odd", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type k: i64", line=27}]}
-edge_guards	4	{name="kept", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => typeof $kava_item_1 === \"boolean\"))", what="type xs: boolean[]", line=30}]}
-edge_guards	5	{name="guarded", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => typeof $kava_item_1 === \"boolean\"))", what="type xs: boolean[]", line=48}, {position=1, test="typeof $kava_a[1] === \"boolean\"", what="type flag: boolean", line=48}, {position=2, test="$kava_is_i64($kava_a[2])", what="type from: i64", line=48}, {position=3, test="$kava_is_i64($kava_a[3])", what="type n: i64", line=48}]}
-edge_guards	6	{name="positive", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => typeof $kava_item_1 === \"number\"))", what="type ys: number[]", line=55}, {position=1, test="typeof $kava_a[1] === \"boolean\"", what="type flag: boolean", line=55}, {position=2, test="$kava_is_i64($kava_a[2])", what="type n: i64", line=55}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

@@ -4,12 +4,6 @@ strip_edits	3
 strip_edits	0	{start=126, end=130, text=""}
 strip_edits	1	{start=193, end=199, text=""}
 strip_edits	2	{start=256, end=262, text=""}
-checked_edits	4
-checked_edits	0	{start=126, end=130, text=""}
-checked_edits	1	{start=130, end=135, text="let"}
-checked_edits	2	{start=193, end=199, text=""}
-checked_edits	3	{start=256, end=262, text=""}
-body_wraps	0
 uses	14
 uses	0	{name="xs", index=2, line=2, column=11, role=Bound, code=Ordinary}
 uses	1	{name="a", index=19, line=3, column=7, role=Bound, code=Ordinary}
@@ -43,7 +37,6 @@ functions	1
 functions	0	{name="pop", first=35, past=43}
 bodies_typed	1
 bodies_typed	0	{first=35, past=43, typed=false}
-edge_guards	0
 owned_declared	1
 owned_declared	0	{index=2, fixed=true}
 parameter_holds	1

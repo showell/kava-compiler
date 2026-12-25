@@ -6,17 +6,6 @@ strip_edits	1	{start=234, end=243, text=""}
 strip_edits	2	{start=244, end=252, text=""}
 strip_edits	3	{start=287, end=295, text=""}
 strip_edits	4	{start=353, end=361, text=""}
-checked_edits	9
-checked_edits	0	{start=223, end=231, text=""}
-checked_edits	1	{start=234, end=243, text=""}
-checked_edits	2	{start=244, end=252, text=""}
-checked_edits	3	{start=287, end=295, text=""}
-checked_edits	4	{start=313, end=313, text=" if (!(typeof out === \"string\")) $kava_fail(\"kava: type out: string failed (inferred-join.kava, line 6)\");"}
-checked_edits	5	{start=353, end=361, text=""}
-checked_edits	6	{start=366, end=366, text=" if (!(typeof kept === \"string\")) $kava_fail(\"kava: type kept: string failed (inferred-join.kava, line 9)\");"}
-checked_edits	7	{start=411, end=417, text="{ const result ="}
-checked_edits	8	{start=433, end=433, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (inferred-join.kava, line 4)\"); return result; }"}
-body_wraps	0
 uses	25
 uses	0	{name="pick", index=1, line=4, column=10, role=Bound, code=Ordinary}
 uses	1	{name="word", index=3, line=4, column=15, role=Bound, code=Ordinary}
@@ -62,8 +51,6 @@ functions	1
 functions	0	{name="pick", first=14, past=66}
 bodies_typed	1
 bodies_typed	0	{first=14, past=66, typed=true}
-edge_guards	1
-edge_guards	0	{name="pick", guards=[{position=0, test="typeof $kava_a[0] === \"string\"", what="type word: string", line=4}, {position=1, test="typeof $kava_a[1] === \"boolean\"", what="type c: boolean", line=4}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

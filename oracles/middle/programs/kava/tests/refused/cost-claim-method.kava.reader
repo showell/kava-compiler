@@ -4,15 +4,6 @@ strip_edits	3
 strip_edits	0	{start=155, end=160, text=""}
 strip_edits	1	{start=160, end=183, text=""}
 strip_edits	2	{start=195, end=200, text=""}
-checked_edits	7
-checked_edits	0	{start=155, end=160, text=""}
-checked_edits	1	{start=161, end=161, text="/* "}
-checked_edits	2	{start=183, end=183, text=" */"}
-checked_edits	3	{start=195, end=200, text=""}
-checked_edits	4	{start=205, end=205, text=" if (!($kava_is_i64(s))) $kava_fail(\"kava: type s: i64 failed (cost-claim-method.kava, line 5)\");"}
-checked_edits	5	{start=242, end=248, text="{ const result ="}
-checked_edits	6	{start=251, end=251, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-claim-method.kava, line 4)\"); return result; }"}
-body_wraps	0
 uses	13
 uses	0	{name="Bag", index=1, line=3, column=7, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=5, line=4, column=9, role=Bound, code=Ordinary}
@@ -41,13 +32,12 @@ sites	2
 sites	0	{index=31, kind=Grown("s")}
 sites	1	{index=48, kind=Called("total")}
 cost_claims	1
-cost_claims	0	{name="", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=9, line=4, column=18}, body=Framed({open=185, close=254}), kind=Method, parameters=[{name=Named("xs"), shape=Untyped, hold=Shared, rest=false, line=4, index=5}], result_said=true, bound_to=""}
+cost_claims	0	{name="", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=9, line=4, column=18}, body=Framed({open=185, close=254}), kind=Method, parameters=[{name=Named("xs"), shape=Untyped, hold=Shared, rest=false, index=5}], result_said=true, bound_to=""}
 loop_claims	0
 sizes	0
 functions	0
 bodies_typed	1
 bodies_typed	0	{first=17, past=38, typed=true}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

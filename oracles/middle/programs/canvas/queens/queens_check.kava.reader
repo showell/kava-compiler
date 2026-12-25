@@ -14,33 +14,6 @@ strip_edits	9	{start=1194, end=1202, text=""}
 strip_edits	10	{start=1214, end=1222, text=""}
 strip_edits	11	{start=1420, end=1426, text=""}
 strip_edits	12	{start=1441, end=1451, text=""}
-checked_edits	25
-checked_edits	0	{start=536, end=542, text=""}
-checked_edits	1	{start=543, end=551, text=""}
-checked_edits	2	{start=555, end=561, text="{ const result ="}
-checked_edits	3	{start=683, end=683, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (queens_check.kava, line 11)\"); return result; }"}
-checked_edits	4	{start=706, end=711, text=""}
-checked_edits	5	{start=712, end=720, text=""}
-checked_edits	6	{start=735, end=743, text=""}
-checked_edits	7	{start=803, end=803, text=" if (!(typeof strap === \"string\")) $kava_fail(\"kava: type strap: string failed (queens_check.kava, line 16)\");"}
-checked_edits	8	{start=805, end=811, text="{ const result ="}
-checked_edits	9	{start=974, end=974, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (queens_check.kava, line 15)\"); return result; }"}
-checked_edits	10	{start=999, end=1006, text=""}
-checked_edits	11	{start=1007, end=1015, text=""}
-checked_edits	12	{start=1029, end=1037, text=""}
-checked_edits	13	{start=1043, end=1043, text=" if (!(typeof states === \"string\")) $kava_fail(\"kava: type states: string failed (queens_check.kava, line 21)\");"}
-checked_edits	14	{start=1119, end=1125, text="{ const result ="}
-checked_edits	15	{start=1159, end=1159, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (queens_check.kava, line 20)\"); return result; }"}
-checked_edits	16	{start=1185, end=1193, text=""}
-checked_edits	17	{start=1194, end=1202, text=""}
-checked_edits	18	{start=1214, end=1222, text=""}
-checked_edits	19	{start=1279, end=1279, text=" if (!(typeof said === \"string\")) $kava_fail(\"kava: type said: string failed (queens_check.kava, line 27)\");"}
-checked_edits	20	{start=1389, end=1395, text="{ const result ="}
-checked_edits	21	{start=1401, end=1401, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (queens_check.kava, line 26)\"); return result; }"}
-checked_edits	22	{start=1420, end=1426, text=""}
-checked_edits	23	{start=1441, end=1451, text=""}
-checked_edits	24	{start=1546, end=1546, text=" if (!((Array.isArray(times) && times.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type times: number[] failed (queens_check.kava, line 33)\");"}
-body_wraps	0
 uses	115
 uses	0	{name="poly_text", index=1, line=11, column=10, role=Bound, code=Ordinary}
 uses	1	{name="p", index=3, line=11, column=20, role=Bound, code=Ordinary}
@@ -203,11 +176,6 @@ bodies_typed	1	{first=73, past=153, typed=true}
 bodies_typed	2	{first=164, past=207, typed=true}
 bodies_typed	3	{first=218, past=280, typed=true}
 bodies_typed	4	{first=288, past=446, typed=true}
-edge_guards	4
-edge_guards	0	{name="poly_text", guards=[{position=0, test="$kava_a[0] instanceof Poly", what="type p: Poly", line=11}]}
-edge_guards	1	{name="hud_text", guards=[{position=0, test="$kava_a[0] instanceof Hud", what="type h: Hud", line=15}]}
-edge_guards	2	{name="strip_text", guards=[{position=0, test="$kava_a[0] instanceof Strip", what="type s: Strip", line=20}]}
-edge_guards	3	{name="ledger_text", guards=[{position=0, test="$kava_a[0] instanceof Ledger", what="type l: Ledger", line=26}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

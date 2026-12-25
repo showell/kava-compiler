@@ -3,12 +3,6 @@ file	"rest-parameter-scalar.kava"
 strip_edits	2
 strip_edits	0	{start=76, end=81, text=""}
 strip_edits	1	{start=82, end=87, text=""}
-checked_edits	4
-checked_edits	0	{start=76, end=81, text=""}
-checked_edits	1	{start=82, end=87, text=""}
-checked_edits	2	{start=92, end=98, text="{ const result ="}
-checked_edits	3	{start=102, end=102, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (rest-parameter-scalar.kava, line 2)\"); return result; }"}
-body_wraps	0
 uses	5
 uses	0	{name="g", index=1, line=2, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=4, line=2, column=15, role=Bound, code=Ordinary}
@@ -30,8 +24,6 @@ functions	1
 functions	0	{name="g", first=11, past=14}
 bodies_typed	1
 bodies_typed	0	{first=11, past=14, typed=true}
-edge_guards	1
-edge_guards	0	{name="g", guards=[{position=0, test="$kava_is_i32($kava_a.slice(0))", what="type xs: i32", line=2}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

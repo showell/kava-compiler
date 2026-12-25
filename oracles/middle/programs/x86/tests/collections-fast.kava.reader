@@ -1,8 +1,6 @@
 kava-reader 1
 file	"collections-fast.kava"
 strip_edits	0
-checked_edits	0
-body_wraps	0
 uses	469
 uses	0	{name="keys", index=1, line=7, column=7, role=Bound, code=Ordinary}
 uses	1	{name="NaN", index=16, line=7, column=34, role=Read, code=Ordinary}
@@ -705,7 +703,6 @@ bodies_typed	19	{first=1543, past=1551, typed=false}
 bodies_typed	20	{first=1564, past=1568, typed=false}
 bodies_typed	21	{first=1670, past=1676, typed=false}
 bodies_typed	22	{first=1742, past=1745, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

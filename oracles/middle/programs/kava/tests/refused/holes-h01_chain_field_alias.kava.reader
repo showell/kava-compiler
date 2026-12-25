@@ -3,13 +3,6 @@ file	"holes-h01_chain_field_alias.kava"
 strip_edits	2
 strip_edits	0	{start=12, end=17, text=""}
 strip_edits	1	{start=29, end=44, text=""}
-checked_edits	5
-checked_edits	0	{start=12, end=17, text=""}
-checked_edits	1	{start=29, end=44, text=""}
-checked_edits	2	{start=58, end=58, text=" if (!(($kava_is_record(r, [\"xs\"]) && (Array.isArray(r.xs) && r.xs.every(($kava_item_1) => $kava_is_i64($kava_item_1)))))) $kava_fail(\"kava: type r: { xs: i64[] } failed (holes-h01_chain_field_alias.kava, line 2)\");"}
-checked_edits	3	{start=96, end=102, text="{ const result ="}
-checked_edits	4	{start=115, end=115, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (holes-h01_chain_field_alias.kava, line 1)\"); return result; }"}
-body_wraps	0
 uses	12
 uses	0	{name="g", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="r", index=8, line=2, column=9, role=Bound, code=Ordinary}
@@ -40,7 +33,6 @@ functions	1
 functions	0	{name="g", first=7, past=45}
 bodies_typed	1
 bodies_typed	0	{first=7, past=45, typed=true}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

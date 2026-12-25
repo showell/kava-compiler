@@ -10,22 +10,6 @@ strip_edits	5	{start=217, end=222, text=""}
 strip_edits	6	{start=239, end=244, text=""}
 strip_edits	7	{start=277, end=282, text=""}
 strip_edits	8	{start=363, end=370, text=""}
-checked_edits	14
-checked_edits	0	{start=163, end=170, text=""}
-checked_edits	1	{start=175, end=180, text=""}
-checked_edits	2	{start=186, end=191, text=""}
-checked_edits	3	{start=195, end=200, text=""}
-checked_edits	4	{start=201, end=206, text=""}
-checked_edits	5	{start=217, end=222, text=""}
-checked_edits	6	{start=227, end=227, text=" if (!($kava_is_i32(sum))) $kava_fail(\"kava: type sum: i32 failed (span-below-zero.kava, line 4)\");"}
-checked_edits	7	{start=239, end=244, text=""}
-checked_edits	8	{start=277, end=282, text=""}
-checked_edits	9	{start=297, end=297, text=" if (!($kava_is_i32(d))) $kava_fail(\"kava: type d: i32 failed (span-below-zero.kava, line 6)\");"}
-checked_edits	10	{start=341, end=347, text="{ const result ="}
-checked_edits	11	{start=352, end=352, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (span-below-zero.kava, line 3)\"); return result; }"}
-checked_edits	12	{start=363, end=370, text=""}
-checked_edits	13	{start=392, end=392, text=" if (!((Array.isArray(px) && px.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail(\"kava: type px: i32[] failed (span-below-zero.kava, line 12)\");"}
-body_wraps	0
 uses	28
 uses	0	{name="span_sum", index=1, line=3, column=10, role=Bound, code=Ordinary}
 uses	1	{name="px", index=3, line=3, column=19, role=Bound, code=Ordinary}
@@ -75,8 +59,6 @@ functions	1
 functions	0	{name="span_sum", first=24, past=77}
 bodies_typed	1
 bodies_typed	0	{first=24, past=77, typed=true}
-edge_guards	1
-edge_guards	0	{name="span_sum", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i32($kava_item_1)))", what="type px: i32[]", line=3}, {position=1, test="$kava_is_i64($kava_a[1])", what="type row: i64", line=3}, {position=2, test="$kava_is_i64($kava_a[2])", what="type from: i64", line=3}, {position=3, test="$kava_is_i64($kava_a[3])", what="type to: i64", line=3}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

@@ -13,30 +13,6 @@ strip_edits	8	{start=561, end=566, text=""}
 strip_edits	9	{start=567, end=572, text=""}
 strip_edits	10	{start=585, end=590, text=""}
 strip_edits	11	{start=608, end=613, text=""}
-checked_edits	22
-checked_edits	0	{start=314, end=319, text=""}
-checked_edits	1	{start=320, end=325, text=""}
-checked_edits	2	{start=343, end=349, text="{ const result ="}
-checked_edits	3	{start=352, end=352, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (trap-inlined-parameter-written.kava, line 6)\"); return result; }"}
-checked_edits	4	{start=373, end=378, text=""}
-checked_edits	5	{start=379, end=384, text=""}
-checked_edits	6	{start=402, end=408, text="{ const result ="}
-checked_edits	7	{start=411, end=411, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (trap-inlined-parameter-written.kava, line 10)\"); return result; }"}
-checked_edits	8	{start=429, end=434, text=""}
-checked_edits	9	{start=435, end=440, text=""}
-checked_edits	10	{start=453, end=458, text=""}
-checked_edits	11	{start=463, end=463, text=" if (!($kava_is_i64(last))) $kava_fail(\"kava: type last: i64 failed (trap-inlined-parameter-written.kava, line 15)\");"}
-checked_edits	12	{start=476, end=481, text=""}
-checked_edits	13	{start=533, end=539, text="{ const result ="}
-checked_edits	14	{start=545, end=545, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (trap-inlined-parameter-written.kava, line 14)\"); return result; }"}
-checked_edits	15	{start=561, end=566, text=""}
-checked_edits	16	{start=567, end=572, text=""}
-checked_edits	17	{start=585, end=590, text=""}
-checked_edits	18	{start=595, end=595, text=" if (!($kava_is_i32(last))) $kava_fail(\"kava: type last: i32 failed (trap-inlined-parameter-written.kava, line 20)\");"}
-checked_edits	19	{start=608, end=613, text=""}
-checked_edits	20	{start=700, end=706, text="{ const result ="}
-checked_edits	21	{start=712, end=712, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (trap-inlined-parameter-written.kava, line 19)\"); return result; }"}
-body_wraps	0
 uses	40
 uses	0	{name="twice", index=1, line=6, column=10, role=Bound, code=Ordinary}
 uses	1	{name="x", index=3, line=6, column=16, role=Bound, code=Ordinary}
@@ -108,11 +84,6 @@ bodies_typed	0	{first=10, past=19, typed=true}
 bodies_typed	1	{first=30, past=39, typed=true}
 bodies_typed	2	{first=50, past=85, typed=true}
 bodies_typed	3	{first=96, past=140, typed=true}
-edge_guards	4
-edge_guards	0	{name="twice", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type x: i32", line=6}]}
-edge_guards	1	{name="twice64", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type x: i64", line=10}]}
-edge_guards	2	{name="wide", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type n: i64", line=14}]}
-edge_guards	3	{name="go", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type n: i32", line=19}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

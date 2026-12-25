@@ -11,18 +11,6 @@ strip_edits	6	{start=649, end=740, text=""}
 strip_edits	7	{start=798, end=822, text=""}
 strip_edits	8	{start=876, end=899, text=""}
 strip_edits	9	{start=904, end=983, text=""}
-checked_edits	10
-checked_edits	0	{start=227, end=233, text=""}
-checked_edits	1	{start=249, end=255, text=""}
-checked_edits	2	{start=361, end=367, text=""}
-checked_edits	3	{start=393, end=399, text=""}
-checked_edits	4	{start=420, end=426, text=""}
-checked_edits	5	{start=621, end=627, text=""}
-checked_edits	6	{start=653, end=659, text=""}
-checked_edits	7	{start=800, end=806, text=""}
-checked_edits	8	{start=880, end=886, text=""}
-checked_edits	9	{start=906, end=912, text=""}
-body_wraps	0
 uses	54
 uses	0	{name="Ledger", index=1, line=4, column=7, role=Bound, code=Ordinary}
 uses	1	{name="balance", index=19, line=9, column=10, role=FieldWritten, code=Ordinary}
@@ -109,7 +97,6 @@ bodies_typed	0	{first=17, past=23, typed=false}
 bodies_typed	1	{first=29, past=66, typed=false}
 bodies_typed	2	{first=72, past=105, typed=false}
 bodies_typed	3	{first=113, past=176, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

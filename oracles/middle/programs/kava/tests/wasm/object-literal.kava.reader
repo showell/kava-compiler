@@ -8,22 +8,6 @@ strip_edits	3	{start=731, end=762, text=""}
 strip_edits	4	{start=875, end=938, text=""}
 strip_edits	5	{start=1088, end=1108, text=""}
 strip_edits	6	{start=1181, end=1185, text=""}
-checked_edits	14
-checked_edits	0	{start=212, end=238, text=""}
-checked_edits	1	{start=259, end=259, text=" if (!(($kava_is_record(point, [\"x\", \"y\"]) && typeof point.x === \"number\" && typeof point.y === \"number\"))) $kava_fail(\"kava: type point: { x: number, y: number } failed (object-literal.kava, line 4)\");"}
-checked_edits	2	{start=329, end=360, text=""}
-checked_edits	3	{start=388, end=388, text=" if (!(($kava_is_record(flags, [\"on\", \"off\"]) && typeof flags.on === \"boolean\" && typeof flags.off === \"boolean\"))) $kava_fail(\"kava: type flags: { on: boolean, off: boolean } failed (object-literal.kava, line 6)\");"}
-checked_edits	4	{start=567, end=600, text=""}
-checked_edits	5	{start=630, end=630, text=" if (!(($kava_is_record(named, [\"name\", \"empty\"]) && typeof named.name === \"string\" && typeof named.empty === \"string\"))) $kava_fail(\"kava: type named: { name: string, empty: string } failed (object-literal.kava, line 10)\");"}
-checked_edits	6	{start=731, end=762, text=""}
-checked_edits	7	{start=796, end=796, text=" if (!(($kava_is_record(st, [\"items\", \"none\"]) && (Array.isArray(st.items) && st.items.every(($kava_item_1) => $kava_is_i32($kava_item_1))) && (Array.isArray(st.none) && st.none.every(($kava_item_1) => $kava_is_i32($kava_item_1)))))) $kava_fail(\"kava: type st: { items: i32[], none: i32[] } failed (object-literal.kava, line 12)\");"}
-checked_edits	8	{start=875, end=938, text=""}
-checked_edits	9	{start=997, end=997, text=" if (!(($kava_is_record(outer, [\"inner\", \"depth\"]) && ($kava_is_record(outer.inner, [\"depth\", \"deeper\"]) && $kava_is_i32(outer.inner.depth) && ($kava_is_record(outer.inner.deeper, [\"depth\"]) && $kava_is_i32(outer.inner.deeper.depth))) && $kava_is_i32(outer.depth)))) $kava_fail(\"kava: type outer: { inner: { depth: i32, deeper: { depth: i32 } }, depth: i32 } failed (object-literal.kava, line 14)\");"}
-checked_edits	10	{start=1088, end=1108, text=""}
-checked_edits	11	{start=1132, end=1132, text=" if (!(($kava_is_record(twice, [\"a\", \"b\"]) && $kava_is_i32(twice.a) && $kava_is_i32(twice.b)))) $kava_fail(\"kava: type twice: { a: i32, b: i32 } failed (object-literal.kava, line 16)\");"}
-checked_edits	12	{start=1181, end=1185, text=""}
-checked_edits	13	{start=1191, end=1191, text=" if (!(($kava_is_record(empty, [])))) $kava_fail(\"kava: type empty: {} failed (object-literal.kava, line 18)\");"}
-body_wraps	0
 uses	66
 uses	0	{name="point", index=1, line=4, column=7, role=Bound, code=Ordinary}
 uses	1	{name="print_line", index=24, line=5, column=1, role=Read, code=Ordinary}
@@ -110,7 +94,6 @@ loop_claims	0
 sizes	0
 functions	0
 bodies_typed	0
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

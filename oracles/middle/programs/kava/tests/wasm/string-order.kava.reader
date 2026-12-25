@@ -12,27 +12,6 @@ strip_edits	7	{start=1633, end=1641, text=""}
 strip_edits	8	{start=1642, end=1650, text=""}
 strip_edits	9	{start=1687, end=1695, text=""}
 strip_edits	10	{start=1790, end=1798, text=""}
-checked_edits	19
-checked_edits	0	{start=329, end=337, text=""}
-checked_edits	1	{start=340, end=348, text=""}
-checked_edits	2	{start=349, end=357, text=""}
-checked_edits	3	{start=362, end=368, text="{ const result ="}
-checked_edits	4	{start=406, end=406, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (string-order.kava, line 6)\"); return result; }"}
-checked_edits	5	{start=1549, end=1557, text=""}
-checked_edits	6	{start=1560, end=1568, text=""}
-checked_edits	7	{start=1569, end=1577, text=""}
-checked_edits	8	{start=1582, end=1588, text="{ const result ="}
-checked_edits	9	{start=1604, end=1604, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (string-order.kava, line 24)\"); return result; }"}
-checked_edits	10	{start=1622, end=1630, text=""}
-checked_edits	11	{start=1633, end=1641, text=""}
-checked_edits	12	{start=1642, end=1650, text=""}
-checked_edits	13	{start=1655, end=1661, text="{ const result ="}
-checked_edits	14	{start=1677, end=1677, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (string-order.kava, line 27)\"); return result; }"}
-checked_edits	15	{start=1687, end=1695, text=""}
-checked_edits	16	{start=1781, end=1781, text=" if (!(typeof low === \"string\")) $kava_fail(\"kava: type low: string failed (string-order.kava, line 30)\");"}
-checked_edits	17	{start=1790, end=1798, text=""}
-checked_edits	18	{start=1879, end=1879, text=" if (!(typeof high === \"string\")) $kava_fail(\"kava: type high: string failed (string-order.kava, line 31)\");"}
-body_wraps	0
 uses	83
 uses	0	{name="all", index=1, line=6, column=10, role=Bound, code=Ordinary}
 uses	1	{name="a", index=3, line=6, column=14, role=Bound, code=Ordinary}
@@ -138,10 +117,6 @@ bodies_typed	3
 bodies_typed	0	{first=14, past=33, typed=true}
 bodies_typed	1	{first=322, past=331, typed=true}
 bodies_typed	2	{first=346, past=355, typed=true}
-edge_guards	3
-edge_guards	0	{name="all", guards=[{position=0, test="typeof $kava_a[0] === \"string\"", what="type a: string", line=6}, {position=1, test="typeof $kava_a[1] === \"string\"", what="type b: string", line=6}]}
-edge_guards	1	{name="least", guards=[{position=0, test="typeof $kava_a[0] === \"string\"", what="type a: string", line=24}, {position=1, test="typeof $kava_a[1] === \"string\"", what="type b: string", line=24}]}
-edge_guards	2	{name="most", guards=[{position=0, test="typeof $kava_a[0] === \"string\"", what="type a: string", line=27}, {position=1, test="typeof $kava_a[1] === \"string\"", what="type b: string", line=27}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

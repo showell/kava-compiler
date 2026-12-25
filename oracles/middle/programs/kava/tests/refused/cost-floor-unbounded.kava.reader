@@ -9,20 +9,6 @@ strip_edits	4	{start=62, end=77, text=""}
 strip_edits	5	{start=87, end=92, text=""}
 strip_edits	6	{start=110, end=115, text=""}
 strip_edits	7	{start=156, end=195, text=""}
-checked_edits	12
-checked_edits	0	{start=21, end=26, text=""}
-checked_edits	1	{start=32, end=37, text=""}
-checked_edits	2	{start=38, end=43, text=""}
-checked_edits	3	{start=43, end=62, text=""}
-checked_edits	4	{start=63, end=63, text="/* "}
-checked_edits	5	{start=77, end=77, text=" */"}
-checked_edits	6	{start=87, end=92, text=""}
-checked_edits	7	{start=97, end=97, text=" if (!($kava_is_i32(t))) $kava_fail(\"kava: type t: i32 failed (cost-floor-unbounded.kava, line 2)\");"}
-checked_edits	8	{start=110, end=115, text=""}
-checked_edits	9	{start=143, end=149, text="{ const result ="}
-checked_edits	10	{start=152, end=152, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (cost-floor-unbounded.kava, line 1)\"); return result; }"}
-checked_edits	11	{start=156, end=171, text="function $kava_size_from_start"}
-body_wraps	0
 uses	18
 uses	0	{name="from_start", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="n", index=3, line=1, column=21, role=Bound, code=Ordinary}
@@ -54,7 +40,7 @@ loop_bodies	1
 loop_bodies	0	{line=3, first=46, past=49}
 sites	0
 cost_claims	1
-cost_claims	0	{name="from_start", claim={over=Over({class=Linear, size={text="n", terms=[Plain({root="n", measure=Value})]}}), token=17, line=1, column=64}, body=Framed({open=79, close=153}), kind=Function, parameters=[{name=Named("n"), shape=Typed(i32, "i32"), hold=Shared, rest=false, line=1, index=3}, {name=Named("from"), shape=Typed(i32, "i32"), hold=Shared, rest=false, line=1, index=7}], result_said=true, bound_to=""}
+cost_claims	0	{name="from_start", claim={over=Over({class=Linear, size={text="n", terms=[Plain({root="n", measure=Value})]}}), token=17, line=1, column=64}, body=Framed({open=79, close=153}), kind=Function, parameters=[{name=Named("n"), shape=Typed(i32, "i32"), hold=Shared, rest=false, index=3}, {name=Named("from"), shape=Typed(i32, "i32"), hold=Shared, rest=false, index=7}], result_said=true, bound_to=""}
 loop_claims	0
 sizes	1
 sizes	0	"from_start"
@@ -63,8 +49,6 @@ functions	0	{name="from_start", first=23, past=52}
 bodies_typed	2
 bodies_typed	0	{first=23, past=52, typed=true}
 bodies_typed	1	{first=59, past=66, typed=false}
-edge_guards	1
-edge_guards	0	{name="from_start", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type n: i32", line=1}, {position=1, test="$kava_is_i32($kava_a[1])", what="type from: i32", line=1}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

@@ -22,47 +22,6 @@ strip_edits	17	{start=944, end=972, text=""}
 strip_edits	18	{start=1114, end=1121, text=""}
 strip_edits	19	{start=1122, end=1127, text=""}
 strip_edits	20	{start=1141, end=1146, text=""}
-checked_edits	39
-checked_edits	0	{start=227, end=232, text=""}
-checked_edits	1	{start=238, end=238, text=" if (!($kava_is_i64(STEP))) $kava_fail(\"kava: type STEP: i64 failed (contracts-gaps.kava, line 4)\");"}
-checked_edits	2	{start=250, end=255, text=""}
-checked_edits	3	{start=267, end=267, text=" if (!($kava_is_i64(TWICE))) $kava_fail(\"kava: type TWICE: i64 failed (contracts-gaps.kava, line 5)\");"}
-checked_edits	4	{start=331, end=336, text=""}
-checked_edits	5	{start=339, end=344, text=""}
-checked_edits	6	{start=345, end=350, text=""}
-checked_edits	7	{start=350, end=366, text=""}
-checked_edits	8	{start=366, end=386, text=""}
-checked_edits	9	{start=391, end=397, text="{ const result ="}
-checked_edits	10	{start=404, end=404, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (contracts-gaps.kava, line 8)\"); return result; }"}
-checked_edits	11	{start=513, end=520, text=""}
-checked_edits	12	{start=521, end=526, text=""}
-checked_edits	13	{start=526, end=546, text=""}
-checked_edits	14	{start=590, end=595, text=""}
-checked_edits	15	{start=604, end=604, text=" if (!($kava_is_i64(x0))) $kava_fail(\"kava: type x0: i64 failed (contracts-gaps.kava, line 15)\");"}
-checked_edits	16	{start=572, end=578, text="{ const result ="}
-checked_edits	17	{start=581, end=581, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (contracts-gaps.kava, line 13)\"); return result; }"}
-checked_edits	18	{start=629, end=635, text="{ const result ="}
-checked_edits	19	{start=639, end=639, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (contracts-gaps.kava, line 13)\"); return result; }"}
-checked_edits	20	{start=738, end=743, text=""}
-checked_edits	21	{start=744, end=749, text=""}
-checked_edits	22	{start=749, end=778, text=""}
-checked_edits	23	{start=783, end=789, text="{ const result ="}
-checked_edits	24	{start=792, end=792, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (contracts-gaps.kava, line 21)\"); return result; }"}
-checked_edits	25	{start=864, end=869, text=""}
-checked_edits	26	{start=874, end=880, text="{ const result ="}
-checked_edits	27	{start=914, end=914, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (contracts-gaps.kava, line 26)\"); return result; }"}
-checked_edits	28	{start=933, end=938, text=""}
-checked_edits	29	{start=939, end=944, text=""}
-checked_edits	30	{start=944, end=972, text=""}
-checked_edits	31	{start=977, end=983, text="{ const result ="}
-checked_edits	32	{start=986, end=986, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (contracts-gaps.kava, line 30)\"); return result; }"}
-checked_edits	33	{start=1114, end=1121, text=""}
-checked_edits	34	{start=1122, end=1127, text=""}
-checked_edits	35	{start=1141, end=1146, text=""}
-checked_edits	36	{start=1151, end=1151, text=" if (!($kava_is_i32(total))) $kava_fail(\"kava: type total: i32 failed (contracts-gaps.kava, line 37)\");"}
-checked_edits	37	{start=1231, end=1237, text="{ const result ="}
-checked_edits	38	{start=1244, end=1244, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (contracts-gaps.kava, line 36)\"); return result; }"}
-body_wraps	0
 uses	55
 uses	0	{name="STEP", index=1, line=4, column=7, role=Bound, code=Ordinary}
 uses	1	{name="TWICE", index=8, line=5, column=7, role=Bound, code=Ordinary}
@@ -155,12 +114,6 @@ bodies_typed	2	{first=113, past=116, typed=true}
 bodies_typed	3	{first=124, past=135, typed=true}
 bodies_typed	4	{first=154, past=157, typed=true}
 bodies_typed	5	{first=170, past=208, typed=true}
-edge_guards	5
-edge_guards	0	{name="gap", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type a: i32", line=8}, {position=1, test="$kava_is_i32($kava_a[1])", what="type b: i32", line=8}]}
-edge_guards	1	{name="first_clipped", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type xs: i64[]", line=13}]}
-edge_guards	2	{name="positive", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type n: i64", line=21}]}
-edge_guards	3	{name="byte", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type b: i32", line=30}]}
-edge_guards	4	{name="low_bytes", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i32($kava_item_1)))", what="type ds: i32[]", line=36}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

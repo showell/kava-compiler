@@ -8,20 +8,6 @@ strip_edits	3	{start=309, end=314, text=""}
 strip_edits	4	{start=390, end=396, text=""}
 strip_edits	5	{start=408, end=419, text=""}
 strip_edits	6	{start=499, end=510, text=""}
-checked_edits	12
-checked_edits	0	{start=242, end=247, text=""}
-checked_edits	1	{start=248, end=259, text=""}
-checked_edits	2	{start=275, end=286, text=""}
-checked_edits	3	{start=296, end=296, text=" if (!((Array.isArray(flags) && flags.every(($kava_item_1) => typeof $kava_item_1 === \"boolean\")))) $kava_fail(\"kava: type flags: boolean[] failed (bytes-fallback-pop.kava, line 5)\");"}
-checked_edits	4	{start=309, end=314, text=""}
-checked_edits	5	{start=359, end=365, text="{ const result ="}
-checked_edits	6	{start=372, end=372, text=" if (!((Array.isArray(result) && result.every(($kava_item_1) => typeof $kava_item_1 === \"boolean\")))) $kava_fail(\"kava: type result: boolean[] failed (bytes-fallback-pop.kava, line 4)\"); return result; }"}
-checked_edits	7	{start=390, end=396, text=""}
-checked_edits	8	{start=408, end=419, text=""}
-checked_edits	9	{start=431, end=431, text=" if (!((Array.isArray(a) && a.every(($kava_item_1) => typeof $kava_item_1 === \"boolean\")))) $kava_fail(\"kava: type a: boolean[] failed (bytes-fallback-pop.kava, line 10)\");"}
-checked_edits	10	{start=499, end=510, text=""}
-checked_edits	11	{start=516, end=516, text=" if (!((Array.isArray(e) && e.every(($kava_item_1) => typeof $kava_item_1 === \"boolean\")))) $kava_fail(\"kava: type e: boolean[] failed (bytes-fallback-pop.kava, line 12)\");"}
-body_wraps	0
 uses	35
 uses	0	{name="grown", index=1, line=4, column=10, role=Bound, code=Ordinary}
 uses	1	{name="n", index=3, line=4, column=16, role=Bound, code=Ordinary}
@@ -90,8 +76,6 @@ bodies_typed	3
 bodies_typed	0	{first=12, past=53, typed=true}
 bodies_typed	1	{first=61, past=122, typed=true}
 bodies_typed	2	{first=134, past=144, typed=false}
-edge_guards	1
-edge_guards	0	{name="grown", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type n: i64", line=4}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

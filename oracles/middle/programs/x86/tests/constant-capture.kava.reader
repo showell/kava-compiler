@@ -1,8 +1,6 @@
 kava-reader 1
 file	"constant-capture.kava"
 strip_edits	0
-checked_edits	0
-body_wraps	0
 uses	23
 uses	0	{name="K", index=1, line=4, column=7, role=Bound, code=Ordinary}
 uses	1	{name="plusK", index=6, line=5, column=10, role=Bound, code=Ordinary}
@@ -48,7 +46,6 @@ functions	1	{name="twice", first=23, past=32}
 bodies_typed	2
 bodies_typed	0	{first=11, past=16, typed=false}
 bodies_typed	1	{first=23, past=32, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

@@ -1,8 +1,6 @@
 kava-reader 1
 file	"xmm-places.kava"
 strip_edits	0
-checked_edits	0
-body_wraps	0
 uses	324
 uses	0	{name="many", index=1, line=14, column=10, role=Bound, code=Ordinary}
 uses	1	{name="n", index=3, line=14, column=15, role=Bound, code=Ordinary}
@@ -429,7 +427,6 @@ bodies_typed	7	{first=686, past=716, typed=false}
 bodies_typed	8	{first=664, past=769, typed=false}
 bodies_typed	9	{first=776, past=857, typed=false}
 bodies_typed	10	{first=864, past=934, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

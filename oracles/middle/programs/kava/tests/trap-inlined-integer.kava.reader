@@ -8,20 +8,6 @@ strip_edits	3	{start=289, end=294, text=""}
 strip_edits	4	{start=295, end=300, text=""}
 strip_edits	5	{start=312, end=317, text=""}
 strip_edits	6	{start=339, end=344, text=""}
-checked_edits	12
-checked_edits	0	{start=224, end=229, text=""}
-checked_edits	1	{start=230, end=235, text=""}
-checked_edits	2	{start=240, end=246, text="{ const result ="}
-checked_edits	3	{start=255, end=255, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (trap-inlined-integer.kava, line 4)\"); return result; }"}
-checked_edits	4	{start=281, end=286, text=""}
-checked_edits	5	{start=289, end=294, text=""}
-checked_edits	6	{start=295, end=300, text=""}
-checked_edits	7	{start=312, end=317, text=""}
-checked_edits	8	{start=326, end=326, text=" if (!($kava_is_i64(run))) $kava_fail(\"kava: type run: i64 failed (trap-inlined-integer.kava, line 9)\");"}
-checked_edits	9	{start=339, end=344, text=""}
-checked_edits	10	{start=417, end=423, text="{ const result ="}
-checked_edits	11	{start=428, end=428, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (trap-inlined-integer.kava, line 8)\"); return result; }"}
-body_wraps	0
 uses	20
 uses	0	{name="down", index=1, line=4, column=10, role=Bound, code=Ordinary}
 uses	1	{name="run", index=3, line=4, column=15, role=Bound, code=Ordinary}
@@ -63,9 +49,6 @@ functions	1	{name="stepped", first=30, past=72}
 bodies_typed	2
 bodies_typed	0	{first=10, past=15, typed=true}
 bodies_typed	1	{first=30, past=72, typed=true}
-edge_guards	2
-edge_guards	0	{name="down", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type run: i64", line=4}]}
-edge_guards	1	{name="stepped", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type start: i64", line=8}, {position=1, test="$kava_is_i64($kava_a[1])", what="type n: i64", line=8}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

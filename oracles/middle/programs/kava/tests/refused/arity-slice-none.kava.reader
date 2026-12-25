@@ -3,12 +3,6 @@ file	"arity-slice-none.kava"
 strip_edits	2
 strip_edits	0	{start=13, end=20, text=""}
 strip_edits	1	{start=21, end=28, text=""}
-checked_edits	4
-checked_edits	0	{start=13, end=20, text=""}
-checked_edits	1	{start=21, end=28, text=""}
-checked_edits	2	{start=33, end=39, text="{ const result ="}
-checked_edits	3	{start=51, end=51, text=" if (!((Array.isArray(result) && result.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type result: i64[] failed (arity-slice-none.kava, line 1)\"); return result; }"}
-body_wraps	0
 uses	6
 uses	0	{name="f", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=1, column=12, role=Bound, code=Ordinary}
@@ -32,8 +26,6 @@ functions	1
 functions	0	{name="f", first=14, past=21}
 bodies_typed	1
 bodies_typed	0	{first=14, past=21, typed=true}
-edge_guards	1
-edge_guards	0	{name="f", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type xs: i64[]", line=1}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

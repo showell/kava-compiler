@@ -1,8 +1,6 @@
 kava-reader 1
 file	"inline-too-big.kava"
 strip_edits	0
-checked_edits	0
-body_wraps	0
 uses	96
 uses	0	{name="big", index=1, line=11, column=10, role=Bound, code=Ordinary}
 uses	1	{name="x", index=3, line=11, column=14, role=Bound, code=Ordinary}
@@ -149,7 +147,6 @@ bodies_typed	3	{first=180, past=185, typed=false}
 bodies_typed	4	{first=194, past=202, typed=false}
 bodies_typed	5	{first=208, past=1087, typed=false}
 bodies_typed	6	{first=1093, past=1196, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

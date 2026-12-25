@@ -5,17 +5,6 @@ strip_edits	0	{start=178, end=219, text=""}
 strip_edits	1	{start=292, end=302, text=""}
 strip_edits	2	{start=312, end=320, text=""}
 strip_edits	3	{start=428, end=438, text=""}
-checked_edits	9
-checked_edits	0	{start=178, end=219, text=""}
-checked_edits	1	{start=292, end=302, text=""}
-checked_edits	2	{start=312, end=320, text=""}
-checked_edits	3	{start=365, end=371, text="{ const result ="}
-checked_edits	4	{start=387, end=387, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (closure-passed.kava, line 10)\"); return result; }"}
-checked_edits	5	{start=390, end=396, text="{ const result ="}
-checked_edits	6	{start=412, end=412, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (closure-passed.kava, line 10)\"); return result; }"}
-checked_edits	7	{start=428, end=438, text=""}
-checked_edits	8	{start=493, end=493, text=" if (!((Array.isArray(people) && people.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"name\", \"age\"]) && typeof $kava_item_1.name === \"string\" && $kava_is_i32($kava_item_1.age)))))) $kava_fail(\"kava: type people: Person[] failed (closure-passed.kava, line 15)\");"}
-body_wraps	0
 uses	22
 uses	0	{name="byAge", index=14, line=6, column=10, role=Bound, code=Ordinary}
 uses	1	{name="a", index=16, line=6, column=16, role=Bound, code=Ordinary}
@@ -58,8 +47,6 @@ functions	1	{name="first", first=45, past=78}
 bodies_typed	2
 bodies_typed	0	{first=21, past=30, typed=false}
 bodies_typed	1	{first=45, past=78, typed=true}
-edge_guards	1
-edge_guards	0	{name="first", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"name\", \"age\"]) && typeof $kava_item_1.name === \"string\" && $kava_is_i32($kava_item_1.age))))", what="type people: Person[]", line=10}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

@@ -15,32 +15,6 @@ strip_edits	10	{start=651, end=656, text=""}
 strip_edits	11	{start=657, end=662, text=""}
 strip_edits	12	{start=675, end=680, text=""}
 strip_edits	13	{start=698, end=703, text=""}
-checked_edits	24
-checked_edits	0	{start=366, end=371, text=""}
-checked_edits	1	{start=374, end=379, text=""}
-checked_edits	2	{start=380, end=385, text=""}
-checked_edits	3	{start=390, end=396, text="{ const result ="}
-checked_edits	4	{start=403, end=403, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (trap-inlined-i32-product.kava, line 6)\"); return result; }"}
-checked_edits	5	{start=421, end=429, text=""}
-checked_edits	6	{start=432, end=440, text=""}
-checked_edits	7	{start=441, end=449, text=""}
-checked_edits	8	{start=454, end=460, text="{ const result ="}
-checked_edits	9	{start=467, end=467, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (trap-inlined-i32-product.kava, line 9)\"); return result; }"}
-checked_edits	10	{start=488, end=493, text=""}
-checked_edits	11	{start=494, end=502, text=""}
-checked_edits	12	{start=515, end=523, text=""}
-checked_edits	13	{start=528, end=528, text=" if (!(typeof last === \"number\")) $kava_fail(\"kava: type last: number failed (trap-inlined-i32-product.kava, line 13)\");"}
-checked_edits	14	{start=541, end=546, text=""}
-checked_edits	15	{start=623, end=629, text="{ const result ="}
-checked_edits	16	{start=635, end=635, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (trap-inlined-i32-product.kava, line 12)\"); return result; }"}
-checked_edits	17	{start=651, end=656, text=""}
-checked_edits	18	{start=657, end=662, text=""}
-checked_edits	19	{start=675, end=680, text=""}
-checked_edits	20	{start=685, end=685, text=" if (!($kava_is_i32(last))) $kava_fail(\"kava: type last: i32 failed (trap-inlined-i32-product.kava, line 18)\");"}
-checked_edits	21	{start=698, end=703, text=""}
-checked_edits	22	{start=794, end=800, text="{ const result ="}
-checked_edits	23	{start=806, end=806, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (trap-inlined-i32-product.kava, line 17)\"); return result; }"}
-body_wraps	0
 uses	42
 uses	0	{name="mul", index=1, line=6, column=10, role=Bound, code=Ordinary}
 uses	1	{name="x", index=3, line=6, column=14, role=Bound, code=Ordinary}
@@ -112,11 +86,6 @@ bodies_typed	0	{first=14, past=19, typed=true}
 bodies_typed	1	{first=34, past=39, typed=true}
 bodies_typed	2	{first=50, past=95, typed=true}
 bodies_typed	3	{first=106, past=154, typed=true}
-edge_guards	4
-edge_guards	0	{name="mul", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type x: i32", line=6}, {position=1, test="$kava_is_i32($kava_a[1])", what="type y: i32", line=6}]}
-edge_guards	1	{name="wide", guards=[{position=0, test="typeof $kava_a[0] === \"number\"", what="type x: number", line=9}, {position=1, test="typeof $kava_a[1] === \"number\"", what="type y: number", line=9}]}
-edge_guards	2	{name="widened", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type n: i32", line=12}]}
-edge_guards	3	{name="go", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type n: i32", line=17}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

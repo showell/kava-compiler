@@ -2,10 +2,6 @@ kava-reader 1
 file	"lent-handed-over.kava"
 strip_edits	1
 strip_edits	0	{start=14, end=19, text=""}
-checked_edits	2
-checked_edits	0	{start=14, end=19, text=""}
-checked_edits	1	{start=24, end=24, text=" xs = $kava_lend(xs, \"kava: lent xs failed: it was written (lent-handed-over.kava, line 1)\");"}
-body_wraps	0
 uses	8
 uses	0	{name="copy", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=4, line=1, column=20, role=Bound, code=Ordinary}
@@ -31,7 +27,6 @@ functions	1
 functions	0	{name="copy", first=7, past=17}
 bodies_typed	1
 bodies_typed	0	{first=7, past=17, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	1
 parameter_holds	0	{site=0, holds=[{name="xs", hold=Lent}]}

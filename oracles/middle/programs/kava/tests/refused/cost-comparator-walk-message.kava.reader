@@ -6,17 +6,6 @@ strip_edits	1	{start=152, end=157, text=""}
 strip_edits	2	{start=157, end=186, text=""}
 strip_edits	3	{start=198, end=205, text=""}
 strip_edits	4	{start=292, end=356, text=""}
-checked_edits	9
-checked_edits	0	{start=144, end=151, text=""}
-checked_edits	1	{start=152, end=157, text=""}
-checked_edits	2	{start=158, end=158, text="/* "}
-checked_edits	3	{start=186, end=186, text=" */"}
-checked_edits	4	{start=198, end=205, text=""}
-checked_edits	5	{start=216, end=216, text=" if (!((Array.isArray(g) && g.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type g: i64[] failed (cost-comparator-walk-message.kava, line 4)\");"}
-checked_edits	6	{start=272, end=278, text="{ const result ="}
-checked_edits	7	{start=288, end=288, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-comparator-walk-message.kava, line 3)\"); return result; }"}
-checked_edits	8	{start=292, end=303, text="function $kava_size_ranked"}
-body_wraps	0
 uses	26
 uses	0	{name="ranked", index=1, line=3, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=3, column=17, role=Bound, code=Ordinary}
@@ -62,7 +51,7 @@ sites	2	{index=43, kind=Called("index_of")}
 sites	3	{index=50, kind=Called("index_of")}
 sites	4	{index=75, kind=Called("map")}
 cost_claims	1
-cost_claims	0	{name="ranked", claim={over=Over({class=Linearithmic, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=11, line=3, column=33}, body=Framed({open=188, close=289}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=3, index=3}], result_said=true, bound_to=""}
+cost_claims	0	{name="ranked", claim={over=Over({class=Linearithmic, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=11, line=3, column=33}, body=Framed({open=188, close=289}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, index=3}], result_said=true, bound_to=""}
 loop_claims	0
 sizes	1
 sizes	0	"ranked"
@@ -73,8 +62,6 @@ bodies_typed	0	{first=41, past=54, typed=false}
 bodies_typed	1	{first=19, past=61, typed=true}
 bodies_typed	2	{first=81, past=88, typed=false}
 bodies_typed	3	{first=68, past=91, typed=false}
-edge_guards	1
-edge_guards	0	{name="ranked", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type xs: i64[]", line=3}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

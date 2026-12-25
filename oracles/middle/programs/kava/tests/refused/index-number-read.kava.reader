@@ -3,12 +3,6 @@ file	"index-number-read.kava"
 strip_edits	2
 strip_edits	0	{start=7, end=15, text=""}
 strip_edits	1	{start=32, end=40, text=""}
-checked_edits	4
-checked_edits	0	{start=7, end=15, text=""}
-checked_edits	1	{start=24, end=24, text=" if (!(typeof t === \"string\")) $kava_fail(\"kava: type t: string failed (index-number-read.kava, line 1)\");"}
-checked_edits	2	{start=32, end=40, text=""}
-checked_edits	3	{start=45, end=45, text=" if (!(typeof c === \"number\")) $kava_fail(\"kava: type c: number failed (index-number-read.kava, line 2)\");"}
-body_wraps	0
 uses	5
 uses	0	{name="t", index=1, line=1, column=7, role=Bound, code=Ordinary}
 uses	1	{name="c", index=8, line=2, column=7, role=Bound, code=Ordinary}
@@ -29,7 +23,6 @@ loop_claims	0
 sizes	0
 functions	0
 bodies_typed	0
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

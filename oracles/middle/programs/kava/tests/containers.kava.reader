@@ -35,62 +35,6 @@ strip_edits	30	{start=2048, end=2052, text=""}
 strip_edits	31	{start=2162, end=2167, text=""}
 strip_edits	32	{start=2401, end=2406, text=""}
 strip_edits	33	{start=2489, end=2494, text=""}
-checked_edits	54
-checked_edits	0	{start=505, end=510, text=""}
-checked_edits	1	{start=517, end=517, text=" rows = $kava_lend(rows, \"kava: lent rows failed: it was written (containers.kava, line 14)\");"}
-checked_edits	2	{start=645, end=651, text=""}
-checked_edits	3	{start=759, end=763, text=""}
-checked_edits	4	{start=763, end=768, text="let"}
-checked_edits	5	{start=776, end=799, text=""}
-checked_edits	6	{start=812, end=812, text=" if (!((shelves instanceof Map && Array.from(shelves).every(([$kava_key_1, $kava_value_1]) => typeof $kava_key_1 === \"string\" && (Array.isArray($kava_value_1) && $kava_value_1.every(($kava_item_2) => typeof $kava_item_2 === \"number\")))))) $kava_fail(\"kava: type shelves: Map<string, number[]> failed (containers.kava, line 31)\");"}
-checked_edits	7	{start=813, end=817, text=""}
-checked_edits	8	{start=822, end=832, text=""}
-checked_edits	9	{start=842, end=842, text=" if (!((Array.isArray(a) && a.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type a: number[] failed (containers.kava, line 32)\");"}
-checked_edits	10	{start=843, end=847, text=""}
-checked_edits	11	{start=852, end=862, text=""}
-checked_edits	12	{start=875, end=875, text=" if (!((Array.isArray(b) && b.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type b: number[] failed (containers.kava, line 33)\");"}
-checked_edits	13	{start=893, end=898, text="((v) => (a = $kava_poison(\"kava: a is spent: it was handed over (containers.kava, line 34)\"), v))($kava_live(a))"}
-checked_edits	14	{start=918, end=923, text="((v) => (b = $kava_poison(\"kava: b is spent: it was handed over (containers.kava, line 35)\"), v))($kava_live(b))"}
-checked_edits	15	{start=1185, end=1189, text=""}
-checked_edits	16	{start=1194, end=1204, text=""}
-checked_edits	17	{start=1211, end=1211, text=" if (!((Array.isArray(c) && c.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type c: number[] failed (containers.kava, line 41)\");"}
-checked_edits	18	{start=1229, end=1234, text="((v) => (c = $kava_poison(\"kava: c is spent: it was handed over (containers.kava, line 42)\"), v))($kava_live(c))"}
-checked_edits	19	{start=1246, end=1251, text=""}
-checked_edits	20	{start=1256, end=1256, text=" if (!($kava_is_i64(total))) $kava_fail(\"kava: type total: i64 failed (containers.kava, line 43)\");"}
-checked_edits	21	{start=1350, end=1354, text=""}
-checked_edits	22	{start=1354, end=1359, text="let"}
-checked_edits	23	{start=1372, end=1376, text=""}
-checked_edits	24	{start=1400, end=1404, text=""}
-checked_edits	25	{start=1435, end=1444, text="((v) => (first = $kava_poison(\"kava: first is spent: it was handed over (containers.kava, line 50)\"), v))($kava_live(first))"}
-checked_edits	26	{start=1458, end=1468, text="((v) => (second = $kava_poison(\"kava: second is spent: it was handed over (containers.kava, line 51)\"), v))($kava_live(second))"}
-checked_edits	27	{start=1493, end=1498, text="$kava_lend("}
-checked_edits	28	{start=1503, end=1503, text=", \"kava: lent queue failed: it was written (containers.kava, line 52)\")"}
-checked_edits	29	{start=1521, end=1526, text="$kava_lend("}
-checked_edits	30	{start=1531, end=1531, text=", \"kava: lent queue failed: it was written (containers.kava, line 52)\")"}
-checked_edits	31	{start=1555, end=1561, text=""}
-checked_edits	32	{start=1596, end=1601, text="$kava_lend("}
-checked_edits	33	{start=1606, end=1606, text=", \"kava: lent queue failed: it was written (containers.kava, line 53)\")"}
-checked_edits	34	{start=1611, end=1615, text=""}
-checked_edits	35	{start=1615, end=1620, text="let"}
-checked_edits	36	{start=1691, end=1699, text="((v) => (more = $kava_poison(\"kava: more is spent: it was handed over (containers.kava, line 57)\"), v))($kava_live(more))"}
-checked_edits	37	{start=1804, end=1808, text=""}
-checked_edits	38	{start=1808, end=1813, text="let"}
-checked_edits	39	{start=1819, end=1845, text=""}
-checked_edits	40	{start=1863, end=1863, text=" if (!(($kava_is_record(point, [\"x\", \"y\"]) && typeof point.x === \"number\" && typeof point.y === \"number\"))) $kava_fail(\"kava: type point: { x: number, y: number } failed (containers.kava, line 61)\");"}
-checked_edits	41	{start=1884, end=1888, text=""}
-checked_edits	42	{start=1888, end=1893, text="let"}
-checked_edits	43	{start=1900, end=1910, text=""}
-checked_edits	44	{start=1923, end=1923, text=" if (!((Array.isArray(counts) && counts.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type counts: number[] failed (containers.kava, line 63)\");"}
-checked_edits	45	{start=1959, end=1967, text=""}
-checked_edits	46	{start=1972, end=1972, text=" if (!(typeof sum === \"number\")) $kava_fail(\"kava: type sum: number failed (containers.kava, line 65)\");"}
-checked_edits	47	{start=2048, end=2052, text=""}
-checked_edits	48	{start=2162, end=2167, text="$kava_lend("}
-checked_edits	49	{start=2188, end=2188, text=", \"kava: lent new Map([[\\\"a\\\", [1]]]) failed: it was written (containers.kava, line 73)\")"}
-checked_edits	50	{start=2401, end=2406, text=""}
-checked_edits	51	{start=2413, end=2413, text=" rows = $kava_lend(rows, \"kava: lent rows failed: it was written (containers.kava, line 78)\");"}
-checked_edits	52	{start=2489, end=2494, text=""}
-checked_edits	53	{start=2501, end=2501, text=" rows = $kava_lend(rows, \"kava: lent rows failed: it was written (containers.kava, line 82)\");"}
-body_wraps	0
 uses	165
 uses	0	{name="attempt", index=1, line=6, column=10, role=Bound, code=Ordinary}
 uses	1	{name="what", index=3, line=6, column=18, role=Bound, code=Ordinary}
@@ -340,7 +284,6 @@ bodies_typed	8	{first=654, past=657, typed=false}
 bodies_typed	9	{first=645, past=664, typed=false}
 bodies_typed	10	{first=672, past=683, typed=false}
 bodies_typed	11	{first=691, past=701, typed=false}
-edge_guards	0
 owned_declared	11
 owned_declared	0	{index=119, fixed=true}
 owned_declared	1	{index=137, fixed=false}

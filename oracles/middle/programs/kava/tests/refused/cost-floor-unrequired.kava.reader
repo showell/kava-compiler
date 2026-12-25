@@ -10,22 +10,6 @@ strip_edits	5	{start=86, end=91, text=""}
 strip_edits	6	{start=109, end=114, text=""}
 strip_edits	7	{start=140, end=145, text=""}
 strip_edits	8	{start=206, end=249, text=""}
-checked_edits	14
-checked_edits	0	{start=16, end=23, text=""}
-checked_edits	1	{start=26, end=31, text=""}
-checked_edits	2	{start=38, end=43, text=""}
-checked_edits	3	{start=44, end=49, text=""}
-checked_edits	4	{start=50, end=50, text="/* "}
-checked_edits	5	{start=72, end=72, text=" */"}
-checked_edits	6	{start=86, end=91, text=""}
-checked_edits	7	{start=96, end=96, text=" if (!($kava_is_i64(count))) $kava_fail(\"kava: type count: i64 failed (cost-floor-unrequired.kava, line 2)\");"}
-checked_edits	8	{start=109, end=114, text=""}
-checked_edits	9	{start=127, end=127, text=" if (!($kava_is_i64(left))) $kava_fail(\"kava: type left: i64 failed (cost-floor-unrequired.kava, line 3)\");"}
-checked_edits	10	{start=140, end=145, text=""}
-checked_edits	11	{start=189, end=195, text="{ const result ="}
-checked_edits	12	{start=202, end=202, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-floor-unrequired.kava, line 1)\"); return result; }"}
-checked_edits	13	{start=206, end=215, text="function $kava_size_tail"}
-body_wraps	0
 uses	23
 uses	0	{name="tail", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=1, column=15, role=Bound, code=Ordinary}
@@ -63,7 +47,7 @@ loop_bodies	1
 loop_bodies	0	{line=4, first=63, past=66}
 sites	0
 cost_claims	1
-cost_claims	0	{name="tail", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=19, line=1, column=51}, body=Framed({open=74, close=203}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=1, index=3}, {name=Named("k"), shape=Typed(i64, "i64"), hold=Shared, rest=false, line=1, index=9}, {name=Named("width"), shape=Typed(i64, "i64"), hold=Shared, rest=false, line=1, index=13}], result_said=true, bound_to=""}
+cost_claims	0	{name="tail", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=19, line=1, column=51}, body=Framed({open=74, close=203}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, index=3}, {name=Named("k"), shape=Typed(i64, "i64"), hold=Shared, rest=false, index=9}, {name=Named("width"), shape=Typed(i64, "i64"), hold=Shared, rest=false, index=13}], result_said=true, bound_to=""}
 loop_claims	0
 sizes	1
 sizes	0	"tail"
@@ -72,8 +56,6 @@ functions	0	{name="tail", first=27, past=69}
 bodies_typed	2
 bodies_typed	0	{first=27, past=69, typed=true}
 bodies_typed	1	{first=76, past=88, typed=false}
-edge_guards	1
-edge_guards	0	{name="tail", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type xs: i64[]", line=1}, {position=1, test="$kava_is_i64($kava_a[1])", what="type k: i64", line=1}, {position=2, test="$kava_is_i64($kava_a[2])", what="type width: i64", line=1}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

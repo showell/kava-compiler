@@ -14,6 +14,16 @@ type use = { name : string; index : Tokens.index; role : role; code : code }
 
 type stretch = { first : Tokens.index; past : Tokens.index }
 
+type typed = { shape : Kava_types.shape; written : string }
+
+type parameter_name = Named of string | Patterned
+
+type parameter_type = Typed of typed | Untyped
+
+type parameter = { name : parameter_name; shape : parameter_type; hold : Kava_types.hold; rest : bool; index : Tokens.index }
+
+type result_type = Typed_result of typed | Void_result | Untyped_result
+
 type loop_body = { keyword : Tokens.index; body : stretch }
 
 type charge = Called of string | Spread | Grown of string | Grown_by of string
@@ -35,7 +45,7 @@ type costed = {
   claim : claim;
   body : body_bytes;
   kind : function_kind;
-  parameters : Check_texts.parameter list;
+  parameters : parameter list;
   is_result_said : bool;
   binding_name : string option;
 }
@@ -44,11 +54,9 @@ type declared_function = { name : string; body : stretch }
 
 type typed_body = { body : stretch; is_typed : bool }
 
-type edge_guarded = { function_name : string; guards : Check_texts.edge_guard list }
-
 type owned_declaration = { name_offset : int; is_fixed : bool }
 
-type parameter_hold = { parameter : Check_texts.parameter_name; hold : Kava_types.hold }
+type parameter_hold = { parameter : parameter_name; hold : Kava_types.hold }
 
 type parameter_holds = { function_offset : int; holds : parameter_hold list }
 
@@ -66,7 +74,7 @@ type clause_word = Requires | Ensures
 
 type proved_clause = { word : clause_word; text : string; word_index : Tokens.index }
 
-type contracted_parameter = { name : Check_texts.parameter_name; shape : Check_texts.parameter_type }
+type contracted_parameter = { name : parameter_name; shape : parameter_type }
 
 type contracted = {
   function_offset : int;
@@ -79,11 +87,9 @@ type typed_name = { name_offset : int; shape : Kava_types.shape; written : strin
 
 type typed_make = { made_offset : int; shape : Kava_types.shape; written : string }
 
-type signed_parameter = { name : Check_texts.parameter_name; shape : Check_texts.parameter_type; is_rest : bool }
+type signed_parameter = { name : parameter_name; shape : parameter_type; is_rest : bool }
 
-type signed_result = Typed_result of Check_texts.typed | Void_result | Untyped_result
-
-type signature = { function_offset : int; parameters : signed_parameter list; result : signed_result }
+type signature = { function_offset : int; parameters : signed_parameter list; result : result_type }
 
 type typed_parameter = { name_offset : int; shape : Kava_types.shape }
 
@@ -95,15 +101,11 @@ type expected = { keyword : Tokens.index; semicolon : Tokens.index }
 
 type tree_cut = { start : int; stop : int }
 
-type body_wrap = { opened : Edits.edit; ended : Edits.edit }
-
 type t = {
   file : string;
   tokens : Tokens.t;
   text : string;
   strip_cuts : Edits.span list;
-  checked_edits : Edits.edit list;
-  body_wraps : body_wrap list;
   uses : use list;
   constants : Tokens.index list;
   ghost_names : string list;
@@ -117,7 +119,6 @@ type t = {
   sized_functions : string list;
   declared_functions : declared_function list;
   bodies_typed : typed_body list;
-  edge_guards : edge_guarded list;
   owned_declared : owned_declaration list;
   parameter_holds : parameter_holds list;
   argument_holds : argument_hold list;

@@ -3,12 +3,6 @@ file	"to-i32.kava"
 strip_edits	2
 strip_edits	0	{start=81, end=89, text=""}
 strip_edits	1	{start=90, end=95, text=""}
-checked_edits	4
-checked_edits	0	{start=81, end=89, text=""}
-checked_edits	1	{start=90, end=95, text=""}
-checked_edits	2	{start=98, end=104, text="{ const result ="}
-checked_edits	3	{start=115, end=115, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (to-i32.kava, line 2)\"); return result; }"}
-body_wraps	0
 uses	8
 uses	0	{name="c", index=1, line=2, column=10, role=Bound, code=Ordinary}
 uses	1	{name="x", index=3, line=2, column=12, role=Bound, code=Ordinary}
@@ -33,8 +27,6 @@ functions	1
 functions	0	{name="c", first=10, past=16}
 bodies_typed	1
 bodies_typed	0	{first=10, past=16, typed=true}
-edge_guards	1
-edge_guards	0	{name="c", guards=[{position=0, test="typeof $kava_a[0] === \"number\"", what="type x: number", line=2}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

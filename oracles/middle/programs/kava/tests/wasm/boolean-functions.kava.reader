@@ -17,39 +17,6 @@ strip_edits	12	{start=432, end=441, text=""}
 strip_edits	13	{start=471, end=476, text=""}
 strip_edits	14	{start=492, end=497, text=""}
 strip_edits	15	{start=530, end=539, text=""}
-checked_edits	31
-checked_edits	0	{start=128, end=133, text=""}
-checked_edits	1	{start=134, end=143, text=""}
-checked_edits	2	{start=148, end=154, text="{ const result ="}
-checked_edits	3	{start=167, end=167, text=" if (!(typeof result === \"boolean\")) $kava_fail(\"kava: type result: boolean failed (boolean-functions.kava, line 3)\"); return result; }"}
-checked_edits	4	{start=190, end=199, text=""}
-checked_edits	5	{start=202, end=207, text=""}
-checked_edits	6	{start=210, end=215, text=""}
-checked_edits	7	{start=216, end=221, text=""}
-checked_edits	8	{start=236, end=242, text="{ const result ="}
-checked_edits	9	{start=245, end=245, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (boolean-functions.kava, line 6)\"); return result; }"}
-checked_edits	10	{start=248, end=254, text="{ const result ="}
-checked_edits	11	{start=257, end=257, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (boolean-functions.kava, line 6)\"); return result; }"}
-checked_edits	12	{start=275, end=284, text=""}
-checked_edits	13	{start=287, end=296, text=""}
-checked_edits	14	{start=297, end=306, text=""}
-checked_edits	15	{start=311, end=317, text="{ const result ="}
-checked_edits	16	{start=325, end=325, text=" if (!(typeof result === \"boolean\")) $kava_fail(\"kava: type result: boolean failed (boolean-functions.kava, line 10)\"); return result; }"}
-checked_edits	17	{start=345, end=354, text=""}
-checked_edits	18	{start=355, end=364, text=""}
-checked_edits	19	{start=369, end=375, text="{ const result ="}
-checked_edits	20	{start=379, end=379, text=" if (!(typeof result === \"boolean\")) $kava_fail(\"kava: type result: boolean failed (boolean-functions.kava, line 13)\"); return result; }"}
-checked_edits	21	{start=393, end=402, text=""}
-checked_edits	22	{start=411, end=411, text=" if (!(typeof DEBUG === \"boolean\")) $kava_fail(\"kava: type DEBUG: boolean failed (boolean-functions.kava, line 16)\");"}
-checked_edits	23	{start=432, end=441, text=""}
-checked_edits	24	{start=446, end=452, text="{ const result ="}
-checked_edits	25	{start=459, end=459, text=" if (!(typeof result === \"boolean\")) $kava_fail(\"kava: type result: boolean failed (boolean-functions.kava, line 17)\"); return result; }"}
-checked_edits	26	{start=471, end=476, text=""}
-checked_edits	27	{start=481, end=481, text=" if (!($kava_is_i32(evens))) $kava_fail(\"kava: type evens: i32 failed (boolean-functions.kava, line 20)\");"}
-checked_edits	28	{start=492, end=497, text=""}
-checked_edits	29	{start=530, end=539, text=""}
-checked_edits	30	{start=553, end=553, text=" if (!(typeof even === \"boolean\")) $kava_fail(\"kava: type even: boolean failed (boolean-functions.kava, line 22)\");"}
-body_wraps	0
 uses	48
 uses	0	{name="is_even", index=1, line=3, column=10, role=Bound, code=Ordinary}
 uses	1	{name="n", index=3, line=3, column=18, role=Bound, code=Ordinary}
@@ -130,11 +97,6 @@ bodies_typed	1	{first=36, past=46, typed=true}
 bodies_typed	2	{first=61, past=66, typed=true}
 bodies_typed	3	{first=77, past=81, typed=true}
 bodies_typed	4	{first=98, past=101, typed=true}
-edge_guards	4
-edge_guards	0	{name="is_even", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type n: i32", line=3}]}
-edge_guards	1	{name="choose", guards=[{position=0, test="typeof $kava_a[0] === \"boolean\"", what="type flag: boolean", line=6}, {position=1, test="$kava_is_i32($kava_a[1])", what="type a: i32", line=6}, {position=2, test="$kava_is_i32($kava_a[2])", what="type b: i32", line=6}]}
-edge_guards	2	{name="both", guards=[{position=0, test="typeof $kava_a[0] === \"boolean\"", what="type x: boolean", line=10}, {position=1, test="typeof $kava_a[1] === \"boolean\"", what="type y: boolean", line=10}]}
-edge_guards	3	{name="negate", guards=[{position=0, test="typeof $kava_a[0] === \"boolean\"", what="type b: boolean", line=13}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

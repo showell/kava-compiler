@@ -9,24 +9,6 @@ strip_edits	4	{start=366, end=402, text=""}
 strip_edits	5	{start=436, end=441, text=""}
 strip_edits	6	{start=442, end=447, text=""}
 strip_edits	7	{start=485, end=490, text=""}
-checked_edits	16
-checked_edits	0	{start=290, end=295, text=""}
-checked_edits	1	{start=296, end=301, text=""}
-checked_edits	2	{start=301, end=327, text=""}
-checked_edits	3	{start=332, end=338, text="{ const result ="}
-checked_edits	4	{start=341, end=341, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (function-in-block.kava, line 5)\"); return result; }"}
-checked_edits	5	{start=361, end=366, text=""}
-checked_edits	6	{start=366, end=402, text=""}
-checked_edits	7	{start=407, end=413, text="{ const result ="}
-checked_edits	8	{start=416, end=416, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (function-in-block.kava, line 9)\"); return result; }"}
-checked_edits	9	{start=436, end=441, text=""}
-checked_edits	10	{start=442, end=447, text=""}
-checked_edits	11	{start=485, end=490, text=""}
-checked_edits	12	{start=499, end=505, text="{ const result ="}
-checked_edits	13	{start=509, end=509, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (function-in-block.kava, line 15)\"); return result; }"}
-checked_edits	14	{start=552, end=558, text="{ const result ="}
-checked_edits	15	{start=576, end=576, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (function-in-block.kava, line 13)\"); return result; }"}
-body_wraps	0
 uses	18
 uses	0	{name="digit16", index=1, line=5, column=10, role=Bound, code=Ordinary}
 uses	1	{name="d", index=3, line=5, column=18, role=Bound, code=Ordinary}
@@ -70,9 +52,6 @@ bodies_typed	0	{first=18, past=21, typed=true}
 bodies_typed	1	{first=37, past=40, typed=true}
 bodies_typed	2	{first=65, past=68, typed=true}
 bodies_typed	3	{first=51, past=87, typed=true}
-edge_guards	2
-edge_guards	0	{name="digit16", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type d: i32", line=5}]}
-edge_guards	1	{name="outer", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type n: i32", line=13}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

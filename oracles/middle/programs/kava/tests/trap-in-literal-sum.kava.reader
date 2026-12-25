@@ -7,19 +7,6 @@ strip_edits	2	{start=400, end=405, text=""}
 strip_edits	3	{start=423, end=428, text=""}
 strip_edits	4	{start=524, end=529, text=""}
 strip_edits	5	{start=530, end=535, text=""}
-checked_edits	11
-checked_edits	0	{start=374, end=379, text=""}
-checked_edits	1	{start=380, end=385, text=""}
-checked_edits	2	{start=400, end=405, text=""}
-checked_edits	3	{start=410, end=410, text=" if (!($kava_is_i64(picked))) $kava_fail(\"kava: type picked: i64 failed (trap-in-literal-sum.kava, line 7)\");"}
-checked_edits	4	{start=423, end=428, text=""}
-checked_edits	5	{start=489, end=495, text="{ const result ="}
-checked_edits	6	{start=503, end=503, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (trap-in-literal-sum.kava, line 6)\"); return result; }"}
-checked_edits	7	{start=524, end=529, text=""}
-checked_edits	8	{start=530, end=535, text=""}
-checked_edits	9	{start=540, end=546, text="{ const result ="}
-checked_edits	10	{start=573, end=573, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (trap-in-literal-sum.kava, line 11)\"); return result; }"}
-body_wraps	0
 uses	19
 uses	0	{name="evens", index=1, line=6, column=10, role=Bound, code=Ordinary}
 uses	1	{name="n", index=3, line=6, column=16, role=Bound, code=Ordinary}
@@ -61,9 +48,6 @@ functions	1	{name="doubled", first=63, past=78}
 bodies_typed	2
 bodies_typed	0	{first=10, past=52, typed=true}
 bodies_typed	1	{first=63, past=78, typed=true}
-edge_guards	2
-edge_guards	0	{name="evens", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type n: i64", line=6}]}
-edge_guards	1	{name="doubled", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type i: i64", line=11}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

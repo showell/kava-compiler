@@ -8,21 +8,6 @@ strip_edits	3	{start=49, end=64, text=""}
 strip_edits	4	{start=101, end=108, text=""}
 strip_edits	5	{start=109, end=114, text=""}
 strip_edits	6	{start=126, end=131, text=""}
-checked_edits	13
-checked_edits	0	{start=7, end=12, text=""}
-checked_edits	1	{start=18, end=18, text=" if (!($kava_is_i64(K))) $kava_fail(\"kava: type K: i64 failed (contract-constant-shadowed.kava, line 1)\");"}
-checked_edits	2	{start=38, end=43, text=""}
-checked_edits	3	{start=44, end=49, text=""}
-checked_edits	4	{start=49, end=64, text=""}
-checked_edits	5	{start=69, end=75, text="{ const result ="}
-checked_edits	6	{start=78, end=78, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (contract-constant-shadowed.kava, line 2)\"); return result; }"}
-checked_edits	7	{start=101, end=108, text=""}
-checked_edits	8	{start=109, end=114, text=""}
-checked_edits	9	{start=126, end=131, text=""}
-checked_edits	10	{start=140, end=140, text=" if (!($kava_is_i64(K))) $kava_fail(\"kava: type K: i64 failed (contract-constant-shadowed.kava, line 6)\");"}
-checked_edits	11	{start=143, end=149, text="{ const result ="}
-checked_edits	12	{start=162, end=162, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (contract-constant-shadowed.kava, line 5)\"); return result; }"}
-body_wraps	0
 uses	15
 uses	0	{name="K", index=1, line=1, column=7, role=Bound, code=Ordinary}
 uses	1	{name="positive", index=8, line=2, column=10, role=Bound, code=Ordinary}
@@ -59,9 +44,6 @@ functions	1	{name="shadowed", first=37, past=53}
 bodies_typed	2
 bodies_typed	0	{first=21, past=24, typed=true}
 bodies_typed	1	{first=37, past=53, typed=true}
-edge_guards	2
-edge_guards	0	{name="positive", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type n: i64", line=2}]}
-edge_guards	1	{name="shadowed", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type xs: i64[]", line=5}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

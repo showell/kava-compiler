@@ -11,29 +11,6 @@ strip_edits	6	{start=451, end=463, text=""}
 strip_edits	7	{start=527, end=532, text=""}
 strip_edits	8	{start=548, end=553, text=""}
 strip_edits	9	{start=609, end=614, text=""}
-checked_edits	21
-checked_edits	0	{start=236, end=258, text=""}
-checked_edits	1	{start=264, end=264, text=" if (!((Array.isArray(kept) && kept.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"v\", \"w\"]) && $kava_is_i32($kava_item_1.v) && $kava_is_i32($kava_item_1.w)))))) $kava_fail(\"kava: type kept: { v: i32, w: i32 }[] failed (object-scalar-branch.kava, line 4)\");"}
-checked_edits	2	{start=282, end=287, text=""}
-checked_edits	3	{start=288, end=293, text=""}
-checked_edits	4	{start=305, end=325, text=""}
-checked_edits	5	{start=347, end=347, text=" if (!(($kava_is_record(o, [\"v\", \"w\"]) && $kava_is_i32(o.v) && $kava_is_i32(o.w)))) $kava_fail(\"kava: type o: { v: i32, w: i32 } failed (object-scalar-branch.kava, line 7)\");"}
-checked_edits	6	{start=383, end=389, text="{ const result ="}
-checked_edits	7	{start=400, end=400, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (object-scalar-branch.kava, line 6)\"); return result; }"}
-checked_edits	8	{start=421, end=426, text=""}
-checked_edits	9	{start=427, end=439, text=""}
-checked_edits	10	{start=451, end=463, text=""}
-checked_edits	11	{start=475, end=475, text=" if (!(($kava_is_record(o, [\"v\"]) && $kava_is_i32(o.v)))) $kava_fail(\"kava: type o: { v: i32 } failed (object-scalar-branch.kava, line 13)\");"}
-checked_edits	12	{start=489, end=495, text="{ const result ="}
-checked_edits	13	{start=498, end=498, text=" if (!(($kava_is_record(result, [\"v\"]) && $kava_is_i32(result.v)))) $kava_fail(\"kava: type result: { v: i32 } failed (object-scalar-branch.kava, line 12)\"); return result; }"}
-checked_edits	14	{start=501, end=507, text="{ const result ="}
-checked_edits	15	{start=518, end=518, text=" if (!(($kava_is_record(result, [\"v\"]) && $kava_is_i32(result.v)))) $kava_fail(\"kava: type result: { v: i32 } failed (object-scalar-branch.kava, line 12)\"); return result; }"}
-checked_edits	16	{start=527, end=532, text=""}
-checked_edits	17	{start=537, end=537, text=" if (!($kava_is_i32(t))) $kava_fail(\"kava: type t: i32 failed (object-scalar-branch.kava, line 18)\");"}
-checked_edits	18	{start=548, end=553, text=""}
-checked_edits	19	{start=609, end=614, text=""}
-checked_edits	20	{start=619, end=619, text=" if (!($kava_is_i32(w))) $kava_fail(\"kava: type w: i32 failed (object-scalar-branch.kava, line 20)\");"}
-body_wraps	0
 uses	44
 uses	0	{name="kept", index=1, line=4, column=7, role=Bound, code=Ordinary}
 uses	1	{name="maybe", index=19, line=6, column=10, role=Bound, code=Ordinary}
@@ -108,9 +85,6 @@ functions	1	{name="chosen", first=92, past=124}
 bodies_typed	2
 bodies_typed	0	{first=28, past=77, typed=true}
 bodies_typed	1	{first=92, past=124, typed=true}
-edge_guards	2
-edge_guards	0	{name="maybe", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type i: i32", line=6}]}
-edge_guards	1	{name="chosen", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type i: i32", line=12}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

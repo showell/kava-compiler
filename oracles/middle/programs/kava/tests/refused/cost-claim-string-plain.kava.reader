@@ -7,18 +7,6 @@ strip_edits	2	{start=91, end=106, text=""}
 strip_edits	3	{start=116, end=121, text=""}
 strip_edits	4	{start=139, end=144, text=""}
 strip_edits	5	{start=192, end=235, text=""}
-checked_edits	10
-checked_edits	0	{start=77, end=85, text=""}
-checked_edits	1	{start=86, end=91, text=""}
-checked_edits	2	{start=92, end=92, text="/* "}
-checked_edits	3	{start=106, end=106, text=" */"}
-checked_edits	4	{start=116, end=121, text=""}
-checked_edits	5	{start=126, end=126, text=" if (!($kava_is_i64(t))) $kava_fail(\"kava: type t: i64 failed (cost-claim-string-plain.kava, line 3)\");"}
-checked_edits	6	{start=139, end=144, text=""}
-checked_edits	7	{start=179, end=185, text="{ const result ="}
-checked_edits	8	{start=188, end=188, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-claim-string-plain.kava, line 2)\"); return result; }"}
-checked_edits	9	{start=192, end=202, text="function $kava_size_total"}
-body_wraps	0
 uses	16
 uses	0	{name="total", index=1, line=2, column=10, role=Bound, code=Ordinary}
 uses	1	{name="s", index=3, line=2, column=16, role=Bound, code=Ordinary}
@@ -50,7 +38,7 @@ sites	2
 sites	0	{index=40, kind=Grown("t")}
 sites	1	{index=58, kind=Called("repeat")}
 cost_claims	1
-cost_claims	0	{name="total", claim={over=Over({class=Linear, size={text="s", terms=[Plain({root="s", measure=Value})]}}), token=9, line=2, column=32}, body=Framed({open=108, close=189}), kind=Function, parameters=[{name=Named("s"), shape=Typed(string, "string"), hold=Shared, rest=false, line=2, index=3}], result_said=true, bound_to=""}
+cost_claims	0	{name="total", claim={over=Over({class=Linear, size={text="s", terms=[Plain({root="s", measure=Value})]}}), token=9, line=2, column=32}, body=Framed({open=108, close=189}), kind=Function, parameters=[{name=Named("s"), shape=Typed(string, "string"), hold=Shared, rest=false, index=3}], result_said=true, bound_to=""}
 loop_claims	0
 sizes	1
 sizes	0	"total"
@@ -59,8 +47,6 @@ functions	0	{name="total", first=15, past=47}
 bodies_typed	2
 bodies_typed	0	{first=15, past=47, typed=true}
 bodies_typed	1	{first=54, past=64, typed=false}
-edge_guards	1
-edge_guards	0	{name="total", guards=[{position=0, test="typeof $kava_a[0] === \"string\"", what="type s: string", line=2}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

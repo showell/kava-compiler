@@ -1,8 +1,6 @@
 kava-reader 1
 file	"string-calls.kava"
 strip_edits	0
-checked_edits	0
-body_wraps	0
 uses	79
 uses	0	{name="greet", index=1, line=4, column=10, role=Bound, code=Ordinary}
 uses	1	{name="name", index=3, line=4, column=16, role=Bound, code=Ordinary}
@@ -118,7 +116,6 @@ bodies_typed	2	{first=32, past=53, typed=false}
 bodies_typed	3	{first=62, past=88, typed=false}
 bodies_typed	4	{first=97, past=110, typed=false}
 bodies_typed	5	{first=117, past=138, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

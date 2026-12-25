@@ -7,19 +7,6 @@ strip_edits	2	{start=26, end=52, text=""}
 strip_edits	3	{start=139, end=146, text=""}
 strip_edits	4	{start=196, end=201, text=""}
 strip_edits	5	{start=250, end=284, text=""}
-checked_edits	11
-checked_edits	0	{start=13, end=20, text=""}
-checked_edits	1	{start=21, end=26, text=""}
-checked_edits	2	{start=27, end=27, text="/* "}
-checked_edits	3	{start=52, end=52, text=" */"}
-checked_edits	4	{start=139, end=146, text=""}
-checked_edits	5	{start=152, end=152, text=" if (!((Array.isArray(b) && b.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type b: i64[] failed (cost-fresh-splice.kava, line 3)\");"}
-checked_edits	6	{start=196, end=201, text=""}
-checked_edits	7	{start=206, end=206, text=" if (!($kava_is_i64(t))) $kava_fail(\"kava: type t: i64 failed (cost-fresh-splice.kava, line 5)\");"}
-checked_edits	8	{start=238, end=244, text="{ const result ="}
-checked_edits	9	{start=247, end=247, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-fresh-splice.kava, line 1)\"); return result; }"}
-checked_edits	10	{start=250, end=256, text="function $kava_size_f"}
-body_wraps	0
 uses	21
 uses	0	{name="f", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=1, column=12, role=Bound, code=Ordinary}
@@ -61,7 +48,7 @@ sites	2
 sites	0	{index=38, kind=Called("unshift")}
 sites	1	{index=57, kind=Grown("t")}
 cost_claims	1
-cost_claims	0	{name="f", claim={over=Over({class=Quadratic, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=11, line=1, column=28}, body=Framed({open=54, close=248}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=1, index=3}], result_said=true, bound_to=""}
+cost_claims	0	{name="f", claim={over=Over({class=Quadratic, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=11, line=1, column=28}, body=Framed({open=54, close=248}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, index=3}], result_said=true, bound_to=""}
 loop_claims	0
 sizes	1
 sizes	0	"f"
@@ -70,8 +57,6 @@ functions	0	{name="f", first=19, past=64}
 bodies_typed	2
 bodies_typed	0	{first=19, past=64, typed=true}
 bodies_typed	1	{first=71, past=79, typed=false}
-edge_guards	1
-edge_guards	0	{name="f", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type xs: i64[]", line=1}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

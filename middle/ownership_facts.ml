@@ -44,7 +44,7 @@ type facts = {
   parameter_offsets : int list;
 }
 
-let parameter_name_text (name : Check_texts.parameter_name) = match name with Named text -> text | Patterned -> ""
+let parameter_name_text (name : Reader_facts.parameter_name) = match name with Named text -> text | Patterned -> ""
 
 let added what table key item =
   if Hashtbl.mem table key then invalid_arg (Printf.sprintf "Ownership_facts: two %s at byte %d, a fault of kava's own" what key);

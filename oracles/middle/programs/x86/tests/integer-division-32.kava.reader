@@ -1,8 +1,6 @@
 kava-reader 1
 file	"integer-division-32.kava"
 strip_edits	0
-checked_edits	0
-body_wraps	0
 uses	100
 uses	0	{name="near_top", index=1, line=11, column=10, role=Bound, code=Ordinary}
 uses	1	{name="divisors", index=3, line=11, column=19, role=Bound, code=Ordinary}
@@ -168,7 +166,6 @@ bodies_typed	3	{first=156, past=199, typed=false}
 bodies_typed	4	{first=206, past=250, typed=false}
 bodies_typed	5	{first=257, past=311, typed=false}
 bodies_typed	6	{first=317, past=398, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

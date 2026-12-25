@@ -19,29 +19,6 @@ strip_edits	14	{start=1183, end=1187, text=""}
 strip_edits	15	{start=1261, end=1265, text=""}
 strip_edits	16	{start=1281, end=1285, text=""}
 strip_edits	17	{start=1302, end=1306, text=""}
-checked_edits	21
-checked_edits	0	{start=294, end=298, text=""}
-checked_edits	1	{start=346, end=350, text=""}
-checked_edits	2	{start=360, end=364, text=""}
-checked_edits	3	{start=394, end=399, text="((v) => (s = $kava_poison(\"kava: s is spent: it was handed over (loop-take.kava, line 11)\"), v))($kava_live(s))"}
-checked_edits	4	{start=530, end=534, text=""}
-checked_edits	5	{start=544, end=548, text=""}
-checked_edits	6	{start=578, end=583, text="((v) => (s = $kava_poison(\"kava: s is spent: it was handed over (loop-take.kava, line 22)\"), v))($kava_live(s))"}
-checked_edits	7	{start=708, end=712, text=""}
-checked_edits	8	{start=743, end=748, text="((v) => (u = $kava_poison(\"kava: u is spent: it was handed over (loop-take.kava, line 28)\"), v))($kava_live(u))"}
-checked_edits	9	{start=887, end=891, text=""}
-checked_edits	10	{start=901, end=905, text=""}
-checked_edits	11	{start=1042, end=1047, text="((v) => (s = $kava_poison(\"kava: s is spent: it was handed over (loop-take.kava, line 44)\"), v))($kava_live(s))"}
-checked_edits	12	{start=1067, end=1071, text=""}
-checked_edits	13	{start=1071, end=1076, text="let"}
-checked_edits	14	{start=1125, end=1129, text=""}
-checked_edits	15	{start=1129, end=1134, text="let"}
-checked_edits	16	{start=1183, end=1187, text=""}
-checked_edits	17	{start=1187, end=1192, text="let"}
-checked_edits	18	{start=1261, end=1266, text="((v) => (a = $kava_poison(\"kava: a is spent: it was handed over (loop-take.kava, line 51)\"), v))($kava_live(a))"}
-checked_edits	19	{start=1281, end=1286, text="((v) => (b = $kava_poison(\"kava: b is spent: it was handed over (loop-take.kava, line 51)\"), v))($kava_live(b))"}
-checked_edits	20	{start=1302, end=1307, text="((v) => (c = $kava_poison(\"kava: c is spent: it was handed over (loop-take.kava, line 51)\"), v))($kava_live(c))"}
-body_wraps	0
 uses	85
 uses	0	{name="keep", index=1, line=5, column=10, role=Bound, code=Ordinary}
 uses	1	{name="text", index=4, line=5, column=19, role=Bound, code=Ordinary}
@@ -171,7 +148,6 @@ bodies_typed	0	{first=7, past=12, typed=false}
 bodies_typed	1	{first=22, past=76, typed=false}
 bodies_typed	2	{first=86, past=170, typed=false}
 bodies_typed	3	{first=180, past=238, typed=false}
-edge_guards	0
 owned_declared	7
 owned_declared	0	{index=24, fixed=false}
 owned_declared	1	{index=88, fixed=false}

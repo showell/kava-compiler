@@ -18,40 +18,6 @@ strip_edits	13	{start=839, end=844, text=""}
 strip_edits	14	{start=934, end=943, text=""}
 strip_edits	15	{start=980, end=989, text=""}
 strip_edits	16	{start=1110, end=1121, text=""}
-checked_edits	32
-checked_edits	0	{start=278, end=286, text=""}
-checked_edits	1	{start=302, end=307, text=""}
-checked_edits	2	{start=332, end=340, text=""}
-checked_edits	3	{start=349, end=354, text=""}
-checked_edits	4	{start=357, end=357, text=" if (!(typeof owner === \"string\")) $kava_fail(\"kava: type owner: string failed (classes.kava, line 8)\"); if (!($kava_is_i64(balance))) $kava_fail(\"kava: type balance: i64 failed (classes.kava, line 8)\");"}
-checked_edits	5	{start=430, end=435, text=""}
-checked_edits	6	{start=436, end=441, text=""}
-checked_edits	7	{start=443, end=443, text=" if (!($kava_is_i64(amount))) $kava_fail(\"kava: type amount: i64 failed (classes.kava, line 12)\");"}
-checked_edits	8	{start=476, end=482, text="{ const result ="}
-checked_edits	9	{start=496, end=496, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (classes.kava, line 12)\"); return result; }"}
-checked_edits	10	{start=513, end=521, text=""}
-checked_edits	11	{start=528, end=534, text="{ const result ="}
-checked_edits	12	{start=571, end=571, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (classes.kava, line 16)\"); return result; }"}
-checked_edits	13	{start=617, end=625, text=""}
-checked_edits	14	{start=652, end=660, text=""}
-checked_edits	15	{start=669, end=674, text=""}
-checked_edits	16	{start=677, end=677, text=" if (!(typeof owner === \"string\")) $kava_fail(\"kava: type owner: string failed (classes.kava, line 23)\"); if (!($kava_is_i64(balance))) $kava_fail(\"kava: type balance: i64 failed (classes.kava, line 23)\");"}
-checked_edits	17	{start=721, end=729, text=""}
-checked_edits	18	{start=736, end=742, text="{ const result ="}
-checked_edits	19	{start=779, end=779, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (classes.kava, line 26)\"); return result; }"}
-checked_edits	20	{start=810, end=821, text=""}
-checked_edits	21	{start=822, end=827, text=""}
-checked_edits	22	{start=839, end=844, text=""}
-checked_edits	23	{start=849, end=849, text=" if (!($kava_is_i64(sum))) $kava_fail(\"kava: type sum: i64 failed (classes.kava, line 32)\");"}
-checked_edits	24	{start=910, end=916, text="{ const result ="}
-checked_edits	25	{start=921, end=921, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (classes.kava, line 31)\"); return result; }"}
-checked_edits	26	{start=934, end=943, text=""}
-checked_edits	27	{start=970, end=970, text=" if (!(ada instanceof Account)) $kava_fail(\"kava: type ada: Account failed (classes.kava, line 37)\");"}
-checked_edits	28	{start=980, end=989, text=""}
-checked_edits	29	{start=1015, end=1015, text=" if (!(bob instanceof Savings)) $kava_fail(\"kava: type bob: Savings failed (classes.kava, line 38)\");"}
-checked_edits	30	{start=1110, end=1121, text=""}
-checked_edits	31	{start=1135, end=1135, text=" if (!((Array.isArray(all) && all.every(($kava_item_1) => $kava_item_1 instanceof Account)))) $kava_fail(\"kava: type all: Account[] failed (classes.kava, line 41)\");"}
-body_wraps	0
 uses	53
 uses	0	{name="Account", index=1, line=5, column=7, role=Bound, code=Ordinary}
 uses	1	{name="owner", index=17, line=8, column=15, role=Bound, code=Ordinary}
@@ -143,8 +109,6 @@ bodies_typed	2	{first=66, past=77, typed=true}
 bodies_typed	3	{first=101, past=108, typed=false}
 bodies_typed	4	{first=115, past=127, typed=true}
 bodies_typed	5	{first=141, past=164, typed=true}
-edge_guards	1
-edge_guards	0	{name="total", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_item_1 instanceof Account))", what="type accounts: Account[]", line=31}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

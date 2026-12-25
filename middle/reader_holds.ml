@@ -59,12 +59,7 @@ let handed_name st ~is_whole ~fix =
   let named = Tokens.next from in
   let name = match (S.token_at st named).kind with Name word when is_whole -> word | _ -> S.refuse st fix in
   (match S.code st with Ordinary -> () | Ghostly | Clausal -> S.refuse st "a ghost or a clause can't hand a value over");
-  let tokens = S.tokens st in
-  let poisoned =
-    Edits.replacement { start = Tokens.start_offset tokens from; stop = Tokens.end_offset tokens named }
-      (Check_texts.handed_over ~file:(S.file st) ~name ~line:(S.token st).position.line)
-  in
-  S.add_edits st ~strip_cuts:[ word_cut st from ] ~checked_edits:[ poisoned ];
+  S.add_cuts st [ word_cut st from ];
   S.add_use st ~index:named ~name ~role:Handed;
   add_argument_hold st named Owned;
   S.set_place st (Tokens.plus from 2)
@@ -87,8 +82,7 @@ let lending_for_change st =
     | _ -> S.refuse st "`inout` lends a variable for change: write `inout <name>`"
   in
   (match S.code st with Ordinary -> () | Ghostly | Clausal -> S.refuse st "a ghost or a clause can't lend a value for change");
-  let cut = word_cut st from in
-  S.add_edits st ~strip_cuts:[ cut ] ~checked_edits:[ Edits.cut cut ];
+  S.add_cuts st [ word_cut st from ];
   S.add_use st ~index:named ~name ~role:Read;
   add_argument_hold st named In_out;
   S.set_place st (Tokens.plus from 2)
@@ -101,14 +95,8 @@ let owned_marked st =
   let name_index = Tokens.plus from 2 in
   let is_named : bool = match (S.token_at st name_index).kind with Name word -> not (Reader_words.is_keyword word) | _ -> false in
   if not is_named then S.refuse st "`own let` and `own const` declare a name: write `own let <name> = ...`";
-  let cut = word_cut st from in
-  let tokens = S.tokens st in
-  let checked =
-    if is_const then [ Edits.cut cut; Edits.replacement { start = Tokens.start_offset tokens declaring; stop = Tokens.end_offset tokens declaring } "let" ]
-    else [ Edits.cut cut ]
-  in
-  S.add_edits st ~strip_cuts:[ cut ] ~checked_edits:checked;
-  let owned = { Reader_facts.name_offset = Tokens.start_offset tokens name_index; is_fixed = is_const } in
+  S.add_cuts st [ word_cut st from ];
+  let owned = { Reader_facts.name_offset = Tokens.start_offset (S.tokens st) name_index; is_fixed = is_const } in
   S.record st (fun b -> { b with owned_declared = owned :: b.owned_declared })
 
 type held_word = Own | Lent | In_out | Unheld
@@ -120,11 +108,6 @@ let held_word st =
   else if S.is_word st "inout" then In_out
   else Unheld
 
-let lent_marked st ~keyword ~first ~place =
-  let tokens = S.tokens st in
-  let text = S.one_line st { first; past = S.at st } in
-  let said = Check_texts.string_literal ("kava: lent " ^ text ^ " failed: it was written (" ^ place ^ ")") in
-  let opened = Edits.replacement { start = Tokens.start_offset tokens keyword; stop = Tokens.start_offset tokens first } "$kava_lend(" in
-  let closed = Edits.insertion (Tokens.end_offset tokens (Tokens.previous (S.at st))) (", " ^ said ^ ")") in
-  S.add_edits st ~strip_cuts:[ word_cut st keyword ] ~checked_edits:[ opened; closed ];
+let lent_marked st ~keyword ~first =
+  S.add_cuts st [ word_cut st keyword ];
   add_argument_hold st first Lent

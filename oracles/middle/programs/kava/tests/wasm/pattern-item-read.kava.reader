@@ -4,14 +4,6 @@ strip_edits	3
 strip_edits	0	{start=151, end=163, text=""}
 strip_edits	1	{start=231, end=239, text=""}
 strip_edits	2	{start=260, end=268, text=""}
-checked_edits	6
-checked_edits	0	{start=151, end=163, text=""}
-checked_edits	1	{start=194, end=194, text=" if (!((Array.isArray(rows) && rows.every(($kava_item_1) => (Array.isArray($kava_item_1) && $kava_item_1.every(($kava_item_2) => typeof $kava_item_2 === \"number\")))))) $kava_fail(\"kava: type rows: number[][] failed (pattern-item-read.kava, line 3)\");"}
-checked_edits	2	{start=231, end=239, text=""}
-checked_edits	3	{start=250, end=250, text=" if (!(typeof a === \"number\")) $kava_fail(\"kava: type a: number failed (pattern-item-read.kava, line 5)\");"}
-checked_edits	4	{start=260, end=268, text=""}
-checked_edits	5	{start=279, end=279, text=" if (!(typeof b === \"number\")) $kava_fail(\"kava: type b: number failed (pattern-item-read.kava, line 6)\");"}
-body_wraps	0
 uses	10
 uses	0	{name="rows", index=1, line=3, column=7, role=Bound, code=Ordinary}
 uses	1	{name="item", index=33, line=4, column=12, role=Bound, code=Ordinary}
@@ -41,7 +33,6 @@ loop_claims	0
 sizes	0
 functions	0
 bodies_typed	0
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

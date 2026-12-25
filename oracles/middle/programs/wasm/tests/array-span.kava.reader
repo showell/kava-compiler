@@ -1,8 +1,6 @@
 kava-reader 1
 file	"array-span.kava"
 strip_edits	0
-checked_edits	0
-body_wraps	0
 uses	100
 uses	0	{name="blend", index=1, line=6, column=10, role=Bound, code=Ordinary}
 uses	1	{name="px", index=3, line=6, column=16, role=Bound, code=Ordinary}
@@ -134,7 +132,6 @@ bodies_typed	3
 bodies_typed	0	{first=14, past=81, typed=false}
 bodies_typed	1	{first=96, past=124, typed=false}
 bodies_typed	2	{first=137, past=190, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

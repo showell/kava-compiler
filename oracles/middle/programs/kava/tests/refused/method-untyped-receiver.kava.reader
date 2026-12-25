@@ -2,10 +2,6 @@ kava-reader 1
 file	"method-untyped-receiver.kava"
 strip_edits	1
 strip_edits	0	{start=221, end=226, text=""}
-checked_edits	2
-checked_edits	0	{start=221, end=226, text=""}
-checked_edits	1	{start=245, end=245, text=" if (!($kava_is_i32(n))) $kava_fail(\"kava: type n: i32 failed (method-untyped-receiver.kava, line 8)\");"}
-body_wraps	0
 uses	8
 uses	0	{name="made", index=1, line=4, column=10, role=Bound, code=Ordinary}
 uses	1	{name="arr", index=16, line=7, column=7, role=Bound, code=Ordinary}
@@ -33,7 +29,6 @@ functions	1
 functions	0	{name="made", first=5, past=14}
 bodies_typed	1
 bodies_typed	0	{first=5, past=14, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

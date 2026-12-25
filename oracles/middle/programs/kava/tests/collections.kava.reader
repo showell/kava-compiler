@@ -19,39 +19,6 @@ strip_edits	14	{start=880, end=890, text=""}
 strip_edits	15	{start=904, end=914, text=""}
 strip_edits	16	{start=1012, end=1022, text=""}
 strip_edits	17	{start=1201, end=1234, text=""}
-checked_edits	31
-checked_edits	0	{start=311, end=321, text=""}
-checked_edits	1	{start=322, end=330, text=""}
-checked_edits	2	{start=342, end=350, text=""}
-checked_edits	3	{start=355, end=355, text=" if (!(typeof sum === \"number\")) $kava_fail(\"kava: type sum: number failed (collections.kava, line 6)\");"}
-checked_edits	4	{start=390, end=396, text="{ const result ="}
-checked_edits	5	{start=401, end=401, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (collections.kava, line 5)\"); return result; }"}
-checked_edits	6	{start=421, end=426, text=""}
-checked_edits	7	{start=427, end=434, text=""}
-checked_edits	8	{start=448, end=455, text=""}
-checked_edits	9	{start=461, end=461, text=" if (!((Array.isArray(out) && out.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail(\"kava: type out: i32[] failed (collections.kava, line 12)\");"}
-checked_edits	10	{start=474, end=479, text=""}
-checked_edits	11	{start=515, end=521, text="{ const result ="}
-checked_edits	12	{start=526, end=526, text=" if (!((Array.isArray(result) && result.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail(\"kava: type result: i32[] failed (collections.kava, line 11)\"); return result; }"}
-checked_edits	13	{start=555, end=588, text=""}
-checked_edits	14	{start=596, end=601, text=""}
-checked_edits	15	{start=602, end=635, text=""}
-checked_edits	16	{start=640, end=646, text="{ const result ="}
-checked_edits	17	{start=707, end=707, text=" if (!(($kava_is_record(result, [\"owner\", \"balance\"]) && typeof result.owner === \"string\" && $kava_is_i64(result.balance)))) $kava_fail(\"kava: type result: { owner: string, balance: i64 } failed (collections.kava, line 17)\"); return result; }"}
-checked_edits	18	{start=735, end=768, text=""}
-checked_edits	19	{start=776, end=781, text=""}
-checked_edits	20	{start=782, end=788, text=""}
-checked_edits	21	{start=844, end=879, text=""}
-checked_edits	22	{start=880, end=890, text=""}
-checked_edits	23	{start=904, end=914, text=""}
-checked_edits	24	{start=920, end=920, text=" if (!((Array.isArray(out) && out.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type out: string[] failed (collections.kava, line 26)\");"}
-checked_edits	25	{start=989, end=995, text="{ const result ="}
-checked_edits	26	{start=1000, end=1000, text=" if (!((Array.isArray(result) && result.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type result: string[] failed (collections.kava, line 25)\"); return result; }"}
-checked_edits	27	{start=1012, end=1022, text=""}
-checked_edits	28	{start=1037, end=1037, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type xs: number[] failed (collections.kava, line 31)\");"}
-checked_edits	29	{start=1201, end=1234, text=""}
-checked_edits	30	{start=1268, end=1268, text=" if (!(($kava_is_record(account, [\"owner\", \"balance\"]) && typeof account.owner === \"string\" && $kava_is_i64(account.balance)))) $kava_fail(\"kava: type account: { owner: string, balance: i64 } failed (collections.kava, line 36)\");"}
-body_wraps	0
 uses	84
 uses	0	{name="total", index=1, line=5, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=5, column=16, role=Bound, code=Ordinary}
@@ -186,12 +153,6 @@ bodies_typed	1	{first=46, past=83, typed=true}
 bodies_typed	2	{first=114, past=131, typed=true}
 bodies_typed	3	{first=154, past=160, typed=true}
 bodies_typed	4	{first=183, past=218, typed=true}
-edge_guards	5
-edge_guards	0	{name="total", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => typeof $kava_item_1 === \"number\"))", what="type xs: number[]", line=5}]}
-edge_guards	1	{name="evens", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type n: i32", line=11}]}
-edge_guards	2	{name="withdraw", guards=[{position=0, test="($kava_is_record($kava_a[0], [\"owner\", \"balance\"]) && typeof $kava_a[0].owner === \"string\" && $kava_is_i64($kava_a[0].balance))", what="type account: { owner: string, balance: i64 }", line=17}, {position=1, test="$kava_is_i64($kava_a[1])", what="type amount: i64", line=17}]}
-edge_guards	3	{name="deposit", guards=[{position=0, test="($kava_is_record($kava_a[0], [\"owner\", \"balance\"]) && typeof $kava_a[0].owner === \"string\" && $kava_is_i64($kava_a[0].balance))", what="type account: { owner: string, balance: i64 }", line=21}, {position=1, test="$kava_is_i64($kava_a[1])", what="type amount: i64", line=21}]}
-edge_guards	4	{name="names", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"first\", \"last\"]) && typeof $kava_item_1.first === \"string\" && typeof $kava_item_1.last === \"string\")))", what="type people: { first: string, last: string }[]", line=25}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

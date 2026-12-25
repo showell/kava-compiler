@@ -6,16 +6,6 @@ strip_edits	1	{start=473, end=478, text=""}
 strip_edits	2	{start=479, end=484, text=""}
 strip_edits	3	{start=499, end=504, text=""}
 strip_edits	4	{start=583, end=590, text=""}
-checked_edits	8
-checked_edits	0	{start=463, end=470, text=""}
-checked_edits	1	{start=473, end=478, text=""}
-checked_edits	2	{start=479, end=484, text=""}
-checked_edits	3	{start=499, end=504, text=""}
-checked_edits	4	{start=557, end=563, text="{ const result ="}
-checked_edits	5	{start=573, end=573, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (array-pop-proved-loop.kava, line 7)\"); return result; }"}
-checked_edits	6	{start=583, end=590, text=""}
-checked_edits	7	{start=606, end=606, text=" if (!((Array.isArray(a) && a.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type a: i64[] failed (array-pop-proved-loop.kava, line 14)\");"}
-body_wraps	0
 uses	17
 uses	0	{name="shrink", index=1, line=7, column=10, role=Bound, code=Ordinary}
 uses	1	{name="a", index=3, line=7, column=17, role=Bound, code=Ordinary}
@@ -53,8 +43,6 @@ functions	1
 functions	0	{name="shrink", first=16, past=52}
 bodies_typed	1
 bodies_typed	0	{first=16, past=52, typed=true}
-edge_guards	1
-edge_guards	0	{name="shrink", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type a: i64[]", line=7}, {position=1, test="$kava_is_i64($kava_a[1])", what="type n: i64", line=7}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

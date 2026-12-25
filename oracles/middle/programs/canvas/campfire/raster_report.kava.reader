@@ -6,19 +6,6 @@ strip_edits	1	{start=376, end=386, text=""}
 strip_edits	2	{start=415, end=425, text=""}
 strip_edits	3	{start=478, end=486, text=""}
 strip_edits	4	{start=624, end=634, text=""}
-checked_edits	11
-checked_edits	0	{start=353, end=363, text=""}
-checked_edits	1	{start=376, end=386, text=""}
-checked_edits	2	{start=402, end=402, text=" if (!((Array.isArray(out) && out.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type out: string[] failed (raster_report.kava, line 8)\");"}
-checked_edits	3	{start=415, end=425, text=""}
-checked_edits	4	{start=438, end=438, text=" if (!((Array.isArray(times) && times.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type times: number[] failed (raster_report.kava, line 9)\");"}
-checked_edits	5	{start=478, end=486, text=""}
-checked_edits	6	{start=508, end=508, text=" if (!((Array.isArray(polys) && polys.every(($kava_item_1) => $kava_item_1 instanceof Poly)))) $kava_fail(\"kava: type polys: Poly[] failed (raster_report.kava, line 11)\");"}
-checked_edits	7	{start=598, end=604, text="{ const result ="}
-checked_edits	8	{start=609, end=609, text=" if (!((Array.isArray(result) && result.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type result: string[] failed (raster_report.kava, line 7)\"); return result; }"}
-checked_edits	9	{start=624, end=634, text=""}
-checked_edits	10	{start=646, end=646, text=" if (!((Array.isArray(lines) && lines.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type lines: string[] failed (raster_report.kava, line 17)\");"}
-body_wraps	0
 uses	23
 uses	0	{name="report", index=1, line=7, column=10, role=Bound, code=Ordinary}
 uses	1	{name="out", index=10, line=8, column=8, role=Bound, code=Ordinary}
@@ -69,7 +56,6 @@ functions	1
 functions	0	{name="report", first=9, past=85}
 bodies_typed	1
 bodies_typed	0	{first=9, past=85, typed=true}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

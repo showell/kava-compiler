@@ -1,8 +1,6 @@
 kava-reader 1
 file	"integer-ops.kava"
 strip_edits	0
-checked_edits	0
-body_wraps	0
 uses	116
 uses	0	{name="digit", index=1, line=6, column=10, role=Bound, code=Ordinary}
 uses	1	{name="bits", index=3, line=6, column=16, role=Bound, code=Ordinary}
@@ -166,7 +164,6 @@ functions	1	{name="count_below", first=25, past=60}
 bodies_typed	2
 bodies_typed	0	{first=8, past=18, typed=false}
 bodies_typed	1	{first=25, past=60, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

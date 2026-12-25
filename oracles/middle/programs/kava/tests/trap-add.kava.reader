@@ -5,15 +5,6 @@ strip_edits	0	{start=171, end=176, text=""}
 strip_edits	1	{start=179, end=184, text=""}
 strip_edits	2	{start=185, end=190, text=""}
 strip_edits	3	{start=222, end=227, text=""}
-checked_edits	7
-checked_edits	0	{start=171, end=176, text=""}
-checked_edits	1	{start=179, end=184, text=""}
-checked_edits	2	{start=185, end=190, text=""}
-checked_edits	3	{start=195, end=201, text="{ const result ="}
-checked_edits	4	{start=208, end=208, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (trap-add.kava, line 3)\"); return result; }"}
-checked_edits	5	{start=222, end=227, text=""}
-checked_edits	6	{start=241, end=241, text=" if (!($kava_is_i32(most))) $kava_fail(\"kava: type most: i32 failed (trap-add.kava, line 7)\");"}
-body_wraps	0
 uses	12
 uses	0	{name="add", index=1, line=3, column=10, role=Bound, code=Ordinary}
 uses	1	{name="a", index=3, line=3, column=14, role=Bound, code=Ordinary}
@@ -43,8 +34,6 @@ functions	1
 functions	0	{name="add", first=14, past=19}
 bodies_typed	1
 bodies_typed	0	{first=14, past=19, typed=true}
-edge_guards	1
-edge_guards	0	{name="add", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type a: i32", line=3}, {position=1, test="$kava_is_i32($kava_a[1])", what="type b: i32", line=3}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

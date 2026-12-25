@@ -7,15 +7,6 @@ strip_edits	2	{start=606, end=610, text=""}
 strip_edits	3	{start=1144, end=1148, text=""}
 strip_edits	4	{start=1153, end=1161, text=""}
 strip_edits	5	{start=1238, end=1242, text=""}
-checked_edits	7
-checked_edits	0	{start=447, end=451, text=""}
-checked_edits	1	{start=499, end=503, text=""}
-checked_edits	2	{start=606, end=610, text=""}
-checked_edits	3	{start=1144, end=1148, text=""}
-checked_edits	4	{start=1153, end=1161, text=""}
-checked_edits	5	{start=1172, end=1172, text=" if (!(typeof t === \"string\")) $kava_fail(\"kava: type t: string failed (appends.kava, line 33)\");"}
-checked_edits	6	{start=1238, end=1243, text="((v) => (s = $kava_poison(\"kava: s is spent: it was handed over (appends.kava, line 36)\"), v))($kava_live(s))"}
-body_wraps	0
 uses	111
 uses	0	{name="keep", index=1, line=7, column=10, role=Bound, code=Ordinary}
 uses	1	{name="text", index=4, line=7, column=19, role=Bound, code=Ordinary}
@@ -172,7 +163,6 @@ bodies_typed	3
 bodies_typed	0	{first=7, past=12, typed=false}
 bodies_typed	1	{first=22, past=45, typed=false}
 bodies_typed	2	{first=51, past=377, typed=false}
-edge_guards	0
 owned_declared	2
 owned_declared	0	{index=53, fixed=false}
 owned_declared	1	{index=237, fixed=false}

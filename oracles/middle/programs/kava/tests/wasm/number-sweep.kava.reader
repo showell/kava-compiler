@@ -8,22 +8,6 @@ strip_edits	3	{start=806, end=811, text=""}
 strip_edits	4	{start=856, end=864, text=""}
 strip_edits	5	{start=941, end=946, text=""}
 strip_edits	6	{start=1122, end=1130, text=""}
-checked_edits	14
-checked_edits	0	{start=677, end=682, text=""}
-checked_edits	1	{start=696, end=696, text=" if (!($kava_is_i64(m))) $kava_fail(\"kava: type m: i64 failed (number-sweep.kava, line 12)\");"}
-checked_edits	2	{start=705, end=710, text=""}
-checked_edits	3	{start=722, end=722, text=" if (!($kava_is_i64(seed))) $kava_fail(\"kava: type seed: i64 failed (number-sweep.kava, line 13)\");"}
-checked_edits	4	{start=732, end=737, text=""}
-checked_edits	5	{start=742, end=742, text=" if (!($kava_is_i32(count))) $kava_fail(\"kava: type count: i32 failed (number-sweep.kava, line 14)\");"}
-checked_edits	6	{start=806, end=811, text=""}
-checked_edits	7	{start=819, end=819, text=" if (!($kava_is_i64(top))) $kava_fail(\"kava: type top: i64 failed (number-sweep.kava, line 17)\");"}
-checked_edits	8	{start=856, end=864, text=""}
-checked_edits	9	{start=900, end=900, text=" if (!(typeof x === \"number\")) $kava_fail(\"kava: type x: number failed (number-sweep.kava, line 19)\");"}
-checked_edits	10	{start=941, end=946, text=""}
-checked_edits	11	{start=966, end=966, text=" if (!($kava_is_i64(steps))) $kava_fail(\"kava: type steps: i64 failed (number-sweep.kava, line 21)\");"}
-checked_edits	12	{start=1122, end=1130, text=""}
-checked_edits	13	{start=1157, end=1157, text=" if (!(typeof sign === \"number\")) $kava_fail(\"kava: type sign: number failed (number-sweep.kava, line 31)\");"}
-body_wraps	0
 uses	45
 uses	0	{name="m", index=1, line=12, column=7, role=Bound, code=Ordinary}
 uses	1	{name="seed", index=8, line=13, column=5, role=Bound, code=Ordinary}
@@ -92,7 +76,6 @@ loop_claims	0
 sizes	0
 functions	0
 bodies_typed	0
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

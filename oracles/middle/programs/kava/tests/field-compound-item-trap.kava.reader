@@ -7,19 +7,6 @@ strip_edits	2	{start=294, end=308, text=""}
 strip_edits	3	{start=311, end=316, text=""}
 strip_edits	4	{start=317, end=329, text=""}
 strip_edits	5	{start=382, end=387, text=""}
-checked_edits	11
-checked_edits	0	{start=226, end=240, text=""}
-checked_edits	1	{start=254, end=254, text=" if (!((Array.isArray(rs) && rs.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"f\"]) && $kava_is_i32($kava_item_1.f)))))) $kava_fail(\"kava: type rs: { f: i32 }[] failed (field-compound-item-trap.kava, line 4)\");"}
-checked_edits	2	{start=263, end=270, text=""}
-checked_edits	3	{start=277, end=277, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail(\"kava: type xs: i32[] failed (field-compound-item-trap.kava, line 5)\");"}
-checked_edits	4	{start=294, end=308, text=""}
-checked_edits	5	{start=311, end=316, text=""}
-checked_edits	6	{start=317, end=329, text=""}
-checked_edits	7	{start=361, end=367, text="{ const result ="}
-checked_edits	8	{start=374, end=374, text=" if (!(($kava_is_record(result, [\"f\"]) && $kava_is_i32(result.f)))) $kava_fail(\"kava: type result: { f: i32 } failed (field-compound-item-trap.kava, line 6)\"); return result; }"}
-checked_edits	9	{start=382, end=387, text=""}
-checked_edits	10	{start=392, end=392, text=" if (!($kava_is_i32(i))) $kava_fail(\"kava: type i: i32 failed (field-compound-item-trap.kava, line 10)\");"}
-body_wraps	0
 uses	17
 uses	0	{name="rs", index=1, line=4, column=7, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=20, line=5, column=7, role=Bound, code=Ordinary}
@@ -55,8 +42,6 @@ functions	1
 functions	0	{name="pick", first=54, past=67}
 bodies_typed	1
 bodies_typed	0	{first=54, past=67, typed=true}
-edge_guards	1
-edge_guards	0	{name="pick", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"f\"]) && $kava_is_i32($kava_item_1.f))))", what="type ys: { f: i32 }[]", line=6}, {position=1, test="$kava_is_i32($kava_a[1])", what="type k: i32", line=6}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

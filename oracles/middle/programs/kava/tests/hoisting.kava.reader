@@ -8,21 +8,6 @@ strip_edits	3	{start=395, end=400, text=""}
 strip_edits	4	{start=435, end=441, text=""}
 strip_edits	5	{start=442, end=447, text=""}
 strip_edits	6	{start=491, end=496, text=""}
-checked_edits	13
-checked_edits	0	{start=281, end=287, text=""}
-checked_edits	1	{start=305, end=305, text=" if (!(($kava_is_record(first, [\"a\", \"b\"]) && $kava_is_i32(first.a) && $kava_is_i32(first.b)))) $kava_fail(\"kava: type first: Pair failed (hoisting.kava, line 5)\");"}
-checked_edits	2	{start=340, end=371, text=""}
-checked_edits	3	{start=389, end=394, text=""}
-checked_edits	4	{start=395, end=400, text=""}
-checked_edits	5	{start=405, end=411, text="{ const result ="}
-checked_edits	6	{start=418, end=418, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (hoisting.kava, line 8)\"); return result; }"}
-checked_edits	7	{start=435, end=441, text=""}
-checked_edits	8	{start=442, end=447, text=""}
-checked_edits	9	{start=452, end=458, text="{ const result ="}
-checked_edits	10	{start=477, end=477, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (hoisting.kava, line 11)\"); return result; }"}
-checked_edits	11	{start=491, end=496, text=""}
-checked_edits	12	{start=501, end=501, text=" if (!($kava_is_i32(extra))) $kava_fail(\"kava: type extra: i32 failed (hoisting.kava, line 14)\");"}
-body_wraps	0
 uses	19
 uses	0	{name="first", index=1, line=5, column=7, role=Bound, code=Ordinary}
 uses	1	{name="print_line", index=15, line=6, column=1, role=Read, code=Ordinary}
@@ -63,9 +48,6 @@ functions	1	{name="sum", first=66, past=77}
 bodies_typed	2
 bodies_typed	0	{first=50, past=55, typed=true}
 bodies_typed	1	{first=66, past=77, typed=true}
-edge_guards	2
-edge_guards	0	{name="double", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type x: i32", line=8}]}
-edge_guards	1	{name="sum", guards=[{position=0, test="($kava_is_record($kava_a[0], [\"a\", \"b\"]) && $kava_is_i32($kava_a[0].a) && $kava_is_i32($kava_a[0].b))", what="type p: Pair", line=11}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

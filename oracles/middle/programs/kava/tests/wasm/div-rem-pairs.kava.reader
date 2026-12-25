@@ -43,83 +43,6 @@ strip_edits	38	{start=1262, end=1267, text=""}
 strip_edits	39	{start=1285, end=1290, text=""}
 strip_edits	40	{start=1324, end=1329, text=""}
 strip_edits	41	{start=1365, end=1370, text=""}
-checked_edits	75
-checked_edits	0	{start=356, end=361, text=""}
-checked_edits	1	{start=364, end=369, text=""}
-checked_edits	2	{start=370, end=375, text=""}
-checked_edits	3	{start=387, end=392, text=""}
-checked_edits	4	{start=411, end=411, text=" if (!($kava_is_i64(q))) $kava_fail(\"kava: type q: i64 failed (div-rem-pairs.kava, line 7)\");"}
-checked_edits	5	{start=421, end=426, text=""}
-checked_edits	6	{start=435, end=435, text=" if (!($kava_is_i64(r))) $kava_fail(\"kava: type r: i64 failed (div-rem-pairs.kava, line 8)\");"}
-checked_edits	7	{start=438, end=444, text="{ const result ="}
-checked_edits	8	{start=458, end=458, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (div-rem-pairs.kava, line 6)\"); return result; }"}
-checked_edits	9	{start=479, end=484, text=""}
-checked_edits	10	{start=487, end=492, text=""}
-checked_edits	11	{start=493, end=498, text=""}
-checked_edits	12	{start=510, end=515, text=""}
-checked_edits	13	{start=524, end=524, text=" if (!($kava_is_i64(r))) $kava_fail(\"kava: type r: i64 failed (div-rem-pairs.kava, line 12)\");"}
-checked_edits	14	{start=534, end=539, text=""}
-checked_edits	15	{start=558, end=558, text=" if (!($kava_is_i64(q))) $kava_fail(\"kava: type q: i64 failed (div-rem-pairs.kava, line 13)\");"}
-checked_edits	16	{start=561, end=567, text="{ const result ="}
-checked_edits	17	{start=581, end=581, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (div-rem-pairs.kava, line 11)\"); return result; }"}
-checked_edits	18	{start=602, end=607, text=""}
-checked_edits	19	{start=610, end=615, text=""}
-checked_edits	20	{start=616, end=621, text=""}
-checked_edits	21	{start=633, end=638, text=""}
-checked_edits	22	{start=657, end=657, text=" if (!($kava_is_i64(q))) $kava_fail(\"kava: type q: i64 failed (div-rem-pairs.kava, line 17)\");"}
-checked_edits	23	{start=667, end=672, text=""}
-checked_edits	24	{start=681, end=681, text=" if (!($kava_is_i64(r))) $kava_fail(\"kava: type r: i64 failed (div-rem-pairs.kava, line 18)\");"}
-checked_edits	25	{start=684, end=690, text="{ const result ="}
-checked_edits	26	{start=704, end=704, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (div-rem-pairs.kava, line 16)\"); return result; }"}
-checked_edits	27	{start=730, end=735, text=""}
-checked_edits	28	{start=738, end=743, text=""}
-checked_edits	29	{start=744, end=749, text=""}
-checked_edits	30	{start=761, end=766, text=""}
-checked_edits	31	{start=775, end=775, text=" if (!($kava_is_i64(r))) $kava_fail(\"kava: type r: i64 failed (div-rem-pairs.kava, line 22)\");"}
-checked_edits	32	{start=785, end=790, text=""}
-checked_edits	33	{start=809, end=809, text=" if (!($kava_is_i64(q))) $kava_fail(\"kava: type q: i64 failed (div-rem-pairs.kava, line 23)\");"}
-checked_edits	34	{start=812, end=818, text="{ const result ="}
-checked_edits	35	{start=832, end=832, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (div-rem-pairs.kava, line 21)\"); return result; }"}
-checked_edits	36	{start=852, end=857, text=""}
-checked_edits	37	{start=860, end=865, text=""}
-checked_edits	38	{start=866, end=871, text=""}
-checked_edits	39	{start=883, end=888, text=""}
-checked_edits	40	{start=907, end=907, text=" if (!($kava_is_i32(q))) $kava_fail(\"kava: type q: i32 failed (div-rem-pairs.kava, line 27)\");"}
-checked_edits	41	{start=917, end=922, text=""}
-checked_edits	42	{start=931, end=931, text=" if (!($kava_is_i32(r))) $kava_fail(\"kava: type r: i32 failed (div-rem-pairs.kava, line 28)\");"}
-checked_edits	43	{start=934, end=940, text="{ const result ="}
-checked_edits	44	{start=954, end=954, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (div-rem-pairs.kava, line 26)\"); return result; }"}
-checked_edits	45	{start=975, end=980, text=""}
-checked_edits	46	{start=983, end=988, text=""}
-checked_edits	47	{start=989, end=994, text=""}
-checked_edits	48	{start=1006, end=1011, text=""}
-checked_edits	49	{start=1030, end=1030, text=" if (!($kava_is_i64(q))) $kava_fail(\"kava: type q: i64 failed (div-rem-pairs.kava, line 32)\");"}
-checked_edits	50	{start=1053, end=1058, text=""}
-checked_edits	51	{start=1067, end=1067, text=" if (!($kava_is_i64(r))) $kava_fail(\"kava: type r: i64 failed (div-rem-pairs.kava, line 34)\");"}
-checked_edits	52	{start=1070, end=1076, text="{ const result ="}
-checked_edits	53	{start=1090, end=1090, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (div-rem-pairs.kava, line 31)\"); return result; }"}
-checked_edits	54	{start=1111, end=1116, text=""}
-checked_edits	55	{start=1119, end=1124, text=""}
-checked_edits	56	{start=1125, end=1130, text=""}
-checked_edits	57	{start=1142, end=1147, text=""}
-checked_edits	58	{start=1166, end=1166, text=" if (!($kava_is_i64(q))) $kava_fail(\"kava: type q: i64 failed (div-rem-pairs.kava, line 38)\");"}
-checked_edits	59	{start=1176, end=1181, text=""}
-checked_edits	60	{start=1190, end=1190, text=" if (!($kava_is_i64(r))) $kava_fail(\"kava: type r: i64 failed (div-rem-pairs.kava, line 39)\");"}
-checked_edits	61	{start=1193, end=1199, text="{ const result ="}
-checked_edits	62	{start=1213, end=1213, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (div-rem-pairs.kava, line 37)\"); return result; }"}
-checked_edits	63	{start=1231, end=1236, text=""}
-checked_edits	64	{start=1239, end=1244, text=""}
-checked_edits	65	{start=1245, end=1250, text=""}
-checked_edits	66	{start=1262, end=1267, text=""}
-checked_edits	67	{start=1272, end=1272, text=" if (!($kava_is_i64(sum))) $kava_fail(\"kava: type sum: i64 failed (div-rem-pairs.kava, line 43)\");"}
-checked_edits	68	{start=1285, end=1290, text=""}
-checked_edits	69	{start=1324, end=1329, text=""}
-checked_edits	70	{start=1348, end=1348, text=" if (!($kava_is_i64(row))) $kava_fail(\"kava: type row: i64 failed (div-rem-pairs.kava, line 45)\");"}
-checked_edits	71	{start=1365, end=1370, text=""}
-checked_edits	72	{start=1379, end=1379, text=" if (!($kava_is_i64(column))) $kava_fail(\"kava: type column: i64 failed (div-rem-pairs.kava, line 46)\");"}
-checked_edits	73	{start=1423, end=1429, text="{ const result ="}
-checked_edits	74	{start=1434, end=1434, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (div-rem-pairs.kava, line 42)\"); return result; }"}
-body_wraps	0
 uses	157
 uses	0	{name="forward", index=1, line=6, column=10, role=Bound, code=Ordinary}
 uses	1	{name="a", index=3, line=6, column=18, role=Bound, code=Ordinary}
@@ -334,15 +257,6 @@ bodies_typed	4	{first=186, past=214, typed=true}
 bodies_typed	5	{first=229, past=263, typed=true}
 bodies_typed	6	{first=278, past=306, typed=true}
 bodies_typed	7	{first=321, past=381, typed=true}
-edge_guards	8
-edge_guards	0	{name="forward", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type a: i64", line=6}, {position=1, test="$kava_is_i64($kava_a[1])", what="type b: i64", line=6}]}
-edge_guards	1	{name="reverse", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type a: i64", line=11}, {position=1, test="$kava_is_i64($kava_a[1])", what="type b: i64", line=11}]}
-edge_guards	2	{name="floored", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type a: i64", line=16}, {position=1, test="$kava_is_i64($kava_a[1])", what="type b: i64", line=16}]}
-edge_guards	3	{name="flooredAfter", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type a: i64", line=21}, {position=1, test="$kava_is_i64($kava_a[1])", what="type b: i64", line=21}]}
-edge_guards	4	{name="narrow", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type a: i32", line=26}, {position=1, test="$kava_is_i32($kava_a[1])", what="type b: i32", line=26}]}
-edge_guards	5	{name="written", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type a: i64", line=31}, {position=1, test="$kava_is_i64($kava_a[1])", what="type b: i64", line=31}]}
-edge_guards	6	{name="crossed", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type a: i64", line=37}, {position=1, test="$kava_is_i64($kava_a[1])", what="type b: i64", line=37}]}
-edge_guards	7	{name="walk", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type n: i64", line=42}, {position=1, test="$kava_is_i64($kava_a[1])", what="type w: i64", line=42}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

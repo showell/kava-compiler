@@ -1,0 +1,51 @@
+-- scripts/no_javascript_lint.shale: the compiler writes no JavaScript of
+-- its own (Steve 12-22: "we simply don't need JavaScript anywhere in the
+-- compiler"; q341). From the repository's root:
+--
+--   shale scripts/no_javascript_lint.shale
+--
+-- It fails on a tracked .strip.js or .strip.refusal file anywhere, and on
+-- a tracked .ml or .mli under the compiler's layers (front_end/, middle/,
+-- lowering_facts/, wasm/, x86/) holding JavaScript text a writer would
+-- emit: `$kava_`, `console.log(` or a `"Math.` string. The VM interprets
+-- JavaScript, so vm/ is not read, and neither is a check or a test.
+-- HELD lists each file allowed one of the texts, with its reason; a held
+-- file that no longer holds one fails too, so a hold goes with its use.
+
+const WHO = "scripts/no_javascript_lint.shale"
+const LAYERS = {"front_end", "middle", "lowering_facts", "wasm", "x86"}
+const TEXTS = {"$kava_", "console.log(", "\"Math."}
+const HELD = {
+  ["front_end/ast.ml"] = "Ast.js_spelling, kava's builtin names as JavaScript's, which the VM's method calls and the refusal of a JavaScript spelling read until the VM reads kava's tree (q339)",
+}
+
+function main()
+  local outputs = trim(must(run({"git", "ls-files", "*.strip.js", "*.strip.refusal"}, {timeout_ms = 30000, whole = 1000000})).out)
+  local wrong = {}
+  if outputs ~= "" then push(wrong, "a strip's output is tracked: " .. join(take(lines(outputs), 3), ", ")) end
+  local argv = {"git", "ls-files", "--"}
+  for layer in LAYERS do
+    push(argv, layer .. "/*.ml")
+    push(argv, layer .. "/*.mli")
+  end
+  local files = lines(trim(must(run(argv, {timeout_ms = 30000, whole = 1000000})).out))
+  local held_met = {}
+  for f in files do
+    local text = read(f)
+    for t in TEXTS do
+      if contains(text, t) then
+        if has_key(HELD, f) then held_met[f] = true else push(wrong, f .. " holds `" .. t .. "`, JavaScript a writer would emit") end
+      end
+    end
+  end
+  for f in keys(HELD) do
+    if not has_key(held_met, f) then push(wrong, WHO .. "'s HELD names " .. f .. ", which holds none of the texts now: drop its line") end
+  end
+  if #wrong > 0 then
+    for w in wrong do print(w) end
+    fail(WHO .. ": " .. #wrong .. " places hold the compiler's JavaScript (above)")
+  end
+  print("ok   no-JavaScript lint: " .. #files .. " files of the compiler's layers write no JavaScript, " .. #keys(HELD) .. " held; no strip output tracked")
+end
+
+main()

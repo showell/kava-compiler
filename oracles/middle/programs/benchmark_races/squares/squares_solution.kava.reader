@@ -15,32 +15,6 @@ strip_edits	10	{start=1194, end=1199, text=""}
 strip_edits	11	{start=1405, end=1410, text=""}
 strip_edits	12	{start=1470, end=1475, text=""}
 strip_edits	13	{start=1995, end=2144, text=""}
-checked_edits	24
-checked_edits	0	{start=836, end=847, text=""}
-checked_edits	1	{start=854, end=859, text=""}
-checked_edits	2	{start=860, end=865, text=""}
-checked_edits	3	{start=866, end=866, text="/* "}
-checked_edits	4	{start=902, end=902, text=" */"}
-checked_edits	5	{start=916, end=921, text=""}
-checked_edits	6	{start=926, end=926, text=" if (!($kava_is_i64(count))) $kava_fail(\"kava: type count: i64 failed (squares_solution.kava, line 16)\");"}
-checked_edits	7	{start=945, end=950, text=""}
-checked_edits	8	{start=966, end=966, text=" if (!($kava_is_i64(cell_count))) $kava_fail(\"kava: type cell_count: i64 failed (squares_solution.kava, line 17)\");"}
-checked_edits	9	{start=979, end=984, text=""}
-checked_edits	10	{start=1048, end=1053, text=""}
-checked_edits	11	{start=1076, end=1076, text=" if (!($kava_is_i64(row))) $kava_fail(\"kava: type row: i64 failed (squares_solution.kava, line 20)\");"}
-checked_edits	12	{start=1093, end=1098, text=""}
-checked_edits	13	{start=1111, end=1111, text=" if (!($kava_is_i64(left))) $kava_fail(\"kava: type left: i64 failed (squares_solution.kava, line 21)\");"}
-checked_edits	14	{start=1132, end=1137, text=""}
-checked_edits	15	{start=1194, end=1199, text=""}
-checked_edits	16	{start=1215, end=1215, text=" if (!($kava_is_i64(side))) $kava_fail(\"kava: type side: i64 failed (squares_solution.kava, line 23)\");"}
-checked_edits	17	{start=1405, end=1410, text=""}
-checked_edits	18	{start=1441, end=1441, text=" if (!($kava_is_i64(bottom_left))) $kava_fail(\"kava: type bottom_left: i64 failed (squares_solution.kava, line 27)\");"}
-checked_edits	19	{start=1470, end=1475, text=""}
-checked_edits	20	{start=1497, end=1497, text=" if (!($kava_is_i64(bottom_right))) $kava_fail(\"kava: type bottom_right: i64 failed (squares_solution.kava, line 28)\");"}
-checked_edits	21	{start=1625, end=1631, text="{ const result ="}
-checked_edits	22	{start=1638, end=1638, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (squares_solution.kava, line 15)\"); return result; }"}
-checked_edits	23	{start=1995, end=2013, text="function $kava_size_count_squares"}
-body_wraps	0
 uses	66
 uses	0	{name="count_squares", index=1, line=15, column=10, role=Bound, code=Ordinary}
 uses	1	{name="cells", index=3, line=15, column=24, role=Bound, code=Ordinary}
@@ -133,7 +107,7 @@ loop_bodies	2	{line=45, first=215, past=222}
 sites	1
 sites	0	{index=217, kind=Called("push")}
 cost_claims	1
-cost_claims	0	{name="count_squares", claim={over=Over({class=Quadratic, size={text="cells.length + width", terms=[Plain({root="cells", measure=Length}), Plain({root="width", measure=Value})]}}), token=15, line=15, column=59}, body=Framed({open=904, close=1639}), kind=Function, parameters=[{name=Named("cells"), shape=Typed(Items(boolean), "boolean[]"), hold=Shared, rest=false, line=15, index=3}, {name=Named("width"), shape=Typed(i64, "i64"), hold=Shared, rest=false, line=15, index=9}], result_said=true, bound_to=""}
+cost_claims	0	{name="count_squares", claim={over=Over({class=Quadratic, size={text="cells.length + width", terms=[Plain({root="cells", measure=Length}), Plain({root="width", measure=Value})]}}), token=15, line=15, column=59}, body=Framed({open=904, close=1639}), kind=Function, parameters=[{name=Named("cells"), shape=Typed(Items(boolean), "boolean[]"), hold=Shared, rest=false, index=3}, {name=Named("width"), shape=Typed(i64, "i64"), hold=Shared, rest=false, index=9}], result_said=true, bound_to=""}
 loop_claims	0
 sizes	1
 sizes	0	"count_squares"
@@ -142,8 +116,6 @@ functions	0	{name="count_squares", first=25, past=179}
 bodies_typed	2
 bodies_typed	0	{first=25, past=179, typed=true}
 bodies_typed	1	{first=186, past=229, typed=false}
-edge_guards	1
-edge_guards	0	{name="count_squares", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => typeof $kava_item_1 === \"boolean\"))", what="type cells: boolean[]", line=15}, {position=1, test="$kava_is_i64($kava_a[1])", what="type width: i64", line=15}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

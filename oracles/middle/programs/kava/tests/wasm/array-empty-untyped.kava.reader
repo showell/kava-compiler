@@ -3,11 +3,6 @@ file	"array-empty-untyped.kava"
 strip_edits	2
 strip_edits	0	{start=119, end=129, text=""}
 strip_edits	1	{start=263, end=268, text=""}
-checked_edits	3
-checked_edits	0	{start=119, end=129, text=""}
-checked_edits	1	{start=165, end=165, text=" if (!((Array.isArray(DISTRICTS) && DISTRICTS.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type DISTRICTS: string[] failed (array-empty-untyped.kava, line 3)\");"}
-checked_edits	2	{start=263, end=268, text=""}
-body_wraps	0
 uses	24
 uses	0	{name="DISTRICTS", index=1, line=3, column=7, role=Bound, code=Ordinary}
 uses	1	{name="eldest", index=16, line=4, column=7, role=Bound, code=Ordinary}
@@ -59,7 +54,6 @@ functions	1
 functions	0	{name="print_untyped", first=92, past=102}
 bodies_typed	1
 bodies_typed	0	{first=92, past=102, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

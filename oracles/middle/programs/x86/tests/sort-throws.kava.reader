@@ -1,8 +1,6 @@
 kava-reader 1
 file	"sort-throws.kava"
 strip_edits	0
-checked_edits	0
-body_wraps	0
 uses	29
 uses	0	{name="a", index=1, line=3, column=7, role=Bound, code=Ordinary}
 uses	1	{name="a", index=13, line=5, column=3, role=Read, code=Ordinary}
@@ -53,7 +51,6 @@ functions	0
 bodies_typed	2
 bodies_typed	0	{first=24, past=46, typed=false}
 bodies_typed	1	{first=93, past=100, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

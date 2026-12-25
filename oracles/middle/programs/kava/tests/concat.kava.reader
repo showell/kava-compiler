@@ -12,29 +12,6 @@ strip_edits	7	{start=569, end=576, text=""}
 strip_edits	8	{start=591, end=598, text=""}
 strip_edits	9	{start=652, end=659, text=""}
 strip_edits	10	{start=678, end=685, text=""}
-checked_edits	21
-checked_edits	0	{start=365, end=372, text=""}
-checked_edits	1	{start=376, end=383, text=""}
-checked_edits	2	{start=384, end=391, text=""}
-checked_edits	3	{start=396, end=402, text="{ const result ="}
-checked_edits	4	{start=428, end=428, text=" if (!((Array.isArray(result) && result.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type result: i64[] failed (concat.kava, line 6)\"); return result; }"}
-checked_edits	5	{start=454, end=464, text=""}
-checked_edits	6	{start=465, end=470, text=""}
-checked_edits	7	{start=485, end=495, text=""}
-checked_edits	8	{start=518, end=518, text=" if (!((Array.isArray(both) && both.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type both: string[] failed (concat.kava, line 11)\");"}
-checked_edits	9	{start=521, end=527, text="{ const result ="}
-checked_edits	10	{start=540, end=540, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (concat.kava, line 10)\"); return result; }"}
-checked_edits	11	{start=561, end=568, text=""}
-checked_edits	12	{start=569, end=576, text=""}
-checked_edits	13	{start=591, end=598, text=""}
-checked_edits	14	{start=609, end=609, text=" if (!((Array.isArray(copy) && copy.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail(\"kava: type copy: i32[] failed (concat.kava, line 16)\");"}
-checked_edits	15	{start=628, end=634, text="{ const result ="}
-checked_edits	16	{start=640, end=640, text=" if (!((Array.isArray(result) && result.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail(\"kava: type result: i32[] failed (concat.kava, line 15)\"); return result; }"}
-checked_edits	17	{start=652, end=659, text=""}
-checked_edits	18	{start=669, end=669, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type xs: i64[] failed (concat.kava, line 21)\");"}
-checked_edits	19	{start=678, end=685, text=""}
-checked_edits	20	{start=692, end=692, text=" if (!((Array.isArray(ns) && ns.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail(\"kava: type ns: i32[] failed (concat.kava, line 22)\");"}
-body_wraps	0
 uses	35
 uses	0	{name="joined", index=1, line=6, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=6, column=17, role=Bound, code=Ordinary}
@@ -103,10 +80,6 @@ bodies_typed	3
 bodies_typed	0	{first=20, past=33, typed=true}
 bodies_typed	1	{first=46, past=65, typed=true}
 bodies_typed	2	{first=80, past=102, typed=true}
-edge_guards	3
-edge_guards	0	{name="joined", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type xs: i64[]", line=6}, {position=1, test="(Array.isArray($kava_a[1]) && $kava_a[1].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type ys: i64[]", line=6}]}
-edge_guards	1	{name="counted", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => typeof $kava_item_1 === \"string\"))", what="type words: string[]", line=10}]}
-edge_guards	2	{name="grown", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i32($kava_item_1)))", what="type xs: i32[]", line=15}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

@@ -11,27 +11,6 @@ strip_edits	6	{start=877, end=882, text=""}
 strip_edits	7	{start=896, end=901, text=""}
 strip_edits	8	{start=1111, end=1119, text=""}
 strip_edits	9	{start=1120, end=1125, text=""}
-checked_edits	19
-checked_edits	0	{start=306, end=316, text=""}
-checked_edits	1	{start=362, end=362, text=" if (!((Array.isArray(MAPS) && MAPS.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type MAPS: string[] failed (examples.kava, line 6)\");"}
-checked_edits	2	{start=443, end=451, text=""}
-checked_edits	3	{start=452, end=463, text=""}
-checked_edits	4	{start=479, end=490, text=""}
-checked_edits	5	{start=496, end=496, text=" if (!((Array.isArray(cells) && cells.every(($kava_item_1) => typeof $kava_item_1 === \"boolean\")))) $kava_fail(\"kava: type cells: boolean[] failed (examples.kava, line 10)\");"}
-checked_edits	6	{start=509, end=514, text=""}
-checked_edits	7	{start=661, end=667, text="{ const result ="}
-checked_edits	8	{start=674, end=674, text=" if (!((Array.isArray(result) && result.every(($kava_item_1) => typeof $kava_item_1 === \"boolean\")))) $kava_fail(\"kava: type result: boolean[] failed (examples.kava, line 9)\"); return result; }"}
-checked_edits	9	{start=868, end=876, text=""}
-checked_edits	10	{start=877, end=882, text=""}
-checked_edits	11	{start=896, end=901, text=""}
-checked_edits	12	{start=924, end=924, text=" if (!($kava_is_i64(end))) $kava_fail(\"kava: type end: i64 failed (examples.kava, line 24)\");"}
-checked_edits	13	{start=927, end=933, text="{ const result ="}
-checked_edits	14	{start=962, end=962, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (examples.kava, line 23)\"); return result; }"}
-checked_edits	15	{start=1111, end=1119, text=""}
-checked_edits	16	{start=1120, end=1125, text=""}
-checked_edits	17	{start=1130, end=1136, text="{ const result ="}
-checked_edits	18	{start=1183, end=1183, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (examples.kava, line 32)\"); return result; }"}
-body_wraps	0
 uses	60
 uses	0	{name="MAPS", index=1, line=6, column=7, role=Bound, code=Ordinary}
 uses	1	{name="process", index=7, line=6, column=24, role=Read, code=Ordinary}
@@ -129,10 +108,6 @@ bodies_typed	3
 bodies_typed	0	{first=34, past=104, typed=true}
 bodies_typed	1	{first=128, past=151, typed=true}
 bodies_typed	2	{first=170, past=184, typed=true}
-edge_guards	3
-edge_guards	0	{name="cells_of", guards=[{position=0, test="typeof $kava_a[0] === \"string\"", what="type text: string", line=9}]}
-edge_guards	1	{name="width_of", guards=[{position=0, test="typeof $kava_a[0] === \"string\"", what="type text: string", line=23}]}
-edge_guards	2	{name="squares_in", guards=[{position=0, test="typeof $kava_a[0] === \"string\"", what="type text: string", line=32}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

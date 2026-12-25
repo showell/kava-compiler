@@ -25,42 +25,6 @@ strip_edits	20	{start=816, end=821, text=""}
 strip_edits	21	{start=840, end=845, text=""}
 strip_edits	22	{start=991, end=998, text=""}
 strip_edits	23	{start=1337, end=1344, text=""}
-checked_edits	34
-checked_edits	0	{start=333, end=340, text=""}
-checked_edits	1	{start=345, end=350, text=""}
-checked_edits	2	{start=356, end=361, text=""}
-checked_edits	3	{start=365, end=370, text=""}
-checked_edits	4	{start=375, end=380, text=""}
-checked_edits	5	{start=381, end=386, text=""}
-checked_edits	6	{start=401, end=406, text=""}
-checked_edits	7	{start=441, end=446, text=""}
-checked_edits	8	{start=461, end=461, text=" if (!($kava_is_i32(d))) $kava_fail(\"kava: type d: i32 failed (array-span.kava, line 8)\");"}
-checked_edits	9	{start=562, end=568, text="{ const result ="}
-checked_edits	10	{start=584, end=584, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (array-span.kava, line 6)\"); return result; }"}
-checked_edits	11	{start=603, end=610, text=""}
-checked_edits	12	{start=615, end=620, text=""}
-checked_edits	13	{start=626, end=631, text=""}
-checked_edits	14	{start=635, end=640, text=""}
-checked_edits	15	{start=643, end=648, text=""}
-checked_edits	16	{start=649, end=654, text=""}
-checked_edits	17	{start=669, end=674, text=""}
-checked_edits	18	{start=715, end=721, text="{ const result ="}
-checked_edits	19	{start=732, end=732, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (array-span.kava, line 17)\"); return result; }"}
-checked_edits	20	{start=757, end=764, text=""}
-checked_edits	21	{start=770, end=775, text=""}
-checked_edits	22	{start=779, end=784, text=""}
-checked_edits	23	{start=791, end=796, text=""}
-checked_edits	24	{start=797, end=802, text=""}
-checked_edits	25	{start=816, end=821, text=""}
-checked_edits	26	{start=827, end=827, text=" if (!($kava_is_i64(found))) $kava_fail(\"kava: type found: i64 failed (array-span.kava, line 22)\");"}
-checked_edits	27	{start=840, end=845, text=""}
-checked_edits	28	{start=967, end=973, text="{ const result ="}
-checked_edits	29	{start=980, end=980, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (array-span.kava, line 21)\"); return result; }"}
-checked_edits	30	{start=991, end=998, text=""}
-checked_edits	31	{start=1020, end=1020, text=" if (!((Array.isArray(px) && px.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail(\"kava: type px: i32[] failed (array-span.kava, line 32)\");"}
-checked_edits	32	{start=1337, end=1344, text=""}
-checked_edits	33	{start=1365, end=1365, text=" if (!((Array.isArray(zs) && zs.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail(\"kava: type zs: i32[] failed (array-span.kava, line 37)\");"}
-body_wraps	0
 uses	100
 uses	0	{name="blend", index=1, line=6, column=10, role=Bound, code=Ordinary}
 uses	1	{name="px", index=3, line=6, column=16, role=Bound, code=Ordinary}
@@ -192,10 +156,6 @@ bodies_typed	3
 bodies_typed	0	{first=28, past=99, typed=true}
 bodies_typed	1	{first=128, past=158, typed=true}
 bodies_typed	2	{first=183, past=240, typed=true}
-edge_guards	3
-edge_guards	0	{name="blend", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i32($kava_item_1)))", what="type px: i32[]", line=6}, {position=1, test="$kava_is_i64($kava_a[1])", what="type row: i64", line=6}, {position=2, test="$kava_is_i64($kava_a[2])", what="type from: i64", line=6}, {position=3, test="$kava_is_i64($kava_a[3])", what="type to: i64", line=6}, {position=4, test="$kava_is_i32($kava_a[4])", what="type add: i32", line=6}]}
-edge_guards	1	{name="fill", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i32($kava_item_1)))", what="type px: i32[]", line=17}, {position=1, test="$kava_is_i64($kava_a[1])", what="type row: i64", line=17}, {position=2, test="$kava_is_i64($kava_a[2])", what="type from: i64", line=17}, {position=3, test="$kava_is_i64($kava_a[3])", what="type to: i64", line=17}, {position=4, test="$kava_is_i32($kava_a[4])", what="type v: i32", line=17}]}
-edge_guards	2	{name="first_over", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i32($kava_item_1)))", what="type px: i32[]", line=21}, {position=1, test="$kava_is_i64($kava_a[1])", what="type from: i64", line=21}, {position=2, test="$kava_is_i64($kava_a[2])", what="type to: i64", line=21}, {position=3, test="$kava_is_i32($kava_a[3])", what="type limit: i32", line=21}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

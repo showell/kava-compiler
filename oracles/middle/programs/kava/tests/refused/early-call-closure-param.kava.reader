@@ -5,16 +5,6 @@ strip_edits	0	{start=82, end=90, text=""}
 strip_edits	1	{start=107, end=115, text=""}
 strip_edits	2	{start=116, end=124, text=""}
 strip_edits	3	{start=186, end=194, text=""}
-checked_edits	7
-checked_edits	0	{start=82, end=90, text=""}
-checked_edits	1	{start=107, end=115, text=""}
-checked_edits	2	{start=116, end=124, text=""}
-checked_edits	3	{start=137, end=143, text="{ const result ="}
-checked_edits	4	{start=153, end=153, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (early-call-closure-param.kava, line 2)\"); return result; }"}
-checked_edits	5	{start=186, end=194, text=""}
-checked_edits	6	{start=199, end=199, text=" if (!(typeof K === \"number\")) $kava_fail(\"kava: type K: number failed (early-call-closure-param.kava, line 8)\");"}
-body_wraps	1
-body_wraps	0	{opened={start=128, end=128, text="{ if (!(typeof K === \"number\")) $kava_fail(\"kava: type K: number failed (early-call-closure-param.kava, line 3)\"); const result = ("}, ended={start=133, end=133, text="); if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (early-call-closure-param.kava, line 3)\"); return result; }"}}
 uses	9
 uses	0	{name="f", index=1, line=2, column=10, role=Bound, code=Ordinary}
 uses	1	{name="g", index=8, line=3, column=9, role=Bound, code=Ordinary}
@@ -44,7 +34,6 @@ functions	0	{name="f", first=7, past=30}
 bodies_typed	2
 bodies_typed	0	{first=18, past=21, typed=true}
 bodies_typed	1	{first=7, past=30, typed=true}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

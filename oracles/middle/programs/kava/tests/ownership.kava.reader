@@ -9,22 +9,6 @@ strip_edits	4	{start=1140, end=1145, text=""}
 strip_edits	5	{start=1216, end=1221, text=""}
 strip_edits	6	{start=1274, end=1279, text=""}
 strip_edits	7	{start=1373, end=1378, text=""}
-checked_edits	14
-checked_edits	0	{start=468, end=472, text=""}
-checked_edits	1	{start=514, end=519, text=""}
-checked_edits	2	{start=524, end=524, text=" xs = $kava_lend(xs, \"kava: lent xs failed: it was written (ownership.kava, line 17)\");"}
-checked_edits	3	{start=748, end=753, text=""}
-checked_edits	4	{start=757, end=757, text=" m = $kava_lend(m, \"kava: lent m failed: it was written (ownership.kava, line 33)\");"}
-checked_edits	5	{start=921, end=930, text="((v) => (items = $kava_poison(\"kava: items is spent: it was handed over (ownership.kava, line 45)\"), v))($kava_live(items))"}
-checked_edits	6	{start=1140, end=1145, text="$kava_lend("}
-checked_edits	7	{start=1150, end=1150, text=", \"kava: lent items failed: it was written (ownership.kava, line 52)\")"}
-checked_edits	8	{start=1216, end=1221, text="$kava_lend("}
-checked_edits	9	{start=1226, end=1226, text=", \"kava: lent spare failed: it was written (ownership.kava, line 54)\")"}
-checked_edits	10	{start=1274, end=1279, text="$kava_lend("}
-checked_edits	11	{start=1298, end=1298, text=", \"kava: lent new Map([[\\\"a\\\", 1]]) failed: it was written (ownership.kava, line 55)\")"}
-checked_edits	12	{start=1373, end=1378, text="$kava_lend("}
-checked_edits	13	{start=1381, end=1381, text=", \"kava: lent ada failed: it was written (ownership.kava, line 57)\")"}
-body_wraps	0
 uses	84
 uses	0	{name="attempt", index=1, line=5, column=10, role=Bound, code=Ordinary}
 uses	1	{name="what", index=3, line=5, column=18, role=Bound, code=Ordinary}
@@ -168,7 +152,6 @@ bodies_typed	11	{first=267, past=272, typed=false}
 bodies_typed	12	{first=281, past=296, typed=false}
 bodies_typed	13	{first=314, past=319, typed=false}
 bodies_typed	14	{first=328, past=342, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	3
 parameter_holds	0	{site=40, holds=[{name="xs", hold=Owned}]}

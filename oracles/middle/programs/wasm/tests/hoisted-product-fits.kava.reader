@@ -1,8 +1,6 @@
 kava-reader 1
 file	"hoisted-product-fits.kava"
 strip_edits	0
-checked_edits	0
-body_wraps	0
 uses	24
 uses	0	{name="at", index=1, line=6, column=10, role=Bound, code=Ordinary}
 uses	1	{name="a", index=3, line=6, column=13, role=Bound, code=Ordinary}
@@ -46,7 +44,6 @@ functions	1
 functions	0	{name="at", first=10, past=40}
 bodies_typed	1
 bodies_typed	0	{first=10, past=40, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

@@ -47,7 +47,7 @@ let shape_fault (shape : Kava_types.shape) ~written ~root use =
 let destructured_names (reader : Reader_facts.t) (costed : costed) =
   let names = Hashtbl.create 16 in
   List.iter
-    (fun (parameter : Check_texts.parameter) ->
+    (fun (parameter : Reader_facts.parameter) ->
       match parameter.name with
       | Named _ -> ()
       | Patterned ->
@@ -60,7 +60,7 @@ let destructured_names (reader : Reader_facts.t) (costed : costed) =
     costed.parameters;
   names
 
-let root_fault (costed : costed) ~named ~(by_name : (string, Check_texts.parameter) Hashtbl.t) ~(destructured : unit -> (string, unit) Hashtbl.t) ~root use =
+let root_fault (costed : costed) ~named ~(by_name : (string, Reader_facts.parameter) Hashtbl.t) ~(destructured : unit -> (string, unit) Hashtbl.t) ~root use =
   let example = match use with Length -> Printf.sprintf "`%s: T[]` for an array of T, or `%s: string`" root root | Value | Subtracted -> Printf.sprintf "`%s: i64`" root in
   let said = if costed.is_result_said then "" else Printf.sprintf "; give %s its result's type too" named in
   match Hashtbl.find_opt by_name root with
@@ -112,7 +112,7 @@ let claims_measured (reader : Reader_facts.t) =
           let destructured () = match !gathered with Some names -> names | None -> let names = destructured_names reader costed in gathered := Some names; names in
           let by_name = Hashtbl.create 16 in
           List.iter
-            (fun (parameter : Check_texts.parameter) ->
+            (fun (parameter : Reader_facts.parameter) ->
               match parameter.name with Named name when not (Hashtbl.mem by_name name) -> Hashtbl.add by_name name parameter | Named _ | Patterned -> ())
             costed.parameters;
           let faults = List.filter_map (fun (root, use) -> match root_fault costed ~named ~by_name ~destructured ~root use with "" -> None | fault -> Some fault) (measured_roots size) in

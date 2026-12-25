@@ -6,17 +6,6 @@ strip_edits	1	{start=33, end=38, text=""}
 strip_edits	2	{start=38, end=61, text=""}
 strip_edits	3	{start=76, end=86, text=""}
 strip_edits	4	{start=270, end=333, text=""}
-checked_edits	9
-checked_edits	0	{start=22, end=32, text=""}
-checked_edits	1	{start=33, end=38, text=""}
-checked_edits	2	{start=39, end=39, text="/* "}
-checked_edits	3	{start=61, end=61, text=" */"}
-checked_edits	4	{start=76, end=86, text=""}
-checked_edits	5	{start=92, end=92, text=" if (!((Array.isArray(seen) && seen.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type seen: string[] failed (cost-constant-receivers.kava, line 2)\");"}
-checked_edits	6	{start=247, end=253, text="{ const result ="}
-checked_edits	7	{start=266, end=266, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-constant-receivers.kava, line 1)\"); return result; }"}
-checked_edits	8	{start=270, end=285, text="function $kava_size_consonants"}
-body_wraps	0
 uses	27
 uses	0	{name="consonants", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=1, column=21, role=Bound, code=Ordinary}
@@ -66,7 +55,7 @@ sites	2	{index=67, kind=Called("index_of")}
 sites	3	{index=76, kind=Called("push")}
 sites	4	{index=101, kind=Called("map")}
 cost_claims	1
-cost_claims	0	{name="consonants", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=11, line=1, column=40}, body=Framed({open=63, close=267}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(string), "string[]"), hold=Shared, rest=false, line=1, index=3}], result_said=true, bound_to=""}
+cost_claims	0	{name="consonants", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=11, line=1, column=40}, body=Framed({open=63, close=267}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(string), "string[]"), hold=Shared, rest=false, index=3}], result_said=true, bound_to=""}
 loop_claims	0
 sizes	1
 sizes	0	"consonants"
@@ -76,8 +65,6 @@ bodies_typed	3
 bodies_typed	0	{first=19, past=87, typed=true}
 bodies_typed	1	{first=107, past=110, typed=false}
 bodies_typed	2	{first=94, past=113, typed=false}
-edge_guards	1
-edge_guards	0	{name="consonants", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => typeof $kava_item_1 === \"string\"))", what="type xs: string[]", line=1}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

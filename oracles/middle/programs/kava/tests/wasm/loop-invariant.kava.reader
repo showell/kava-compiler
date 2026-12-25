@@ -23,43 +23,6 @@ strip_edits	18	{start=741, end=746, text=""}
 strip_edits	19	{start=747, end=752, text=""}
 strip_edits	20	{start=764, end=769, text=""}
 strip_edits	21	{start=787, end=792, text=""}
-checked_edits	35
-checked_edits	0	{start=249, end=254, text=""}
-checked_edits	1	{start=261, end=266, text=""}
-checked_edits	2	{start=267, end=272, text=""}
-checked_edits	3	{start=284, end=289, text=""}
-checked_edits	4	{start=294, end=294, text=" if (!($kava_is_i64(sum))) $kava_fail(\"kava: type sum: i64 failed (loop-invariant.kava, line 6)\");"}
-checked_edits	5	{start=307, end=312, text=""}
-checked_edits	6	{start=349, end=354, text=""}
-checked_edits	7	{start=409, end=415, text="{ const result ="}
-checked_edits	8	{start=420, end=420, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (loop-invariant.kava, line 5)\"); return result; }"}
-checked_edits	9	{start=440, end=445, text=""}
-checked_edits	10	{start=448, end=453, text=""}
-checked_edits	11	{start=454, end=459, text=""}
-checked_edits	12	{start=471, end=476, text=""}
-checked_edits	13	{start=481, end=481, text=" if (!($kava_is_i64(sum))) $kava_fail(\"kava: type sum: i64 failed (loop-invariant.kava, line 13)\");"}
-checked_edits	14	{start=489, end=494, text=""}
-checked_edits	15	{start=499, end=499, text=" if (!($kava_is_i64(j))) $kava_fail(\"kava: type j: i64 failed (loop-invariant.kava, line 14)\");"}
-checked_edits	16	{start=560, end=566, text="{ const result ="}
-checked_edits	17	{start=571, end=571, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (loop-invariant.kava, line 12)\"); return result; }"}
-checked_edits	18	{start=590, end=595, text=""}
-checked_edits	19	{start=598, end=603, text=""}
-checked_edits	20	{start=606, end=611, text=""}
-checked_edits	21	{start=612, end=617, text=""}
-checked_edits	22	{start=629, end=634, text=""}
-checked_edits	23	{start=639, end=639, text=" if (!($kava_is_i64(sum))) $kava_fail(\"kava: type sum: i64 failed (loop-invariant.kava, line 22)\");"}
-checked_edits	24	{start=652, end=657, text=""}
-checked_edits	25	{start=700, end=706, text="{ const result ="}
-checked_edits	26	{start=711, end=711, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (loop-invariant.kava, line 21)\"); return result; }"}
-checked_edits	27	{start=733, end=738, text=""}
-checked_edits	28	{start=741, end=746, text=""}
-checked_edits	29	{start=747, end=752, text=""}
-checked_edits	30	{start=764, end=769, text=""}
-checked_edits	31	{start=774, end=774, text=" if (!($kava_is_i64(sum))) $kava_fail(\"kava: type sum: i64 failed (loop-invariant.kava, line 27)\");"}
-checked_edits	32	{start=787, end=792, text=""}
-checked_edits	33	{start=860, end=866, text="{ const result ="}
-checked_edits	34	{start=871, end=871, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (loop-invariant.kava, line 26)\"); return result; }"}
-body_wraps	0
 uses	66
 uses	0	{name="grid", index=1, line=5, column=10, role=Bound, code=Ordinary}
 uses	1	{name="rows", index=3, line=5, column=15, role=Bound, code=Ordinary}
@@ -166,11 +129,6 @@ bodies_typed	0	{first=14, past=68, typed=true}
 bodies_typed	1	{first=83, past=121, typed=true}
 bodies_typed	2	{first=140, past=176, typed=true}
 bodies_typed	3	{first=191, past=235, typed=true}
-edge_guards	4
-edge_guards	0	{name="grid", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type rows: i64", line=5}, {position=1, test="$kava_is_i64($kava_a[1])", what="type width: i64", line=5}]}
-edge_guards	1	{name="sevens", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type k: i64", line=12}, {position=1, test="$kava_is_i64($kava_a[1])", what="type n: i64", line=12}]}
-edge_guards	2	{name="never", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type a: i64", line=21}, {position=1, test="$kava_is_i64($kava_a[1])", what="type b: i64", line=21}, {position=2, test="$kava_is_i64($kava_a[2])", what="type n: i64", line=21}]}
-edge_guards	3	{name="changing", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type a: i64", line=26}, {position=1, test="$kava_is_i64($kava_a[1])", what="type n: i64", line=26}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

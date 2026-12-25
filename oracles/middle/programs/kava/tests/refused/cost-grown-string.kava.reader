@@ -6,16 +6,6 @@ strip_edits	1	{start=23, end=28, text=""}
 strip_edits	2	{start=28, end=43, text=""}
 strip_edits	3	{start=72, end=77, text=""}
 strip_edits	4	{start=131, end=163, text=""}
-checked_edits	8
-checked_edits	0	{start=17, end=22, text=""}
-checked_edits	1	{start=23, end=28, text=""}
-checked_edits	2	{start=29, end=29, text="/* "}
-checked_edits	3	{start=43, end=43, text=" */"}
-checked_edits	4	{start=72, end=77, text=""}
-checked_edits	5	{start=111, end=117, text="{ const result ="}
-checked_edits	6	{start=127, end=127, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-grown-string.kava, line 1)\"); return result; }"}
-checked_edits	7	{start=131, end=142, text="function $kava_size_copied"}
-body_wraps	0
 uses	14
 uses	0	{name="copied", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="n", index=3, line=1, column=17, role=Bound, code=Ordinary}
@@ -44,7 +34,7 @@ loop_bodies	0	{line=3, first=36, past=42}
 sites	1
 sites	0	{index=38, kind=GrownBy("s")}
 cost_claims	1
-cost_claims	0	{name="copied", claim={over=Over({class=Linear, size={text="n", terms=[Plain({root="n", measure=Value})]}}), token=9, line=1, column=30}, body=Framed({open=45, close=128}), kind=Function, parameters=[{name=Named("n"), shape=Typed(i64, "i64"), hold=Shared, rest=false, line=1, index=3}], result_said=true, bound_to=""}
+cost_claims	0	{name="copied", claim={over=Over({class=Linear, size={text="n", terms=[Plain({root="n", measure=Value})]}}), token=9, line=1, column=30}, body=Framed({open=45, close=128}), kind=Function, parameters=[{name=Named("n"), shape=Typed(i64, "i64"), hold=Shared, rest=false, index=3}], result_said=true, bound_to=""}
 loop_claims	0
 sizes	1
 sizes	0	"copied"
@@ -53,8 +43,6 @@ functions	0	{name="copied", first=15, past=47}
 bodies_typed	2
 bodies_typed	0	{first=15, past=47, typed=true}
 bodies_typed	1	{first=54, past=59, typed=false}
-edge_guards	1
-edge_guards	0	{name="copied", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type n: i64", line=1}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

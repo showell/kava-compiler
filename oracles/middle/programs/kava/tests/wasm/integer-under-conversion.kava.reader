@@ -20,45 +20,6 @@ strip_edits	15	{start=1002, end=1010, text=""}
 strip_edits	16	{start=1268, end=1275, text=""}
 strip_edits	17	{start=1310, end=1317, text=""}
 strip_edits	18	{start=1466, end=1471, text=""}
-checked_edits	37
-checked_edits	0	{start=450, end=455, text=""}
-checked_edits	1	{start=459, end=464, text=""}
-checked_edits	2	{start=465, end=470, text=""}
-checked_edits	3	{start=502, end=508, text="{ const result ="}
-checked_edits	4	{start=511, end=511, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (integer-under-conversion.kava, line 7)\"); return result; }"}
-checked_edits	5	{start=528, end=534, text="{ const result ="}
-checked_edits	6	{start=543, end=543, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (integer-under-conversion.kava, line 7)\"); return result; }"}
-checked_edits	7	{start=546, end=552, text="{ const result ="}
-checked_edits	8	{start=562, end=562, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (integer-under-conversion.kava, line 7)\"); return result; }"}
-checked_edits	9	{start=582, end=587, text=""}
-checked_edits	10	{start=595, end=602, text=""}
-checked_edits	11	{start=603, end=608, text=""}
-checked_edits	12	{start=620, end=625, text=""}
-checked_edits	13	{start=630, end=630, text=" if (!($kava_is_i64(run))) $kava_fail(\"kava: type run: i64 failed (integer-under-conversion.kava, line 13)\");"}
-checked_edits	14	{start=705, end=711, text="{ const result ="}
-checked_edits	15	{start=716, end=716, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (integer-under-conversion.kava, line 12)\"); return result; }"}
-checked_edits	16	{start=736, end=741, text=""}
-checked_edits	17	{start=744, end=749, text=""}
-checked_edits	18	{start=752, end=757, text=""}
-checked_edits	19	{start=758, end=763, text=""}
-checked_edits	20	{start=768, end=774, text="{ const result ="}
-checked_edits	21	{start=837, end=837, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (integer-under-conversion.kava, line 17)\"); return result; }"}
-checked_edits	22	{start=858, end=863, text=""}
-checked_edits	23	{start=864, end=871, text=""}
-checked_edits	24	{start=876, end=882, text="{ const result ="}
-checked_edits	25	{start=962, end=962, text=" if (!((Array.isArray(result) && result.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type result: i64[] failed (integer-under-conversion.kava, line 20)\"); return result; }"}
-checked_edits	26	{start=985, end=993, text=""}
-checked_edits	27	{start=996, end=1001, text=""}
-checked_edits	28	{start=1002, end=1010, text=""}
-checked_edits	29	{start=1015, end=1021, text="{ const result ="}
-checked_edits	30	{start=1053, end=1053, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (integer-under-conversion.kava, line 23)\"); return result; }"}
-checked_edits	31	{start=1268, end=1275, text=""}
-checked_edits	32	{start=1302, end=1302, text=" if (!((Array.isArray(e) && e.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type e: i64[] failed (integer-under-conversion.kava, line 28)\");"}
-checked_edits	33	{start=1310, end=1317, text=""}
-checked_edits	34	{start=1329, end=1329, text=" if (!((Array.isArray(o) && o.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type o: i64[] failed (integer-under-conversion.kava, line 29)\");"}
-checked_edits	35	{start=1466, end=1471, text=""}
-checked_edits	36	{start=1476, end=1476, text=" if (!($kava_is_i64(seven))) $kava_fail(\"kava: type seven: i64 failed (integer-under-conversion.kava, line 32)\");"}
-body_wraps	0
 uses	84
 uses	0	{name="step", index=1, line=7, column=10, role=Bound, code=Ordinary}
 uses	1	{name="run", index=3, line=7, column=15, role=Bound, code=Ordinary}
@@ -177,12 +138,6 @@ bodies_typed	1	{first=60, past=93, typed=true}
 bodies_typed	2	{first=112, past=139, typed=true}
 bodies_typed	3	{first=152, past=185, typed=true}
 bodies_typed	4	{first=200, past=213, typed=true}
-edge_guards	5
-edge_guards	0	{name="step", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type run: i64", line=7}, {position=1, test="$kava_is_i64($kava_a[1])", what="type op: i64", line=7}]}
-edge_guards	1	{name="walked", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type n: i64", line=12}, {position=1, test="(Array.isArray($kava_a[1]) && $kava_a[1].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type places: i64[]", line=12}]}
-edge_guards	2	{name="summed", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type a: i64", line=17}, {position=1, test="$kava_is_i64($kava_a[1])", what="type b: i64", line=17}, {position=2, test="$kava_is_i64($kava_a[2])", what="type c: i64", line=17}]}
-edge_guards	3	{name="edges", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type big: i64", line=20}]}
-edge_guards	4	{name="fractions", guards=[{position=0, test="typeof $kava_a[0] === \"number\"", what="type d: number", line=23}, {position=1, test="$kava_is_i64($kava_a[1])", what="type n: i64", line=23}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

@@ -3,11 +3,6 @@ file	"cost-rest-constant.kava"
 strip_edits	2
 strip_edits	0	{start=17, end=31, text=""}
 strip_edits	1	{start=86, end=123, text=""}
-checked_edits	3
-checked_edits	0	{start=18, end=18, text="/* "}
-checked_edits	1	{start=31, end=31, text=" */"}
-checked_edits	2	{start=86, end=95, text="function $kava_size_main"}
-body_wraps	0
 uses	12
 uses	0	{name="main", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=1, column=15, role=Bound, code=Ordinary}
@@ -33,7 +28,7 @@ bodies	1	{first=30, past=38}
 loop_bodies	0
 sites	0
 cost_claims	1
-cost_claims	0	{name="main", claim={over=Constant, token=5, line=1, column=19}, body=Framed({open=33, close=83}), kind=Function, parameters=[{name=Named("xs"), shape=Untyped, hold=Shared, rest=false, line=1, index=3}], result_said=false, bound_to=""}
+cost_claims	0	{name="main", claim={over=Constant, token=5, line=1, column=19}, body=Framed({open=33, close=83}), kind=Function, parameters=[{name=Named("xs"), shape=Untyped, hold=Shared, rest=false, index=3}], result_said=false, bound_to=""}
 loop_claims	0
 sizes	1
 sizes	0	"main"
@@ -42,7 +37,6 @@ functions	0	{name="main", first=8, past=23}
 bodies_typed	2
 bodies_typed	0	{first=8, past=23, typed=false}
 bodies_typed	1	{first=30, past=38, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

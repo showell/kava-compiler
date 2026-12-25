@@ -7,17 +7,6 @@ strip_edits	2	{start=247, end=252, text=""}
 strip_edits	3	{start=263, end=268, text=""}
 strip_edits	4	{start=274, end=278, text=""}
 strip_edits	5	{start=560, end=564, text=""}
-checked_edits	9
-checked_edits	0	{start=144, end=148, text=""}
-checked_edits	1	{start=227, end=232, text=""}
-checked_edits	2	{start=237, end=237, text=" if (!($kava_is_i32(x))) $kava_fail(\"kava: type x: i32 failed (expect-reads.kava, line 11)\");"}
-checked_edits	3	{start=247, end=252, text=""}
-checked_edits	4	{start=257, end=257, text=" if (!($kava_is_i32(total))) $kava_fail(\"kava: type total: i32 failed (expect-reads.kava, line 12)\");"}
-checked_edits	5	{start=263, end=268, text=""}
-checked_edits	6	{start=273, end=273, text=" if (!($kava_is_i32(n))) $kava_fail(\"kava: type n: i32 failed (expect-reads.kava, line 13)\");"}
-checked_edits	7	{start=274, end=278, text=""}
-checked_edits	8	{start=560, end=565, text="((v) => (s = $kava_poison(\"kava: s is spent: it was handed over (expect-reads.kava, line 26)\"), v))($kava_live(s))"}
-body_wraps	0
 uses	46
 uses	0	{name="kept", index=1, line=3, column=10, role=Bound, code=Ordinary}
 uses	1	{name="t", index=4, line=3, column=19, role=Bound, code=Ordinary}
@@ -91,7 +80,6 @@ bodies_typed	3
 bodies_typed	0	{first=7, past=12, typed=false}
 bodies_typed	1	{first=19, past=24, typed=false}
 bodies_typed	2	{first=170, past=180, typed=false}
-edge_guards	0
 owned_declared	1
 owned_declared	0	{index=48, fixed=false}
 parameter_holds	1

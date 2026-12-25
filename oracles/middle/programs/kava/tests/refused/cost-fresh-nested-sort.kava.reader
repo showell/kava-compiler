@@ -6,17 +6,6 @@ strip_edits	1	{start=21, end=26, text=""}
 strip_edits	2	{start=26, end=52, text=""}
 strip_edits	3	{start=65, end=72, text=""}
 strip_edits	4	{start=198, end=232, text=""}
-checked_edits	9
-checked_edits	0	{start=13, end=20, text=""}
-checked_edits	1	{start=21, end=26, text=""}
-checked_edits	2	{start=27, end=27, text="/* "}
-checked_edits	3	{start=52, end=52, text=" */"}
-checked_edits	4	{start=65, end=72, text=""}
-checked_edits	5	{start=78, end=78, text=" if (!((Array.isArray(ys) && ys.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type ys: i64[] failed (cost-fresh-nested-sort.kava, line 2)\");"}
-checked_edits	6	{start=182, end=188, text="{ const result ="}
-checked_edits	7	{start=195, end=195, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-fresh-nested-sort.kava, line 1)\"); return result; }"}
-checked_edits	8	{start=198, end=204, text="function $kava_size_f"}
-body_wraps	0
 uses	25
 uses	0	{name="f", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=1, column=12, role=Bound, code=Ordinary}
@@ -63,7 +52,7 @@ sites	2
 sites	0	{index=46, kind=Called("push")}
 sites	1	{index=58, kind=Called("sort")}
 cost_claims	1
-cost_claims	0	{name="f", claim={over=Over({class=Quadratic, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=11, line=1, column=28}, body=Framed({open=54, close=196}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=1, index=3}], result_said=true, bound_to=""}
+cost_claims	0	{name="f", claim={over=Over({class=Quadratic, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=11, line=1, column=28}, body=Framed({open=54, close=196}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, index=3}], result_said=true, bound_to=""}
 loop_claims	0
 sizes	1
 sizes	0	"f"
@@ -73,8 +62,6 @@ bodies_typed	3
 bodies_typed	0	{first=66, past=69, typed=false}
 bodies_typed	1	{first=19, past=77, typed=true}
 bodies_typed	2	{first=84, past=92, typed=false}
-edge_guards	1
-edge_guards	0	{name="f", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type xs: i64[]", line=1}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

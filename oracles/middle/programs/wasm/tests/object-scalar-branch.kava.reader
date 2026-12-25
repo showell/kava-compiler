@@ -1,8 +1,6 @@
 kava-reader 1
 file	"object-scalar-branch.kava"
 strip_edits	0
-checked_edits	0
-body_wraps	0
 uses	44
 uses	0	{name="kept", index=1, line=4, column=7, role=Bound, code=Ordinary}
 uses	1	{name="maybe", index=7, line=6, column=10, role=Bound, code=Ordinary}
@@ -77,7 +75,6 @@ functions	1	{name="chosen", first=58, past=84}
 bodies_typed	2
 bodies_typed	0	{first=12, past=51, typed=false}
 bodies_typed	1	{first=58, past=84, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

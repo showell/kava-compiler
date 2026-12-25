@@ -3,11 +3,6 @@ file	"queens_state_check.kava"
 strip_edits	2
 strip_edits	0	{start=344, end=350, text=""}
 strip_edits	1	{start=365, end=375, text=""}
-checked_edits	3
-checked_edits	0	{start=344, end=350, text=""}
-checked_edits	1	{start=365, end=375, text=""}
-checked_edits	2	{start=470, end=470, text=" if (!((Array.isArray(times) && times.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type times: number[] failed (queens_state_check.kava, line 8)\");"}
-body_wraps	0
 uses	13
 uses	0	{name="state_main", index=1, line=7, column=10, role=Bound, code=Ordinary}
 uses	1	{name="times", index=8, line=8, column=8, role=Bound, code=Ordinary}
@@ -41,7 +36,6 @@ functions	1
 functions	0	{name="state_main", first=7, past=104}
 bodies_typed	1
 bodies_typed	0	{first=7, past=104, typed=true}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

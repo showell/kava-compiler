@@ -1,8 +1,6 @@
 kava-reader 1
 file	"int32-items-loops.kava"
 strip_edits	0
-checked_edits	0
-body_wraps	0
 uses	159
 uses	0	{name="sum", index=1, line=7, column=10, role=Bound, code=Ordinary}
 uses	1	{name="st", index=3, line=7, column=14, role=Bound, code=Ordinary}
@@ -224,7 +222,6 @@ bodies_typed	1	{first=62, past=121, typed=false}
 bodies_typed	2	{first=130, past=155, typed=false}
 bodies_typed	3	{first=163, past=308, typed=false}
 bodies_typed	4	{first=454, past=549, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

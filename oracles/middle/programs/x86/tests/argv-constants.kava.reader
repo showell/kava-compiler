@@ -1,8 +1,6 @@
 kava-reader 1
 file	"argv-constants.kava"
 strip_edits	0
-checked_edits	0
-body_wraps	0
 uses	26
 uses	0	{name="ROUNDS", index=1, line=6, column=7, role=Bound, code=Ordinary}
 uses	1	{name="rounds", index=6, line=7, column=7, role=Bound, code=Ordinary}
@@ -49,7 +47,6 @@ functions	1
 functions	0	{name="plusBase", first=62, past=67}
 bodies_typed	1
 bodies_typed	0	{first=62, past=67, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

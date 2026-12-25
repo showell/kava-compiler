@@ -1,8 +1,6 @@
 kava-reader 1
 file	"math-pure.kava"
 strip_edits	0
-checked_edits	0
-body_wraps	0
 uses	98
 uses	0	{name="walked", index=1, line=6, column=10, role=Bound, code=Ordinary}
 uses	1	{name="places", index=3, line=6, column=17, role=Bound, code=Ordinary}
@@ -152,7 +150,6 @@ bodies_typed	3	{first=177, past=197, typed=false}
 bodies_typed	4	{first=168, past=242, typed=false}
 bodies_typed	5	{first=305, past=325, typed=false}
 bodies_typed	6	{first=248, past=364, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

@@ -1,8 +1,6 @@
 kava-reader 1
 file	"array-free.kava"
 strip_edits	0
-checked_edits	0
-body_wraps	0
 uses	307
 uses	0	{name="weighed", index=1, line=8, column=10, role=Bound, code=Ordinary}
 uses	1	{name="a", index=3, line=8, column=18, role=Bound, code=Ordinary}
@@ -454,7 +452,6 @@ bodies_typed	7	{first=594, past=669, typed=false}
 bodies_typed	8	{first=676, past=737, typed=false}
 bodies_typed	9	{first=744, past=815, typed=false}
 bodies_typed	10	{first=822, past=988, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

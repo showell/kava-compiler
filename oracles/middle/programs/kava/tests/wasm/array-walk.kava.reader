@@ -9,23 +9,6 @@ strip_edits	4	{start=535, end=542, text=""}
 strip_edits	5	{start=603, end=608, text=""}
 strip_edits	6	{start=622, end=629, text=""}
 strip_edits	7	{start=651, end=658, text=""}
-checked_edits	15
-checked_edits	0	{start=168, end=175, text=""}
-checked_edits	1	{start=188, end=188, text=" if (!((Array.isArray(a) && a.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail(\"kava: type a: i32[] failed (array-walk.kava, line 4)\");"}
-checked_edits	2	{start=199, end=204, text=""}
-checked_edits	3	{start=301, end=306, text=""}
-checked_edits	4	{start=311, end=311, text=" if (!($kava_is_i32(n))) $kava_fail(\"kava: type n: i32 failed (array-walk.kava, line 7)\");"}
-checked_edits	5	{start=415, end=420, text=""}
-checked_edits	6	{start=425, end=425, text=" if (!($kava_is_i32(s))) $kava_fail(\"kava: type s: i32 failed (array-walk.kava, line 13)\");"}
-checked_edits	7	{start=535, end=542, text=""}
-checked_edits	8	{start=548, end=548, text=" if (!((Array.isArray(e) && e.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail(\"kava: type e: i32[] failed (array-walk.kava, line 20)\");"}
-checked_edits	9	{start=603, end=608, text=""}
-checked_edits	10	{start=613, end=613, text=" if (!($kava_is_i32(pairs))) $kava_fail(\"kava: type pairs: i32 failed (array-walk.kava, line 22)\");"}
-checked_edits	11	{start=622, end=629, text=""}
-checked_edits	12	{start=642, end=642, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail(\"kava: type xs: i32[] failed (array-walk.kava, line 23)\");"}
-checked_edits	13	{start=651, end=658, text=""}
-checked_edits	14	{start=670, end=670, text=" if (!((Array.isArray(ys) && ys.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail(\"kava: type ys: i32[] failed (array-walk.kava, line 24)\");"}
-body_wraps	0
 uses	55
 uses	0	{name="a", index=1, line=4, column=7, role=Bound, code=Ordinary}
 uses	1	{name="i", index=18, line=5, column=10, role=Bound, code=Ordinary}
@@ -122,7 +105,6 @@ loop_claims	0
 sizes	0
 functions	0
 bodies_typed	0
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

@@ -7,20 +7,6 @@ strip_edits	2	{start=507, end=515, text=""}
 strip_edits	3	{start=516, end=521, text=""}
 strip_edits	4	{start=606, end=616, text=""}
 strip_edits	5	{start=732, end=739, text=""}
-checked_edits	12
-checked_edits	0	{start=436, end=472, text=""}
-checked_edits	1	{start=496, end=504, text=""}
-checked_edits	2	{start=507, end=515, text=""}
-checked_edits	3	{start=516, end=521, text=""}
-checked_edits	4	{start=547, end=553, text="{ const result ="}
-checked_edits	5	{start=568, end=568, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (sort-records.kava, line 9)\"); return result; }"}
-checked_edits	6	{start=571, end=577, text="{ const result ="}
-checked_edits	7	{start=590, end=590, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (sort-records.kava, line 9)\"); return result; }"}
-checked_edits	8	{start=606, end=616, text=""}
-checked_edits	9	{start=680, end=680, text=" if (!((Array.isArray(people) && people.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"id\", \"age\"]) && $kava_is_i64($kava_item_1.id) && $kava_is_i32($kava_item_1.age)))))) $kava_fail(\"kava: type people: Person[] failed (sort-records.kava, line 14)\");"}
-checked_edits	10	{start=732, end=739, text=""}
-checked_edits	11	{start=745, end=745, text=" if (!((Array.isArray(ids) && ids.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type ids: i64[] failed (sort-records.kava, line 16)\");"}
-body_wraps	0
 uses	33
 uses	0	{name="byAgeThenId", index=14, line=9, column=10, role=Bound, code=Ordinary}
 uses	1	{name="a", index=16, line=9, column=22, role=Bound, code=Ordinary}
@@ -80,8 +66,6 @@ functions	0	{name="byAgeThenId", first=27, past=55}
 bodies_typed	2
 bodies_typed	0	{first=27, past=55, typed=true}
 bodies_typed	1	{first=105, past=111, typed=false}
-edge_guards	1
-edge_guards	0	{name="byAgeThenId", guards=[{position=0, test="($kava_is_record($kava_a[0], [\"id\", \"age\"]) && $kava_is_i64($kava_a[0].id) && $kava_is_i32($kava_a[0].age))", what="type a: Person", line=9}, {position=1, test="($kava_is_record($kava_a[1], [\"id\", \"age\"]) && $kava_is_i64($kava_a[1].id) && $kava_is_i32($kava_a[1].age))", what="type b: Person", line=9}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

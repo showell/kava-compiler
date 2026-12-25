@@ -15,31 +15,6 @@ strip_edits	10	{start=200, end=223, text=""}
 strip_edits	11	{start=233, end=238, text=""}
 strip_edits	12	{start=285, end=290, text=""}
 strip_edits	13	{start=346, end=380, text=""}
-checked_edits	23
-checked_edits	0	{start=15, end=20, text=""}
-checked_edits	1	{start=21, end=26, text=""}
-checked_edits	2	{start=26, end=42, text=""}
-checked_edits	3	{start=43, end=43, text="/* "}
-checked_edits	4	{start=57, end=57, text=" */"}
-checked_edits	5	{start=67, end=72, text=""}
-checked_edits	6	{start=77, end=77, text=" if (!($kava_is_i32(t))) $kava_fail(\"kava: type t: i32 failed (cost-traced-element.kava, line 2)\");"}
-checked_edits	7	{start=90, end=95, text=""}
-checked_edits	8	{start=120, end=126, text="{ const result ="}
-checked_edits	9	{start=129, end=129, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (cost-traced-element.kava, line 1)\"); return result; }"}
-checked_edits	10	{start=132, end=141, text="function $kava_size_scan"}
-checked_edits	11	{start=176, end=183, text=""}
-checked_edits	12	{start=187, end=194, text=""}
-checked_edits	13	{start=195, end=200, text=""}
-checked_edits	14	{start=201, end=201, text="/* "}
-checked_edits	15	{start=223, end=223, text=" */"}
-checked_edits	16	{start=233, end=238, text=""}
-checked_edits	17	{start=243, end=243, text=" if (!($kava_is_i32(t))) $kava_fail(\"kava: type t: i32 failed (cost-traced-element.kava, line 10)\");"}
-checked_edits	18	{start=285, end=290, text=""}
-checked_edits	19	{start=299, end=299, text=" if (!($kava_is_i32(big))) $kava_fail(\"kava: type big: i32 failed (cost-traced-element.kava, line 12)\");"}
-checked_edits	20	{start=334, end=340, text="{ const result ="}
-checked_edits	21	{start=343, end=343, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (cost-traced-element.kava, line 9)\"); return result; }"}
-checked_edits	22	{start=346, end=352, text="function $kava_size_f"}
-body_wraps	0
 uses	35
 uses	0	{name="scan", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="k", index=3, line=1, column=15, role=Bound, code=Ordinary}
@@ -96,8 +71,8 @@ sites	2
 sites	0	{index=100, kind=Grown("t")}
 sites	1	{index=120, kind=Grown("t")}
 cost_claims	2
-cost_claims	0	{name="scan", claim={over=Over({class=Linear, size={text="k", terms=[Plain({root="k", measure=Value})]}}), token=13, line=1, column=44}, body=Framed({open=59, close=130}), kind=Function, parameters=[{name=Named("k"), shape=Typed(i32, "i32"), hold=Shared, rest=false, line=1, index=3}], result_said=true, bound_to=""}
-cost_claims	1	{name="f", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=78, line=9, column=39}, body=Framed({open=225, close=344}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i32), "i32[]"), hold=Shared, rest=false, line=9, index=64}, {name=Named("ys"), shape=Typed(Items(i32), "i32[]"), hold=Shared, rest=false, line=9, index=70}], result_said=true, bound_to=""}
+cost_claims	0	{name="scan", claim={over=Over({class=Linear, size={text="k", terms=[Plain({root="k", measure=Value})]}}), token=13, line=1, column=44}, body=Framed({open=59, close=130}), kind=Function, parameters=[{name=Named("k"), shape=Typed(i32, "i32"), hold=Shared, rest=false, index=3}], result_said=true, bound_to=""}
+cost_claims	1	{name="f", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=78, line=9, column=39}, body=Framed({open=225, close=344}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i32), "i32[]"), hold=Shared, rest=false, index=64}, {name=Named("ys"), shape=Typed(Items(i32), "i32[]"), hold=Shared, rest=false, index=70}], result_said=true, bound_to=""}
 loop_claims	0
 sizes	2
 sizes	0	"scan"
@@ -110,9 +85,6 @@ bodies_typed	0	{first=19, past=48, typed=true}
 bodies_typed	1	{first=55, past=60, typed=false}
 bodies_typed	2	{first=86, past=130, typed=true}
 bodies_typed	3	{first=137, past=148, typed=false}
-edge_guards	2
-edge_guards	0	{name="scan", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type k: i32", line=1}]}
-edge_guards	1	{name="f", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i32($kava_item_1)))", what="type xs: i32[]", line=9}, {position=1, test="(Array.isArray($kava_a[1]) && $kava_a[1].every(($kava_item_1) => $kava_is_i32($kava_item_1)))", what="type ys: i32[]", line=9}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

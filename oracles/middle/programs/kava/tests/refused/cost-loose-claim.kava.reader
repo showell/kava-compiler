@@ -7,19 +7,6 @@ strip_edits	2	{start=246, end=272, text=""}
 strip_edits	3	{start=287, end=300, text=""}
 strip_edits	4	{start=325, end=335, text=""}
 strip_edits	5	{start=499, end=613, text=""}
-checked_edits	11
-checked_edits	0	{start=225, end=235, text=""}
-checked_edits	1	{start=236, end=246, text=""}
-checked_edits	2	{start=247, end=247, text="/* "}
-checked_edits	3	{start=272, end=272, text=" */"}
-checked_edits	4	{start=287, end=300, text=""}
-checked_edits	5	{start=313, end=313, text=" if (!((seen instanceof Set && Array.from(seen).every(($kava_member_1) => typeof $kava_member_1 === \"string\")))) $kava_fail(\"kava: type seen: Set<string> failed (cost-loose-claim.kava, line 5)\");"}
-checked_edits	6	{start=325, end=335, text=""}
-checked_edits	7	{start=341, end=341, text=" if (!((Array.isArray(out) && out.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type out: string[] failed (cost-loose-claim.kava, line 6)\");"}
-checked_edits	8	{start=424, end=430, text="{ const result ="}
-checked_edits	9	{start=435, end=435, text=" if (!((Array.isArray(result) && result.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type result: string[] failed (cost-loose-claim.kava, line 4)\"); return result; }"}
-checked_edits	10	{start=499, end=510, text="function $kava_size_dedupe"}
-body_wraps	0
 uses	33
 uses	0	{name="dedupe", index=1, line=4, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=4, column=17, role=Bound, code=Ordinary}
@@ -77,7 +64,7 @@ sites	2	{index=72, kind=Called("push")}
 sites	3	{index=111, kind=Called("push")}
 sites	4	{index=144, kind=Called("join")}
 cost_claims	1
-cost_claims	0	{name="dedupe", claim={over=Over({class=Quadratic, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=13, line=4, column=41}, body=Framed({open=274, close=436}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(string), "string[]"), hold=Shared, rest=false, line=4, index=3}], result_said=true, bound_to=""}
+cost_claims	0	{name="dedupe", claim={over=Over({class=Quadratic, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=13, line=4, column=41}, body=Framed({open=274, close=436}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(string), "string[]"), hold=Shared, rest=false, index=3}], result_said=true, bound_to=""}
 loop_claims	0
 sizes	1
 sizes	0	"dedupe"
@@ -86,8 +73,6 @@ functions	0	{name="dedupe", first=21, past=82}
 bodies_typed	2
 bodies_typed	0	{first=21, past=82, typed=true}
 bodies_typed	1	{first=89, past=128, typed=false}
-edge_guards	1
-edge_guards	0	{name="dedupe", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => typeof $kava_item_1 === \"string\"))", what="type xs: string[]", line=4}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

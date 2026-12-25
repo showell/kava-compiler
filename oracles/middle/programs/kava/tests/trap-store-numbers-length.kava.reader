@@ -10,21 +10,6 @@ strip_edits	5	{start=402, end=408, text=""}
 strip_edits	6	{start=418, end=423, text=""}
 strip_edits	7	{start=590, end=596, text=""}
 strip_edits	8	{start=609, end=616, text=""}
-checked_edits	13
-checked_edits	0	{start=308, end=315, text=""}
-checked_edits	1	{start=318, end=323, text=""}
-checked_edits	2	{start=326, end=331, text=""}
-checked_edits	3	{start=332, end=337, text=""}
-checked_edits	4	{start=355, end=361, text="{ const result ="}
-checked_edits	5	{start=372, end=372, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (trap-store-numbers-length.kava, line 5)\"); return result; }"}
-checked_edits	6	{start=394, end=401, text=""}
-checked_edits	7	{start=402, end=408, text=""}
-checked_edits	8	{start=418, end=423, text=""}
-checked_edits	9	{start=428, end=428, text=" if (!($kava_is_i64(i))) $kava_fail(\"kava: type i: i64 failed (trap-store-numbers-length.kava, line 10)\");"}
-checked_edits	10	{start=590, end=596, text=""}
-checked_edits	11	{start=609, end=616, text=""}
-checked_edits	12	{start=626, end=626, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type xs: i64[] failed (trap-store-numbers-length.kava, line 18)\");"}
-body_wraps	0
 uses	39
 uses	0	{name="put", index=1, line=5, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=5, column=14, role=Bound, code=Ordinary}
@@ -92,9 +77,6 @@ bodies_typed	3
 bodies_typed	0	{first=20, past=32, typed=true}
 bodies_typed	1	{first=45, past=80, typed=true}
 bodies_typed	2	{first=88, past=160, typed=true}
-edge_guards	2
-edge_guards	0	{name="put", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type xs: i64[]", line=5}, {position=1, test="$kava_is_i64($kava_a[1])", what="type i: i64", line=5}, {position=2, test="$kava_is_i64($kava_a[2])", what="type v: i64", line=5}]}
-edge_guards	1	{name="doubled", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type xs: i64[]", line=9}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

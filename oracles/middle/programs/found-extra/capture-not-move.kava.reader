@@ -3,10 +3,6 @@ file	"capture-not-move.kava"
 strip_edits	2
 strip_edits	0	{start=119, end=123, text=""}
 strip_edits	1	{start=166, end=170, text=""}
-checked_edits	2
-checked_edits	0	{start=119, end=123, text=""}
-checked_edits	1	{start=166, end=170, text=""}
-body_wraps	0
 uses	13
 uses	0	{name="f", index=1, line=2, column=10, role=Bound, code=Ordinary}
 uses	1	{name="s", index=7, line=3, column=11, role=Bound, code=Ordinary}
@@ -40,7 +36,6 @@ functions	0	{name="f", first=5, past=41}
 bodies_typed	2
 bodies_typed	0	{first=17, past=20, typed=false}
 bodies_typed	1	{first=5, past=41, typed=false}
-edge_guards	0
 owned_declared	2
 owned_declared	0	{index=7, fixed=false}
 owned_declared	1	{index=23, fixed=false}

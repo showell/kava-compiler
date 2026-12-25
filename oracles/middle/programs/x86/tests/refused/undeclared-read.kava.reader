@@ -1,8 +1,6 @@
 kava-reader 1
 file	"undeclared-read.kava"
 strip_edits	0
-checked_edits	0
-body_wraps	0
 uses	2
 uses	0	{name="print_line", index=0, line=2, column=1, role=Read, code=Ordinary}
 uses	1	{name="nothingHere", index=3, line=2, column=15, role=Read, code=Ordinary}
@@ -18,7 +16,6 @@ loop_claims	0
 sizes	0
 functions	0
 bodies_typed	0
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

@@ -7,21 +7,6 @@ strip_edits	2	{start=329, end=334, text=""}
 strip_edits	3	{start=347, end=352, text=""}
 strip_edits	4	{start=370, end=375, text=""}
 strip_edits	5	{start=409, end=414, text=""}
-checked_edits	13
-checked_edits	0	{start=275, end=280, text=""}
-checked_edits	1	{start=281, end=286, text=""}
-checked_edits	2	{start=329, end=334, text=""}
-checked_edits	3	{start=339, end=339, text=" if (!($kava_is_i64(a))) $kava_fail(\"kava: type a: i64 failed (fib-i64-edge.kava, line 9)\");"}
-checked_edits	4	{start=347, end=352, text=""}
-checked_edits	5	{start=357, end=357, text=" if (!($kava_is_i64(b))) $kava_fail(\"kava: type b: i64 failed (fib-i64-edge.kava, line 10)\");"}
-checked_edits	6	{start=370, end=375, text=""}
-checked_edits	7	{start=409, end=414, text=""}
-checked_edits	8	{start=423, end=423, text=" if (!($kava_is_i64(next))) $kava_fail(\"kava: type next: i64 failed (fib-i64-edge.kava, line 12)\");"}
-checked_edits	9	{start=308, end=314, text="{ const result ="}
-checked_edits	10	{start=317, end=317, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (fib-i64-edge.kava, line 5)\"); return result; }"}
-checked_edits	11	{start=455, end=461, text="{ const result ="}
-checked_edits	12	{start=464, end=464, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (fib-i64-edge.kava, line 5)\"); return result; }"}
-body_wraps	0
 uses	21
 uses	0	{name="fib", index=1, line=5, column=10, role=Bound, code=Ordinary}
 uses	1	{name="n", index=3, line=5, column=14, role=Bound, code=Ordinary}
@@ -62,8 +47,6 @@ functions	1
 functions	0	{name="fib", first=10, past=73}
 bodies_typed	1
 bodies_typed	0	{first=10, past=73, typed=true}
-edge_guards	1
-edge_guards	0	{name="fib", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type n: i32", line=5}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

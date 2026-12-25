@@ -9,23 +9,6 @@ strip_edits	4	{start=425, end=435, text=""}
 strip_edits	5	{start=647, end=657, text=""}
 strip_edits	6	{start=855, end=865, text=""}
 strip_edits	7	{start=995, end=1005, text=""}
-checked_edits	15
-checked_edits	0	{start=291, end=296, text=""}
-checked_edits	1	{start=297, end=307, text=""}
-checked_edits	2	{start=323, end=333, text=""}
-checked_edits	3	{start=339, end=339, text=" if (!((Array.isArray(parts) && parts.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type parts: string[] failed (array-join.kava, line 6)\");"}
-checked_edits	4	{start=352, end=357, text=""}
-checked_edits	5	{start=397, end=403, text="{ const result ="}
-checked_edits	6	{start=410, end=410, text=" if (!((Array.isArray(result) && result.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type result: string[] failed (array-join.kava, line 5)\"); return result; }"}
-checked_edits	7	{start=425, end=435, text=""}
-checked_edits	8	{start=462, end=462, text=" if (!((Array.isArray(words) && words.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type words: string[] failed (array-join.kava, line 11)\");"}
-checked_edits	9	{start=647, end=657, text=""}
-checked_edits	10	{start=670, end=670, text=" if (!((Array.isArray(empty) && empty.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type empty: string[] failed (array-join.kava, line 14)\");"}
-checked_edits	11	{start=855, end=865, text=""}
-checked_edits	12	{start=898, end=898, text=" if (!((Array.isArray(odd) && odd.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type odd: string[] failed (array-join.kava, line 18)\");"}
-checked_edits	13	{start=995, end=1005, text=""}
-checked_edits	14	{start=1060, end=1060, text=" if (!((Array.isArray(twice) && twice.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type twice: string[] failed (array-join.kava, line 20)\");"}
-body_wraps	0
 uses	65
 uses	0	{name="digits", index=1, line=5, column=10, role=Bound, code=Ordinary}
 uses	1	{name="n", index=3, line=5, column=17, role=Bound, code=Ordinary}
@@ -134,8 +117,6 @@ functions	1
 functions	0	{name="digits", first=12, past=50}
 bodies_typed	1
 bodies_typed	0	{first=12, past=50, typed=true}
-edge_guards	1
-edge_guards	0	{name="digits", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type n: i32", line=5}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

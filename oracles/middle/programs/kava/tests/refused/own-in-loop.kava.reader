@@ -3,10 +3,6 @@ file	"own-in-loop.kava"
 strip_edits	2
 strip_edits	0	{start=14, end=18, text=""}
 strip_edits	1	{start=102, end=106, text=""}
-checked_edits	2
-checked_edits	0	{start=14, end=18, text=""}
-checked_edits	1	{start=102, end=108, text="((v) => (xs = $kava_poison(\"kava: xs is spent: it was handed over (own-in-loop.kava, line 4)\"), v))($kava_live(xs))"}
-body_wraps	0
 uses	10
 uses	0	{name="keep", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="list", index=4, line=1, column=19, role=Bound, code=Ordinary}
@@ -35,7 +31,6 @@ functions	1
 functions	0	{name="keep", first=7, past=12}
 bodies_typed	1
 bodies_typed	0	{first=7, past=12, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	1
 parameter_holds	0	{site=0, holds=[{name="list", hold=Owned}]}

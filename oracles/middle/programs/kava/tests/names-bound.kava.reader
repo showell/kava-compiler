@@ -16,34 +16,6 @@ strip_edits	11	{start=766, end=771, text=""}
 strip_edits	12	{start=771, end=798, text=""}
 strip_edits	13	{start=798, end=833, text=""}
 strip_edits	14	{start=851, end=856, text=""}
-checked_edits	25
-checked_edits	0	{start=219, end=223, text=""}
-checked_edits	1	{start=227, end=237, text=""}
-checked_edits	2	{start=238, end=246, text=""}
-checked_edits	3	{start=251, end=257, text="{ const result ="}
-checked_edits	4	{start=281, end=281, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (names-bound.kava, line 4)\"); return result; }"}
-checked_edits	5	{start=363, end=367, text=""}
-checked_edits	6	{start=372, end=382, text=""}
-checked_edits	7	{start=391, end=391, text=" if (!((Array.isArray(x) && x.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type x: string[] failed (names-bound.kava, line 9)\");"}
-checked_edits	8	{start=403, end=413, text=""}
-checked_edits	9	{start=422, end=422, text=" if (!((Array.isArray(x) && x.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type x: string[] failed (names-bound.kava, line 11)\");"}
-checked_edits	10	{start=473, end=478, text="((v) => (x = $kava_poison(\"kava: x is spent: it was handed over (names-bound.kava, line 14)\"), v))($kava_live(x))"}
-checked_edits	11	{start=563, end=571, text=""}
-checked_edits	12	{start=576, end=582, text="{ const result ="}
-checked_edits	13	{start=585, end=585, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (names-bound.kava, line 17)\"); return result; }"}
-checked_edits	14	{start=604, end=612, text=""}
-checked_edits	15	{start=652, end=660, text=""}
-checked_edits	16	{start=665, end=665, text=" if (!(typeof K === \"number\")) $kava_fail(\"kava: type K: number failed (names-bound.kava, line 24)\");"}
-checked_edits	17	{start=760, end=765, text=""}
-checked_edits	18	{start=766, end=771, text=""}
-checked_edits	19	{start=771, end=798, text=""}
-checked_edits	20	{start=798, end=833, text=""}
-checked_edits	21	{start=851, end=856, text=""}
-checked_edits	22	{start=864, end=864, text=" if (!($kava_is_i32(m))) $kava_fail(\"kava: type m: i32 failed (names-bound.kava, line 30)\");"}
-checked_edits	23	{start=895, end=901, text="{ const result ="}
-checked_edits	24	{start=904, end=904, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (names-bound.kava, line 28)\"); return result; }"}
-body_wraps	1
-body_wraps	0	{opened={start=616, end=616, text="{  const result = ("}, ended={start=617, end=617, text="); if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (names-bound.kava, line 21)\"); return result; }"}}
 uses	34
 uses	0	{name="keep", index=1, line=4, column=10, role=Bound, code=Ordinary}
 uses	1	{name="text", index=4, line=4, column=19, role=Bound, code=Ordinary}
@@ -106,9 +78,6 @@ bodies_typed	0	{first=13, past=21, typed=true}
 bodies_typed	1	{first=74, past=77, typed=true}
 bodies_typed	2	{first=87, past=88, typed=true}
 bodies_typed	3	{first=141, past=160, typed=true}
-edge_guards	2
-edge_guards	0	{name="keep", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => typeof $kava_item_1 === \"string\"))", what="type text: string[]", line=4}]}
-edge_guards	1	{name="g", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type n: i32", line=28}]}
 owned_declared	1
 owned_declared	0	{index=24, fixed=false}
 parameter_holds	1

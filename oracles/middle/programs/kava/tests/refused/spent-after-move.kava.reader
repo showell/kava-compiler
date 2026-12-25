@@ -2,9 +2,6 @@ kava-reader 1
 file	"spent-after-move.kava"
 strip_edits	1
 strip_edits	0	{start=20, end=24, text=""}
-checked_edits	1
-checked_edits	0	{start=20, end=24, text=""}
-body_wraps	0
 uses	8
 uses	0	{name="main", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="s", index=7, line=2, column=11, role=Bound, code=Ordinary}
@@ -30,7 +27,6 @@ functions	1
 functions	0	{name="main", first=5, past=25}
 bodies_typed	1
 bodies_typed	0	{first=5, past=25, typed=false}
-edge_guards	0
 owned_declared	1
 owned_declared	0	{index=7, fixed=false}
 parameter_holds	0

@@ -8,19 +8,6 @@ strip_edits	3	{start=86, end=121, text=""}
 strip_edits	4	{start=131, end=136, text=""}
 strip_edits	5	{start=154, end=159, text=""}
 strip_edits	6	{start=269, end=316, text=""}
-checked_edits	11
-checked_edits	0	{start=62, end=69, text=""}
-checked_edits	1	{start=73, end=80, text=""}
-checked_edits	2	{start=81, end=86, text=""}
-checked_edits	3	{start=87, end=87, text="/* "}
-checked_edits	4	{start=121, end=121, text=" */"}
-checked_edits	5	{start=131, end=136, text=""}
-checked_edits	6	{start=141, end=141, text=" if (!($kava_is_i64(c))) $kava_fail(\"kava: type c: i64 failed (cost-callback-recursion-named.kava, line 3)\");"}
-checked_edits	7	{start=154, end=159, text=""}
-checked_edits	8	{start=256, end=262, text="{ const result ="}
-checked_edits	9	{start=265, end=265, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-callback-recursion-named.kava, line 2)\"); return result; }"}
-checked_edits	10	{start=269, end=278, text="function $kava_size_main"}
-body_wraps	0
 uses	31
 uses	0	{name="helper", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="t", index=3, line=1, column=17, role=Bound, code=Ordinary}
@@ -68,7 +55,7 @@ loop_bodies	0	{line=4, first=73, past=76}
 sites	1
 sites	0	{index=93, kind=Called("for_each")}
 cost_claims	1
-cost_claims	0	{name="main", claim={over=Over({class=Linear, size={text="xs.length + ys.length", terms=[Plain({root="xs", measure=Length}), Plain({root="ys", measure=Length})]}}), token=36, line=2, column=42}, body=Framed({open=123, close=266}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=2, index=22}, {name=Named("ys"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=2, index=28}], result_said=true, bound_to=""}
+cost_claims	0	{name="main", claim={over=Over({class=Linear, size={text="xs.length + ys.length", terms=[Plain({root="xs", measure=Length}), Plain({root="ys", measure=Length})]}}), token=36, line=2, column=42}, body=Framed({open=123, close=266}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, index=22}, {name=Named("ys"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, index=28}], result_said=true, bound_to=""}
 loop_claims	0
 sizes	1
 sizes	0	"main"
@@ -79,8 +66,6 @@ bodies_typed	3
 bodies_typed	0	{first=6, past=18, typed=false}
 bodies_typed	1	{first=48, past=101, typed=true}
 bodies_typed	2	{first=108, past=121, typed=false}
-edge_guards	1
-edge_guards	0	{name="main", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type xs: i64[]", line=2}, {position=1, test="(Array.isArray($kava_a[1]) && $kava_a[1].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type ys: i64[]", line=2}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

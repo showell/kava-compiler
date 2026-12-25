@@ -3,11 +3,6 @@ file	"holes-d01_typed_throws.kava"
 strip_edits	2
 strip_edits	0	{start=8, end=15, text=""}
 strip_edits	1	{start=34, end=40, text=""}
-checked_edits	3
-checked_edits	0	{start=8, end=15, text=""}
-checked_edits	1	{start=21, end=21, text=" if (!((Array.isArray(XS) && XS.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type XS: i64[] failed (holes-d01_typed_throws.kava, line 1)\");"}
-checked_edits	2	{start=34, end=40, text=""}
-body_wraps	0
 uses	12
 uses	0	{name="XS", index=1, line=1, column=7, role=Bound, code=Ordinary}
 uses	1	{name="t", index=11, line=2, column=10, role=Bound, code=Ordinary}
@@ -40,7 +35,6 @@ functions	1	{name="u", first=26, past=45}
 bodies_typed	2
 bodies_typed	0	{first=17, past=20, typed=true}
 bodies_typed	1	{first=26, past=45, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

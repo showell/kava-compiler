@@ -39,69 +39,6 @@ strip_edits	34	{start=1857, end=1873, text=""}
 strip_edits	35	{start=1919, end=1924, text=""}
 strip_edits	36	{start=1949, end=1957, text=""}
 strip_edits	37	{start=1973, end=1984, text=""}
-checked_edits	60
-checked_edits	0	{start=241, end=274, text=""}
-checked_edits	1	{start=282, end=287, text=""}
-checked_edits	2	{start=288, end=321, text=""}
-checked_edits	3	{start=322, end=343, text=""}
-checked_edits	4	{start=344, end=380, text=""}
-checked_edits	5	{start=381, end=439, text=""}
-checked_edits	6	{start=440, end=469, text=""}
-checked_edits	7	{start=474, end=480, text="{ const result ="}
-checked_edits	8	{start=541, end=541, text=" if (!(($kava_is_record(result, [\"owner\", \"balance\"]) && typeof result.owner === \"string\" && $kava_is_i64(result.balance)))) $kava_fail(\"kava: type result: { owner: string, balance: i64 } failed (contracts.kava, line 4)\"); return result; }"}
-checked_edits	9	{start=561, end=566, text=""}
-checked_edits	10	{start=567, end=572, text=""}
-checked_edits	11	{start=572, end=588, text=""}
-checked_edits	12	{start=588, end=623, text=""}
-checked_edits	13	{start=672, end=708, text=""}
-checked_edits	14	{start=710, end=710, text=" if (!(total === i * (i - 1) / 2)) $kava_fail(\"kava: invariant total === i * (i - 1) / 2 failed (contracts.kava, line 16)\");"}
-checked_edits	15	{start=742, end=748, text="{ const result ="}
-checked_edits	16	{start=755, end=755, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (contracts.kava, line 13)\"); return result; }"}
-checked_edits	17	{start=775, end=803, text=""}
-checked_edits	18	{start=823, end=831, text=""}
-checked_edits	19	{start=834, end=834, text=" if (!(typeof start === \"number\")) $kava_fail(\"kava: type start: number failed (contracts.kava, line 25)\");"}
-checked_edits	20	{start=861, end=861, text="{ const result = undefined; if (!(this.count >= 0)) $kava_fail(\"kava: invariant this.count >= 0 failed (contracts.kava, line 24)\"); } "}
-checked_edits	21	{start=869, end=877, text=""}
-checked_edits	22	{start=905, end=911, text="{ const result ="}
-checked_edits	23	{start=923, end=923, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (contracts.kava, line 28)\"); if (!(this.count >= 0)) $kava_fail(\"kava: invariant this.count >= 0 failed (contracts.kava, line 24)\"); return result; }"}
-checked_edits	24	{start=936, end=960, text=""}
-checked_edits	25	{start=986, end=986, text="{ const result = undefined; if (!(this.count >= 0)) $kava_fail(\"kava: invariant this.count >= 0 failed (contracts.kava, line 24)\"); } "}
-checked_edits	26	{start=1005, end=1009, text=""}
-checked_edits	27	{start=1011, end=1021, text=""}
-checked_edits	28	{start=1024, end=1032, text=""}
-checked_edits	29	{start=1033, end=1047, text=""}
-checked_edits	30	{start=1066, end=1072, text="{ const result ="}
-checked_edits	31	{start=1076, end=1076, text=" if (!((Array.isArray(result) && result.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type result: own number[] failed (contracts.kava, line 37)\"); return result; }"}
-checked_edits	32	{start=1095, end=1100, text=""}
-checked_edits	33	{start=1102, end=1112, text=""}
-checked_edits	34	{start=1113, end=1121, text=""}
-checked_edits	35	{start=1123, end=1123, text=" xs = $kava_lend(xs, \"kava: lent xs failed: it was written (contracts.kava, line 42)\");"}
-checked_edits	36	{start=1169, end=1175, text="{ const result ="}
-checked_edits	37	{start=1178, end=1178, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (contracts.kava, line 42)\"); return result; }"}
-checked_edits	38	{start=1204, end=1214, text=""}
-checked_edits	39	{start=1215, end=1223, text=""}
-checked_edits	40	{start=1224, end=1224, text="/* "}
-checked_edits	41	{start=1246, end=1246, text=" */"}
-checked_edits	42	{start=1268, end=1274, text=""}
-checked_edits	43	{start=1310, end=1310, text="/* "}
-checked_edits	44	{start=1323, end=1323, text=" */"}
-checked_edits	45	{start=1360, end=1366, text=""}
-checked_edits	46	{start=1380, end=1386, text=""}
-checked_edits	47	{start=1463, end=1469, text="{ const result ="}
-checked_edits	48	{start=1476, end=1476, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (contracts.kava, line 48)\"); return result; }"}
-checked_edits	49	{start=1719, end=1724, text="((v) => (a = $kava_poison(\"kava: a is spent: it was handed over (contracts.kava, line 70)\"), v))($kava_live(a))"}
-checked_edits	50	{start=1755, end=1760, text="$kava_lend("}
-checked_edits	51	{start=1761, end=1761, text=", \"kava: lent b failed: it was written (contracts.kava, line 71)\")"}
-checked_edits	52	{start=1840, end=1848, text=""}
-checked_edits	53	{start=1849, end=1857, text=""}
-checked_edits	54	{start=1857, end=1873, text=""}
-checked_edits	55	{start=1919, end=1924, text=""}
-checked_edits	56	{start=1938, end=1938, text=" if (!($kava_is_i32(limit))) $kava_fail(\"kava: type limit: i32 failed (contracts.kava, line 75)\");"}
-checked_edits	57	{start=1949, end=1957, text=""}
-checked_edits	58	{start=1973, end=1984, text=""}
-checked_edits	59	{start=2001, end=2001, text=" if (!(typeof name === \"string\")) $kava_fail(\"kava: type name: string failed (contracts.kava, line 76)\"); if (!((Array.isArray(flags) && flags.every(($kava_item_1) => typeof $kava_item_1 === \"boolean\")))) $kava_fail(\"kava: type flags: boolean[] failed (contracts.kava, line 76)\");"}
-body_wraps	1
-body_wraps	0	{opened={start=1877, end=1877, text="{ if (!(typeof x === \"number\")) $kava_fail(\"kava: type x: number failed (contracts.kava, line 73)\"); const result = ("}, ended={start=1882, end=1882, text="); if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (contracts.kava, line 73)\"); return result; }"}}
 uses	120
 uses	0	{name="withdraw", index=1, line=4, column=10, role=Bound, code=Ordinary}
 uses	1	{name="account", index=3, line=4, column=19, role=Bound, code=Ordinary}
@@ -261,7 +198,7 @@ sites	4	{index=403, kind=Called("down")}
 sites	5	{index=409, kind=Called("down")}
 sites	6	{index=418, kind=Called("up")}
 cost_claims	1
-cost_claims	0	{name="countEvens", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=279, line=48, column=43}, body=Framed({open=1248, close=1477}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(number), "number[]"), hold=Shared, rest=false, line=48, index=271}], result_said=true, bound_to=""}
+cost_claims	0	{name="countEvens", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=279, line=48, column=43}, body=Framed({open=1248, close=1477}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(number), "number[]"), hold=Shared, rest=false, index=271}], result_said=true, bound_to=""}
 loop_claims	1
 loop_claims	0	51
 sizes	0
@@ -281,12 +218,6 @@ bodies_typed	5	{first=224, past=234, typed=true}
 bodies_typed	6	{first=248, past=267, typed=true}
 bodies_typed	7	{first=287, past=345, typed=true}
 bodies_typed	8	{first=499, past=502, typed=true}
-edge_guards	5
-edge_guards	0	{name="withdraw", guards=[{position=0, test="($kava_is_record($kava_a[0], [\"owner\", \"balance\"]) && typeof $kava_a[0].owner === \"string\" && $kava_is_i64($kava_a[0].balance))", what="type account: { owner: string, balance: i64 }", line=4}, {position=1, test="$kava_is_i64($kava_a[1])", what="type amount: i64", line=4}]}
-edge_guards	1	{name="sumTo", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type n: i32", line=13}]}
-edge_guards	2	{name="push", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => typeof $kava_item_1 === \"number\"))", what="type xs: number[]", line=37}, {position=1, test="typeof $kava_a[1] === \"number\"", what="type x: number", line=37}]}
-edge_guards	3	{name="total", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => typeof $kava_item_1 === \"number\"))", what="type xs: number[]", line=42}]}
-edge_guards	4	{name="countEvens", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => typeof $kava_item_1 === \"number\"))", what="type xs: number[]", line=48}]}
 owned_declared	0
 parameter_holds	2
 parameter_holds	0	{site=204, holds=[{name="xs", hold=Owned}, {name="x", hold=Shared}]}

@@ -4,12 +4,6 @@ strip_edits	3
 strip_edits	0	{start=13, end=21, text=""}
 strip_edits	1	{start=42, end=50, text=""}
 strip_edits	2	{start=65, end=68, text=""}
-checked_edits	4
-checked_edits	0	{start=13, end=21, text=""}
-checked_edits	1	{start=42, end=50, text=""}
-checked_edits	2	{start=65, end=68, text=""}
-checked_edits	3	{start=79, end=79, text=" if (!(a instanceof A)) $kava_fail(\"kava: type a: A failed (class-other-class.kava, line 7)\");"}
-body_wraps	0
 uses	6
 uses	0	{name="A", index=1, line=1, column=7, role=Bound, code=Ordinary}
 uses	1	{name="B", index=11, line=4, column=7, role=Bound, code=Ordinary}
@@ -30,7 +24,6 @@ loop_claims	0
 sizes	0
 functions	0
 bodies_typed	0
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

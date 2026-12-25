@@ -8,18 +8,6 @@ strip_edits	3	{start=588, end=593, text=""}
 strip_edits	4	{start=609, end=614, text=""}
 strip_edits	5	{start=644, end=653, text=""}
 strip_edits	6	{start=675, end=680, text=""}
-checked_edits	10
-checked_edits	0	{start=371, end=376, text=""}
-checked_edits	1	{start=381, end=381, text=" if (!($kava_is_i32(total))) $kava_fail(\"kava: type total: i32 failed (jumps.kava, line 7)\");"}
-checked_edits	2	{start=399, end=404, text=""}
-checked_edits	3	{start=436, end=441, text=""}
-checked_edits	4	{start=588, end=593, text=""}
-checked_edits	5	{start=598, end=598, text=" if (!($kava_is_i32(kept))) $kava_fail(\"kava: type kept: i32 failed (jumps.kava, line 16)\");"}
-checked_edits	6	{start=609, end=614, text=""}
-checked_edits	7	{start=644, end=653, text=""}
-checked_edits	8	{start=662, end=662, text=" if (!(typeof skip === \"boolean\")) $kava_fail(\"kava: type skip: boolean failed (jumps.kava, line 18)\");"}
-checked_edits	9	{start=675, end=680, text=""}
-body_wraps	0
 uses	32
 uses	0	{name="total", index=1, line=7, column=5, role=Bound, code=Ordinary}
 uses	1	{name="i", index=12, line=8, column=17, role=Bound, code=Ordinary}
@@ -75,7 +63,6 @@ loop_claims	0
 sizes	0
 functions	0
 bodies_typed	0
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

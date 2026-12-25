@@ -2,10 +2,6 @@ kava-reader 1
 file	"item-callback-kept.kava"
 strip_edits	1
 strip_edits	0	{start=0, end=4, text=""}
-checked_edits	2
-checked_edits	0	{start=0, end=4, text=""}
-checked_edits	1	{start=4, end=9, text="let"}
-body_wraps	0
 uses	10
 uses	0	{name="rows", index=2, line=1, column=11, role=Bound, code=Ordinary}
 uses	1	{name="out", index=15, line=2, column=7, role=Bound, code=Ordinary}
@@ -34,7 +30,6 @@ sizes	0
 functions	0
 bodies_typed	1
 bodies_typed	0	{first=28, past=34, typed=false}
-edge_guards	0
 owned_declared	1
 owned_declared	0	{index=2, fixed=true}
 parameter_holds	0

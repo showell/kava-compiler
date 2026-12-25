@@ -5,15 +5,6 @@ strip_edits	0	{start=17, end=24, text=""}
 strip_edits	1	{start=25, end=32, text=""}
 strip_edits	2	{start=32, end=55, text=""}
 strip_edits	3	{start=104, end=142, text=""}
-checked_edits	7
-checked_edits	0	{start=17, end=24, text=""}
-checked_edits	1	{start=25, end=32, text=""}
-checked_edits	2	{start=33, end=33, text="/* "}
-checked_edits	3	{start=55, end=55, text=" */"}
-checked_edits	4	{start=90, end=96, text="{ const result ="}
-checked_edits	5	{start=100, end=100, text=" if (!((Array.isArray(result) && result.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type result: i64[] failed (cost-unpriced-method.kava, line 1)\"); return result; }"}
-checked_edits	6	{start=104, end=114, text="function $kava_size_pairs"}
-body_wraps	0
 uses	13
 uses	0	{name="pairs", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=1, column=16, role=Bound, code=Ordinary}
@@ -40,7 +31,7 @@ loop_bodies	0
 sites	1
 sites	0	{index=23, kind=Called("flat_map")}
 cost_claims	1
-cost_claims	0	{name="pairs", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=13, line=1, column=34}, body=Framed({open=57, close=101}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=1, index=3}], result_said=true, bound_to=""}
+cost_claims	0	{name="pairs", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=13, line=1, column=34}, body=Framed({open=57, close=101}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, index=3}], result_said=true, bound_to=""}
 loop_claims	0
 sizes	1
 sizes	0	"pairs"
@@ -50,8 +41,6 @@ bodies_typed	3
 bodies_typed	0	{first=29, past=34, typed=false}
 bodies_typed	1	{first=21, past=39, typed=true}
 bodies_typed	2	{first=46, past=54, typed=false}
-edge_guards	1
-edge_guards	0	{name="pairs", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type xs: i64[]", line=1}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

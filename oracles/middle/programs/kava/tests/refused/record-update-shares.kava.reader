@@ -4,13 +4,6 @@ strip_edits	3
 strip_edits	0	{start=56, end=96, text=""}
 strip_edits	1	{start=106, end=111, text=""}
 strip_edits	2	{start=149, end=154, text=""}
-checked_edits	5
-checked_edits	0	{start=56, end=96, text=""}
-checked_edits	1	{start=106, end=111, text=""}
-checked_edits	2	{start=139, end=139, text=" if (!(($kava_is_record(one, [\"items\", \"count\"]) && (Array.isArray(one.items) && one.items.every(($kava_item_1) => $kava_is_i64($kava_item_1))) && $kava_is_i64(one.count)))) $kava_fail(\"kava: type one: Bag failed (record-update-shares.kava, line 3)\");"}
-checked_edits	3	{start=149, end=154, text=""}
-checked_edits	4	{start=178, end=178, text=" if (!(($kava_is_record(two, [\"items\", \"count\"]) && (Array.isArray(two.items) && two.items.every(($kava_item_1) => $kava_is_i64($kava_item_1))) && $kava_is_i64(two.count)))) $kava_fail(\"kava: type two: Bag failed (record-update-shares.kava, line 4)\");"}
-body_wraps	0
 uses	5
 uses	0	{name="one", index=16, line=3, column=7, role=Bound, code=Ordinary}
 uses	1	{name="two", index=33, line=4, column=7, role=Bound, code=Ordinary}
@@ -32,7 +25,6 @@ loop_claims	0
 sizes	0
 functions	0
 bodies_typed	0
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

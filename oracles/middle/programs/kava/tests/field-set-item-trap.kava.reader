@@ -7,19 +7,6 @@ strip_edits	2	{start=578, end=592, text=""}
 strip_edits	3	{start=595, end=600, text=""}
 strip_edits	4	{start=601, end=613, text=""}
 strip_edits	5	{start=666, end=671, text=""}
-checked_edits	11
-checked_edits	0	{start=510, end=524, text=""}
-checked_edits	1	{start=538, end=538, text=" if (!((Array.isArray(rs) && rs.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"f\"]) && $kava_is_i32($kava_item_1.f)))))) $kava_fail(\"kava: type rs: { f: i32 }[] failed (field-set-item-trap.kava, line 8)\");"}
-checked_edits	2	{start=547, end=554, text=""}
-checked_edits	3	{start=561, end=561, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail(\"kava: type xs: i32[] failed (field-set-item-trap.kava, line 9)\");"}
-checked_edits	4	{start=578, end=592, text=""}
-checked_edits	5	{start=595, end=600, text=""}
-checked_edits	6	{start=601, end=613, text=""}
-checked_edits	7	{start=645, end=651, text="{ const result ="}
-checked_edits	8	{start=658, end=658, text=" if (!(($kava_is_record(result, [\"f\"]) && $kava_is_i32(result.f)))) $kava_fail(\"kava: type result: { f: i32 } failed (field-set-item-trap.kava, line 10)\"); return result; }"}
-checked_edits	9	{start=666, end=671, text=""}
-checked_edits	10	{start=676, end=676, text=" if (!($kava_is_i32(i))) $kava_fail(\"kava: type i: i32 failed (field-set-item-trap.kava, line 14)\");"}
-body_wraps	0
 uses	17
 uses	0	{name="rs", index=1, line=8, column=7, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=20, line=9, column=7, role=Bound, code=Ordinary}
@@ -55,8 +42,6 @@ functions	1
 functions	0	{name="pick", first=54, past=67}
 bodies_typed	1
 bodies_typed	0	{first=54, past=67, typed=true}
-edge_guards	1
-edge_guards	0	{name="pick", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"f\"]) && $kava_is_i32($kava_item_1.f))))", what="type ys: { f: i32 }[]", line=10}, {position=1, test="$kava_is_i32($kava_a[1])", what="type k: i32", line=10}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

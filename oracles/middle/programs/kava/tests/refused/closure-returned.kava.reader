@@ -2,10 +2,6 @@ kava-reader 1
 file	"closure-returned.kava"
 strip_edits	1
 strip_edits	0	{start=379, end=386, text=""}
-checked_edits	2
-checked_edits	0	{start=379, end=386, text=""}
-checked_edits	1	{start=392, end=392, text=" if (!((Array.isArray(sums) && sums.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail(\"kava: type sums: i32[] failed (closure-returned.kava, line 15)\");"}
-body_wraps	0
 uses	22
 uses	0	{name="makeChecksum", index=1, line=3, column=10, role=Bound, code=Ordinary}
 uses	1	{name="sum", index=6, line=4, column=7, role=Bound, code=Ordinary}
@@ -58,7 +54,6 @@ bodies_typed	3
 bodies_typed	0	{first=17, past=41, typed=false}
 bodies_typed	1	{first=48, past=49, typed=false}
 bodies_typed	2	{first=5, past=52, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

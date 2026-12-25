@@ -1,8 +1,6 @@
 kava-reader 1
 file	"integer-select.kava"
 strip_edits	0
-checked_edits	0
-body_wraps	0
 uses	226
 uses	0	{name="BASE", index=1, line=11, column=7, role=Bound, code=Ordinary}
 uses	1	{name="carry", index=6, line=13, column=10, role=Bound, code=Ordinary}
@@ -316,7 +314,6 @@ bodies_typed	15	{first=326, past=401, typed=false}
 bodies_typed	16	{first=408, past=443, typed=false}
 bodies_typed	17	{first=449, past=508, typed=false}
 bodies_typed	18	{first=517, past=572, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

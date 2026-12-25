@@ -7,20 +7,6 @@ strip_edits	2	{start=689, end=694, text=""}
 strip_edits	3	{start=785, end=797, text=""}
 strip_edits	4	{start=798, end=806, text=""}
 strip_edits	5	{start=818, end=826, text=""}
-checked_edits	12
-checked_edits	0	{start=664, end=673, text=""}
-checked_edits	1	{start=674, end=679, text=""}
-checked_edits	2	{start=689, end=694, text=""}
-checked_edits	3	{start=699, end=699, text=" if (!($kava_is_i64(t))) $kava_fail(\"kava: type t: i64 failed (loop-head-default.kava, line 12)\");"}
-checked_edits	4	{start=752, end=758, text="{ const result ="}
-checked_edits	5	{start=761, end=761, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (loop-head-default.kava, line 11)\"); return result; }"}
-checked_edits	6	{start=785, end=797, text=""}
-checked_edits	7	{start=798, end=806, text=""}
-checked_edits	8	{start=818, end=826, text=""}
-checked_edits	9	{start=832, end=832, text=" if (!(typeof out === \"string\")) $kava_fail(\"kava: type out: string failed (loop-head-default.kava, line 18)\");"}
-checked_edits	10	{start=911, end=917, text="{ const result ="}
-checked_edits	11	{start=922, end=922, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (loop-head-default.kava, line 17)\"); return result; }"}
-body_wraps	0
 uses	25
 uses	0	{name="firsts", index=1, line=11, column=10, role=Bound, code=Ordinary}
 uses	1	{name="grid", index=3, line=11, column=17, role=Bound, code=Ordinary}
@@ -75,9 +61,6 @@ functions	1	{name="labels", first=60, past=94}
 bodies_typed	2
 bodies_typed	0	{first=14, past=45, typed=true}
 bodies_typed	1	{first=60, past=94, typed=true}
-edge_guards	2
-edge_guards	0	{name="firsts", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => (Array.isArray($kava_item_1) && $kava_item_1.every(($kava_item_2) => $kava_is_i64($kava_item_2)))))", what="type grid: i64[][]", line=11}]}
-edge_guards	1	{name="labels", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => (Array.isArray($kava_item_1) && $kava_item_1.every(($kava_item_2) => typeof $kava_item_2 === \"string\"))))", what="type rows: string[][]", line=17}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

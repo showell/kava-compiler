@@ -4,13 +4,6 @@ strip_edits	3
 strip_edits	0	{start=106, end=111, text=""}
 strip_edits	1	{start=125, end=133, text=""}
 strip_edits	2	{start=150, end=155, text=""}
-checked_edits	5
-checked_edits	0	{start=106, end=111, text=""}
-checked_edits	1	{start=116, end=116, text=" if (!($kava_is_i32(SIZE))) $kava_fail(\"kava: type SIZE: i32 failed (string-local-typed.kava, line 3)\");"}
-checked_edits	2	{start=125, end=133, text=""}
-checked_edits	3	{start=139, end=139, text=" if (!(typeof text === \"string\")) $kava_fail(\"kava: type text: string failed (string-local-typed.kava, line 4)\");"}
-checked_edits	4	{start=150, end=155, text=""}
-body_wraps	0
 uses	12
 uses	0	{name="SIZE", index=1, line=3, column=7, role=Bound, code=Ordinary}
 uses	1	{name="text", index=8, line=4, column=5, role=Bound, code=Ordinary}
@@ -42,7 +35,6 @@ loop_claims	0
 sizes	0
 functions	0
 bodies_typed	0
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

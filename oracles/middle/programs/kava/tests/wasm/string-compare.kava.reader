@@ -6,17 +6,6 @@ strip_edits	1	{start=168, end=176, text=""}
 strip_edits	2	{start=400, end=405, text=""}
 strip_edits	3	{start=419, end=427, text=""}
 strip_edits	4	{start=444, end=449, text=""}
-checked_edits	9
-checked_edits	0	{start=145, end=153, text=""}
-checked_edits	1	{start=162, end=162, text=" if (!(typeof a === \"string\")) $kava_fail(\"kava: type a: string failed (string-compare.kava, line 3)\");"}
-checked_edits	2	{start=168, end=176, text=""}
-checked_edits	3	{start=190, end=190, text=" if (!(typeof b === \"string\")) $kava_fail(\"kava: type b: string failed (string-compare.kava, line 4)\");"}
-checked_edits	4	{start=400, end=405, text=""}
-checked_edits	5	{start=410, end=410, text=" if (!($kava_is_i32(hits))) $kava_fail(\"kava: type hits: i32 failed (string-compare.kava, line 8)\");"}
-checked_edits	6	{start=419, end=427, text=""}
-checked_edits	7	{start=433, end=433, text=" if (!(typeof word === \"string\")) $kava_fail(\"kava: type word: string failed (string-compare.kava, line 9)\");"}
-checked_edits	8	{start=444, end=449, text=""}
-body_wraps	0
 uses	27
 uses	0	{name="a", index=1, line=3, column=5, role=Bound, code=Ordinary}
 uses	1	{name="b", index=8, line=4, column=5, role=Bound, code=Ordinary}
@@ -61,7 +50,6 @@ loop_claims	0
 sizes	0
 functions	0
 bodies_typed	0
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

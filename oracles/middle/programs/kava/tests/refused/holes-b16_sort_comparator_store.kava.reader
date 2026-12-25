@@ -6,19 +6,6 @@ strip_edits	1	{start=30, end=37, text=""}
 strip_edits	2	{start=63, end=68, text=""}
 strip_edits	3	{start=71, end=76, text=""}
 strip_edits	4	{start=77, end=82, text=""}
-checked_edits	11
-checked_edits	0	{start=12, end=17, text=""}
-checked_edits	1	{start=30, end=37, text=""}
-checked_edits	2	{start=50, end=50, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type xs: i64[] failed (holes-b16_sort_comparator_store.kava, line 2)\");"}
-checked_edits	3	{start=63, end=68, text=""}
-checked_edits	4	{start=71, end=76, text=""}
-checked_edits	5	{start=77, end=82, text=""}
-checked_edits	6	{start=87, end=87, text=" if (!($kava_is_i64(a))) $kava_fail(\"kava: type a: i64 failed (holes-b16_sort_comparator_store.kava, line 3)\"); if (!($kava_is_i64(b))) $kava_fail(\"kava: type b: i64 failed (holes-b16_sort_comparator_store.kava, line 3)\");"}
-checked_edits	7	{start=107, end=113, text="{ const result ="}
-checked_edits	8	{start=120, end=120, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (holes-b16_sort_comparator_store.kava, line 3)\"); return result; }"}
-checked_edits	9	{start=129, end=135, text="{ const result ="}
-checked_edits	10	{start=146, end=146, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (holes-b16_sort_comparator_store.kava, line 1)\"); return result; }"}
-body_wraps	0
 uses	13
 uses	0	{name="g", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=8, line=2, column=9, role=Bound, code=Ordinary}
@@ -52,7 +39,6 @@ functions	0	{name="g", first=7, past=59}
 bodies_typed	2
 bodies_typed	0	{first=39, past=51, typed=true}
 bodies_typed	1	{first=7, past=59, typed=true}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

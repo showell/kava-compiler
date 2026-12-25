@@ -3,12 +3,6 @@ file	"named-function-expression.kava"
 strip_edits	2
 strip_edits	0	{start=26, end=34, text=""}
 strip_edits	1	{start=35, end=43, text=""}
-checked_edits	4
-checked_edits	0	{start=26, end=34, text=""}
-checked_edits	1	{start=35, end=43, text=""}
-checked_edits	2	{start=46, end=52, text="{ const result ="}
-checked_edits	3	{start=59, end=59, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (named-function-expression.kava, line 1)\"); return result; }"}
-body_wraps	0
 uses	6
 uses	0	{name="g", index=1, line=1, column=7, role=Bound, code=Ordinary}
 uses	1	{name="inner", index=4, line=1, column=20, role=Bound, code=Ordinary}
@@ -32,8 +26,6 @@ functions	1
 functions	0	{name="inner", first=13, past=18}
 bodies_typed	1
 bodies_typed	0	{first=13, past=18, typed=true}
-edge_guards	1
-edge_guards	0	{name="inner", guards=[{position=0, test="typeof $kava_a[0] === \"number\"", what="type n: number", line=1}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

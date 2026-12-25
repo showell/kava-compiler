@@ -7,18 +7,6 @@ strip_edits	2	{start=734, end=742, text=""}
 strip_edits	3	{start=743, end=751, text=""}
 strip_edits	4	{start=765, end=773, text=""}
 strip_edits	5	{start=804, end=812, text=""}
-checked_edits	10
-checked_edits	0	{start=703, end=711, text=""}
-checked_edits	1	{start=718, end=726, text=""}
-checked_edits	2	{start=734, end=742, text=""}
-checked_edits	3	{start=743, end=751, text=""}
-checked_edits	4	{start=765, end=773, text=""}
-checked_edits	5	{start=778, end=778, text=" if (!(typeof total === \"number\")) $kava_fail(\"kava: type total: number failed (long_body.kava, line 16)\");"}
-checked_edits	6	{start=804, end=812, text=""}
-checked_edits	7	{start=838, end=838, text=" if (!(typeof step_K === \"number\")) $kava_fail(\"kava: type step_K: number failed (long_body.kava, line 18)\");"}
-checked_edits	8	{start=935, end=941, text="{ const result ="}
-checked_edits	9	{start=948, end=948, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (long_body.kava, line 15)\"); return result; }"}
-body_wraps	0
 uses	20
 uses	0	{name="blend", index=1, line=15, column=10, role=Bound, code=Ordinary}
 uses	1	{name="scale", index=3, line=15, column=16, role=Bound, code=Ordinary}
@@ -57,8 +45,6 @@ functions	1
 functions	0	{name="blend", first=18, past=61}
 bodies_typed	1
 bodies_typed	0	{first=18, past=61, typed=true}
-edge_guards	1
-edge_guards	0	{name="blend", guards=[{position=0, test="typeof $kava_a[0] === \"number\"", what="type scale: number", line=15}, {position=1, test="typeof $kava_a[1] === \"number\"", what="type limit: number", line=15}, {position=2, test="typeof $kava_a[2] === \"number\"", what="type weight: number", line=15}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

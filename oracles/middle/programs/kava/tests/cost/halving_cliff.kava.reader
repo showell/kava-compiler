@@ -9,22 +9,6 @@ strip_edits	4	{start=274, end=279, text=""}
 strip_edits	5	{start=293, end=298, text=""}
 strip_edits	6	{start=353, end=358, text=""}
 strip_edits	7	{start=460, end=569, text=""}
-checked_edits	14
-checked_edits	0	{start=208, end=218, text=""}
-checked_edits	1	{start=221, end=229, text=""}
-checked_edits	2	{start=230, end=235, text=""}
-checked_edits	3	{start=236, end=236, text="/* "}
-checked_edits	4	{start=263, end=263, text=" */"}
-checked_edits	5	{start=274, end=279, text=""}
-checked_edits	6	{start=284, end=284, text=" if (!($kava_is_i32(lo))) $kava_fail(\"kava: type lo: i32 failed (halving_cliff.kava, line 5)\");"}
-checked_edits	7	{start=293, end=298, text=""}
-checked_edits	8	{start=319, end=319, text=" if (!($kava_is_i32(hi))) $kava_fail(\"kava: type hi: i32 failed (halving_cliff.kava, line 6)\");"}
-checked_edits	9	{start=353, end=358, text=""}
-checked_edits	10	{start=383, end=383, text=" if (!($kava_is_i32(mid))) $kava_fail(\"kava: type mid: i32 failed (halving_cliff.kava, line 8)\");"}
-checked_edits	11	{start=446, end=452, text="{ const result ="}
-checked_edits	12	{start=456, end=456, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (halving_cliff.kava, line 4)\"); return result; }"}
-checked_edits	13	{start=460, end=479, text="function $kava_size_first_at_least"}
-body_wraps	0
 uses	37
 uses	0	{name="first_at_least", index=1, line=4, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=4, column=25, role=Bound, code=Ordinary}
@@ -81,7 +65,7 @@ sites	2
 sites	0	{index=74, kind=GrownBy("lo")}
 sites	1	{index=118, kind=Called("push")}
 cost_claims	1
-cost_claims	0	{name="first_at_least", claim={over=Over({class=Logarithmic, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=15, line=4, column=55}, body=Framed({open=265, close=457}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(number), "number[]"), hold=Shared, rest=false, line=4, index=3}, {name=Named("x"), shape=Typed(number, "number"), hold=Shared, rest=false, line=4, index=9}], result_said=true, bound_to=""}
+cost_claims	0	{name="first_at_least", claim={over=Over({class=Logarithmic, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=15, line=4, column=55}, body=Framed({open=265, close=457}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(number), "number[]"), hold=Shared, rest=false, index=3}, {name=Named("x"), shape=Typed(number, "number"), hold=Shared, rest=false, index=9}], result_said=true, bound_to=""}
 loop_claims	0
 sizes	1
 sizes	0	"first_at_least"
@@ -90,8 +74,6 @@ functions	0	{name="first_at_least", first=23, past=89}
 bodies_typed	2
 bodies_typed	0	{first=23, past=89, typed=true}
 bodies_typed	1	{first=96, past=132, typed=false}
-edge_guards	1
-edge_guards	0	{name="first_at_least", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => typeof $kava_item_1 === \"number\"))", what="type xs: number[]", line=4}, {position=1, test="typeof $kava_a[1] === \"number\"", what="type x: number", line=4}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

@@ -3,12 +3,6 @@ file	"type-coerce-joined.kava"
 strip_edits	2
 strip_edits	0	{start=15, end=27, text=""}
 strip_edits	1	{start=28, end=36, text=""}
-checked_edits	4
-checked_edits	0	{start=15, end=27, text=""}
-checked_edits	1	{start=28, end=36, text=""}
-checked_edits	2	{start=41, end=47, text="{ const result ="}
-checked_edits	3	{start=63, end=63, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (type-coerce-joined.kava, line 1)\"); return result; }"}
-body_wraps	0
 uses	6
 uses	0	{name="f", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="grid", index=3, line=1, column=12, role=Bound, code=Ordinary}
@@ -32,8 +26,6 @@ functions	1
 functions	0	{name="f", first=14, past=22}
 bodies_typed	1
 bodies_typed	0	{first=14, past=22, typed=true}
-edge_guards	1
-edge_guards	0	{name="f", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => (Array.isArray($kava_item_1) && $kava_item_1.every(($kava_item_2) => typeof $kava_item_2 === \"number\"))))", what="type grid: number[][]", line=1}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

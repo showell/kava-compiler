@@ -6,17 +6,6 @@ strip_edits	1	{start=188, end=193, text=""}
 strip_edits	2	{start=194, end=199, text=""}
 strip_edits	3	{start=211, end=216, text=""}
 strip_edits	4	{start=265, end=270, text=""}
-checked_edits	9
-checked_edits	0	{start=179, end=184, text=""}
-checked_edits	1	{start=188, end=193, text=""}
-checked_edits	2	{start=194, end=199, text=""}
-checked_edits	3	{start=211, end=216, text=""}
-checked_edits	4	{start=225, end=225, text=" if (!($kava_is_i64(sum))) $kava_fail(\"kava: type sum: i64 failed (trap-append-long.kava, line 5)\");"}
-checked_edits	5	{start=241, end=247, text="{ const result ="}
-checked_edits	6	{start=252, end=252, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (trap-append-long.kava, line 4)\"); return result; }"}
-checked_edits	7	{start=265, end=270, text=""}
-checked_edits	8	{start=290, end=290, text=" if (!($kava_is_i64(top))) $kava_fail(\"kava: type top: i64 failed (trap-append-long.kava, line 10)\");"}
-body_wraps	0
 uses	17
 uses	0	{name="grow", index=1, line=4, column=10, role=Bound, code=Ordinary}
 uses	1	{name="total", index=3, line=4, column=15, role=Bound, code=Ordinary}
@@ -52,8 +41,6 @@ functions	1
 functions	0	{name="grow", first=14, past=28}
 bodies_typed	1
 bodies_typed	0	{first=14, past=28, typed=true}
-edge_guards	1
-edge_guards	0	{name="grow", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type total: i64", line=4}, {position=1, test="$kava_is_i64($kava_a[1])", what="type by: i64", line=4}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

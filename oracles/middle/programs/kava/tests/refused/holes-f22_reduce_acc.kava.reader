@@ -3,12 +3,6 @@ file	"holes-f22_reduce_acc.kava"
 strip_edits	2
 strip_edits	0	{start=8, end=15, text=""}
 strip_edits	1	{start=31, end=38, text=""}
-checked_edits	4
-checked_edits	0	{start=8, end=15, text=""}
-checked_edits	1	{start=22, end=22, text=" if (!((Array.isArray(XS) && XS.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type XS: i64[] failed (holes-f22_reduce_acc.kava, line 1)\");"}
-checked_edits	2	{start=31, end=38, text=""}
-checked_edits	3	{start=44, end=44, text=" if (!((Array.isArray(YS) && YS.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type YS: i64[] failed (holes-f22_reduce_acc.kava, line 2)\");"}
-body_wraps	0
 uses	15
 uses	0	{name="XS", index=1, line=1, column=7, role=Bound, code=Ordinary}
 uses	1	{name="YS", index=12, line=2, column=7, role=Bound, code=Ordinary}
@@ -45,7 +39,6 @@ functions	0	{name="u", first=26, past=51}
 bodies_typed	2
 bodies_typed	0	{first=37, past=46, typed=false}
 bodies_typed	1	{first=26, past=51, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

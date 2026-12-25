@@ -3,11 +3,6 @@ file	"cost-claim-untyped-default.kava"
 strip_edits	2
 strip_edits	0	{start=217, end=240, text=""}
 strip_edits	1	{start=310, end=343, text=""}
-checked_edits	3
-checked_edits	0	{start=218, end=218, text="/* "}
-checked_edits	1	{start=240, end=240, text=" */"}
-checked_edits	2	{start=310, end=320, text="function $kava_size_total"}
-body_wraps	0
 uses	15
 uses	0	{name="total", index=1, line=4, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=4, column=16, role=Bound, code=Ordinary}
@@ -37,7 +32,7 @@ loop_bodies	0	{line=6, first=35, past=39}
 sites	1
 sites	0	{index=35, kind=Grown("s")}
 cost_claims	1
-cost_claims	0	{name="total", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=8, line=4, column=25}, body=Framed({open=242, close=307}), kind=Function, parameters=[{name=Named("xs"), shape=Untyped, hold=Shared, rest=false, line=4, index=3}], result_said=false, bound_to=""}
+cost_claims	0	{name="total", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=8, line=4, column=25}, body=Framed({open=242, close=307}), kind=Function, parameters=[{name=Named("xs"), shape=Untyped, hold=Shared, rest=false, index=3}], result_said=false, bound_to=""}
 loop_claims	0
 sizes	1
 sizes	0	"total"
@@ -46,7 +41,6 @@ functions	0	{name="total", first=16, past=42}
 bodies_typed	2
 bodies_typed	0	{first=16, past=42, typed=false}
 bodies_typed	1	{first=49, past=56, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

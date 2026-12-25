@@ -6,17 +6,6 @@ strip_edits	1	{start=163, end=168, text=""}
 strip_edits	2	{start=169, end=174, text=""}
 strip_edits	3	{start=186, end=191, text=""}
 strip_edits	4	{start=210, end=215, text=""}
-checked_edits	9
-checked_edits	0	{start=155, end=160, text=""}
-checked_edits	1	{start=163, end=168, text=""}
-checked_edits	2	{start=169, end=174, text=""}
-checked_edits	3	{start=186, end=191, text=""}
-checked_edits	4	{start=200, end=200, text=" if (!($kava_is_i64(r))) $kava_fail(\"kava: type r: i64 failed (rem-div-zero.kava, line 4)\");"}
-checked_edits	5	{start=210, end=215, text=""}
-checked_edits	6	{start=234, end=234, text=" if (!($kava_is_i64(q))) $kava_fail(\"kava: type q: i64 failed (rem-div-zero.kava, line 5)\");"}
-checked_edits	7	{start=237, end=243, text="{ const result ="}
-checked_edits	8	{start=257, end=257, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (rem-div-zero.kava, line 3)\"); return result; }"}
-body_wraps	0
 uses	16
 uses	0	{name="split", index=1, line=3, column=10, role=Bound, code=Ordinary}
 uses	1	{name="a", index=3, line=3, column=16, role=Bound, code=Ordinary}
@@ -51,8 +40,6 @@ functions	1
 functions	0	{name="split", first=14, past=42}
 bodies_typed	1
 bodies_typed	0	{first=14, past=42, typed=true}
-edge_guards	1
-edge_guards	0	{name="split", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type a: i64", line=3}, {position=1, test="$kava_is_i64($kava_a[1])", what="type b: i64", line=3}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

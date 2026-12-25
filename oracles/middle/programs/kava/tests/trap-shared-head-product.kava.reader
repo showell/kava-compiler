@@ -11,26 +11,6 @@ strip_edits	6	{start=330, end=335, text=""}
 strip_edits	7	{start=348, end=353, text=""}
 strip_edits	8	{start=599, end=610, text=""}
 strip_edits	9	{start=627, end=632, text=""}
-checked_edits	18
-checked_edits	0	{start=221, end=232, text=""}
-checked_edits	1	{start=235, end=240, text=""}
-checked_edits	2	{start=241, end=246, text=""}
-checked_edits	3	{start=260, end=271, text=""}
-checked_edits	4	{start=277, end=277, text=" if (!((Array.isArray(cells) && cells.every(($kava_item_1) => typeof $kava_item_1 === \"boolean\")))) $kava_fail(\"kava: type cells: boolean[] failed (trap-shared-head-product.kava, line 5)\");"}
-checked_edits	5	{start=285, end=290, text=""}
-checked_edits	6	{start=295, end=295, text=" if (!($kava_is_i64(a))) $kava_fail(\"kava: type a: i64 failed (trap-shared-head-product.kava, line 6)\");"}
-checked_edits	7	{start=305, end=310, text=""}
-checked_edits	8	{start=318, end=318, text=" if (!($kava_is_i64(b))) $kava_fail(\"kava: type b: i64 failed (trap-shared-head-product.kava, line 7)\");"}
-checked_edits	9	{start=330, end=335, text=""}
-checked_edits	10	{start=340, end=340, text=" if (!($kava_is_i64(count))) $kava_fail(\"kava: type count: i64 failed (trap-shared-head-product.kava, line 8)\");"}
-checked_edits	11	{start=348, end=353, text=""}
-checked_edits	12	{start=358, end=358, text=" if (!($kava_is_i64(j))) $kava_fail(\"kava: type j: i64 failed (trap-shared-head-product.kava, line 9)\");"}
-checked_edits	13	{start=572, end=578, text="{ const result ="}
-checked_edits	14	{start=585, end=585, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (trap-shared-head-product.kava, line 4)\"); return result; }"}
-checked_edits	15	{start=599, end=610, text=""}
-checked_edits	16	{start=616, end=616, text=" if (!((Array.isArray(cells) && cells.every(($kava_item_1) => typeof $kava_item_1 === \"boolean\")))) $kava_fail(\"kava: type cells: boolean[] failed (trap-shared-head-product.kava, line 23)\");"}
-checked_edits	17	{start=627, end=632, text=""}
-body_wraps	0
 uses	35
 uses	0	{name="f", index=1, line=4, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=4, column=12, role=Bound, code=Ordinary}
@@ -93,8 +73,6 @@ functions	1
 functions	0	{name="f", first=16, past=117}
 bodies_typed	1
 bodies_typed	0	{first=16, past=117, typed=true}
-edge_guards	1
-edge_guards	0	{name="f", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => typeof $kava_item_1 === \"boolean\"))", what="type xs: boolean[]", line=4}, {position=1, test="$kava_is_i64($kava_a[1])", what="type n: i64", line=4}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

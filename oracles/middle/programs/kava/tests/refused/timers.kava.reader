@@ -5,15 +5,6 @@ strip_edits	0	{start=184, end=189, text=""}
 strip_edits	1	{start=190, end=195, text=""}
 strip_edits	2	{start=236, end=242, text=""}
 strip_edits	3	{start=255, end=260, text=""}
-checked_edits	7
-checked_edits	0	{start=184, end=189, text=""}
-checked_edits	1	{start=190, end=195, text=""}
-checked_edits	2	{start=200, end=206, text="{ const result ="}
-checked_edits	3	{start=217, end=217, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (timers.kava, line 3)\"); return result; }"}
-checked_edits	4	{start=236, end=242, text=""}
-checked_edits	5	{start=255, end=260, text=""}
-checked_edits	6	{start=266, end=266, text=" if (!($kava_is_i32(hour))) $kava_fail(\"kava: type hour: i32 failed (timers.kava, line 8)\");"}
-body_wraps	0
 uses	16
 uses	0	{name="lit", index=1, line=3, column=10, role=Bound, code=Ordinary}
 uses	1	{name="hour", index=3, line=3, column=14, role=Bound, code=Ordinary}
@@ -52,8 +43,6 @@ bodies_typed	3
 bodies_typed	0	{first=10, past=15, typed=true}
 bodies_typed	1	{first=39, past=65, typed=false}
 bodies_typed	2	{first=23, past=70, typed=true}
-edge_guards	1
-edge_guards	0	{name="lit", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type hour: i32", line=3}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

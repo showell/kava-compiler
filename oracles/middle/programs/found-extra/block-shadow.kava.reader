@@ -2,9 +2,6 @@ kava-reader 1
 file	"block-shadow.kava"
 strip_edits	1
 strip_edits	0	{start=145, end=149, text=""}
-checked_edits	1
-checked_edits	0	{start=145, end=149, text=""}
-body_wraps	0
 uses	11
 uses	0	{name="s", index=1, line=2, column=5, role=Bound, code=Ordinary}
 uses	1	{name="s", index=8, line=4, column=11, role=Bound, code=Ordinary}
@@ -32,7 +29,6 @@ loop_claims	0
 sizes	0
 functions	0
 bodies_typed	0
-edge_guards	0
 owned_declared	1
 owned_declared	0	{index=8, fixed=false}
 parameter_holds	0

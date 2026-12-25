@@ -8,23 +8,6 @@ strip_edits	3	{start=864, end=869, text=""}
 strip_edits	4	{start=870, end=875, text=""}
 strip_edits	5	{start=892, end=897, text=""}
 strip_edits	6	{start=927, end=932, text=""}
-checked_edits	15
-checked_edits	0	{start=680, end=685, text=""}
-checked_edits	1	{start=686, end=691, text=""}
-checked_edits	2	{start=696, end=702, text="{ const result ="}
-checked_edits	3	{start=737, end=737, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (functions.kava, line 15)\"); return result; }"}
-checked_edits	4	{start=853, end=858, text=""}
-checked_edits	5	{start=864, end=869, text=""}
-checked_edits	6	{start=870, end=875, text=""}
-checked_edits	7	{start=892, end=897, text=""}
-checked_edits	8	{start=914, end=914, text=" if (!($kava_is_i64(scaled))) $kava_fail(\"kava: type scaled: i64 failed (functions.kava, line 22)\");"}
-checked_edits	9	{start=927, end=932, text=""}
-checked_edits	10	{start=958, end=958, text=" if (!($kava_is_i64(kept))) $kava_fail(\"kava: type kept: i64 failed (functions.kava, line 23)\");"}
-checked_edits	11	{start=986, end=992, text="{ const result ="}
-checked_edits	12	{start=1000, end=1000, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (functions.kava, line 21)\"); return result; }"}
-checked_edits	13	{start=1007, end=1013, text="{ const result ="}
-checked_edits	14	{start=1030, end=1030, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (functions.kava, line 21)\"); return result; }"}
-body_wraps	0
 uses	20
 uses	0	{name="rounded_0", index=1, line=15, column=10, role=Bound, code=Ordinary}
 uses	1	{name="amount", index=3, line=15, column=20, role=Bound, code=Ordinary}
@@ -66,9 +49,6 @@ functions	1	{name="fee_K", first=37, past=75}
 bodies_typed	2
 bodies_typed	0	{first=10, past=22, typed=true}
 bodies_typed	1	{first=37, past=75, typed=true}
-edge_guards	2
-edge_guards	0	{name="rounded_0", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type amount: i64", line=15}]}
-edge_guards	1	{name="fee_K", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type amount: i64", line=21}, {position=1, test="$kava_is_i64($kava_a[1])", what="type rate: i64", line=21}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

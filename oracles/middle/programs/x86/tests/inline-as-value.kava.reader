@@ -1,8 +1,6 @@
 kava-reader 1
 file	"inline-as-value.kava"
 strip_edits	0
-checked_edits	0
-body_wraps	0
 uses	24
 uses	0	{name="inc", index=1, line=5, column=10, role=Bound, code=Ordinary}
 uses	1	{name="x", index=3, line=5, column=14, role=Bound, code=Ordinary}
@@ -52,7 +50,6 @@ functions	1	{name="main", first=17, past=89}
 bodies_typed	2
 bodies_typed	0	{first=6, past=11, typed=false}
 bodies_typed	1	{first=17, past=89, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

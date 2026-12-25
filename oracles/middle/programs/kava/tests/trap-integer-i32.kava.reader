@@ -6,18 +6,6 @@ strip_edits	1	{start=172, end=177, text=""}
 strip_edits	2	{start=205, end=210, text=""}
 strip_edits	3	{start=238, end=243, text=""}
 strip_edits	4	{start=271, end=276, text=""}
-checked_edits	10
-checked_edits	0	{start=166, end=171, text=""}
-checked_edits	1	{start=172, end=177, text=""}
-checked_edits	2	{start=182, end=188, text="{ const result ="}
-checked_edits	3	{start=191, end=191, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (trap-integer-i32.kava, line 3)\"); return result; }"}
-checked_edits	4	{start=205, end=210, text=""}
-checked_edits	5	{start=227, end=227, text=" if (!($kava_is_i32(under))) $kava_fail(\"kava: type under: i32 failed (trap-integer-i32.kava, line 6)\");"}
-checked_edits	6	{start=238, end=243, text=""}
-checked_edits	7	{start=260, end=260, text=" if (!($kava_is_i32(over))) $kava_fail(\"kava: type over: i32 failed (trap-integer-i32.kava, line 7)\");"}
-checked_edits	8	{start=271, end=276, text=""}
-checked_edits	9	{start=298, end=298, text=" if (!($kava_is_i32(most))) $kava_fail(\"kava: type most: i32 failed (trap-integer-i32.kava, line 8)\");"}
-body_wraps	0
 uses	17
 uses	0	{name="kept32", index=1, line=3, column=10, role=Bound, code=Ordinary}
 uses	1	{name="x", index=3, line=3, column=17, role=Bound, code=Ordinary}
@@ -54,8 +42,6 @@ functions	1
 functions	0	{name="kept32", first=10, past=13}
 bodies_typed	1
 bodies_typed	0	{first=10, past=13, typed=true}
-edge_guards	1
-edge_guards	0	{name="kept32", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type x: i32", line=3}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

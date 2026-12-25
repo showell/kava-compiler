@@ -25,49 +25,6 @@ strip_edits	20	{start=1173, end=1180, text=""}
 strip_edits	21	{start=1241, end=1249, text=""}
 strip_edits	22	{start=1319, end=1325, text=""}
 strip_edits	23	{start=1368, end=1377, text=""}
-checked_edits	41
-checked_edits	0	{start=413, end=420, text=""}
-checked_edits	1	{start=424, end=430, text=""}
-checked_edits	2	{start=431, end=438, text=""}
-checked_edits	3	{start=443, end=449, text="{ const result ="}
-checked_edits	4	{start=485, end=485, text=" if (!(($kava_is_record(result, [\"x\", \"y\"]) && typeof result.x === \"number\" && typeof result.y === \"number\"))) $kava_fail(\"kava: type result: Point failed (aliases.kava, line 7)\"); return result; }"}
-checked_edits	5	{start=489, end=527, text=""}
-checked_edits	6	{start=528, end=567, text=""}
-checked_edits	7	{start=568, end=588, text=""}
-checked_edits	8	{start=589, end=631, text=""}
-checked_edits	9	{start=632, end=649, text=""}
-checked_edits	10	{start=670, end=677, text=""}
-checked_edits	11	{start=684, end=692, text=""}
-checked_edits	12	{start=693, end=699, text=""}
-checked_edits	13	{start=713, end=719, text=""}
-checked_edits	14	{start=730, end=730, text=" if (!((Array.isArray(out) && out.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"x\", \"y\"]) && typeof $kava_item_1.x === \"number\" && typeof $kava_item_1.y === \"number\"))))) $kava_fail(\"kava: type out: Path failed (aliases.kava, line 18)\");"}
-checked_edits	15	{start=741, end=748, text=""}
-checked_edits	16	{start=757, end=757, text=" if (!(($kava_is_record(here, [\"x\", \"y\"]) && typeof here.x === \"number\" && typeof here.y === \"number\"))) $kava_fail(\"kava: type here: Point failed (aliases.kava, line 19)\");"}
-checked_edits	17	{start=844, end=850, text="{ const result ="}
-checked_edits	18	{start=855, end=855, text=" if (!((Array.isArray(result) && result.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"x\", \"y\"]) && typeof $kava_item_1.x === \"number\" && typeof $kava_item_1.y === \"number\"))))) $kava_fail(\"kava: type result: Path failed (aliases.kava, line 17)\"); return result; }"}
-checked_edits	19	{start=877, end=883, text=""}
-checked_edits	20	{start=884, end=893, text=""}
-checked_edits	21	{start=907, end=933, text=""}
-checked_edits	22	{start=951, end=951, text=" if (!(($kava_is_record(first, [\"x\", \"y\"]) && typeof first.x === \"number\" && typeof first.y === \"number\"))) $kava_fail(\"kava: type first: { x: number, y: number } failed (aliases.kava, line 28)\");"}
-checked_edits	23	{start=962, end=969, text=""}
-checked_edits	24	{start=978, end=978, text=" if (!(($kava_is_record(last, [\"x\", \"y\"]) && typeof last.x === \"number\" && typeof last.y === \"number\"))) $kava_fail(\"kava: type last: Point failed (aliases.kava, line 29)\");"}
-checked_edits	25	{start=989, end=996, text=""}
-checked_edits	26	{start=1001, end=1001, text=" if (!($kava_is_i32(seen))) $kava_fail(\"kava: type seen: Count failed (aliases.kava, line 30)\");"}
-checked_edits	27	{start=1091, end=1097, text="{ const result ="}
-checked_edits	28	{start=1124, end=1124, text=" if (!(($kava_is_record(result, [\"from\", \"to\"]) && ($kava_is_record(result.from, [\"x\", \"y\"]) && typeof result.from.x === \"number\" && typeof result.from.y === \"number\") && ($kava_is_record(result.to, [\"x\", \"y\"]) && typeof result.to.x === \"number\" && typeof result.to.y === \"number\")))) $kava_fail(\"kava: type result: Segment failed (aliases.kava, line 27)\"); return result; }"}
-checked_edits	29	{start=1149, end=1155, text=""}
-checked_edits	30	{start=1156, end=1163, text=""}
-checked_edits	31	{start=1173, end=1180, text=""}
-checked_edits	32	{start=1185, end=1185, text=" if (!($kava_is_i32(n))) $kava_fail(\"kava: type n: Count failed (aliases.kava, line 40)\");"}
-checked_edits	33	{start=1217, end=1223, text="{ const result ="}
-checked_edits	34	{start=1226, end=1226, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: Count failed (aliases.kava, line 39)\"); return result; }"}
-checked_edits	35	{start=1241, end=1249, text=""}
-checked_edits	36	{start=1308, end=1308, text=" if (!((Array.isArray(steps) && steps.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"dx\", \"dy\"]) && typeof $kava_item_1.dx === \"number\" && typeof $kava_item_1.dy === \"number\"))))) $kava_fail(\"kava: type steps: Step[] failed (aliases.kava, line 45)\");"}
-checked_edits	37	{start=1319, end=1325, text=""}
-checked_edits	38	{start=1356, end=1356, text=" if (!((Array.isArray(path) && path.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"x\", \"y\"]) && typeof $kava_item_1.x === \"number\" && typeof $kava_item_1.y === \"number\"))))) $kava_fail(\"kava: type path: Path failed (aliases.kava, line 46)\");"}
-checked_edits	39	{start=1368, end=1377, text=""}
-checked_edits	40	{start=1391, end=1391, text=" if (!(($kava_is_record(whole, [\"from\", \"to\"]) && ($kava_is_record(whole.from, [\"x\", \"y\"]) && typeof whole.from.x === \"number\" && typeof whole.from.y === \"number\") && ($kava_is_record(whole.to, [\"x\", \"y\"]) && typeof whole.to.x === \"number\" && typeof whole.to.y === \"number\")))) $kava_fail(\"kava: type whole: Segment failed (aliases.kava, line 47)\");"}
-body_wraps	0
 uses	75
 uses	0	{name="moved", index=1, line=7, column=10, role=Bound, code=Ordinary}
 uses	1	{name="p", index=3, line=7, column=16, role=Bound, code=Ordinary}
@@ -182,11 +139,6 @@ bodies_typed	0	{first=14, past=37, typed=true}
 bodies_typed	1	{first=105, past=149, typed=true}
 bodies_typed	2	{first=160, past=234, typed=true}
 bodies_typed	3	{first=245, past=265, typed=true}
-edge_guards	4
-edge_guards	0	{name="moved", guards=[{position=0, test="($kava_is_record($kava_a[0], [\"x\", \"y\"]) && typeof $kava_a[0].x === \"number\" && typeof $kava_a[0].y === \"number\")", what="type p: Point", line=7}, {position=1, test="($kava_is_record($kava_a[1], [\"dx\", \"dy\"]) && typeof $kava_a[1].dx === \"number\" && typeof $kava_a[1].dy === \"number\")", what="type by: Step", line=7}]}
-edge_guards	1	{name="walk", guards=[{position=0, test="($kava_is_record($kava_a[0], [\"x\", \"y\"]) && typeof $kava_a[0].x === \"number\" && typeof $kava_a[0].y === \"number\")", what="type start: Point", line=17}, {position=1, test="(Array.isArray($kava_a[1]) && $kava_a[1].every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"dx\", \"dy\"]) && typeof $kava_item_1.dx === \"number\" && typeof $kava_item_1.dy === \"number\")))", what="type steps: Step[]", line=17}]}
-edge_guards	2	{name="span", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"x\", \"y\"]) && typeof $kava_item_1.x === \"number\" && typeof $kava_item_1.y === \"number\")))", what="type path: Path", line=27}]}
-edge_guards	3	{name="counted", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"x\", \"y\"]) && typeof $kava_item_1.x === \"number\" && typeof $kava_item_1.y === \"number\")))", what="type path: Path", line=39}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

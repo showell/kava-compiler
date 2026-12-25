@@ -17,37 +17,6 @@ strip_edits	12	{start=1173, end=1180, text=""}
 strip_edits	13	{start=1211, end=1216, text=""}
 strip_edits	14	{start=1262, end=1267, text=""}
 strip_edits	15	{start=1291, end=1298, text=""}
-checked_edits	29
-checked_edits	0	{start=534, end=539, text=""}
-checked_edits	1	{start=540, end=547, text=""}
-checked_edits	2	{start=563, end=570, text=""}
-checked_edits	3	{start=576, end=576, text=" if (!((Array.isArray(items) && items.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type items: i64[] failed (words-i64.kava, line 9)\");"}
-checked_edits	4	{start=589, end=594, text=""}
-checked_edits	5	{start=637, end=643, text="{ const result ="}
-checked_edits	6	{start=650, end=650, text=" if (!((Array.isArray(result) && result.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type result: i64[] failed (words-i64.kava, line 8)\"); return result; }"}
-checked_edits	7	{start=673, end=680, text=""}
-checked_edits	8	{start=681, end=686, text=""}
-checked_edits	9	{start=698, end=703, text=""}
-checked_edits	10	{start=708, end=708, text=" if (!($kava_is_i64(sum))) $kava_fail(\"kava: type sum: i64 failed (words-i64.kava, line 14)\");"}
-checked_edits	11	{start=718, end=723, text=""}
-checked_edits	12	{start=739, end=739, text=" if (!($kava_is_i64(n))) $kava_fail(\"kava: type n: i64 failed (words-i64.kava, line 15)\");"}
-checked_edits	13	{start=752, end=757, text=""}
-checked_edits	14	{start=799, end=805, text="{ const result ="}
-checked_edits	15	{start=810, end=810, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (words-i64.kava, line 13)\"); return result; }"}
-checked_edits	16	{start=828, end=834, text=""}
-checked_edits	17	{start=850, end=857, text=""}
-checked_edits	18	{start=863, end=863, text=" if (!((Array.isArray(empty) && empty.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type empty: i64[] failed (words-i64.kava, line 20)\");"}
-checked_edits	19	{start=924, end=931, text=""}
-checked_edits	20	{start=979, end=979, text=" if (!((Array.isArray(few) && few.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type few: i64[] failed (words-i64.kava, line 22)\");"}
-checked_edits	21	{start=1173, end=1180, text=""}
-checked_edits	22	{start=1203, end=1203, text=" if (!((Array.isArray(sizes) && sizes.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type sizes: i64[] failed (words-i64.kava, line 27)\");"}
-checked_edits	23	{start=1211, end=1216, text=""}
-checked_edits	24	{start=1221, end=1221, text=" if (!($kava_is_i64(k))) $kava_fail(\"kava: type k: i64 failed (words-i64.kava, line 28)\");"}
-checked_edits	25	{start=1262, end=1267, text=""}
-checked_edits	26	{start=1279, end=1279, text=" if (!($kava_is_i64(n))) $kava_fail(\"kava: type n: i64 failed (words-i64.kava, line 30)\");"}
-checked_edits	27	{start=1291, end=1298, text=""}
-checked_edits	28	{start=1310, end=1310, text=" if (!((Array.isArray(g) && g.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type g: i64[] failed (words-i64.kava, line 31)\");"}
-body_wraps	0
 uses	82
 uses	0	{name="grown", index=1, line=8, column=10, role=Bound, code=Ordinary}
 uses	1	{name="n", index=3, line=8, column=16, role=Bound, code=Ordinary}
@@ -169,9 +138,6 @@ bodies_typed	3
 bodies_typed	0	{first=12, past=52, typed=true}
 bodies_typed	1	{first=65, past=109, typed=true}
 bodies_typed	2	{first=117, past=340, typed=true}
-edge_guards	2
-edge_guards	0	{name="grown", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type n: i64", line=8}]}
-edge_guards	1	{name="total", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type items: i64[]", line=13}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

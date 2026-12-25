@@ -5,16 +5,6 @@ strip_edits	0	{start=144, end=154, text=""}
 strip_edits	1	{start=289, end=299, text=""}
 strip_edits	2	{start=395, end=405, text=""}
 strip_edits	3	{start=509, end=514, text=""}
-checked_edits	8
-checked_edits	0	{start=144, end=154, text=""}
-checked_edits	1	{start=173, end=173, text=" if (!((Array.isArray(a) && a.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type a: number[] failed (array-literal.kava, line 3)\");"}
-checked_edits	2	{start=289, end=299, text=""}
-checked_edits	3	{start=305, end=305, text=" if (!((Array.isArray(e) && e.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type e: number[] failed (array-literal.kava, line 8)\");"}
-checked_edits	4	{start=395, end=405, text=""}
-checked_edits	5	{start=448, end=448, text=" if (!((Array.isArray(b) && b.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type b: number[] failed (array-literal.kava, line 12)\");"}
-checked_edits	6	{start=509, end=514, text=""}
-checked_edits	7	{start=519, end=519, text=" if (!($kava_is_i64(i))) $kava_fail(\"kava: type i: i64 failed (array-literal.kava, line 14)\");"}
-body_wraps	0
 uses	46
 uses	0	{name="a", index=1, line=3, column=7, role=Bound, code=Ordinary}
 uses	1	{name="print_line", index=19, line=4, column=1, role=Read, code=Ordinary}
@@ -77,7 +67,6 @@ loop_claims	0
 sizes	0
 functions	0
 bodies_typed	0
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

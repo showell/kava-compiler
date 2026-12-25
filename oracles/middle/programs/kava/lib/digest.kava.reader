@@ -8,19 +8,6 @@ strip_edits	3	{start=448, end=456, text=""}
 strip_edits	4	{start=474, end=482, text=""}
 strip_edits	5	{start=498, end=506, text=""}
 strip_edits	6	{start=519, end=527, text=""}
-checked_edits	11
-checked_edits	0	{start=401, end=409, text=""}
-checked_edits	1	{start=416, end=427, text=""}
-checked_edits	2	{start=428, end=434, text=""}
-checked_edits	3	{start=448, end=456, text=""}
-checked_edits	4	{start=461, end=461, text=" if (!(typeof coords === \"number\")) $kava_fail(\"kava: type coords: number failed (digest.kava, line 9)\");"}
-checked_edits	5	{start=474, end=482, text=""}
-checked_edits	6	{start=487, end=487, text=" if (!(typeof colours === \"number\")) $kava_fail(\"kava: type colours: number failed (digest.kava, line 10)\");"}
-checked_edits	7	{start=498, end=506, text=""}
-checked_edits	8	{start=511, end=511, text=" if (!(typeof order === \"number\")) $kava_fail(\"kava: type order: number failed (digest.kava, line 11)\");"}
-checked_edits	9	{start=519, end=527, text=""}
-checked_edits	10	{start=532, end=532, text=" if (!(typeof at === \"number\")) $kava_fail(\"kava: type at: number failed (digest.kava, line 12)\");"}
-body_wraps	0
 uses	44
 uses	0	{name="print_digest", index=1, line=8, column=10, role=Bound, code=Ordinary}
 uses	1	{name="t", index=3, line=8, column=23, role=Bound, code=Ordinary}
@@ -90,8 +77,6 @@ functions	1
 functions	0	{name="print_digest", first=16, past=159}
 bodies_typed	1
 bodies_typed	0	{first=16, past=159, typed=true}
-edge_guards	1
-edge_guards	0	{name="print_digest", guards=[{position=0, test="typeof $kava_a[0] === \"number\"", what="type t: number", line=8}, {position=1, test="(Array.isArray($kava_a[1]) && $kava_a[1].every(($kava_item_1) => $kava_item_1 instanceof Polygon))", what="type polys: Polygon[]", line=8}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

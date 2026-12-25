@@ -21,7 +21,6 @@ val misplaced_clause : string -> string
 
 val statement_end : Reader_state.t -> unit
 
-val ended_at : Reader_state.t -> Reader_state.ending
 
 val skip_comma : Reader_state.t -> string -> unit
 

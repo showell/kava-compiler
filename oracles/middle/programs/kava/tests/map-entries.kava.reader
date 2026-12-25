@@ -13,28 +13,6 @@ strip_edits	8	{start=422, end=427, text=""}
 strip_edits	9	{start=511, end=516, text=""}
 strip_edits	10	{start=581, end=586, text=""}
 strip_edits	11	{start=665, end=675, text=""}
-checked_edits	20
-checked_edits	0	{start=245, end=249, text=""}
-checked_edits	1	{start=249, end=254, text="let"}
-checked_edits	2	{start=262, end=285, text=""}
-checked_edits	3	{start=298, end=298, text=" if (!((shelves instanceof Map && Array.from(shelves).every(([$kava_key_1, $kava_value_1]) => typeof $kava_key_1 === \"string\" && (Array.isArray($kava_value_1) && $kava_value_1.every(($kava_item_2) => typeof $kava_item_2 === \"number\")))))) $kava_fail(\"kava: type shelves: Map<string, number[]> failed (map-entries.kava, line 5)\");"}
-checked_edits	4	{start=299, end=303, text=""}
-checked_edits	5	{start=308, end=318, text=""}
-checked_edits	6	{start=328, end=328, text=" if (!((Array.isArray(a) && a.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type a: number[] failed (map-entries.kava, line 6)\");"}
-checked_edits	7	{start=329, end=333, text=""}
-checked_edits	8	{start=338, end=348, text=""}
-checked_edits	9	{start=361, end=361, text=" if (!((Array.isArray(b) && b.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type b: number[] failed (map-entries.kava, line 7)\");"}
-checked_edits	10	{start=379, end=384, text="((v) => (a = $kava_poison(\"kava: a is spent: it was handed over (map-entries.kava, line 8)\"), v))($kava_live(a))"}
-checked_edits	11	{start=405, end=410, text="((v) => (b = $kava_poison(\"kava: b is spent: it was handed over (map-entries.kava, line 9)\"), v))($kava_live(b))"}
-checked_edits	12	{start=422, end=427, text=""}
-checked_edits	13	{start=432, end=432, text=" if (!($kava_is_i64(total))) $kava_fail(\"kava: type total: i64 failed (map-entries.kava, line 10)\");"}
-checked_edits	14	{start=511, end=516, text=""}
-checked_edits	15	{start=521, end=521, text=" if (!($kava_is_i64(widest))) $kava_fail(\"kava: type widest: i64 failed (map-entries.kava, line 12)\");"}
-checked_edits	16	{start=581, end=586, text=""}
-checked_edits	17	{start=613, end=613, text=" if (!($kava_is_i64(width))) $kava_fail(\"kava: type width: i64 failed (map-entries.kava, line 14)\");"}
-checked_edits	18	{start=665, end=675, text=""}
-checked_edits	19	{start=696, end=696, text=" if (!((Array.isArray(taken) && taken.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type taken: number[] failed (map-entries.kava, line 17)\");"}
-body_wraps	0
 uses	45
 uses	0	{name="shelves", index=2, line=5, column=11, role=Bound, code=Ordinary}
 uses	1	{name="Map", index=14, line=5, column=48, role=Read, code=Ordinary}
@@ -110,7 +88,6 @@ loop_claims	0
 sizes	0
 functions	0
 bodies_typed	0
-edge_guards	0
 owned_declared	3
 owned_declared	0	{index=2, fixed=true}
 owned_declared	1	{index=20, fixed=false}

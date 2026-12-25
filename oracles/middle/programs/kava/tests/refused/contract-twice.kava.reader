@@ -6,17 +6,6 @@ strip_edits	1	{start=167, end=172, text=""}
 strip_edits	2	{start=172, end=200, text=""}
 strip_edits	3	{start=233, end=238, text=""}
 strip_edits	4	{start=239, end=244, text=""}
-checked_edits	9
-checked_edits	0	{start=161, end=166, text=""}
-checked_edits	1	{start=167, end=172, text=""}
-checked_edits	2	{start=172, end=200, text=""}
-checked_edits	3	{start=205, end=211, text="{ const result ="}
-checked_edits	4	{start=214, end=214, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (contract-twice.kava, line 3)\"); return result; }"}
-checked_edits	5	{start=233, end=238, text=""}
-checked_edits	6	{start=239, end=244, text=""}
-checked_edits	7	{start=249, end=255, text="{ const result ="}
-checked_edits	8	{start=258, end=258, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (contract-twice.kava, line 7)\"); return result; }"}
-body_wraps	0
 uses	10
 uses	0	{name="byte", index=1, line=3, column=10, role=Bound, code=Ordinary}
 uses	1	{name="b", index=3, line=3, column=15, role=Bound, code=Ordinary}
@@ -46,9 +35,6 @@ functions	1	{name="byte", first=32, past=35}
 bodies_typed	2
 bodies_typed	0	{first=18, past=21, typed=true}
 bodies_typed	1	{first=32, past=35, typed=true}
-edge_guards	2
-edge_guards	0	{name="byte", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type b: i32", line=3}]}
-edge_guards	1	{name="byte", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type b: i32", line=7}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

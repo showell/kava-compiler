@@ -6,17 +6,6 @@ strip_edits	1	{start=51, end=56, text=""}
 strip_edits	2	{start=56, end=71, text=""}
 strip_edits	3	{start=81, end=86, text=""}
 strip_edits	4	{start=107, end=141, text=""}
-checked_edits	9
-checked_edits	0	{start=41, end=50, text=""}
-checked_edits	1	{start=51, end=56, text=""}
-checked_edits	2	{start=57, end=57, text="/* "}
-checked_edits	3	{start=71, end=71, text=" */"}
-checked_edits	4	{start=81, end=86, text=""}
-checked_edits	5	{start=91, end=91, text=" if (!($kava_is_i64(t))) $kava_fail(\"kava: type t: i64 failed (cost-claim-boolean.kava, line 3)\");"}
-checked_edits	6	{start=94, end=100, text="{ const result ="}
-checked_edits	7	{start=103, end=103, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-claim-boolean.kava, line 2)\"); return result; }"}
-checked_edits	8	{start=107, end=117, text="function $kava_size_total"}
-body_wraps	0
 uses	8
 uses	0	{name="total", index=1, line=2, column=10, role=Bound, code=Ordinary}
 uses	1	{name="b", index=3, line=2, column=16, role=Bound, code=Ordinary}
@@ -36,7 +25,7 @@ bodies	1	{first=32, past=37}
 loop_bodies	0
 sites	0
 cost_claims	1
-cost_claims	0	{name="total", claim={over=Over({class=Linear, size={text="b", terms=[Plain({root="b", measure=Value})]}}), token=9, line=2, column=33}, body=Framed({open=73, close=104}), kind=Function, parameters=[{name=Named("b"), shape=Typed(boolean, "boolean"), hold=Shared, rest=false, line=2, index=3}], result_said=true, bound_to=""}
+cost_claims	0	{name="total", claim={over=Over({class=Linear, size={text="b", terms=[Plain({root="b", measure=Value})]}}), token=9, line=2, column=33}, body=Framed({open=73, close=104}), kind=Function, parameters=[{name=Named("b"), shape=Typed(boolean, "boolean"), hold=Shared, rest=false, index=3}], result_said=true, bound_to=""}
 loop_claims	0
 sizes	1
 sizes	0	"total"
@@ -45,8 +34,6 @@ functions	0	{name="total", first=15, past=25}
 bodies_typed	2
 bodies_typed	0	{first=15, past=25, typed=true}
 bodies_typed	1	{first=32, past=37, typed=false}
-edge_guards	1
-edge_guards	0	{name="total", guards=[{position=0, test="typeof $kava_a[0] === \"boolean\"", what="type b: boolean", line=2}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

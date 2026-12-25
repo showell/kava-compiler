@@ -11,21 +11,6 @@ strip_edits	6	{start=680, end=685, text=""}
 strip_edits	7	{start=686, end=691, text=""}
 strip_edits	8	{start=821, end=831, text=""}
 strip_edits	9	{start=850, end=856, text=""}
-checked_edits	13
-checked_edits	0	{start=461, end=490, text=""}
-checked_edits	1	{start=505, end=511, text=""}
-checked_edits	2	{start=519, end=529, text=""}
-checked_edits	3	{start=535, end=543, text=""}
-checked_edits	4	{start=544, end=550, text=""}
-checked_edits	5	{start=672, end=677, text=""}
-checked_edits	6	{start=680, end=685, text=""}
-checked_edits	7	{start=686, end=691, text=""}
-checked_edits	8	{start=696, end=702, text="{ const result ="}
-checked_edits	9	{start=709, end=709, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (closure-state.kava, line 14)\"); return result; }"}
-checked_edits	10	{start=821, end=831, text=""}
-checked_edits	11	{start=845, end=845, text=" if (!(($kava_is_record(checksum, [\"sum\"]) && $kava_is_i32(checksum.sum)))) $kava_fail(\"kava: type checksum: Checksum failed (closure-state.kava, line 26)\");"}
-checked_edits	12	{start=850, end=856, text=""}
-body_wraps	0
 uses	37
 uses	0	{name="add", index=10, line=10, column=10, role=Bound, code=Ordinary}
 uses	1	{name="checksum", index=13, line=10, column=20, role=Bound, code=Ordinary}
@@ -97,9 +82,6 @@ bodies_typed	1	{first=70, past=75, typed=true}
 bodies_typed	2	{first=91, past=97, typed=false}
 bodies_typed	3	{first=81, past=99, typed=false}
 bodies_typed	4	{first=155, past=165, typed=false}
-edge_guards	2
-edge_guards	0	{name="add", guards=[{position=0, test="($kava_is_record($kava_a[0], [\"sum\"]) && $kava_is_i32($kava_a[0].sum))", what="type checksum: Checksum", line=10}, {position=1, test="typeof $kava_a[1] === \"string\"", what="type text: string", line=10}]}
-edge_guards	1	{name="byAge", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type a: i32", line=14}, {position=1, test="$kava_is_i32($kava_a[1])", what="type b: i32", line=14}]}
 owned_declared	0
 parameter_holds	1
 parameter_holds	0	{site=9, holds=[{name="checksum", hold=InOut}, {name="text", hold=Shared}]}

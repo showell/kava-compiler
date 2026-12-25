@@ -1,8 +1,6 @@
 kava-reader 1
 file	"element-kinds.kava"
 strip_edits	0
-checked_edits	0
-body_wraps	0
 uses	236
 uses	0	{name="whole", index=1, line=7, column=7, role=Bound, code=Ordinary}
 uses	1	{name="whole", index=11, line=8, column=1, role=Read, code=Ordinary}
@@ -333,7 +331,6 @@ bodies_typed	0	{first=799, past=802, typed=false}
 bodies_typed	1	{first=848, past=872, typed=false}
 bodies_typed	2	{first=958, past=961, typed=false}
 bodies_typed	3	{first=989, past=994, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

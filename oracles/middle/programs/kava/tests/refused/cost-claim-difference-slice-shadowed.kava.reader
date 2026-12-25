@@ -9,20 +9,6 @@ strip_edits	4	{start=49, end=82, text=""}
 strip_edits	5	{start=82, end=105, text=""}
 strip_edits	6	{start=115, end=120, text=""}
 strip_edits	7	{start=237, end=280, text=""}
-checked_edits	12
-checked_edits	0	{start=18, end=23, text=""}
-checked_edits	1	{start=27, end=32, text=""}
-checked_edits	2	{start=36, end=43, text=""}
-checked_edits	3	{start=44, end=49, text=""}
-checked_edits	4	{start=49, end=82, text=""}
-checked_edits	5	{start=83, end=83, text="/* "}
-checked_edits	6	{start=105, end=105, text=" */"}
-checked_edits	7	{start=115, end=120, text=""}
-checked_edits	8	{start=125, end=125, text=" if (!($kava_is_i32(t))) $kava_fail(\"kava: type t: i32 failed (cost-claim-difference-slice-shadowed.kava, line 2)\");"}
-checked_edits	9	{start=224, end=230, text="{ const result ="}
-checked_edits	10	{start=233, end=233, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (cost-claim-difference-slice-shadowed.kava, line 1)\"); return result; }"}
-checked_edits	11	{start=237, end=246, text="function $kava_size_main"}
-body_wraps	0
 uses	26
 uses	0	{name="main", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="from", index=3, line=1, column=15, role=Bound, code=Ordinary}
@@ -63,7 +49,7 @@ loop_bodies	0
 sites	1
 sites	0	{index=55, kind=Called("slice")}
 cost_claims	1
-cost_claims	0	{name="main", claim={over=Over({class=Linear, size={text="to - from", terms=[Difference({larger={root="to", measure=Value}, smaller="from"})]}}), token=27, line=1, column=84}, body=Framed({open=107, close=234}), kind=Function, parameters=[{name=Named("from"), shape=Typed(i32, "i32"), hold=Shared, rest=false, line=1, index=3}, {name=Named("to"), shape=Typed(i32, "i32"), hold=Shared, rest=false, line=1, index=7}, {name=Named("ys"), shape=Typed(Items(i32), "i32[]"), hold=Shared, rest=false, line=1, index=11}], result_said=true, bound_to=""}
+cost_claims	0	{name="main", claim={over=Over({class=Linear, size={text="to - from", terms=[Difference({larger={root="to", measure=Value}, smaller="from"})]}}), token=27, line=1, column=84}, body=Framed({open=107, close=234}), kind=Function, parameters=[{name=Named("from"), shape=Typed(i32, "i32"), hold=Shared, rest=false, index=3}, {name=Named("to"), shape=Typed(i32, "i32"), hold=Shared, rest=false, index=7}, {name=Named("ys"), shape=Typed(Items(i32), "i32[]"), hold=Shared, rest=false, index=11}], result_said=true, bound_to=""}
 loop_claims	0
 sizes	1
 sizes	0	"main"
@@ -72,8 +58,6 @@ functions	0	{name="main", first=35, past=75}
 bodies_typed	2
 bodies_typed	0	{first=35, past=75, typed=true}
 bodies_typed	1	{first=82, past=94, typed=false}
-edge_guards	1
-edge_guards	0	{name="main", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type from: i32", line=1}, {position=1, test="$kava_is_i32($kava_a[1])", what="type to: i32", line=1}, {position=2, test="(Array.isArray($kava_a[2]) && $kava_a[2].every(($kava_item_1) => $kava_is_i32($kava_item_1)))", what="type ys: i32[]", line=1}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

@@ -1,8 +1,6 @@
 kava-reader 1
 file	"odd-places.kava"
 strip_edits	0
-checked_edits	0
-body_wraps	0
 uses	70
 uses	0	{name="places", index=1, line=7, column=7, role=Bound, code=Ordinary}
 uses	1	{name="Infinity", index=4, line=7, column=17, role=Read, code=Ordinary}
@@ -118,7 +116,6 @@ loop_claims	0
 sizes	0
 functions	0
 bodies_typed	0
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

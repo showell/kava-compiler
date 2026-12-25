@@ -1,8 +1,6 @@
 kava-reader 1
 file	"arity-push-literal-untyped.kava"
 strip_edits	0
-checked_edits	0
-body_wraps	0
 uses	1
 uses	0	{name="push", index=6, line=2, column=8, role=Field, code=Ordinary}
 constants	0
@@ -18,7 +16,6 @@ loop_claims	0
 sizes	0
 functions	0
 bodies_typed	0
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

@@ -4,13 +4,6 @@ strip_edits	3
 strip_edits	0	{start=316, end=322, text=""}
 strip_edits	1	{start=337, end=346, text=""}
 strip_edits	2	{start=373, end=378, text=""}
-checked_edits	5
-checked_edits	0	{start=316, end=322, text=""}
-checked_edits	1	{start=337, end=346, text=""}
-checked_edits	2	{start=363, end=363, text=" if (!((Array.isArray(rows) && rows.every(($kava_item_1) => (Array.isArray($kava_item_1) && $kava_item_1.every(($kava_item_2) => $kava_is_i64($kava_item_2))))))) $kava_fail(\"kava: type rows: i64[][] failed (words-fallback-walked-rows.kava, line 7)\");"}
-checked_edits	3	{start=373, end=378, text=""}
-checked_edits	4	{start=383, end=383, text=" if (!($kava_is_i64(sum))) $kava_fail(\"kava: type sum: i64 failed (words-fallback-walked-rows.kava, line 8)\");"}
-body_wraps	0
 uses	15
 uses	0	{name="main", index=1, line=6, column=10, role=Bound, code=Ordinary}
 uses	1	{name="rows", index=8, line=7, column=9, role=Bound, code=Ordinary}
@@ -50,7 +43,6 @@ functions	1
 functions	0	{name="main", first=7, past=68}
 bodies_typed	1
 bodies_typed	0	{first=7, past=68, typed=true}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

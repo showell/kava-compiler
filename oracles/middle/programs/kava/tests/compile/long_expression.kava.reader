@@ -7,18 +7,6 @@ strip_edits	2	{start=1000, end=1005, text=""}
 strip_edits	3	{start=1082, end=1090, text=""}
 strip_edits	4	{start=1097, end=1102, text=""}
 strip_edits	5	{start=1103, end=1111, text=""}
-checked_edits	10
-checked_edits	0	{start=986, end=991, text=""}
-checked_edits	1	{start=994, end=999, text=""}
-checked_edits	2	{start=1000, end=1005, text=""}
-checked_edits	3	{start=1010, end=1016, text="{ const result ="}
-checked_edits	4	{start=1059, end=1059, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (long_expression.kava, line 17)\"); return result; }"}
-checked_edits	5	{start=1082, end=1090, text=""}
-checked_edits	6	{start=1097, end=1102, text=""}
-checked_edits	7	{start=1103, end=1111, text=""}
-checked_edits	8	{start=1116, end=1122, text="{ const result ="}
-checked_edits	9	{start=1170, end=1170, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (long_expression.kava, line 25)\"); return result; }"}
-body_wraps	0
 uses	14
 uses	0	{name="score", index=1, line=17, column=10, role=Bound, code=Ordinary}
 uses	1	{name="a", index=3, line=17, column=16, role=Bound, code=Ordinary}
@@ -52,9 +40,6 @@ functions	1	{name="label", first=38, past=45}
 bodies_typed	2
 bodies_typed	0	{first=14, past=23, typed=true}
 bodies_typed	1	{first=38, past=45, typed=true}
-edge_guards	2
-edge_guards	0	{name="score", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type a: i32", line=17}, {position=1, test="$kava_is_i32($kava_a[1])", what="type b: i32", line=17}]}
-edge_guards	1	{name="label", guards=[{position=0, test="typeof $kava_a[0] === \"string\"", what="type word: string", line=25}, {position=1, test="$kava_is_i32($kava_a[1])", what="type count: i32", line=25}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

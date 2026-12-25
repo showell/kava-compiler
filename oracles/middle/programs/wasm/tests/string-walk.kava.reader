@@ -1,8 +1,6 @@
 kava-reader 1
 file	"string-walk.kava"
 strip_edits	0
-checked_edits	0
-body_wraps	0
 uses	26
 uses	0	{name="n", index=1, line=4, column=5, role=Bound, code=Ordinary}
 uses	1	{name="units", index=6, line=5, column=5, role=Bound, code=Ordinary}
@@ -54,7 +52,6 @@ loop_claims	0
 sizes	0
 functions	0
 bodies_typed	0
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

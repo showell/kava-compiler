@@ -4,14 +4,6 @@ strip_edits	3
 strip_edits	0	{start=0, end=4, text=""}
 strip_edits	1	{start=11, end=34, text=""}
 strip_edits	2	{start=57, end=65, text=""}
-checked_edits	6
-checked_edits	0	{start=0, end=4, text=""}
-checked_edits	1	{start=4, end=9, text="let"}
-checked_edits	2	{start=11, end=34, text=""}
-checked_edits	3	{start=47, end=47, text=" if (!((m instanceof Map && Array.from(m).every(([$kava_key_1, $kava_value_1]) => typeof $kava_key_1 === \"string\" && (Array.isArray($kava_value_1) && $kava_value_1.every(($kava_item_2) => typeof $kava_item_2 === \"number\")))))) $kava_fail(\"kava: type m: Map<string, number[]> failed (type-map-take-wrong-type.kava, line 1)\");"}
-checked_edits	4	{start=57, end=65, text=""}
-checked_edits	5	{start=80, end=80, text=" if (!(typeof row === \"string\")) $kava_fail(\"kava: type row: string failed (type-map-take-wrong-type.kava, line 2)\");"}
-body_wraps	0
 uses	8
 uses	0	{name="m", index=2, line=1, column=11, role=Bound, code=Ordinary}
 uses	1	{name="Map", index=14, line=1, column=42, role=Read, code=Ordinary}
@@ -35,7 +27,6 @@ loop_claims	0
 sizes	0
 functions	0
 bodies_typed	0
-edge_guards	0
 owned_declared	1
 owned_declared	0	{index=2, fixed=true}
 parameter_holds	0

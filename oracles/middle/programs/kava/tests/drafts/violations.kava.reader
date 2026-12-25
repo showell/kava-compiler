@@ -16,38 +16,6 @@ strip_edits	11	{start=890, end=895, text=""}
 strip_edits	12	{start=935, end=968, text=""}
 strip_edits	13	{start=969, end=977, text=""}
 strip_edits	14	{start=1698, end=1703, text=""}
-checked_edits	30
-checked_edits	0	{start=375, end=383, text=""}
-checked_edits	1	{start=391, end=399, text=""}
-checked_edits	2	{start=400, end=408, text=""}
-checked_edits	3	{start=409, end=430, text=""}
-checked_edits	4	{start=431, end=452, text=""}
-checked_edits	5	{start=453, end=495, text=""}
-checked_edits	6	{start=517, end=523, text="{ const result ="}
-checked_edits	7	{start=545, end=545, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (violations.kava, line 12)\"); return result; }"}
-checked_edits	8	{start=548, end=554, text="{ const result ="}
-checked_edits	9	{start=572, end=572, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (violations.kava, line 12)\"); return result; }"}
-checked_edits	10	{start=592, end=600, text=""}
-checked_edits	11	{start=601, end=609, text=""}
-checked_edits	12	{start=640, end=656, text=""}
-checked_edits	13	{start=658, end=658, text=" if (!(i < 3)) $kava_fail(\"kava: invariant i < 3 failed (violations.kava, line 23)\");"}
-checked_edits	14	{start=674, end=680, text="{ const result ="}
-checked_edits	15	{start=683, end=683, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (violations.kava, line 21)\"); return result; }"}
-checked_edits	16	{start=703, end=733, text=""}
-checked_edits	17	{start=789, end=789, text="{ const result = undefined; if (!(this.balance >= 0)) $kava_fail(\"kava: invariant this.balance >= 0 failed (violations.kava, line 30)\"); } "}
-checked_edits	18	{start=841, end=847, text="{ const result ="}
-checked_edits	19	{start=861, end=861, text=" if (!(this.balance >= 0)) $kava_fail(\"kava: invariant this.balance >= 0 failed (violations.kava, line 30)\"); return result; }"}
-checked_edits	20	{start=884, end=889, text=""}
-checked_edits	21	{start=890, end=895, text=""}
-checked_edits	22	{start=900, end=906, text="{ const result ="}
-checked_edits	23	{start=913, end=913, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (violations.kava, line 40)\"); return result; }"}
-checked_edits	24	{start=935, end=968, text=""}
-checked_edits	25	{start=969, end=977, text=""}
-checked_edits	26	{start=982, end=988, text="{ const result ="}
-checked_edits	27	{start=1016, end=1016, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (violations.kava, line 44)\"); return result; }"}
-checked_edits	28	{start=1698, end=1703, text=""}
-checked_edits	29	{start=1720, end=1720, text=" if (!($kava_is_i32(big))) $kava_fail(\"kava: type big: i32 failed (violations.kava, line 61)\");"}
-body_wraps	0
 uses	80
 uses	0	{name="attempt", index=1, line=4, column=10, role=Bound, code=Ordinary}
 uses	1	{name="what", index=3, line=4, column=18, role=Bound, code=Ordinary}
@@ -190,11 +158,6 @@ bodies_typed	16	{first=353, past=359, typed=false}
 bodies_typed	17	{first=368, past=384, typed=false}
 bodies_typed	18	{first=393, past=405, typed=false}
 bodies_typed	19	{first=415, past=425, typed=false}
-edge_guards	4
-edge_guards	0	{name="withdraw", guards=[{position=0, test="typeof $kava_a[0] === \"number\"", what="type balance: number", line=12}, {position=1, test="typeof $kava_a[1] === \"number\"", what="type amount: number", line=12}]}
-edge_guards	1	{name="steps", guards=[{position=0, test="typeof $kava_a[0] === \"number\"", what="type n: number", line=21}]}
-edge_guards	2	{name="half", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type n: i32", line=40}]}
-edge_guards	3	{name="named", guards=[{position=0, test="($kava_is_record($kava_a[0], [\"first\", \"last\"]) && typeof $kava_a[0].first === \"string\" && typeof $kava_a[0].last === \"string\")", what="type who: { first: string, last: string }", line=44}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

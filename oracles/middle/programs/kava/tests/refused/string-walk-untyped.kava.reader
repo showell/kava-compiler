@@ -5,17 +5,6 @@ strip_edits	0	{start=132, end=140, text=""}
 strip_edits	1	{start=141, end=150, text=""}
 strip_edits	2	{start=203, end=208, text=""}
 strip_edits	3	{start=222, end=227, text=""}
-checked_edits	9
-checked_edits	0	{start=132, end=140, text=""}
-checked_edits	1	{start=141, end=150, text=""}
-checked_edits	2	{start=155, end=161, text="{ const result ="}
-checked_edits	3	{start=182, end=182, text=" if (!(typeof result === \"boolean\")) $kava_fail(\"kava: type result: boolean failed (string-walk-untyped.kava, line 3)\"); return result; }"}
-checked_edits	4	{start=203, end=208, text=""}
-checked_edits	5	{start=222, end=227, text=""}
-checked_edits	6	{start=232, end=232, text=" if (!($kava_is_i64(count))) $kava_fail(\"kava: type count: i64 failed (string-walk-untyped.kava, line 7)\");"}
-checked_edits	7	{start=291, end=297, text="{ const result ="}
-checked_edits	8	{start=304, end=304, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (string-walk-untyped.kava, line 6)\"); return result; }"}
-body_wraps	0
 uses	15
 uses	0	{name="isVowel", index=1, line=3, column=10, role=Bound, code=Ordinary}
 uses	1	{name="c", index=3, line=3, column=18, role=Bound, code=Ordinary}
@@ -54,8 +43,6 @@ functions	1	{name="vowels", first=27, past=56}
 bodies_typed	2
 bodies_typed	0	{first=10, past=18, typed=true}
 bodies_typed	1	{first=27, past=56, typed=true}
-edge_guards	1
-edge_guards	0	{name="isVowel", guards=[{position=0, test="typeof $kava_a[0] === \"string\"", what="type c: string", line=3}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

@@ -5,15 +5,6 @@ strip_edits	0	{start=294, end=302, text=""}
 strip_edits	1	{start=322, end=330, text=""}
 strip_edits	2	{start=855, end=863, text=""}
 strip_edits	3	{start=880, end=885, text=""}
-checked_edits	7
-checked_edits	0	{start=294, end=302, text=""}
-checked_edits	1	{start=314, end=314, text=" if (!(typeof s === \"string\")) $kava_fail(\"kava: type s: string failed (string-slice.kava, line 5)\");"}
-checked_edits	2	{start=322, end=330, text=""}
-checked_edits	3	{start=347, end=347, text=" if (!(typeof t === \"string\")) $kava_fail(\"kava: type t: string failed (string-slice.kava, line 6)\");"}
-checked_edits	4	{start=855, end=863, text=""}
-checked_edits	5	{start=869, end=869, text=" if (!(typeof line === \"string\")) $kava_fail(\"kava: type line: string failed (string-slice.kava, line 11)\");"}
-checked_edits	6	{start=880, end=885, text=""}
-body_wraps	0
 uses	158
 uses	0	{name="s", index=1, line=5, column=7, role=Bound, code=Ordinary}
 uses	1	{name="t", index=8, line=6, column=7, role=Bound, code=Ordinary}
@@ -236,7 +227,6 @@ loop_claims	0
 sizes	0
 functions	0
 bodies_typed	0
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

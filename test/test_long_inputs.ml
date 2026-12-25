@@ -97,7 +97,7 @@ let () =
   let name = Printf.sprintf "a program of %d typed declarations, %d tokens, is read whole" count ((7 * count) + 1) in
   match Kava_reader.read ~file:"long.kava" text with
   | Ok facts ->
-    held name (Tokens.count facts.tokens = (7 * count) + 1 && List.length facts.typed_names = count && List.length facts.checked_edits = 2 * count)
+    held name (Tokens.count facts.tokens = (7 * count) + 1 && List.length facts.typed_names = count && List.length facts.strip_cuts = count)
   | Error refusal -> check (name ^ ", not refused: " ^ refusal.why) false
   | exception Kava_reader.Crashed why -> check (name ^ ", not crashed: " ^ why) false
 

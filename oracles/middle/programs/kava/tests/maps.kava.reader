@@ -15,35 +15,6 @@ strip_edits	10	{start=769, end=774, text=""}
 strip_edits	11	{start=859, end=881, text=""}
 strip_edits	12	{start=1018, end=1036, text=""}
 strip_edits	13	{start=1073, end=1078, text=""}
-checked_edits	27
-checked_edits	0	{start=216, end=248, text=""}
-checked_edits	1	{start=273, end=295, text=""}
-checked_edits	2	{start=296, end=301, text=""}
-checked_edits	3	{start=313, end=318, text=""}
-checked_edits	4	{start=323, end=323, text=" if (!($kava_is_i64(sum))) $kava_fail(\"kava: type sum: i64 failed (maps.kava, line 7)\");"}
-checked_edits	5	{start=399, end=405, text="{ const result ="}
-checked_edits	6	{start=410, end=410, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (maps.kava, line 6)\"); return result; }"}
-checked_edits	7	{start=436, end=446, text=""}
-checked_edits	8	{start=447, end=465, text=""}
-checked_edits	9	{start=482, end=500, text=""}
-checked_edits	10	{start=513, end=513, text=" if (!((counts instanceof Map && Array.from(counts).every(([$kava_key_1, $kava_value_1]) => typeof $kava_key_1 === \"string\" && $kava_is_i32($kava_value_1))))) $kava_fail(\"kava: type counts: Map<string, i32> failed (maps.kava, line 13)\");"}
-checked_edits	11	{start=631, end=637, text="{ const result ="}
-checked_edits	12	{start=645, end=645, text=" if (!((result instanceof Map && Array.from(result).every(([$kava_key_1, $kava_value_1]) => typeof $kava_key_1 === \"string\" && $kava_is_i32($kava_value_1))))) $kava_fail(\"kava: type result: Map<string, i32> failed (maps.kava, line 12)\"); return result; }"}
-checked_edits	13	{start=670, end=677, text=""}
-checked_edits	14	{start=678, end=683, text=""}
-checked_edits	15	{start=698, end=708, text=""}
-checked_edits	16	{start=721, end=721, text=" if (!((seen instanceof Set && Array.from(seen).every(($kava_member_1) => $kava_is_i64($kava_member_1))))) $kava_fail(\"kava: type seen: Set<i64> failed (maps.kava, line 22)\");"}
-checked_edits	17	{start=769, end=774, text=""}
-checked_edits	18	{start=779, end=779, text=" if (!($kava_is_i64(sum))) $kava_fail(\"kava: type sum: i64 failed (maps.kava, line 24)\");"}
-checked_edits	19	{start=818, end=824, text="{ const result ="}
-checked_edits	20	{start=841, end=841, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (maps.kava, line 21)\"); return result; }"}
-checked_edits	21	{start=859, end=881, text=""}
-checked_edits	22	{start=894, end=894, text=" if (!((accounts instanceof Map && Array.from(accounts).every(([$kava_key_1, $kava_value_1]) => typeof $kava_key_1 === \"string\" && ($kava_is_record($kava_value_1, [\"balance\"]) && $kava_is_i64($kava_value_1.balance)))))) $kava_fail(\"kava: type accounts: Map<string, Account> failed (maps.kava, line 29)\");"}
-checked_edits	23	{start=1018, end=1036, text=""}
-checked_edits	24	{start=1064, end=1064, text=" if (!((counts instanceof Map && Array.from(counts).every(([$kava_key_1, $kava_value_1]) => typeof $kava_key_1 === \"string\" && $kava_is_i32($kava_value_1))))) $kava_fail(\"kava: type counts: Map<string, i32> failed (maps.kava, line 33)\");"}
-checked_edits	25	{start=1073, end=1078, text=""}
-checked_edits	26	{start=1083, end=1083, text=" if (!($kava_is_i32(most))) $kava_fail(\"kava: type most: i32 failed (maps.kava, line 34)\");"}
-body_wraps	0
 uses	79
 uses	0	{name="total", index=10, line=6, column=10, role=Bound, code=Ordinary}
 uses	1	{name="accounts", index=12, line=6, column=16, role=Bound, code=Ordinary}
@@ -180,10 +151,6 @@ bodies_typed	3
 bodies_typed	0	{first=24, past=56, typed=true}
 bodies_typed	1	{first=74, past=136, typed=true}
 bodies_typed	2	{first=149, past=201, typed=true}
-edge_guards	3
-edge_guards	0	{name="total", guards=[{position=0, test="($kava_a[0] instanceof Map && Array.from($kava_a[0]).every(([$kava_key_1, $kava_value_1]) => typeof $kava_key_1 === \"string\" && ($kava_is_record($kava_value_1, [\"balance\"]) && $kava_is_i64($kava_value_1.balance))))", what="type accounts: Map<string, Account>", line=6}]}
-edge_guards	1	{name="counted", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => typeof $kava_item_1 === \"string\"))", what="type words: string[]", line=12}]}
-edge_guards	2	{name="distinct", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type ids: i64[]", line=21}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

@@ -1,8 +1,6 @@
 kava-reader 1
 file	"scalar-refused.kava"
 strip_edits	0
-checked_edits	0
-body_wraps	0
 uses	171
 uses	0	{name="unwritten", index=1, line=7, column=10, role=Bound, code=Ordinary}
 uses	1	{name="n", index=3, line=7, column=20, role=Bound, code=Ordinary}
@@ -263,7 +261,6 @@ bodies_typed	12	{first=537, past=564, typed=false}
 bodies_typed	13	{first=596, past=599, typed=false}
 bodies_typed	14	{first=581, past=605, typed=false}
 bodies_typed	15	{first=622, past=649, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

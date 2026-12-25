@@ -24,42 +24,6 @@ strip_edits	19	{start=2067, end=2072, text=""}
 strip_edits	20	{start=2105, end=2110, text=""}
 strip_edits	21	{start=2248, end=2253, text=""}
 strip_edits	22	{start=2269, end=2274, text=""}
-checked_edits	34
-checked_edits	0	{start=812, end=817, text=""}
-checked_edits	1	{start=821, end=826, text=""}
-checked_edits	2	{start=830, end=835, text=""}
-checked_edits	3	{start=836, end=844, text=""}
-checked_edits	4	{start=854, end=862, text=""}
-checked_edits	5	{start=867, end=867, text=" if (!(typeof s === \"number\")) $kava_fail(\"kava: type s: number failed (integer-floor.kava, line 14)\");"}
-checked_edits	6	{start=880, end=885, text=""}
-checked_edits	7	{start=964, end=970, text="{ const result ="}
-checked_edits	8	{start=973, end=973, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (integer-floor.kava, line 13)\"); return result; }"}
-checked_edits	9	{start=984, end=992, text=""}
-checked_edits	10	{start=997, end=997, text=" if (!(typeof down === \"number\")) $kava_fail(\"kava: type down: number failed (integer-floor.kava, line 18)\");"}
-checked_edits	11	{start=1008, end=1013, text=""}
-checked_edits	12	{start=1185, end=1193, text=""}
-checked_edits	13	{start=1198, end=1198, text=" if (!(typeof exact === \"number\")) $kava_fail(\"kava: type exact: number failed (integer-floor.kava, line 21)\");"}
-checked_edits	14	{start=1209, end=1214, text=""}
-checked_edits	15	{start=1318, end=1326, text=""}
-checked_edits	16	{start=1331, end=1331, text=" if (!(typeof odd === \"number\")) $kava_fail(\"kava: type odd: number failed (integer-floor.kava, line 24)\");"}
-checked_edits	17	{start=1342, end=1347, text=""}
-checked_edits	18	{start=1480, end=1488, text=""}
-checked_edits	19	{start=1493, end=1493, text=" if (!(typeof big === \"number\")) $kava_fail(\"kava: type big: number failed (integer-floor.kava, line 27)\");"}
-checked_edits	20	{start=1504, end=1509, text=""}
-checked_edits	21	{start=1623, end=1631, text=""}
-checked_edits	22	{start=1636, end=1636, text=" if (!(typeof wide === \"number\")) $kava_fail(\"kava: type wide: number failed (integer-floor.kava, line 30)\");"}
-checked_edits	23	{start=1647, end=1652, text=""}
-checked_edits	24	{start=1767, end=1775, text=""}
-checked_edits	25	{start=1780, end=1780, text=" if (!(typeof by === \"number\")) $kava_fail(\"kava: type by: number failed (integer-floor.kava, line 33)\");"}
-checked_edits	26	{start=1791, end=1796, text=""}
-checked_edits	27	{start=1890, end=1895, text=""}
-checked_edits	28	{start=2067, end=2072, text=""}
-checked_edits	29	{start=2105, end=2110, text=""}
-checked_edits	30	{start=2119, end=2119, text=" if (!($kava_is_i32(n))) $kava_fail(\"kava: type n: i32 failed (integer-floor.kava, line 40)\");"}
-checked_edits	31	{start=2248, end=2253, text=""}
-checked_edits	32	{start=2258, end=2258, text=" if (!($kava_is_i32(rem))) $kava_fail(\"kava: type rem: i32 failed (integer-floor.kava, line 43)\");"}
-checked_edits	33	{start=2269, end=2274, text=""}
-body_wraps	0
 uses	132
 uses	0	{name="floor_sum", index=1, line=13, column=10, role=Bound, code=Ordinary}
 uses	1	{name="from", index=3, line=13, column=20, role=Bound, code=Ordinary}
@@ -239,8 +203,6 @@ functions	1
 functions	0	{name="floor_sum", first=18, past=63}
 bodies_typed	1
 bodies_typed	0	{first=18, past=63, typed=true}
-edge_guards	1
-edge_guards	0	{name="floor_sum", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type from: i32", line=13}, {position=1, test="$kava_is_i32($kava_a[1])", what="type to: i32", line=13}, {position=2, test="$kava_is_i32($kava_a[2])", what="type by: i32", line=13}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

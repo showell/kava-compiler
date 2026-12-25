@@ -9,21 +9,6 @@ strip_edits	4	{start=547, end=553, text=""}
 strip_edits	5	{start=570, end=577, text=""}
 strip_edits	6	{start=618, end=623, text=""}
 strip_edits	7	{start=641, end=646, text=""}
-checked_edits	13
-checked_edits	0	{start=389, end=396, text=""}
-checked_edits	1	{start=405, end=410, text=""}
-checked_edits	2	{start=411, end=416, text=""}
-checked_edits	3	{start=428, end=433, text=""}
-checked_edits	4	{start=438, end=438, text=" if (!($kava_is_i64(run))) $kava_fail(\"kava: type run: i64 failed (words-ranged.kava, line 7)\");"}
-checked_edits	5	{start=518, end=524, text="{ const result ="}
-checked_edits	6	{start=529, end=529, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (words-ranged.kava, line 6)\"); return result; }"}
-checked_edits	7	{start=547, end=553, text=""}
-checked_edits	8	{start=570, end=577, text=""}
-checked_edits	9	{start=606, end=606, text=" if (!((Array.isArray(places) && places.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type places: i64[] failed (words-ranged.kava, line 12)\");"}
-checked_edits	10	{start=618, end=623, text=""}
-checked_edits	11	{start=628, end=628, text=" if (!($kava_is_i64(total))) $kava_fail(\"kava: type total: i64 failed (words-ranged.kava, line 13)\");"}
-checked_edits	12	{start=641, end=646, text=""}
-body_wraps	0
 uses	31
 uses	0	{name="quarters", index=1, line=6, column=10, role=Bound, code=Ordinary}
 uses	1	{name="places", index=3, line=6, column=19, role=Bound, code=Ordinary}
@@ -82,8 +67,6 @@ functions	1	{name="main", first=56, past=135}
 bodies_typed	2
 bodies_typed	0	{first=16, past=48, typed=true}
 bodies_typed	1	{first=56, past=135, typed=true}
-edge_guards	1
-edge_guards	0	{name="quarters", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type places: i64[]", line=6}, {position=1, test="$kava_is_i64($kava_a[1])", what="type program: i64", line=6}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

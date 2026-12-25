@@ -3,13 +3,6 @@ file	"switch-break-reaches-end.kava"
 strip_edits	2
 strip_edits	0	{start=131, end=139, text=""}
 strip_edits	1	{start=140, end=148, text=""}
-checked_edits	5
-checked_edits	0	{start=131, end=139, text=""}
-checked_edits	1	{start=140, end=148, text=""}
-checked_edits	2	{start=218, end=224, text="{ const result ="}
-checked_edits	3	{start=233, end=233, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (switch-break-reaches-end.kava, line 3)\"); return result; }"}
-checked_edits	4	{start=238, end=238, text="{ const result = undefined; if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (switch-break-reaches-end.kava, line 3)\"); } "}
-body_wraps	0
 uses	5
 uses	0	{name="sectorOf", index=1, line=3, column=10, role=Bound, code=Ordinary}
 uses	1	{name="job", index=3, line=3, column=19, role=Bound, code=Ordinary}
@@ -31,8 +24,6 @@ functions	1
 functions	0	{name="sectorOf", first=10, past=26}
 bodies_typed	1
 bodies_typed	0	{first=10, past=26, typed=true}
-edge_guards	1
-edge_guards	0	{name="sectorOf", guards=[{position=0, test="typeof $kava_a[0] === \"string\"", what="type job: string", line=3}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

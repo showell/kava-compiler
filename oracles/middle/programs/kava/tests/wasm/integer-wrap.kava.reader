@@ -10,25 +10,6 @@ strip_edits	5	{start=873, end=878, text=""}
 strip_edits	6	{start=915, end=920, text=""}
 strip_edits	7	{start=1069, end=1074, text=""}
 strip_edits	8	{start=1090, end=1095, text=""}
-checked_edits	17
-checked_edits	0	{start=433, end=443, text=""}
-checked_edits	1	{start=607, end=607, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type xs: number[] failed (integer-wrap.kava, line 8)\");"}
-checked_edits	2	{start=616, end=624, text=""}
-checked_edits	3	{start=630, end=630, text=" if (!(typeof line === \"string\")) $kava_fail(\"kava: type line: string failed (integer-wrap.kava, line 9)\");"}
-checked_edits	4	{start=718, end=725, text=""}
-checked_edits	5	{start=782, end=782, text=" if (!((Array.isArray(tops) && tops.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail(\"kava: type tops: i32[] failed (integer-wrap.kava, line 12)\");"}
-checked_edits	6	{start=796, end=803, text=""}
-checked_edits	7	{start=839, end=839, text=" if (!((Array.isArray(bottoms) && bottoms.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail(\"kava: type bottoms: i32[] failed (integer-wrap.kava, line 13)\");"}
-checked_edits	8	{start=853, end=861, text=""}
-checked_edits	9	{start=867, end=867, text=" if (!(typeof quotients === \"string\")) $kava_fail(\"kava: type quotients: string failed (integer-wrap.kava, line 14)\");"}
-checked_edits	10	{start=873, end=878, text=""}
-checked_edits	11	{start=883, end=883, text=" if (!($kava_is_i64(k))) $kava_fail(\"kava: type k: i64 failed (integer-wrap.kava, line 15)\");"}
-checked_edits	12	{start=915, end=920, text=""}
-checked_edits	13	{start=925, end=925, text=" if (!($kava_is_i64(j))) $kava_fail(\"kava: type j: i64 failed (integer-wrap.kava, line 17)\");"}
-checked_edits	14	{start=1069, end=1074, text=""}
-checked_edits	15	{start=1079, end=1079, text=" if (!($kava_is_i32(h))) $kava_fail(\"kava: type h: i32 failed (integer-wrap.kava, line 25)\");"}
-checked_edits	16	{start=1090, end=1095, text=""}
-body_wraps	0
 uses	45
 uses	0	{name="xs", index=1, line=8, column=7, role=Bound, code=Ordinary}
 uses	1	{name="NaN", index=44, line=8, column=157, role=Read, code=Ordinary}
@@ -103,7 +84,6 @@ loop_claims	0
 sizes	0
 functions	0
 bodies_typed	0
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

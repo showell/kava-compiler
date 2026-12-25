@@ -1,8 +1,6 @@
 kava-reader 1
 file	"countdown_on_timers.kava"
 strip_edits	0
-checked_edits	0
-body_wraps	0
 uses	48
 uses	0	{name="COUNT_FROM", index=1, line=4, column=7, role=Bound, code=Ordinary}
 uses	1	{name="TICK_MS", index=6, line=5, column=7, role=Bound, code=Ordinary}
@@ -83,7 +81,6 @@ bodies_typed	1	{first=156, past=169, typed=false}
 bodies_typed	2	{first=105, past=175, typed=false}
 bodies_typed	3	{first=77, past=180, typed=false}
 bodies_typed	4	{first=187, past=196, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

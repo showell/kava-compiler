@@ -7,18 +7,6 @@ strip_edits	2	{start=324, end=329, text=""}
 strip_edits	3	{start=330, end=339, text=""}
 strip_edits	4	{start=431, end=440, text=""}
 strip_edits	5	{start=492, end=501, text=""}
-checked_edits	10
-checked_edits	0	{start=229, end=285, text=""}
-checked_edits	1	{start=307, end=316, text=""}
-checked_edits	2	{start=324, end=329, text=""}
-checked_edits	3	{start=330, end=339, text=""}
-checked_edits	4	{start=344, end=350, text="{ const result ="}
-checked_edits	5	{start=415, end=415, text=" if (!(($kava_is_record(result, [\"id\", \"balance\", \"deposits\"]) && $kava_is_i64(result.id) && $kava_is_i64(result.balance) && $kava_is_i64(result.deposits)))) $kava_fail(\"kava: type result: Account failed (updates.kava, line 6)\"); return result; }"}
-checked_edits	6	{start=431, end=440, text=""}
-checked_edits	7	{start=480, end=480, text=" if (!(($kava_is_record(opened, [\"id\", \"balance\", \"deposits\"]) && $kava_is_i64(opened.id) && $kava_is_i64(opened.balance) && $kava_is_i64(opened.deposits)))) $kava_fail(\"kava: type opened: Account failed (updates.kava, line 10)\");"}
-checked_edits	8	{start=492, end=501, text=""}
-checked_edits	9	{start=540, end=540, text=" if (!(($kava_is_record(later, [\"id\", \"balance\", \"deposits\"]) && $kava_is_i64(later.id) && $kava_is_i64(later.balance) && $kava_is_i64(later.deposits)))) $kava_fail(\"kava: type later: Account failed (updates.kava, line 11)\");"}
-body_wraps	0
 uses	23
 uses	0	{name="deposited", index=18, line=6, column=10, role=Bound, code=Ordinary}
 uses	1	{name="a", index=20, line=6, column=20, role=Bound, code=Ordinary}
@@ -61,8 +49,6 @@ functions	1
 functions	0	{name="deposited", first=31, past=53}
 bodies_typed	1
 bodies_typed	0	{first=31, past=53, typed=true}
-edge_guards	1
-edge_guards	0	{name="deposited", guards=[{position=0, test="($kava_is_record($kava_a[0], [\"id\", \"balance\", \"deposits\"]) && $kava_is_i64($kava_a[0].id) && $kava_is_i64($kava_a[0].balance) && $kava_is_i64($kava_a[0].deposits))", what="type a: Account", line=6}, {position=1, test="$kava_is_i64($kava_a[1])", what="type amount: i64", line=6}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

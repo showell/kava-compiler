@@ -8,20 +8,6 @@ strip_edits	3	{start=150, end=158, text=""}
 strip_edits	4	{start=171, end=179, text=""}
 strip_edits	5	{start=197, end=202, text=""}
 strip_edits	6	{start=235, end=243, text=""}
-checked_edits	12
-checked_edits	0	{start=115, end=120, text=""}
-checked_edits	1	{start=123, end=131, text=""}
-checked_edits	2	{start=132, end=140, text=""}
-checked_edits	3	{start=150, end=158, text=""}
-checked_edits	4	{start=163, end=163, text=" if (!(typeof a === \"number\")) $kava_fail(\"kava: type a: number failed (fib-remainder.kava, line 4)\");"}
-checked_edits	5	{start=171, end=179, text=""}
-checked_edits	6	{start=184, end=184, text=" if (!(typeof b === \"number\")) $kava_fail(\"kava: type b: number failed (fib-remainder.kava, line 5)\");"}
-checked_edits	7	{start=197, end=202, text=""}
-checked_edits	8	{start=235, end=243, text=""}
-checked_edits	9	{start=258, end=258, text=" if (!(typeof sum === \"number\")) $kava_fail(\"kava: type sum: number failed (fib-remainder.kava, line 7)\");"}
-checked_edits	10	{start=289, end=295, text="{ const result ="}
-checked_edits	11	{start=298, end=298, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (fib-remainder.kava, line 3)\"); return result; }"}
-body_wraps	0
 uses	26
 uses	0	{name="fib_remainder", index=1, line=3, column=10, role=Bound, code=Ordinary}
 uses	1	{name="n", index=3, line=3, column=24, role=Bound, code=Ordinary}
@@ -67,8 +53,6 @@ functions	1
 functions	0	{name="fib_remainder", first=14, past=70}
 bodies_typed	1
 bodies_typed	0	{first=14, past=70, typed=true}
-edge_guards	1
-edge_guards	0	{name="fib_remainder", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type n: i32", line=3}, {position=1, test="typeof $kava_a[1] === \"number\"", what="type m: number", line=3}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

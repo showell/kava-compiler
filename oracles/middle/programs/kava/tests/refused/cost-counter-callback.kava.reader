@@ -9,21 +9,6 @@ strip_edits	4	{start=70, end=75, text=""}
 strip_edits	5	{start=120, end=125, text=""}
 strip_edits	6	{start=143, end=148, text=""}
 strip_edits	7	{start=200, end=244, text=""}
-checked_edits	13
-checked_edits	0	{start=13, end=20, text=""}
-checked_edits	1	{start=24, end=31, text=""}
-checked_edits	2	{start=32, end=37, text=""}
-checked_edits	3	{start=38, end=38, text="/* "}
-checked_edits	4	{start=60, end=60, text=" */"}
-checked_edits	5	{start=70, end=75, text=""}
-checked_edits	6	{start=80, end=80, text=" if (!($kava_is_i64(n))) $kava_fail(\"kava: type n: i64 failed (cost-counter-callback.kava, line 2)\");"}
-checked_edits	7	{start=120, end=125, text=""}
-checked_edits	8	{start=130, end=130, text=" if (!($kava_is_i64(s))) $kava_fail(\"kava: type s: i64 failed (cost-counter-callback.kava, line 4)\");"}
-checked_edits	9	{start=143, end=148, text=""}
-checked_edits	10	{start=176, end=182, text="{ const result ="}
-checked_edits	11	{start=197, end=197, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-counter-callback.kava, line 1)\"); return result; }"}
-checked_edits	12	{start=200, end=206, text="function $kava_size_f"}
-body_wraps	0
 uses	26
 uses	0	{name="f", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=1, column=12, role=Bound, code=Ordinary}
@@ -66,7 +51,7 @@ sites	2
 sites	0	{index=34, kind=Called("for_each")}
 sites	1	{index=70, kind=Grown("s")}
 cost_claims	1
-cost_claims	0	{name="f", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=17, line=1, column=39}, body=Framed({open=62, close=198}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=1, index=3}, {name=Named("ys"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=1, index=9}], result_said=true, bound_to=""}
+cost_claims	0	{name="f", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=17, line=1, column=39}, body=Framed({open=62, close=198}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, index=3}, {name=Named("ys"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, index=9}], result_said=true, bound_to=""}
 loop_claims	0
 sizes	1
 sizes	0	"f"
@@ -76,8 +61,6 @@ bodies_typed	3
 bodies_typed	0	{first=41, past=44, typed=false}
 bodies_typed	1	{first=25, past=81, typed=true}
 bodies_typed	2	{first=88, past=101, typed=false}
-edge_guards	1
-edge_guards	0	{name="f", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type xs: i64[]", line=1}, {position=1, test="(Array.isArray($kava_a[1]) && $kava_a[1].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type ys: i64[]", line=1}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

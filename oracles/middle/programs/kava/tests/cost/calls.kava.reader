@@ -24,49 +24,6 @@ strip_edits	19	{start=1067, end=1072, text=""}
 strip_edits	20	{start=1072, end=1098, text=""}
 strip_edits	21	{start=1112, end=1117, text=""}
 strip_edits	22	{start=1186, end=1245, text=""}
-checked_edits	41
-checked_edits	0	{start=402, end=410, text=""}
-checked_edits	1	{start=411, end=420, text=""}
-checked_edits	2	{start=425, end=431, text="{ const result ="}
-checked_edits	3	{start=452, end=452, text=" if (!(typeof result === \"boolean\")) $kava_fail(\"kava: type result: boolean failed (calls.kava, line 7)\"); return result; }"}
-checked_edits	4	{start=473, end=481, text=""}
-checked_edits	5	{start=482, end=487, text=""}
-checked_edits	6	{start=488, end=488, text="/* "}
-checked_edits	7	{start=509, end=509, text=" */"}
-checked_edits	8	{start=523, end=528, text=""}
-checked_edits	9	{start=533, end=533, text=" if (!($kava_is_i64(count))) $kava_fail(\"kava: type count: i64 failed (calls.kava, line 12)\");"}
-checked_edits	10	{start=592, end=598, text="{ const result ="}
-checked_edits	11	{start=605, end=605, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (calls.kava, line 11)\"); return result; }"}
-checked_edits	12	{start=609, end=620, text="function $kava_size_vowels"}
-checked_edits	13	{start=729, end=736, text=""}
-checked_edits	14	{start=737, end=742, text=""}
-checked_edits	15	{start=743, end=743, text="/* "}
-checked_edits	16	{start=756, end=756, text=" */"}
-checked_edits	17	{start=766, end=771, text=""}
-checked_edits	18	{start=776, end=776, text=" if (!($kava_is_i64(t))) $kava_fail(\"kava: type t: i64 failed (calls.kava, line 26)\");"}
-checked_edits	19	{start=789, end=794, text=""}
-checked_edits	20	{start=826, end=832, text="{ const result ="}
-checked_edits	21	{start=835, end=835, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (calls.kava, line 25)\"); return result; }"}
-checked_edits	22	{start=839, end=854, text="function $kava_size_firstThree"}
-checked_edits	23	{start=899, end=906, text=""}
-checked_edits	24	{start=907, end=912, text=""}
-checked_edits	25	{start=913, end=913, text="/* "}
-checked_edits	26	{start=935, end=935, text=" */"}
-checked_edits	27	{start=945, end=950, text=""}
-checked_edits	28	{start=955, end=955, text=" if (!($kava_is_i64(s))) $kava_fail(\"kava: type s: i64 failed (calls.kava, line 36)\");"}
-checked_edits	29	{start=988, end=994, text="{ const result ="}
-checked_edits	30	{start=997, end=997, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (calls.kava, line 35)\"); return result; }"}
-checked_edits	31	{start=1001, end=1009, text="function $kava_size_sum"}
-checked_edits	32	{start=1059, end=1066, text=""}
-checked_edits	33	{start=1067, end=1072, text=""}
-checked_edits	34	{start=1073, end=1073, text="/* "}
-checked_edits	35	{start=1098, end=1098, text=" */"}
-checked_edits	36	{start=1112, end=1117, text=""}
-checked_edits	37	{start=1122, end=1122, text=" if (!($kava_is_i64(count))) $kava_fail(\"kava: type count: i64 failed (calls.kava, line 46)\");"}
-checked_edits	38	{start=1169, end=1175, text="{ const result ="}
-checked_edits	39	{start=1182, end=1182, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (calls.kava, line 45)\"); return result; }"}
-checked_edits	40	{start=1186, end=1199, text="function $kava_size_weighted"}
-body_wraps	0
 uses	73
 uses	0	{name="isVowel", index=1, line=7, column=10, role=Bound, code=Ordinary}
 uses	1	{name="c", index=3, line=7, column=18, role=Bound, code=Ordinary}
@@ -178,10 +135,10 @@ sites	3	{index=202, kind=Grown("s")}
 sites	4	{index=258, kind=Grown("count")}
 sites	5	{index=284, kind=Called("map")}
 cost_claims	4
-cost_claims	0	{name="vowels", claim={over=Over({class=Linear, size={text="s.length", terms=[Plain({root="s", measure=Length})]}}), token=28, line=11, column=33}, body=Framed({open=511, close=606}), kind=Function, parameters=[{name=Named("s"), shape=Typed(string, "string"), hold=Shared, rest=false, line=11, index=22}], result_said=true, bound_to=""}
-cost_claims	1	{name="firstThree", claim={over=Constant, token=117, line=25, column=37}, body=Framed({open=758, close=836}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=25, index=109}], result_said=true, bound_to=""}
-cost_claims	2	{name="sum", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=180, line=35, column=30}, body=Framed({open=937, close=998}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=35, index=172}], result_said=true, bound_to=""}
-cost_claims	3	{name="weighted", claim={over=Over({class=Quadratic, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=236, line=45, column=35}, body=Framed({open=1100, close=1183}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=45, index=228}], result_said=true, bound_to=""}
+cost_claims	0	{name="vowels", claim={over=Over({class=Linear, size={text="s.length", terms=[Plain({root="s", measure=Length})]}}), token=28, line=11, column=33}, body=Framed({open=511, close=606}), kind=Function, parameters=[{name=Named("s"), shape=Typed(string, "string"), hold=Shared, rest=false, index=22}], result_said=true, bound_to=""}
+cost_claims	1	{name="firstThree", claim={over=Constant, token=117, line=25, column=37}, body=Framed({open=758, close=836}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, index=109}], result_said=true, bound_to=""}
+cost_claims	2	{name="sum", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=180, line=35, column=30}, body=Framed({open=937, close=998}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, index=172}], result_said=true, bound_to=""}
+cost_claims	3	{name="weighted", claim={over=Over({class=Quadratic, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=236, line=45, column=35}, body=Framed({open=1100, close=1183}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, index=228}], result_said=true, bound_to=""}
 loop_claims	0
 sizes	4
 sizes	0	"vowels"
@@ -205,12 +162,6 @@ bodies_typed	6	{first=216, past=224, typed=false}
 bodies_typed	7	{first=244, past=270, typed=true}
 bodies_typed	8	{first=290, past=293, typed=false}
 bodies_typed	9	{first=277, past=296, typed=false}
-edge_guards	5
-edge_guards	0	{name="isVowel", guards=[{position=0, test="typeof $kava_a[0] === \"string\"", what="type c: string", line=7}]}
-edge_guards	1	{name="vowels", guards=[{position=0, test="typeof $kava_a[0] === \"string\"", what="type s: string", line=11}]}
-edge_guards	2	{name="firstThree", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type xs: i64[]", line=25}]}
-edge_guards	3	{name="sum", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type xs: i64[]", line=35}]}
-edge_guards	4	{name="weighted", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type xs: i64[]", line=45}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

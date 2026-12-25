@@ -5,16 +5,6 @@ strip_edits	0	{start=15, end=20, text=""}
 strip_edits	1	{start=69, end=76, text=""}
 strip_edits	2	{start=95, end=100, text=""}
 strip_edits	3	{start=112, end=117, text=""}
-checked_edits	8
-checked_edits	0	{start=15, end=20, text=""}
-checked_edits	1	{start=69, end=76, text=""}
-checked_edits	2	{start=82, end=82, text=" if (!((Array.isArray(XS) && XS.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type XS: i64[] failed (holes-f28_optional_method_typed_class.kava, line 7)\");"}
-checked_edits	3	{start=95, end=100, text=""}
-checked_edits	4	{start=112, end=117, text=""}
-checked_edits	5	{start=130, end=130, text=" if (!(b instanceof Box)) $kava_fail(\"kava: type b: Box failed (holes-f28_optional_method_typed_class.kava, line 9)\");"}
-checked_edits	6	{start=147, end=153, text="{ const result ="}
-checked_edits	7	{start=164, end=164, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (holes-f28_optional_method_typed_class.kava, line 8)\"); return result; }"}
-body_wraps	0
 uses	15
 uses	0	{name="Box", index=1, line=1, column=7, role=Bound, code=Ordinary}
 uses	1	{name="a", index=11, line=3, column=7, role=Bound, code=Ordinary}
@@ -51,7 +41,6 @@ functions	0	{name="g", first=39, past=61}
 bodies_typed	2
 bodies_typed	0	{first=14, past=20, typed=false}
 bodies_typed	1	{first=39, past=61, typed=true}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

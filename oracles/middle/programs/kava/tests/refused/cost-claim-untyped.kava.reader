@@ -7,18 +7,6 @@ strip_edits	2	{start=229, end=256, text=""}
 strip_edits	3	{start=266, end=271, text=""}
 strip_edits	4	{start=289, end=294, text=""}
 strip_edits	5	{start=335, end=376, text=""}
-checked_edits	10
-checked_edits	0	{start=218, end=223, text=""}
-checked_edits	1	{start=224, end=229, text=""}
-checked_edits	2	{start=230, end=230, text="/* "}
-checked_edits	3	{start=256, end=256, text=" */"}
-checked_edits	4	{start=266, end=271, text=""}
-checked_edits	5	{start=276, end=276, text=" if (!($kava_is_i64(s))) $kava_fail(\"kava: type s: i64 failed (cost-claim-untyped.kava, line 5)\");"}
-checked_edits	6	{start=289, end=294, text=""}
-checked_edits	7	{start=322, end=328, text="{ const result ="}
-checked_edits	8	{start=331, end=331, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-claim-untyped.kava, line 4)\"); return result; }"}
-checked_edits	9	{start=335, end=345, text="function $kava_size_total"}
-body_wraps	0
 uses	19
 uses	0	{name="total", index=1, line=4, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=4, column=16, role=Bound, code=Ordinary}
@@ -52,7 +40,7 @@ loop_bodies	0	{line=6, first=44, past=48}
 sites	1
 sites	0	{index=44, kind=Grown("s")}
 cost_claims	1
-cost_claims	0	{name="total", claim={over=Over({class=Linear, size={text="xs.length + n", terms=[Plain({root="xs", measure=Length}), Plain({root="n", measure=Value})]}}), token=11, line=4, column=33}, body=Framed({open=258, close=332}), kind=Function, parameters=[{name=Named("xs"), shape=Untyped, hold=Shared, rest=false, line=4, index=3}, {name=Named("n"), shape=Typed(i64, "i64"), hold=Shared, rest=false, line=4, index=5}], result_said=true, bound_to=""}
+cost_claims	0	{name="total", claim={over=Over({class=Linear, size={text="xs.length + n", terms=[Plain({root="xs", measure=Length}), Plain({root="n", measure=Value})]}}), token=11, line=4, column=33}, body=Framed({open=258, close=332}), kind=Function, parameters=[{name=Named("xs"), shape=Untyped, hold=Shared, rest=false, index=3}, {name=Named("n"), shape=Typed(i64, "i64"), hold=Shared, rest=false, index=5}], result_said=true, bound_to=""}
 loop_claims	0
 sizes	1
 sizes	0	"total"
@@ -61,8 +49,6 @@ functions	0	{name="total", first=21, past=51}
 bodies_typed	2
 bodies_typed	0	{first=21, past=51, typed=true}
 bodies_typed	1	{first=58, past=68, typed=false}
-edge_guards	1
-edge_guards	0	{name="total", guards=[{position=1, test="$kava_is_i64($kava_a[1])", what="type n: i64", line=4}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

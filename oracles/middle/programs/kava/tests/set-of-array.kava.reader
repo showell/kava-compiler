@@ -7,20 +7,6 @@ strip_edits	2	{start=357, end=367, text=""}
 strip_edits	3	{start=439, end=449, text=""}
 strip_edits	4	{start=479, end=492, text=""}
 strip_edits	5	{start=539, end=549, text=""}
-checked_edits	12
-checked_edits	0	{start=329, end=336, text=""}
-checked_edits	1	{start=337, end=342, text=""}
-checked_edits	2	{start=357, end=367, text=""}
-checked_edits	3	{start=387, end=387, text=" if (!((seen instanceof Set && Array.from(seen).every(($kava_member_1) => $kava_is_i64($kava_member_1))))) $kava_fail(\"kava: type seen: Set<i64> failed (set-of-array.kava, line 7)\");"}
-checked_edits	4	{start=407, end=413, text="{ const result ="}
-checked_edits	5	{start=424, end=424, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (set-of-array.kava, line 6)\"); return result; }"}
-checked_edits	6	{start=439, end=449, text=""}
-checked_edits	7	{start=468, end=468, text=" if (!((Array.isArray(words) && words.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type words: string[] failed (set-of-array.kava, line 12)\");"}
-checked_edits	8	{start=479, end=492, text=""}
-checked_edits	9	{start=510, end=510, text=" if (!((kept instanceof Set && Array.from(kept).every(($kava_member_1) => typeof $kava_member_1 === \"string\")))) $kava_fail(\"kava: type kept: Set<string> failed (set-of-array.kava, line 13)\");"}
-checked_edits	10	{start=539, end=549, text=""}
-checked_edits	11	{start=571, end=571, text=" if (!((small instanceof Set && Array.from(small).every(($kava_member_1) => $kava_is_i32($kava_member_1))))) $kava_fail(\"kava: type small: Set<i32> failed (set-of-array.kava, line 15)\");"}
-body_wraps	0
 uses	27
 uses	0	{name="distinct", index=1, line=6, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=6, column=19, role=Bound, code=Ordinary}
@@ -72,8 +58,6 @@ functions	1
 functions	0	{name="distinct", first=12, past=41}
 bodies_typed	1
 bodies_typed	0	{first=12, past=41, typed=true}
-edge_guards	1
-edge_guards	0	{name="distinct", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type xs: i64[]", line=6}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

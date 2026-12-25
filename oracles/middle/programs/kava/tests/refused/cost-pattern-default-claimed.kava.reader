@@ -12,27 +12,6 @@ strip_edits	7	{start=320, end=325, text=""}
 strip_edits	8	{start=325, end=350, text=""}
 strip_edits	9	{start=360, end=365, text=""}
 strip_edits	10	{start=431, end=483, text=""}
-checked_edits	19
-checked_edits	0	{start=114, end=123, text=""}
-checked_edits	1	{start=124, end=129, text=""}
-checked_edits	2	{start=130, end=130, text="/* "}
-checked_edits	3	{start=151, end=151, text=" */"}
-checked_edits	4	{start=161, end=166, text=""}
-checked_edits	5	{start=171, end=171, text=" if (!($kava_is_i64(t))) $kava_fail(\"kava: type t: i64 failed (cost-pattern-default-claimed.kava, line 4)\");"}
-checked_edits	6	{start=184, end=189, text=""}
-checked_edits	7	{start=224, end=230, text="{ const result ="}
-checked_edits	8	{start=233, end=233, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-pattern-default-claimed.kava, line 3)\"); return result; }"}
-checked_edits	9	{start=237, end=247, text="function $kava_size_total"}
-checked_edits	10	{start=310, end=319, text=""}
-checked_edits	11	{start=320, end=325, text=""}
-checked_edits	12	{start=326, end=326, text="/* "}
-checked_edits	13	{start=350, end=350, text=" */"}
-checked_edits	14	{start=360, end=365, text=""}
-checked_edits	15	{start=370, end=370, text=" if (!($kava_is_i64(t))) $kava_fail(\"kava: type t: i64 failed (cost-pattern-default-claimed.kava, line 14)\");"}
-checked_edits	16	{start=418, end=424, text="{ const result ="}
-checked_edits	17	{start=427, end=427, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-pattern-default-claimed.kava, line 13)\"); return result; }"}
-checked_edits	18	{start=431, end=441, text="function $kava_size_heads"}
-body_wraps	0
 uses	33
 uses	0	{name="total", index=1, line=3, column=10, role=Bound, code=Ordinary}
 uses	1	{name="g", index=3, line=3, column=16, role=Bound, code=Ordinary}
@@ -89,8 +68,8 @@ sites	0	{index=46, kind=Grown("t")}
 sites	1	{index=67, kind=Called("map")}
 sites	2	{index=140, kind=Called("map")}
 cost_claims	2
-cost_claims	0	{name="total", claim={over=Over({class=Linear, size={text="g.length", terms=[Plain({root="g", measure=Length})]}}), token=13, line=3, column=33}, body=Framed({open=153, close=234}), kind=Function, parameters=[{name=Named("g"), shape=Typed(Items(Items(i64)), "i64[][]"), hold=Shared, rest=false, line=3, index=3}], result_said=true, bound_to=""}
-cost_claims	1	{name="heads", claim={over=Over({class=Linear, size={text="grid.length", terms=[Plain({root="grid", measure=Length})]}}), token=91, line=13, column=36}, body=Framed({open=352, close=428}), kind=Function, parameters=[{name=Named("grid"), shape=Typed(Items(Items(i64)), "i64[][]"), hold=Shared, rest=false, line=13, index=81}], result_said=true, bound_to=""}
+cost_claims	0	{name="total", claim={over=Over({class=Linear, size={text="g.length", terms=[Plain({root="g", measure=Length})]}}), token=13, line=3, column=33}, body=Framed({open=153, close=234}), kind=Function, parameters=[{name=Named("g"), shape=Typed(Items(Items(i64)), "i64[][]"), hold=Shared, rest=false, index=3}], result_said=true, bound_to=""}
+cost_claims	1	{name="heads", claim={over=Over({class=Linear, size={text="grid.length", terms=[Plain({root="grid", measure=Length})]}}), token=91, line=13, column=36}, body=Framed({open=352, close=428}), kind=Function, parameters=[{name=Named("grid"), shape=Typed(Items(Items(i64)), "i64[][]"), hold=Shared, rest=false, index=81}], result_said=true, bound_to=""}
 loop_claims	0
 sizes	2
 sizes	0	"total"
@@ -105,9 +84,6 @@ bodies_typed	2	{first=60, past=77, typed=false}
 bodies_typed	3	{first=99, past=126, typed=true}
 bodies_typed	4	{first=145, past=147, typed=false}
 bodies_typed	5	{first=133, past=150, typed=false}
-edge_guards	2
-edge_guards	0	{name="total", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => (Array.isArray($kava_item_1) && $kava_item_1.every(($kava_item_2) => $kava_is_i64($kava_item_2)))))", what="type g: i64[][]", line=3}]}
-edge_guards	1	{name="heads", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => (Array.isArray($kava_item_1) && $kava_item_1.every(($kava_item_2) => $kava_is_i64($kava_item_2)))))", what="type grid: i64[][]", line=13}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

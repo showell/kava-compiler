@@ -3,11 +3,6 @@ file	"field-of-untyped-item.kava"
 strip_edits	2
 strip_edits	0	{start=213, end=242, text=""}
 strip_edits	1	{start=303, end=313, text=""}
-checked_edits	3
-checked_edits	0	{start=213, end=242, text=""}
-checked_edits	1	{start=303, end=313, text=""}
-checked_edits	2	{start=340, end=340, text=" if (!(($kava_is_record(first, [\"sum\"]) && $kava_is_i32(first.sum)))) $kava_fail(\"kava: type first: Checksum failed (field-of-untyped-item.kava, line 7)\");"}
-body_wraps	0
 uses	8
 uses	0	{name="ledgers", index=10, line=6, column=7, role=Bound, code=Ordinary}
 uses	1	{name="map", index=18, line=6, column=24, role=Field, code=Ordinary}
@@ -34,7 +29,6 @@ sizes	0
 functions	0
 bodies_typed	1
 bodies_typed	0	{first=23, past=30, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

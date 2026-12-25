@@ -15,32 +15,6 @@ strip_edits	10	{start=829, end=834, text=""}
 strip_edits	11	{start=920, end=925, text=""}
 strip_edits	12	{start=985, end=990, text=""}
 strip_edits	13	{start=1198, end=1203, text=""}
-checked_edits	24
-checked_edits	0	{start=497, end=508, text=""}
-checked_edits	1	{start=515, end=520, text=""}
-checked_edits	2	{start=526, end=531, text=""}
-checked_edits	3	{start=532, end=537, text=""}
-checked_edits	4	{start=551, end=556, text=""}
-checked_edits	5	{start=561, end=561, text=" if (!($kava_is_i64(count))) $kava_fail(\"kava: type count: i64 failed (sinking-trap.kava, line 9)\");"}
-checked_edits	6	{start=580, end=585, text=""}
-checked_edits	7	{start=601, end=601, text=" if (!($kava_is_i64(cell_count))) $kava_fail(\"kava: type cell_count: i64 failed (sinking-trap.kava, line 10)\");"}
-checked_edits	8	{start=614, end=619, text=""}
-checked_edits	9	{start=683, end=688, text=""}
-checked_edits	10	{start=711, end=711, text=" if (!($kava_is_i64(row))) $kava_fail(\"kava: type row: i64 failed (sinking-trap.kava, line 13)\");"}
-checked_edits	11	{start=728, end=733, text=""}
-checked_edits	12	{start=746, end=746, text=" if (!($kava_is_i64(left))) $kava_fail(\"kava: type left: i64 failed (sinking-trap.kava, line 14)\");"}
-checked_edits	13	{start=767, end=772, text=""}
-checked_edits	14	{start=829, end=834, text=""}
-checked_edits	15	{start=850, end=850, text=" if (!($kava_is_i64(side))) $kava_fail(\"kava: type side: i64 failed (sinking-trap.kava, line 16)\");"}
-checked_edits	16	{start=920, end=925, text=""}
-checked_edits	17	{start=956, end=956, text=" if (!($kava_is_i64(bottom_left))) $kava_fail(\"kava: type bottom_left: i64 failed (sinking-trap.kava, line 18)\");"}
-checked_edits	18	{start=985, end=990, text=""}
-checked_edits	19	{start=1012, end=1012, text=" if (!($kava_is_i64(bottom_right))) $kava_fail(\"kava: type bottom_right: i64 failed (sinking-trap.kava, line 19)\");"}
-checked_edits	20	{start=1171, end=1177, text="{ const result ="}
-checked_edits	21	{start=1184, end=1184, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (sinking-trap.kava, line 8)\"); return result; }"}
-checked_edits	22	{start=1198, end=1203, text=""}
-checked_edits	23	{start=1223, end=1223, text=" if (!($kava_is_i64(step))) $kava_fail(\"kava: type step: i64 failed (sinking-trap.kava, line 28)\");"}
-body_wraps	0
 uses	63
 uses	0	{name="count_squares", index=1, line=8, column=10, role=Bound, code=Ordinary}
 uses	1	{name="cells", index=3, line=8, column=24, role=Bound, code=Ordinary}
@@ -132,8 +106,6 @@ functions	1
 functions	0	{name="count_squares", first=20, past=183}
 bodies_typed	1
 bodies_typed	0	{first=20, past=183, typed=true}
-edge_guards	1
-edge_guards	0	{name="count_squares", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => typeof $kava_item_1 === \"boolean\"))", what="type cells: boolean[]", line=8}, {position=1, test="$kava_is_i64($kava_a[1])", what="type width: i64", line=8}, {position=2, test="$kava_is_i64($kava_a[2])", what="type step: i64", line=8}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

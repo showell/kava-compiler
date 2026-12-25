@@ -3,11 +3,6 @@ file	"type-local-later-write.kava"
 strip_edits	2
 strip_edits	0	{start=198, end=204, text=""}
 strip_edits	1	{start=245, end=253, text=""}
-checked_edits	3
-checked_edits	0	{start=198, end=204, text=""}
-checked_edits	1	{start=245, end=253, text=""}
-checked_edits	2	{start=258, end=258, text=" if (!(typeof y === \"number\")) $kava_fail(\"kava: type y: number failed (type-local-later-write.kava, line 9)\");"}
-body_wraps	0
 uses	8
 uses	0	{name="f", index=1, line=4, column=10, role=Bound, code=Ordinary}
 uses	1	{name="x", index=7, line=5, column=3, role=Assigned, code=Ordinary}
@@ -33,7 +28,6 @@ functions	1
 functions	0	{name="f", first=7, past=11}
 bodies_typed	1
 bodies_typed	0	{first=7, past=11, typed=true}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

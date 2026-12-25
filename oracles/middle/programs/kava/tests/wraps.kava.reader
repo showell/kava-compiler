@@ -13,28 +13,6 @@ strip_edits	8	{start=495, end=500, text=""}
 strip_edits	9	{start=540, end=545, text=""}
 strip_edits	10	{start=561, end=566, text=""}
 strip_edits	11	{start=724, end=729, text=""}
-checked_edits	20
-checked_edits	0	{start=303, end=308, text=""}
-checked_edits	1	{start=311, end=316, text=""}
-checked_edits	2	{start=317, end=322, text=""}
-checked_edits	3	{start=327, end=333, text="{ const result ="}
-checked_edits	4	{start=383, end=383, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (wraps.kava, line 5)\"); return result; }"}
-checked_edits	5	{start=402, end=407, text=""}
-checked_edits	6	{start=413, end=418, text=""}
-checked_edits	7	{start=419, end=424, text=""}
-checked_edits	8	{start=429, end=435, text="{ const result ="}
-checked_edits	9	{start=455, end=455, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (wraps.kava, line 9)\"); return result; }"}
-checked_edits	10	{start=478, end=483, text=""}
-checked_edits	11	{start=489, end=494, text=""}
-checked_edits	12	{start=495, end=500, text=""}
-checked_edits	13	{start=505, end=511, text="{ const result ="}
-checked_edits	14	{start=531, end=531, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (wraps.kava, line 13)\"); return result; }"}
-checked_edits	15	{start=540, end=545, text=""}
-checked_edits	16	{start=550, end=550, text=" if (!($kava_is_i32(h))) $kava_fail(\"kava: type h: i32 failed (wraps.kava, line 17)\");"}
-checked_edits	17	{start=561, end=566, text=""}
-checked_edits	18	{start=724, end=729, text=""}
-checked_edits	19	{start=735, end=735, text=" if (!($kava_is_i32(minusSeven))) $kava_fail(\"kava: type minusSeven: i32 failed (wraps.kava, line 20)\");"}
-body_wraps	0
 uses	42
 uses	0	{name="mix", index=1, line=5, column=10, role=Bound, code=Ordinary}
 uses	1	{name="h", index=3, line=5, column=14, role=Bound, code=Ordinary}
@@ -102,10 +80,6 @@ bodies_typed	3
 bodies_typed	0	{first=14, past=30, typed=true}
 bodies_typed	1	{first=45, past=53, typed=true}
 bodies_typed	2	{first=68, past=76, typed=true}
-edge_guards	3
-edge_guards	0	{name="mix", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type h: i32", line=5}, {position=1, test="$kava_is_i32($kava_a[1])", what="type c: i32", line=5}]}
-edge_guards	1	{name="cell", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type x: i32", line=9}, {position=1, test="$kava_is_i32($kava_a[1])", what="type size: i32", line=9}]}
-edge_guards	2	{name="longCell", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type x: i64", line=13}, {position=1, test="$kava_is_i64($kava_a[1])", what="type size: i64", line=13}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

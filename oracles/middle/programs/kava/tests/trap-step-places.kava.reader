@@ -3,12 +3,6 @@ file	"trap-step-places.kava"
 strip_edits	2
 strip_edits	0	{start=294, end=306, text=""}
 strip_edits	1	{start=373, end=378, text=""}
-checked_edits	4
-checked_edits	0	{start=294, end=306, text=""}
-checked_edits	1	{start=327, end=327, text=" if (!(($kava_is_record(c, [\"n\"]) && $kava_is_i32(c.n)))) $kava_fail(\"kava: type c: { n: i32 } failed (trap-step-places.kava, line 5)\");"}
-checked_edits	2	{start=373, end=378, text=""}
-checked_edits	3	{start=393, end=393, text=" if (!($kava_is_i32(count))) $kava_fail(\"kava: type count: i32 failed (trap-step-places.kava, line 9)\");"}
-body_wraps	0
 uses	20
 uses	0	{name="c", index=1, line=5, column=7, role=Bound, code=Ordinary}
 uses	1	{name="c", index=16, line=6, column=3, role=Updated, code=Ordinary}
@@ -46,7 +40,6 @@ sizes	0
 functions	0
 bodies_typed	1
 bodies_typed	0	{first=49, past=52, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

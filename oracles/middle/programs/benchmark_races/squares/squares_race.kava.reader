@@ -22,41 +22,6 @@ strip_edits	17	{start=2273, end=2278, text=""}
 strip_edits	18	{start=2328, end=2333, text=""}
 strip_edits	19	{start=2386, end=2391, text=""}
 strip_edits	20	{start=2441, end=2446, text=""}
-checked_edits	33
-checked_edits	0	{start=600, end=605, text=""}
-checked_edits	1	{start=614, end=619, text=""}
-checked_edits	2	{start=625, end=630, text=""}
-checked_edits	3	{start=631, end=642, text=""}
-checked_edits	4	{start=642, end=661, text=""}
-checked_edits	5	{start=677, end=688, text=""}
-checked_edits	6	{start=694, end=694, text=" if (!((Array.isArray(cells) && cells.every(($kava_item_1) => typeof $kava_item_1 === \"boolean\")))) $kava_fail(\"kava: type cells: boolean[] failed (squares_race.kava, line 11)\");"}
-checked_edits	7	{start=705, end=710, text=""}
-checked_edits	8	{start=718, end=718, text=" if (!($kava_is_i64(draw))) $kava_fail(\"kava: type draw: i64 failed (squares_race.kava, line 12)\");"}
-checked_edits	9	{start=737, end=742, text=""}
-checked_edits	10	{start=757, end=757, text=" if (!($kava_is_i64(cell_count))) $kava_fail(\"kava: type cell_count: i64 failed (squares_race.kava, line 13)\");"}
-checked_edits	11	{start=770, end=775, text=""}
-checked_edits	12	{start=888, end=894, text="{ const result ="}
-checked_edits	13	{start=901, end=901, text=" if (!((Array.isArray(result) && result.every(($kava_item_1) => typeof $kava_item_1 === \"boolean\")))) $kava_fail(\"kava: type result: boolean[] failed (squares_race.kava, line 10)\"); return result; }"}
-checked_edits	14	{start=1156, end=1161, text=""}
-checked_edits	15	{start=1167, end=1172, text=""}
-checked_edits	16	{start=1181, end=1186, text=""}
-checked_edits	17	{start=1192, end=1197, text=""}
-checked_edits	18	{start=1198, end=1206, text=""}
-checked_edits	19	{start=1206, end=1225, text=""}
-checked_edits	20	{start=1239, end=1244, text=""}
-checked_edits	21	{start=1249, end=1249, text=" if (!($kava_is_i64(total))) $kava_fail(\"kava: type total: i64 failed (squares_race.kava, line 27)\");"}
-checked_edits	22	{start=1262, end=1267, text=""}
-checked_edits	23	{start=1359, end=1365, text="{ const result ="}
-checked_edits	24	{start=1462, end=1462, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (squares_race.kava, line 26)\"); return result; }"}
-checked_edits	25	{start=2273, end=2278, text=""}
-checked_edits	26	{start=2317, end=2317, text=" if (!($kava_is_i64(maps))) $kava_fail(\"kava: type maps: i64 failed (squares_race.kava, line 44)\");"}
-checked_edits	27	{start=2328, end=2333, text=""}
-checked_edits	28	{start=2372, end=2372, text=" if (!($kava_is_i64(size))) $kava_fail(\"kava: type size: i64 failed (squares_race.kava, line 45)\");"}
-checked_edits	29	{start=2386, end=2391, text=""}
-checked_edits	30	{start=2430, end=2430, text=" if (!($kava_is_i64(density))) $kava_fail(\"kava: type density: i64 failed (squares_race.kava, line 46)\");"}
-checked_edits	31	{start=2441, end=2446, text=""}
-checked_edits	32	{start=2485, end=2485, text=" if (!($kava_is_i64(seed))) $kava_fail(\"kava: type seed: i64 failed (squares_race.kava, line 47)\");"}
-body_wraps	0
 uses	80
 uses	0	{name="seeded_cells", index=1, line=10, column=10, role=Bound, code=Ordinary}
 uses	1	{name="size", index=3, line=10, column=23, role=Bound, code=Ordinary}
@@ -168,9 +133,6 @@ functions	1	{name="race_line", first=136, past=198}
 bodies_typed	2
 bodies_typed	0	{first=24, past=92, typed=true}
 bodies_typed	1	{first=136, past=198, typed=true}
-edge_guards	2
-edge_guards	0	{name="seeded_cells", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type size: i64", line=10}, {position=1, test="$kava_is_i64($kava_a[1])", what="type density: i64", line=10}, {position=2, test="$kava_is_i64($kava_a[2])", what="type seed: i64", line=10}]}
-edge_guards	1	{name="race_line", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type maps: i64", line=26}, {position=1, test="$kava_is_i64($kava_a[1])", what="type size: i64", line=26}, {position=2, test="$kava_is_i64($kava_a[2])", what="type density: i64", line=26}, {position=3, test="$kava_is_i64($kava_a[3])", what="type seed: i64", line=26}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

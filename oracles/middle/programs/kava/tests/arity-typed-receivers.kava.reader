@@ -3,12 +3,6 @@ file	"arity-typed-receivers.kava"
 strip_edits	2
 strip_edits	0	{start=224, end=229, text=""}
 strip_edits	1	{start=273, end=281, text=""}
-checked_edits	4
-checked_edits	0	{start=224, end=229, text=""}
-checked_edits	1	{start=236, end=236, text=" if (!($kava_is_i64(n))) $kava_fail(\"kava: type n: i64 failed (arity-typed-receivers.kava, line 4)\");"}
-checked_edits	2	{start=273, end=281, text=""}
-checked_edits	3	{start=289, end=289, text=" if (!(typeof s === \"string\")) $kava_fail(\"kava: type s: string failed (arity-typed-receivers.kava, line 6)\");"}
-body_wraps	0
 uses	8
 uses	0	{name="n", index=1, line=4, column=7, role=Bound, code=Ordinary}
 uses	1	{name="print_line", index=7, line=5, column=1, role=Read, code=Ordinary}
@@ -34,7 +28,6 @@ loop_claims	0
 sizes	0
 functions	0
 bodies_typed	0
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

@@ -1,8 +1,6 @@
 kava-reader 1
 file	"integer-not-equal.kava"
 strip_edits	0
-checked_edits	0
-body_wraps	0
 uses	53
 uses	0	{name="main", index=1, line=8, column=10, role=Bound, code=Ordinary}
 uses	1	{name="seen", index=6, line=9, column=9, role=Bound, code=Ordinary}
@@ -88,7 +86,6 @@ functions	1
 functions	0	{name="main", first=5, past=226}
 bodies_typed	1
 bodies_typed	0	{first=5, past=226, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

@@ -1,8 +1,6 @@
 kava-reader 1
 file	"owned-again.kava"
 strip_edits	0
-checked_edits	0
-body_wraps	0
 uses	189
 uses	0	{name="weighed", index=1, line=11, column=10, role=Bound, code=Ordinary}
 uses	1	{name="a", index=3, line=11, column=18, role=Bound, code=Ordinary}
@@ -270,7 +268,6 @@ bodies_typed	4	{first=278, past=350, typed=false}
 bodies_typed	5	{first=357, past=439, typed=false}
 bodies_typed	6	{first=446, past=526, typed=false}
 bodies_typed	7	{first=533, past=568, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

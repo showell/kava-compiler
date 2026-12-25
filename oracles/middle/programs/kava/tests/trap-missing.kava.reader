@@ -5,15 +5,6 @@ strip_edits	0	{start=146, end=164, text=""}
 strip_edits	1	{start=170, end=178, text=""}
 strip_edits	2	{start=179, end=184, text=""}
 strip_edits	3	{start=218, end=236, text=""}
-checked_edits	7
-checked_edits	0	{start=146, end=164, text=""}
-checked_edits	1	{start=170, end=178, text=""}
-checked_edits	2	{start=179, end=184, text=""}
-checked_edits	3	{start=189, end=195, text="{ const result ="}
-checked_edits	4	{start=208, end=208, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (trap-missing.kava, line 3)\"); return result; }"}
-checked_edits	5	{start=218, end=236, text=""}
-checked_edits	6	{start=249, end=249, text=" if (!((m instanceof Map && Array.from(m).every(([$kava_key_1, $kava_value_1]) => typeof $kava_key_1 === \"string\" && $kava_is_i64($kava_value_1))))) $kava_fail(\"kava: type m: Map<string, i64> failed (trap-missing.kava, line 6)\");"}
-body_wraps	0
 uses	16
 uses	0	{name="balance", index=1, line=3, column=10, role=Bound, code=Ordinary}
 uses	1	{name="m", index=3, line=3, column=18, role=Bound, code=Ordinary}
@@ -49,8 +40,6 @@ functions	1
 functions	0	{name="balance", first=19, past=27}
 bodies_typed	1
 bodies_typed	0	{first=19, past=27, typed=true}
-edge_guards	1
-edge_guards	0	{name="balance", guards=[{position=0, test="($kava_a[0] instanceof Map && Array.from($kava_a[0]).every(([$kava_key_1, $kava_value_1]) => typeof $kava_key_1 === \"string\" && $kava_is_i64($kava_value_1)))", what="type m: Map<string, i64>", line=3}, {position=1, test="typeof $kava_a[1] === \"string\"", what="type name: string", line=3}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

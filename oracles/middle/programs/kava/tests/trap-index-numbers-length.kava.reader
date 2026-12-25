@@ -10,24 +10,6 @@ strip_edits	5	{start=320, end=325, text=""}
 strip_edits	6	{start=338, end=343, text=""}
 strip_edits	7	{start=530, end=536, text=""}
 strip_edits	8	{start=549, end=556, text=""}
-checked_edits	16
-checked_edits	0	{start=236, end=243, text=""}
-checked_edits	1	{start=246, end=251, text=""}
-checked_edits	2	{start=252, end=257, text=""}
-checked_edits	3	{start=262, end=268, text="{ const result ="}
-checked_edits	4	{start=275, end=275, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (trap-index-numbers-length.kava, line 4)\"); return result; }"}
-checked_edits	5	{start=293, end=300, text=""}
-checked_edits	6	{start=301, end=306, text=""}
-checked_edits	7	{start=320, end=325, text=""}
-checked_edits	8	{start=330, end=330, text=" if (!($kava_is_i64(total))) $kava_fail(\"kava: type total: i64 failed (trap-index-numbers-length.kava, line 8)\");"}
-checked_edits	9	{start=338, end=343, text=""}
-checked_edits	10	{start=348, end=348, text=" if (!($kava_is_i64(i))) $kava_fail(\"kava: type i: i64 failed (trap-index-numbers-length.kava, line 9)\");"}
-checked_edits	11	{start=423, end=429, text="{ const result ="}
-checked_edits	12	{start=436, end=436, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (trap-index-numbers-length.kava, line 7)\"); return result; }"}
-checked_edits	13	{start=530, end=536, text=""}
-checked_edits	14	{start=549, end=556, text=""}
-checked_edits	15	{start=569, end=569, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type xs: i64[] failed (trap-index-numbers-length.kava, line 18)\");"}
-body_wraps	0
 uses	32
 uses	0	{name="at", index=1, line=4, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=4, column=13, role=Bound, code=Ordinary}
@@ -87,9 +69,6 @@ bodies_typed	3
 bodies_typed	0	{first=16, past=22, typed=true}
 bodies_typed	1	{first=35, past=77, typed=true}
 bodies_typed	2	{first=85, past=136, typed=true}
-edge_guards	2
-edge_guards	0	{name="at", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type xs: i64[]", line=4}, {position=1, test="$kava_is_i64($kava_a[1])", what="type i: i64", line=4}]}
-edge_guards	1	{name="sum", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type xs: i64[]", line=7}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

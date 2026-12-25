@@ -10,24 +10,6 @@ strip_edits	5	{start=435, end=444, text=""}
 strip_edits	6	{start=604, end=613, text=""}
 strip_edits	7	{start=632, end=637, text=""}
 strip_edits	8	{start=706, end=715, text=""}
-checked_edits	16
-checked_edits	0	{start=145, end=154, text=""}
-checked_edits	1	{start=163, end=163, text=" if (!(typeof done === \"boolean\")) $kava_fail(\"kava: type done: boolean failed (boolean-locals.kava, line 3)\");"}
-checked_edits	2	{start=169, end=174, text=""}
-checked_edits	3	{start=179, end=179, text=" if (!($kava_is_i32(n))) $kava_fail(\"kava: type n: i32 failed (boolean-locals.kava, line 4)\");"}
-checked_edits	4	{start=272, end=281, text=""}
-checked_edits	5	{start=290, end=290, text=" if (!(typeof seen === \"boolean\")) $kava_fail(\"kava: type seen: boolean failed (boolean-locals.kava, line 10)\");"}
-checked_edits	6	{start=301, end=306, text=""}
-checked_edits	7	{start=408, end=417, text=""}
-checked_edits	8	{start=426, end=426, text=" if (!(typeof yes === \"boolean\")) $kava_fail(\"kava: type yes: boolean failed (boolean-locals.kava, line 15)\");"}
-checked_edits	9	{start=435, end=444, text=""}
-checked_edits	10	{start=453, end=453, text=" if (!(typeof no === \"boolean\")) $kava_fail(\"kava: type no: boolean failed (boolean-locals.kava, line 16)\");"}
-checked_edits	11	{start=604, end=613, text=""}
-checked_edits	12	{start=621, end=621, text=" if (!(typeof flip === \"boolean\")) $kava_fail(\"kava: type flip: boolean failed (boolean-locals.kava, line 19)\");"}
-checked_edits	13	{start=632, end=637, text=""}
-checked_edits	14	{start=706, end=715, text=""}
-checked_edits	15	{start=722, end=722, text=" if (!(typeof both === \"boolean\")) $kava_fail(\"kava: type both: boolean failed (boolean-locals.kava, line 24)\");"}
-body_wraps	0
 uses	56
 uses	0	{name="done", index=1, line=3, column=5, role=Bound, code=Ordinary}
 uses	1	{name="n", index=8, line=4, column=5, role=Bound, code=Ordinary}
@@ -105,7 +87,6 @@ loop_claims	0
 sizes	0
 functions	0
 bodies_typed	0
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

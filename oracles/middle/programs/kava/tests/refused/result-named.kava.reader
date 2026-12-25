@@ -1,2 +1,2 @@
 kava-reader 1
-refused	reader	2	7	`result` names the value an `ensures` or a result's type checks: rename this variable
+refused	reader	2	7	`result` names the value an `ensures` checks: rename this variable

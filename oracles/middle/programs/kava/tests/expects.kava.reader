@@ -6,18 +6,6 @@ strip_edits	1	{start=248, end=253, text=""}
 strip_edits	2	{start=291, end=296, text=""}
 strip_edits	3	{start=297, end=305, text=""}
 strip_edits	4	{start=474, end=479, text=""}
-checked_edits	10
-checked_edits	0	{start=242, end=247, text=""}
-checked_edits	1	{start=248, end=253, text=""}
-checked_edits	2	{start=258, end=264, text="{ const result ="}
-checked_edits	3	{start=271, end=271, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (expects.kava, line 4)\"); return result; }"}
-checked_edits	4	{start=291, end=296, text=""}
-checked_edits	5	{start=297, end=305, text=""}
-checked_edits	6	{start=310, end=316, text="{ const result ="}
-checked_edits	7	{start=346, end=346, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (expects.kava, line 8)\"); return result; }"}
-checked_edits	8	{start=474, end=479, text=""}
-checked_edits	9	{start=496, end=496, text=" if (!($kava_is_i32(total))) $kava_fail(\"kava: type total: i32 failed (expects.kava, line 16)\");"}
-body_wraps	0
 uses	23
 uses	0	{name="square", index=1, line=4, column=10, role=Bound, code=Ordinary}
 uses	1	{name="n", index=3, line=4, column=17, role=Bound, code=Ordinary}
@@ -61,9 +49,6 @@ functions	1	{name="label", first=26, past=37}
 bodies_typed	2
 bodies_typed	0	{first=10, past=15, typed=true}
 bodies_typed	1	{first=26, past=37, typed=true}
-edge_guards	2
-edge_guards	0	{name="square", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type n: i32", line=4}]}
-edge_guards	1	{name="label", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type n: i32", line=8}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

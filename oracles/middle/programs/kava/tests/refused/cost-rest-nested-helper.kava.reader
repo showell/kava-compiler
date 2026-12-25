@@ -7,19 +7,6 @@ strip_edits	2	{start=193, end=203, text=""}
 strip_edits	3	{start=204, end=209, text=""}
 strip_edits	4	{start=209, end=235, text=""}
 strip_edits	5	{start=275, end=341, text=""}
-checked_edits	11
-checked_edits	0	{start=111, end=121, text=""}
-checked_edits	1	{start=122, end=127, text=""}
-checked_edits	2	{start=154, end=160, text="{ const result ="}
-checked_edits	3	{start=170, end=170, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-rest-nested-helper.kava, line 3)\"); return result; }"}
-checked_edits	4	{start=193, end=203, text=""}
-checked_edits	5	{start=204, end=209, text=""}
-checked_edits	6	{start=210, end=210, text="/* "}
-checked_edits	7	{start=235, end=235, text=" */"}
-checked_edits	8	{start=240, end=246, text="{ const result ="}
-checked_edits	9	{start=271, end=271, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-rest-nested-helper.kava, line 8)\"); return result; }"}
-checked_edits	10	{start=275, end=284, text="function $kava_size_main"}
-body_wraps	0
 uses	22
 uses	0	{name="h", index=1, line=3, column=10, role=Bound, code=Ordinary}
 uses	1	{name="g", index=3, line=3, column=12, role=Bound, code=Ordinary}
@@ -58,7 +45,7 @@ sites	2
 sites	0	{index=71, kind=Called("map")}
 sites	1	{index=78, kind=Called("repeat")}
 cost_claims	1
-cost_claims	0	{name="main", claim={over=Over({class=Linear, size={text="words.length", terms=[Plain({root="words", measure=Length})]}}), token=39, line=8, column=37}, body=Framed({open=237, close=272}), kind=Function, parameters=[{name=Named("words"), shape=Typed(Items(string), "string[]"), hold=Shared, rest=false, line=8, index=31}], result_said=true, bound_to=""}
+cost_claims	0	{name="main", claim={over=Over({class=Linear, size={text="words.length", terms=[Plain({root="words", measure=Length})]}}), token=39, line=8, column=37}, body=Framed({open=237, close=272}), kind=Function, parameters=[{name=Named("words"), shape=Typed(Items(string), "string[]"), hold=Shared, rest=false, index=31}], result_said=true, bound_to=""}
 loop_claims	0
 sizes	1
 sizes	0	"main"
@@ -70,9 +57,6 @@ bodies_typed	0	{first=12, past=27, typed=true}
 bodies_typed	1	{first=47, past=57, typed=true}
 bodies_typed	2	{first=76, past=84, typed=false}
 bodies_typed	3	{first=64, past=87, typed=false}
-edge_guards	2
-edge_guards	0	{name="h", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => typeof $kava_item_1 === \"string\"))", what="type g: string[]", line=3}]}
-edge_guards	1	{name="main", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => typeof $kava_item_1 === \"string\"))", what="type words: string[]", line=8}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

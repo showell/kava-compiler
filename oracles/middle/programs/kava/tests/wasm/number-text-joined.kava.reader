@@ -13,31 +13,6 @@ strip_edits	8	{start=928, end=936, text=""}
 strip_edits	9	{start=998, end=1006, text=""}
 strip_edits	10	{start=1022, end=1030, text=""}
 strip_edits	11	{start=1061, end=1069, text=""}
-checked_edits	23
-checked_edits	0	{start=412, end=420, text=""}
-checked_edits	1	{start=421, end=429, text=""}
-checked_edits	2	{start=434, end=440, text="{ const result ="}
-checked_edits	3	{start=449, end=449, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (number-text-joined.kava, line 8)\"); return result; }"}
-checked_edits	4	{start=469, end=477, text=""}
-checked_edits	5	{start=478, end=486, text=""}
-checked_edits	6	{start=491, end=497, text="{ const result ="}
-checked_edits	7	{start=512, end=512, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (number-text-joined.kava, line 12)\"); return result; }"}
-checked_edits	8	{start=521, end=529, text=""}
-checked_edits	9	{start=535, end=535, text=" if (!(typeof a === \"number\")) $kava_fail(\"kava: type a: number failed (number-text-joined.kava, line 16)\");"}
-checked_edits	10	{start=541, end=549, text=""}
-checked_edits	11	{start=557, end=557, text=" if (!(typeof b === \"number\")) $kava_fail(\"kava: type b: number failed (number-text-joined.kava, line 17)\");"}
-checked_edits	12	{start=563, end=571, text=""}
-checked_edits	13	{start=579, end=579, text=" if (!(typeof c === \"number\")) $kava_fail(\"kava: type c: number failed (number-text-joined.kava, line 18)\");"}
-checked_edits	14	{start=700, end=708, text=""}
-checked_edits	15	{start=719, end=719, text=" if (!(typeof held === \"string\")) $kava_fail(\"kava: type held: string failed (number-text-joined.kava, line 23)\");"}
-checked_edits	16	{start=928, end=936, text=""}
-checked_edits	17	{start=943, end=943, text=" if (!(typeof s === \"string\")) $kava_fail(\"kava: type s: string failed (number-text-joined.kava, line 30)\");"}
-checked_edits	18	{start=998, end=1006, text=""}
-checked_edits	19	{start=1011, end=1011, text=" if (!(typeof t === \"number\")) $kava_fail(\"kava: type t: number failed (number-text-joined.kava, line 35)\");"}
-checked_edits	20	{start=1022, end=1030, text=""}
-checked_edits	21	{start=1061, end=1069, text=""}
-checked_edits	22	{start=1095, end=1095, text=" if (!(typeof k === \"string\")) $kava_fail(\"kava: type k: string failed (number-text-joined.kava, line 37)\");"}
-body_wraps	0
 uses	76
 uses	0	{name="label", index=1, line=8, column=10, role=Bound, code=Ordinary}
 uses	1	{name="n", index=3, line=8, column=16, role=Bound, code=Ordinary}
@@ -141,9 +116,6 @@ functions	1	{name="inner", first=26, past=33}
 bodies_typed	2
 bodies_typed	0	{first=10, past=15, typed=true}
 bodies_typed	1	{first=26, past=33, typed=true}
-edge_guards	2
-edge_guards	0	{name="label", guards=[{position=0, test="typeof $kava_a[0] === \"number\"", what="type n: number", line=8}]}
-edge_guards	1	{name="inner", guards=[{position=0, test="typeof $kava_a[0] === \"number\"", what="type k: number", line=12}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

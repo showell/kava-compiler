@@ -18,39 +18,6 @@ strip_edits	13	{start=581, end=586, text=""}
 strip_edits	14	{start=596, end=601, text=""}
 strip_edits	15	{start=726, end=736, text=""}
 strip_edits	16	{start=890, end=900, text=""}
-checked_edits	31
-checked_edits	0	{start=137, end=147, text=""}
-checked_edits	1	{start=148, end=156, text=""}
-checked_edits	2	{start=166, end=174, text=""}
-checked_edits	3	{start=179, end=179, text=" if (!(typeof t === \"number\")) $kava_fail(\"kava: type t: number failed (array-arguments.kava, line 4)\");"}
-checked_edits	4	{start=218, end=224, text="{ const result ="}
-checked_edits	5	{start=227, end=227, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (array-arguments.kava, line 3)\"); return result; }"}
-checked_edits	6	{start=248, end=258, text=""}
-checked_edits	7	{start=266, end=274, text=""}
-checked_edits	8	{start=275, end=284, text=""}
-checked_edits	9	{start=299, end=304, text=""}
-checked_edits	10	{start=364, end=370, text="{ const result ="}
-checked_edits	11	{start=376, end=376, text=" if (!(typeof result === \"boolean\")) $kava_fail(\"kava: type result: boolean failed (array-arguments.kava, line 8)\"); return result; }"}
-checked_edits	12	{start=383, end=389, text="{ const result ="}
-checked_edits	13	{start=396, end=396, text=" if (!(typeof result === \"boolean\")) $kava_fail(\"kava: type result: boolean failed (array-arguments.kava, line 8)\"); return result; }"}
-checked_edits	14	{start=420, end=430, text=""}
-checked_edits	15	{start=437, end=442, text=""}
-checked_edits	16	{start=443, end=453, text=""}
-checked_edits	17	{start=468, end=473, text=""}
-checked_edits	18	{start=523, end=529, text="{ const result ="}
-checked_edits	19	{start=536, end=536, text=" if (!((Array.isArray(result) && result.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type result: number[] failed (array-arguments.kava, line 14)\"); return result; }"}
-checked_edits	20	{start=559, end=569, text=""}
-checked_edits	21	{start=572, end=580, text=""}
-checked_edits	22	{start=581, end=586, text=""}
-checked_edits	23	{start=596, end=601, text=""}
-checked_edits	24	{start=606, end=606, text=" if (!($kava_is_i64(i))) $kava_fail(\"kava: type i: i64 failed (array-arguments.kava, line 19)\");"}
-checked_edits	25	{start=671, end=677, text="{ const result ="}
-checked_edits	26	{start=691, end=691, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (array-arguments.kava, line 18)\"); return result; }"}
-checked_edits	27	{start=726, end=736, text=""}
-checked_edits	28	{start=765, end=765, text=" if (!((Array.isArray(places) && places.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type places: number[] failed (array-arguments.kava, line 27)\");"}
-checked_edits	29	{start=890, end=900, text=""}
-checked_edits	30	{start=918, end=918, text=" if (!((Array.isArray(made) && made.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type made: number[] failed (array-arguments.kava, line 29)\");"}
-body_wraps	0
 uses	73
 uses	0	{name="sum", index=1, line=3, column=10, role=Bound, code=Ordinary}
 uses	1	{name="items", index=3, line=3, column=14, role=Bound, code=Ordinary}
@@ -166,11 +133,6 @@ bodies_typed	1	{first=52, past=87, typed=true}
 bodies_typed	2	{first=106, past=135, typed=true}
 bodies_typed	3	{first=152, past=185, typed=true}
 bodies_typed	4	{first=191, past=319, typed=false}
-edge_guards	4
-edge_guards	0	{name="sum", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => typeof $kava_item_1 === \"number\"))", what="type items: number[]", line=3}]}
-edge_guards	1	{name="has", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => typeof $kava_item_1 === \"number\"))", what="type items: number[]", line=8}, {position=1, test="typeof $kava_a[1] === \"number\"", what="type wanted: number", line=8}]}
-edge_guards	2	{name="filled", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => typeof $kava_item_1 === \"number\"))", what="type items: number[]", line=14}, {position=1, test="$kava_is_i32($kava_a[1])", what="type count: i32", line=14}]}
-edge_guards	3	{name="scale", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => typeof $kava_item_1 === \"number\"))", what="type items: number[]", line=18}, {position=1, test="typeof $kava_a[1] === \"number\"", what="type k: number", line=18}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

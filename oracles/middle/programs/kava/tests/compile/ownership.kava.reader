@@ -9,21 +9,6 @@ strip_edits	4	{start=906, end=911, text=""}
 strip_edits	5	{start=925, end=930, text=""}
 strip_edits	6	{start=949, end=953, text=""}
 strip_edits	7	{start=1055, end=1059, text=""}
-checked_edits	13
-checked_edits	0	{start=826, end=830, text=""}
-checked_edits	1	{start=834, end=842, text=""}
-checked_edits	2	{start=843, end=848, text=""}
-checked_edits	3	{start=853, end=859, text="{ const result ="}
-checked_edits	4	{start=872, end=872, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (ownership.kava, line 16)\"); return result; }"}
-checked_edits	5	{start=896, end=905, text=""}
-checked_edits	6	{start=906, end=911, text=""}
-checked_edits	7	{start=925, end=930, text=""}
-checked_edits	8	{start=935, end=935, text=" if (!($kava_is_i64(total))) $kava_fail(\"kava: type total: i64 failed (ownership.kava, line 21)\");"}
-checked_edits	9	{start=949, end=953, text=""}
-checked_edits	10	{start=1055, end=1065, text="((v) => (part_K = $kava_poison(\"kava: part_K is spent: it was handed over (ownership.kava, line 27)\"), v))($kava_live(part_K))"}
-checked_edits	11	{start=1128, end=1134, text="{ const result ="}
-checked_edits	12	{start=1141, end=1141, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (ownership.kava, line 20)\"); return result; }"}
-body_wraps	0
 uses	24
 uses	0	{name="written", index=1, line=16, column=10, role=Bound, code=Ordinary}
 uses	1	{name="text", index=4, line=16, column=22, role=Bound, code=Ordinary}
@@ -71,9 +56,6 @@ functions	1	{name="report", first=27, past=80}
 bodies_typed	2
 bodies_typed	0	{first=11, past=16, typed=true}
 bodies_typed	1	{first=27, past=80, typed=true}
-edge_guards	2
-edge_guards	0	{name="written", guards=[{position=0, test="typeof $kava_a[0] === \"string\"", what="type text: string", line=16}]}
-edge_guards	1	{name="report", guards=[{position=0, test="typeof $kava_a[0] === \"boolean\"", what="type flag: boolean", line=20}]}
 owned_declared	1
 owned_declared	0	{index=36, fixed=false}
 parameter_holds	1

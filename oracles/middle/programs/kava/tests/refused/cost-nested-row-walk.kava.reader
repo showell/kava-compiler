@@ -6,17 +6,6 @@ strip_edits	1	{start=29, end=34, text=""}
 strip_edits	2	{start=34, end=62, text=""}
 strip_edits	3	{start=72, end=77, text=""}
 strip_edits	4	{start=162, end=218, text=""}
-checked_edits	9
-checked_edits	0	{start=19, end=28, text=""}
-checked_edits	1	{start=29, end=34, text=""}
-checked_edits	2	{start=35, end=35, text="/* "}
-checked_edits	3	{start=62, end=62, text=" */"}
-checked_edits	4	{start=72, end=77, text=""}
-checked_edits	5	{start=82, end=82, text=" if (!($kava_is_i32(t))) $kava_fail(\"kava: type t: i32 failed (cost-nested-row-walk.kava, line 2)\");"}
-checked_edits	6	{start=150, end=156, text="{ const result ="}
-checked_edits	7	{start=159, end=159, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (cost-nested-row-walk.kava, line 1)\"); return result; }"}
-checked_edits	8	{start=162, end=172, text="function $kava_size_cells"}
-body_wraps	0
 uses	18
 uses	0	{name="cells", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="grid", index=3, line=1, column=16, role=Bound, code=Ordinary}
@@ -55,7 +44,7 @@ sites	2
 sites	0	{index=43, kind=Grown("t")}
 sites	1	{index=65, kind=Called("map")}
 cost_claims	1
-cost_claims	0	{name="cells", claim={over=Over({class=Quadratic, size={text="grid.length", terms=[Plain({root="grid", measure=Length})]}}), token=13, line=1, column=36}, body=Framed({open=64, close=160}), kind=Function, parameters=[{name=Named("grid"), shape=Typed(Items(Items(i32)), "i32[][]"), hold=Shared, rest=false, line=1, index=3}], result_said=true, bound_to=""}
+cost_claims	0	{name="cells", claim={over=Over({class=Quadratic, size={text="grid.length", terms=[Plain({root="grid", measure=Length})]}}), token=13, line=1, column=36}, body=Framed({open=64, close=160}), kind=Function, parameters=[{name=Named("grid"), shape=Typed(Items(Items(i32)), "i32[][]"), hold=Shared, rest=false, index=3}], result_said=true, bound_to=""}
 loop_claims	0
 sizes	1
 sizes	0	"cells"
@@ -65,8 +54,6 @@ bodies_typed	3
 bodies_typed	0	{first=21, past=51, typed=true}
 bodies_typed	1	{first=70, past=75, typed=false}
 bodies_typed	2	{first=58, past=78, typed=false}
-edge_guards	1
-edge_guards	0	{name="cells", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => (Array.isArray($kava_item_1) && $kava_item_1.every(($kava_item_2) => $kava_is_i32($kava_item_2)))))", what="type grid: i32[][]", line=1}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

@@ -4,11 +4,6 @@ strip_edits	3
 strip_edits	0	{start=111, end=115, text=""}
 strip_edits	1	{start=141, end=145, text=""}
 strip_edits	2	{start=177, end=181, text=""}
-checked_edits	3
-checked_edits	0	{start=111, end=115, text=""}
-checked_edits	1	{start=141, end=145, text=""}
-checked_edits	2	{start=177, end=182, text="((v) => (s = $kava_poison(\"kava: s is spent: it was handed over (handed-then-moved.kava, line 6)\"), v))($kava_live(s))"}
-body_wraps	0
 uses	13
 uses	0	{name="keep", index=1, line=2, column=10, role=Bound, code=Ordinary}
 uses	1	{name="t", index=4, line=2, column=19, role=Bound, code=Ordinary}
@@ -39,7 +34,6 @@ functions	1
 functions	0	{name="keep", first=7, past=12}
 bodies_typed	1
 bodies_typed	0	{first=7, past=12, typed=false}
-edge_guards	0
 owned_declared	1
 owned_declared	0	{index=15, fixed=false}
 parameter_holds	1

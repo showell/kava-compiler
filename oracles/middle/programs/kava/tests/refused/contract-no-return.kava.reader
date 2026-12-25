@@ -2,9 +2,6 @@ kava-reader 1
 file	"contract-no-return.kava"
 strip_edits	1
 strip_edits	0	{start=18, end=38, text=""}
-checked_edits	1
-checked_edits	0	{start=18, end=38, text=""}
-body_wraps	0
 uses	6
 uses	0	{name="settle", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="x", index=3, line=1, column=17, role=Bound, code=Ordinary}
@@ -27,7 +24,6 @@ functions	1
 functions	0	{name="settle", first=10, past=19}
 bodies_typed	1
 bodies_typed	0	{first=10, past=19, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

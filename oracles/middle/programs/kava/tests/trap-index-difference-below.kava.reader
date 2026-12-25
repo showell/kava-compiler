@@ -6,16 +6,6 @@ strip_edits	1	{start=137, end=142, text=""}
 strip_edits	2	{start=145, end=150, text=""}
 strip_edits	3	{start=151, end=156, text=""}
 strip_edits	4	{start=170, end=175, text=""}
-checked_edits	8
-checked_edits	0	{start=123, end=134, text=""}
-checked_edits	1	{start=137, end=142, text=""}
-checked_edits	2	{start=145, end=150, text=""}
-checked_edits	3	{start=151, end=156, text=""}
-checked_edits	4	{start=170, end=175, text=""}
-checked_edits	5	{start=180, end=180, text=" if (!($kava_is_i64(count))) $kava_fail(\"kava: type count: i64 failed (trap-index-difference-below.kava, line 4)\");"}
-checked_edits	6	{start=212, end=218, text="{ const result ="}
-checked_edits	7	{start=225, end=225, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (trap-index-difference-below.kava, line 3)\"); return result; }"}
-body_wraps	0
 uses	14
 uses	0	{name="at", index=1, line=3, column=10, role=Bound, code=Ordinary}
 uses	1	{name="cells", index=3, line=3, column=13, role=Bound, code=Ordinary}
@@ -46,8 +36,6 @@ functions	1
 functions	0	{name="at", first=20, past=42}
 bodies_typed	1
 bodies_typed	0	{first=20, past=42, typed=true}
-edge_guards	1
-edge_guards	0	{name="at", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => typeof $kava_item_1 === \"boolean\"))", what="type cells: boolean[]", line=3}, {position=1, test="$kava_is_i64($kava_a[1])", what="type i: i64", line=3}, {position=2, test="$kava_is_i64($kava_a[2])", what="type j: i64", line=3}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

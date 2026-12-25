@@ -11,26 +11,6 @@ strip_edits	6	{start=199, end=204, text=""}
 strip_edits	7	{start=204, end=232, text=""}
 strip_edits	8	{start=242, end=247, text=""}
 strip_edits	9	{start=310, end=366, text=""}
-checked_edits	18
-checked_edits	0	{start=17, end=24, text=""}
-checked_edits	1	{start=25, end=30, text=""}
-checked_edits	2	{start=31, end=31, text="/* "}
-checked_edits	3	{start=53, end=53, text=" */"}
-checked_edits	4	{start=63, end=68, text=""}
-checked_edits	5	{start=73, end=73, text=" if (!($kava_is_i32(s))) $kava_fail(\"kava: type s: i32 failed (cost-nested-row-callee.kava, line 2)\");"}
-checked_edits	6	{start=106, end=112, text="{ const result ="}
-checked_edits	7	{start=115, end=115, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (cost-nested-row-callee.kava, line 1)\"); return result; }"}
-checked_edits	8	{start=118, end=128, text="function $kava_size_total"}
-checked_edits	9	{start=189, end=198, text=""}
-checked_edits	10	{start=199, end=204, text=""}
-checked_edits	11	{start=205, end=205, text="/* "}
-checked_edits	12	{start=232, end=232, text=" */"}
-checked_edits	13	{start=242, end=247, text=""}
-checked_edits	14	{start=252, end=252, text=" if (!($kava_is_i32(t))) $kava_fail(\"kava: type t: i32 failed (cost-nested-row-callee.kava, line 10)\");"}
-checked_edits	15	{start=298, end=304, text="{ const result ="}
-checked_edits	16	{start=307, end=307, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (cost-nested-row-callee.kava, line 9)\"); return result; }"}
-checked_edits	17	{start=310, end=320, text="function $kava_size_cells"}
-body_wraps	0
 uses	31
 uses	0	{name="total", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="vs", index=3, line=1, column=16, role=Bound, code=Ordinary}
@@ -87,8 +67,8 @@ sites	1	{index=54, kind=Called("map")}
 sites	2	{index=99, kind=Grown("t")}
 sites	3	{index=123, kind=Called("map")}
 cost_claims	2
-cost_claims	0	{name="total", claim={over=Over({class=Linear, size={text="vs.length", terms=[Plain({root="vs", measure=Length})]}}), token=11, line=1, column=32}, body=Framed({open=55, close=116}), kind=Function, parameters=[{name=Named("vs"), shape=Typed(Items(i32), "i32[]"), hold=Shared, rest=false, line=1, index=3}], result_said=true, bound_to=""}
-cost_claims	1	{name="cells", claim={over=Over({class=Quadratic, size={text="grid.length", terms=[Plain({root="grid", measure=Length})]}}), token=77, line=9, column=36}, body=Framed({open=234, close=308}), kind=Function, parameters=[{name=Named("grid"), shape=Typed(Items(Items(i32)), "i32[][]"), hold=Shared, rest=false, line=9, index=67}], result_said=true, bound_to=""}
+cost_claims	0	{name="total", claim={over=Over({class=Linear, size={text="vs.length", terms=[Plain({root="vs", measure=Length})]}}), token=11, line=1, column=32}, body=Framed({open=55, close=116}), kind=Function, parameters=[{name=Named("vs"), shape=Typed(Items(i32), "i32[]"), hold=Shared, rest=false, index=3}], result_said=true, bound_to=""}
+cost_claims	1	{name="cells", claim={over=Over({class=Quadratic, size={text="grid.length", terms=[Plain({root="grid", measure=Length})]}}), token=77, line=9, column=36}, body=Framed({open=234, close=308}), kind=Function, parameters=[{name=Named("grid"), shape=Typed(Items(Items(i32)), "i32[][]"), hold=Shared, rest=false, index=67}], result_said=true, bound_to=""}
 loop_claims	0
 sizes	2
 sizes	0	"total"
@@ -103,9 +83,6 @@ bodies_typed	2	{first=47, past=63, typed=false}
 bodies_typed	3	{first=85, past=109, typed=true}
 bodies_typed	4	{first=128, past=133, typed=false}
 bodies_typed	5	{first=116, past=136, typed=false}
-edge_guards	2
-edge_guards	0	{name="total", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i32($kava_item_1)))", what="type vs: i32[]", line=1}]}
-edge_guards	1	{name="cells", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => (Array.isArray($kava_item_1) && $kava_item_1.every(($kava_item_2) => $kava_is_i32($kava_item_2)))))", what="type grid: i32[][]", line=9}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

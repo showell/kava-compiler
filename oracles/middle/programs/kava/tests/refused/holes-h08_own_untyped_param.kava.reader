@@ -6,17 +6,6 @@ strip_edits	1	{start=50, end=55, text=""}
 strip_edits	2	{start=60, end=64, text=""}
 strip_edits	3	{start=72, end=79, text=""}
 strip_edits	4	{start=90, end=94, text=""}
-checked_edits	9
-checked_edits	0	{start=11, end=15, text=""}
-checked_edits	1	{start=50, end=55, text=""}
-checked_edits	2	{start=60, end=64, text=""}
-checked_edits	3	{start=64, end=69, text="let"}
-checked_edits	4	{start=72, end=79, text=""}
-checked_edits	5	{start=85, end=85, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type xs: i64[] failed (holes-h08_own_untyped_param.kava, line 5)\");"}
-checked_edits	6	{start=90, end=96, text="((v) => (xs = $kava_poison(\"kava: xs is spent: it was handed over (holes-h08_own_untyped_param.kava, line 6)\"), v))($kava_live(xs))"}
-checked_edits	7	{start=101, end=107, text="{ const result ="}
-checked_edits	8	{start=110, end=110, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (holes-h08_own_untyped_param.kava, line 4)\"); return result; }"}
-body_wraps	0
 uses	10
 uses	0	{name="f", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="a", index=4, line=1, column=16, role=Bound, code=Ordinary}
@@ -46,7 +35,6 @@ functions	1	{name="g", first=21, past=41}
 bodies_typed	2
 bodies_typed	0	{first=7, past=13, typed=false}
 bodies_typed	1	{first=21, past=41, typed=true}
-edge_guards	0
 owned_declared	1
 owned_declared	0	{index=23, fixed=true}
 parameter_holds	1

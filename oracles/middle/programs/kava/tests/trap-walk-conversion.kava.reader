@@ -5,15 +5,6 @@ strip_edits	0	{start=246, end=253, text=""}
 strip_edits	1	{start=262, end=267, text=""}
 strip_edits	2	{start=268, end=273, text=""}
 strip_edits	3	{start=287, end=292, text=""}
-checked_edits	7
-checked_edits	0	{start=246, end=253, text=""}
-checked_edits	1	{start=262, end=267, text=""}
-checked_edits	2	{start=268, end=273, text=""}
-checked_edits	3	{start=287, end=292, text=""}
-checked_edits	4	{start=297, end=297, text=" if (!($kava_is_i64(total))) $kava_fail(\"kava: type total: i64 failed (trap-walk-conversion.kava, line 5)\");"}
-checked_edits	5	{start=411, end=417, text="{ const result ="}
-checked_edits	6	{start=424, end=424, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (trap-walk-conversion.kava, line 4)\"); return result; }"}
-body_wraps	0
 uses	16
 uses	0	{name="quartered", index=1, line=4, column=10, role=Bound, code=Ordinary}
 uses	1	{name="places", index=3, line=4, column=20, role=Bound, code=Ordinary}
@@ -50,8 +41,6 @@ functions	1
 functions	0	{name="quartered", first=16, past=53}
 bodies_typed	1
 bodies_typed	0	{first=16, past=53, typed=true}
-edge_guards	1
-edge_guards	0	{name="quartered", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type places: i64[]", line=4}, {position=1, test="$kava_is_i64($kava_a[1])", what="type program: i64", line=4}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

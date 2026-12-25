@@ -13,28 +13,6 @@ strip_edits	8	{start=787, end=795, text=""}
 strip_edits	9	{start=829, end=837, text=""}
 strip_edits	10	{start=889, end=897, text=""}
 strip_edits	11	{start=954, end=959, text=""}
-checked_edits	20
-checked_edits	0	{start=446, end=451, text=""}
-checked_edits	1	{start=456, end=467, text=""}
-checked_edits	2	{start=468, end=474, text=""}
-checked_edits	3	{start=489, end=493, text=""}
-checked_edits	4	{start=550, end=550, text=" if (!(ahead instanceof V3)) $kava_fail(\"kava: type ahead: V3 failed (sky.kava, line 10)\");"}
-checked_edits	5	{start=561, end=565, text=""}
-checked_edits	6	{start=629, end=629, text=" if (!(far instanceof V3)) $kava_fail(\"kava: type far: V3 failed (sky.kava, line 11)\");"}
-checked_edits	7	{start=644, end=652, text=""}
-checked_edits	8	{start=698, end=698, text=" if (!(typeof horizon === \"number\")) $kava_fail(\"kava: type horizon: number failed (sky.kava, line 12)\");"}
-checked_edits	9	{start=709, end=717, text=""}
-checked_edits	10	{start=748, end=748, text=" if (!(typeof top === \"number\")) $kava_fail(\"kava: type top: number failed (sky.kava, line 13)\");"}
-checked_edits	11	{start=761, end=769, text=""}
-checked_edits	12	{start=775, end=775, text=" if (!(typeof count === \"number\")) $kava_fail(\"kava: type count: number failed (sky.kava, line 14)\");"}
-checked_edits	13	{start=787, end=795, text=""}
-checked_edits	14	{start=829, end=837, text=""}
-checked_edits	15	{start=878, end=878, text=" if (!(typeof y0 === \"number\")) $kava_fail(\"kava: type y0: number failed (sky.kava, line 16)\");"}
-checked_edits	16	{start=889, end=897, text=""}
-checked_edits	17	{start=944, end=944, text=" if (!(typeof y1 === \"number\")) $kava_fail(\"kava: type y1: number failed (sky.kava, line 17)\");"}
-checked_edits	18	{start=954, end=959, text=""}
-checked_edits	19	{start=995, end=995, text=" if (!(c instanceof Rgb)) $kava_fail(\"kava: type c: Rgb failed (sky.kava, line 18)\");"}
-body_wraps	0
 uses	71
 uses	0	{name="emit_sky", index=1, line=9, column=10, role=Bound, code=Ordinary}
 uses	1	{name="cam", index=3, line=9, column=19, role=Bound, code=Ordinary}
@@ -133,8 +111,6 @@ functions	1
 functions	0	{name="emit_sky", first=16, past=256}
 bodies_typed	1
 bodies_typed	0	{first=16, past=256, typed=true}
-edge_guards	1
-edge_guards	0	{name="emit_sky", guards=[{position=0, test="$kava_a[0] instanceof Cam", what="type cam: Cam", line=9}, {position=1, test="(Array.isArray($kava_a[1]) && $kava_a[1].every(($kava_item_1) => $kava_item_1 instanceof Polygon))", what="type out: Polygon[]", line=9}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

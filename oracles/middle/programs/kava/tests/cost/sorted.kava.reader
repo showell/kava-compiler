@@ -7,19 +7,6 @@ strip_edits	2	{start=199, end=228, text=""}
 strip_edits	3	{start=242, end=249, text=""}
 strip_edits	4	{start=301, end=306, text=""}
 strip_edits	5	{start=433, end=538, text=""}
-checked_edits	11
-checked_edits	0	{start=186, end=193, text=""}
-checked_edits	1	{start=194, end=199, text=""}
-checked_edits	2	{start=200, end=200, text="/* "}
-checked_edits	3	{start=228, end=228, text=" */"}
-checked_edits	4	{start=242, end=249, text=""}
-checked_edits	5	{start=260, end=260, text=" if (!((Array.isArray(out) && out.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type out: i64[] failed (sorted.kava, line 5)\");"}
-checked_edits	6	{start=301, end=306, text=""}
-checked_edits	7	{start=311, end=311, text=" if (!($kava_is_i64(total))) $kava_fail(\"kava: type total: i64 failed (sorted.kava, line 7)\");"}
-checked_edits	8	{start=349, end=355, text="{ const result ="}
-checked_edits	9	{start=362, end=362, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (sorted.kava, line 4)\"); return result; }"}
-checked_edits	10	{start=433, end=444, text="function $kava_size_ranked"}
-body_wraps	0
 uses	31
 uses	0	{name="ranked", index=1, line=4, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=4, column=17, role=Bound, code=Ordinary}
@@ -74,7 +61,7 @@ sites	1	{index=33, kind=Called("sort")}
 sites	2	{index=60, kind=Grown("total")}
 sites	3	{index=96, kind=Called("push")}
 cost_claims	1
-cost_claims	0	{name="ranked", claim={over=Over({class=Linearithmic, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=11, line=4, column=33}, body=Framed({open=230, close=363}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=4, index=3}], result_said=true, bound_to=""}
+cost_claims	0	{name="ranked", claim={over=Over({class=Linearithmic, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=11, line=4, column=33}, body=Framed({open=230, close=363}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, index=3}], result_said=true, bound_to=""}
 loop_claims	0
 sizes	1
 sizes	0	"ranked"
@@ -84,8 +71,6 @@ bodies_typed	3
 bodies_typed	0	{first=41, past=44, typed=false}
 bodies_typed	1	{first=19, past=67, typed=true}
 bodies_typed	2	{first=74, past=112, typed=false}
-edge_guards	1
-edge_guards	0	{name="ranked", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type xs: i64[]", line=4}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

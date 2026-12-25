@@ -7,20 +7,6 @@ strip_edits	2	{start=108, end=134, text=""}
 strip_edits	3	{start=168, end=173, text=""}
 strip_edits	4	{start=173, end=209, text=""}
 strip_edits	5	{start=241, end=246, text=""}
-checked_edits	12
-checked_edits	0	{start=97, end=102, text=""}
-checked_edits	1	{start=103, end=108, text=""}
-checked_edits	2	{start=108, end=134, text=""}
-checked_edits	3	{start=139, end=145, text="{ const result ="}
-checked_edits	4	{start=148, end=148, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (contract-written.kava, line 2)\"); return result; }"}
-checked_edits	5	{start=168, end=173, text=""}
-checked_edits	6	{start=173, end=209, text=""}
-checked_edits	7	{start=214, end=220, text="{ const result ="}
-checked_edits	8	{start=223, end=223, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (contract-written.kava, line 6)\"); return result; }"}
-checked_edits	9	{start=241, end=246, text=""}
-checked_edits	10	{start=251, end=257, text="{ const result ="}
-checked_edits	11	{start=261, end=261, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (contract-written.kava, line 10)\"); return result; }"}
-body_wraps	0
 uses	14
 uses	0	{name="digit16", index=1, line=2, column=10, role=Bound, code=Ordinary}
 uses	1	{name="d", index=3, line=2, column=18, role=Bound, code=Ordinary}
@@ -57,8 +43,6 @@ bodies_typed	3
 bodies_typed	0	{first=18, past=21, typed=true}
 bodies_typed	1	{first=37, past=40, typed=true}
 bodies_typed	2	{first=48, past=51, typed=true}
-edge_guards	1
-edge_guards	0	{name="digit16", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type d: i32", line=2}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

@@ -6,13 +6,6 @@ strip_edits	1	{start=391, end=397, text=""}
 strip_edits	2	{start=506, end=514, text=""}
 strip_edits	3	{start=517, end=522, text=""}
 strip_edits	4	{start=523, end=529, text=""}
-checked_edits	5
-checked_edits	0	{start=382, end=390, text=""}
-checked_edits	1	{start=391, end=397, text=""}
-checked_edits	2	{start=506, end=514, text=""}
-checked_edits	3	{start=517, end=522, text=""}
-checked_edits	4	{start=523, end=529, text=""}
-body_wraps	0
 uses	38
 uses	0	{name="whole", index=1, line=6, column=10, role=Bound, code=Ordinary}
 uses	1	{name="s", index=3, line=6, column=16, role=Bound, code=Ordinary}
@@ -70,9 +63,6 @@ functions	1	{name="radix", first=56, past=76}
 bodies_typed	2
 bodies_typed	0	{first=10, past=41, typed=true}
 bodies_typed	1	{first=56, past=76, typed=true}
-edge_guards	2
-edge_guards	0	{name="whole", guards=[{position=0, test="typeof $kava_a[0] === \"string\"", what="type s: string", line=6}]}
-edge_guards	1	{name="radix", guards=[{position=0, test="typeof $kava_a[0] === \"string\"", what="type s: string", line=9}, {position=1, test="$kava_is_i64($kava_a[1])", what="type r: i64", line=9}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

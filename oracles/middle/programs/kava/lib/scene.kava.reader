@@ -1,8 +1,6 @@
 kava-reader 1
 file	"scene.kava"
 strip_edits	0
-checked_edits	0
-body_wraps	0
 uses	0
 constants	0
 ghost_names	0
@@ -16,7 +14,6 @@ loop_claims	0
 sizes	0
 functions	0
 bodies_typed	0
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

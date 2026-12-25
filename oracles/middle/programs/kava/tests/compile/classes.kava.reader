@@ -3,10 +3,6 @@ file	"classes.kava"
 strip_edits	2
 strip_edits	0	{start=1520, end=1525, text=""}
 strip_edits	1	{start=1539, end=1545, text=""}
-checked_edits	2
-checked_edits	0	{start=1520, end=1525, text=""}
-checked_edits	1	{start=1539, end=1545, text=""}
-body_wraps	0
 uses	4
 uses	0	{name="Box_K", index=1, line=27, column=7, role=Bound, code=Ordinary}
 uses	1	{name="level", index=17, line=29, column=23, role=FieldWritten, code=Ordinary}
@@ -26,7 +22,6 @@ sizes	0
 functions	0
 bodies_typed	1
 bodies_typed	0	{first=15, past=25, typed=true}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

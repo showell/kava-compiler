@@ -7,18 +7,6 @@ strip_edits	2	{start=225, end=233, text=""}
 strip_edits	3	{start=251, end=256, text=""}
 strip_edits	4	{start=325, end=333, text=""}
 strip_edits	5	{start=345, end=350, text=""}
-checked_edits	10
-checked_edits	0	{start=139, end=147, text=""}
-checked_edits	1	{start=153, end=153, text=" if (!(typeof s === \"string\")) $kava_fail(\"kava: type s: string failed (string-concat.kava, line 3)\");"}
-checked_edits	2	{start=164, end=169, text=""}
-checked_edits	3	{start=225, end=233, text=""}
-checked_edits	4	{start=240, end=240, text=" if (!(typeof t === \"string\")) $kava_fail(\"kava: type t: string failed (string-concat.kava, line 8)\");"}
-checked_edits	5	{start=251, end=256, text=""}
-checked_edits	6	{start=325, end=333, text=""}
-checked_edits	7	{start=339, end=339, text=" if (!(typeof u === \"string\")) $kava_fail(\"kava: type u: string failed (string-concat.kava, line 13)\");"}
-checked_edits	8	{start=345, end=350, text=""}
-checked_edits	9	{start=355, end=355, text=" if (!($kava_is_i32(n))) $kava_fail(\"kava: type n: i32 failed (string-concat.kava, line 14)\");"}
-body_wraps	0
 uses	29
 uses	0	{name="s", index=1, line=3, column=5, role=Bound, code=Ordinary}
 uses	1	{name="i", index=10, line=4, column=10, role=Bound, code=Ordinary}
@@ -71,7 +59,6 @@ loop_claims	0
 sizes	0
 functions	0
 bodies_typed	0
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

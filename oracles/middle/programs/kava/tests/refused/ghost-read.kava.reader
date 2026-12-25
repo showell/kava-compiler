@@ -3,10 +3,6 @@ file	"ghost-read.kava"
 strip_edits	2
 strip_edits	0	{start=44, end=66, text=""}
 strip_edits	1	{start=110, end=128, text=""}
-checked_edits	2
-checked_edits	0	{start=46, end=52, text=""}
-checked_edits	1	{start=110, end=116, text=""}
-body_wraps	0
 uses	15
 uses	0	{name="post", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="amounts", index=3, line=1, column=15, role=Bound, code=Ordinary}
@@ -43,7 +39,6 @@ functions	1
 functions	0	{name="post", first=6, past=45}
 bodies_typed	1
 bodies_typed	0	{first=6, past=45, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

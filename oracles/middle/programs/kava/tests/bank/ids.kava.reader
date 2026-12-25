@@ -60,108 +60,6 @@ strip_edits	55	{start=3865, end=3869, text=""}
 strip_edits	56	{start=3879, end=3885, text=""}
 strip_edits	57	{start=3893, end=3899, text=""}
 strip_edits	58	{start=4275, end=4280, text=""}
-checked_edits	100
-checked_edits	0	{start=364, end=369, text=""}
-checked_edits	1	{start=382, end=382, text=" if (!($kava_is_i64(TRANSFERS))) $kava_fail(\"kava: type TRANSFERS: i64 failed (ids.kava, line 7)\");"}
-checked_edits	2	{start=394, end=399, text=""}
-checked_edits	3	{start=406, end=406, text=" if (!($kava_is_i64(COUNT))) $kava_fail(\"kava: type COUNT: i64 failed (ids.kava, line 8)\");"}
-checked_edits	4	{start=417, end=422, text=""}
-checked_edits	5	{start=434, end=434, text=" if (!($kava_is_i64(SEED))) $kava_fail(\"kava: type SEED: i64 failed (ids.kava, line 9)\");"}
-checked_edits	6	{start=451, end=456, text=""}
-checked_edits	7	{start=465, end=465, text=" if (!($kava_is_i64(MULTIPLIER))) $kava_fail(\"kava: type MULTIPLIER: i64 failed (ids.kava, line 10)\");"}
-checked_edits	8	{start=479, end=484, text=""}
-checked_edits	9	{start=498, end=498, text=" if (!($kava_is_i64(MODULUS))) $kava_fail(\"kava: type MODULUS: i64 failed (ids.kava, line 11)\");"}
-checked_edits	10	{start=515, end=520, text=""}
-checked_edits	11	{start=529, end=529, text=" if (!($kava_is_i64(MAX_AMOUNT))) $kava_fail(\"kava: type MAX_AMOUNT: i64 failed (ids.kava, line 12)\");"}
-checked_edits	12	{start=547, end=552, text=""}
-checked_edits	13	{start=561, end=561, text=" if (!($kava_is_i64(AUDIT_EVERY))) $kava_fail(\"kava: type AUDIT_EVERY: i64 failed (ids.kava, line 13)\");"}
-checked_edits	14	{start=576, end=581, text=""}
-checked_edits	15	{start=591, end=591, text=" if (!($kava_is_i64(CHECK_AT))) $kava_fail(\"kava: type CHECK_AT: i64 failed (ids.kava, line 14)\");"}
-checked_edits	16	{start=609, end=614, text=""}
-checked_edits	17	{start=627, end=627, text=" if (!($kava_is_i64(CHECKSUM_AT))) $kava_fail(\"kava: type CHECKSUM_AT: i64 failed (ids.kava, line 15)\");"}
-checked_edits	18	{start=639, end=644, text=""}
-checked_edits	19	{start=658, end=658, text=" if (!($kava_is_i64(PRIME))) $kava_fail(\"kava: type PRIME: i64 failed (ids.kava, line 16)\");"}
-checked_edits	20	{start=681, end=686, text=""}
-checked_edits	21	{start=711, end=716, text=""}
-checked_edits	22	{start=719, end=719, text=" if (!($kava_is_i64(seed))) $kava_fail(\"kava: type seed: i64 failed (ids.kava, line 21)\");"}
-checked_edits	23	{start=755, end=760, text=""}
-checked_edits	24	{start=819, end=825, text="{ const result ="}
-checked_edits	25	{start=836, end=836, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (ids.kava, line 25)\"); return result; }"}
-checked_edits	26	{start=844, end=924, text=""}
-checked_edits	27	{start=925, end=984, text=""}
-checked_edits	28	{start=1004, end=1009, text=""}
-checked_edits	29	{start=1010, end=1015, text=""}
-checked_edits	30	{start=1020, end=1026, text="{ const result ="}
-checked_edits	31	{start=1054, end=1054, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (ids.kava, line 34)\"); return result; }"}
-checked_edits	32	{start=1073, end=1078, text=""}
-checked_edits	33	{start=1086, end=1097, text=""}
-checked_edits	34	{start=1098, end=1103, text=""}
-checked_edits	35	{start=1117, end=1122, text=""}
-checked_edits	36	{start=1127, end=1127, text=" if (!($kava_is_i64(total))) $kava_fail(\"kava: type total: i64 failed (ids.kava, line 39)\");"}
-checked_edits	37	{start=1105, end=1105, text=" accounts = $kava_lend(accounts, \"kava: lent accounts failed: it was written (ids.kava, line 38)\");"}
-checked_edits	38	{start=1190, end=1196, text="{ const result ="}
-checked_edits	39	{start=1203, end=1203, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (ids.kava, line 38)\"); return result; }"}
-checked_edits	40	{start=1225, end=1230, text=""}
-checked_edits	41	{start=1238, end=1249, text=""}
-checked_edits	42	{start=1250, end=1255, text=""}
-checked_edits	43	{start=1265, end=1270, text=""}
-checked_edits	44	{start=1275, end=1275, text=" if (!($kava_is_i64(h))) $kava_fail(\"kava: type h: i64 failed (ids.kava, line 45)\");"}
-checked_edits	45	{start=1257, end=1257, text=" accounts = $kava_lend(accounts, \"kava: lent accounts failed: it was written (ids.kava, line 44)\");"}
-checked_edits	46	{start=1500, end=1506, text="{ const result ="}
-checked_edits	47	{start=1509, end=1509, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (ids.kava, line 44)\"); return result; }"}
-checked_edits	48	{start=1532, end=1536, text=""}
-checked_edits	49	{start=1544, end=1555, text=""}
-checked_edits	50	{start=1557, end=1563, text=""}
-checked_edits	51	{start=1569, end=1577, text=""}
-checked_edits	52	{start=1579, end=1585, text=""}
-checked_edits	53	{start=1591, end=1599, text=""}
-checked_edits	54	{start=1605, end=1610, text=""}
-checked_edits	55	{start=1614, end=1619, text=""}
-checked_edits	56	{start=1620, end=1635, text=""}
-checked_edits	57	{start=1648, end=1653, text=""}
-checked_edits	58	{start=1661, end=1661, text=" if (!($kava_is_i64(step))) $kava_fail(\"kava: type step: i64 failed (ids.kava, line 56)\");"}
-checked_edits	59	{start=1699, end=1704, text=""}
-checked_edits	60	{start=1729, end=1729, text=" if (!($kava_is_i64(payer))) $kava_fail(\"kava: type payer: i64 failed (ids.kava, line 58)\");"}
-checked_edits	61	{start=1745, end=1750, text=""}
-checked_edits	62	{start=1775, end=1775, text=" if (!($kava_is_i64(payee))) $kava_fail(\"kava: type payee: i64 failed (ids.kava, line 59)\");"}
-checked_edits	63	{start=1792, end=1797, text=""}
-checked_edits	64	{start=1831, end=1831, text=" if (!($kava_is_i64(amount))) $kava_fail(\"kava: type amount: i64 failed (ids.kava, line 60)\");"}
-checked_edits	65	{start=2088, end=2097, text=""}
-checked_edits	66	{start=2157, end=2157, text=" if (!(($kava_is_record(payerAccount, [\"balance\", \"deposits\", \"withdrawals\", \"declined\"]) && $kava_is_i64(payerAccount.balance) && $kava_is_i64(payerAccount.deposits) && $kava_is_i64(payerAccount.withdrawals) && $kava_is_i64(payerAccount.declined)))) $kava_fail(\"kava: type payerAccount: Account failed (ids.kava, line 65)\");"}
-checked_edits	67	{start=2180, end=2189, text=""}
-checked_edits	68	{start=2249, end=2249, text=" if (!(($kava_is_record(payeeAccount, [\"balance\", \"deposits\", \"withdrawals\", \"declined\"]) && $kava_is_i64(payeeAccount.balance) && $kava_is_i64(payeeAccount.deposits) && $kava_is_i64(payeeAccount.withdrawals) && $kava_is_i64(payeeAccount.declined)))) $kava_fail(\"kava: type payeeAccount: Account failed (ids.kava, line 66)\");"}
-checked_edits	69	{start=2261, end=2266, text=""}
-checked_edits	70	{start=2271, end=2271, text=" if (!($kava_is_i64(k))) $kava_fail(\"kava: type k: i64 failed (ids.kava, line 67)\");"}
-checked_edits	71	{start=3298, end=3303, text="$kava_lend("}
-checked_edits	72	{start=3311, end=3311, text=", \"kava: lent accounts failed: it was written (ids.kava, line 83)\")"}
-checked_edits	73	{start=3367, end=3373, text="{ const result ="}
-checked_edits	74	{start=3383, end=3383, text=" if (!((Array.isArray(result) && result.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"balance\", \"deposits\", \"withdrawals\", \"declined\"]) && $kava_is_i64($kava_item_1.balance) && $kava_is_i64($kava_item_1.deposits) && $kava_is_i64($kava_item_1.withdrawals) && $kava_is_i64($kava_item_1.declined)))))) $kava_fail(\"kava: type result: own Account[] failed (ids.kava, line 55)\"); return result; }"}
-checked_edits	75	{start=3407, end=3411, text=""}
-checked_edits	76	{start=3423, end=3434, text=""}
-checked_edits	77	{start=3440, end=3440, text=" if (!((Array.isArray(accounts) && accounts.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"balance\", \"deposits\", \"withdrawals\", \"declined\"]) && $kava_is_i64($kava_item_1.balance) && $kava_is_i64($kava_item_1.deposits) && $kava_is_i64($kava_item_1.withdrawals) && $kava_is_i64($kava_item_1.declined)))))) $kava_fail(\"kava: type accounts: Account[] failed (ids.kava, line 90)\");"}
-checked_edits	78	{start=3448, end=3453, text=""}
-checked_edits	79	{start=3458, end=3458, text=" if (!($kava_is_i64(i))) $kava_fail(\"kava: type i: i64 failed (ids.kava, line 91)\");"}
-checked_edits	80	{start=3588, end=3592, text=""}
-checked_edits	81	{start=3602, end=3610, text=""}
-checked_edits	82	{start=3628, end=3633, text="$kava_lend("}
-checked_edits	83	{start=3641, end=3641, text=", \"kava: lent accounts failed: it was written (ids.kava, line 96)\")"}
-checked_edits	84	{start=3671, end=3671, text=" if (!(($kava_is_record(ledger, [\"total\", \"audits\", \"unbalanced\"]) && $kava_is_i64(ledger.total) && $kava_is_i64(ledger.audits) && $kava_is_i64(ledger.unbalanced)))) $kava_fail(\"kava: type ledger: Ledger failed (ids.kava, line 96)\");"}
-checked_edits	85	{start=3674, end=3678, text=""}
-checked_edits	86	{start=3688, end=3696, text=""}
-checked_edits	87	{start=3716, end=3716, text=" if (!(random instanceof Random)) $kava_fail(\"kava: type random: Random failed (ids.kava, line 97)\");"}
-checked_edits	88	{start=3740, end=3752, text="((v) => (accounts = $kava_poison(\"kava: accounts is spent: it was handed over (ids.kava, line 98)\"), v))($kava_live(accounts))"}
-checked_edits	89	{start=3754, end=3760, text=""}
-checked_edits	90	{start=3768, end=3774, text=""}
-checked_edits	91	{start=3809, end=3814, text=""}
-checked_edits	92	{start=3826, end=3831, text="$kava_lend("}
-checked_edits	93	{start=3839, end=3839, text=", \"kava: lent accounts failed: it was written (ids.kava, line 99)\")"}
-checked_edits	94	{start=3841, end=3841, text=" if (!($kava_is_i64(early))) $kava_fail(\"kava: type early: i64 failed (ids.kava, line 99)\");"}
-checked_edits	95	{start=3865, end=3877, text="((v) => (accounts = $kava_poison(\"kava: accounts is spent: it was handed over (ids.kava, line 100)\"), v))($kava_live(accounts))"}
-checked_edits	96	{start=3879, end=3885, text=""}
-checked_edits	97	{start=3893, end=3899, text=""}
-checked_edits	98	{start=4275, end=4280, text="$kava_lend("}
-checked_edits	99	{start=4288, end=4288, text=", \"kava: lent accounts failed: it was written (ids.kava, line 104)\")"}
-body_wraps	0
 uses	208
 uses	0	{name="TRANSFERS", index=1, line=7, column=7, role=Bound, code=Ordinary}
 uses	1	{name="COUNT", index=8, line=8, column=7, role=Bound, code=Ordinary}
@@ -436,11 +334,6 @@ bodies_typed	3	{first=193, past=216, typed=true}
 bodies_typed	4	{first=230, past=305, typed=true}
 bodies_typed	5	{first=340, past=696, typed=true}
 bodies_typed	6	{first=702, past=902, typed=false}
-edge_guards	4
-edge_guards	0	{name="opening", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type i: i64", line=34}]}
-edge_guards	1	{name="audit", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"balance\", \"deposits\", \"withdrawals\", \"declined\"]) && $kava_is_i64($kava_item_1.balance) && $kava_is_i64($kava_item_1.deposits) && $kava_is_i64($kava_item_1.withdrawals) && $kava_is_i64($kava_item_1.declined))))", what="type accounts: Account[]", line=38}]}
-edge_guards	2	{name="checksum", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"balance\", \"deposits\", \"withdrawals\", \"declined\"]) && $kava_is_i64($kava_item_1.balance) && $kava_is_i64($kava_item_1.deposits) && $kava_is_i64($kava_item_1.withdrawals) && $kava_is_i64($kava_item_1.declined))))", what="type accounts: Account[]", line=44}]}
-edge_guards	3	{name="transfers", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"balance\", \"deposits\", \"withdrawals\", \"declined\"]) && $kava_is_i64($kava_item_1.balance) && $kava_is_i64($kava_item_1.deposits) && $kava_is_i64($kava_item_1.withdrawals) && $kava_is_i64($kava_item_1.declined))))", what="type accounts: Account[]", line=55}, {position=1, test="($kava_is_record($kava_a[1], [\"total\", \"audits\", \"unbalanced\"]) && $kava_is_i64($kava_a[1].total) && $kava_is_i64($kava_a[1].audits) && $kava_is_i64($kava_a[1].unbalanced))", what="type ledger: Ledger", line=55}, {position=2, test="$kava_a[2] instanceof Random", what="type random: Random", line=55}, {position=3, test="$kava_is_i64($kava_a[3])", what="type from: i64", line=55}, {position=4, test="$kava_is_i64($kava_a[4])", what="type to: i64", line=55}]}
 owned_declared	3
 owned_declared	0	{index=704, fixed=false}
 owned_declared	1	{index=762, fixed=false}

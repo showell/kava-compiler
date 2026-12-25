@@ -2,10 +2,6 @@ kava-reader 1
 file	"type-no-value.kava"
 strip_edits	1
 strip_edits	0	{start=5, end=10, text=""}
-checked_edits	2
-checked_edits	0	{start=5, end=10, text=""}
-checked_edits	1	{start=11, end=11, text=" if (!($kava_is_i32(n))) $kava_fail(\"kava: type n: i32 failed (type-no-value.kava, line 1)\");"}
-body_wraps	0
 uses	4
 uses	0	{name="n", index=1, line=1, column=5, role=Bound, code=Ordinary}
 uses	1	{name="n", index=5, line=2, column=1, role=Assigned, code=Ordinary}
@@ -23,7 +19,6 @@ loop_claims	0
 sizes	0
 functions	0
 bodies_typed	0
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

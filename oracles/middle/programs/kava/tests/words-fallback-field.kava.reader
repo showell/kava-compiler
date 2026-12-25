@@ -4,12 +4,6 @@ strip_edits	3
 strip_edits	0	{start=168, end=199, text=""}
 strip_edits	1	{start=215, end=221, text=""}
 strip_edits	2	{start=233, end=241, text=""}
-checked_edits	4
-checked_edits	0	{start=168, end=199, text=""}
-checked_edits	1	{start=215, end=221, text=""}
-checked_edits	2	{start=233, end=241, text=""}
-checked_edits	3	{start=262, end=262, text=" if (!(($kava_is_record(h, [\"items\"]) && (Array.isArray(h.items) && h.items.every(($kava_item_1) => $kava_is_i64($kava_item_1)))))) $kava_fail(\"kava: type h: Holder failed (words-fallback-field.kava, line 6)\");"}
-body_wraps	0
 uses	12
 uses	0	{name="main", index=12, line=5, column=10, role=Bound, code=Ordinary}
 uses	1	{name="h", index=19, line=6, column=9, role=Bound, code=Ordinary}
@@ -40,7 +34,6 @@ functions	1
 functions	0	{name="main", first=18, past=60}
 bodies_typed	1
 bodies_typed	0	{first=18, past=60, typed=true}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

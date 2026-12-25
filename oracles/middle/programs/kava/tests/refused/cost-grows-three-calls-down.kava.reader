@@ -7,19 +7,6 @@ strip_edits	2	{start=26, end=49, text=""}
 strip_edits	3	{start=83, end=88, text=""}
 strip_edits	4	{start=106, end=111, text=""}
 strip_edits	5	{start=300, end=334, text=""}
-checked_edits	11
-checked_edits	0	{start=13, end=20, text=""}
-checked_edits	1	{start=21, end=26, text=""}
-checked_edits	2	{start=27, end=27, text="/* "}
-checked_edits	3	{start=49, end=49, text=" */"}
-checked_edits	4	{start=83, end=88, text=""}
-checked_edits	5	{start=93, end=93, text=" if (!($kava_is_i64(s))) $kava_fail(\"kava: type s: i64 failed (cost-grows-three-calls-down.kava, line 3)\");"}
-checked_edits	6	{start=106, end=111, text=""}
-checked_edits	7	{start=191, end=197, text="{ const result ="}
-checked_edits	8	{start=200, end=200, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-grows-three-calls-down.kava, line 1)\"); return result; }"}
-checked_edits	9	{start=298, end=298, text="{ const result = undefined; if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-grows-three-calls-down.kava, line 1)\"); } "}
-checked_edits	10	{start=300, end=306, text="function $kava_size_f"}
-body_wraps	0
 uses	32
 uses	0	{name="f", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=1, column=12, role=Bound, code=Ordinary}
@@ -71,7 +58,7 @@ sites	2
 sites	0	{index=52, kind=Grown("s")}
 sites	1	{index=101, kind=Called("push")}
 cost_claims	1
-cost_claims	0	{name="f", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=11, line=1, column=28}, body=Framed({open=51, close=298}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=1, index=3}], result_said=true, bound_to=""}
+cost_claims	0	{name="f", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=11, line=1, column=28}, body=Framed({open=51, close=298}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, index=3}], result_said=true, bound_to=""}
 loop_claims	0
 sizes	1
 sizes	0	"f"
@@ -86,8 +73,6 @@ bodies_typed	1	{first=89, past=93, typed=false}
 bodies_typed	2	{first=99, past=106, typed=false}
 bodies_typed	3	{first=19, past=107, typed=true}
 bodies_typed	4	{first=114, past=122, typed=false}
-edge_guards	1
-edge_guards	0	{name="f", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type xs: i64[]", line=1}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

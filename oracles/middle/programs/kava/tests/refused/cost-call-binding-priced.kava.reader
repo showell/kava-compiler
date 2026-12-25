@@ -7,18 +7,6 @@ strip_edits	2	{start=173, end=196, text=""}
 strip_edits	3	{start=206, end=211, text=""}
 strip_edits	4	{start=229, end=234, text=""}
 strip_edits	5	{start=317, end=354, text=""}
-checked_edits	10
-checked_edits	0	{start=160, end=167, text=""}
-checked_edits	1	{start=168, end=173, text=""}
-checked_edits	2	{start=174, end=174, text="/* "}
-checked_edits	3	{start=196, end=196, text=" */"}
-checked_edits	4	{start=206, end=211, text=""}
-checked_edits	5	{start=216, end=216, text=" if (!($kava_is_i64(s))) $kava_fail(\"kava: type s: i64 failed (cost-call-binding-priced.kava, line 5)\");"}
-checked_edits	6	{start=229, end=234, text=""}
-checked_edits	7	{start=304, end=310, text="{ const result ="}
-checked_edits	8	{start=313, end=313, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-call-binding-priced.kava, line 4)\"); return result; }"}
-checked_edits	9	{start=317, end=326, text="function $kava_size_main"}
-body_wraps	0
 uses	37
 uses	0	{name="g", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="a", index=3, line=1, column=12, role=Bound, code=Ordinary}
@@ -76,7 +64,7 @@ sites	2
 sites	0	{index=35, kind=Grown("t")}
 sites	1	{index=112, kind=Grown("s")}
 cost_claims	1
-cost_claims	0	{name="main", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=69, line=4, column=31}, body=Framed({open=198, close=314}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=4, index=61}], result_said=true, bound_to=""}
+cost_claims	0	{name="main", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=69, line=4, column=31}, body=Framed({open=198, close=314}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, index=61}], result_said=true, bound_to=""}
 loop_claims	0
 sizes	1
 sizes	0	"main"
@@ -91,8 +79,6 @@ bodies_typed	1	{first=16, past=42, typed=false}
 bodies_typed	2	{first=51, past=57, typed=false}
 bodies_typed	3	{first=77, past=120, typed=true}
 bodies_typed	4	{first=127, past=135, typed=false}
-edge_guards	1
-edge_guards	0	{name="main", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type xs: i64[]", line=4}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

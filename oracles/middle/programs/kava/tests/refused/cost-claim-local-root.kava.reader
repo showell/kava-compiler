@@ -7,19 +7,6 @@ strip_edits	2	{start=153, end=158, text=""}
 strip_edits	3	{start=171, end=176, text=""}
 strip_edits	4	{start=194, end=199, text=""}
 strip_edits	5	{start=240, end=270, text=""}
-checked_edits	11
-checked_edits	0	{start=121, end=126, text=""}
-checked_edits	1	{start=127, end=127, text="/* "}
-checked_edits	2	{start=141, end=141, text=" */"}
-checked_edits	3	{start=153, end=158, text=""}
-checked_edits	4	{start=163, end=163, text=" if (!($kava_is_i64(n))) $kava_fail(\"kava: type n: i64 failed (cost-claim-local-root.kava, line 4)\");"}
-checked_edits	5	{start=171, end=176, text=""}
-checked_edits	6	{start=181, end=181, text=" if (!($kava_is_i64(s))) $kava_fail(\"kava: type s: i64 failed (cost-claim-local-root.kava, line 5)\");"}
-checked_edits	7	{start=194, end=199, text=""}
-checked_edits	8	{start=227, end=233, text="{ const result ="}
-checked_edits	9	{start=236, end=236, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-claim-local-root.kava, line 3)\"); return result; }"}
-checked_edits	10	{start=240, end=250, text="function $kava_size_total"}
-body_wraps	0
 uses	14
 uses	0	{name="total", index=1, line=3, column=10, role=Bound, code=Ordinary}
 uses	1	{name="n", index=9, line=3, column=35, role=Read, code=Clausal}
@@ -58,7 +45,6 @@ functions	0	{name="total", first=12, past=49}
 bodies_typed	2
 bodies_typed	0	{first=12, past=49, typed=true}
 bodies_typed	1	{first=56, past=60, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

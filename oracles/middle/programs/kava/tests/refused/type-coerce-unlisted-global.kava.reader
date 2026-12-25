@@ -3,12 +3,6 @@ file	"type-coerce-unlisted-global.kava"
 strip_edits	2
 strip_edits	0	{start=12, end=20, text=""}
 strip_edits	1	{start=21, end=29, text=""}
-checked_edits	4
-checked_edits	0	{start=12, end=20, text=""}
-checked_edits	1	{start=21, end=29, text=""}
-checked_edits	2	{start=69, end=75, text="{ const result ="}
-checked_edits	3	{start=78, end=78, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (type-coerce-unlisted-global.kava, line 1)\"); return result; }"}
-body_wraps	0
 uses	8
 uses	0	{name="f", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="s", index=3, line=1, column=12, role=Bound, code=Ordinary}
@@ -34,8 +28,6 @@ functions	1
 functions	0	{name="f", first=10, past=21}
 bodies_typed	1
 bodies_typed	0	{first=10, past=21, typed=true}
-edge_guards	1
-edge_guards	0	{name="f", guards=[{position=0, test="typeof $kava_a[0] === \"string\"", what="type s: string", line=1}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

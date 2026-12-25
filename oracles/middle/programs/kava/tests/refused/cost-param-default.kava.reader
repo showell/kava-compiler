@@ -3,11 +3,6 @@ file	"cost-param-default.kava"
 strip_edits	2
 strip_edits	0	{start=200, end=214, text=""}
 strip_edits	1	{start=236, end=286, text=""}
-checked_edits	3
-checked_edits	0	{start=201, end=201, text="/* "}
-checked_edits	1	{start=214, end=214, text=" */"}
-checked_edits	2	{start=236, end=245, text="function $kava_size_main"}
-body_wraps	0
 uses	16
 uses	0	{name="h", index=1, line=3, column=10, role=Bound, code=Ordinary}
 uses	1	{name="a", index=3, line=3, column=12, role=Bound, code=Ordinary}
@@ -39,7 +34,7 @@ sites	2
 sites	0	{index=8, kind=Spread}
 sites	1	{index=47, kind=Called("map")}
 cost_claims	1
-cost_claims	0	{name="main", claim={over=Constant, token=24, line=7, column=19}, body=Framed({open=216, close=233}), kind=Function, parameters=[{name=Named("xs"), shape=Untyped, hold=Shared, rest=false, line=7, index=22}], result_said=false, bound_to=""}
+cost_claims	0	{name="main", claim={over=Constant, token=24, line=7, column=19}, body=Framed({open=216, close=233}), kind=Function, parameters=[{name=Named("xs"), shape=Untyped, hold=Shared, rest=false, index=22}], result_said=false, bound_to=""}
 loop_claims	0
 sizes	1
 sizes	0	"main"
@@ -51,7 +46,6 @@ bodies_typed	0	{first=13, past=18, typed=false}
 bodies_typed	1	{first=27, past=33, typed=false}
 bodies_typed	2	{first=52, past=53, typed=false}
 bodies_typed	3	{first=40, past=56, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

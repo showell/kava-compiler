@@ -5,16 +5,6 @@ strip_edits	0	{start=482, end=487, text=""}
 strip_edits	1	{start=488, end=493, text=""}
 strip_edits	2	{start=541, end=546, text=""}
 strip_edits	3	{start=547, end=552, text=""}
-checked_edits	8
-checked_edits	0	{start=482, end=487, text=""}
-checked_edits	1	{start=488, end=493, text=""}
-checked_edits	2	{start=496, end=502, text="{ const result ="}
-checked_edits	3	{start=505, end=505, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (edge-guard-later-declaration.kava, line 7)\"); return result; }"}
-checked_edits	4	{start=541, end=546, text=""}
-checked_edits	5	{start=547, end=552, text=""}
-checked_edits	6	{start=555, end=561, text="{ const result ="}
-checked_edits	7	{start=578, end=578, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (edge-guard-later-declaration.kava, line 8)\"); return result; }"}
-body_wraps	0
 uses	19
 uses	0	{name="untyped", index=1, line=7, column=10, role=Bound, code=Ordinary}
 uses	1	{name="half", index=6, line=7, column=31, role=Bound, code=Ordinary}
@@ -63,9 +53,6 @@ bodies_typed	1	{first=5, past=25, typed=false}
 bodies_typed	2	{first=36, past=44, typed=true}
 bodies_typed	3	{first=50, past=56, typed=false}
 bodies_typed	4	{first=75, past=85, typed=false}
-edge_guards	2
-edge_guards	0	{name="half", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type n: i32", line=7}]}
-edge_guards	1	{name="half", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type n: i32", line=8}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

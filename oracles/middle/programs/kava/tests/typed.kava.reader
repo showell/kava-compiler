@@ -17,37 +17,6 @@ strip_edits	12	{start=756, end=761, text=""}
 strip_edits	13	{start=787, end=792, text=""}
 strip_edits	14	{start=824, end=832, text=""}
 strip_edits	15	{start=852, end=861, text=""}
-checked_edits	29
-checked_edits	0	{start=413, end=418, text=""}
-checked_edits	1	{start=419, end=424, text=""}
-checked_edits	2	{start=438, end=443, text=""}
-checked_edits	3	{start=448, end=448, text=" if (!($kava_is_i32(total))) $kava_fail(\"kava: type total: i32 failed (typed.kava, line 7)\");"}
-checked_edits	4	{start=461, end=466, text=""}
-checked_edits	5	{start=499, end=505, text="{ const result ="}
-checked_edits	6	{start=512, end=512, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (typed.kava, line 6)\"); return result; }"}
-checked_edits	7	{start=531, end=536, text=""}
-checked_edits	8	{start=537, end=542, text=""}
-checked_edits	9	{start=547, end=553, text="{ const result ="}
-checked_edits	10	{start=570, end=570, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (typed.kava, line 12)\"); return result; }"}
-checked_edits	11	{start=593, end=601, text=""}
-checked_edits	12	{start=608, end=613, text=""}
-checked_edits	13	{start=614, end=622, text=""}
-checked_edits	14	{start=627, end=633, text="{ const result ="}
-checked_edits	15	{start=659, end=659, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (typed.kava, line 16)\"); return result; }"}
-checked_edits	16	{start=682, end=690, text=""}
-checked_edits	17	{start=697, end=702, text=""}
-checked_edits	18	{start=703, end=711, text=""}
-checked_edits	19	{start=716, end=722, text="{ const result ="}
-checked_edits	20	{start=743, end=743, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (typed.kava, line 20)\"); return result; }"}
-checked_edits	21	{start=756, end=761, text=""}
-checked_edits	22	{start=775, end=775, text=" if (!($kava_is_i32(big))) $kava_fail(\"kava: type big: i32 failed (typed.kava, line 24)\");"}
-checked_edits	23	{start=787, end=792, text=""}
-checked_edits	24	{start=813, end=813, text=" if (!($kava_is_i64(small))) $kava_fail(\"kava: type small: i64 failed (typed.kava, line 25)\");"}
-checked_edits	25	{start=824, end=832, text=""}
-checked_edits	26	{start=842, end=842, text=" if (!(typeof word === \"string\")) $kava_fail(\"kava: type word: string failed (typed.kava, line 26)\");"}
-checked_edits	27	{start=852, end=861, text=""}
-checked_edits	28	{start=879, end=879, text=" if (!(typeof yes === \"boolean\")) $kava_fail(\"kava: type yes: boolean failed (typed.kava, line 27)\");"}
-body_wraps	0
 uses	40
 uses	0	{name="sumTo", index=1, line=6, column=10, role=Bound, code=Ordinary}
 uses	1	{name="n", index=3, line=6, column=16, role=Bound, code=Ordinary}
@@ -120,11 +89,6 @@ bodies_typed	0	{first=10, past=40, typed=true}
 bodies_typed	1	{first=51, past=59, typed=true}
 bodies_typed	2	{first=74, past=82, typed=true}
 bodies_typed	3	{first=97, past=104, typed=true}
-edge_guards	4
-edge_guards	0	{name="sumTo", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type n: i32", line=6}]}
-edge_guards	1	{name="half", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type n: i64", line=12}]}
-edge_guards	2	{name="mean", guards=[{position=0, test="typeof $kava_a[0] === \"number\"", what="type total: number", line=16}, {position=1, test="$kava_is_i64($kava_a[1])", what="type count: i64", line=16}]}
-edge_guards	3	{name="label", guards=[{position=0, test="typeof $kava_a[0] === \"string\"", what="type word: string", line=20}, {position=1, test="$kava_is_i32($kava_a[1])", what="type times: i32", line=20}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

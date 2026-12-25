@@ -8,20 +8,6 @@ strip_edits	3	{start=258, end=263, text=""}
 strip_edits	4	{start=263, end=286, text=""}
 strip_edits	5	{start=296, end=301, text=""}
 strip_edits	6	{start=359, end=411, text=""}
-checked_edits	12
-checked_edits	0	{start=159, end=159, text="/* "}
-checked_edits	1	{start=172, end=172, text=" */"}
-checked_edits	2	{start=190, end=196, text="function $kava_size_h"}
-checked_edits	3	{start=247, end=257, text=""}
-checked_edits	4	{start=258, end=263, text=""}
-checked_edits	5	{start=264, end=264, text="/* "}
-checked_edits	6	{start=286, end=286, text=" */"}
-checked_edits	7	{start=296, end=301, text=""}
-checked_edits	8	{start=306, end=306, text=" if (!($kava_is_i64(t))) $kava_fail(\"kava: type t: i64 failed (cost-param-default-walk.kava, line 12)\");"}
-checked_edits	9	{start=346, end=352, text="{ const result ="}
-checked_edits	10	{start=355, end=355, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-param-default-walk.kava, line 11)\"); return result; }"}
-checked_edits	11	{start=359, end=368, text="function $kava_size_main"}
-body_wraps	0
 uses	26
 uses	0	{name="h", index=1, line=3, column=10, role=Bound, code=Ordinary}
 uses	1	{name="a", index=3, line=3, column=12, role=Bound, code=Ordinary}
@@ -68,8 +54,8 @@ sites	0	{index=9, kind=Called("index_of")}
 sites	1	{index=31, kind=Called("repeat")}
 sites	2	{index=98, kind=Called("map")}
 cost_claims	2
-cost_claims	0	{name="h", claim={over=Constant, token=14, line=3, column=36}, body=Framed({open=174, close=187}), kind=Function, parameters=[{name=Named("a"), shape=Untyped, hold=Shared, rest=false, line=3, index=3}, {name=Named("k"), shape=Untyped, hold=Shared, rest=false, line=3, index=5}], result_said=false, bound_to=""}
-cost_claims	1	{name="main", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=49, line=11, column=34}, body=Framed({open=288, close=356}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(string), "string[]"), hold=Shared, rest=false, line=11, index=41}], result_said=true, bound_to=""}
+cost_claims	0	{name="h", claim={over=Constant, token=14, line=3, column=36}, body=Framed({open=174, close=187}), kind=Function, parameters=[{name=Named("a"), shape=Untyped, hold=Shared, rest=false, index=3}, {name=Named("k"), shape=Untyped, hold=Shared, rest=false, index=5}], result_said=false, bound_to=""}
+cost_claims	1	{name="main", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=49, line=11, column=34}, body=Framed({open=288, close=356}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(string), "string[]"), hold=Shared, rest=false, index=41}], result_said=true, bound_to=""}
 loop_claims	0
 sizes	2
 sizes	0	"h"
@@ -83,8 +69,6 @@ bodies_typed	1	{first=27, past=37, typed=false}
 bodies_typed	2	{first=57, past=84, typed=true}
 bodies_typed	3	{first=103, past=104, typed=false}
 bodies_typed	4	{first=91, past=107, typed=false}
-edge_guards	1
-edge_guards	0	{name="main", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => typeof $kava_item_1 === \"string\"))", what="type xs: string[]", line=11}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

@@ -1,8 +1,6 @@
 kava-reader 1
 file	"inline-share.kava"
 strip_edits	0
-checked_edits	0
-body_wraps	0
 uses	45
 uses	0	{name="mid", index=1, line=9, column=10, role=Bound, code=Ordinary}
 uses	1	{name="x", index=3, line=9, column=14, role=Bound, code=Ordinary}
@@ -78,7 +76,6 @@ bodies_typed	3
 bodies_typed	0	{first=6, past=64, typed=false}
 bodies_typed	1	{first=70, past=1257, typed=false}
 bodies_typed	2	{first=1263, past=1282, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

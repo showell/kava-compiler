@@ -4,13 +4,6 @@ strip_edits	3
 strip_edits	0	{start=206, end=250, text=""}
 strip_edits	1	{start=268, end=288, text=""}
 strip_edits	2	{start=366, end=371, text=""}
-checked_edits	5
-checked_edits	0	{start=206, end=250, text=""}
-checked_edits	1	{start=268, end=288, text=""}
-checked_edits	2	{start=301, end=301, text=" if (!((byDistrict instanceof Map && Array.from(byDistrict).every(([$kava_key_1, $kava_value_1]) => typeof $kava_key_1 === \"string\" && ($kava_is_record($kava_value_1, [\"people\", \"totalAge\"]) && $kava_is_i32($kava_value_1.people) && $kava_is_i32($kava_value_1.totalAge)))))) $kava_fail(\"kava: type byDistrict: Map<string, Count> failed (map-entry-taken-apart.kava, line 6)\");"}
-checked_edits	3	{start=366, end=371, text=""}
-checked_edits	4	{start=376, end=376, text=" if (!($kava_is_i32(total))) $kava_fail(\"kava: type total: i32 failed (map-entry-taken-apart.kava, line 8)\");"}
-body_wraps	0
 uses	19
 uses	0	{name="byDistrict", index=14, line=6, column=7, role=Bound, code=Ordinary}
 uses	1	{name="Map", index=24, line=6, column=44, role=Read, code=Ordinary}
@@ -56,7 +49,6 @@ loop_claims	0
 sizes	0
 functions	0
 bodies_typed	0
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

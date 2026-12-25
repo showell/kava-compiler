@@ -4,13 +4,6 @@ strip_edits	3
 strip_edits	0	{start=315, end=323, text=""}
 strip_edits	1	{start=654, end=662, text=""}
 strip_edits	2	{start=679, end=684, text=""}
-checked_edits	5
-checked_edits	0	{start=315, end=323, text=""}
-checked_edits	1	{start=335, end=335, text=" if (!(typeof s === \"string\")) $kava_fail(\"kava: type s: string failed (index-of-from.kava, line 6)\");"}
-checked_edits	2	{start=654, end=662, text=""}
-checked_edits	3	{start=668, end=668, text=" if (!(typeof line === \"string\")) $kava_fail(\"kava: type line: string failed (index-of-from.kava, line 9)\");"}
-checked_edits	4	{start=679, end=684, text=""}
-body_wraps	0
 uses	31
 uses	0	{name="s", index=1, line=6, column=7, role=Bound, code=Ordinary}
 uses	1	{name="print_line", index=7, line=7, column=1, role=Read, code=Ordinary}
@@ -59,7 +52,6 @@ loop_claims	0
 sizes	0
 functions	0
 bodies_typed	0
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

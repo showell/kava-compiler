@@ -47,11 +47,6 @@ let statement_end st =
   else if S.is_closer current.kind || current.before = Lexer.New_line then ()
   else S.refuse st ("expected `;` or a line break, found " ^ S.spelling st (S.at st))
 
-let ended_at st : S.ending =
-  let last = Tokens.previous (S.at st) in
-  let end_offset = Tokens.end_offset (S.tokens st) last in
-  match (S.token_at st last).kind with Punct ";" -> Written_semicolon { end_offset } | _ -> Inserted_semicolon { end_offset }
-
 let skip_comma st closer =
   if S.is_punct st "," then S.advance st
   else if S.is_punct st closer then ()

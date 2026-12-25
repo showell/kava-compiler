@@ -5,15 +5,6 @@ strip_edits	0	{start=285, end=290, text=""}
 strip_edits	1	{start=319, end=323, text=""}
 strip_edits	2	{start=466, end=470, text=""}
 strip_edits	3	{start=507, end=512, text=""}
-checked_edits	7
-checked_edits	0	{start=285, end=290, text=""}
-checked_edits	1	{start=319, end=323, text=""}
-checked_edits	2	{start=297, end=297, text=" rows = $kava_lend(rows, \"kava: lent rows failed: it was written (lent-shadowed.kava, line 5)\");"}
-checked_edits	3	{start=466, end=470, text=""}
-checked_edits	4	{start=470, end=475, text="let"}
-checked_edits	5	{start=507, end=512, text="$kava_lend("}
-checked_edits	6	{start=517, end=517, text=", \"kava: lent table failed: it was written (lent-shadowed.kava, line 15)\")"}
-body_wraps	0
 uses	19
 uses	0	{name="f", index=1, line=5, column=10, role=Bound, code=Ordinary}
 uses	1	{name="rows", index=4, line=5, column=17, role=Bound, code=Ordinary}
@@ -56,7 +47,6 @@ functions	1	{name="f", first=7, past=65}
 bodies_typed	2
 bodies_typed	0	{first=12, past=55, typed=false}
 bodies_typed	1	{first=7, past=65, typed=false}
-edge_guards	0
 owned_declared	2
 owned_declared	0	{index=14, fixed=false}
 owned_declared	1	{index=68, fixed=true}

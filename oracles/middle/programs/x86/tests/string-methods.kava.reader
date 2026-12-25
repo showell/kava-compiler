@@ -1,8 +1,6 @@
 kava-reader 1
 file	"string-methods.kava"
 strip_edits	0
-checked_edits	0
-body_wraps	0
 uses	181
 uses	0	{name="show", index=1, line=3, column=7, role=Bound, code=Ordinary}
 uses	1	{name="s", index=4, line=3, column=15, role=Bound, code=Ordinary}
@@ -286,7 +284,6 @@ sizes	0
 functions	0
 bodies_typed	1
 bodies_typed	0	{first=7, past=10, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

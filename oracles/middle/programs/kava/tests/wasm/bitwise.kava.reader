@@ -19,43 +19,6 @@ strip_edits	14	{start=1610, end=1615, text=""}
 strip_edits	15	{start=1629, end=1634, text=""}
 strip_edits	16	{start=1647, end=1652, text=""}
 strip_edits	17	{start=1840, end=1845, text=""}
-checked_edits	35
-checked_edits	0	{start=522, end=530, text=""}
-checked_edits	1	{start=531, end=536, text=""}
-checked_edits	2	{start=614, end=622, text=""}
-checked_edits	3	{start=639, end=639, text=" if (!(typeof whole === \"number\")) $kava_fail(\"kava: type whole: number failed (bitwise.kava, line 12)\");"}
-checked_edits	4	{start=649, end=657, text=""}
-checked_edits	5	{start=712, end=712, text=" if (!(typeof u === \"number\")) $kava_fail(\"kava: type u: number failed (bitwise.kava, line 13)\");"}
-checked_edits	6	{start=591, end=597, text="{ const result ="}
-checked_edits	7	{start=600, end=600, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (bitwise.kava, line 10)\"); return result; }"}
-checked_edits	8	{start=715, end=721, text="{ const result ="}
-checked_edits	9	{start=767, end=767, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (bitwise.kava, line 10)\"); return result; }"}
-checked_edits	10	{start=786, end=794, text=""}
-checked_edits	11	{start=797, end=805, text=""}
-checked_edits	12	{start=806, end=812, text=""}
-checked_edits	13	{start=824, end=829, text=""}
-checked_edits	14	{start=840, end=840, text=" if (!($kava_is_i32(a))) $kava_fail(\"kava: type a: i32 failed (bitwise.kava, line 18)\");"}
-checked_edits	15	{start=850, end=855, text=""}
-checked_edits	16	{start=866, end=866, text=" if (!($kava_is_i32(b))) $kava_fail(\"kava: type b: i32 failed (bitwise.kava, line 19)\");"}
-checked_edits	17	{start=1343, end=1348, text=""}
-checked_edits	18	{start=1349, end=1357, text=""}
-checked_edits	19	{start=1367, end=1375, text=""}
-checked_edits	20	{start=1389, end=1389, text=" if (!(typeof h === \"number\")) $kava_fail(\"kava: type h: number failed (bitwise.kava, line 41)\");"}
-checked_edits	21	{start=1397, end=1402, text=""}
-checked_edits	22	{start=1407, end=1407, text=" if (!($kava_is_i32(i))) $kava_fail(\"kava: type i: i32 failed (bitwise.kava, line 42)\");"}
-checked_edits	23	{start=1532, end=1538, text="{ const result ="}
-checked_edits	24	{start=1541, end=1541, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (bitwise.kava, line 40)\"); return result; }"}
-checked_edits	25	{start=1601, end=1609, text=""}
-checked_edits	26	{start=1610, end=1615, text=""}
-checked_edits	27	{start=1629, end=1634, text=""}
-checked_edits	28	{start=1639, end=1639, text=" if (!($kava_is_i32(count))) $kava_fail(\"kava: type count: i32 failed (bitwise.kava, line 53)\");"}
-checked_edits	29	{start=1647, end=1652, text=""}
-checked_edits	30	{start=1663, end=1663, text=" if (!($kava_is_i32(v))) $kava_fail(\"kava: type v: i32 failed (bitwise.kava, line 54)\");"}
-checked_edits	31	{start=1744, end=1750, text="{ const result ="}
-checked_edits	32	{start=1757, end=1757, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (bitwise.kava, line 52)\"); return result; }"}
-checked_edits	33	{start=1840, end=1845, text=""}
-checked_edits	34	{start=1850, end=1850, text=" if (!($kava_is_i32(flags))) $kava_fail(\"kava: type flags: i32 failed (bitwise.kava, line 62)\");"}
-body_wraps	0
 uses	109
 uses	0	{name="wrap", index=1, line=10, column=10, role=Bound, code=Ordinary}
 uses	1	{name="x", index=3, line=10, column=15, role=Bound, code=Ordinary}
@@ -200,11 +163,6 @@ bodies_typed	0	{first=10, past=68, typed=true}
 bodies_typed	1	{first=83, past=138, typed=true}
 bodies_typed	2	{first=270, past=331, typed=true}
 bodies_typed	3	{first=357, past=404, typed=true}
-edge_guards	4
-edge_guards	0	{name="wrap", guards=[{position=0, test="typeof $kava_a[0] === \"number\"", what="type x: number", line=10}]}
-edge_guards	1	{name="show", guards=[{position=0, test="typeof $kava_a[0] === \"number\"", what="type x: number", line=17}, {position=1, test="typeof $kava_a[1] === \"number\"", what="type y: number", line=17}]}
-edge_guards	2	{name="hash", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type n: i32", line=40}]}
-edge_guards	3	{name="bits", guards=[{position=0, test="typeof $kava_a[0] === \"number\"", what="type x: number", line=52}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

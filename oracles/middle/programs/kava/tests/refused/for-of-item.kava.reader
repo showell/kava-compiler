@@ -3,12 +3,6 @@ file	"for-of-item.kava"
 strip_edits	2
 strip_edits	0	{start=8, end=18, text=""}
 strip_edits	1	{start=59, end=67, text=""}
-checked_edits	4
-checked_edits	0	{start=8, end=18, text=""}
-checked_edits	1	{start=27, end=27, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type xs: string[] failed (for-of-item.kava, line 1)\");"}
-checked_edits	2	{start=59, end=67, text=""}
-checked_edits	3	{start=72, end=72, text=" if (!(typeof n === \"number\")) $kava_fail(\"kava: type n: number failed (for-of-item.kava, line 3)\");"}
-body_wraps	0
 uses	7
 uses	0	{name="xs", index=1, line=1, column=7, role=Bound, code=Ordinary}
 uses	1	{name="x", index=14, line=2, column=12, role=Bound, code=Ordinary}
@@ -34,7 +28,6 @@ loop_claims	0
 sizes	0
 functions	0
 bodies_typed	0
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

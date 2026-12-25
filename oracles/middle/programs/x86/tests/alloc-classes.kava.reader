@@ -1,8 +1,6 @@
 kava-reader 1
 file	"alloc-classes.kava"
 strip_edits	0
-checked_edits	0
-body_wraps	0
 uses	76
 uses	0	{name="total", index=1, line=7, column=5, role=Bound, code=Ordinary}
 uses	1	{name="keep", index=6, line=8, column=7, role=Bound, code=Ordinary}
@@ -118,7 +116,6 @@ sizes	0
 functions	0
 bodies_typed	1
 bodies_typed	0	{first=205, past=208, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

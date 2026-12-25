@@ -1,8 +1,6 @@
 kava-reader 1
 file	"class-methods.kava"
 strip_edits	0
-checked_edits	0
-body_wraps	0
 uses	118
 uses	0	{name="Counter", index=1, line=7, column=7, role=Bound, code=Ordinary}
 uses	1	{name="start", index=5, line=8, column=15, role=Bound, code=Ordinary}
@@ -177,7 +175,6 @@ bodies_typed	5	{first=84, past=95, typed=false}
 bodies_typed	6	{first=101, past=113, typed=false}
 bodies_typed	7	{first=118, past=127, typed=false}
 bodies_typed	8	{first=209, past=212, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

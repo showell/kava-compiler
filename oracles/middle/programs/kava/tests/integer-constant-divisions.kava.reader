@@ -26,58 +26,6 @@ strip_edits	21	{start=1202, end=1210, text=""}
 strip_edits	22	{start=1288, end=1293, text=""}
 strip_edits	23	{start=1294, end=1302, text=""}
 strip_edits	24	{start=1391, end=1398, text=""}
-checked_edits	50
-checked_edits	0	{start=434, end=439, text=""}
-checked_edits	1	{start=440, end=448, text=""}
-checked_edits	2	{start=451, end=457, text="{ const result ="}
-checked_edits	3	{start=488, end=488, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (integer-constant-divisions.kava, line 7)\"); return result; }"}
-checked_edits	4	{start=510, end=515, text=""}
-checked_edits	5	{start=516, end=524, text=""}
-checked_edits	6	{start=527, end=533, text="{ const result ="}
-checked_edits	7	{start=566, end=566, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (integer-constant-divisions.kava, line 8)\"); return result; }"}
-checked_edits	8	{start=583, end=588, text=""}
-checked_edits	9	{start=589, end=597, text=""}
-checked_edits	10	{start=600, end=606, text="{ const result ="}
-checked_edits	11	{start=637, end=637, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (integer-constant-divisions.kava, line 9)\"); return result; }"}
-checked_edits	12	{start=654, end=659, text=""}
-checked_edits	13	{start=660, end=668, text=""}
-checked_edits	14	{start=671, end=677, text="{ const result ="}
-checked_edits	15	{start=708, end=708, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (integer-constant-divisions.kava, line 10)\"); return result; }"}
-checked_edits	16	{start=725, end=730, text=""}
-checked_edits	17	{start=731, end=739, text=""}
-checked_edits	18	{start=742, end=748, text="{ const result ="}
-checked_edits	19	{start=779, end=779, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (integer-constant-divisions.kava, line 11)\"); return result; }"}
-checked_edits	20	{start=801, end=806, text=""}
-checked_edits	21	{start=807, end=815, text=""}
-checked_edits	22	{start=818, end=824, text="{ const result ="}
-checked_edits	23	{start=857, end=857, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (integer-constant-divisions.kava, line 12)\"); return result; }"}
-checked_edits	24	{start=875, end=880, text=""}
-checked_edits	25	{start=881, end=889, text=""}
-checked_edits	26	{start=892, end=898, text="{ const result ="}
-checked_edits	27	{start=931, end=931, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (integer-constant-divisions.kava, line 13)\"); return result; }"}
-checked_edits	28	{start=950, end=955, text=""}
-checked_edits	29	{start=956, end=964, text=""}
-checked_edits	30	{start=967, end=973, text="{ const result ="}
-checked_edits	31	{start=1008, end=1008, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (integer-constant-divisions.kava, line 14)\"); return result; }"}
-checked_edits	32	{start=1028, end=1033, text=""}
-checked_edits	33	{start=1034, end=1042, text=""}
-checked_edits	34	{start=1045, end=1051, text="{ const result ="}
-checked_edits	35	{start=1088, end=1088, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (integer-constant-divisions.kava, line 15)\"); return result; }"}
-checked_edits	36	{start=1113, end=1118, text=""}
-checked_edits	37	{start=1119, end=1127, text=""}
-checked_edits	38	{start=1130, end=1136, text="{ const result ="}
-checked_edits	39	{start=1175, end=1175, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (integer-constant-divisions.kava, line 16)\"); return result; }"}
-checked_edits	40	{start=1196, end=1201, text=""}
-checked_edits	41	{start=1202, end=1210, text=""}
-checked_edits	42	{start=1213, end=1219, text="{ const result ="}
-checked_edits	43	{start=1268, end=1268, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (integer-constant-divisions.kava, line 17)\"); return result; }"}
-checked_edits	44	{start=1288, end=1293, text=""}
-checked_edits	45	{start=1294, end=1302, text=""}
-checked_edits	46	{start=1305, end=1311, text="{ const result ="}
-checked_edits	47	{start=1372, end=1372, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (integer-constant-divisions.kava, line 18)\"); return result; }"}
-checked_edits	48	{start=1391, end=1398, text=""}
-checked_edits	49	{start=1659, end=1659, text=" if (!((Array.isArray(dividends) && dividends.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type dividends: i64[] failed (integer-constant-divisions.kava, line 20)\");"}
-body_wraps	0
 uses	89
 uses	0	{name="by1", index=1, line=7, column=10, role=Bound, code=Ordinary}
 uses	1	{name="n", index=3, line=7, column=14, role=Bound, code=Ordinary}
@@ -220,19 +168,6 @@ bodies_typed	8	{first=214, past=228, typed=true}
 bodies_typed	9	{first=239, past=255, typed=true}
 bodies_typed	10	{first=266, past=280, typed=true}
 bodies_typed	11	{first=291, past=305, typed=true}
-edge_guards	12
-edge_guards	0	{name="by1", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type n: i64", line=7}]}
-edge_guards	1	{name="byMinus1", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type n: i64", line=8}]}
-edge_guards	2	{name="by2", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type n: i64", line=9}]}
-edge_guards	3	{name="by3", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type n: i64", line=10}]}
-edge_guards	4	{name="by7", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type n: i64", line=11}]}
-edge_guards	5	{name="byMinus7", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type n: i64", line=12}]}
-edge_guards	6	{name="by10", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type n: i64", line=13}]}
-edge_guards	7	{name="by100", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type n: i64", line=14}]}
-edge_guards	8	{name="by1024", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type n: i64", line=15}]}
-edge_guards	9	{name="byMinus1024", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type n: i64", line=16}]}
-edge_guards	10	{name="byPrime", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type n: i64", line=17}]}
-edge_guards	11	{name="byMost", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type n: i64", line=18}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

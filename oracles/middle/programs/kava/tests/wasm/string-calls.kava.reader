@@ -21,47 +21,6 @@ strip_edits	16	{start=637, end=645, text=""}
 strip_edits	17	{start=720, end=728, text=""}
 strip_edits	18	{start=1025, end=1033, text=""}
 strip_edits	19	{start=1050, end=1055, text=""}
-checked_edits	39
-checked_edits	0	{start=186, end=194, text=""}
-checked_edits	1	{start=195, end=203, text=""}
-checked_edits	2	{start=208, end=214, text="{ const result ="}
-checked_edits	3	{start=232, end=232, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (string-calls.kava, line 4)\"); return result; }"}
-checked_edits	4	{start=251, end=259, text=""}
-checked_edits	5	{start=260, end=268, text=""}
-checked_edits	6	{start=273, end=279, text="{ const result ="}
-checked_edits	7	{start=286, end=286, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (string-calls.kava, line 7)\"); return result; }"}
-checked_edits	8	{start=306, end=314, text=""}
-checked_edits	9	{start=317, end=322, text=""}
-checked_edits	10	{start=323, end=331, text=""}
-checked_edits	11	{start=348, end=354, text="{ const result ="}
-checked_edits	12	{start=358, end=358, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (string-calls.kava, line 10)\"); return result; }"}
-checked_edits	13	{start=361, end=367, text="{ const result ="}
-checked_edits	14	{start=389, end=389, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (string-calls.kava, line 10)\"); return result; }"}
-checked_edits	15	{start=408, end=416, text=""}
-checked_edits	16	{start=419, end=424, text=""}
-checked_edits	17	{start=425, end=433, text=""}
-checked_edits	18	{start=445, end=453, text=""}
-checked_edits	19	{start=458, end=458, text=" if (!(typeof out === \"string\")) $kava_fail(\"kava: type out: string failed (string-calls.kava, line 15)\");"}
-checked_edits	20	{start=471, end=476, text=""}
-checked_edits	21	{start=508, end=514, text="{ const result ="}
-checked_edits	22	{start=519, end=519, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (string-calls.kava, line 14)\"); return result; }"}
-checked_edits	23	{start=539, end=547, text=""}
-checked_edits	24	{start=550, end=558, text=""}
-checked_edits	25	{start=559, end=567, text=""}
-checked_edits	26	{start=572, end=578, text="{ const result ="}
-checked_edits	27	{start=608, end=608, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (string-calls.kava, line 19)\"); return result; }"}
-checked_edits	28	{start=631, end=636, text=""}
-checked_edits	29	{start=637, end=645, text=""}
-checked_edits	30	{start=663, end=669, text="{ const result ="}
-checked_edits	31	{start=675, end=675, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (string-calls.kava, line 22)\"); return result; }"}
-checked_edits	32	{start=678, end=684, text="{ const result ="}
-checked_edits	33	{start=712, end=712, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (string-calls.kava, line 22)\"); return result; }"}
-checked_edits	34	{start=720, end=728, text=""}
-checked_edits	35	{start=745, end=745, text=" if (!(typeof w === \"string\")) $kava_fail(\"kava: type w: string failed (string-calls.kava, line 26)\");"}
-checked_edits	36	{start=1025, end=1033, text=""}
-checked_edits	37	{start=1039, end=1039, text=" if (!(typeof acc === \"string\")) $kava_fail(\"kava: type acc: string failed (string-calls.kava, line 32)\");"}
-checked_edits	38	{start=1050, end=1055, text=""}
-body_wraps	0
 uses	79
 uses	0	{name="greet", index=1, line=4, column=10, role=Bound, code=Ordinary}
 uses	1	{name="name", index=3, line=4, column=16, role=Bound, code=Ordinary}
@@ -177,13 +136,6 @@ bodies_typed	2	{first=46, past=67, typed=true}
 bodies_typed	3	{first=82, past=112, typed=true}
 bodies_typed	4	{first=127, past=140, typed=true}
 bodies_typed	5	{first=151, past=172, typed=true}
-edge_guards	6
-edge_guards	0	{name="greet", guards=[{position=0, test="typeof $kava_a[0] === \"string\"", what="type name: string", line=4}]}
-edge_guards	1	{name="twice", guards=[{position=0, test="typeof $kava_a[0] === \"string\"", what="type s: string", line=7}]}
-edge_guards	2	{name="repeat", guards=[{position=0, test="typeof $kava_a[0] === \"string\"", what="type s: string", line=10}, {position=1, test="$kava_is_i32($kava_a[1])", what="type n: i32", line=10}]}
-edge_guards	3	{name="shout", guards=[{position=0, test="typeof $kava_a[0] === \"string\"", what="type s: string", line=14}, {position=1, test="$kava_is_i32($kava_a[1])", what="type n: i32", line=14}]}
-edge_guards	4	{name="longer", guards=[{position=0, test="typeof $kava_a[0] === \"string\"", what="type a: string", line=19}, {position=1, test="typeof $kava_a[1] === \"string\"", what="type b: string", line=19}]}
-edge_guards	5	{name="countdown", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type n: i32", line=22}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

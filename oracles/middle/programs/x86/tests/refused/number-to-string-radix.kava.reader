@@ -3,12 +3,6 @@ file	"number-to-string-radix.kava"
 strip_edits	2
 strip_edits	0	{start=215, end=220, text=""}
 strip_edits	1	{start=239, end=244, text=""}
-checked_edits	4
-checked_edits	0	{start=215, end=220, text=""}
-checked_edits	1	{start=227, end=227, text=" if (!($kava_is_i64(n))) $kava_fail(\"kava: type n: i64 failed (number-to-string-radix.kava, line 4)\");"}
-checked_edits	2	{start=239, end=244, text=""}
-checked_edits	3	{start=250, end=250, text=" if (!($kava_is_i64(radix))) $kava_fail(\"kava: type radix: i64 failed (number-to-string-radix.kava, line 5)\");"}
-body_wraps	0
 uses	9
 uses	0	{name="n", index=1, line=4, column=7, role=Bound, code=Ordinary}
 uses	1	{name="radix", index=8, line=5, column=7, role=Bound, code=Ordinary}
@@ -35,7 +29,6 @@ loop_claims	0
 sizes	0
 functions	0
 bodies_typed	0
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

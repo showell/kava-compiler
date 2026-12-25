@@ -2,10 +2,6 @@ kava-reader 1
 file	"take-chained.kava"
 strip_edits	1
 strip_edits	0	{start=122, end=126, text=""}
-checked_edits	2
-checked_edits	0	{start=122, end=126, text=""}
-checked_edits	1	{start=126, end=131, text="let"}
-body_wraps	0
 uses	8
 uses	0	{name="grid", index=2, line=2, column=11, role=Bound, code=Ordinary}
 uses	1	{name="cell", index=19, line=3, column=7, role=Bound, code=Ordinary}
@@ -30,7 +26,6 @@ loop_claims	0
 sizes	0
 functions	0
 bodies_typed	0
-edge_guards	0
 owned_declared	1
 owned_declared	0	{index=2, fixed=true}
 parameter_holds	0

@@ -7,18 +7,6 @@ strip_edits	2	{start=146, end=168, text=""}
 strip_edits	3	{start=178, end=183, text=""}
 strip_edits	4	{start=201, end=206, text=""}
 strip_edits	5	{start=254, end=297, text=""}
-checked_edits	10
-checked_edits	0	{start=123, end=140, text=""}
-checked_edits	1	{start=141, end=146, text=""}
-checked_edits	2	{start=147, end=147, text="/* "}
-checked_edits	3	{start=168, end=168, text=" */"}
-checked_edits	4	{start=178, end=183, text=""}
-checked_edits	5	{start=188, end=188, text=" if (!($kava_is_i64(s))) $kava_fail(\"kava: type s: i64 failed (cost-claim-record-length.kava, line 4)\");"}
-checked_edits	6	{start=201, end=206, text=""}
-checked_edits	7	{start=241, end=247, text="{ const result ="}
-checked_edits	8	{start=250, end=250, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-claim-record-length.kava, line 3)\"); return result; }"}
-checked_edits	9	{start=254, end=264, text="function $kava_size_total"}
-body_wraps	0
 uses	17
 uses	0	{name="total", index=1, line=3, column=10, role=Bound, code=Ordinary}
 uses	1	{name="r", index=3, line=3, column=16, role=Bound, code=Ordinary}
@@ -50,7 +38,7 @@ loop_bodies	0	{line=5, first=46, past=50}
 sites	1
 sites	0	{index=46, kind=Grown("s")}
 cost_claims	1
-cost_claims	0	{name="total", claim={over=Over({class=Linear, size={text="r.length", terms=[Plain({root="r", measure=Length})]}}), token=13, line=3, column=41}, body=Framed({open=170, close=251}), kind=Function, parameters=[{name=Named("r"), shape=Typed(Record([("length", i64)]), "{ length: i64 }"), hold=Shared, rest=false, line=3, index=3}], result_said=true, bound_to=""}
+cost_claims	0	{name="total", claim={over=Over({class=Linear, size={text="r.length", terms=[Plain({root="r", measure=Length})]}}), token=13, line=3, column=41}, body=Framed({open=170, close=251}), kind=Function, parameters=[{name=Named("r"), shape=Typed(Record([("length", i64)]), "{ length: i64 }"), hold=Shared, rest=false, index=3}], result_said=true, bound_to=""}
 loop_claims	0
 sizes	1
 sizes	0	"total"
@@ -59,8 +47,6 @@ functions	0	{name="total", first=21, past=53}
 bodies_typed	2
 bodies_typed	0	{first=21, past=53, typed=true}
 bodies_typed	1	{first=60, past=69, typed=false}
-edge_guards	1
-edge_guards	0	{name="total", guards=[{position=0, test="($kava_is_record($kava_a[0], [\"length\"]) && $kava_is_i64($kava_a[0].length))", what="type r: { length: i64 }", line=3}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

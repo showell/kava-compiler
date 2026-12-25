@@ -12,28 +12,6 @@ strip_edits	7	{start=918, end=925, text=""}
 strip_edits	8	{start=984, end=989, text=""}
 strip_edits	9	{start=1117, end=1128, text=""}
 strip_edits	10	{start=1166, end=1171, text=""}
-checked_edits	20
-checked_edits	0	{start=552, end=559, text=""}
-checked_edits	1	{start=566, end=571, text=""}
-checked_edits	2	{start=572, end=577, text=""}
-checked_edits	3	{start=587, end=592, text=""}
-checked_edits	4	{start=597, end=597, text=" if (!($kava_is_i64(n))) $kava_fail(\"kava: type n: i64 failed (words-for-of.kava, line 10)\");"}
-checked_edits	5	{start=661, end=667, text="{ const result ="}
-checked_edits	6	{start=670, end=670, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (words-for-of.kava, line 9)\"); return result; }"}
-checked_edits	7	{start=688, end=694, text=""}
-checked_edits	8	{start=710, end=717, text=""}
-checked_edits	9	{start=730, end=730, text=" if (!((Array.isArray(grown) && grown.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type grown: i64[] failed (words-for-of.kava, line 17)\");"}
-checked_edits	10	{start=741, end=746, text=""}
-checked_edits	11	{start=751, end=751, text=" if (!($kava_is_i64(seen))) $kava_fail(\"kava: type seen: i64 failed (words-for-of.kava, line 18)\");"}
-checked_edits	12	{start=918, end=925, text=""}
-checked_edits	13	{start=972, end=972, text=" if (!((Array.isArray(values) && values.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type values: i64[] failed (words-for-of.kava, line 24)\");"}
-checked_edits	14	{start=984, end=989, text=""}
-checked_edits	15	{start=994, end=994, text=" if (!($kava_is_i64(below))) $kava_fail(\"kava: type below: i64 failed (words-for-of.kava, line 25)\");"}
-checked_edits	16	{start=1117, end=1128, text=""}
-checked_edits	17	{start=1157, end=1157, text=" if (!((Array.isArray(flags) && flags.every(($kava_item_1) => typeof $kava_item_1 === \"boolean\")))) $kava_fail(\"kava: type flags: boolean[] failed (words-for-of.kava, line 28)\");"}
-checked_edits	18	{start=1166, end=1171, text=""}
-checked_edits	19	{start=1176, end=1176, text=" if (!($kava_is_i64(on))) $kava_fail(\"kava: type on: i64 failed (words-for-of.kava, line 29)\");"}
-body_wraps	0
 uses	55
 uses	0	{name="count_below", index=1, line=9, column=10, role=Bound, code=Ordinary}
 uses	1	{name="items", index=3, line=9, column=22, role=Bound, code=Ordinary}
@@ -128,8 +106,6 @@ functions	1	{name="main", first=55, past=241}
 bodies_typed	2
 bodies_typed	0	{first=16, past=47, typed=true}
 bodies_typed	1	{first=55, past=241, typed=true}
-edge_guards	1
-edge_guards	0	{name="count_below", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type items: i64[]", line=9}, {position=1, test="$kava_is_i64($kava_a[1])", what="type limit: i64", line=9}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

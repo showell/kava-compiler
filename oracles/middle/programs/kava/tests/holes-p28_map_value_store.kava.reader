@@ -4,15 +4,6 @@ strip_edits	3
 strip_edits	0	{start=12, end=17, text=""}
 strip_edits	1	{start=29, end=49, text=""}
 strip_edits	2	{start=111, end=116, text=""}
-checked_edits	7
-checked_edits	0	{start=12, end=17, text=""}
-checked_edits	1	{start=29, end=49, text=""}
-checked_edits	2	{start=62, end=62, text=" if (!((m instanceof Map && Array.from(m).every(([$kava_key_1, $kava_value_1]) => typeof $kava_key_1 === \"string\" && (Array.isArray($kava_value_1) && $kava_value_1.every(($kava_item_2) => $kava_is_i64($kava_item_2))))))) $kava_fail(\"kava: type m: Map<string, i64[]> failed (holes-p28_map_value_store.kava, line 2)\");"}
-checked_edits	3	{start=111, end=116, text=""}
-checked_edits	4	{start=133, end=133, text=" if (!($kava_is_i64(v))) $kava_fail(\"kava: type v: i64 failed (holes-p28_map_value_store.kava, line 5)\");"}
-checked_edits	5	{start=136, end=142, text="{ const result ="}
-checked_edits	6	{start=145, end=145, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (holes-p28_map_value_store.kava, line 1)\"); return result; }"}
-body_wraps	0
 uses	13
 uses	0	{name="g", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="m", index=8, line=2, column=9, role=Bound, code=Ordinary}
@@ -47,7 +38,6 @@ functions	1
 functions	0	{name="g", first=7, past=64}
 bodies_typed	1
 bodies_typed	0	{first=7, past=64, typed=true}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

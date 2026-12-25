@@ -3,11 +3,6 @@ file	"expect-takes-near-miss.kava"
 strip_edits	2
 strip_edits	0	{start=145, end=149, text=""}
 strip_edits	1	{start=182, end=186, text=""}
-checked_edits	3
-checked_edits	0	{start=145, end=149, text=""}
-checked_edits	1	{start=149, end=154, text="let"}
-checked_edits	2	{start=182, end=186, text=""}
-body_wraps	0
 uses	16
 uses	0	{name="m", index=2, line=2, column=11, role=Bound, code=Ordinary}
 uses	1	{name="Map", index=5, line=2, column=19, role=Read, code=Ordinary}
@@ -41,7 +36,6 @@ loop_claims	0
 sizes	0
 functions	0
 bodies_typed	0
-edge_guards	0
 owned_declared	2
 owned_declared	0	{index=2, fixed=true}
 owned_declared	1	{index=20, fixed=false}

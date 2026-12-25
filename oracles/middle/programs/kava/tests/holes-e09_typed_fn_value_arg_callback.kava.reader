@@ -2,10 +2,6 @@ kava-reader 1
 file	"holes-e09_typed_fn_value_arg_callback.kava"
 strip_edits	1
 strip_edits	0	{start=8, end=15, text=""}
-checked_edits	2
-checked_edits	0	{start=8, end=15, text=""}
-checked_edits	1	{start=21, end=21, text=" if (!((Array.isArray(XS) && XS.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type XS: i64[] failed (holes-e09_typed_fn_value_arg_callback.kava, line 1)\");"}
-body_wraps	0
 uses	13
 uses	0	{name="XS", index=1, line=1, column=7, role=Bound, code=Ordinary}
 uses	1	{name="hold", index=11, line=2, column=7, role=Bound, code=Ordinary}
@@ -40,7 +36,6 @@ functions	0	{name="u", first=22, past=45}
 bodies_typed	2
 bodies_typed	0	{first=35, past=42, typed=false}
 bodies_typed	1	{first=22, past=45, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

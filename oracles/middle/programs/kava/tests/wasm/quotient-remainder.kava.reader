@@ -14,30 +14,6 @@ strip_edits	9	{start=805, end=810, text=""}
 strip_edits	10	{start=856, end=862, text=""}
 strip_edits	11	{start=879, end=886, text=""}
 strip_edits	12	{start=1201, end=1209, text=""}
-checked_edits	22
-checked_edits	0	{start=517, end=522, text=""}
-checked_edits	1	{start=530, end=537, text=""}
-checked_edits	2	{start=538, end=546, text=""}
-checked_edits	3	{start=558, end=566, text=""}
-checked_edits	4	{start=572, end=572, text=" if (!(typeof out === \"string\")) $kava_fail(\"kava: type out: string failed (quotient-remainder.kava, line 9)\");"}
-checked_edits	5	{start=650, end=656, text="{ const result ="}
-checked_edits	6	{start=661, end=661, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (quotient-remainder.kava, line 8)\"); return result; }"}
-checked_edits	7	{start=681, end=686, text=""}
-checked_edits	8	{start=689, end=694, text=""}
-checked_edits	9	{start=695, end=700, text=""}
-checked_edits	10	{start=705, end=711, text="{ const result ="}
-checked_edits	11	{start=771, end=771, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (quotient-remainder.kava, line 13)\"); return result; }"}
-checked_edits	12	{start=791, end=796, text=""}
-checked_edits	13	{start=799, end=804, text=""}
-checked_edits	14	{start=805, end=810, text=""}
-checked_edits	15	{start=815, end=821, text="{ const result ="}
-checked_edits	16	{start=838, end=838, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (quotient-remainder.kava, line 16)\"); return result; }"}
-checked_edits	17	{start=856, end=862, text=""}
-checked_edits	18	{start=879, end=886, text=""}
-checked_edits	19	{start=915, end=915, text=" if (!((Array.isArray(places) && places.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type places: i64[] failed (quotient-remainder.kava, line 20)\");"}
-checked_edits	20	{start=1201, end=1209, text=""}
-checked_edits	21	{start=1216, end=1216, text=" if (!(typeof d === \"number\")) $kava_fail(\"kava: type d: number failed (quotient-remainder.kava, line 24)\");"}
-body_wraps	0
 uses	52
 uses	0	{name="digits", index=1, line=8, column=10, role=Bound, code=Ordinary}
 uses	1	{name="n", index=3, line=8, column=17, role=Bound, code=Ordinary}
@@ -121,10 +97,6 @@ bodies_typed	0	{first=16, past=50, typed=true}
 bodies_typed	1	{first=65, past=91, typed=true}
 bodies_typed	2	{first=106, past=114, typed=true}
 bodies_typed	3	{first=122, past=262, typed=true}
-edge_guards	3
-edge_guards	0	{name="digits", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type n: i64", line=8}, {position=1, test="(Array.isArray($kava_a[1]) && $kava_a[1].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type places: i64[]", line=8}]}
-edge_guards	1	{name="floors", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type n: i64", line=13}, {position=1, test="$kava_is_i64($kava_a[1])", what="type d: i64", line=13}]}
-edge_guards	2	{name="halves", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type n: i64", line=16}, {position=1, test="$kava_is_i64($kava_a[1])", what="type d: i64", line=16}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

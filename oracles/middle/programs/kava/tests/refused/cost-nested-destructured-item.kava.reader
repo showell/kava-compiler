@@ -6,17 +6,6 @@ strip_edits	1	{start=28, end=33, text=""}
 strip_edits	2	{start=33, end=59, text=""}
 strip_edits	3	{start=69, end=74, text=""}
 strip_edits	4	{start=155, end=209, text=""}
-checked_edits	9
-checked_edits	0	{start=17, end=27, text=""}
-checked_edits	1	{start=28, end=33, text=""}
-checked_edits	2	{start=34, end=34, text="/* "}
-checked_edits	3	{start=59, end=59, text=" */"}
-checked_edits	4	{start=69, end=74, text=""}
-checked_edits	5	{start=79, end=79, text=" if (!($kava_is_i64(t))) $kava_fail(\"kava: type t: i64 failed (cost-nested-destructured-item.kava, line 2)\");"}
-checked_edits	6	{start=143, end=149, text="{ const result ="}
-checked_edits	7	{start=152, end=152, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-nested-destructured-item.kava, line 1)\"); return result; }"}
-checked_edits	8	{start=155, end=165, text="function $kava_size_spans"}
-body_wraps	0
 uses	18
 uses	0	{name="spans", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="ps", index=3, line=1, column=16, role=Bound, code=Ordinary}
@@ -55,7 +44,7 @@ loop_bodies	1	{line=3, first=37, past=49}
 sites	1
 sites	0	{index=66, kind=Called("map")}
 cost_claims	1
-cost_claims	0	{name="spans", claim={over=Over({class=Quadratic, size={text="ps.length", terms=[Plain({root="ps", measure=Length})]}}), token=11, line=1, column=35}, body=Framed({open=61, close=153}), kind=Function, parameters=[{name=Named("ps"), shape=Typed(Items(string), "string[]"), hold=Shared, rest=false, line=1, index=3}], result_said=true, bound_to=""}
+cost_claims	0	{name="spans", claim={over=Over({class=Quadratic, size={text="ps.length", terms=[Plain({root="ps", measure=Length})]}}), token=11, line=1, column=35}, body=Framed({open=61, close=153}), kind=Function, parameters=[{name=Named("ps"), shape=Typed(Items(string), "string[]"), hold=Shared, rest=false, index=3}], result_said=true, bound_to=""}
 loop_claims	0
 sizes	1
 sizes	0	"spans"
@@ -65,8 +54,6 @@ bodies_typed	3
 bodies_typed	0	{first=19, past=52, typed=true}
 bodies_typed	1	{first=71, past=72, typed=false}
 bodies_typed	2	{first=59, past=75, typed=false}
-edge_guards	1
-edge_guards	0	{name="spans", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => typeof $kava_item_1 === \"string\"))", what="type ps: string[]", line=1}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

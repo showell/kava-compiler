@@ -6,17 +6,6 @@ strip_edits	1	{start=309, end=323, text=""}
 strip_edits	2	{start=326, end=331, text=""}
 strip_edits	3	{start=332, end=344, text=""}
 strip_edits	4	{start=372, end=380, text=""}
-checked_edits	9
-checked_edits	0	{start=266, end=280, text=""}
-checked_edits	1	{start=294, end=294, text=" if (!((Array.isArray(pair) && pair.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"x\"]) && $kava_is_i32($kava_item_1.x)))))) $kava_fail(\"kava: type pair: { x: i32 }[] failed (field-set-object-refused.kava, line 5)\");"}
-checked_edits	2	{start=309, end=323, text=""}
-checked_edits	3	{start=326, end=331, text=""}
-checked_edits	4	{start=332, end=344, text=""}
-checked_edits	5	{start=349, end=355, text="{ const result ="}
-checked_edits	6	{start=362, end=362, text=" if (!(($kava_is_record(result, [\"x\"]) && $kava_is_i32(result.x)))) $kava_fail(\"kava: type result: { x: i32 } failed (field-set-object-refused.kava, line 6)\"); return result; }"}
-checked_edits	7	{start=372, end=380, text=""}
-checked_edits	8	{start=387, end=387, text=" if (!(typeof s === \"string\")) $kava_fail(\"kava: type s: string failed (field-set-object-refused.kava, line 9)\");"}
-body_wraps	0
 uses	14
 uses	0	{name="pair", index=1, line=5, column=7, role=Bound, code=Ordinary}
 uses	1	{name="at", index=20, line=6, column=10, role=Bound, code=Ordinary}
@@ -49,8 +38,6 @@ functions	1
 functions	0	{name="at", first=43, past=49}
 bodies_typed	1
 bodies_typed	0	{first=43, past=49, typed=true}
-edge_guards	1
-edge_guards	0	{name="at", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"x\"]) && $kava_is_i32($kava_item_1.x))))", what="type xs: { x: i32 }[]", line=6}, {position=1, test="$kava_is_i32($kava_a[1])", what="type k: i32", line=6}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

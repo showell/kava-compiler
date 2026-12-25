@@ -12,26 +12,6 @@ strip_edits	7	{start=452, end=457, text=""}
 strip_edits	8	{start=471, end=479, text=""}
 strip_edits	9	{start=496, end=501, text=""}
 strip_edits	10	{start=639, end=650, text=""}
-checked_edits	18
-checked_edits	0	{start=145, end=150, text=""}
-checked_edits	1	{start=151, end=162, text=""}
-checked_edits	2	{start=178, end=189, text=""}
-checked_edits	3	{start=195, end=195, text=" if (!((Array.isArray(prime) && prime.every(($kava_item_1) => typeof $kava_item_1 === \"boolean\")))) $kava_fail(\"kava: type prime: boolean[] failed (array-booleans.kava, line 4)\");"}
-checked_edits	4	{start=208, end=213, text=""}
-checked_edits	5	{start=262, end=267, text=""}
-checked_edits	6	{start=327, end=332, text=""}
-checked_edits	7	{start=390, end=396, text="{ const result ="}
-checked_edits	8	{start=403, end=403, text=" if (!((Array.isArray(result) && result.every(($kava_item_1) => typeof $kava_item_1 === \"boolean\")))) $kava_fail(\"kava: type result: boolean[] failed (array-booleans.kava, line 3)\"); return result; }"}
-checked_edits	9	{start=418, end=429, text=""}
-checked_edits	10	{start=442, end=442, text=" if (!((Array.isArray(prime) && prime.every(($kava_item_1) => typeof $kava_item_1 === \"boolean\")))) $kava_fail(\"kava: type prime: boolean[] failed (array-booleans.kava, line 14)\");"}
-checked_edits	11	{start=452, end=457, text=""}
-checked_edits	12	{start=462, end=462, text=" if (!($kava_is_i32(count))) $kava_fail(\"kava: type count: i32 failed (array-booleans.kava, line 15)\");"}
-checked_edits	13	{start=471, end=479, text=""}
-checked_edits	14	{start=485, end=485, text=" if (!(typeof list === \"string\")) $kava_fail(\"kava: type list: string failed (array-booleans.kava, line 16)\");"}
-checked_edits	15	{start=496, end=501, text=""}
-checked_edits	16	{start=639, end=650, text=""}
-checked_edits	17	{start=673, end=673, text=" if (!((Array.isArray(flags) && flags.every(($kava_item_1) => typeof $kava_item_1 === \"boolean\")))) $kava_fail(\"kava: type flags: boolean[] failed (array-booleans.kava, line 24)\");"}
-body_wraps	0
 uses	61
 uses	0	{name="sieve", index=1, line=3, column=10, role=Bound, code=Ordinary}
 uses	1	{name="n", index=3, line=3, column=16, role=Bound, code=Ordinary}
@@ -127,8 +107,6 @@ functions	1
 functions	0	{name="sieve", first=12, past=107}
 bodies_typed	1
 bodies_typed	0	{first=12, past=107, typed=true}
-edge_guards	1
-edge_guards	0	{name="sieve", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type n: i32", line=3}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

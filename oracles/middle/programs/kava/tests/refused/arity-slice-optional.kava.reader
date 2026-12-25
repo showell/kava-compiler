@@ -1,8 +1,6 @@
 kava-reader 1
 file	"arity-slice-optional.kava"
 strip_edits	0
-checked_edits	0
-body_wraps	0
 uses	4
 uses	0	{name="xs", index=1, line=2, column=7, role=Bound, code=Ordinary}
 uses	1	{name="print_line", index=9, line=3, column=1, role=Read, code=Ordinary}
@@ -22,7 +20,6 @@ loop_claims	0
 sizes	0
 functions	0
 bodies_typed	0
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

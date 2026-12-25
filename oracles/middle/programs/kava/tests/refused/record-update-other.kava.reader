@@ -5,14 +5,6 @@ strip_edits	0	{start=58, end=86, text=""}
 strip_edits	1	{start=87, end=107, text=""}
 strip_edits	2	{start=115, end=118, text=""}
 strip_edits	3	{start=138, end=141, text=""}
-checked_edits	6
-checked_edits	0	{start=58, end=86, text=""}
-checked_edits	1	{start=87, end=107, text=""}
-checked_edits	2	{start=115, end=118, text=""}
-checked_edits	3	{start=130, end=130, text=" if (!(($kava_is_record(b, [\"x\"]) && $kava_is_i64(b.x)))) $kava_fail(\"kava: type b: B failed (record-update-other.kava, line 4)\");"}
-checked_edits	4	{start=138, end=141, text=""}
-checked_edits	5	{start=159, end=159, text=" if (!(($kava_is_record(a, [\"x\", \"y\"]) && $kava_is_i64(a.x) && $kava_is_i64(a.y)))) $kava_fail(\"kava: type a: A failed (record-update-other.kava, line 5)\");"}
-body_wraps	0
 uses	5
 uses	0	{name="b", index=23, line=4, column=7, role=Bound, code=Ordinary}
 uses	1	{name="a", index=34, line=5, column=7, role=Bound, code=Ordinary}
@@ -34,7 +26,6 @@ loop_claims	0
 sizes	0
 functions	0
 bodies_typed	0
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

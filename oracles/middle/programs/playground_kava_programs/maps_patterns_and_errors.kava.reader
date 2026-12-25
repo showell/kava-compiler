@@ -1,8 +1,6 @@
 kava-reader 1
 file	"maps_patterns_and_errors.kava"
 strip_edits	0
-checked_edits	0
-body_wraps	0
 uses	59
 uses	0	{name="scores", index=1, line=2, column=7, role=Bound, code=Ordinary}
 uses	1	{name="Map", index=4, line=2, column=20, role=Read, code=Ordinary}
@@ -99,7 +97,6 @@ bodies_typed	3
 bodies_typed	0	{first=124, past=139, typed=false}
 bodies_typed	1	{first=113, past=143, typed=false}
 bodies_typed	2	{first=160, past=161, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

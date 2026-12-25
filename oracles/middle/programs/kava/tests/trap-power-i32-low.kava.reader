@@ -4,13 +4,6 @@ strip_edits	3
 strip_edits	0	{start=125, end=130, text=""}
 strip_edits	1	{start=133, end=138, text=""}
 strip_edits	2	{start=139, end=144, text=""}
-checked_edits	5
-checked_edits	0	{start=125, end=130, text=""}
-checked_edits	1	{start=133, end=138, text=""}
-checked_edits	2	{start=139, end=144, text=""}
-checked_edits	3	{start=148, end=154, text="{ const result ="}
-checked_edits	4	{start=162, end=162, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (trap-power-i32-low.kava, line 3)\"); return result; }"}
-body_wraps	0
 uses	9
 uses	0	{name="powI32", index=1, line=3, column=10, role=Bound, code=Ordinary}
 uses	1	{name="b", index=3, line=3, column=17, role=Bound, code=Ordinary}
@@ -36,8 +29,6 @@ functions	1
 functions	0	{name="powI32", first=14, past=19}
 bodies_typed	1
 bodies_typed	0	{first=14, past=19, typed=true}
-edge_guards	1
-edge_guards	0	{name="powI32", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type b: i32", line=3}, {position=1, test="$kava_is_i32($kava_a[1])", what="type e: i32", line=3}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

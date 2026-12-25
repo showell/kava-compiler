@@ -1,8 +1,6 @@
 kava-reader 1
 file	"exceptions.kava"
 strip_edits	0
-checked_edits	0
-body_wraps	0
 uses	149
 uses	0	{name="attempt", index=1, line=2, column=10, role=Bound, code=Ordinary}
 uses	1	{name="f", index=3, line=2, column=18, role=Bound, code=Ordinary}
@@ -213,7 +211,6 @@ bodies_typed	10	{first=510, past=540, typed=false}
 bodies_typed	11	{first=569, past=591, typed=false}
 bodies_typed	12	{first=686, past=696, typed=false}
 bodies_typed	13	{first=747, past=769, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

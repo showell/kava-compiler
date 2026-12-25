@@ -3,13 +3,6 @@ file	"holes-b07_default_param_typed.kava"
 strip_edits	2
 strip_edits	0	{start=8, end=15, text=""}
 strip_edits	1	{start=71, end=76, text=""}
-checked_edits	5
-checked_edits	0	{start=8, end=15, text=""}
-checked_edits	1	{start=21, end=21, text=" if (!((Array.isArray(XS) && XS.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type XS: i64[] failed (holes-b07_default_param_typed.kava, line 1)\");"}
-checked_edits	2	{start=71, end=76, text=""}
-checked_edits	3	{start=88, end=94, text="{ const result ="}
-checked_edits	4	{start=105, end=105, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (holes-b07_default_param_typed.kava, line 5)\"); return result; }"}
-body_wraps	0
 uses	11
 uses	0	{name="XS", index=1, line=1, column=7, role=Bound, code=Ordinary}
 uses	1	{name="u", index=11, line=2, column=10, role=Bound, code=Ordinary}
@@ -41,7 +34,6 @@ functions	1	{name="g", first=33, past=42}
 bodies_typed	2
 bodies_typed	0	{first=18, past=25, typed=false}
 bodies_typed	1	{first=33, past=42, typed=true}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

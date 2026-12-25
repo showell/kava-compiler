@@ -4,13 +4,6 @@ strip_edits	3
 strip_edits	0	{start=12, end=17, text=""}
 strip_edits	1	{start=18, end=23, text=""}
 strip_edits	2	{start=23, end=39, text=""}
-checked_edits	5
-checked_edits	0	{start=12, end=17, text=""}
-checked_edits	1	{start=18, end=23, text=""}
-checked_edits	2	{start=23, end=39, text=""}
-checked_edits	3	{start=44, end=50, text="{ const result ="}
-checked_edits	4	{start=57, end=57, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (contract-default-object.kava, line 1)\"); return result; }"}
-body_wraps	0
 uses	8
 uses	0	{name="q", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="x", index=3, line=1, column=12, role=Bound, code=Ordinary}
@@ -36,8 +29,6 @@ functions	1
 functions	0	{name="q", first=14, past=19}
 bodies_typed	1
 bodies_typed	0	{first=14, past=19, typed=true}
-edge_guards	1
-edge_guards	0	{name="q", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type x: i64", line=1}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

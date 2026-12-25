@@ -1,8 +1,6 @@
 kava-reader 1
 file	"array-walks.kava"
 strip_edits	0
-checked_edits	0
-body_wraps	0
 uses	81
 uses	0	{name="sum", index=1, line=5, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=5, column=14, role=Bound, code=Ordinary}
@@ -136,7 +134,6 @@ functions	1	{name="lines", first=286, past=318}
 bodies_typed	2
 bodies_typed	0	{first=6, past=27, typed=false}
 bodies_typed	1	{first=286, past=318, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

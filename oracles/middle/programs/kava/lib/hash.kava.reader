@@ -16,37 +16,6 @@ strip_edits	11	{start=814, end=819, text=""}
 strip_edits	12	{start=930, end=935, text=""}
 strip_edits	13	{start=936, end=944, text=""}
 strip_edits	14	{start=953, end=958, text=""}
-checked_edits	29
-checked_edits	0	{start=368, end=373, text=""}
-checked_edits	1	{start=376, end=381, text=""}
-checked_edits	2	{start=382, end=387, text=""}
-checked_edits	3	{start=399, end=407, text=""}
-checked_edits	4	{start=429, end=429, text=" if (!(typeof au === \"number\")) $kava_fail(\"kava: type au: number failed (hash.kava, line 9)\");"}
-checked_edits	5	{start=439, end=447, text=""}
-checked_edits	6	{start=469, end=469, text=" if (!(typeof bu === \"number\")) $kava_fail(\"kava: type bu: number failed (hash.kava, line 10)\");"}
-checked_edits	7	{start=480, end=488, text=""}
-checked_edits	8	{start=514, end=514, text=" if (!(typeof ahi === \"number\")) $kava_fail(\"kava: type ahi: number failed (hash.kava, line 11)\");"}
-checked_edits	9	{start=525, end=533, text=""}
-checked_edits	10	{start=553, end=553, text=" if (!(typeof alo === \"number\")) $kava_fail(\"kava: type alo: number failed (hash.kava, line 12)\");"}
-checked_edits	11	{start=564, end=572, text=""}
-checked_edits	12	{start=598, end=598, text=" if (!(typeof bhi === \"number\")) $kava_fail(\"kava: type bhi: number failed (hash.kava, line 13)\");"}
-checked_edits	13	{start=609, end=617, text=""}
-checked_edits	14	{start=637, end=637, text=" if (!(typeof blo === \"number\")) $kava_fail(\"kava: type blo: number failed (hash.kava, line 14)\");"}
-checked_edits	15	{start=639, end=645, text="{ const result ="}
-checked_edits	16	{start=706, end=706, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (hash.kava, line 8)\"); return result; }"}
-checked_edits	17	{start=725, end=730, text=""}
-checked_edits	18	{start=744, end=744, text=" if (!($kava_is_i32(MIX_FIRST))) $kava_fail(\"kava: type MIX_FIRST: i32 failed (hash.kava, line 18)\");"}
-checked_edits	19	{start=761, end=766, text=""}
-checked_edits	20	{start=796, end=796, text=" if (!($kava_is_i32(MIX_SECOND))) $kava_fail(\"kava: type MIX_SECOND: i32 failed (hash.kava, line 19)\");"}
-checked_edits	21	{start=814, end=819, text=""}
-checked_edits	22	{start=849, end=849, text=" if (!($kava_is_i32(SEED_GOLDEN))) $kava_fail(\"kava: type SEED_GOLDEN: i32 failed (hash.kava, line 20)\");"}
-checked_edits	23	{start=930, end=935, text=""}
-checked_edits	24	{start=936, end=944, text=""}
-checked_edits	25	{start=953, end=958, text=""}
-checked_edits	26	{start=963, end=963, text=" if (!($kava_is_i32(h))) $kava_fail(\"kava: type h: i32 failed (hash.kava, line 24)\");"}
-checked_edits	27	{start=1097, end=1103, text="{ const result ="}
-checked_edits	28	{start=1136, end=1136, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (hash.kava, line 23)\"); return result; }"}
-body_wraps	0
 uses	59
 uses	0	{name="imul", index=1, line=8, column=10, role=Bound, code=Ordinary}
 uses	1	{name="a", index=3, line=8, column=15, role=Bound, code=Ordinary}
@@ -134,9 +103,6 @@ functions	1	{name="mix32", first=142, past=210}
 bodies_typed	2
 bodies_typed	0	{first=14, past=104, typed=true}
 bodies_typed	1	{first=142, past=210, typed=true}
-edge_guards	2
-edge_guards	0	{name="imul", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type a: i32", line=8}, {position=1, test="$kava_is_i32($kava_a[1])", what="type b: i32", line=8}]}
-edge_guards	1	{name="mix32", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type x: i32", line=23}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

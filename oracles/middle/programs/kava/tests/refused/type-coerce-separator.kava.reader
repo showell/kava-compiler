@@ -4,13 +4,6 @@ strip_edits	3
 strip_edits	0	{start=13, end=23, text=""}
 strip_edits	1	{start=28, end=36, text=""}
 strip_edits	2	{start=37, end=45, text=""}
-checked_edits	5
-checked_edits	0	{start=13, end=23, text=""}
-checked_edits	1	{start=28, end=36, text=""}
-checked_edits	2	{start=37, end=45, text=""}
-checked_edits	3	{start=50, end=56, text="{ const result ="}
-checked_edits	4	{start=70, end=70, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (type-coerce-separator.kava, line 1)\"); return result; }"}
-body_wraps	0
 uses	8
 uses	0	{name="f", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=1, column=12, role=Bound, code=Ordinary}
@@ -36,8 +29,6 @@ functions	1
 functions	0	{name="f", first=16, past=24}
 bodies_typed	1
 bodies_typed	0	{first=16, past=24, typed=true}
-edge_guards	1
-edge_guards	0	{name="f", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => typeof $kava_item_1 === \"number\"))", what="type xs: number[]", line=1}, {position=1, test="typeof $kava_a[1] === \"number\"", what="type sep: number", line=1}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

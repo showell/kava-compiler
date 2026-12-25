@@ -10,6 +10,6 @@ val enforced_spellings : string
 
 val classes_named : string -> string
 
-val carry : Reader_state.t -> first:Tokens.index -> past:Tokens.index -> side:Edits.side -> unit
+val cut_claim : Reader_state.t -> first:Tokens.index -> past:Tokens.index -> side:Edits.side -> unit
 
 val ported_spelling : string -> string -> string

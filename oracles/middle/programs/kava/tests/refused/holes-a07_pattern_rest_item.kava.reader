@@ -3,13 +3,6 @@ file	"holes-a07_pattern_rest_item.kava"
 strip_edits	2
 strip_edits	0	{start=12, end=17, text=""}
 strip_edits	1	{start=32, end=41, text=""}
-checked_edits	5
-checked_edits	0	{start=12, end=17, text=""}
-checked_edits	1	{start=32, end=41, text=""}
-checked_edits	2	{start=50, end=50, text=" if (!((Array.isArray(grid) && grid.every(($kava_item_1) => (Array.isArray($kava_item_1) && $kava_item_1.every(($kava_item_2) => $kava_is_i64($kava_item_2))))))) $kava_fail(\"kava: type grid: i64[][] failed (holes-a07_pattern_rest_item.kava, line 2)\");"}
-checked_edits	3	{start=75, end=81, text="{ const result ="}
-checked_edits	4	{start=94, end=94, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (holes-a07_pattern_rest_item.kava, line 1)\"); return result; }"}
-body_wraps	0
 uses	7
 uses	0	{name="g", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="grid", index=8, line=2, column=9, role=Bound, code=Ordinary}
@@ -34,7 +27,6 @@ functions	1
 functions	0	{name="g", first=7, past=39}
 bodies_typed	1
 bodies_typed	0	{first=7, past=39, typed=true}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

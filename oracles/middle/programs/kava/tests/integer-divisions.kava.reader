@@ -34,61 +34,6 @@ strip_edits	29	{start=2392, end=2397, text=""}
 strip_edits	30	{start=2413, end=2418, text=""}
 strip_edits	31	{start=2580, end=2585, text=""}
 strip_edits	32	{start=2613, end=2618, text=""}
-checked_edits	53
-checked_edits	0	{start=595, end=600, text=""}
-checked_edits	1	{start=603, end=608, text=""}
-checked_edits	2	{start=609, end=614, text=""}
-checked_edits	3	{start=619, end=625, text="{ const result ="}
-checked_edits	4	{start=632, end=632, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (integer-divisions.kava, line 9)\"); return result; }"}
-checked_edits	5	{start=654, end=659, text=""}
-checked_edits	6	{start=662, end=667, text=""}
-checked_edits	7	{start=668, end=673, text=""}
-checked_edits	8	{start=678, end=684, text="{ const result ="}
-checked_edits	9	{start=701, end=701, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (integer-divisions.kava, line 12)\"); return result; }"}
-checked_edits	10	{start=720, end=725, text=""}
-checked_edits	11	{start=728, end=733, text=""}
-checked_edits	12	{start=734, end=739, text=""}
-checked_edits	13	{start=744, end=750, text="{ const result ="}
-checked_edits	14	{start=767, end=767, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (integer-divisions.kava, line 15)\"); return result; }"}
-checked_edits	15	{start=786, end=791, text=""}
-checked_edits	16	{start=794, end=799, text=""}
-checked_edits	17	{start=800, end=805, text=""}
-checked_edits	18	{start=810, end=816, text="{ const result ="}
-checked_edits	19	{start=823, end=823, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (integer-divisions.kava, line 18)\"); return result; }"}
-checked_edits	20	{start=847, end=852, text=""}
-checked_edits	21	{start=855, end=860, text=""}
-checked_edits	22	{start=861, end=866, text=""}
-checked_edits	23	{start=871, end=877, text="{ const result ="}
-checked_edits	24	{start=894, end=894, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (integer-divisions.kava, line 21)\"); return result; }"}
-checked_edits	25	{start=915, end=920, text=""}
-checked_edits	26	{start=923, end=928, text=""}
-checked_edits	27	{start=929, end=934, text=""}
-checked_edits	28	{start=939, end=945, text="{ const result ="}
-checked_edits	29	{start=962, end=962, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (integer-divisions.kava, line 24)\"); return result; }"}
-checked_edits	30	{start=979, end=984, text=""}
-checked_edits	31	{start=987, end=992, text=""}
-checked_edits	32	{start=993, end=999, text=""}
-checked_edits	33	{start=1093, end=1098, text=""}
-checked_edits	34	{start=1101, end=1106, text=""}
-checked_edits	35	{start=1107, end=1113, text=""}
-checked_edits	36	{start=1209, end=1216, text=""}
-checked_edits	37	{start=1317, end=1317, text=" if (!((Array.isArray(pairs) && pairs.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type pairs: i64[] failed (integer-divisions.kava, line 34)\");"}
-checked_edits	38	{start=1323, end=1328, text=""}
-checked_edits	39	{start=1333, end=1333, text=" if (!($kava_is_i64(k))) $kava_fail(\"kava: type k: i64 failed (integer-divisions.kava, line 35)\");"}
-checked_edits	40	{start=1659, end=1664, text=""}
-checked_edits	41	{start=1684, end=1684, text=" if (!($kava_is_i64(top))) $kava_fail(\"kava: type top: i64 failed (integer-divisions.kava, line 44)\");"}
-checked_edits	42	{start=2034, end=2039, text=""}
-checked_edits	43	{start=2054, end=2054, text=" if (!($kava_is_i32(least))) $kava_fail(\"kava: type least: i32 failed (integer-divisions.kava, line 60)\");"}
-checked_edits	44	{start=2065, end=2070, text=""}
-checked_edits	45	{start=2084, end=2084, text=" if (!($kava_is_i32(most))) $kava_fail(\"kava: type most: i32 failed (integer-divisions.kava, line 61)\");"}
-checked_edits	46	{start=2392, end=2397, text=""}
-checked_edits	47	{start=2402, end=2402, text=" if (!($kava_is_i64(walked))) $kava_fail(\"kava: type walked: i64 failed (integer-divisions.kava, line 73)\");"}
-checked_edits	48	{start=2413, end=2418, text=""}
-checked_edits	49	{start=2580, end=2585, text=""}
-checked_edits	50	{start=2592, end=2592, text=" if (!($kava_is_i64(left))) $kava_fail(\"kava: type left: i64 failed (integer-divisions.kava, line 80)\");"}
-checked_edits	51	{start=2613, end=2618, text=""}
-checked_edits	52	{start=2624, end=2624, text=" if (!($kava_is_i64(right))) $kava_fail(\"kava: type right: i64 failed (integer-divisions.kava, line 82)\");"}
-body_wraps	0
 uses	178
 uses	0	{name="rem", index=1, line=9, column=10, role=Bound, code=Ordinary}
 uses	1	{name="a", index=3, line=9, column=14, role=Bound, code=Ordinary}
@@ -313,15 +258,6 @@ bodies_typed	4	{first=100, past=108, typed=true}
 bodies_typed	5	{first=123, past=131, typed=true}
 bodies_typed	6	{first=146, past=176, typed=true}
 bodies_typed	7	{first=191, past=221, typed=true}
-edge_guards	8
-edge_guards	0	{name="rem", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type a: i64", line=9}, {position=1, test="$kava_is_i64($kava_a[1])", what="type b: i64", line=9}]}
-edge_guards	1	{name="quotient", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type a: i64", line=12}, {position=1, test="$kava_is_i64($kava_a[1])", what="type b: i64", line=12}]}
-edge_guards	2	{name="floor", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type a: i64", line=15}, {position=1, test="$kava_is_i64($kava_a[1])", what="type b: i64", line=15}]}
-edge_guards	3	{name="rem32", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type a: i32", line=18}, {position=1, test="$kava_is_i32($kava_a[1])", what="type b: i32", line=18}]}
-edge_guards	4	{name="quotient32", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type a: i32", line=21}, {position=1, test="$kava_is_i32($kava_a[1])", what="type b: i32", line=21}]}
-edge_guards	5	{name="floor32", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type a: i32", line=24}, {position=1, test="$kava_is_i32($kava_a[1])", what="type b: i32", line=24}]}
-edge_guards	6	{name="row", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type a: i64", line=27}, {position=1, test="$kava_is_i64($kava_a[1])", what="type b: i64", line=27}]}
-edge_guards	7	{name="row32", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type a: i32", line=30}, {position=1, test="$kava_is_i32($kava_a[1])", what="type b: i32", line=30}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

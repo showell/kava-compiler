@@ -2,10 +2,6 @@ kava-reader 1
 file	"item-lent-kept.kava"
 strip_edits	1
 strip_edits	0	{start=15, end=20, text=""}
-checked_edits	2
-checked_edits	0	{start=15, end=20, text=""}
-checked_edits	1	{start=25, end=25, text=" xs = $kava_lend(xs, \"kava: lent xs failed: it was written (item-lent-kept.kava, line 1)\");"}
-body_wraps	0
 uses	5
 uses	0	{name="first", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=4, line=1, column=21, role=Bound, code=Ordinary}
@@ -27,7 +23,6 @@ functions	1
 functions	0	{name="first", first=7, past=13}
 bodies_typed	1
 bodies_typed	0	{first=7, past=13, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	1
 parameter_holds	0	{site=0, holds=[{name="xs", hold=Lent}]}

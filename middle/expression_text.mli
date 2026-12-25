@@ -1,3 +1,5 @@
+val string_literal : string -> string
+
 val spelling : Ast.expression -> string
 
 val target_spelling : Ast.target -> string

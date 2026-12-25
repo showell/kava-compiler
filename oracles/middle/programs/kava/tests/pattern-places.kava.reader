@@ -6,19 +6,6 @@ strip_edits	1	{start=203, end=210, text=""}
 strip_edits	2	{start=349, end=356, text=""}
 strip_edits	3	{start=450, end=455, text=""}
 strip_edits	4	{start=616, end=628, text=""}
-checked_edits	11
-checked_edits	0	{start=182, end=190, text=""}
-checked_edits	1	{start=203, end=210, text=""}
-checked_edits	2	{start=223, end=223, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type xs: i64[] failed (pattern-places.kava, line 5)\");"}
-checked_edits	3	{start=349, end=356, text=""}
-checked_edits	4	{start=374, end=374, text=" if (!((Array.isArray(ys) && ys.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type ys: i64[] failed (pattern-places.kava, line 9)\");"}
-checked_edits	5	{start=450, end=455, text=""}
-checked_edits	6	{start=464, end=464, text=" if (!($kava_is_i64(t))) $kava_fail(\"kava: type t: i64 failed (pattern-places.kava, line 11)\");"}
-checked_edits	7	{start=616, end=628, text=""}
-checked_edits	8	{start=640, end=640, text=" if (!(($kava_is_record(r, [\"a\"]) && $kava_is_i64(r.a)))) $kava_fail(\"kava: type r: { a: i64 } failed (pattern-places.kava, line 16)\");"}
-checked_edits	9	{start=654, end=660, text="{ const result ="}
-checked_edits	10	{start=712, end=712, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (pattern-places.kava, line 4)\"); return result; }"}
-body_wraps	0
 uses	23
 uses	0	{name="fixed", index=1, line=4, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=8, line=5, column=9, role=Bound, code=Ordinary}
@@ -65,7 +52,6 @@ functions	1
 functions	0	{name="fixed", first=7, past=118}
 bodies_typed	1
 bodies_typed	0	{first=7, past=118, typed=true}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

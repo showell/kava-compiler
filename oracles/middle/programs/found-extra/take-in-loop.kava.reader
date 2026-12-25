@@ -2,9 +2,6 @@ kava-reader 1
 file	"take-in-loop.kava"
 strip_edits	1
 strip_edits	0	{start=85, end=89, text=""}
-checked_edits	1
-checked_edits	0	{start=85, end=89, text=""}
-body_wraps	0
 uses	17
 uses	0	{name="drain", index=1, line=2, column=10, role=Bound, code=Ordinary}
 uses	1	{name="m", index=4, line=2, column=20, role=Bound, code=Ordinary}
@@ -42,7 +39,6 @@ functions	1
 functions	0	{name="drain", first=9, past=44}
 bodies_typed	1
 bodies_typed	0	{first=9, past=44, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	1
 parameter_holds	0	{site=0, holds=[{name="m", hold=Owned}, {name="n", hold=Shared}]}

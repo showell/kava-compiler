@@ -2,10 +2,6 @@ kava-reader 1
 file	"take-lent.kava"
 strip_edits	1
 strip_edits	0	{start=14, end=19, text=""}
-checked_edits	2
-checked_edits	0	{start=14, end=19, text=""}
-checked_edits	1	{start=23, end=23, text=" m = $kava_lend(m, \"kava: lent m failed: it was written (take-lent.kava, line 1)\");"}
-body_wraps	0
 uses	7
 uses	0	{name="peek", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="m", index=4, line=1, column=20, role=Bound, code=Ordinary}
@@ -30,7 +26,6 @@ functions	1
 functions	0	{name="peek", first=7, past=15}
 bodies_typed	1
 bodies_typed	0	{first=7, past=15, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	1
 parameter_holds	0	{site=0, holds=[{name="m", hold=Lent}]}

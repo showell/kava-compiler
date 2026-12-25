@@ -1,8 +1,6 @@
 kava-reader 1
 file	"stack-places-forwarded.kava"
 strip_edits	0
-checked_edits	0
-body_wraps	0
 uses	101
 uses	0	{name="straight", index=1, line=10, column=10, role=Bound, code=Ordinary}
 uses	1	{name="pool", index=3, line=10, column=19, role=Bound, code=Ordinary}
@@ -139,7 +137,6 @@ bodies_typed	3
 bodies_typed	0	{first=10, past=66, typed=false}
 bodies_typed	1	{first=77, past=142, typed=false}
 bodies_typed	2	{first=153, past=250, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

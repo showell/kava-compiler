@@ -1,8 +1,6 @@
 kava-reader 1
 file	"string-methods-value-receiver.kava"
 strip_edits	0
-checked_edits	0
-body_wraps	0
 uses	137
 uses	0	{name="seen", index=1, line=7, column=7, role=Bound, code=Ordinary}
 uses	1	{name="noted", index=7, line=8, column=7, role=Bound, code=Ordinary}
@@ -207,7 +205,6 @@ bodies_typed	3	{first=398, past=404, typed=false}
 bodies_typed	4	{first=414, past=427, typed=false}
 bodies_typed	5	{first=433, past=442, typed=false}
 bodies_typed	6	{first=447, past=454, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

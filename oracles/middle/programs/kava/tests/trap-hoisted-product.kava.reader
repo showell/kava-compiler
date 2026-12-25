@@ -11,24 +11,6 @@ strip_edits	6	{start=461, end=466, text=""}
 strip_edits	7	{start=496, end=501, text=""}
 strip_edits	8	{start=519, end=524, text=""}
 strip_edits	9	{start=612, end=623, text=""}
-checked_edits	16
-checked_edits	0	{start=375, end=386, text=""}
-checked_edits	1	{start=389, end=394, text=""}
-checked_edits	2	{start=397, end=402, text=""}
-checked_edits	3	{start=405, end=410, text=""}
-checked_edits	4	{start=411, end=416, text=""}
-checked_edits	5	{start=428, end=433, text=""}
-checked_edits	6	{start=451, end=451, text=" if (!($kava_is_i64(a))) $kava_fail(\"kava: type a: i64 failed (trap-hoisted-product.kava, line 7)\");"}
-checked_edits	7	{start=461, end=466, text=""}
-checked_edits	8	{start=484, end=484, text=" if (!($kava_is_i64(b))) $kava_fail(\"kava: type b: i64 failed (trap-hoisted-product.kava, line 8)\");"}
-checked_edits	9	{start=496, end=501, text=""}
-checked_edits	10	{start=506, end=506, text=" if (!($kava_is_i64(count))) $kava_fail(\"kava: type count: i64 failed (trap-hoisted-product.kava, line 9)\");"}
-checked_edits	11	{start=519, end=524, text=""}
-checked_edits	12	{start=585, end=591, text="{ const result ="}
-checked_edits	13	{start=598, end=598, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (trap-hoisted-product.kava, line 6)\"); return result; }"}
-checked_edits	14	{start=612, end=623, text=""}
-checked_edits	15	{start=671, end=671, text=" if (!((Array.isArray(cells) && cells.every(($kava_item_1) => typeof $kava_item_1 === \"boolean\")))) $kava_fail(\"kava: type cells: boolean[] failed (trap-hoisted-product.kava, line 15)\");"}
-body_wraps	0
 uses	30
 uses	0	{name="kept", index=1, line=6, column=10, role=Bound, code=Ordinary}
 uses	1	{name="cells", index=3, line=6, column=15, role=Bound, code=Ordinary}
@@ -80,8 +62,6 @@ functions	1
 functions	0	{name="kept", first=24, past=84}
 bodies_typed	1
 bodies_typed	0	{first=24, past=84, typed=true}
-edge_guards	1
-edge_guards	0	{name="kept", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => typeof $kava_item_1 === \"boolean\"))", what="type cells: boolean[]", line=6}, {position=1, test="$kava_is_i64($kava_a[1])", what="type x: i64", line=6}, {position=2, test="$kava_is_i64($kava_a[2])", what="type y: i64", line=6}, {position=3, test="$kava_is_i64($kava_a[3])", what="type n: i64", line=6}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

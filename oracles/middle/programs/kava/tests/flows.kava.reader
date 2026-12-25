@@ -8,23 +8,6 @@ strip_edits	3	{start=1296, end=1303, text=""}
 strip_edits	4	{start=1304, end=1309, text=""}
 strip_edits	5	{start=1480, end=1487, text=""}
 strip_edits	6	{start=1512, end=1517, text=""}
-checked_edits	15
-checked_edits	0	{start=189, end=196, text=""}
-checked_edits	1	{start=209, end=209, text=" if (!((Array.isArray(XS) && XS.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type XS: i64[] failed (flows.kava, line 4)\");"}
-checked_edits	2	{start=356, end=363, text=""}
-checked_edits	3	{start=364, end=369, text=""}
-checked_edits	4	{start=374, end=380, text="{ const result ="}
-checked_edits	5	{start=387, end=387, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (flows.kava, line 8)\"); return result; }"}
-checked_edits	6	{start=1296, end=1303, text=""}
-checked_edits	7	{start=1304, end=1309, text=""}
-checked_edits	8	{start=1329, end=1335, text="{ const result ="}
-checked_edits	9	{start=1347, end=1347, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (flows.kava, line 54)\"); return result; }"}
-checked_edits	10	{start=1480, end=1487, text=""}
-checked_edits	11	{start=1494, end=1494, text=" if (!((Array.isArray(YS) && YS.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type YS: i64[] failed (flows.kava, line 61)\");"}
-checked_edits	12	{start=1512, end=1517, text=""}
-checked_edits	13	{start=1572, end=1578, text="{ const result ="}
-checked_edits	14	{start=1588, end=1588, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (flows.kava, line 62)\"); return result; }"}
-body_wraps	0
 uses	82
 uses	0	{name="XS", index=1, line=4, column=7, role=Bound, code=Ordinary}
 uses	1	{name="first", index=16, line=8, column=10, role=Bound, code=Ordinary}
@@ -168,9 +151,6 @@ bodies_typed	9	{first=180, past=205, typed=false}
 bodies_typed	10	{first=218, past=230, typed=true}
 bodies_typed	11	{first=249, past=271, typed=true}
 bodies_typed	12	{first=326, past=336, typed=false}
-edge_guards	2
-edge_guards	0	{name="first", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type xs: i64[]", line=8}]}
-edge_guards	1	{name="chained", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type xs: i64[]", line=54}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

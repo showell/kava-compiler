@@ -6,19 +6,6 @@ strip_edits	1	{start=264, end=269, text=""}
 strip_edits	2	{start=287, end=292, text=""}
 strip_edits	3	{start=293, end=298, text=""}
 strip_edits	4	{start=341, end=346, text=""}
-checked_edits	11
-checked_edits	0	{start=258, end=263, text=""}
-checked_edits	1	{start=264, end=269, text=""}
-checked_edits	2	{start=287, end=292, text=""}
-checked_edits	3	{start=293, end=298, text=""}
-checked_edits	4	{start=305, end=311, text="{ const result ="}
-checked_edits	5	{start=318, end=318, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (integer-count-nested.kava, line 6)\"); return result; }"}
-checked_edits	6	{start=341, end=346, text=""}
-checked_edits	7	{start=356, end=362, text="{ const result ="}
-checked_edits	8	{start=380, end=380, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (integer-count-nested.kava, line 9)\"); return result; }"}
-checked_edits	9	{start=388, end=394, text="{ const result ="}
-checked_edits	10	{start=403, end=403, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (integer-count-nested.kava, line 5)\"); return result; }"}
-body_wraps	0
 uses	14
 uses	0	{name="outer", index=1, line=5, column=10, role=Bound, code=Ordinary}
 uses	1	{name="x", index=3, line=5, column=16, role=Bound, code=Ordinary}
@@ -55,9 +42,6 @@ bodies_typed	3
 bodies_typed	0	{first=20, past=25, typed=true}
 bodies_typed	1	{first=35, past=48, typed=true}
 bodies_typed	2	{first=10, past=55, typed=true}
-edge_guards	2
-edge_guards	0	{name="sq", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type n: i32", line=6}]}
-edge_guards	1	{name="outer", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type x: i32", line=5}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

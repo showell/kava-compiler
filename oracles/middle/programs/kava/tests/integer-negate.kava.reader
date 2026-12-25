@@ -27,56 +27,6 @@ strip_edits	22	{start=1056, end=1061, text=""}
 strip_edits	23	{start=1078, end=1083, text=""}
 strip_edits	24	{start=1452, end=1457, text=""}
 strip_edits	25	{start=1473, end=1478, text=""}
-checked_edits	48
-checked_edits	0	{start=478, end=483, text=""}
-checked_edits	1	{start=484, end=489, text=""}
-checked_edits	2	{start=494, end=500, text="{ const result ="}
-checked_edits	3	{start=507, end=507, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (integer-negate.kava, line 8)\"); return result; }"}
-checked_edits	4	{start=526, end=531, text=""}
-checked_edits	5	{start=532, end=537, text=""}
-checked_edits	6	{start=542, end=548, text="{ const result ="}
-checked_edits	7	{start=555, end=555, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (integer-negate.kava, line 11)\"); return result; }"}
-checked_edits	8	{start=573, end=578, text=""}
-checked_edits	9	{start=581, end=586, text=""}
-checked_edits	10	{start=587, end=592, text=""}
-checked_edits	11	{start=597, end=603, text="{ const result ="}
-checked_edits	12	{start=615, end=615, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (integer-negate.kava, line 14)\"); return result; }"}
-checked_edits	13	{start=632, end=637, text=""}
-checked_edits	14	{start=638, end=643, text=""}
-checked_edits	15	{start=648, end=654, text="{ const result ="}
-checked_edits	16	{start=658, end=658, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (integer-negate.kava, line 17)\"); return result; }"}
-checked_edits	17	{start=677, end=682, text=""}
-checked_edits	18	{start=683, end=688, text=""}
-checked_edits	19	{start=693, end=699, text="{ const result ="}
-checked_edits	20	{start=703, end=703, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (integer-negate.kava, line 20)\"); return result; }"}
-checked_edits	21	{start=765, end=770, text=""}
-checked_edits	22	{start=771, end=777, text=""}
-checked_edits	23	{start=812, end=817, text=""}
-checked_edits	24	{start=818, end=826, text=""}
-checked_edits	25	{start=831, end=837, text="{ const result ="}
-checked_edits	26	{start=845, end=845, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (integer-negate.kava, line 29)\"); return result; }"}
-checked_edits	27	{start=868, end=873, text=""}
-checked_edits	28	{start=874, end=882, text=""}
-checked_edits	29	{start=887, end=893, text="{ const result ="}
-checked_edits	30	{start=912, end=912, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (integer-negate.kava, line 32)\"); return result; }"}
-checked_edits	31	{start=935, end=940, text=""}
-checked_edits	32	{start=941, end=946, text=""}
-checked_edits	33	{start=956, end=961, text=""}
-checked_edits	34	{start=966, end=966, text=" if (!($kava_is_i64(s))) $kava_fail(\"kava: type s: i64 failed (integer-negate.kava, line 36)\");"}
-checked_edits	35	{start=979, end=984, text=""}
-checked_edits	36	{start=1013, end=1019, text="{ const result ="}
-checked_edits	37	{start=1022, end=1022, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (integer-negate.kava, line 35)\"); return result; }"}
-checked_edits	38	{start=1034, end=1039, text=""}
-checked_edits	39	{start=1045, end=1045, text=" if (!($kava_is_i64(low))) $kava_fail(\"kava: type low: i64 failed (integer-negate.kava, line 40)\");"}
-checked_edits	40	{start=1056, end=1061, text=""}
-checked_edits	41	{start=1066, end=1066, text=" if (!($kava_is_i64(high))) $kava_fail(\"kava: type high: i64 failed (integer-negate.kava, line 41)\");"}
-checked_edits	42	{start=1078, end=1083, text=""}
-checked_edits	43	{start=1098, end=1098, text=" if (!($kava_is_i32(low32))) $kava_fail(\"kava: type low32: i32 failed (integer-negate.kava, line 42)\");"}
-checked_edits	44	{start=1452, end=1457, text=""}
-checked_edits	45	{start=1467, end=1467, text=" if (!($kava_is_i64(z))) $kava_fail(\"kava: type z: i64 failed (integer-negate.kava, line 47)\");"}
-checked_edits	46	{start=1473, end=1478, text=""}
-checked_edits	47	{start=1483, end=1483, text=" if (!($kava_is_i64(w))) $kava_fail(\"kava: type w: i64 failed (integer-negate.kava, line 48)\");"}
-body_wraps	0
 uses	93
 uses	0	{name="inc", index=1, line=8, column=10, role=Bound, code=Ordinary}
 uses	1	{name="x", index=3, line=8, column=14, role=Bound, code=Ordinary}
@@ -220,16 +170,6 @@ bodies_typed	6	{first=108, past=114, typed=true}
 bodies_typed	7	{first=125, past=131, typed=true}
 bodies_typed	8	{first=142, past=151, typed=true}
 bodies_typed	9	{first=162, past=193, typed=true}
-edge_guards	9
-edge_guards	0	{name="inc", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type x: i64", line=8}]}
-edge_guards	1	{name="inc32", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type x: i32", line=11}]}
-edge_guards	2	{name="pair", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type a: i64", line=14}, {position=1, test="$kava_is_i64($kava_a[1])", what="type b: i64", line=14}]}
-edge_guards	3	{name="neg", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type x: i64", line=17}]}
-edge_guards	4	{name="neg32", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type x: i32", line=20}]}
-edge_guards	5	{name="shown", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type x: i64", line=26}]}
-edge_guards	6	{name="inverse", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type x: i32", line=29}]}
-edge_guards	7	{name="inverse64", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type x: i64", line=32}]}
-edge_guards	8	{name="negatives", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type n: i64", line=35}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

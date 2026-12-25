@@ -1,8 +1,6 @@
 kava-reader 1
 file	"words-returned.kava"
 strip_edits	0
-checked_edits	0
-body_wraps	0
 uses	66
 uses	0	{name="mk", index=1, line=5, column=10, role=Bound, code=Ordinary}
 uses	1	{name="id", index=14, line=8, column=10, role=Bound, code=Ordinary}
@@ -110,7 +108,6 @@ bodies_typed	2	{first=29, past=36, typed=false}
 bodies_typed	3	{first=43, past=82, typed=false}
 bodies_typed	4	{first=93, past=100, typed=false}
 bodies_typed	5	{first=106, past=250, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

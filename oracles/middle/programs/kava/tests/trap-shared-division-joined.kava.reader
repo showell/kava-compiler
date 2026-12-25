@@ -7,18 +7,6 @@ strip_edits	2	{start=257, end=266, text=""}
 strip_edits	3	{start=267, end=272, text=""}
 strip_edits	4	{start=300, end=305, text=""}
 strip_edits	5	{start=338, end=343, text=""}
-checked_edits	10
-checked_edits	0	{start=238, end=243, text=""}
-checked_edits	1	{start=246, end=251, text=""}
-checked_edits	2	{start=257, end=266, text=""}
-checked_edits	3	{start=267, end=272, text=""}
-checked_edits	4	{start=300, end=305, text=""}
-checked_edits	5	{start=324, end=324, text=" if (!($kava_is_i64(q))) $kava_fail(\"kava: type q: i64 failed (trap-shared-division-joined.kava, line 6)\");"}
-checked_edits	6	{start=338, end=343, text=""}
-checked_edits	7	{start=352, end=352, text=" if (!($kava_is_i64(r))) $kava_fail(\"kava: type r: i64 failed (trap-shared-division-joined.kava, line 8)\");"}
-checked_edits	8	{start=355, end=361, text="{ const result ="}
-checked_edits	9	{start=364, end=364, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (trap-shared-division-joined.kava, line 4)\"); return result; }"}
-body_wraps	0
 uses	18
 uses	0	{name="rest", index=1, line=4, column=10, role=Bound, code=Ordinary}
 uses	1	{name="a", index=3, line=4, column=15, role=Bound, code=Ordinary}
@@ -55,8 +43,6 @@ functions	1
 functions	0	{name="rest", first=18, past=48}
 bodies_typed	1
 bodies_typed	0	{first=18, past=48, typed=true}
-edge_guards	1
-edge_guards	0	{name="rest", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type a: i64", line=4}, {position=1, test="$kava_is_i64($kava_a[1])", what="type b: i64", line=4}, {position=2, test="typeof $kava_a[2] === \"boolean\"", what="type both: boolean", line=4}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

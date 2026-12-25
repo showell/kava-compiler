@@ -2,10 +2,6 @@ kava-reader 1
 file	"unenforced-loop-invariant.kava"
 strip_edits	1
 strip_edits	0	{start=24, end=41, text=""}
-checked_edits	2
-checked_edits	0	{start=24, end=41, text=""}
-checked_edits	1	{start=43, end=43, text=" if (!(i <= 3)) $kava_fail(\"kava: invariant i <= 3 failed (unenforced-loop-invariant.kava, line 2)\");"}
-body_wraps	0
 uses	6
 uses	0	{name="i", index=1, line=1, column=5, role=Bound, code=Ordinary}
 uses	1	{name="i", index=7, line=2, column=8, role=Read, code=Ordinary}
@@ -27,7 +23,6 @@ loop_claims	0
 sizes	0
 functions	0
 bodies_typed	0
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

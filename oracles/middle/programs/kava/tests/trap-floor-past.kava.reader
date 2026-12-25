@@ -5,15 +5,6 @@ strip_edits	0	{start=229, end=234, text=""}
 strip_edits	1	{start=237, end=242, text=""}
 strip_edits	2	{start=243, end=248, text=""}
 strip_edits	3	{start=291, end=296, text=""}
-checked_edits	7
-checked_edits	0	{start=229, end=234, text=""}
-checked_edits	1	{start=237, end=242, text=""}
-checked_edits	2	{start=243, end=248, text=""}
-checked_edits	3	{start=253, end=259, text="{ const result ="}
-checked_edits	4	{start=276, end=276, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (trap-floor-past.kava, line 4)\"); return result; }"}
-checked_edits	5	{start=291, end=296, text=""}
-checked_edits	6	{start=311, end=311, text=" if (!($kava_is_i32(least))) $kava_fail(\"kava: type least: i32 failed (trap-floor-past.kava, line 8)\");"}
-body_wraps	0
 uses	15
 uses	0	{name="floor32", index=1, line=4, column=10, role=Bound, code=Ordinary}
 uses	1	{name="a", index=3, line=4, column=18, role=Bound, code=Ordinary}
@@ -46,8 +37,6 @@ functions	1
 functions	0	{name="floor32", first=14, past=22}
 bodies_typed	1
 bodies_typed	0	{first=14, past=22, typed=true}
-edge_guards	1
-edge_guards	0	{name="floor32", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type a: i32", line=4}, {position=1, test="$kava_is_i32($kava_a[1])", what="type b: i32", line=4}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

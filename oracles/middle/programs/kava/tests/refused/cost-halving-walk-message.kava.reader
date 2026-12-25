@@ -9,22 +9,6 @@ strip_edits	4	{start=240, end=245, text=""}
 strip_edits	5	{start=259, end=264, text=""}
 strip_edits	6	{start=319, end=324, text=""}
 strip_edits	7	{start=437, end=540, text=""}
-checked_edits	14
-checked_edits	0	{start=174, end=184, text=""}
-checked_edits	1	{start=187, end=195, text=""}
-checked_edits	2	{start=196, end=201, text=""}
-checked_edits	3	{start=202, end=202, text="/* "}
-checked_edits	4	{start=229, end=229, text=" */"}
-checked_edits	5	{start=240, end=245, text=""}
-checked_edits	6	{start=250, end=250, text=" if (!($kava_is_i32(lo))) $kava_fail(\"kava: type lo: i32 failed (cost-halving-walk-message.kava, line 4)\");"}
-checked_edits	7	{start=259, end=264, text=""}
-checked_edits	8	{start=285, end=285, text=" if (!($kava_is_i32(hi))) $kava_fail(\"kava: type hi: i32 failed (cost-halving-walk-message.kava, line 5)\");"}
-checked_edits	9	{start=319, end=324, text=""}
-checked_edits	10	{start=349, end=349, text=" if (!($kava_is_i32(mid))) $kava_fail(\"kava: type mid: i32 failed (cost-halving-walk-message.kava, line 7)\");"}
-checked_edits	11	{start=423, end=429, text="{ const result ="}
-checked_edits	12	{start=433, end=433, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (cost-halving-walk-message.kava, line 3)\"); return result; }"}
-checked_edits	13	{start=437, end=450, text="function $kava_size_searched"}
-body_wraps	0
 uses	38
 uses	0	{name="searched", index=1, line=3, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=3, column=19, role=Bound, code=Ordinary}
@@ -82,7 +66,7 @@ sites	2
 sites	0	{index=67, kind=Called("index_of")}
 sites	1	{index=120, kind=Called("push")}
 cost_claims	1
-cost_claims	0	{name="searched", claim={over=Over({class=Logarithmic, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=15, line=3, column=49}, body=Framed({open=231, close=434}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(number), "number[]"), hold=Shared, rest=false, line=3, index=3}, {name=Named("x"), shape=Typed(number, "number"), hold=Shared, rest=false, line=3, index=9}], result_said=true, bound_to=""}
+cost_claims	0	{name="searched", claim={over=Over({class=Logarithmic, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=15, line=3, column=49}, body=Framed({open=231, close=434}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(number), "number[]"), hold=Shared, rest=false, index=3}, {name=Named("x"), shape=Typed(number, "number"), hold=Shared, rest=false, index=9}], result_said=true, bound_to=""}
 loop_claims	0
 sizes	1
 sizes	0	"searched"
@@ -91,8 +75,6 @@ functions	0	{name="searched", first=23, past=91}
 bodies_typed	2
 bodies_typed	0	{first=23, past=91, typed=true}
 bodies_typed	1	{first=98, past=134, typed=false}
-edge_guards	1
-edge_guards	0	{name="searched", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => typeof $kava_item_1 === \"number\"))", what="type xs: number[]", line=3}, {position=1, test="typeof $kava_a[1] === \"number\"", what="type x: number", line=3}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

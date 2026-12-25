@@ -3,12 +3,6 @@ file	"concat-scalar-argument.kava"
 strip_edits	2
 strip_edits	0	{start=129, end=136, text=""}
 strip_edits	1	{start=137, end=144, text=""}
-checked_edits	4
-checked_edits	0	{start=129, end=136, text=""}
-checked_edits	1	{start=137, end=144, text=""}
-checked_edits	2	{start=149, end=155, text="{ const result ="}
-checked_edits	3	{start=169, end=169, text=" if (!((Array.isArray(result) && result.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type result: i64[] failed (concat-scalar-argument.kava, line 3)\"); return result; }"}
-body_wraps	0
 uses	6
 uses	0	{name="joined", index=1, line=3, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=3, column=17, role=Bound, code=Ordinary}
@@ -32,8 +26,6 @@ functions	1
 functions	0	{name="joined", first=14, past=22}
 bodies_typed	1
 bodies_typed	0	{first=14, past=22, typed=true}
-edge_guards	1
-edge_guards	0	{name="joined", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type xs: i64[]", line=3}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

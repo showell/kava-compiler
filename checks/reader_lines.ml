@@ -49,11 +49,6 @@ let rec shape_text (shape : Kava_types.shape) =
     in
     tagged "Union" [ quoted union.name; listed (Long_lists.map variant union.variants) ]
 
-let edit_text (edit : Edits.edit) =
-  match edit with
-  | Insert { at; text } -> record [ ("start", int_text at); ("end", int_text at); ("text", quoted text) ]
-  | Replace { span; text } -> record [ ("start", int_text span.start); ("end", int_text span.stop); ("text", quoted text) ]
-
 let span_text (span : Edits.span) = record [ ("start", int_text span.start); ("end", int_text span.stop); ("text", quoted "") ]
 let stretch_text (stretch : Reader_facts.stretch) = record [ ("first", index_text stretch.first); ("past", index_text stretch.past) ]
 
@@ -72,16 +67,16 @@ let code_text (code : Reader_facts.code) = match code with Ordinary -> "Ordinary
 
 let hold_text (hold : Kava_types.hold) = match hold with Shared -> "Shared" | Owned -> "Owned" | Lent -> "Lent" | In_out -> "InOut"
 
-let typed_text (shape : Check_texts.parameter_type) =
+let typed_text (shape : Reader_facts.parameter_type) =
   match shape with Typed typed -> tagged "Typed" [ shape_text typed.shape; quoted typed.written ] | Untyped -> "Untyped"
 
-let parameter_name_text (name : Check_texts.parameter_name) = match name with Named name -> quoted name | Patterned -> quoted ""
+let parameter_name_text (name : Reader_facts.parameter_name) = match name with Named name -> quoted name | Patterned -> quoted ""
 
-let checks_parameter_text (parameter : Check_texts.parameter) =
+let checks_parameter_text (parameter : Reader_facts.parameter) =
   record
     [ ("name", match parameter.name with Named name -> tagged "Named" [ quoted name ] | Patterned -> "Patterned");
       ("shape", typed_text parameter.shape); ("hold", hold_text parameter.hold); ("rest", bool_text parameter.rest);
-      ("line", int_text parameter.line); ("index", index_text parameter.index) ]
+      ("index", index_text parameter.index) ]
 
 let atom_text (atom : Claim_sizes.atom) =
   record [ ("root", quoted atom.root); ("measure", match atom.measure with Value -> "Value" | Length -> "Length") ]
@@ -115,9 +110,6 @@ let facts_lines (facts : Reader_facts.t) =
   in
   Buffer.add_string out ("file\t" ^ quoted facts.file ^ "\n");
   section "strip_edits" (Long_lists.map span_text facts.strip_cuts);
-  section "checked_edits" (Long_lists.map edit_text facts.checked_edits);
-  section "body_wraps"
-    (Long_lists.map (fun (wrap : Reader_facts.body_wrap) -> record [ ("opened", edit_text wrap.opened); ("ended", edit_text wrap.ended) ]) facts.body_wraps);
   section "uses"
     (Long_lists.map
        (fun (met : Reader_facts.use) ->
@@ -181,14 +173,6 @@ let facts_lines (facts : Reader_facts.t) =
        (fun (body : Reader_facts.typed_body) ->
          record [ ("first", index_text body.body.first); ("past", index_text body.body.past); ("typed", bool_text body.is_typed) ])
        facts.bodies_typed);
-  section "edge_guards"
-    (Long_lists.map
-       (fun (guarded : Reader_facts.edge_guarded) ->
-         let guard (each : Check_texts.edge_guard) =
-           record [ ("position", int_text each.argument_index); ("test", quoted (Check_texts.edge_guard_test each)); ("what", quoted each.what); ("line", int_text each.line) ]
-         in
-         record [ ("name", quoted guarded.function_name); ("guards", listed (Long_lists.map guard guarded.guards)) ])
-       facts.edge_guards);
   section "owned_declared"
     (Long_lists.map
        (fun (owned : Reader_facts.owned_declaration) ->

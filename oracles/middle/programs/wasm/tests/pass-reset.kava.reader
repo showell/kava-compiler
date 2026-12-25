@@ -1,8 +1,6 @@
 kava-reader 1
 file	"pass-reset.kava"
 strip_edits	0
-checked_edits	0
-body_wraps	0
 uses	214
 uses	0	{name="safeSum", index=1, line=6, column=10, role=Bound, code=Ordinary}
 uses	1	{name="n", index=3, line=6, column=18, role=Bound, code=Ordinary}
@@ -319,7 +317,6 @@ bodies_typed	6	{first=479, past=561, typed=false}
 bodies_typed	7	{first=568, past=607, typed=false}
 bodies_typed	8	{first=614, past=653, typed=false}
 bodies_typed	9	{first=664, past=714, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

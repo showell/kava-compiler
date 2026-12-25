@@ -8,20 +8,6 @@ strip_edits	3	{start=1260, end=1265, text=""}
 strip_edits	4	{start=1280, end=1287, text=""}
 strip_edits	5	{start=1355, end=1360, text=""}
 strip_edits	6	{start=1415, end=1445, text=""}
-checked_edits	12
-checked_edits	0	{start=1220, end=1225, text=""}
-checked_edits	1	{start=1226, end=1231, text=""}
-checked_edits	2	{start=1232, end=1232, text="/* "}
-checked_edits	3	{start=1246, end=1246, text=" */"}
-checked_edits	4	{start=1260, end=1265, text=""}
-checked_edits	5	{start=1270, end=1270, text=" if (!($kava_is_i64(count))) $kava_fail(\"kava: type count: i64 failed (fanout.kava, line 23)\");"}
-checked_edits	6	{start=1280, end=1287, text=""}
-checked_edits	7	{start=1293, end=1293, text=" if (!((Array.isArray(v_0) && v_0.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type v_0: i64[] failed (fanout.kava, line 24)\");"}
-checked_edits	8	{start=1355, end=1360, text=""}
-checked_edits	9	{start=1398, end=1404, text="{ const result ="}
-checked_edits	10	{start=1411, end=1411, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (fanout.kava, line 22)\"); return result; }"}
-checked_edits	11	{start=1415, end=1424, text="function $kava_size_spin"}
-body_wraps	0
 uses	21
 uses	0	{name="spin", index=1, line=22, column=10, role=Bound, code=Ordinary}
 uses	1	{name="n", index=3, line=22, column=15, role=Bound, code=Ordinary}
@@ -56,7 +42,7 @@ loop_bodies	1
 loop_bodies	0	{line=29, first=59, past=62}
 sites	0
 cost_claims	1
-cost_claims	0	{name="spin", claim={over=Over({class=Linear, size={text="n", terms=[Plain({root="n", measure=Value})]}}), token=9, line=22, column=28}, body=Framed({open=1248, close=1412}), kind=Function, parameters=[{name=Named("n"), shape=Typed(i64, "i64"), hold=Shared, rest=false, line=22, index=3}], result_said=true, bound_to=""}
+cost_claims	0	{name="spin", claim={over=Over({class=Linear, size={text="n", terms=[Plain({root="n", measure=Value})]}}), token=9, line=22, column=28}, body=Framed({open=1248, close=1412}), kind=Function, parameters=[{name=Named("n"), shape=Typed(i64, "i64"), hold=Shared, rest=false, index=3}], result_said=true, bound_to=""}
 loop_claims	0
 sizes	1
 sizes	0	"spin"
@@ -65,8 +51,6 @@ functions	0	{name="spin", first=15, past=65}
 bodies_typed	2
 bodies_typed	0	{first=15, past=65, typed=true}
 bodies_typed	1	{first=72, past=77, typed=false}
-edge_guards	1
-edge_guards	0	{name="spin", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type n: i64", line=22}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

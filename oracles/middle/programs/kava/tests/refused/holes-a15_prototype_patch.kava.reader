@@ -4,15 +4,6 @@ strip_edits	3
 strip_edits	0	{start=104, end=109, text=""}
 strip_edits	1	{start=122, end=129, text=""}
 strip_edits	2	{start=159, end=164, text=""}
-checked_edits	7
-checked_edits	0	{start=104, end=109, text=""}
-checked_edits	1	{start=122, end=129, text=""}
-checked_edits	2	{start=135, end=135, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type xs: i64[] failed (holes-a15_prototype_patch.kava, line 6)\");"}
-checked_edits	3	{start=159, end=164, text=""}
-checked_edits	4	{start=173, end=173, text=" if (!($kava_is_i64(v))) $kava_fail(\"kava: type v: i64 failed (holes-a15_prototype_patch.kava, line 8)\");"}
-checked_edits	5	{start=176, end=182, text="{ const result ="}
-checked_edits	6	{start=197, end=197, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (holes-a15_prototype_patch.kava, line 5)\"); return result; }"}
-body_wraps	0
 uses	18
 uses	0	{name="Array", index=0, line=1, column=1, role=Read, code=Ordinary}
 uses	1	{name="prototype", index=2, line=1, column=7, role=Field, code=Ordinary}
@@ -52,7 +43,6 @@ functions	0	{name="g", first=36, past=70}
 bodies_typed	2
 bodies_typed	0	{first=11, past=27, typed=false}
 bodies_typed	1	{first=36, past=70, typed=true}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

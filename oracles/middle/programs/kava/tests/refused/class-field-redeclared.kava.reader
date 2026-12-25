@@ -5,14 +5,6 @@ strip_edits	0	{start=118, end=123, text=""}
 strip_edits	1	{start=154, end=162, text=""}
 strip_edits	2	{start=184, end=187, text=""}
 strip_edits	3	{start=188, end=193, text=""}
-checked_edits	6
-checked_edits	0	{start=118, end=123, text=""}
-checked_edits	1	{start=154, end=162, text=""}
-checked_edits	2	{start=184, end=187, text=""}
-checked_edits	3	{start=188, end=193, text=""}
-checked_edits	4	{start=198, end=204, text="{ const result ="}
-checked_edits	5	{start=209, end=209, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (class-field-redeclared.kava, line 9)\"); return result; }"}
-body_wraps	0
 uses	10
 uses	0	{name="A", index=1, line=3, column=7, role=Bound, code=Ordinary}
 uses	1	{name="B", index=11, line=6, column=7, role=Bound, code=Ordinary}
@@ -39,8 +31,6 @@ functions	1
 functions	0	{name="f", first=32, past=37}
 bodies_typed	1
 bodies_typed	0	{first=32, past=37, typed=true}
-edge_guards	1
-edge_guards	0	{name="f", guards=[{position=0, test="$kava_a[0] instanceof A", what="type a: A", line=9}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

@@ -17,6 +17,19 @@ let roc_float_text value =
     in
     sign ^ body
 
+let string_literal text =
+  let out = Buffer.create (String.length text + 2) in
+  Buffer.add_char out '"';
+  String.iter
+    (function
+      | '"' -> Buffer.add_string out "\\\""
+      | '\\' -> Buffer.add_string out "\\\\"
+      | '\n' -> Buffer.add_string out "\\n"
+      | byte -> Buffer.add_char out byte)
+    text;
+  Buffer.add_char out '"';
+  Buffer.contents out
+
 let rec number_text value =
   let is_whole : bool = Float.trunc value = value && value > -.Kava_integers.u64_bound_as_float && value < Kava_integers.u64_bound_as_float in
   if not is_whole then roc_float_text value
@@ -94,7 +107,7 @@ let write_pieces (w : 'w Ast.source_write) : 'w piece list =
 let pieces ~(nested : 'w -> 'w Ast.source_write) (code : 'w Ast.source_expression) : 'w piece list =
   match code with
   | Number (value, _, _) -> [ Spelled (number_text value) ]
-  | Text written -> [ Spelled (Check_texts.string_literal written) ]
+  | Text written -> [ Spelled (string_literal written) ]
   | Template _ -> [ Spelled "a template" ]
   | Boolean true -> [ Spelled "true" ]
   | Boolean false -> [ Spelled "false" ]

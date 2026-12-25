@@ -1,8 +1,6 @@
 kava-reader 1
 file	"parameters.kava"
 strip_edits	0
-checked_edits	0
-body_wraps	0
 uses	106
 uses	0	{name="greet", index=1, line=4, column=10, role=Bound, code=Ordinary}
 uses	1	{name="name", index=3, line=4, column=16, role=Bound, code=Ordinary}
@@ -167,7 +165,6 @@ bodies_typed	2	{first=120, past=130, typed=false}
 bodies_typed	3	{first=166, past=171, typed=false}
 bodies_typed	4	{first=215, past=226, typed=false}
 bodies_typed	5	{first=282, past=287, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

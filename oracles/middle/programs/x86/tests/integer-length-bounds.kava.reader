@@ -1,8 +1,6 @@
 kava-reader 1
 file	"integer-length-bounds.kava"
 strip_edits	0
-checked_edits	0
-body_wraps	0
 uses	181
 uses	0	{name="summed", index=1, line=8, column=10, role=Bound, code=Ordinary}
 uses	1	{name="a", index=3, line=8, column=17, role=Bound, code=Ordinary}
@@ -272,7 +270,6 @@ bodies_typed	4	{first=335, past=381, typed=false}
 bodies_typed	5	{first=388, past=458, typed=false}
 bodies_typed	6	{first=465, past=530, typed=false}
 bodies_typed	7	{first=536, past=587, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

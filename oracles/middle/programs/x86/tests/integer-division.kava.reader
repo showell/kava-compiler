@@ -1,8 +1,6 @@
 kava-reader 1
 file	"integer-division.kava"
 strip_edits	0
-checked_edits	0
-body_wraps	0
 uses	136
 uses	0	{name="hot", index=1, line=12, column=10, role=Bound, code=Ordinary}
 uses	1	{name="sizes", index=6, line=13, column=9, role=Bound, code=Ordinary}
@@ -200,7 +198,6 @@ bodies_typed	1	{first=142, past=259, typed=false}
 bodies_typed	2	{first=265, past=364, typed=false}
 bodies_typed	3	{first=370, past=462, typed=false}
 bodies_typed	4	{first=468, past=504, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

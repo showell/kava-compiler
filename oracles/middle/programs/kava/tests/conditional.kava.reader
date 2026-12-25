@@ -8,19 +8,6 @@ strip_edits	3	{start=293, end=300, text=""}
 strip_edits	4	{start=372, end=375, text=""}
 strip_edits	5	{start=381, end=390, text=""}
 strip_edits	6	{start=391, end=394, text=""}
-checked_edits	11
-checked_edits	0	{start=224, end=252, text=""}
-checked_edits	1	{start=273, end=280, text=""}
-checked_edits	2	{start=287, end=292, text=""}
-checked_edits	3	{start=293, end=300, text=""}
-checked_edits	4	{start=305, end=311, text="{ const result ="}
-checked_edits	5	{start=351, end=351, text=" if (!((Array.isArray(result) && result.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail(\"kava: type result: i32[] failed (conditional.kava, line 6)\"); return result; }"}
-checked_edits	6	{start=372, end=375, text=""}
-checked_edits	7	{start=381, end=390, text=""}
-checked_edits	8	{start=391, end=394, text=""}
-checked_edits	9	{start=399, end=405, text="{ const result ="}
-checked_edits	10	{start=432, end=432, text=" if (!(($kava_is_record(result, [\"x\", \"y\"]) && $kava_is_i32(result.x) && $kava_is_i32(result.y)))) $kava_fail(\"kava: type result: P failed (conditional.kava, line 10)\"); return result; }"}
-body_wraps	0
 uses	19
 uses	0	{name="below", index=14, line=6, column=10, role=Bound, code=Ordinary}
 uses	1	{name="cols", index=16, line=6, column=16, role=Bound, code=Ordinary}
@@ -61,9 +48,6 @@ functions	1	{name="origin", first=63, past=78}
 bodies_typed	2
 bodies_typed	0	{first=31, past=48, typed=true}
 bodies_typed	1	{first=63, past=78, typed=true}
-edge_guards	2
-edge_guards	0	{name="below", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i32($kava_item_1)))", what="type cols: i32[]", line=6}, {position=1, test="$kava_is_i32($kava_a[1])", what="type focus: i32", line=6}]}
-edge_guards	1	{name="origin", guards=[{position=0, test="($kava_is_record($kava_a[0], [\"x\", \"y\"]) && $kava_is_i32($kava_a[0].x) && $kava_is_i32($kava_a[0].y))", what="type p: P", line=10}, {position=1, test="typeof $kava_a[1] === \"boolean\"", what="type keep: boolean", line=10}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

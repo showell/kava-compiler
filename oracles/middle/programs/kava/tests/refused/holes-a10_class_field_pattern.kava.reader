@@ -4,14 +4,6 @@ strip_edits	3
 strip_edits	0	{start=13, end=18, text=""}
 strip_edits	1	{start=38, end=43, text=""}
 strip_edits	2	{start=55, end=58, text=""}
-checked_edits	6
-checked_edits	0	{start=13, end=18, text=""}
-checked_edits	1	{start=38, end=43, text=""}
-checked_edits	2	{start=55, end=58, text=""}
-checked_edits	3	{start=69, end=69, text=" if (!(c instanceof C)) $kava_fail(\"kava: type c: C failed (holes-a10_class_field_pattern.kava, line 5)\");"}
-checked_edits	4	{start=89, end=95, text="{ const result ="}
-checked_edits	5	{start=104, end=104, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (holes-a10_class_field_pattern.kava, line 4)\"); return result; }"}
-body_wraps	0
 uses	10
 uses	0	{name="C", index=1, line=1, column=7, role=Bound, code=Ordinary}
 uses	1	{name="g", index=11, line=4, column=10, role=Bound, code=Ordinary}
@@ -39,7 +31,6 @@ functions	1
 functions	0	{name="g", first=17, past=44}
 bodies_typed	1
 bodies_typed	0	{first=17, past=44, typed=true}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

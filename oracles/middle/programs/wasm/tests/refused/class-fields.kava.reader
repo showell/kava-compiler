@@ -3,11 +3,6 @@ file	"class-fields.kava"
 strip_edits	2
 strip_edits	0	{start=100, end=105, text=""}
 strip_edits	1	{start=126, end=131, text=""}
-checked_edits	3
-checked_edits	0	{start=100, end=105, text=""}
-checked_edits	1	{start=126, end=131, text=""}
-checked_edits	2	{start=134, end=134, text=" if (!($kava_is_i32(x))) $kava_fail(\"kava: type x: i32 failed (class-fields.kava, line 4)\");"}
-body_wraps	0
 uses	7
 uses	0	{name="P", index=1, line=2, column=7, role=Bound, code=Ordinary}
 uses	1	{name="x", index=11, line=4, column=15, role=Bound, code=Ordinary}
@@ -30,7 +25,6 @@ sizes	0
 functions	0
 bodies_typed	1
 bodies_typed	0	{first=16, past=22, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

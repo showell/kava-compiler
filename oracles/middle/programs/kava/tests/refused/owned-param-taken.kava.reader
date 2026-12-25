@@ -2,9 +2,6 @@ kava-reader 1
 file	"owned-param-taken.kava"
 strip_edits	1
 strip_edits	0	{start=14, end=18, text=""}
-checked_edits	1
-checked_edits	0	{start=14, end=18, text=""}
-body_wraps	0
 uses	7
 uses	0	{name="keep", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="list", index=4, line=1, column=19, role=Bound, code=Ordinary}
@@ -28,7 +25,6 @@ functions	1
 functions	0	{name="keep", first=7, past=12}
 bodies_typed	1
 bodies_typed	0	{first=7, past=12, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	1
 parameter_holds	0	{site=0, holds=[{name="list", hold=Owned}]}

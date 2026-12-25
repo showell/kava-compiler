@@ -1,8 +1,6 @@
 kava-reader 1
 file	"timers.kava"
 strip_edits	0
-checked_edits	0
-body_wraps	0
 uses	66
 uses	0	{name="setTimeout", index=0, line=4, column=1, role=Read, code=Ordinary}
 uses	1	{name="print_line", index=5, line=4, column=18, role=Read, code=Ordinary}
@@ -124,7 +122,6 @@ bodies_typed	14	{first=247, past=283, typed=false}
 bodies_typed	15	{first=289, past=293, typed=false}
 bodies_typed	16	{first=316, past=320, typed=false}
 bodies_typed	17	{first=306, past=324, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

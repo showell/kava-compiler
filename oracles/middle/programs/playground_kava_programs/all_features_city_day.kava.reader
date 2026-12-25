@@ -1,8 +1,6 @@
 kava-reader 1
 file	"all_features_city_day.kava"
 strip_edits	0
-checked_edits	0
-body_wraps	0
 uses	830
 uses	0	{name="SIZE", index=1, line=8, column=7, role=Bound, code=Ordinary}
 uses	1	{name="makeRandom", index=6, line=14, column=10, role=Bound, code=Ordinary}
@@ -1172,7 +1170,6 @@ bodies_typed	27	{first=2769, past=2791, typed=false}
 bodies_typed	28	{first=2800, past=2804, typed=false}
 bodies_typed	29	{first=2827, past=2865, typed=false}
 bodies_typed	30	{first=2876, past=2917, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

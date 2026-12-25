@@ -9,20 +9,6 @@ strip_edits	4	{start=69, end=84, text=""}
 strip_edits	5	{start=94, end=99, text=""}
 strip_edits	6	{start=117, end=122, text=""}
 strip_edits	7	{start=166, end=202, text=""}
-checked_edits	12
-checked_edits	0	{start=18, end=23, text=""}
-checked_edits	1	{start=29, end=34, text=""}
-checked_edits	2	{start=35, end=40, text=""}
-checked_edits	3	{start=40, end=69, text=""}
-checked_edits	4	{start=70, end=70, text="/* "}
-checked_edits	5	{start=84, end=84, text=" */"}
-checked_edits	6	{start=94, end=99, text=""}
-checked_edits	7	{start=104, end=104, text=" if (!($kava_is_i32(t))) $kava_fail(\"kava: type t: i32 failed (cost-step-unbounded.kava, line 2)\");"}
-checked_edits	8	{start=117, end=122, text=""}
-checked_edits	9	{start=153, end=159, text="{ const result ="}
-checked_edits	10	{start=162, end=162, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (cost-step-unbounded.kava, line 1)\"); return result; }"}
-checked_edits	11	{start=166, end=178, text="function $kava_size_strided"}
-body_wraps	0
 uses	18
 uses	0	{name="strided", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="n", index=3, line=1, column=18, role=Bound, code=Ordinary}
@@ -55,7 +41,7 @@ loop_bodies	0	{line=3, first=51, past=54}
 sites	1
 sites	0	{index=47, kind=Grown("i")}
 cost_claims	1
-cost_claims	0	{name="strided", claim={over=Over({class=Linear, size={text="n", terms=[Plain({root="n", measure=Value})]}}), token=21, line=1, column=71}, body=Framed({open=86, close=163}), kind=Function, parameters=[{name=Named("n"), shape=Typed(i32, "i32"), hold=Shared, rest=false, line=1, index=3}, {name=Named("step"), shape=Typed(i32, "i32"), hold=Shared, rest=false, line=1, index=7}], result_said=true, bound_to=""}
+cost_claims	0	{name="strided", claim={over=Over({class=Linear, size={text="n", terms=[Plain({root="n", measure=Value})]}}), token=21, line=1, column=71}, body=Framed({open=86, close=163}), kind=Function, parameters=[{name=Named("n"), shape=Typed(i32, "i32"), hold=Shared, rest=false, index=3}, {name=Named("step"), shape=Typed(i32, "i32"), hold=Shared, rest=false, index=7}], result_said=true, bound_to=""}
 loop_claims	0
 sizes	1
 sizes	0	"strided"
@@ -64,8 +50,6 @@ functions	0	{name="strided", first=27, past=57}
 bodies_typed	2
 bodies_typed	0	{first=27, past=57, typed=true}
 bodies_typed	1	{first=64, past=71, typed=false}
-edge_guards	1
-edge_guards	0	{name="strided", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type n: i32", line=1}, {position=1, test="$kava_is_i32($kava_a[1])", what="type step: i32", line=1}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

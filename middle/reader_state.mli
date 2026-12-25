@@ -1,15 +1,8 @@
 type t
 
-type returned = Valued | Bare
-type ending = Written_semicolon of { end_offset : int } | Inserted_semicolon of { end_offset : int }
-type return_site = { keyword : Tokens.index; returned : returned; ending : ending; next_token : Tokens.index }
-
 type building = {
   strip_cuts : Edits.span list;
-  checked_edits : Edits.edit list;
-  body_wraps : Reader_facts.body_wrap list;
   uses : Reader_facts.use list;
-  results_named : Reader_facts.use list;
   constants : Tokens.index list;
   ghost_names : string list;
   ghost_fields : string list;
@@ -22,7 +15,6 @@ type building = {
   sized_functions : string list;
   declared_functions : Reader_facts.declared_function list;
   bodies_typed : Reader_facts.typed_body list;
-  edge_guards : Reader_facts.edge_guarded list;
   owned_declared : Reader_facts.owned_declaration list;
   parameter_holds : Reader_facts.parameter_holds list;
   argument_holds : Reader_facts.argument_hold list;
@@ -80,9 +72,9 @@ val record : t -> (building -> building) -> unit
 
 val added_since : 'a list -> mark:'a list -> 'a list
 
-val add_edits : t -> strip_cuts:Edits.span list -> checked_edits:Edits.edit list -> unit
+val add_cuts : t -> Edits.span list -> unit
 
-val delete_in_both : t -> Reader_facts.stretch -> unit
+val delete_stretch : t -> Reader_facts.stretch -> unit
 
 val delete_ghost : t -> Tokens.index -> unit
 
@@ -91,12 +83,8 @@ val add_use : t -> index:Tokens.index -> name:string -> role:Reader_facts.role -
 val add_loop_body : t -> code:Reader_facts.code -> Reader_facts.loop_body -> unit
 
 val open_frame : t -> unit
-val add_return : t -> return_site -> unit
 val is_in_function : t -> bool
-val close_frame : t -> return_site list
-
-val olds_count : t -> int
-val set_olds_count : t -> int -> unit
+val close_frame : t -> unit
 
 val speculating : t -> (unit -> 'a) -> ('a, Refusal.t) result
 

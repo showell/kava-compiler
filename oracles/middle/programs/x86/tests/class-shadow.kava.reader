@@ -1,8 +1,6 @@
 kava-reader 1
 file	"class-shadow.kava"
 strip_edits	0
-checked_edits	0
-body_wraps	0
 uses	29
 uses	0	{name="Greeter", index=1, line=5, column=7, role=Bound, code=Ordinary}
 uses	1	{name="name", index=5, line=6, column=15, role=Bound, code=Ordinary}
@@ -59,7 +57,6 @@ bodies_typed	3
 bodies_typed	0	{first=8, past=14, typed=false}
 bodies_typed	1	{first=19, past=26, typed=false}
 bodies_typed	2	{first=78, past=79, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

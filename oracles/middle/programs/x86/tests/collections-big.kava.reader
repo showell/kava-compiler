@@ -1,8 +1,6 @@
 kava-reader 1
 file	"collections-big.kava"
 strip_edits	0
-checked_edits	0
-body_wraps	0
 uses	142
 uses	0	{name="big", index=1, line=4, column=7, role=Bound, code=Ordinary}
 uses	1	{name="Map", index=4, line=4, column=17, role=Read, code=Ordinary}
@@ -218,7 +216,6 @@ sizes	0
 functions	0
 bodies_typed	1
 bodies_typed	0	{first=520, past=526, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

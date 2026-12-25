@@ -3,11 +3,6 @@ file	"all-four.kava"
 strip_edits	2
 strip_edits	0	{start=95, end=99, text=""}
 strip_edits	1	{start=135, end=139, text=""}
-checked_edits	3
-checked_edits	0	{start=95, end=99, text=""}
-checked_edits	1	{start=135, end=139, text=""}
-checked_edits	2	{start=139, end=144, text="let"}
-body_wraps	0
 uses	14
 uses	0	{name="s", index=2, line=2, column=9, role=Bound, code=Ordinary}
 uses	1	{name="s", index=6, line=3, column=1, role=Assigned, code=Ordinary}
@@ -40,7 +35,6 @@ loop_claims	0
 sizes	0
 functions	0
 bodies_typed	0
-edge_guards	0
 owned_declared	2
 owned_declared	0	{index=2, fixed=false}
 owned_declared	1	{index=18, fixed=true}

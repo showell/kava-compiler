@@ -6,17 +6,6 @@ strip_edits	1	{start=29, end=34, text=""}
 strip_edits	2	{start=34, end=62, text=""}
 strip_edits	3	{start=72, end=77, text=""}
 strip_edits	4	{start=160, end=213, text=""}
-checked_edits	9
-checked_edits	0	{start=18, end=28, text=""}
-checked_edits	1	{start=29, end=34, text=""}
-checked_edits	2	{start=35, end=35, text="/* "}
-checked_edits	3	{start=62, end=62, text=" */"}
-checked_edits	4	{start=72, end=77, text=""}
-checked_edits	5	{start=82, end=82, text=" if (!($kava_is_i64(t))) $kava_fail(\"kava: type t: i64 failed (cost-nested-callback-row.kava, line 2)\");"}
-checked_edits	6	{start=148, end=154, text="{ const result ="}
-checked_edits	7	{start=157, end=157, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-nested-callback-row.kava, line 1)\"); return result; }"}
-checked_edits	8	{start=160, end=169, text="function $kava_size_main"}
-body_wraps	0
 uses	18
 uses	0	{name="main", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="grid", index=3, line=1, column=15, role=Bound, code=Ordinary}
@@ -53,7 +42,7 @@ sites	2
 sites	0	{index=28, kind=Called("for_each")}
 sites	1	{index=65, kind=Called("map")}
 cost_claims	1
-cost_claims	0	{name="main", claim={over=Over({class=Quadratic, size={text="grid.length", terms=[Plain({root="grid", measure=Length})]}}), token=11, line=1, column=36}, body=Framed({open=64, close=158}), kind=Function, parameters=[{name=Named("grid"), shape=Typed(Items(string), "string[]"), hold=Shared, rest=false, line=1, index=3}], result_said=true, bound_to=""}
+cost_claims	0	{name="main", claim={over=Over({class=Quadratic, size={text="grid.length", terms=[Plain({root="grid", measure=Length})]}}), token=11, line=1, column=36}, body=Framed({open=64, close=158}), kind=Function, parameters=[{name=Named("grid"), shape=Typed(Items(string), "string[]"), hold=Shared, rest=false, index=3}], result_said=true, bound_to=""}
 loop_claims	0
 sizes	1
 sizes	0	"main"
@@ -64,8 +53,6 @@ bodies_typed	0	{first=35, past=45, typed=false}
 bodies_typed	1	{first=19, past=51, typed=true}
 bodies_typed	2	{first=70, past=71, typed=false}
 bodies_typed	3	{first=58, past=74, typed=false}
-edge_guards	1
-edge_guards	0	{name="main", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => typeof $kava_item_1 === \"string\"))", what="type grid: string[]", line=1}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

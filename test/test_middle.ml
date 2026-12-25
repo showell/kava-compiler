@@ -5,7 +5,23 @@ open Middle_pins
 
 let span start stop : Edits.span = { start; stop }
 
-let applied text edits = match Edits.text_with text edits with Ok made -> made | Error (`Overlapping at) -> Printf.sprintf "<overlapping at %d>" at
+let applied text (spans : Edits.span list) =
+  let out = Buffer.create (String.length text) in
+  let rec go at = function
+    | [] ->
+      Buffer.add_substring out text at (String.length text - at);
+      Buffer.contents out
+    | (cut : Edits.span) :: rest ->
+      if cut.start < at then Printf.sprintf "<overlapping at %d>" cut.start
+      else begin
+        Buffer.add_substring out text at (cut.start - at);
+        for i = cut.start to cut.stop - 1 do
+          if text.[i] = '\n' then Buffer.add_char out '\n'
+        done;
+        go cut.stop rest
+      end
+  in
+  go 0 (List.sort (fun (a : Edits.span) (b : Edits.span) -> compare a.start b.start) spans)
 
 let () =
   let words = Refusal.[ Tokens; Reader; Claims; Ghosts; Parse; Expects; Defaults; Calls_only; Builtins; Ownership ] in
@@ -16,28 +32,7 @@ let () =
     "handovers block-functions early-calls cost enforced-only typing contracts arity"
 
 let () =
-  let swapped = Edits.replacement (span 1 4) "(n = n + 1)" in
-  let opened = Edits.insertion 1 "{ " in
-  same "an insertion before a replacement at one start, given after it" (applied "xn++;" [ swapped; opened ]) "x{ (n = n + 1);";
-  same "near miss: given before it, the same" (applied "xn++;" [ opened; swapped ]) "x{ (n = n + 1);";
-  same "insertions at one place in the order given"
-    (applied "ab" [ Edits.insertion 1 "y"; Edits.insertion 1 "z"; Edits.insertion 0 "x" ])
-    "xayzb";
-  same "near miss: the other order given, the other order written" (applied "ab" [ Edits.insertion 1 "z"; Edits.insertion 1 "y" ]) "azyb";
-  same "two replacements at one start overlap" (applied "abcd" [ Edits.replacement (span 1 2) "X"; Edits.replacement (span 1 3) "Y" ]) "<overlapping at 1>";
-  same "near miss: a replacement starting where the last ends" (applied "abcd" [ Edits.replacement (span 2 3) "Y"; Edits.replacement (span 1 2) "X" ]) "aXYd";
-  same "an insertion inside a replacement overlaps" (applied "abcd" [ Edits.cut (span 1 3); Edits.insertion 2 "!" ]) "<overlapping at 2>";
-  same "near miss: an insertion at a replacement's end" (applied "abcd" [ Edits.cut (span 1 3); Edits.insertion 3 "!" ]) "a!d";
-  check "an empty replacement is an insertion" (match Edits.replacement (span 2 2) "t" with Edits.Insert { at = 2; text = "t" } -> true | _ -> false);
-  check "near miss: a one-byte span is a replacement" (match Edits.replacement (span 2 3) "t" with Edits.Replace _ -> true | Edits.Insert _ -> false);
-  same "an empty replacement goes before a replacement at its start"
-    (applied "abc" [ Edits.replacement (span 1 2) "X"; Edits.replacement (span 1 1) "i" ])
-    "aiXc";
-  same "a replaced span's line breaks follow its text" (applied "a\nb\nc" [ Edits.replacement (span 0 4) "Z" ]) "Z\n\nc";
-  same "no edits: the text as it is" (applied "a b\n" []) "a b\n"
-
-let () =
-  let cut_with text start stop side = applied text [ Edits.cut (Edits.deletion text (span start stop) side) ] in
+  let cut_with text start stop side = applied text [ Edits.deletion text (span start stop) side ] in
   same "a clause's deletion takes the spaces before it" (cut_with "function f(a) requires a > 0 {\n" 14 28 Edits.Spaces_before) "function f(a) {\n";
   same "near miss: taking the spaces after it instead" (cut_with "function f(a) requires a > 0 {\n" 14 28 Edits.Spaces_after) "function f(a) {\n";
   check "near miss: the spans differ though the texts agree"
@@ -133,21 +128,6 @@ let () =
 
 let () =
   let open Kava_types in
-  same "an i32's check" (Kava_types.check_text (Whole Kava_integers.I32) "x") "$kava_is_i32(x)";
-  same "an array's check tests every item" (Kava_types.check_text (Array_of Number) "xs")
-    "(Array.isArray(xs) && xs.every(($kava_item_1) => typeof $kava_item_1 === \"number\"))";
-  same "a record's check" (Kava_types.check_text (Record [ ("a", Text) ]) "r") "($kava_is_record(r, [\"a\"]) && typeof r.a === \"string\")";
-  same "a record's check names its fields as written, unsorted"
-    (Kava_types.check_text (Record [ ("b", Boolean); ("a", Big) ]) "r")
-    "($kava_is_record(r, [\"b\", \"a\"]) && typeof r.b === \"boolean\" && typeof r.a === \"bigint\")";
-  same "nested arrays name their items apart"
-    (Kava_types.check_text (Array_of (Array_of (Whole Kava_integers.I64))) "m")
-    "(Array.isArray(m) && m.every(($kava_item_1) => (Array.isArray($kava_item_1) && $kava_item_1.every(($kava_item_2) => $kava_is_i64($kava_item_2)))))";
-  same "a Map's check" (Kava_types.check_text (Map_of (Text, Number)) "m")
-    "(m instanceof Map && Array.from(m).every(([$kava_key_1, $kava_value_1]) => typeof $kava_key_1 === \"string\" && typeof $kava_value_1 === \"number\"))";
-  same "a Set's check" (Kava_types.check_text (Set_of (Whole Kava_integers.I32)) "s")
-    "(s instanceof Set && Array.from(s).every(($kava_member_1) => $kava_is_i32($kava_member_1)))";
-  same "an instance's check" (Kava_types.check_text (Instance "Point") "p") "p instanceof Point";
   same "a record whose fields arrive unsorted spells them sorted"
     (spelling (Record [ ("name", Text); ("age", Whole Kava_integers.I32); ("id", Number) ]))
     "{ age: i32, id: number, name: string }";
@@ -198,45 +178,6 @@ let () =
   same "no type past the end" (read_type "x" 5) "fault at 5: expected a type"
 
 let () =
-  same "a string literal escapes quotes and backslashes" (Check_texts.string_literal "a \"b\" \\ c") "\"a \\\"b\\\" \\\\ c\"";
-  same "a line break is escaped; a tab, a CR and a byte above 127 are not"
-    (Check_texts.string_literal "a\nb\tc\rd\xc3\xa9") "\"a\\nb\tc\rd\xc3\xa9\"";
-  let failure : Check_texts.failure = { file = "f.kava"; what = "requires x > 0"; line = 3 } in
-  same "a guard" (Check_texts.guard "x > 0" failure) "if (!(x > 0)) $kava_fail(\"kava: requires x > 0 failed (f.kava, line 3)\");";
-  let typed_n : Check_texts.parameter =
-    { name = Named "n"; shape = Typed { shape = Whole Kava_integers.I32; written = "i32" }; hold = Shared; rest = false; line = 3; index = Tokens.first }
-  in
-  let contract : Check_texts.contract =
-    { parameters = [ { typed_n with shape = Untyped }; typed_n ]; result = Void; required = []; ensured = []; invariants = []; olds = [] }
-  in
-  same "each typed parameter guarded by its place"
-    (String.concat "; " (List.map (fun (g : Check_texts.edge_guard) -> Printf.sprintf "%d %s" g.argument_index (Check_texts.edge_guard_test g)) (Check_texts.edge_guards contract)))
-    "1 $kava_is_i32($kava_a[1])";
-  same "near miss: a rest parameter tests the arguments from its place"
-    (String.concat "; "
-       (List.map (fun (g : Check_texts.edge_guard) -> Check_texts.edge_guard_test g ^ " / " ^ g.what) (Check_texts.edge_guards { contract with parameters = [ { typed_n with rest = true } ] })))
-    "$kava_is_i32($kava_a.slice(0)) / type n: i32";
-  same "a pattern is never guarded" (string_of_int (List.length (Check_texts.edge_guards { contract with parameters = [ { typed_n with name = Patterned } ] }))) "0";
-  let lent_xs : Check_texts.parameter = { typed_n with name = Named "xs"; shape = Untyped; hold = Lent; line = 4 } in
-  let full : Check_texts.contract =
-    { parameters = [ lent_xs; typed_n ];
-      result = Typed_result { typed = { shape = Text; written = "string" }; line = 5 };
-      required = [ { text = "n > 0"; code = "n > 0"; line = 6 } ];
-      ensured = [ { text = "result != old(n)"; code = "result != $kava_old_n"; line = 7 } ];
-      invariants = [ { text = "this.k >= 0"; code = "this.k >= 0"; line = 8 } ];
-      olds = [ { local = "$kava_old_n"; code = "n" } ] }
-  in
-  same "the entry: types, requires, olds, then lent"
-    (Check_texts.entry_checks "f.kava" full)
-    "if (!($kava_is_i32(n))) $kava_fail(\"kava: type n: i32 failed (f.kava, line 3)\"); if (!(n > 0)) $kava_fail(\"kava: requires n > 0 failed (f.kava, line 6)\"); const $kava_old_n = (n); xs = $kava_lend(xs, \"kava: lent xs failed: it was written (f.kava, line 4)\");";
-  same "the exits: the result's type, ensures, then invariants"
-    (Check_texts.exit_checks "f.kava" full)
-    "if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (f.kava, line 5)\"); if (!(result != $kava_old_n)) $kava_fail(\"kava: ensures result != old(n) failed (f.kava, line 7)\"); if (!(this.k >= 0)) $kava_fail(\"kava: invariant this.k >= 0 failed (f.kava, line 8)\");";
-  same "near miss: no contract, no checks" (let bare = { contract with parameters = [] } in Check_texts.entry_checks "f.kava" bare ^ Check_texts.exit_checks "f.kava" bare) "";
-  same "a hand-over's poison" (Check_texts.handed_over ~file:"f.kava" ~name:"a" ~line:2)
-    "((v) => (a = $kava_poison(\"kava: a is spent: it was handed over (f.kava, line 2)\"), v))($kava_live(a))"
-
-let () =
   let roots text = Option.map Claim_sizes.roots (Claim_sizes.parse text) in
   check "a size's roots are its names" (roots "xs.length + ys.length" = Some [ "xs"; "ys" ]);
   check "a sum's roots" (roots "n + m" = Some [ "n"; "m" ]);
@@ -282,39 +223,15 @@ let () =
       (-2.5, "-2.5"); (-3., "-3"); (Float.infinity, "inf"); (Float.nan, "nan") ]
 
 let () =
-  let open Kava_types in
-  let resident =
-    Record
-      [ ("id", Whole Kava_integers.I64); ("name", Text); ("district", Text); ("age", Whole Kava_integers.I32); ("house", Whole Kava_integers.I32);
-        ("job", Text) ]
-  in
-  let day = Record [ ("sums", Array_of (Whole Kava_integers.I32)); ("residents", Array_of resident) ] in
-  let line_433 = {|  { const result = { sums, residents }; if (!(($kava_is_record(result, ["sums", "residents"]) && (Array.isArray(result.sums) && result.sums.every(($kava_item_1) => $kava_is_i32($kava_item_1))) && (Array.isArray(result.residents) && result.residents.every(($kava_item_1) => ($kava_is_record($kava_item_1, ["id", "name", "district", "age", "house", "job"]) && $kava_is_i64($kava_item_1.id) && typeof $kava_item_1.name === "string" && typeof $kava_item_1.district === "string" && $kava_is_i32($kava_item_1.age) && $kava_is_i32($kava_item_1.house) && typeof $kava_item_1.job === "string")))))) $kava_fail("kava: type result: Day failed (city.kava, line 212)"); return result; }|} in
-  let guarded = "if (!(" ^ Kava_types.check_text day "result" ^ ")) $kava_fail(" in
-  let rec holds at = at + String.length guarded <= String.length line_433 && (String.sub line_433 at (String.length guarded) = guarded || holds (at + 1)) in
-  check "a record holding arrays checks its fields at its own depth, as the seed's city.kava.checked.js:433" (holds 0);
-  same "a record holding an array" (Kava_types.check_text (Record [ ("a", Array_of Number) ]) "r")
-    "($kava_is_record(r, [\"a\"]) && (Array.isArray(r.a) && r.a.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))"
+  same "a string literal escapes quotes and backslashes" (Expression_text.string_literal "a \"b\" \\ c") "\"a \\\"b\\\" \\\\ c\"";
+  same "a line break is escaped; a tab, a CR and a byte above 127 are not"
+    (Expression_text.string_literal "a\nb\tc\rd\xc3\xa9") "\"a\\nb\tc\rd\xc3\xa9\""
 
 let () =
   same "spelling a ? (b ? c : d) : e" (expression_text "a ? (b ? c : d) : e;") "a ? (b ? c : d) : e";
   same "spelling (a+b).k = 1, its target's object bare as the Roc's" (expression_text "(a+b).k = 1;") "a + b.k = 1"
 
 let () =
-  same "test mode's call after the program" Check_texts.expects_reported "$kava_expects_reported();\n";
-  same "test mode's functions" Check_texts.expect_helpers
-    (String.concat "\n"
-       [ "function $kava_expect(place, text, check) {"; "  let held = false;"; "  let threw = \"\";"; "  try {"; "    held = check() === true;";
-         "  } catch (e) {"; "    const said = e instanceof Error ? e.message : String(e);"; "    threw = \" (it threw: \" + said + \")\";"; "  }";
-         "  if (!held) {"; "    const failure = \"expect failed (\" + place + \"): \" + text + threw;";
-         "    ($kava_expect.failures ??= []).push(failure);"; "  }"; "}"; "function $kava_expects_reported() {";
-         "  const failures = $kava_expect.failures ?? [];"; "  for (const failure of failures) console.log(failure);";
-         "  if (failures.length > 0) process.exit(1);"; "}"; "" ])
-
-let () =
-  check "a span that stops before it starts is refused"
-    (match Edits.replacement (span 3 2) "x" with _ -> false | exception Invalid_argument _ -> true);
-  check "near miss: an empty span is an insertion" (match Edits.replacement (span 3 3) "x" with Edits.Insert _ -> true | _ -> false);
   check "an index never moves back" (match Tokens.plus (at 3) (-1) with _ -> false | exception Invalid_argument _ -> true);
   check "near miss: plus 0 stays" ((Tokens.plus (at 3) 0 :> int) = 3);
   check "2^64's home, exclusive: under it a whole number in all its digits"
@@ -412,15 +329,14 @@ let () =
 let () =
   let st = state_of "a b c d" in
   let cut n = span n (n + 1) in
-  Reader_state.add_edits st ~strip_cuts:[ cut 0 ] ~checked_edits:[ Edits.insertion 0 "x" ];
-  Reader_state.with_code st Ghostly (fun () -> Reader_state.add_edits st ~strip_cuts:[ cut 2 ] ~checked_edits:[ Edits.insertion 2 "y" ]);
-  Reader_state.with_code st Clausal (fun () -> Reader_state.add_edits st ~strip_cuts:[ cut 4 ] ~checked_edits:[ Edits.insertion 4 "z" ]);
-  Reader_state.add_edits st ~strip_cuts:[ cut 6; cut 4 ] ~checked_edits:[];
+  Reader_state.add_cuts st [ cut 0 ];
+  Reader_state.with_code st Ghostly (fun () -> Reader_state.add_cuts st [ cut 2 ]);
+  Reader_state.with_code st Clausal (fun () -> Reader_state.add_cuts st [ cut 4 ]);
+  Reader_state.add_cuts st [ cut 6; cut 4 ];
   match Reader_state.read_whole st (fun () -> ()) with
-  | Error _ -> check "the edits read" false
+  | Error _ -> check "the cuts read" false
   | Ok facts ->
     check "strip cuts: ordinary code's alone, in the order given" (facts.strip_cuts = [ cut 0; cut 6; cut 4 ]);
-    check "checked edits: ordinary code's and a ghost's" (facts.checked_edits = [ Edits.insertion 0 "x"; Edits.insertion 2 "y" ]);
     check "the code restored after each" (Reader_state.code st = Ordinary)
 
 let () =
@@ -433,15 +349,12 @@ let () =
         Reader_state.set_place st (at 2);
         Reader_state.add_use st ~index:(at 1) ~name:"result" ~role:Read;
         Reader_state.open_frame st;
-        Reader_state.set_olds_count st 4;
         Reader_state.with_code st Clausal (fun () -> Reader_state.refuse st "dropped"))
   in
   same "speculating gives the refusal" (refused_why guessed) "1:5 dropped";
   check "and puts the state back as it was"
     ((Reader_state.at st :> int) = 0 && Reader_state.code st = Ordinary && not (Reader_state.is_in_function st)
-    && Reader_state.olds_count st = 0
-    && List.length (Reader_state.building st).uses = 1
-    && (Reader_state.building st).results_named = []);
+    && List.length (Reader_state.building st).uses = 1);
   let read = Reader_state.speculating st (fun () -> Reader_state.set_place st (at 1); Reader_state.add_use st ~index:(at 1) ~name:"b" ~role:Read; 7) in
   check "near miss: a read that succeeds is put back too" (read = Ok 7 && (Reader_state.at st :> int) = 0 && List.length (Reader_state.building st).uses = 1)
 
@@ -455,36 +368,29 @@ let () =
   check "added_since: the uses after the mark, in order" (List.map (fun (u : Reader_facts.use) -> u.name) added = [ "x"; "result" ]);
   check "near miss: since the empty list, every one" (List.length (Reader_state.added_since (Reader_state.building st).uses ~mark:[]) = 3);
   check "a use takes the code it stands in" (match added with [ _; u ] -> u.code = Ghostly | _ -> false);
-  check "the uses named `result`, apart" (List.length (Reader_state.building st).results_named = 2);
   check "a mark that isn't one fails loud"
     (match Reader_state.added_since [ 1; 2 ] ~mark:[ 3 ] with _ -> false | exception Invalid_argument _ -> true)
 
 let () =
   let st = state_of "x" in
-  let site n = { Reader_state.keyword = at n; returned = Bare; ending = Inserted_semicolon { end_offset = n }; next_token = at n } in
   Reader_state.open_frame st;
-  Reader_state.add_return st (site 1);
   Reader_state.open_frame st;
-  Reader_state.add_return st (site 2);
-  let inner = Reader_state.close_frame st in
-  Reader_state.add_return st (site 3);
-  let outer = Reader_state.close_frame st in
-  let keywords sites = List.map (fun (s : Reader_state.return_site) -> (s.keyword :> int)) sites in
-  check "the inner frame's returns" (keywords inner = [ 2 ]);
-  check "the outer frame's, in the order read" (keywords outer = [ 1; 3 ]);
-  check "no frame open after both close" (not (Reader_state.is_in_function st))
+  Reader_state.close_frame st;
+  check "a function is read while an outer frame is open" (Reader_state.is_in_function st);
+  Reader_state.close_frame st;
+  check "no frame open after both close" (not (Reader_state.is_in_function st));
+  check "near miss: closing a frame that isn't open fails loud" (match Reader_state.close_frame st with () -> false | exception Invalid_argument _ -> true)
 
 let () =
   let text = "f(a) requires a > 0 {\n  ghost n = 1;\n}" in
   let st = state_of text in
-  Reader_state.delete_in_both st { first = at 4; past = at 8 };
+  Reader_state.delete_stretch st { first = at 4; past = at 8 };
   Reader_state.set_place st (at 14);
   Reader_state.delete_ghost st (at 9);
   match Reader_state.read_whole st (fun () -> ()) with
   | Error _ -> check "the deletions read" false
   | Ok facts ->
-    same "strip mode: the clause and the whole ghost" (applied text (List.map Edits.cut facts.strip_cuts)) "f(a) {\n\n}";
-    same "checked mode: the clause and the ghost's word" (applied text facts.checked_edits) "f(a) {\n  n = 1;\n}"
+    same "the cuts: the clause and the whole ghost" (applied text facts.strip_cuts) "f(a) {\n\n}"
 
 let () =
   let st = state_of "x;\nexpect  y > 0;\n" in
@@ -509,8 +415,10 @@ let () =
   same "near miss: no `where`, the size is `size`" (reader_refusal "function f(xs) cost O(log n) { return 1; }")
     ("1:16 " ^ old ^ "`cost logarithmic(size)`");
   same "near miss: no `(` after `O`" (reader_refusal "function f(xs) cost O n { return 1; }") ("1:16 " ^ old ^ Reader_claims.enforced_spellings);
-  same "a claim holding `*/`" (reader_refusal "function f(xs) cost linear(xs.length /* a */) { return 1; }") "1:16 a carried addition can't hold `*/`";
-  same "near miss: a claim with none" (reader_refusal "function f(xs) cost linear(xs.length) { return 1; }") "<read>";
+  same "a claim holding a comment reads, `*/` and all" (reader_refusal "function f(xs) cost linear(xs.length /* a */) { return 1; }") "<read>";
+  same "a variable named `result` is refused, at the top level too" (reader_refusal "let a = 1;\nlet result = a;") "2:5 `result` names the value an `ensures` checks: rename this variable";
+  same "the first `result` in the source is the one named" (reader_refusal "function f(n: i32): i32 {\n  const result = n;\n  return result;\n}") "2:9 `result` names the value an `ensures` checks: rename this variable";
+  same "near miss: `result` as a field, read or written, is no variable" (reader_refusal "const o = { result: 1 };\no.result = o.result + 1;") "<read>";
   same "a `}` that closes nothing" (reader_refusal "let x = 1;\n}") "2:1 a `}` that closes nothing"
 
 let () =
@@ -526,11 +434,9 @@ let () =
 let () =
   let text = "function f(xs) { return 1; }\nsize f(n: i32): i32[] { return [n]; }\n" in
   let facts = facts_of text in
-  same "strip mode deletes the generator whole" (applied text (List.map Edits.cut facts.strip_cuts)) "function f(xs) { return 1; }\n\n";
+  same "the generator is cut whole" (applied text facts.strip_cuts) "function f(xs) { return 1; }\n\n";
   check "its typed parameter's cut is dropped for the whole" (List.length facts.strip_cuts = 1);
   check "it sizes `f`" (facts.sized_functions = [ "f" ]);
-  check "a checked build renames it"
-    (List.exists (function Edits.Replace { text = "function $kava_size_f"; _ } -> true | _ -> false) facts.checked_edits);
   same "a second generator for one function"
     (reader_refusal "size f(n) { return [n]; }\nsize f(n) { return [n]; }")
     "2:1 a second `size` generator for `f`";

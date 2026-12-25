@@ -16,39 +16,6 @@ strip_edits	11	{start=439, end=447, text=""}
 strip_edits	12	{start=448, end=456, text=""}
 strip_edits	13	{start=665, end=670, text=""}
 strip_edits	14	{start=671, end=676, text=""}
-checked_edits	31
-checked_edits	0	{start=119, end=124, text=""}
-checked_edits	1	{start=125, end=130, text=""}
-checked_edits	2	{start=135, end=141, text="{ const result ="}
-checked_edits	3	{start=148, end=148, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (calls.kava, line 3)\"); return result; }"}
-checked_edits	4	{start=180, end=185, text=""}
-checked_edits	5	{start=188, end=193, text=""}
-checked_edits	6	{start=194, end=199, text=""}
-checked_edits	7	{start=204, end=210, text="{ const result ="}
-checked_edits	8	{start=233, end=233, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (calls.kava, line 6)\"); return result; }"}
-checked_edits	9	{start=254, end=259, text=""}
-checked_edits	10	{start=260, end=265, text=""}
-checked_edits	11	{start=283, end=289, text="{ const result ="}
-checked_edits	12	{start=292, end=292, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (calls.kava, line 9)\"); return result; }"}
-checked_edits	13	{start=295, end=301, text="{ const result ="}
-checked_edits	14	{start=316, end=316, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (calls.kava, line 9)\"); return result; }"}
-checked_edits	15	{start=336, end=341, text=""}
-checked_edits	16	{start=342, end=347, text=""}
-checked_edits	17	{start=365, end=371, text="{ const result ="}
-checked_edits	18	{start=374, end=374, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (calls.kava, line 13)\"); return result; }"}
-checked_edits	19	{start=377, end=383, text="{ const result ="}
-checked_edits	20	{start=399, end=399, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (calls.kava, line 13)\"); return result; }"}
-checked_edits	21	{start=417, end=425, text=""}
-checked_edits	22	{start=428, end=436, text=""}
-checked_edits	23	{start=439, end=447, text=""}
-checked_edits	24	{start=448, end=456, text=""}
-checked_edits	25	{start=461, end=467, text="{ const result ="}
-checked_edits	26	{start=484, end=484, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (calls.kava, line 17)\"); return result; }"}
-checked_edits	27	{start=665, end=670, text=""}
-checked_edits	28	{start=671, end=676, text=""}
-checked_edits	29	{start=681, end=687, text="{ const result ="}
-checked_edits	30	{start=694, end=694, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (calls.kava, line 24)\"); return result; }"}
-body_wraps	0
 uses	41
 uses	0	{name="square", index=1, line=3, column=10, role=Bound, code=Ordinary}
 uses	1	{name="x", index=3, line=3, column=17, role=Bound, code=Ordinary}
@@ -121,13 +88,6 @@ bodies_typed	2	{first=52, past=69, typed=true}
 bodies_typed	3	{first=80, past=97, typed=true}
 bodies_typed	4	{first=116, past=127, typed=true}
 bodies_typed	5	{first=194, past=199, typed=true}
-edge_guards	6
-edge_guards	0	{name="square", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type x: i32", line=3}]}
-edge_guards	1	{name="hypotenuse_squared", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type a: i32", line=6}, {position=1, test="$kava_is_i32($kava_a[1])", what="type b: i32", line=6}]}
-edge_guards	2	{name="is_even", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type n: i32", line=9}]}
-edge_guards	3	{name="is_odd", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type n: i32", line=13}]}
-edge_guards	4	{name="mean", guards=[{position=0, test="typeof $kava_a[0] === \"number\"", what="type a: number", line=17}, {position=1, test="typeof $kava_a[1] === \"number\"", what="type b: number", line=17}, {position=2, test="typeof $kava_a[2] === \"number\"", what="type c: number", line=17}]}
-edge_guards	5	{name="triple", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type x: i32", line=24}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

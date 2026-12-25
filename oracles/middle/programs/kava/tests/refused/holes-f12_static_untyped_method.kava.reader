@@ -3,11 +3,6 @@ file	"holes-f12_static_untyped_method.kava"
 strip_edits	2
 strip_edits	0	{start=15, end=20, text=""}
 strip_edits	1	{start=76, end=83, text=""}
-checked_edits	3
-checked_edits	0	{start=15, end=20, text=""}
-checked_edits	1	{start=76, end=83, text=""}
-checked_edits	2	{start=89, end=89, text=" if (!((Array.isArray(XS) && XS.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type XS: i64[] failed (holes-f12_static_untyped_method.kava, line 7)\");"}
-body_wraps	0
 uses	11
 uses	0	{name="Box", index=1, line=1, column=7, role=Bound, code=Ordinary}
 uses	1	{name="a", index=12, line=3, column=14, role=Bound, code=Ordinary}
@@ -36,7 +31,6 @@ sizes	0
 functions	0
 bodies_typed	1
 bodies_typed	0	{first=15, past=21, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

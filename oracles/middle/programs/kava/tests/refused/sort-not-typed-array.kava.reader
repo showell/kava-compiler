@@ -2,10 +2,6 @@ kava-reader 1
 file	"sort-not-typed-array.kava"
 strip_edits	1
 strip_edits	0	{start=342, end=347, text=""}
-checked_edits	2
-checked_edits	0	{start=342, end=347, text=""}
-checked_edits	1	{start=378, end=378, text=" if (!($kava_is_i32(order))) $kava_fail(\"kava: type order: i32 failed (sort-not-typed-array.kava, line 6)\");"}
-body_wraps	0
 uses	12
 uses	0	{name="shelf", index=1, line=5, column=7, role=Bound, code=Ordinary}
 uses	1	{name="compare", index=6, line=5, column=22, role=Bound, code=Ordinary}
@@ -38,7 +34,6 @@ functions	0
 bodies_typed	2
 bodies_typed	0	{first=9, past=17, typed=false}
 bodies_typed	1	{first=35, past=38, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

@@ -2,10 +2,6 @@ kava-reader 1
 file	"type-no-result.kava"
 strip_edits	1
 strip_edits	0	{start=42, end=50, text=""}
-checked_edits	2
-checked_edits	0	{start=42, end=50, text=""}
-checked_edits	1	{start=60, end=60, text=" if (!(typeof rows === \"number\")) $kava_fail(\"kava: type rows: number failed (type-no-result.kava, line 4)\");"}
-body_wraps	0
 uses	5
 uses	0	{name="load", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="rows", index=10, line=4, column=7, role=Bound, code=Ordinary}
@@ -28,7 +24,6 @@ functions	1
 functions	0	{name="load", first=5, past=8}
 bodies_typed	1
 bodies_typed	0	{first=5, past=8, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

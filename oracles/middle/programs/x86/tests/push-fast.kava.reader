@@ -1,8 +1,6 @@
 kava-reader 1
 file	"push-fast.kava"
 strip_edits	0
-checked_edits	0
-body_wraps	0
 uses	180
 uses	0	{name="pushed", index=1, line=6, column=10, role=Bound, code=Ordinary}
 uses	1	{name="a", index=3, line=6, column=17, role=Bound, code=Ordinary}
@@ -238,7 +236,6 @@ bodies_typed	3
 bodies_typed	0	{first=8, past=16, typed=false}
 bodies_typed	1	{first=464, past=471, typed=false}
 bodies_typed	2	{first=477, past=493, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

@@ -1,8 +1,6 @@
 kava-reader 1
 file	"bitwise-value-words.kava"
 strip_edits	0
-checked_edits	0
-body_wraps	0
 uses	157
 uses	0	{name="values", index=1, line=7, column=7, role=Bound, code=Ordinary}
 uses	1	{name="NaN", index=24, line=7, column=61, role=Read, code=Ordinary}
@@ -224,7 +222,6 @@ bodies_typed	4	{first=197, past=200, typed=false}
 bodies_typed	5	{first=207, past=210, typed=false}
 bodies_typed	6	{first=217, past=219, typed=false}
 bodies_typed	7	{first=543, past=558, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

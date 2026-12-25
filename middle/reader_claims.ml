@@ -24,17 +24,11 @@ let enforced_spellings =
 
 let classes_named lead = lead ^ ": write " ^ enforced_spellings
 
-let has_comment_close text : bool =
-  let rec from i = i + 1 < String.length text && ((text.[i] = '*' && text.[i + 1] = '/') || from (i + 1)) in
-  from 0
-
-let carry st ~first ~past ~side =
+let cut_claim st ~first ~past ~side =
   let tokens = S.tokens st in
   let start = Tokens.start_offset tokens first in
   let stop = Tokens.end_offset tokens (Tokens.previous past) in
-  if has_comment_close (String.sub (S.text st) start (stop - start)) then S.refuse_at st first "a carried addition can't hold `*/`";
-  let cut = Edits.deletion (S.text st) { start; stop } side in
-  S.add_edits st ~strip_cuts:[ cut ] ~checked_edits:[ Edits.insertion start "/* "; Edits.insertion stop " */" ]
+  S.add_cuts st [ Edits.deletion (S.text st) { start; stop } side ]
 
 let ported_spelling claim size =
   let sized word = "`cost " ^ word ^ "(" ^ size ^ ")`" in

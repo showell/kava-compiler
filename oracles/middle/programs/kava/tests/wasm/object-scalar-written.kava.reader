@@ -11,26 +11,6 @@ strip_edits	6	{start=621, end=626, text=""}
 strip_edits	7	{start=655, end=679, text=""}
 strip_edits	8	{start=732, end=752, text=""}
 strip_edits	9	{start=788, end=808, text=""}
-checked_edits	18
-checked_edits	0	{start=267, end=272, text=""}
-checked_edits	1	{start=273, end=278, text=""}
-checked_edits	2	{start=290, end=325, text=""}
-checked_edits	3	{start=356, end=356, text=" if (!(($kava_is_record(s, [\"x\", \"y\", \"done\"]) && $kava_is_i32(s.x) && $kava_is_i32(s.y) && typeof s.done === \"boolean\"))) $kava_fail(\"kava: type s: { x: i32, y: i32, done: boolean } failed (object-scalar-written.kava, line 6)\");"}
-checked_edits	4	{start=369, end=374, text=""}
-checked_edits	5	{start=442, end=447, text=""}
-checked_edits	6	{start=454, end=454, text=" if (!($kava_is_i32(was))) $kava_fail(\"kava: type was: i32 failed (object-scalar-written.kava, line 10)\");"}
-checked_edits	7	{start=580, end=586, text="{ const result ="}
-checked_edits	8	{start=591, end=591, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (object-scalar-written.kava, line 5)\"); return result; }"}
-checked_edits	9	{start=600, end=605, text=""}
-checked_edits	10	{start=610, end=610, text=" if (!($kava_is_i32(t))) $kava_fail(\"kava: type t: i32 failed (object-scalar-written.kava, line 20)\");"}
-checked_edits	11	{start=621, end=626, text=""}
-checked_edits	12	{start=655, end=679, text=""}
-checked_edits	13	{start=701, end=701, text=" if (!(($kava_is_record(c, [\"n\", \"twice\"]) && $kava_is_i32(c.n) && $kava_is_i32(c.twice)))) $kava_fail(\"kava: type c: { n: i32, twice: i32 } failed (object-scalar-written.kava, line 22)\");"}
-checked_edits	14	{start=732, end=752, text=""}
-checked_edits	15	{start=778, end=778, text=" if (!(($kava_is_record(d, [\"a\", \"b\"]) && $kava_is_i32(d.a) && $kava_is_i32(d.b)))) $kava_fail(\"kava: type d: { a: i32, b: i32 } failed (object-scalar-written.kava, line 24)\");"}
-checked_edits	16	{start=788, end=808, text=""}
-checked_edits	17	{start=830, end=830, text=" if (!(($kava_is_record(e, [\"a\", \"b\"]) && $kava_is_i32(e.a) && $kava_is_i32(e.b)))) $kava_fail(\"kava: type e: { a: i32, b: i32 } failed (object-scalar-written.kava, line 25)\");"}
-body_wraps	0
 uses	73
 uses	0	{name="walk", index=1, line=5, column=10, role=Bound, code=Ordinary}
 uses	1	{name="n", index=3, line=5, column=15, role=Bound, code=Ordinary}
@@ -130,8 +110,6 @@ functions	1
 functions	0	{name="walk", first=10, past=142}
 bodies_typed	1
 bodies_typed	0	{first=10, past=142, typed=true}
-edge_guards	1
-edge_guards	0	{name="walk", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type n: i32", line=5}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

@@ -1,8 +1,6 @@
 kava-reader 1
 file	"array-booleans.kava"
 strip_edits	0
-checked_edits	0
-body_wraps	0
 uses	61
 uses	0	{name="sieve", index=1, line=3, column=10, role=Bound, code=Ordinary}
 uses	1	{name="n", index=3, line=3, column=16, role=Bound, code=Ordinary}
@@ -98,7 +96,6 @@ functions	1
 functions	0	{name="sieve", first=6, past=91}
 bodies_typed	1
 bodies_typed	0	{first=6, past=91, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

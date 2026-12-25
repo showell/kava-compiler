@@ -22,38 +22,6 @@ strip_edits	17	{start=1221, end=1227, text=""}
 strip_edits	18	{start=1272, end=1277, text=""}
 strip_edits	19	{start=1469, end=1477, text=""}
 strip_edits	20	{start=1489, end=1493, text=""}
-checked_edits	30
-checked_edits	0	{start=556, end=562, text=""}
-checked_edits	1	{start=566, end=576, text=""}
-checked_edits	2	{start=582, end=590, text=""}
-checked_edits	3	{start=591, end=597, text=""}
-checked_edits	4	{start=706, end=711, text=""}
-checked_edits	5	{start=715, end=725, text=""}
-checked_edits	6	{start=731, end=739, text=""}
-checked_edits	7	{start=740, end=745, text=""}
-checked_edits	8	{start=755, end=760, text=""}
-checked_edits	9	{start=765, end=765, text=" if (!($kava_is_i64(n))) $kava_fail(\"kava: type n: i64 failed (shopping_cart_ownership.kava, line 17)\");"}
-checked_edits	10	{start=747, end=747, text=" cart = $kava_lend(cart, \"kava: lent cart failed: it was written (shopping_cart_ownership.kava, line 16)\");"}
-checked_edits	11	{start=934, end=940, text="{ const result ="}
-checked_edits	12	{start=943, end=943, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (shopping_cart_ownership.kava, line 16)\"); return result; }"}
-checked_edits	13	{start=1016, end=1020, text=""}
-checked_edits	14	{start=1024, end=1034, text=""}
-checked_edits	15	{start=1035, end=1043, text=""}
-checked_edits	16	{start=1048, end=1052, text=""}
-checked_edits	17	{start=1116, end=1122, text="{ const result ="}
-checked_edits	18	{start=1131, end=1131, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (shopping_cart_ownership.kava, line 25)\"); return result; }"}
-checked_edits	19	{start=1135, end=1139, text=""}
-checked_edits	20	{start=1147, end=1157, text=""}
-checked_edits	21	{start=1163, end=1163, text=" if (!((Array.isArray(cart) && cart.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type cart: string[] failed (shopping_cart_ownership.kava, line 31)\");"}
-checked_edits	22	{start=1168, end=1174, text=""}
-checked_edits	23	{start=1195, end=1201, text=""}
-checked_edits	24	{start=1221, end=1227, text=""}
-checked_edits	25	{start=1272, end=1277, text="$kava_lend("}
-checked_edits	26	{start=1281, end=1281, text=", \"kava: lent cart failed: it was written (shopping_cart_ownership.kava, line 35)\")"}
-checked_edits	27	{start=1469, end=1477, text=""}
-checked_edits	28	{start=1489, end=1497, text="((v) => (cart = $kava_poison(\"kava: cart is spent: it was handed over (shopping_cart_ownership.kava, line 39)\"), v))($kava_live(cart))"}
-checked_edits	29	{start=1499, end=1499, text=" if (!(typeof receipt === \"string\")) $kava_fail(\"kava: type receipt: string failed (shopping_cart_ownership.kava, line 39)\");"}
-body_wraps	0
 uses	42
 uses	0	{name="add", index=1, line=11, column=10, role=Bound, code=Ordinary}
 uses	1	{name="cart", index=4, line=11, column=20, role=Bound, code=Ordinary}
@@ -127,10 +95,6 @@ bodies_typed	3
 bodies_typed	0	{first=17, past=24, typed=true}
 bodies_typed	1	{first=42, past=68, typed=true}
 bodies_typed	2	{first=82, past=104, typed=true}
-edge_guards	3
-edge_guards	0	{name="add", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => typeof $kava_item_1 === \"string\"))", what="type cart: string[]", line=11}, {position=1, test="typeof $kava_a[1] === \"string\"", what="type item: string", line=11}]}
-edge_guards	1	{name="count", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => typeof $kava_item_1 === \"string\"))", what="type cart: string[]", line=16}, {position=1, test="typeof $kava_a[1] === \"string\"", what="type item: string", line=16}]}
-edge_guards	2	{name="checkout", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => typeof $kava_item_1 === \"string\"))", what="type cart: string[]", line=25}]}
 owned_declared	2
 owned_declared	0	{index=84, fixed=false}
 owned_declared	1	{index=107, fixed=false}

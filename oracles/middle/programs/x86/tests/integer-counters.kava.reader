@@ -1,8 +1,6 @@
 kava-reader 1
 file	"integer-counters.kava"
 strip_edits	0
-checked_edits	0
-body_wraps	0
 uses	195
 uses	0	{name="counted", index=1, line=11, column=10, role=Bound, code=Ordinary}
 uses	1	{name="a", index=3, line=11, column=18, role=Bound, code=Ordinary}
@@ -288,7 +286,6 @@ bodies_typed	4	{first=508, past=511, typed=false}
 bodies_typed	5	{first=383, past=514, typed=false}
 bodies_typed	6	{first=521, past=653, typed=false}
 bodies_typed	7	{first=659, past=729, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

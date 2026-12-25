@@ -15,36 +15,6 @@ strip_edits	10	{start=1481, end=1486, text=""}
 strip_edits	11	{start=1521, end=1527, text=""}
 strip_edits	12	{start=1661, end=1679, text=""}
 strip_edits	13	{start=1922, end=1929, text=""}
-checked_edits	28
-checked_edits	0	{start=456, end=461, text=""}
-checked_edits	1	{start=462, end=467, text=""}
-checked_edits	2	{start=472, end=478, text="{ const result ="}
-checked_edits	3	{start=481, end=481, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (integer-reads.kava, line 7)\"); return result; }"}
-checked_edits	4	{start=501, end=506, text=""}
-checked_edits	5	{start=507, end=512, text=""}
-checked_edits	6	{start=517, end=523, text="{ const result ="}
-checked_edits	7	{start=526, end=526, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (integer-reads.kava, line 10)\"); return result; }"}
-checked_edits	8	{start=538, end=543, text=""}
-checked_edits	9	{start=563, end=563, text=" if (!($kava_is_i64(top))) $kava_fail(\"kava: type top: i64 failed (integer-reads.kava, line 13)\");"}
-checked_edits	10	{start=868, end=875, text=""}
-checked_edits	11	{start=900, end=900, text=" if (!((Array.isArray(wide) && wide.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type wide: i64[] failed (integer-reads.kava, line 20)\");"}
-checked_edits	12	{start=1037, end=1044, text=""}
-checked_edits	13	{start=1080, end=1080, text=" if (!((Array.isArray(narrow) && narrow.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail(\"kava: type narrow: i32[] failed (integer-reads.kava, line 22)\");"}
-checked_edits	14	{start=1218, end=1223, text=""}
-checked_edits	15	{start=1228, end=1228, text=" if (!($kava_is_i64(total))) $kava_fail(\"kava: type total: i64 failed (integer-reads.kava, line 26)\");"}
-checked_edits	16	{start=1295, end=1300, text=""}
-checked_edits	17	{start=1305, end=1305, text=" if (!($kava_is_i32(small))) $kava_fail(\"kava: type small: i32 failed (integer-reads.kava, line 30)\");"}
-checked_edits	18	{start=1462, end=1467, text=""}
-checked_edits	19	{start=1481, end=1486, text=""}
-checked_edits	20	{start=1503, end=1503, text=" if (!($kava_is_i64(count))) $kava_fail(\"kava: type count: i64 failed (integer-reads.kava, line 38)\");"}
-checked_edits	21	{start=1521, end=1527, text=""}
-checked_edits	22	{start=1573, end=1579, text="{ const result ="}
-checked_edits	23	{start=1594, end=1594, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (integer-reads.kava, line 37)\"); return result; }"}
-checked_edits	24	{start=1661, end=1679, text=""}
-checked_edits	25	{start=1692, end=1692, text=" if (!((sizes instanceof Map && Array.from(sizes).every(([$kava_key_1, $kava_value_1]) => typeof $kava_key_1 === \"string\" && $kava_is_i64($kava_value_1))))) $kava_fail(\"kava: type sizes: Map<string, i64> failed (integer-reads.kava, line 48)\");"}
-checked_edits	26	{start=1922, end=1929, text=""}
-checked_edits	27	{start=1971, end=1971, text=" if (!((Array.isArray(copied) && copied.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type copied: i64[] failed (integer-reads.kava, line 54)\");"}
-body_wraps	0
 uses	108
 uses	0	{name="kept", index=1, line=7, column=10, role=Bound, code=Ordinary}
 uses	1	{name="x", index=3, line=7, column=15, role=Bound, code=Ordinary}
@@ -203,9 +173,6 @@ bodies_typed	1	{first=24, past=27, typed=true}
 bodies_typed	2	{first=334, past=340, typed=true}
 bodies_typed	3	{first=313, past=353, typed=true}
 bodies_typed	4	{first=506, past=516, typed=false}
-edge_guards	2
-edge_guards	0	{name="kept", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type x: i64", line=7}]}
-edge_guards	1	{name="kept32", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type x: i32", line=10}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

@@ -2,10 +2,6 @@ kava-reader 1
 file	"take-in-closure.kava"
 strip_edits	1
 strip_edits	0	{start=70, end=74, text=""}
-checked_edits	2
-checked_edits	0	{start=70, end=74, text=""}
-checked_edits	1	{start=74, end=79, text="let"}
-body_wraps	0
 uses	10
 uses	0	{name="m", index=2, line=2, column=11, role=Bound, code=Ordinary}
 uses	1	{name="Map", index=5, line=2, column=19, role=Read, code=Ordinary}
@@ -33,7 +29,6 @@ sizes	0
 functions	0
 bodies_typed	1
 bodies_typed	0	{first=33, past=39, typed=false}
-edge_guards	0
 owned_declared	1
 owned_declared	0	{index=2, fixed=true}
 parameter_holds	0

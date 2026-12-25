@@ -6,17 +6,6 @@ strip_edits	1	{start=151, end=156, text=""}
 strip_edits	2	{start=156, end=181, text=""}
 strip_edits	3	{start=191, end=196, text=""}
 strip_edits	4	{start=290, end=350, text=""}
-checked_edits	9
-checked_edits	0	{start=136, end=150, text=""}
-checked_edits	1	{start=151, end=156, text=""}
-checked_edits	2	{start=157, end=157, text="/* "}
-checked_edits	3	{start=181, end=181, text=" */"}
-checked_edits	4	{start=191, end=196, text=""}
-checked_edits	5	{start=201, end=201, text=" if (!($kava_is_i64(t))) $kava_fail(\"kava: type t: i64 failed (cost-pattern-default-object.kava, line 4)\");"}
-checked_edits	6	{start=277, end=283, text="{ const result ="}
-checked_edits	7	{start=286, end=286, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-pattern-default-object.kava, line 3)\"); return result; }"}
-checked_edits	8	{start=290, end=300, text="function $kava_size_keyed"}
-body_wraps	0
 uses	19
 uses	0	{name="keyed", index=1, line=3, column=10, role=Bound, code=Ordinary}
 uses	1	{name="objs", index=3, line=3, column=16, role=Bound, code=Ordinary}
@@ -53,7 +42,7 @@ sites	2
 sites	0	{index=42, kind=Called("index_of")}
 sites	1	{index=74, kind=Called("map")}
 cost_claims	1
-cost_claims	0	{name="keyed", claim={over=Over({class=Linear, size={text="objs.length", terms=[Plain({root="objs", measure=Length})]}}), token=15, line=3, column=41}, body=Framed({open=183, close=287}), kind=Function, parameters=[{name=Named("objs"), shape=Typed(Items(Record([("j", i64)])), "{ j: i64 }[]"), hold=Shared, rest=false, line=3, index=3}], result_said=true, bound_to=""}
+cost_claims	0	{name="keyed", claim={over=Over({class=Linear, size={text="objs.length", terms=[Plain({root="objs", measure=Length})]}}), token=15, line=3, column=41}, body=Framed({open=183, close=287}), kind=Function, parameters=[{name=Named("objs"), shape=Typed(Items(Record([("j", i64)])), "{ j: i64 }[]"), hold=Shared, rest=false, index=3}], result_said=true, bound_to=""}
 loop_claims	0
 sizes	1
 sizes	0	"keyed"
@@ -63,8 +52,6 @@ bodies_typed	3
 bodies_typed	0	{first=23, past=60, typed=true}
 bodies_typed	1	{first=79, past=86, typed=false}
 bodies_typed	2	{first=67, past=89, typed=false}
-edge_guards	1
-edge_guards	0	{name="keyed", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"j\"]) && $kava_is_i64($kava_item_1.j))))", what="type objs: { j: i64 }[]", line=3}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

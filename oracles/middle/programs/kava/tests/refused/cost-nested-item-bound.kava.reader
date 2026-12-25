@@ -7,18 +7,6 @@ strip_edits	2	{start=30, end=56, text=""}
 strip_edits	3	{start=66, end=71, text=""}
 strip_edits	4	{start=115, end=120, text=""}
 strip_edits	5	{start=161, end=212, text=""}
-checked_edits	10
-checked_edits	0	{start=17, end=24, text=""}
-checked_edits	1	{start=25, end=30, text=""}
-checked_edits	2	{start=31, end=31, text="/* "}
-checked_edits	3	{start=56, end=56, text=" */"}
-checked_edits	4	{start=66, end=71, text=""}
-checked_edits	5	{start=76, end=76, text=" if (!($kava_is_i32(t))) $kava_fail(\"kava: type t: i32 failed (cost-nested-item-bound.kava, line 2)\");"}
-checked_edits	6	{start=115, end=120, text=""}
-checked_edits	7	{start=149, end=155, text="{ const result ="}
-checked_edits	8	{start=158, end=158, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (cost-nested-item-bound.kava, line 1)\"); return result; }"}
-checked_edits	9	{start=161, end=171, text="function $kava_size_spans"}
-body_wraps	0
 uses	19
 uses	0	{name="spans", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=1, column=16, role=Bound, code=Ordinary}
@@ -56,7 +44,7 @@ loop_bodies	1	{line=3, first=33, past=54}
 sites	1
 sites	0	{index=71, kind=Called("map")}
 cost_claims	1
-cost_claims	0	{name="spans", claim={over=Over({class=Quadratic, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=11, line=1, column=32}, body=Framed({open=58, close=159}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i32), "i32[]"), hold=Shared, rest=false, line=1, index=3}], result_said=true, bound_to=""}
+cost_claims	0	{name="spans", claim={over=Over({class=Quadratic, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=11, line=1, column=32}, body=Framed({open=58, close=159}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i32), "i32[]"), hold=Shared, rest=false, index=3}], result_said=true, bound_to=""}
 loop_claims	0
 sizes	1
 sizes	0	"spans"
@@ -66,8 +54,6 @@ bodies_typed	3
 bodies_typed	0	{first=19, past=57, typed=true}
 bodies_typed	1	{first=76, past=77, typed=false}
 bodies_typed	2	{first=64, past=80, typed=false}
-edge_guards	1
-edge_guards	0	{name="spans", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i32($kava_item_1)))", what="type xs: i32[]", line=1}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

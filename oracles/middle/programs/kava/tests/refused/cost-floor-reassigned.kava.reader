@@ -11,24 +11,6 @@ strip_edits	6	{start=163, end=168, text=""}
 strip_edits	7	{start=209, end=214, text=""}
 strip_edits	8	{start=267, end=272, text=""}
 strip_edits	9	{start=337, end=478, text=""}
-checked_edits	16
-checked_edits	0	{start=20, end=31, text=""}
-checked_edits	1	{start=38, end=43, text=""}
-checked_edits	2	{start=44, end=49, text=""}
-checked_edits	3	{start=50, end=50, text="/* "}
-checked_edits	4	{start=86, end=86, text=" */"}
-checked_edits	5	{start=100, end=105, text=""}
-checked_edits	6	{start=110, end=110, text=" if (!($kava_is_i64(count))) $kava_fail(\"kava: type count: i64 failed (cost-floor-reassigned.kava, line 2)\");"}
-checked_edits	7	{start=129, end=134, text=""}
-checked_edits	8	{start=150, end=150, text=" if (!($kava_is_i64(cell_count))) $kava_fail(\"kava: type cell_count: i64 failed (cost-floor-reassigned.kava, line 3)\");"}
-checked_edits	9	{start=163, end=168, text=""}
-checked_edits	10	{start=209, end=214, text=""}
-checked_edits	11	{start=227, end=227, text=" if (!($kava_is_i64(left))) $kava_fail(\"kava: type left: i64 failed (cost-floor-reassigned.kava, line 5)\");"}
-checked_edits	12	{start=267, end=272, text=""}
-checked_edits	13	{start=320, end=326, text="{ const result ="}
-checked_edits	14	{start=333, end=333, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-floor-reassigned.kava, line 1)\"); return result; }"}
-checked_edits	15	{start=337, end=347, text="function $kava_size_pairs"}
-body_wraps	0
 uses	40
 uses	0	{name="pairs", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="cells", index=3, line=1, column=16, role=Bound, code=Ordinary}
@@ -90,7 +72,7 @@ loop_bodies	2	{line=15, first=132, past=139}
 sites	1
 sites	0	{index=134, kind=Called("push")}
 cost_claims	1
-cost_claims	0	{name="pairs", claim={over=Over({class=Quadratic, size={text="cells.length + width", terms=[Plain({root="cells", measure=Length}), Plain({root="width", measure=Value})]}}), token=15, line=1, column=51}, body=Framed({open=88, close=334}), kind=Function, parameters=[{name=Named("cells"), shape=Typed(Items(boolean), "boolean[]"), hold=Shared, rest=false, line=1, index=3}, {name=Named("width"), shape=Typed(i64, "i64"), hold=Shared, rest=false, line=1, index=9}], result_said=true, bound_to=""}
+cost_claims	0	{name="pairs", claim={over=Over({class=Quadratic, size={text="cells.length + width", terms=[Plain({root="cells", measure=Length}), Plain({root="width", measure=Value})]}}), token=15, line=1, column=51}, body=Framed({open=88, close=334}), kind=Function, parameters=[{name=Named("cells"), shape=Typed(Items(boolean), "boolean[]"), hold=Shared, rest=false, index=3}, {name=Named("width"), shape=Typed(i64, "i64"), hold=Shared, rest=false, index=9}], result_said=true, bound_to=""}
 loop_claims	0
 sizes	1
 sizes	0	"pairs"
@@ -99,8 +81,6 @@ functions	0	{name="pairs", first=25, past=96}
 bodies_typed	2
 bodies_typed	0	{first=25, past=96, typed=true}
 bodies_typed	1	{first=103, past=146, typed=false}
-edge_guards	1
-edge_guards	0	{name="pairs", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => typeof $kava_item_1 === \"boolean\"))", what="type cells: boolean[]", line=1}, {position=1, test="$kava_is_i64($kava_a[1])", what="type width: i64", line=1}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

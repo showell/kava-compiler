@@ -3,12 +3,6 @@ file	"inferred-array-place.kava"
 strip_edits	2
 strip_edits	0	{start=130, end=140, text=""}
 strip_edits	1	{start=141, end=149, text=""}
-checked_edits	4
-checked_edits	0	{start=130, end=140, text=""}
-checked_edits	1	{start=141, end=149, text=""}
-checked_edits	2	{start=154, end=160, text="{ const result ="}
-checked_edits	3	{start=173, end=173, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (inferred-array-place.kava, line 3)\"); return result; }"}
-body_wraps	0
 uses	8
 uses	0	{name="first", index=1, line=3, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=3, column=16, role=Bound, code=Ordinary}
@@ -35,8 +29,6 @@ functions	1
 functions	0	{name="first", first=12, past=20}
 bodies_typed	1
 bodies_typed	0	{first=12, past=20, typed=true}
-edge_guards	1
-edge_guards	0	{name="first", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => typeof $kava_item_1 === \"string\"))", what="type xs: string[]", line=3}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

@@ -1,8 +1,6 @@
 kava-reader 1
 file	"inline-arity-more.kava"
 strip_edits	0
-checked_edits	0
-body_wraps	0
 uses	32
 uses	0	{name="pair", index=1, line=3, column=10, role=Bound, code=Ordinary}
 uses	1	{name="a", index=3, line=3, column=15, role=Bound, code=Ordinary}
@@ -60,7 +58,6 @@ functions	1	{name="more", first=28, past=75}
 bodies_typed	2
 bodies_typed	0	{first=8, past=19, typed=false}
 bodies_typed	1	{first=28, past=75, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

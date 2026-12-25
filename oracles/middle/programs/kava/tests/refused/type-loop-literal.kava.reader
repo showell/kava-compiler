@@ -3,13 +3,6 @@ file	"type-loop-literal.kava"
 strip_edits	2
 strip_edits	0	{start=16, end=21, text=""}
 strip_edits	1	{start=31, end=36, text=""}
-checked_edits	5
-checked_edits	0	{start=16, end=21, text=""}
-checked_edits	1	{start=31, end=36, text=""}
-checked_edits	2	{start=41, end=41, text=" if (!($kava_is_i32(t))) $kava_fail(\"kava: type t: i32 failed (type-loop-literal.kava, line 2)\");"}
-checked_edits	3	{start=84, end=90, text="{ const result ="}
-checked_edits	4	{start=93, end=93, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (type-loop-literal.kava, line 1)\"); return result; }"}
-body_wraps	0
 uses	9
 uses	0	{name="total", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="t", index=8, line=2, column=7, role=Bound, code=Ordinary}
@@ -39,7 +32,6 @@ functions	1
 functions	0	{name="total", first=7, past=36}
 bodies_typed	1
 bodies_typed	0	{first=7, past=36, typed=true}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

@@ -1,8 +1,6 @@
 kava-reader 1
 file	"versioned-loops.kava"
 strip_edits	0
-checked_edits	0
-body_wraps	0
 uses	190
 uses	0	{name="sum_from", index=1, line=7, column=10, role=Bound, code=Ordinary}
 uses	1	{name="o", index=3, line=7, column=19, role=Bound, code=Ordinary}
@@ -262,7 +260,6 @@ bodies_typed	2	{first=552, past=600, typed=false}
 bodies_typed	3	{first=667, past=737, typed=false}
 bodies_typed	4	{first=782, past=794, typed=false}
 bodies_typed	5	{first=801, past=859, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

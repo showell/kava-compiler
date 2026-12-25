@@ -5,13 +5,6 @@ strip_edits	0	{start=193, end=226, text=""}
 strip_edits	1	{start=234, end=239, text=""}
 strip_edits	2	{start=240, end=246, text=""}
 strip_edits	3	{start=294, end=327, text=""}
-checked_edits	5
-checked_edits	0	{start=193, end=226, text=""}
-checked_edits	1	{start=234, end=239, text=""}
-checked_edits	2	{start=240, end=246, text=""}
-checked_edits	3	{start=294, end=327, text=""}
-checked_edits	4	{start=359, end=359, text=" if (!(($kava_is_record(account, [\"owner\", \"balance\"]) && typeof account.owner === \"string\" && $kava_is_i64(account.balance)))) $kava_fail(\"kava: type account: { owner: string, balance: i64 } failed (trap-field.kava, line 7)\");"}
-body_wraps	0
 uses	17
 uses	0	{name="credit", index=1, line=3, column=10, role=Bound, code=Ordinary}
 uses	1	{name="account", index=3, line=3, column=17, role=Bound, code=Ordinary}
@@ -46,8 +39,6 @@ functions	1
 functions	0	{name="credit", first=22, past=28}
 bodies_typed	1
 bodies_typed	0	{first=22, past=28, typed=true}
-edge_guards	1
-edge_guards	0	{name="credit", guards=[{position=0, test="($kava_is_record($kava_a[0], [\"owner\", \"balance\"]) && typeof $kava_a[0].owner === \"string\" && $kava_is_i64($kava_a[0].balance))", what="type account: { owner: string, balance: i64 }", line=3}, {position=1, test="$kava_is_i64($kava_a[1])", what="type amount: i64", line=3}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

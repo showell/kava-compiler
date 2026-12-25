@@ -8,20 +8,6 @@ strip_edits	3	{start=743, end=752, text=""}
 strip_edits	4	{start=753, end=761, text=""}
 strip_edits	5	{start=799, end=807, text=""}
 strip_edits	6	{start=824, end=829, text=""}
-checked_edits	12
-checked_edits	0	{start=340, end=345, text=""}
-checked_edits	1	{start=351, end=351, text=" if (!($kava_is_i32(n))) $kava_fail(\"kava: type n: i32 failed (template-literals.kava, line 6)\");"}
-checked_edits	2	{start=359, end=367, text=""}
-checked_edits	3	{start=376, end=376, text=" if (!(typeof s === \"string\")) $kava_fail(\"kava: type s: string failed (template-literals.kava, line 7)\");"}
-checked_edits	4	{start=730, end=738, text=""}
-checked_edits	5	{start=743, end=752, text=""}
-checked_edits	6	{start=753, end=761, text=""}
-checked_edits	7	{start=766, end=772, text="{ const result ="}
-checked_edits	8	{start=789, end=789, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (template-literals.kava, line 14)\"); return result; }"}
-checked_edits	9	{start=799, end=807, text=""}
-checked_edits	10	{start=813, end=813, text=" if (!(typeof row === \"string\")) $kava_fail(\"kava: type row: string failed (template-literals.kava, line 17)\");"}
-checked_edits	11	{start=824, end=829, text=""}
-body_wraps	0
 uses	41
 uses	0	{name="n", index=1, line=6, column=7, role=Bound, code=Ordinary}
 uses	1	{name="s", index=8, line=7, column=7, role=Bound, code=Ordinary}
@@ -83,8 +69,6 @@ functions	1
 functions	0	{name="label", first=130, past=137}
 bodies_typed	1
 bodies_typed	0	{first=130, past=137, typed=true}
-edge_guards	1
-edge_guards	0	{name="label", guards=[{position=0, test="typeof $kava_a[0] === \"number\"", what="type x: number", line=14}, {position=1, test="typeof $kava_a[1] === \"boolean\"", what="type big: boolean", line=14}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

@@ -29,4 +29,3 @@ val tagged_variant : union -> string -> variant option
 
 val equal : shape -> shape -> bool
 
-val check_text : shape -> string -> string

@@ -1,8 +1,6 @@
 kava-reader 1
 file	"frame-values.kava"
 strip_edits	0
-checked_edits	0
-body_wraps	0
 uses	138
 uses	0	{name="copies", index=1, line=12, column=10, role=Bound, code=Ordinary}
 uses	1	{name="a", index=3, line=12, column=17, role=Bound, code=Ordinary}
@@ -201,7 +199,6 @@ bodies_typed	5	{first=214, past=292, typed=false}
 bodies_typed	6	{first=299, past=350, typed=false}
 bodies_typed	7	{first=439, past=442, typed=false}
 bodies_typed	8	{first=452, past=454, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

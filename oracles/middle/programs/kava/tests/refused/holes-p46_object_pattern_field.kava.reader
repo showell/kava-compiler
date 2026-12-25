@@ -3,13 +3,6 @@ file	"holes-p46_object_pattern_field.kava"
 strip_edits	2
 strip_edits	0	{start=12, end=17, text=""}
 strip_edits	1	{start=29, end=41, text=""}
-checked_edits	5
-checked_edits	0	{start=12, end=17, text=""}
-checked_edits	1	{start=29, end=41, text=""}
-checked_edits	2	{start=53, end=53, text=" if (!(($kava_is_record(r, [\"a\"]) && $kava_is_i64(r.a)))) $kava_fail(\"kava: type r: { a: i64 } failed (holes-p46_object_pattern_field.kava, line 2)\");"}
-checked_edits	3	{start=85, end=91, text="{ const result ="}
-checked_edits	4	{start=96, end=96, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (holes-p46_object_pattern_field.kava, line 1)\"); return result; }"}
-body_wraps	0
 uses	8
 uses	0	{name="g", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="r", index=8, line=2, column=9, role=Bound, code=Ordinary}
@@ -35,7 +28,6 @@ functions	1
 functions	0	{name="g", first=7, past=43}
 bodies_typed	1
 bodies_typed	0	{first=7, past=43, typed=true}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

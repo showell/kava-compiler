@@ -1,8 +1,6 @@
 kava-reader 1
 file	"integer-floor.kava"
 strip_edits	0
-checked_edits	0
-body_wraps	0
 uses	118
 uses	0	{name="floor_sum", index=1, line=8, column=10, role=Bound, code=Ordinary}
 uses	1	{name="from", index=3, line=8, column=20, role=Bound, code=Ordinary}
@@ -168,7 +166,6 @@ functions	1
 functions	0	{name="floor_sum", first=10, past=47}
 bodies_typed	1
 bodies_typed	0	{first=10, past=47, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

@@ -1,8 +1,6 @@
 kava-reader 1
 file	"collections-hashed.kava"
 strip_edits	0
-checked_edits	0
-body_wraps	0
 uses	469
 uses	0	{name="filler", index=1, line=5, column=7, role=Bound, code=Ordinary}
 uses	1	{name="m", index=4, line=5, column=17, role=Bound, code=Ordinary}
@@ -707,7 +705,6 @@ bodies_typed	1	{first=989, past=990, typed=false}
 bodies_typed	2	{first=1082, past=1089, typed=false}
 bodies_typed	3	{first=1127, past=1133, typed=false}
 bodies_typed	4	{first=1560, past=1580, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

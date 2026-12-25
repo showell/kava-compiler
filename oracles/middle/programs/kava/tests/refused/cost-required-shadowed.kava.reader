@@ -19,36 +19,6 @@ strip_edits	14	{start=295, end=300, text=""}
 strip_edits	15	{start=301, end=306, text=""}
 strip_edits	16	{start=306, end=322, text=""}
 strip_edits	17	{start=374, end=410, text=""}
-checked_edits	28
-checked_edits	0	{start=15, end=20, text=""}
-checked_edits	1	{start=21, end=26, text=""}
-checked_edits	2	{start=26, end=42, text=""}
-checked_edits	3	{start=43, end=43, text="/* "}
-checked_edits	4	{start=57, end=57, text=" */"}
-checked_edits	5	{start=67, end=72, text=""}
-checked_edits	6	{start=77, end=77, text=" if (!($kava_is_i32(t))) $kava_fail(\"kava: type t: i32 failed (cost-required-shadowed.kava, line 2)\");"}
-checked_edits	7	{start=90, end=95, text=""}
-checked_edits	8	{start=120, end=126, text="{ const result ="}
-checked_edits	9	{start=129, end=129, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (cost-required-shadowed.kava, line 1)\"); return result; }"}
-checked_edits	10	{start=132, end=141, text="function $kava_size_scan"}
-checked_edits	11	{start=178, end=183, text=""}
-checked_edits	12	{start=186, end=191, text=""}
-checked_edits	13	{start=194, end=199, text=""}
-checked_edits	14	{start=200, end=205, text=""}
-checked_edits	15	{start=205, end=241, text=""}
-checked_edits	16	{start=242, end=242, text="/* "}
-checked_edits	17	{start=256, end=256, text=" */"}
-checked_edits	18	{start=266, end=271, text=""}
-checked_edits	19	{start=276, end=276, text=" if (!($kava_is_i32(t))) $kava_fail(\"kava: type t: i32 failed (cost-required-shadowed.kava, line 10)\");"}
-checked_edits	20	{start=295, end=300, text=""}
-checked_edits	21	{start=301, end=306, text=""}
-checked_edits	22	{start=306, end=322, text=""}
-checked_edits	23	{start=325, end=331, text="{ const result ="}
-checked_edits	24	{start=340, end=340, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (cost-required-shadowed.kava, line 11)\"); return result; }"}
-checked_edits	25	{start=362, end=368, text="{ const result ="}
-checked_edits	26	{start=371, end=371, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (cost-required-shadowed.kava, line 9)\"); return result; }"}
-checked_edits	27	{start=374, end=383, text="function $kava_size_rows"}
-body_wraps	0
 uses	39
 uses	0	{name="scan", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="k", index=3, line=1, column=15, role=Bound, code=Ordinary}
@@ -105,8 +75,8 @@ loop_bodies	0	{line=3, first=42, past=45}
 sites	1
 sites	0	{index=124, kind=Grown("t")}
 cost_claims	2
-cost_claims	0	{name="scan", claim={over=Over({class=Linear, size={text="k", terms=[Plain({root="k", measure=Value})]}}), token=13, line=1, column=44}, body=Framed({open=59, close=130}), kind=Function, parameters=[{name=Named("k"), shape=Typed(i32, "i32"), hold=Shared, rest=false, line=1, index=3}], result_said=true, bound_to=""}
-cost_claims	1	{name="rows", claim={over=Over({class=Linear, size={text="n", terms=[Plain({root="n", measure=Value})]}}), token=90, line=9, column=80}, body=Framed({open=258, close=372}), kind=Function, parameters=[{name=Named("k"), shape=Typed(i32, "i32"), hold=Shared, rest=false, line=9, index=64}, {name=Named("n"), shape=Typed(i32, "i32"), hold=Shared, rest=false, line=9, index=68}, {name=Named("m"), shape=Typed(i32, "i32"), hold=Shared, rest=false, line=9, index=72}], result_said=true, bound_to=""}
+cost_claims	0	{name="scan", claim={over=Over({class=Linear, size={text="k", terms=[Plain({root="k", measure=Value})]}}), token=13, line=1, column=44}, body=Framed({open=59, close=130}), kind=Function, parameters=[{name=Named("k"), shape=Typed(i32, "i32"), hold=Shared, rest=false, index=3}], result_said=true, bound_to=""}
+cost_claims	1	{name="rows", claim={over=Over({class=Linear, size={text="n", terms=[Plain({root="n", measure=Value})]}}), token=90, line=9, column=80}, body=Framed({open=258, close=372}), kind=Function, parameters=[{name=Named("k"), shape=Typed(i32, "i32"), hold=Shared, rest=false, index=64}, {name=Named("n"), shape=Typed(i32, "i32"), hold=Shared, rest=false, index=68}, {name=Named("m"), shape=Typed(i32, "i32"), hold=Shared, rest=false, index=72}], result_said=true, bound_to=""}
 loop_claims	0
 sizes	2
 sizes	0	"scan"
@@ -121,10 +91,6 @@ bodies_typed	1	{first=55, past=60, typed=false}
 bodies_typed	2	{first=117, past=123, typed=true}
 bodies_typed	3	{first=96, past=134, typed=true}
 bodies_typed	4	{first=141, past=150, typed=false}
-edge_guards	3
-edge_guards	0	{name="scan", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type k: i32", line=1}]}
-edge_guards	1	{name="inner", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type k: i32", line=11}]}
-edge_guards	2	{name="rows", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type k: i32", line=9}, {position=1, test="$kava_is_i32($kava_a[1])", what="type n: i32", line=9}, {position=2, test="$kava_is_i32($kava_a[2])", what="type m: i32", line=9}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

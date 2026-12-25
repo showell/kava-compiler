@@ -8,21 +8,6 @@ strip_edits	3	{start=142, end=151, text=""}
 strip_edits	4	{start=152, end=157, text=""}
 strip_edits	5	{start=157, end=185, text=""}
 strip_edits	6	{start=211, end=266, text=""}
-checked_edits	13
-checked_edits	0	{start=15, end=24, text=""}
-checked_edits	1	{start=25, end=30, text=""}
-checked_edits	2	{start=40, end=45, text=""}
-checked_edits	3	{start=50, end=50, text=" if (!($kava_is_i64(t))) $kava_fail(\"kava: type t: i64 failed (cost-nested-callee-item.kava, line 2)\");"}
-checked_edits	4	{start=112, end=118, text="{ const result ="}
-checked_edits	5	{start=121, end=121, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-nested-callee-item.kava, line 1)\"); return result; }"}
-checked_edits	6	{start=142, end=151, text=""}
-checked_edits	7	{start=152, end=157, text=""}
-checked_edits	8	{start=158, end=158, text="/* "}
-checked_edits	9	{start=185, end=185, text=" */"}
-checked_edits	10	{start=190, end=196, text="{ const result ="}
-checked_edits	11	{start=208, end=208, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-nested-callee-item.kava, line 8)\"); return result; }"}
-checked_edits	12	{start=211, end=220, text="function $kava_size_main"}
-body_wraps	0
 uses	21
 uses	0	{name="walk", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="g", index=3, line=1, column=15, role=Bound, code=Ordinary}
@@ -64,7 +49,7 @@ loop_bodies	1	{line=3, first=28, past=40}
 sites	1
 sites	0	{index=85, kind=Called("map")}
 cost_claims	1
-cost_claims	0	{name="main", claim={over=Over({class=Quadratic, size={text="grid.length", terms=[Plain({root="grid", measure=Length})]}}), token=57, line=8, column=35}, body=Framed({open=187, close=209}), kind=Function, parameters=[{name=Named("grid"), shape=Typed(Items(Items(i64)), "i64[][]"), hold=Shared, rest=false, line=8, index=47}], result_said=true, bound_to=""}
+cost_claims	0	{name="main", claim={over=Over({class=Quadratic, size={text="grid.length", terms=[Plain({root="grid", measure=Length})]}}), token=57, line=8, column=35}, body=Framed({open=187, close=209}), kind=Function, parameters=[{name=Named("grid"), shape=Typed(Items(Items(i64)), "i64[][]"), hold=Shared, rest=false, index=47}], result_said=true, bound_to=""}
 loop_claims	0
 sizes	1
 sizes	0	"main"
@@ -76,9 +61,6 @@ bodies_typed	0	{first=14, past=43, typed=true}
 bodies_typed	1	{first=65, past=71, typed=true}
 bodies_typed	2	{first=90, past=95, typed=false}
 bodies_typed	3	{first=78, past=98, typed=false}
-edge_guards	2
-edge_guards	0	{name="walk", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => (Array.isArray($kava_item_1) && $kava_item_1.every(($kava_item_2) => $kava_is_i64($kava_item_2)))))", what="type g: i64[][]", line=1}]}
-edge_guards	1	{name="main", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => (Array.isArray($kava_item_1) && $kava_item_1.every(($kava_item_2) => $kava_is_i64($kava_item_2)))))", what="type grid: i64[][]", line=8}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

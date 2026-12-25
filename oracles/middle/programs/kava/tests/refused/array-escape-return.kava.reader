@@ -2,10 +2,6 @@ kava-reader 1
 file	"array-escape-return.kava"
 strip_edits	1
 strip_edits	0	{start=25, end=35, text=""}
-checked_edits	2
-checked_edits	0	{start=25, end=35, text=""}
-checked_edits	1	{start=42, end=42, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type xs: number[] failed (array-escape-return.kava, line 2)\");"}
-body_wraps	0
 uses	5
 uses	0	{name="f", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=6, line=2, column=9, role=Bound, code=Ordinary}
@@ -28,7 +24,6 @@ functions	1
 functions	0	{name="f", first=5, past=19}
 bodies_typed	1
 bodies_typed	0	{first=5, past=19, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

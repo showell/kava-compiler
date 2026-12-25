@@ -3,13 +3,6 @@ file	"class-untyped-method-value.kava"
 strip_edits	2
 strip_edits	0	{start=210, end=215, text=""}
 strip_edits	1	{start=255, end=260, text=""}
-checked_edits	5
-checked_edits	0	{start=210, end=215, text=""}
-checked_edits	1	{start=222, end=228, text="{ const result ="}
-checked_edits	2	{start=231, end=231, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (class-untyped-method-value.kava, line 5)\"); return result; }"}
-checked_edits	3	{start=255, end=260, text=""}
-checked_edits	4	{start=274, end=274, text=" if (!($kava_is_i32(x))) $kava_fail(\"kava: type x: i32 failed (class-untyped-method-value.kava, line 9)\");"}
-body_wraps	0
 uses	14
 uses	0	{name="A", index=1, line=4, column=7, role=Bound, code=Ordinary}
 uses	1	{name="x", index=18, line=9, column=11, role=Bound, code=Ordinary}
@@ -49,7 +42,6 @@ bodies_typed	3
 bodies_typed	0	{first=9, past=12, typed=true}
 bodies_typed	1	{first=17, past=33, typed=false}
 bodies_typed	2	{first=59, past=60, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

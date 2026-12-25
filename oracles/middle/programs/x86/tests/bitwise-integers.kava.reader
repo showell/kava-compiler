@@ -1,8 +1,6 @@
 kava-reader 1
 file	"bitwise-integers.kava"
 strip_edits	0
-checked_edits	0
-body_wraps	0
 uses	126
 uses	0	{name="table", index=1, line=9, column=7, role=Bound, code=Ordinary}
 uses	1	{name="sum", index=22, line=10, column=5, role=Bound, code=Ordinary}
@@ -176,7 +174,6 @@ functions	1
 functions	0	{name="hash", first=152, past=201}
 bodies_typed	1
 bodies_typed	0	{first=152, past=201, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

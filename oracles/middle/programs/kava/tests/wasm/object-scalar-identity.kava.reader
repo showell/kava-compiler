@@ -9,23 +9,6 @@ strip_edits	4	{start=315, end=327, text=""}
 strip_edits	5	{start=351, end=356, text=""}
 strip_edits	6	{start=473, end=478, text=""}
 strip_edits	7	{start=494, end=499, text=""}
-checked_edits	15
-checked_edits	0	{start=231, end=236, text=""}
-checked_edits	1	{start=237, end=242, text=""}
-checked_edits	2	{start=254, end=266, text=""}
-checked_edits	3	{start=278, end=278, text=" if (!(($kava_is_record(a, [\"v\"]) && $kava_is_i32(a.v)))) $kava_fail(\"kava: type a: { v: i32 } failed (object-scalar-identity.kava, line 5)\");"}
-checked_edits	4	{start=288, end=300, text=""}
-checked_edits	5	{start=305, end=305, text=" if (!(($kava_is_record(b, [\"v\"]) && $kava_is_i32(b.v)))) $kava_fail(\"kava: type b: { v: i32 } failed (object-scalar-identity.kava, line 6)\");"}
-checked_edits	6	{start=315, end=327, text=""}
-checked_edits	7	{start=339, end=339, text=" if (!(($kava_is_record(c, [\"v\"]) && $kava_is_i32(c.v)))) $kava_fail(\"kava: type c: { v: i32 } failed (object-scalar-identity.kava, line 7)\");"}
-checked_edits	8	{start=351, end=356, text=""}
-checked_edits	9	{start=361, end=361, text=" if (!($kava_is_i32(found))) $kava_fail(\"kava: type found: i32 failed (object-scalar-identity.kava, line 8)\");"}
-checked_edits	10	{start=433, end=439, text="{ const result ="}
-checked_edits	11	{start=464, end=464, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (object-scalar-identity.kava, line 4)\"); return result; }"}
-checked_edits	12	{start=473, end=478, text=""}
-checked_edits	13	{start=483, end=483, text=" if (!($kava_is_i32(t))) $kava_fail(\"kava: type t: i32 failed (object-scalar-identity.kava, line 14)\");"}
-checked_edits	14	{start=494, end=499, text=""}
-body_wraps	0
 uses	34
 uses	0	{name="same", index=1, line=4, column=10, role=Bound, code=Ordinary}
 uses	1	{name="n", index=3, line=4, column=15, role=Bound, code=Ordinary}
@@ -84,8 +67,6 @@ functions	1
 functions	0	{name="same", first=10, past=97}
 bodies_typed	1
 bodies_typed	0	{first=10, past=97, typed=true}
-edge_guards	1
-edge_guards	0	{name="same", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type n: i32", line=4}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

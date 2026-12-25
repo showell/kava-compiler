@@ -3,13 +3,6 @@ file	"holes-a18_typed_from_untyped_call.kava"
 strip_edits	2
 strip_edits	0	{start=70, end=75, text=""}
 strip_edits	1	{start=88, end=95, text=""}
-checked_edits	5
-checked_edits	0	{start=70, end=75, text=""}
-checked_edits	1	{start=88, end=95, text=""}
-checked_edits	2	{start=103, end=103, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type xs: i64[] failed (holes-a18_typed_from_untyped_call.kava, line 7)\");"}
-checked_edits	3	{start=106, end=112, text="{ const result ="}
-checked_edits	4	{start=123, end=123, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (holes-a18_typed_from_untyped_call.kava, line 6)\"); return result; }"}
-body_wraps	0
 uses	11
 uses	0	{name="mk", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="a", index=6, line=2, column=9, role=Bound, code=Ordinary}
@@ -42,7 +35,6 @@ functions	1	{name="g", first=29, past=45}
 bodies_typed	2
 bodies_typed	0	{first=5, past=21, typed=false}
 bodies_typed	1	{first=29, past=45, typed=true}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

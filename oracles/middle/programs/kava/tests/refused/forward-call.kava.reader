@@ -4,14 +4,6 @@ strip_edits	3
 strip_edits	0	{start=145, end=151, text=""}
 strip_edits	1	{start=200, end=205, text=""}
 strip_edits	2	{start=249, end=254, text=""}
-checked_edits	6
-checked_edits	0	{start=145, end=151, text=""}
-checked_edits	1	{start=200, end=205, text=""}
-checked_edits	2	{start=210, end=216, text="{ const result ="}
-checked_edits	3	{start=226, end=226, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (forward-call.kava, line 5)\"); return result; }"}
-checked_edits	4	{start=249, end=254, text=""}
-checked_edits	5	{start=259, end=259, text=" if (!($kava_is_i32(base))) $kava_fail(\"kava: type base: i32 failed (forward-call.kava, line 9)\");"}
-body_wraps	0
 uses	7
 uses	0	{name="report", index=1, line=2, column=10, role=Bound, code=Ordinary}
 uses	1	{name="print_line", index=7, line=3, column=3, role=Read, code=Ordinary}
@@ -39,7 +31,6 @@ functions	1	{name="total", first=24, past=29}
 bodies_typed	2
 bodies_typed	0	{first=7, past=16, typed=true}
 bodies_typed	1	{first=24, past=29, typed=true}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

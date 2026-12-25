@@ -14,33 +14,6 @@ strip_edits	9	{start=976, end=981, text=""}
 strip_edits	10	{start=1081, end=1086, text=""}
 strip_edits	11	{start=1087, end=1095, text=""}
 strip_edits	12	{start=1189, end=1197, text=""}
-checked_edits	25
-checked_edits	0	{start=284, end=289, text=""}
-checked_edits	1	{start=296, end=296, text=" if (!($kava_is_i64(n))) $kava_fail(\"kava: type n: i64 failed (number-to-string.kava, line 5)\");"}
-checked_edits	2	{start=304, end=312, text=""}
-checked_edits	3	{start=319, end=319, text=" if (!(typeof f === \"number\")) $kava_fail(\"kava: type f: number failed (number-to-string.kava, line 6)\");"}
-checked_edits	4	{start=327, end=335, text=""}
-checked_edits	5	{start=341, end=341, text=" if (!(typeof z === \"number\")) $kava_fail(\"kava: type z: number failed (number-to-string.kava, line 7)\");"}
-checked_edits	6	{start=581, end=589, text=""}
-checked_edits	7	{start=609, end=609, text=" if (!(typeof big === \"number\")) $kava_fail(\"kava: type big: number failed (number-to-string.kava, line 10)\");"}
-checked_edits	8	{start=624, end=629, text=""}
-checked_edits	9	{start=637, end=637, text=" if (!($kava_is_i64(negative))) $kava_fail(\"kava: type negative: i64 failed (number-to-string.kava, line 11)\");"}
-checked_edits	10	{start=648, end=653, text=""}
-checked_edits	11	{start=658, end=658, text=" if (!($kava_is_i64(zero))) $kava_fail(\"kava: type zero: i64 failed (number-to-string.kava, line 12)\");"}
-checked_edits	12	{start=790, end=798, text=""}
-checked_edits	13	{start=813, end=813, text=" if (!(typeof nan === \"number\")) $kava_fail(\"kava: type nan: number failed (number-to-string.kava, line 14)\");"}
-checked_edits	14	{start=823, end=831, text=""}
-checked_edits	15	{start=840, end=840, text=" if (!(typeof inf === \"number\")) $kava_fail(\"kava: type inf: number failed (number-to-string.kava, line 15)\");"}
-checked_edits	16	{start=947, end=955, text=""}
-checked_edits	17	{start=961, end=961, text=" if (!(typeof line === \"string\")) $kava_fail(\"kava: type line: string failed (number-to-string.kava, line 17)\");"}
-checked_edits	18	{start=976, end=981, text=""}
-checked_edits	19	{start=1081, end=1086, text=""}
-checked_edits	20	{start=1087, end=1095, text=""}
-checked_edits	21	{start=1100, end=1106, text="{ const result ="}
-checked_edits	22	{start=1123, end=1123, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (number-to-string.kava, line 20)\"); return result; }"}
-checked_edits	23	{start=1189, end=1197, text=""}
-checked_edits	24	{start=1205, end=1205, text=" if (!(typeof half === \"number\")) $kava_fail(\"kava: type half: number failed (number-to-string.kava, line 24)\");"}
-body_wraps	0
 uses	78
 uses	0	{name="n", index=1, line=5, column=7, role=Bound, code=Ordinary}
 uses	1	{name="f", index=8, line=6, column=7, role=Bound, code=Ordinary}
@@ -171,8 +144,6 @@ functions	1
 functions	0	{name="hex", first=272, past=280}
 bodies_typed	1
 bodies_typed	0	{first=272, past=280, typed=true}
-edge_guards	1
-edge_guards	0	{name="hex", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type x: i64", line=20}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

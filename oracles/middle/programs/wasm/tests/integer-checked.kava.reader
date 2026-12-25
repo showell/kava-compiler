@@ -1,8 +1,6 @@
 kava-reader 1
 file	"integer-checked.kava"
 strip_edits	0
-checked_edits	0
-body_wraps	0
 uses	152
 uses	0	{name="wide", index=1, line=15, column=10, role=Bound, code=Ordinary}
 uses	1	{name="s", index=3, line=15, column=15, role=Bound, code=Ordinary}
@@ -213,7 +211,6 @@ bodies_typed	3	{first=65, past=77, typed=false}
 bodies_typed	4	{first=86, past=91, typed=false}
 bodies_typed	5	{first=684, past=688, typed=false}
 bodies_typed	6	{first=695, past=699, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

@@ -3,13 +3,6 @@ file	"holes-p48_unknown_key_store.kava"
 strip_edits	2
 strip_edits	0	{start=13, end=18, text=""}
 strip_edits	1	{start=31, end=38, text=""}
-checked_edits	5
-checked_edits	0	{start=13, end=18, text=""}
-checked_edits	1	{start=31, end=38, text=""}
-checked_edits	2	{start=44, end=44, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type xs: i64[] failed (holes-p48_unknown_key_store.kava, line 2)\");"}
-checked_edits	3	{start=60, end=66, text="{ const result ="}
-checked_edits	4	{start=77, end=77, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (holes-p48_unknown_key_store.kava, line 1)\"); return result; }"}
-body_wraps	0
 uses	9
 uses	0	{name="g", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="k", index=3, line=1, column=12, role=Bound, code=Ordinary}
@@ -36,7 +29,6 @@ functions	1
 functions	0	{name="g", first=8, past=30}
 bodies_typed	1
 bodies_typed	0	{first=8, past=30, typed=true}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

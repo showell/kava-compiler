@@ -1,8 +1,6 @@
 kava-reader 1
 file	"starfield.kava"
 strip_edits	0
-checked_edits	0
-body_wraps	0
 uses	65
 uses	0	{name="STAR_COUNT", index=1, line=2, column=7, role=Bound, code=Ordinary}
 uses	1	{name="SPEED", index=6, line=3, column=7, role=Bound, code=Ordinary}
@@ -102,7 +100,6 @@ functions	1	{name="frame", first=112, past=254}
 bodies_typed	2
 bodies_typed	0	{first=35, past=50, typed=false}
 bodies_typed	1	{first=112, past=254, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

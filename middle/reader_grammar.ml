@@ -4,14 +4,11 @@ module Sy = Reader_syntax
 
 type declaration_kind = Let | Const
 
-type declared = { name : string; typed : Check_texts.typed; line : int }
+type head = { result : Reader_facts.result_type; claims : Reader_facts.claim list }
 
-type head = { contract : Check_texts.contract; claims : Reader_facts.claim list; proves_result : bool }
-
-type class_invariant = { clause : Check_texts.clause; first : Tokens.index; past : Tokens.index }
+type class_invariant = { first : Tokens.index; past : Tokens.index }
 
 let is_end st : bool = match (S.token st).kind with End -> true | _ -> false
-let at_line st = (S.token st).position.line
 let start_offset st index = Tokens.start_offset (S.tokens st) index
 let end_offset st index = Tokens.end_offset (S.tokens st) index
 
@@ -148,29 +145,14 @@ and switch_statement st =
   S.expect_punct st "}"
 
 and declaration_statement st kind =
-  let declared = declaration st kind in
-  Reader_syntax.statement_end st;
-  let check (typed : declared) =
-    Check_texts.guard (Kava_types.check_text typed.typed.shape typed.name)
-      { file = S.file st; what = "type " ^ typed.name ^ ": " ^ typed.typed.written; line = typed.line }
-  in
-  match declared with
-  | [] -> ()
-  | _ ->
-    let line = String.concat " " (Long_lists.map check declared) in
-    let inserted =
-      match Reader_syntax.ended_at st with
-      | Written_semicolon { end_offset } -> Edits.insertion end_offset (" " ^ line)
-      | Inserted_semicolon { end_offset } -> Edits.insertion end_offset ("; " ^ line)
-    in
-    S.add_edits st ~strip_cuts:[] ~checked_edits:[ inserted ]
+  declaration st kind;
+  Reader_syntax.statement_end st
 
 and declaration st kind =
   S.advance st;
-  let rec declarator typed_newest_first =
+  let rec declarator () =
     let first = S.at st in
-    let first_token = S.token st in
-    let name = match first_token.kind with Name word -> Some word | _ -> None in
+    let name = match (S.token st).kind with Name word -> Some word | _ -> None in
     let uses_mark = (S.building st).uses in
     binding st;
     (match kind with
@@ -183,29 +165,23 @@ and declaration st kind =
                List.fold_left (fun newest_first (met : Reader_facts.use) -> if met.role = Bound then met.index :: newest_first else newest_first) b.constants bound;
            })
      | Let -> ());
-    let typed_newest_first =
-      if S.is_punct st ":" then begin
-        let typed = Reader_annotations.annotation st ~is_proved:(name <> None) in
-        match name with
-        | Some word ->
-          let fact = { Reader_facts.name_offset = start_offset st first; shape = typed.shape; written = typed.written } in
-          S.record st (fun b -> { b with typed_names = fact :: b.typed_names });
-          { name = word; typed; line = first_token.position.line } :: typed_newest_first
-        | None -> typed_newest_first
+    if S.is_punct st ":" then begin
+      let typed = Reader_annotations.annotation st ~is_proved:(name <> None) in
+      if name <> None then begin
+        let fact = { Reader_facts.name_offset = start_offset st first; shape = typed.shape; written = typed.written } in
+        S.record st (fun b -> { b with typed_names = fact :: b.typed_names })
       end
-      else typed_newest_first
-    in
+    end;
     if S.is_punct st "=" then begin
       S.advance st;
       expression st Sy.Declarator_end
     end;
     if S.is_punct st "," then begin
       S.advance st;
-      declarator typed_newest_first
+      declarator ()
     end
-    else List.rev typed_newest_first
   in
-  declarator []
+  declarator ()
 
 and type_alias st =
   let at = S.at st in
@@ -214,7 +190,7 @@ and type_alias st =
     S.refuse st ("type: an alias stands at the top level: move `type " ^ name ^ "` out of its block");
   let read = match Type_syntax.alias_type_at (S.tokens st) (Tokens.plus at 3) ~name with Ok read -> read | Error fault -> S.refuse_at st fault.at fault.why in
   let past = Tokens.next read.next in
-  S.delete_in_both st { first = at; past };
+  S.delete_stretch st { first = at; past };
   S.set_place st past
 
 and binding st =
@@ -295,7 +271,7 @@ and term st stop =
   | Name word when next.kind = Punct "=>" && not (Reader_words.is_keyword word) ->
     let site = S.at st in
     let parameter =
-      { Check_texts.name = Named word; shape = Untyped; hold = Shared; rest = false; line = current.position.line; index = site }
+      ({ name = Named word; shape = Untyped; hold = Shared; rest = false; index = site } : Reader_facts.parameter)
     in
     S.add_use st ~index:site ~name:word ~role:Bound;
     S.set_place st (Tokens.next site);
@@ -338,11 +314,10 @@ and arguments st =
 
 and lending st =
   let keyword = S.at st in
-  let place = S.file st ^ ", line " ^ string_of_int (at_line st) in
   S.advance st;
   let first = S.at st in
   expression st Sy.Element_end;
-  Reader_holds.lent_marked st ~keyword ~first ~place
+  Reader_holds.lent_marked st ~keyword ~first
 
 and array_literal st =
   let opener = S.at st in
@@ -382,7 +357,7 @@ and object_literal st =
   while not (S.is_punct st "}" || is_end st) do
     let current = S.token st in
     let after = (S.next_token st).kind in
-    let placing = { F.member = Plain_function; kind = Method; invariants = []; name = None; site = S.at st } in
+    let placing = { F.member = Plain_function; kind = Method; name = None; site = S.at st } in
     if S.is_punct st "..." then begin
       Reader_uses.spread_met st;
       expression st Sy.Element_end
@@ -420,19 +395,15 @@ and object_literal st =
 and function_rest st =
   let site = Tokens.previous (S.at st) in
   let name = Reader_uses.bound_name st in
-  method_rest st { F.member = Plain_function; kind = Function; invariants = []; name; site }
+  method_rest st { F.member = Plain_function; kind = Function; name; site }
 
 and method_rest st (placing : F.placing) =
   let binding_name = F.binding_name st placing in
   let parameters = parameter_list st in
-  let invariants = match placing.member with Plain_function -> [] | Class_constructor | Class_method -> placing.invariants in
-  let head =
-    contract_head st ~site:placing.site ~name:placing.name ~parameters ~invariants ~is_constructor:(placing.member = Class_constructor)
-  in
-  function_body st
-    { F.contract = head.contract; kind = placing.kind; binding_name; name = placing.name; claims = head.claims; proves_result = head.proves_result }
+  let head = contract_head st ~site:placing.site ~name:placing.name ~parameters ~is_constructor:(placing.member = Class_constructor) in
+  function_body st { F.parameters; result = head.result; kind = placing.kind; binding_name; name = placing.name; claims = head.claims }
 
-and contract_head st ~site ~name ~parameters ~invariants ~is_constructor =
+and contract_head st ~site ~name ~parameters ~is_constructor =
   F.add_holds st ~site parameters;
   if S.is_punct st ":" && (S.next_token st).kind = Name "own" then begin
     let offset = Tokens.start_offset (S.tokens st) site in
@@ -442,40 +413,19 @@ and contract_head st ~site ~name ~parameters ~invariants ~is_constructor =
   Reader_annotations.check_result_said st ~site ~name ~parameters ~result ~is_constructor;
   Reader_annotations.add_signature st ~site ~parameters ~result;
   let claims, proved = function_clauses st in
-  let contract = { Check_texts.parameters; result; required = []; ensured = []; invariants; olds = [] } in
   F.add_contracted st ~site ~name parameters proved;
-  { contract; claims; proves_result = List.exists (fun (clause : Reader_facts.proved_clause) -> clause.word = Ensures) proved }
+  { result; claims }
 
 and arrow_rest st ~parameters ~stop ~site =
-  let head = contract_head st ~site ~name:None ~parameters ~invariants:[] ~is_constructor:false in
-  let contract = head.contract in
-  let costing = { F.contract; kind = Arrow; binding_name = None; name = None; claims = head.claims; proves_result = head.proves_result } in
+  let head = contract_head st ~site ~name:None ~parameters ~is_constructor:false in
+  let costing = { F.parameters; result = head.result; kind = Arrow; binding_name = None; name = None; claims = head.claims } in
   S.expect_punct st "=>";
   if S.is_punct st "{" then function_body st costing
   else begin
     let first = S.at st in
     S.open_frame st;
-    let results_mark = (S.building st).results_named in
     expression st stop;
-    let stretch = { Reader_facts.first; past = S.at st } in
-    let start = start_offset st first in
-    let stop_offset = end_offset st (Tokens.previous (S.at st)) in
-    ignore (F.close_body st ~stretch contract (F.costed_claims costing Unframed));
-    let entry = Check_texts.entry_checks (S.file st) contract in
-    let exits = Check_texts.exit_checks (S.file st) contract in
-    if entry <> "" || exits <> "" then begin
-      F.check_result_kept_apart st ~results_mark stretch;
-      match S.code st with
-      | Clausal -> ()
-      | Ordinary | Ghostly ->
-        let wrap =
-          {
-            Reader_facts.opened = Edits.insertion start ("{ " ^ entry ^ " const result = (");
-            ended = Edits.insertion stop_offset ("); " ^ exits ^ " return result; }");
-          }
-        in
-        S.record st (fun b -> { b with body_wraps = wrap :: b.body_wraps })
-    end
+    F.close_body st ~stretch:{ first; past = S.at st } ~result:head.result (F.costed_claims costing Unframed)
   end
 
 and parameter_list st =
@@ -493,26 +443,24 @@ and parameter_list st =
         if not is_held then Shared else if S.is_word st "own" then Owned else if S.is_word st "inout" then In_out else Lent
       in
       if is_held then begin
-        let cut = word_deletion st first in
-        S.add_edits st ~strip_cuts:[ cut ] ~checked_edits:[ Edits.cut cut ];
+        S.add_cuts st [ word_deletion st first ];
         S.advance st
       end;
       let is_rest : bool = S.is_punct st "..." in
       if is_rest then S.advance st;
-      let name : Check_texts.parameter_name = match (S.token st).kind with Name word -> Named word | _ -> Patterned in
+      let name : Reader_facts.parameter_name = match (S.token st).kind with Name word -> Named word | _ -> Patterned in
       (match (name, hold) with
        | Patterned, In_out -> S.refuse st "`inout` goes before a parameter's name, not a pattern"
        | Patterned, Lent -> S.refuse st "`lent` goes before a parameter's name, not a pattern"
        | _ -> ());
-      let line = at_line st in
       let name_index = S.at st in
       binding st;
-      let shape : Check_texts.parameter_type =
+      let shape : Reader_facts.parameter_type =
         if S.is_punct st ":" then Typed (Reader_annotations.annotation st ~is_proved:(name <> Patterned)) else Untyped
       in
       binding_default st;
       Reader_syntax.skip_comma st ")";
-      each ({ Check_texts.name; shape; hold; rest = is_rest; line; index = name_index } :: parameters_newest_first)
+      each (({ name; shape; hold; rest = is_rest; index = name_index } : Reader_facts.parameter) :: parameters_newest_first)
     end
   in
   let parameters = each [] in
@@ -530,9 +478,9 @@ and function_clauses st =
     else begin
       let word : Reader_facts.clause_word = if S.is_word st "ensures" then Ensures else Requires in
       let keyword = S.at st in
-      let (read_clause : Check_texts.clause), _olds = clause st Sy.Clause_end ~is_drafted:false in
-      S.delete_in_both st { first = keyword; past = S.at st };
-      each claims ({ Reader_facts.word; text = read_clause.text; word_index = keyword } :: proved_newest_first)
+      let text = clause st Sy.Clause_end ~is_drafted:false in
+      S.delete_stretch st { first = keyword; past = S.at st };
+      each claims ({ Reader_facts.word; text; word_index = keyword } :: proved_newest_first)
     end
   in
   each [] []
@@ -541,14 +489,11 @@ and clause st stop ~is_drafted =
   let keyword = S.at st in
   let first = Tokens.next keyword in
   let word = S.one_line st { first = keyword; past = first } in
-  let line = at_line st in
   S.advance st;
   S.with_code st Clausal (fun () -> expression st stop);
   if S.at st = first then S.refuse_at st keyword ("`" ^ word ^ "` has no expression after it: write its condition");
-  let code, olds = F.code_with_olds st { first; past = S.at st } in
-  let clause = { Check_texts.text = S.one_line st { first; past = S.at st }; code; line } in
   if is_drafted then add_drafted st Invariant_clause keyword;
-  (clause, olds)
+  S.one_line st { first; past = S.at st }
 
 and cost_clause st ~is_loop : Reader_facts.claim =
   let cost_word = S.at st in
@@ -574,7 +519,7 @@ and cost_clause st ~is_loop : Reader_facts.claim =
       | Some size -> Over { sized_class; size }
       | None -> S.refuse_at st cost_word ("cost: " ^ Claim_sizes.unread_text size))
   in
-  Reader_claims.carry st ~first:cost_word ~past:(S.at st) ~side:Spaces_before;
+  Reader_claims.cut_claim st ~first:cost_word ~past:(S.at st) ~side:Spaces_before;
   (match over with Over { sized_class; _ } when Reader_claims.is_drafted sized_class && not is_loop -> add_drafted st Cubic_claim class_at | _ -> ());
   { over; cost_word }
 
@@ -630,27 +575,24 @@ and function_body st (costing : F.costing) =
   S.expect_punct st "{";
   let open_offset = end_offset st (Tokens.previous (S.at st)) in
   let first = S.at st in
-  let results_mark = (S.building st).results_named in
   statements st;
   let closing = S.at st in
   S.expect_punct st "}";
-  F.close_block_body st costing ~open_offset ~close_offset:(start_offset st closing) ~stretch:{ first; past = closing } ~results_mark
+  F.close_block_body st costing ~open_offset ~close_offset:(start_offset st closing) ~stretch:{ first; past = closing }
 
 and return_statement st =
-  let keyword = S.at st in
   if S.code st <> Ordinary then S.refuse st "a ghost or a clause can't return";
   if not (S.is_in_function st) then S.refuse st "a `return` outside a function";
   S.advance st;
   let after = S.token st in
   let is_bare : bool = S.is_punct st ";" || S.is_closer after.kind || after.before = Lexer.New_line in
   if not is_bare then expression st Sy.Statement_end;
-  Reader_syntax.statement_end st;
-  S.add_return st { keyword; returned = (if is_bare then Bare else Valued); ending = Reader_syntax.ended_at st; next_token = S.at st }
+  Reader_syntax.statement_end st
 
 and loop_head st =
   S.expect_punct st "(";
-  if S.is_word st "let" then ignore (declaration st Let)
-  else if S.is_word st "const" then ignore (declaration st Const)
+  if S.is_word st "let" then declaration st Let
+  else if S.is_word st "const" then declaration st Const
   else if S.is_punct st ";" then ()
   else expression st Sy.Close;
   if S.is_word st "of" || S.is_word st "in" then begin
@@ -668,31 +610,25 @@ and loop_head st =
   end
 
 and loop_rest st keyword =
-  let rec read_clauses invariants_newest_first =
+  let rec read_clauses has_invariant =
     let on_line = S.is_next_on_line st in
     let next_kind = (S.next_token st).kind in
     if S.is_word st "invariant" && on_line && Reader_syntax.is_clause_start next_kind then begin
       let first = S.at st in
-      let (read_clause : Check_texts.clause), _olds = clause st Sy.Clause_end ~is_drafted:true in
-      S.delete_in_both st { first; past = S.at st };
-      read_clauses (read_clause :: invariants_newest_first)
+      ignore (clause st Sy.Clause_end ~is_drafted:true);
+      S.delete_stretch st { first; past = S.at st };
+      read_clauses true
     end
     else if Reader_claims.is_cost_start st then begin
       let cost_word = S.at st in
       ignore (cost_clause st ~is_loop:true);
       S.record st (fun b -> { b with loop_claim_words = cost_word :: b.loop_claim_words });
       add_drafted st Loop_cost cost_word;
-      read_clauses invariants_newest_first
+      read_clauses has_invariant
     end
-    else List.rev invariants_newest_first
+    else has_invariant
   in
-  let invariants = read_clauses [] in
-  if invariants <> [] then begin
-    if not (S.is_punct st "{") then S.refuse st "a loop with an invariant takes a block as its body";
-    let guard (each : Check_texts.clause) = Check_texts.guard each.code { file = S.file st; what = "invariant " ^ each.text; line = each.line } in
-    let checked = Edits.insertion (end_offset st (S.at st)) (" " ^ String.concat " " (Long_lists.map guard invariants)) in
-    S.add_edits st ~strip_cuts:[] ~checked_edits:[ checked ]
-  end;
+  if read_clauses false && not (S.is_punct st "{") then S.refuse st "a loop with an invariant takes a block as its body";
   let code = S.code st in
   let body_first = S.at st in
   statement st;
@@ -723,7 +659,6 @@ and class_rest st =
   end;
   S.expect_punct st "{";
   let invariants = class_invariants st in
-  let clauses = Long_lists.map (fun (each : class_invariant) -> each.clause) invariants in
   let rec members (remaining : class_invariant list) =
     if not (S.is_punct st "}" || is_end st) then begin
       let at = S.at st in
@@ -733,7 +668,7 @@ and class_rest st =
         S.set_place st each.past;
         members rest
       | remaining ->
-        member st ~invariants:clauses ~class_name;
+        member st ~class_name;
         members remaining
     end
   in
@@ -752,11 +687,11 @@ and class_invariants st =
       let is_clause : bool = here.kind = Name "invariant" && next.before = Lexer.Same_line && not is_member_name in
       if depth = 0 && starts_member && is_clause then begin
         S.set_place st at;
-        let (read_clause : Check_texts.clause), _olds = clause st Sy.Statement_end ~is_drafted:true in
+        ignore (clause st Sy.Statement_end ~is_drafted:true);
         let past = if S.is_punct st ";" then Tokens.next (S.at st) else S.at st in
-        S.delete_in_both st { first = at; past };
+        S.delete_stretch st { first = at; past };
         S.set_place st start;
-        scan past depth true ({ clause = read_clause; first = at; past } :: found_newest_first)
+        scan past depth true ({ first = at; past } :: found_newest_first)
       end
       else begin
         let depth =
@@ -772,7 +707,7 @@ and class_invariants st =
   in
   scan start 0 true []
 
-and member st ~invariants ~class_name =
+and member st ~class_name =
   if S.is_punct st ";" then S.advance st
   else begin
     let after_ghost = (S.next_token st).kind in
@@ -789,7 +724,7 @@ and member st ~invariants ~class_name =
       if S.is_punct st "(" then begin
         let member : F.member = if is_static then Plain_function else if is_constructor_key then Class_constructor else Class_method in
         let kind : Reader_facts.function_kind = match member with Class_constructor -> Constructor | Plain_function | Class_method -> Method in
-        method_rest st { F.member; kind; invariants; name = None; site = key }
+        method_rest st { F.member; kind; name = None; site = key }
       end
       else if S.is_punct st ":" && (not is_static) && not is_accessor then declared_field st ~class_name ~name_index:key
       else begin
@@ -858,10 +793,8 @@ and size_generator st =
   if S.code st <> Ordinary || S.is_in_function st then S.refuse st "a `size` generator stands at the top level";
   if List.mem name (S.building st).sized_functions then S.refuse st ("a second `size` generator for `" ^ name ^ "`");
   let kept = (S.building st).strip_cuts in
-  let renamed = Edits.replacement { start = start_offset st keyword; stop = end_offset st named } ("function $kava_size_" ^ name) in
   S.set_place st (Tokens.plus keyword 2);
-  S.add_edits st ~strip_cuts:[] ~checked_edits:[ renamed ];
-  method_rest st { F.member = Plain_function; kind = Function; invariants = []; name = None; site = keyword };
+  method_rest st { F.member = Plain_function; kind = Function; name = None; site = keyword };
   let whole =
     Edits.deletion (S.text st) { start = start_offset st keyword; stop = end_offset st (Tokens.previous (S.at st)) } Edits.Spaces_after
   in

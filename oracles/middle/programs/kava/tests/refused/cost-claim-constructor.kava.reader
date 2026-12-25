@@ -3,12 +3,6 @@ file	"cost-claim-constructor.kava"
 strip_edits	2
 strip_edits	0	{start=94, end=117, text=""}
 strip_edits	1	{start=129, end=134, text=""}
-checked_edits	4
-checked_edits	0	{start=95, end=95, text="/* "}
-checked_edits	1	{start=117, end=117, text=" */"}
-checked_edits	2	{start=129, end=134, text=""}
-checked_edits	3	{start=139, end=139, text=" if (!($kava_is_i64(s))) $kava_fail(\"kava: type s: i64 failed (cost-claim-constructor.kava, line 4)\");"}
-body_wraps	0
 uses	14
 uses	0	{name="Bag", index=1, line=2, column=7, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=5, line=3, column=15, role=Bound, code=Ordinary}
@@ -37,13 +31,12 @@ loop_bodies	0	{line=5, first=29, past=33}
 sites	1
 sites	0	{index=29, kind=Grown("s")}
 cost_claims	1
-cost_claims	0	{name="", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=7, line=3, column=19}, body=Framed({open=119, close=190}), kind=Constructor, parameters=[{name=Named("xs"), shape=Untyped, hold=Shared, rest=false, line=3, index=5}], result_said=false, bound_to=""}
+cost_claims	0	{name="", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=7, line=3, column=19}, body=Framed({open=119, close=190}), kind=Constructor, parameters=[{name=Named("xs"), shape=Untyped, hold=Shared, rest=false, index=5}], result_said=false, bound_to=""}
 loop_claims	0
 sizes	0
 functions	0
 bodies_typed	1
 bodies_typed	0	{first=15, past=39, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

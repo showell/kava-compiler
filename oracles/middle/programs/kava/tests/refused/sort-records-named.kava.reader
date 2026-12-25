@@ -3,11 +3,6 @@ file	"sort-records-named.kava"
 strip_edits	2
 strip_edits	0	{start=129, end=165, text=""}
 strip_edits	1	{start=229, end=239, text=""}
-checked_edits	3
-checked_edits	0	{start=129, end=165, text=""}
-checked_edits	1	{start=229, end=239, text=""}
-checked_edits	2	{start=283, end=283, text=" if (!((Array.isArray(people) && people.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"id\", \"age\"]) && $kava_is_i64($kava_item_1.id) && $kava_is_i32($kava_item_1.age)))))) $kava_fail(\"kava: type people: Person[] failed (sort-records-named.kava, line 9)\");"}
-body_wraps	0
 uses	14
 uses	0	{name="byAge", index=14, line=5, column=10, role=Bound, code=Ordinary}
 uses	1	{name="a", index=16, line=5, column=16, role=Bound, code=Ordinary}
@@ -40,7 +35,6 @@ functions	1
 functions	0	{name="byAge", first=21, past=30}
 bodies_typed	1
 bodies_typed	0	{first=21, past=30, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

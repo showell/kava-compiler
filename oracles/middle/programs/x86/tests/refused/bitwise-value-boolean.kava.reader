@@ -1,8 +1,6 @@
 kava-reader 1
 file	"bitwise-value-boolean.kava"
 strip_edits	0
-checked_edits	0
-body_wraps	0
 uses	10
 uses	0	{name="g", index=1, line=5, column=10, role=Bound, code=Ordinary}
 uses	1	{name="n", index=3, line=5, column=12, role=Bound, code=Ordinary}
@@ -29,7 +27,6 @@ functions	1
 functions	0	{name="g", first=6, past=20}
 bodies_typed	1
 bodies_typed	0	{first=6, past=20, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

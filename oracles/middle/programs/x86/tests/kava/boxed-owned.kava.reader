@@ -2,9 +2,6 @@ kava-reader 1
 file	"boxed-owned.kava"
 strip_edits	1
 strip_edits	0	{start=157, end=161, text=""}
-checked_edits	1
-checked_edits	0	{start=157, end=161, text=""}
-body_wraps	0
 uses	12
 uses	0	{name="main", index=1, line=2, column=10, role=Bound, code=Ordinary}
 uses	1	{name="s", index=7, line=3, column=11, role=Bound, code=Ordinary}
@@ -39,7 +36,6 @@ functions	0	{name="main", first=5, past=50}
 bodies_typed	2
 bodies_typed	0	{first=37, past=38, typed=false}
 bodies_typed	1	{first=5, past=50, typed=false}
-edge_guards	0
 owned_declared	1
 owned_declared	0	{index=7, fixed=false}
 parameter_holds	0

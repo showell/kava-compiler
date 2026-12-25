@@ -3,13 +3,6 @@ file	"class-method-taken-apart.kava"
 strip_edits	2
 strip_edits	0	{start=165, end=170, text=""}
 strip_edits	1	{start=210, end=215, text=""}
-checked_edits	5
-checked_edits	0	{start=165, end=170, text=""}
-checked_edits	1	{start=177, end=183, text="{ const result ="}
-checked_edits	2	{start=186, end=186, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (class-method-taken-apart.kava, line 4)\"); return result; }"}
-checked_edits	3	{start=210, end=215, text=""}
-checked_edits	4	{start=229, end=229, text=" if (!($kava_is_i32(x))) $kava_fail(\"kava: type x: i32 failed (class-method-taken-apart.kava, line 8)\");"}
-body_wraps	0
 uses	9
 uses	0	{name="A", index=1, line=3, column=7, role=Bound, code=Ordinary}
 uses	1	{name="x", index=18, line=8, column=11, role=Bound, code=Ordinary}
@@ -42,7 +35,6 @@ bodies_typed	3
 bodies_typed	0	{first=9, past=12, typed=true}
 bodies_typed	1	{first=17, past=33, typed=false}
 bodies_typed	2	{first=58, past=59, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

@@ -1,8 +1,6 @@
 kava-reader 1
 file	"property-update.kava"
 strip_edits	0
-checked_edits	0
-body_wraps	0
 uses	144
 uses	0	{name="o", index=1, line=4, column=7, role=Bound, code=Ordinary}
 uses	1	{name="oldN", index=14, line=5, column=7, role=Bound, code=Ordinary}
@@ -193,7 +191,6 @@ bodies_typed	3
 bodies_typed	0	{first=132, past=144, typed=false}
 bodies_typed	1	{first=150, past=171, typed=false}
 bodies_typed	2	{first=356, past=371, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

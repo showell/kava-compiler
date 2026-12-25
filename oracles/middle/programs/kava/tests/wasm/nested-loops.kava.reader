@@ -9,21 +9,6 @@ strip_edits	4	{start=546, end=551, text=""}
 strip_edits	5	{start=664, end=669, text=""}
 strip_edits	6	{start=737, end=742, text=""}
 strip_edits	7	{start=758, end=763, text=""}
-checked_edits	13
-checked_edits	0	{start=285, end=290, text=""}
-checked_edits	1	{start=295, end=295, text=" if (!($kava_is_i32(total))) $kava_fail(\"kava: type total: i32 failed (nested-loops.kava, line 5)\");"}
-checked_edits	2	{start=313, end=318, text=""}
-checked_edits	3	{start=351, end=356, text=""}
-checked_edits	4	{start=526, end=531, text=""}
-checked_edits	5	{start=536, end=536, text=" if (!($kava_is_i32(k))) $kava_fail(\"kava: type k: i32 failed (nested-loops.kava, line 15)\");"}
-checked_edits	6	{start=546, end=551, text=""}
-checked_edits	7	{start=556, end=556, text=" if (!($kava_is_i32(steps))) $kava_fail(\"kava: type steps: i32 failed (nested-loops.kava, line 16)\");"}
-checked_edits	8	{start=664, end=669, text=""}
-checked_edits	9	{start=675, end=675, text=" if (!($kava_is_i32(d))) $kava_fail(\"kava: type d: i32 failed (nested-loops.kava, line 23)\");"}
-checked_edits	10	{start=737, end=742, text=""}
-checked_edits	11	{start=747, end=747, text=" if (!($kava_is_i32(count))) $kava_fail(\"kava: type count: i32 failed (nested-loops.kava, line 28)\");"}
-checked_edits	12	{start=758, end=763, text=""}
-body_wraps	0
 uses	45
 uses	0	{name="total", index=1, line=5, column=5, role=Bound, code=Ordinary}
 uses	1	{name="i", index=12, line=6, column=17, role=Bound, code=Ordinary}
@@ -95,7 +80,6 @@ loop_claims	0
 sizes	0
 functions	0
 bodies_typed	0
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

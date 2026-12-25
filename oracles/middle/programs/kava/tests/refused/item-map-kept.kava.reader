@@ -6,16 +6,6 @@ strip_edits	1	{start=39, end=43, text=""}
 strip_edits	2	{start=64, end=68, text=""}
 strip_edits	3	{start=94, end=98, text=""}
 strip_edits	4	{start=155, end=160, text=""}
-checked_edits	8
-checked_edits	0	{start=15, end=20, text=""}
-checked_edits	1	{start=24, end=24, text=" m = $kava_lend(m, \"kava: lent m failed: it was written (item-map-kept.kava, line 1)\");"}
-checked_edits	2	{start=39, end=43, text=""}
-checked_edits	3	{start=43, end=48, text="let"}
-checked_edits	4	{start=64, end=68, text=""}
-checked_edits	5	{start=94, end=101, text="((v) => (row = $kava_poison(\"kava: row is spent: it was handed over (item-map-kept.kava, line 6)\"), v))($kava_live(row))"}
-checked_edits	6	{start=155, end=160, text="$kava_lend("}
-checked_edits	7	{start=161, end=161, text=", \"kava: lent m failed: it was written (item-map-kept.kava, line 8)\")"}
-body_wraps	0
 uses	15
 uses	0	{name="first", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="m", index=4, line=1, column=21, role=Bound, code=Ordinary}
@@ -50,7 +40,6 @@ functions	1
 functions	0	{name="first", first=7, past=10}
 bodies_typed	1
 bodies_typed	0	{first=7, past=10, typed=false}
-edge_guards	0
 owned_declared	2
 owned_declared	0	{index=13, fixed=true}
 owned_declared	1	{index=22, fixed=false}

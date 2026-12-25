@@ -25,53 +25,6 @@ strip_edits	20	{start=1598, end=1603, text=""}
 strip_edits	21	{start=1604, end=1609, text=""}
 strip_edits	22	{start=1623, end=1628, text=""}
 strip_edits	23	{start=1646, end=1651, text=""}
-checked_edits	45
-checked_edits	0	{start=731, end=736, text=""}
-checked_edits	1	{start=740, end=745, text=""}
-checked_edits	2	{start=746, end=751, text=""}
-checked_edits	3	{start=770, end=776, text="{ const result ="}
-checked_edits	4	{start=785, end=785, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (inline-past-conversions.kava, line 11)\"); return result; }"}
-checked_edits	5	{start=788, end=794, text="{ const result ="}
-checked_edits	6	{start=804, end=804, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (inline-past-conversions.kava, line 11)\"); return result; }"}
-checked_edits	7	{start=832, end=839, text=""}
-checked_edits	8	{start=848, end=853, text=""}
-checked_edits	9	{start=854, end=859, text=""}
-checked_edits	10	{start=871, end=876, text=""}
-checked_edits	11	{start=881, end=881, text=" if (!($kava_is_i64(run))) $kava_fail(\"kava: type run: i64 failed (inline-past-conversions.kava, line 17)\");"}
-checked_edits	12	{start=962, end=968, text="{ const result ="}
-checked_edits	13	{start=973, end=973, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (inline-past-conversions.kava, line 16)\"); return result; }"}
-checked_edits	14	{start=995, end=1000, text=""}
-checked_edits	15	{start=1001, end=1006, text=""}
-checked_edits	16	{start=1018, end=1023, text=""}
-checked_edits	17	{start=1028, end=1028, text=" if (!($kava_is_i64(run))) $kava_fail(\"kava: type run: i64 failed (inline-past-conversions.kava, line 23)\");"}
-checked_edits	18	{start=1041, end=1046, text=""}
-checked_edits	19	{start=1098, end=1104, text="{ const result ="}
-checked_edits	20	{start=1109, end=1109, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (inline-past-conversions.kava, line 22)\"); return result; }"}
-checked_edits	21	{start=1129, end=1134, text=""}
-checked_edits	22	{start=1139, end=1145, text="{ const result ="}
-checked_edits	23	{start=1148, end=1148, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (inline-past-conversions.kava, line 28)\"); return result; }"}
-checked_edits	24	{start=1169, end=1174, text=""}
-checked_edits	25	{start=1175, end=1180, text=""}
-checked_edits	26	{start=1194, end=1199, text=""}
-checked_edits	27	{start=1204, end=1204, text=" if (!($kava_is_i64(total))) $kava_fail(\"kava: type total: i64 failed (inline-past-conversions.kava, line 33)\");"}
-checked_edits	28	{start=1217, end=1222, text=""}
-checked_edits	29	{start=1267, end=1273, text="{ const result ="}
-checked_edits	30	{start=1280, end=1280, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (inline-past-conversions.kava, line 32)\"); return result; }"}
-checked_edits	31	{start=1317, end=1322, text=""}
-checked_edits	32	{start=1323, end=1328, text=""}
-checked_edits	33	{start=1340, end=1345, text=""}
-checked_edits	34	{start=1350, end=1350, text=" if (!($kava_is_i64(run))) $kava_fail(\"kava: type run: i64 failed (inline-past-conversions.kava, line 40)\");"}
-checked_edits	35	{start=1363, end=1368, text=""}
-checked_edits	36	{start=1420, end=1426, text="{ const result ="}
-checked_edits	37	{start=1431, end=1431, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (inline-past-conversions.kava, line 39)\"); return result; }"}
-checked_edits	38	{start=1598, end=1603, text=""}
-checked_edits	39	{start=1604, end=1609, text=""}
-checked_edits	40	{start=1623, end=1628, text=""}
-checked_edits	41	{start=1633, end=1633, text=" if (!($kava_is_i64(total))) $kava_fail(\"kava: type total: i64 failed (inline-past-conversions.kava, line 56)\");"}
-checked_edits	42	{start=1646, end=1651, text=""}
-checked_edits	43	{start=1705, end=1711, text="{ const result ="}
-checked_edits	44	{start=1718, end=1718, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (inline-past-conversions.kava, line 55)\"); return result; }"}
-body_wraps	0
 uses	114
 uses	0	{name="step", index=1, line=11, column=10, role=Bound, code=Ordinary}
 uses	1	{name="run", index=3, line=11, column=15, role=Bound, code=Ordinary}
@@ -245,13 +198,6 @@ bodies_typed	6	{first=248, past=253, typed=false}
 bodies_typed	7	{first=262, past=293, typed=false}
 bodies_typed	8	{first=304, past=341, typed=true}
 bodies_typed	9	{first=473, past=483, typed=false}
-edge_guards	6
-edge_guards	0	{name="step", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type run: i64", line=11}, {position=1, test="$kava_is_i64($kava_a[1])", what="type op: i64", line=11}]}
-edge_guards	1	{name="quarters", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type places: i64[]", line=16}, {position=1, test="$kava_is_i64($kava_a[1])", what="type program: i64", line=16}]}
-edge_guards	2	{name="widened", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type n: i32", line=22}]}
-edge_guards	3	{name="threes", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type n: i64", line=32}]}
-edge_guards	4	{name="chosen", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type n: i64", line=39}]}
-edge_guards	5	{name="divided", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type n: i64", line=55}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

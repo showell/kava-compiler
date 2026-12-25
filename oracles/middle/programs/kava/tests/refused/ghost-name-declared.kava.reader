@@ -3,10 +3,6 @@ file	"ghost-name-declared.kava"
 strip_edits	2
 strip_edits	0	{start=0, end=19, text=""}
 strip_edits	1	{start=41, end=67, text=""}
-checked_edits	2
-checked_edits	0	{start=0, end=6, text=""}
-checked_edits	1	{start=43, end=49, text=""}
-body_wraps	0
 uses	11
 uses	0	{name="seen", index=2, line=1, column=11, role=Bound, code=Ghostly}
 uses	1	{name="count", index=7, line=2, column=10, role=Bound, code=Ordinary}
@@ -38,7 +34,6 @@ functions	1
 functions	0	{name="count", first=12, past=33}
 bodies_typed	1
 bodies_typed	0	{first=12, past=33, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

@@ -1,8 +1,6 @@
 kava-reader 1
 file	"string-order.kava"
 strip_edits	0
-checked_edits	0
-body_wraps	0
 uses	83
 uses	0	{name="all", index=1, line=6, column=10, role=Bound, code=Ordinary}
 uses	1	{name="a", index=3, line=6, column=14, role=Bound, code=Ordinary}
@@ -108,7 +106,6 @@ bodies_typed	3
 bodies_typed	0	{first=8, past=27, typed=false}
 bodies_typed	1	{first=310, past=319, typed=false}
 bodies_typed	2	{first=328, past=337, typed=false}
-edge_guards	0
 owned_declared	0
 parameter_holds	0
 argument_holds	0

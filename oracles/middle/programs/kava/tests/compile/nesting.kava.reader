@@ -5,15 +5,6 @@ strip_edits	0	{start=848, end=853, text=""}
 strip_edits	1	{start=854, end=859, text=""}
 strip_edits	2	{start=873, end=878, text=""}
 strip_edits	3	{start=907, end=912, text=""}
-checked_edits	7
-checked_edits	0	{start=848, end=853, text=""}
-checked_edits	1	{start=854, end=859, text=""}
-checked_edits	2	{start=873, end=878, text=""}
-checked_edits	3	{start=883, end=883, text=" if (!($kava_is_i32(found))) $kava_fail(\"kava: type found: i32 failed (nesting.kava, line 18)\");"}
-checked_edits	4	{start=907, end=912, text=""}
-checked_edits	5	{start=1055, end=1061, text="{ const result ="}
-checked_edits	6	{start=1068, end=1068, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (nesting.kava, line 17)\"); return result; }"}
-body_wraps	0
 uses	16
 uses	0	{name="search", index=1, line=17, column=10, role=Bound, code=Ordinary}
 uses	1	{name="limit", index=3, line=17, column=17, role=Bound, code=Ordinary}
@@ -49,8 +40,6 @@ functions	1
 functions	0	{name="search", first=10, past=60}
 bodies_typed	1
 bodies_typed	0	{first=10, past=60, typed=true}
-edge_guards	1
-edge_guards	0	{name="search", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type limit: i32", line=17}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0

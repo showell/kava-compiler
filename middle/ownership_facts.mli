@@ -54,7 +54,7 @@ val argument_hold_at : facts -> int -> Kava_types.hold
 
 val parameter_offsets : facts -> int list
 
-val parameter_name_text : Check_texts.parameter_name -> string
+val parameter_name_text : Reader_facts.parameter_name -> string
 
 val is_scalar : Kava_types.shape option -> bool
 
