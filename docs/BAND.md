@@ -1,6 +1,6 @@
 # The band: between the middle and the backends
 
-The band is the layer between the middle's `Kava_program.read` and the backends. It decides once what every backend needs and hands it down as one tree, the counted tree (`lowering_facts/counted_tree.mli`), built by `Counted_tree.of_program`. This page holds the band's design: its principles, its class algebra, its order of work, and gradual typing's design in it. How x86 reads the tree is in [X86.md](X86.md); the layers around it are in [ARCHITECTURE.md](ARCHITECTURE.md). Owed work, including where column 0 stands, is queue item q283.
+The band is the layer between the middle's `Kava_program.read` and the backends. It decides once what every backend needs and hands it down as one tree, the counted tree (`lowering_facts/counted_tree.mli`), built by one function, `Band.of_read`, from the middle's `Kava_program.read`. This page holds the band's design: its principles, its class algebra, its order of work, and gradual typing's design in it. How x86 reads the tree is in [X86.md](X86.md); the layers around it are in [ARCHITECTURE.md](ARCHITECTURE.md). Owed work, including where column 0 stands, is queue item q283.
 
 Claims carry LANGUAGE.md's status tags (its "How to read this document"). A claim with no tag here is Decided; Built claims name their module.
 

@@ -199,11 +199,7 @@ type function_body = { signature : func; parameters : local list; held_parameter
 
 type program = { functions : function_body list; entry : block; entry_size : int; entry_calls : call_site list; globals : local list }
 
-type refusal = { what : string; position : Lexer.source_position option }
-
-exception Refused of refusal
-
-let refuse what position = raise (Refused { what; position })
+let refuse what position = Facts_refusal.refuse ?at:position what
 
 let rec number_shaped facts (e : Ast.expression) : bool =
   match Node_kinds.natural facts e with
@@ -1346,7 +1342,7 @@ let func_record (graph : Call_graph.t) i (binding, (f : Program_facts.top_functi
   let recursive = match Call_graph.unit_of_binding graph binding with Some u -> graph.recursive_by_unit.(u) | None -> failwith "kava bug: a top-level function with no unit" in
   { func = i; name = definition.name; parameters; result; size = Inlining.source_size definition.statements; recursive; defined_at = definition.position }
 
-let of_program (read : Kava_program.read) (facts : Program_facts.t) (counts : String_counts.t) (census : Trap_census.census) : (program, refusal) result =
+let of_program (read : Kava_program.read) (facts : Program_facts.t) (counts : String_counts.t) (census : Trap_census.census) : (program, Facts_refusal.refusal) result =
   match
     let graph = Call_graph.of_program facts read.compilers_tree in
     let funcs = Program_facts.Binding_table.create 16 in
@@ -1364,4 +1360,4 @@ let of_program (read : Kava_program.read) (facts : Program_facts.t) (counts : St
     { functions; entry; entry_size = Inlining.source_size read.compilers_tree.statements; entry_calls; globals }
   with
   | program -> Ok program
-  | exception Refused r -> Error r
+  | exception Facts_refusal.Refused r -> Error r

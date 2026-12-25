@@ -199,15 +199,11 @@ type function_body = { signature : func; parameters : local list; held_parameter
 
 type program = { functions : function_body list; entry : block; entry_size : int; entry_calls : call_site list; globals : local list }
 
-type refusal = { what : string; position : Lexer.source_position option }
-
-exception Refused of refusal
-
 val counted_nodes : program -> (counted * key * key) list
 
 val top_functions : Program_facts.t -> (Binding.t * Program_facts.top_function) list
 
-val of_program : Kava_program.read -> Program_facts.t -> String_counts.t -> Trap_census.census -> (program, refusal) result
+val of_program : Kava_program.read -> Program_facts.t -> String_counts.t -> Trap_census.census -> (program, Facts_refusal.refusal) result
 
 val writes : 'form node -> bool
 

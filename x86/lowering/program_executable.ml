@@ -120,48 +120,15 @@ let executable ?heap_cap ?poison (program : Walk.program) ~(census : Trap_census
     check_writes = Long_lists.concat_map (fun (_, _, s, b) -> check_writes s b) parts;
   }
 
-let string_counts facts (read : Kava_program.read) : Lowering_facts.String_counts.t =
-  let answers : Escapes.backend_answers =
-    { record_kind = (fun _ -> None); boxed = (fun _ -> false); flat_literal = (fun _ -> false); fresh_string_method = (fun _ -> false) }
-  in
-  let escapes = Escapes.of_program read facts ~answers in
-  let owned = Owned_frees.of_program read facts escapes in
-  let is_constant_text (e : Ast.expression) : bool = match e with Text _ | Template (_, [], _) -> true | _ -> false in
-  String_counts.of_program read facts ~escapes ~in_reset_pass:(fun _ -> false) ~scalar_replaced:(fun _ -> false) ~owned ~answers ~is_constant_text
-    ~keeps_slots:false
-
-type counted_tree = {
-  lifted : Kava_program.read;
-  facts : Program_facts.t;
-  counts : String_counts.t;
-  tree : (Counted_tree.program, Counted_tree.refusal) result;
-}
-
-let counted_tree ~file (read : Kava_program.read) : counted_tree =
-  let lifted = Comparators.lifted read in
-  let facts = Program_facts.of_read ~exports:[] ~keep:[] lifted in
-  let counts = string_counts facts lifted in
-  let checks = Proved_checks.of_program ~file ~calls:(Call_graph.of_program facts lifted.compilers_tree) facts lifted in
-  { lifted; facts; counts; tree = Counted_tree.of_program lifted facts counts checks.census }
-
 let limited ?heap_cap ?poison ~limits ~file (read : Kava_program.read) : outcome =
-  let read = Comparators.lifted read in
-  let facts = Program_facts.of_read ~exports:[] ~keep:[] read in
-  match string_counts facts read with
-  | exception Refusals.Refused refusal -> Lowering_refused refusal
-  | exception Facts_refusal.Refused { what; position } -> Lowering_refused { what; position; layer = Band }
-  | counts -> (
-      let checks = Proved_checks.of_program ~file ~calls:(Call_graph.of_program facts read.compilers_tree) facts read in
-      match Counted_tree.of_program read facts counts checks.census with
+  match Band.of_read ~file read with
+  | Error { what; position } -> Lowering_refused { what; position; layer = Band }
+  | Ok { tree; census } -> (
+      match Walk.callees tree with
       | exception Refusals.Refused refusal -> Lowering_refused refusal
-      | exception Facts_refusal.Refused { what; position } -> Lowering_refused { what; position; layer = Band }
-      | Error (r : Counted_tree.refusal) -> Lowering_refused { Refusals.what = r.what; position = r.position; layer = Band }
-      | Ok tree -> (
-          match Walk.callees tree with
-          | exception Refusals.Refused refusal -> Lowering_refused refusal
-          | functions ->
-          match Walk.program ~census:checks.census ~inlining:(Inline_decisions.decided ~limits tree) ~functions tree with
-          | program -> Compiled (executable ?heap_cap ?poison program ~census:checks.census)
+      | functions -> (
+          match Walk.program ~census ~inlining:(Inline_decisions.decided ~limits tree) ~functions tree with
+          | program -> Compiled (executable ?heap_cap ?poison program ~census)
           | exception Refusals.Refused refusal -> Lowering_refused refusal
           | exception Facts_refusal.Refused { what; position } -> Lowering_refused { what; position; layer = Band }))
 

@@ -188,7 +188,7 @@
  (name test_lowering_facts_counted_tree)
  (modules test_lowering_facts_counted_tree)
  (deps (glob_files_rec ../test_programs/*.kava) (glob_files ../benchmark_kava_programs/*.kava) ../oracles/wasm/x86_verdicts.txt)
- (libraries harness corpus x86_lowering lowering_facts middle compiler)
+ (libraries harness corpus lowering_facts middle compiler)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
 (test

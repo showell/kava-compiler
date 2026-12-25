@@ -133,7 +133,7 @@
 (executable
  (name compare_tree_dumps)
  (modules compare_tree_dumps tree_dump)
- (libraries corpus x86_lowering lowering_facts middle compiler)
+ (libraries corpus lowering_facts middle compiler)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
 ; The x86 encoder's check (scripts/x86_encodings.shale): its cases, and
