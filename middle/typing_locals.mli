@@ -21,24 +21,24 @@ val local_held :
   known:Known.known ->
   text:string ->
   written_as:written_as ->
-  is_division:bool -> at:Lexer.source_position -> unit
+  is_division:bool -> at:Source_position.t -> unit
 val inferred_written :
   Typing_state.t ->
   local:string ->
   variable:Binding.t ->
   shape:Kava_types.shape ->
-  known:Known.known -> text:string -> at:Lexer.source_position -> unit
+  known:Known.known -> text:string -> at:Source_position.t -> unit
 val join : Known.known -> Known.known -> Known.known
 val kept_in_local :
   Typing_state.t ->
   variable:Binding.t ->
   local:string ->
-  known:Known.known -> at:Lexer.source_position -> unit
+  known:Known.known -> at:Source_position.t -> unit
 val kept_typed :
   Typing_state.t ->
   known:Known.known ->
   text:(unit -> string) ->
-  place:Known.untyped_place -> at:(unit -> Lexer.source_position) -> unit
+  place:Known.untyped_place -> at:(unit -> Source_position.t) -> unit
 val joined_kept :
   Typing_state.t ->
   side:Ast.expression ->
@@ -47,4 +47,4 @@ val joined_kept :
   other_known:Known.known ->
   joined:Known.known ->
   operator:Known.join_operator ->
-  start_place:(Ast.expression -> Lexer.source_position) -> unit
+  start_place:(Ast.expression -> Source_position.t) -> unit

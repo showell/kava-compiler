@@ -30,7 +30,7 @@ type walk = {
   mutable is_clean : bool;
   mutable sites : int list;
   bindings : (string * node option) B.t;
-  iterations : (Lexer.source_position, string * node option) Hashtbl.t;
+  iterations : (Source_position.t, string * node option) Hashtbl.t;
 }
 
 let met w point =

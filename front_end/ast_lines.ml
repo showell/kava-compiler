@@ -49,7 +49,7 @@ let print_text printer ~parent ~field text = print_attribute printer ~parent ~fi
 
 let print_texts printer ~parent ~field texts = texts |> List.iter (fun text -> print_text printer ~parent ~field text)
 
-let print_place printer ~parent ~field ({ line; column } : Lexer.source_position) =
+let print_place printer ~parent ~field ({ line; column } : Source_position.t) =
   print_attribute printer ~parent ~field [ string_of_int line; string_of_int column ]
 
 let print_numbers printer ~parent ~field numbers =
@@ -77,7 +77,7 @@ let print_name printer ~parent ~field ~kind ~name ~slot ~position =
   print_attribute printer ~parent:id ~field:"2" (slot_parts slot);
   print_place printer ~parent:id ~field:"3" position
 
-let binary_text (operator : Ast.binary_operator) =
+let binary_text (operator : Operators.binary_operator) =
   match operator with
   | Add -> "Add"
   | Subtract -> "Subtract"
@@ -98,7 +98,7 @@ let binary_text (operator : Ast.binary_operator) =
   | Shift_right -> "ShiftRight"
   | Shift_right_unsigned -> "ShiftRightUnsigned"
 
-let logical_text (operator : Ast.logical_operator) = match operator with And -> "And" | Or -> "Or" | Nullish -> "Nullish"
+let logical_text (operator : Operators.logical_operator) = match operator with And -> "And" | Or -> "Or" | Nullish -> "Nullish"
 
 let assignment_parts (operator : Ast.assignment_operator) =
   match operator with
@@ -106,7 +106,7 @@ let assignment_parts (operator : Ast.assignment_operator) =
   | Combine combined -> [ "Combine"; binary_text combined ]
   | Logically logical -> [ "Logically"; logical_text logical ]
 
-let unary_text (operator : Ast.unary_operator) =
+let unary_text (operator : Operators.unary_operator) =
   match operator with Not -> "Not" | Negate -> "Negate" | Plus -> "Plus" | Type_of -> "TypeOf" | Bit_not -> "BitNot"
 
 let binding_text (binding : Ast.binding) = match binding with Let -> "Let" | Const -> "Const" | Self_name -> "SelfName"

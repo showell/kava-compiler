@@ -1,6 +1,6 @@
 open Middle
 
-let place (p : Lexer.source_position) = Printf.sprintf "%d:%d" p.line p.column
+let place (p : Source_position.t) = Printf.sprintf "%d:%d" p.line p.column
 
 let ownership_outcome text =
   match Kava_reader.read ~file:"t.kava" text with

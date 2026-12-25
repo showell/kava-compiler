@@ -83,7 +83,7 @@ let spine_child (tree : Ast.expression) =
   | Call { callee; _ } | Optional_call { callee; _ } -> Some (callee_receiver callee)
   | _ -> None
 
-type reaching = { held : reached option; part : (reached * reach) option; place : Lexer.source_position option }
+type reaching = { held : reached option; part : (reached * reach) option; place : Source_position.t option }
 
 let part_over (tree : Ast.expression) (receiver_held : reached option) =
   match (reach_link tree, receiver_held) with

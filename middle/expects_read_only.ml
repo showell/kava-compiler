@@ -10,7 +10,7 @@ let written (tokens : Tokens.t) at =
   | _ -> None
 
 let method_called (callee : Ast.expression) =
-  let changing method_name (at : Lexer.source_position) =
+  let changing method_name (at : Source_position.t) =
     if Ownership_holds.is_changing_method method_name then Some (at.offset, "`." ^ method_name ^ "(...)`, which changes what it is called on")
     else None
   in

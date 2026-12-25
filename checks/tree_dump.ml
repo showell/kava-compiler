@@ -26,9 +26,9 @@ let rec render (out : Buffer.t) (indent : int) (d : doc) : unit =
       Buffer.add_char out ')'
   | Leaf _ | Node _ -> Buffer.add_string out one
 
-let place (p : Lexer.source_position) : string = Printf.sprintf "%d:%d" p.line p.column
+let place (p : Source_position.t) : string = Printf.sprintf "%d:%d" p.line p.column
 
-let operator (o : Ast.binary_operator) : string =
+let operator (o : Operators.binary_operator) : string =
   match o with
   | Add -> "+"
   | Subtract -> "-"
@@ -49,14 +49,14 @@ let operator (o : Ast.binary_operator) : string =
   | Shift_right -> ">>"
   | Shift_right_unsigned -> ">>>"
 
-let unary (o : Ast.unary_operator) : string =
+let unary (o : Operators.unary_operator) : string =
   match o with Negate -> "negated" | Plus -> "plus" | Bit_not -> "bit-not" | Not -> "not" | Type_of -> "typeof"
 
 let held_text (h : held) : string = match h with Static c -> Classes.spelling c | Dynamic -> "dynamic"
 
-let logical (o : Ast.logical_operator) : string = match o with And -> "&&" | Or -> "||" | Nullish -> "??"
+let logical (o : Operators.logical_operator) : string = match o with And -> "&&" | Or -> "||" | Nullish -> "??"
 
-let step (s : Ast.step) : string = match s with Increment -> "++" | Decrement -> "--"
+let step (s : Operators.step) : string = match s with Increment -> "++" | Decrement -> "--"
 
 let width_text (w : Kava_integers.integer_type) : string = match w with I32 -> "i32" | I64 -> "i64"
 

@@ -8,14 +8,14 @@ type t = {
   changers : (int * int, string) Hashtbl.t;
   any_changer : (int, string) Hashtbl.t;
   mutable open_function : string option;
-  mutable handed_inside : (Lexer.source_position * string * string * string) list;
+  mutable handed_inside : (Source_position.t * string * string * string) list;
 }
 
 let id binding = Binding.to_int binding
 
 let local (slot : slot) = match slot with Local { binding; _ } -> Some binding | Unresolved | Global _ | Undeclared -> None
 
-let rec root (code : expression) : (string * Binding.t * Lexer.source_position) option =
+let rec root (code : expression) : (string * Binding.t * Source_position.t) option =
   match code with
   | Name (name, slot, at) -> Option.map (fun binding -> (name, binding, at)) (local slot)
   | Member { receiver; _ } | Index { receiver; _ } | Optional_member { receiver; _ } | Optional_index { receiver; _ } -> root receiver
@@ -79,7 +79,7 @@ let calls statements called =
 
 let made ~(statements : statement list) ~(uses : Global_uses.t) ~(is_owned_at : int -> bool) ~(is_changing : string -> bool) ~(is_builtin_method : string -> bool) ~argument_hold : t =
   let judged : Ownership_freeze.judged =
-    { argument_hold = (fun (at : Lexer.source_position) -> argument_hold at.offset);
+    { argument_hold = (fun (at : Source_position.t) -> argument_hold at.offset);
       item_roots = item_containers statements;
       program_method_changes = is_changing;
       may_change_bare = (fun ~callee:_ ~number:_ -> false) }
@@ -158,16 +158,16 @@ let made ~(statements : statement list) ~(uses : Global_uses.t) ~(is_owned_at : 
     (Hashtbl.copy t.any_changer);
   t
 
-let is_loan t ~(function_at : Lexer.source_position) binding : bool = Hashtbl.mem t.top_functions function_at.offset && Hashtbl.mem t.owned (id binding)
+let is_loan t ~(function_at : Source_position.t) binding : bool = Hashtbl.mem t.top_functions function_at.offset && Hashtbl.mem t.owned (id binding)
 
-let function_entered t (definition_at : Lexer.source_position) =
+let function_entered t (definition_at : Source_position.t) =
   let outer = t.open_function in
   (match Hashtbl.find_opt t.top_functions definition_at.offset with Some name -> t.open_function <- Some name | None -> ());
   outer
 
 let function_left t outer = t.open_function <- outer
 
-let handed_inside_noted t binding ~name ~(at : Lexer.source_position) ~(into : Ownership_facts.into) : bool =
+let handed_inside_noted t binding ~name ~(at : Source_position.t) ~(into : Ownership_facts.into) : bool =
   match t.open_function with
   | Some function_name when Hashtbl.mem t.owned (id binding) ->
     let how = match into with Returned -> "returned" | Captured -> "captured" | _ -> "handed over" in
@@ -251,7 +251,7 @@ let refusal t ~is_builtin_method ~argument_hold ~(handovers : Ownership_facts.ha
   in
   let across = loans_across t ~is_builtin_method ~argument_hold statements in
   let all = Long_lists.append handed (Long_lists.append inside across) in
-  match List.sort (fun ((a : Lexer.source_position), _) ((b : Lexer.source_position), _) -> compare a.offset b.offset) all with
+  match List.sort (fun ((a : Source_position.t), _) ((b : Source_position.t), _) -> compare a.offset b.offset) all with
   | [] -> None
   | (at, why) :: _ -> Some { Refusal.rule = Ownership; why; position = at }
 

@@ -1,6 +1,6 @@
 exception Refused of Refusal.t
 
-let refused (position : Lexer.source_position) refusal = raise (Refused { Refusal.rule = Typing; why = Typing_texts.class_refusal_text refusal; position })
+let refused (position : Source_position.t) refusal = raise (Refused { Refusal.rule = Typing; why = Typing_texts.class_refusal_text refusal; position })
 
 let classes_named shape =
   let rec add names (shape : Kava_types.shape) =
@@ -39,14 +39,14 @@ let function_types (signature : Reader_facts.signature) : Typing_shapes.function
         signature.parameters;
     result = (match signature.result with Typed_result typed -> Typed_result typed.shape | Void_result -> Void_result | Untyped_result -> Untyped_result) }
 
-type own = Own_field of Kava_types.shape | Own_method of Lexer.source_position
+type own = Own_field of Kava_types.shape | Own_method of Source_position.t
 
-let override_checked classes signatures ~class_name ~member_name ~own ~(position : Lexer.source_position) =
+let override_checked classes signatures ~class_name ~member_name ~own ~(position : Source_position.t) =
   match Class_table.class_named classes class_name with
   | Some { parent_name = Some parent; _ } -> (
     let field_above = Class_table.field_type classes ~class_name:parent member_name in
     let method_above = Class_table.inherited_method classes ~class_name:parent member_name in
-    let signature_at (at : Lexer.source_position) = Hashtbl.find_opt signatures at.offset in
+    let signature_at (at : Source_position.t) = Hashtbl.find_opt signatures at.offset in
     match (own, field_above, method_above) with
     | Own_field shape, Some above, _ ->
       if not (Kava_types.equal shape above) then refused position (Field_redeclared { class_name; member_name; own = shape; inherited = above })

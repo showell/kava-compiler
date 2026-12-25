@@ -1,6 +1,6 @@
 open Ast
 
-exception Inside of Lexer.source_position * string
+exception Inside of Source_position.t * string
 
 let found (w : js_write) =
   let what = match w with Update _ -> "a step" | Assign _ | Destructure _ -> "an assignment" in

@@ -1,4 +1,4 @@
-type position = Lexer.source_position
+type position = Source_position.t
 type quoted = { spelling : string; place : position }
 
 let index_at tokens (position : position) : Tokens.index =

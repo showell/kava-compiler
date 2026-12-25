@@ -1,4 +1,5 @@
 open Ast
+open Operators
 
 let is_comparison operator : bool =
   match operator with
@@ -46,7 +47,7 @@ let is_safe_whole (f : float) : bool = Float.is_integer f && Float.abs f <= 9007
 let tag_kind : Value_kind.t =
   match Value_kind.of_shape Union_facts.tag_shape with Some k -> k | None -> invalid_arg "Node_kinds: a union's tag of no kind"
 
-let rec wantless_kind (facts : Program_facts.t) (f : float) (position : Lexer.source_position) : Value_kind.t option =
+let rec wantless_kind (facts : Program_facts.t) (f : float) (position : Source_position.t) : Value_kind.t option =
   match Hashtbl.find_opt facts.wantless position.offset with
   | Some Bitwise_operand -> Some Value_kind.Integer
   | Some Index_key when is_safe_whole f -> Some Value_kind.Integer

@@ -50,7 +50,7 @@ end)))))
 let index_number (text : Text_value.t) (found : int option) : float =
   match found with Some byte_index -> float_of_int (Text_value.unit_of_byte text byte_index) | None -> -1.0
 
-let text_padded (machine : Value_rules.machine) (text_value : Text_value.t) (arguments : Builtin_arguments.t) (side : side) (site : Lexer.source_position) : Value_rules.got =
+let text_padded (machine : Value_rules.machine) (text_value : Text_value.t) (arguments : Builtin_arguments.t) (side : side) (site : Source_position.t) : Value_rules.got =
 begin
 let fill_given = (if not (Builtin_arguments.is_given arguments 1) then Some ((Text_value.of_ascii_byte (32)))
 else Builtin_arguments.text_at arguments 1) in
@@ -91,7 +91,7 @@ let text_replaced_once (text : Rstr.t) (phrase : Rstr.t) (replacement : Rstr.t) 
     let after = at + String.length phrase in
     String.sub text 0 at ^ replacement ^ String.sub text after (String.length text - after)
 
-let text_method_of (machine : Value_rules.machine) (text : Text_value.t) (name : Rstr.t) (arguments : Builtin_arguments.t) (site : Lexer.source_position) : Value_rules.got =
+let text_method_of (machine : Value_rules.machine) (text : Text_value.t) (name : Rstr.t) (arguments : Builtin_arguments.t) (site : Source_position.t) : Value_rules.got =
   let text_argument position = Builtin_arguments.text_at arguments position in
   let argument position = Builtin_arguments.at arguments position in
   let count = Text_value.length_in_utf16_units text in
@@ -217,7 +217,7 @@ let text_method_of (machine : Value_rules.machine) (text : Text_value.t) (name :
     if Rstr.is_eq !why' "" then got (Heap.Text !out) else Value_rules.fault_got machine (!why' ^ Value_rules.line_note site)
   | _ -> refused ("unsupported: the string method `" ^ name ^ "`")
 
-let text_method (machine : Value_rules.machine) (text : Text_value.t) (name : Rstr.t) (arguments : Builtin_arguments.t) (site : Lexer.source_position) : Value_rules.got =
+let text_method (machine : Value_rules.machine) (text : Text_value.t) (name : Rstr.t) (arguments : Builtin_arguments.t) (site : Source_position.t) : Value_rules.got =
   if Rlist.contains ~eq:Rstr.is_eq ascii_only_methods name && not (Text_value.is_ascii text) then
     Value_rules.fault_got machine ("unsupported: `" ^ name ^ "` on a string with non-ASCII text" ^ Value_rules.line_note site)
   else if Rstr.is_eq name "split" && is_empty_text_first arguments && Text_value.has_pairs text then

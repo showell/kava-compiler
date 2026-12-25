@@ -124,7 +124,7 @@ let () =
   same "near miss: spread into another array" (array_items (pin (sum ^ " const qs: i64[] = [...ps]; t = t + qs.length;")) "ps") "none";
   same "near miss: taken apart by a pattern" (array_items (pin (sum ^ " const [a] = ps; t = t + 1;")) "ps") "none";
   same "near miss: printed" (array_items (pin (sum ^ " print_line(ps.join(\",\"));")) "ps") "none"
-let at offset : Lexer.source_position = { line = 1; column = 1; offset; origin = Written }
+let at offset : Source_position.t = { line = 1; column = 1; offset; origin = Written }
 
 let no_span : Ast.span = { start_offset = 0; end_offset = 0 }
 

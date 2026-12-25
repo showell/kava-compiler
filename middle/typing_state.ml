@@ -1,4 +1,4 @@
-type position = Lexer.source_position
+type position = Source_position.t
 
 type binding = Typed of Kava_types.shape | Local of Known.known | Parameter | Callable of Typing_shapes.function_types
 
@@ -124,7 +124,7 @@ let is_untyped_code state : bool =
 let add_operation_shape state operation position (known : Known.known) =
   match known with
   | Declared shape | Plain shape -> state.facts <- Typing_facts.operation_added state.facts { operation; position } shape
-  | Unknown { why; _ } when position.origin = Lexer.Written && is_untyped_code state ->
+  | Unknown { why; _ } when position.origin = Source_position.Written && is_untyped_code state ->
       state.facts <- Typing_facts.unknown_added state.facts { operation; position } why
   | Unknown _ | Literal | Unassigned -> ()
 
@@ -146,7 +146,7 @@ let is_typed_class state class_name : bool = match Class_table.class_named state
 
 let rec constructor_types state class_name : Typing_shapes.function_types =
   match Class_table.class_named state.classes class_name with
-  | Some facts when facts.constructor_position.origin = Lexer.Written -> signature_at state facts.constructor_position
+  | Some facts when facts.constructor_position.origin = Source_position.Written -> signature_at state facts.constructor_position
   | Some { parent_name = Some parent; _ } -> constructor_types state parent
   | _ -> { name = None; parameters = []; result = Untyped_result }
 

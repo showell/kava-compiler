@@ -4,7 +4,7 @@ let scope base names : scope = { base; count = List.length names }
 
 let shared_hold name : Ownership_facts.parameter_hold = { name; hold = Shared }
 
-let owned_declared ~name ~slot ~(at : Lexer.source_position) ~count ~(init : Ast.expression option) (flow : flow) =
+let owned_declared ~name ~slot ~(at : Source_position.t) ~count ~(init : Ast.expression option) (flow : flow) =
   match Ownership_facts.owned_at (facts flow.walk) at.offset with
   | None -> flow
   | Some fact ->

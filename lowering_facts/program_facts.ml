@@ -12,7 +12,7 @@ module Node_table = Hashtbl.Make (struct
   type t = Ast.expression
   let equal = ( == )
 
-  let rec place depth (e : Ast.expression) : Lexer.source_position option =
+  let rec place depth (e : Ast.expression) : Source_position.t option =
     match e with
     | Number (_, _, position) | Name (_, _, position) | Array_lit (_, position) | Binary { position; _ } | Unary { position; _ } | Member { position; _ }
     | Index { position; _ } | Call { position; _ } ->
@@ -44,7 +44,7 @@ type wantless = Bitwise_operand | Index_key | Case_of of Ast.expression | Answer
 
 type t = {
   typing : Typing_facts.t;
-  declarations : Lexer.source_position Binding_table.t;
+  declarations : Source_position.t Binding_table.t;
   top_level : unit Binding_table.t;
   global_uses : Global_uses.t;
   functions : (int * top_function) Binding_table.t;
@@ -68,7 +68,7 @@ let wantless_places (statements : statement list) (comparators : (Binding.t * de
     | Conditional (_, yes, no) -> leaves place yes; leaves place no
     | _ -> ()
   in
-  let is_bitwise (operator : binary_operator) : bool =
+  let is_bitwise (operator : Operators.binary_operator) : bool =
     match operator with
     | Bit_and | Bit_or | Bit_exclusive_or | Shift_left | Shift_right | Shift_right_unsigned -> true
     | Add | Subtract | Multiply | Divide | Remainder | Power | Strict_equal | Strict_not_equal | Less | Less_or_equal | Greater | Greater_or_equal -> false

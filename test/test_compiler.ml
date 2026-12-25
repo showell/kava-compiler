@@ -370,7 +370,7 @@ let () =
   check "a function declaration's slot is read where it is declared" (declaration_slot "let a = 1; function f(p) {}" "f" = "Local 0 1");
   check "a nested one's slot is in its enclosing function" (declaration_slot "let a = 1; function f(p) { function g() {} }" "g" = "Local 0 1");
   let token_text ({ kind; position; before; end_offset = _ } : Lexer.token) =
-    let place_text (place : Lexer.source_position) = Printf.sprintf "%d:%d" place.line place.column in
+    let place_text (place : Source_position.t) = Printf.sprintf "%d:%d" place.line place.column in
     let kind_text =
       match kind with
       | Number (value, Integer) -> Printf.sprintf "Number %.17g Integer" value

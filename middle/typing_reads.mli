@@ -20,7 +20,7 @@ val name_read :
   Typing_state.t ->
   local:string ->
   slot:Ast.slot ->
-  at:Lexer.source_position -> want:Known.want -> Known.known
+  at:Source_position.t -> want:Known.want -> Known.known
 val side_unknown :
   Ast.expression ->
   subject:Known.subject ->

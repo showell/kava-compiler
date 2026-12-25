@@ -47,7 +47,7 @@ type class_entry = {
   own_methods : class_method list;
   constructor_number : Ast.function_number;
   maker_number : Ast.function_number;
-  declarator_positions : Lexer.source_position list;
+  declarator_positions : Source_position.t list;
 }
 
 module Offset_map : Map.S with type key = int
@@ -56,7 +56,7 @@ type class_table = class_entry Offset_map.t
 
 val empty_class_table : class_table
 
-val class_added : class_table -> keyword:Lexer.source_position -> class_entry -> class_table
+val class_added : class_table -> keyword:Source_position.t -> class_entry -> class_table
 
 type class_desugared = { parsed_class : parsed_class; entry : class_entry; declarators : Ast.js_declarator list; next_number : Ast.function_number }
 
@@ -76,6 +76,6 @@ val declared_class_names : Lexer.token list -> (string list, Lexer.fault) result
 
 val constructor_refusal : definition:Ast.js_function_definition -> made:class_code -> class_refusal option
 
-val super_member : parent_name:string -> method_name:string -> position:Lexer.source_position -> span:Ast.span -> Ast.js_expression
+val super_member : parent_name:string -> method_name:string -> position:Source_position.t -> span:Ast.span -> Ast.js_expression
 
-val class_desugared : name:string -> parent:parent -> body:class_body -> position:Lexer.source_position -> span:Ast.span -> next_number:Ast.function_number -> class_desugared
+val class_desugared : name:string -> parent:parent -> body:class_body -> position:Source_position.t -> span:Ast.span -> next_number:Ast.function_number -> class_desugared

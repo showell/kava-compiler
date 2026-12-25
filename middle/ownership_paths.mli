@@ -38,10 +38,10 @@ type out = { falls : path option; jumps : jump list }
 type pass = { leaving_paths : path list; back_paths : path list; out : out }
 
 type loan_hooks = {
-  loan_of_read : function_at:Lexer.source_position -> Binding.t -> bool;
-  function_entered : Lexer.source_position -> string option;
+  loan_of_read : function_at:Source_position.t -> Binding.t -> bool;
+  function_entered : Source_position.t -> string option;
   function_left : string option -> unit;
-  handed_inside : Binding.t -> name:string -> at:Lexer.source_position -> into:Ownership_facts.into -> bool;
+  handed_inside : Binding.t -> name:string -> at:Source_position.t -> into:Ownership_facts.into -> bool;
 }
 
 val loanless_hooks : loan_hooks
@@ -71,10 +71,10 @@ val is_declared_typed : walk -> Binding.t -> bool
 val add_parameter : walk -> Binding.t -> unit
 val is_parameter : walk -> Binding.t -> bool
 
-val add_made_once : walk -> Lexer.source_position -> unit
-val is_made_once : walk -> Lexer.source_position -> bool
-val plain_bound_noted : walk -> Lexer.source_position -> string -> unit
-val plain_bound : walk -> (Lexer.source_position * string) option
+val add_made_once : walk -> Source_position.t -> unit
+val is_made_once : walk -> Source_position.t -> bool
+val plain_bound_noted : walk -> Source_position.t -> string -> unit
+val plain_bound : walk -> (Source_position.t * string) option
 
 val loan_hooks : walk -> loan_hooks
 
@@ -113,7 +113,7 @@ val spent_count : walk -> int
 
 val caught_path : tried:out -> flow:flow -> spent_before:int -> path
 
-val add_move : walk -> Lexer.source_position -> unit
+val add_move : walk -> Source_position.t -> unit
 val add_append : walk -> Ownership_facts.append -> unit
 val add_take : walk -> Ownership_facts.take -> unit
 
@@ -121,7 +121,7 @@ val owned_spends : walk -> (Binding.t * int) list
 
 val add_held : walk -> tracked -> unit
 
-val add_handover : walk -> tracked -> at:Lexer.source_position -> Ownership_facts.into -> unit
+val add_handover : walk -> tracked -> at:Source_position.t -> Ownership_facts.into -> unit
 val found : walk -> Ownership_facts.found
 
 val add_loan : walk -> int -> unit

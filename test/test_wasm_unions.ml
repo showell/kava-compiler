@@ -37,7 +37,7 @@ let () =
   same "=== of a tag and a written tag compares their numbers" (tag_of Strict_equal) "Piece Word 1";
   same "near miss: < of a tag is no tag comparison" (tag_of Less) "none";
   same "near miss: a written tag no variant has is no tag comparison (tag_number is never asked of it)" (tag_written Strict_equal "Wurd") "none";
-  let at : Lexer.source_position = { line = 1; column = 1; offset = 0; origin = Written } in
+  let at : Source_position.t = { line = 1; column = 1; offset = 0; origin = Written } in
   let k : Ast.expression = Name ("k", Global 0, at) in
   let read : Ast.expression = Member { receiver = k; key = "tag"; position = at; span = { start_offset = 0; end_offset = 5 } } in
   let read_union (e : Ast.expression) = match e with Member { receiver = Name ("k", _, _); key = "tag"; _ } -> Some piece_union | _ -> None in

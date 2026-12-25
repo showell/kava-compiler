@@ -71,7 +71,7 @@ let placed (machine : machine) (cell : Heap.cell) : placed =
   machine.store <- made.store;
   { machine; id = made.id }
 
-let with_error (machine : machine) (name : Heap.error_name) (message : Rstr.t) (site : Lexer.source_position) : machine =
+let with_error (machine : machine) (name : Heap.error_name) (message : Rstr.t) (site : Source_position.t) : machine =
   if not (Run_status.is_running machine.status) then
     Crash.crash "Machine.with_error: only a running machine makes and throws an error";
   let ruled = Value_rules.with_error { store = machine.store; status = machine.status } name message site in
@@ -233,15 +233,15 @@ let is_number_ready (machine : machine) (index : int) : bool =
 
 let truth_value (truth : bool) : Heap.value = if truth then Heap.Boolean true else Heap.Boolean false
 
-let numbers_combined (machine : machine) (operator : Ast.binary_operator) : bool =
+let numbers_combined (machine : machine) (operator : Operators.binary_operator) : bool =
   let right = machine.top - 1 in
   let left = right - 1 in
   let is_combined_here =
     match operator with
-    | Ast.Add | Ast.Subtract | Ast.Multiply | Ast.Divide | Ast.Less | Ast.Less_or_equal | Ast.Greater
-    | Ast.Greater_or_equal | Ast.Strict_equal | Ast.Strict_not_equal -> true
-    | Ast.Remainder | Ast.Power | Ast.Bit_and | Ast.Bit_or | Ast.Bit_exclusive_or | Ast.Shift_left
-    | Ast.Shift_right | Ast.Shift_right_unsigned -> false
+    | Operators.Add | Operators.Subtract | Operators.Multiply | Operators.Divide | Operators.Less | Operators.Less_or_equal | Operators.Greater
+    | Operators.Greater_or_equal | Operators.Strict_equal | Operators.Strict_not_equal -> true
+    | Operators.Remainder | Operators.Power | Operators.Bit_and | Operators.Bit_or | Operators.Bit_exclusive_or | Operators.Shift_left
+    | Operators.Shift_right | Operators.Shift_right_unsigned -> false
   in
   if not (is_combined_here && left >= 0 && is_number_ready machine left && is_number_ready machine right) then false
   else begin
@@ -250,16 +250,16 @@ let numbers_combined (machine : machine) (operator : Ast.binary_operator) : bool
     let x = Array.unsafe_get numbers left in
     let y = Array.unsafe_get numbers right in
     (match operator with
-     | Ast.Add -> Array.unsafe_set numbers left (x +. y); Array.unsafe_set stack left unboxed_number_mark
-     | Ast.Subtract -> Array.unsafe_set numbers left (x -. y); Array.unsafe_set stack left unboxed_number_mark
-     | Ast.Multiply -> Array.unsafe_set numbers left (x *. y); Array.unsafe_set stack left unboxed_number_mark
-     | Ast.Divide -> Array.unsafe_set numbers left (x /. y); Array.unsafe_set stack left unboxed_number_mark
-     | Ast.Less -> Array.unsafe_set stack left (truth_value (x < y))
-     | Ast.Less_or_equal -> Array.unsafe_set stack left (truth_value (x <= y))
-     | Ast.Greater -> Array.unsafe_set stack left (truth_value (x > y))
-     | Ast.Greater_or_equal -> Array.unsafe_set stack left (truth_value (x >= y))
-     | Ast.Strict_equal -> Array.unsafe_set stack left (truth_value (x = y))
-     | Ast.Strict_not_equal -> Array.unsafe_set stack left (truth_value (x <> y))
+     | Operators.Add -> Array.unsafe_set numbers left (x +. y); Array.unsafe_set stack left unboxed_number_mark
+     | Operators.Subtract -> Array.unsafe_set numbers left (x -. y); Array.unsafe_set stack left unboxed_number_mark
+     | Operators.Multiply -> Array.unsafe_set numbers left (x *. y); Array.unsafe_set stack left unboxed_number_mark
+     | Operators.Divide -> Array.unsafe_set numbers left (x /. y); Array.unsafe_set stack left unboxed_number_mark
+     | Operators.Less -> Array.unsafe_set stack left (truth_value (x < y))
+     | Operators.Less_or_equal -> Array.unsafe_set stack left (truth_value (x <= y))
+     | Operators.Greater -> Array.unsafe_set stack left (truth_value (x > y))
+     | Operators.Greater_or_equal -> Array.unsafe_set stack left (truth_value (x >= y))
+     | Operators.Strict_equal -> Array.unsafe_set stack left (truth_value (x = y))
+     | Operators.Strict_not_equal -> Array.unsafe_set stack left (truth_value (x <> y))
      | _ -> Crash.crash "Machine.numbers_combined: only the operators it combines");
     ignore (dropped machine 1);
     true

@@ -1,4 +1,4 @@
-let token_index tokens (position : Lexer.source_position) =
+let token_index tokens (position : Source_position.t) =
   match Tokens.index_at_offset tokens position.offset with
   | Some index -> index
   | None -> invalid_arg (Printf.sprintf "Typed_edits: no token starts at line %d, column %d" position.line position.column)

@@ -1,10 +1,10 @@
 open Middle
 
-let place (position : Lexer.source_position) = Printf.sprintf "%d\t%d" position.line position.column
+let place (position : Source_position.t) = Printf.sprintf "%d\t%d" position.line position.column
 
 let integer_text : Kava_integers.integer_type -> string = function I32 -> "i32" | I64 -> "i64"
 
-let step_text : Ast.step -> string = function Increment -> "Increment" | Decrement -> "Decrement"
+let step_text : Operators.step -> string = function Increment -> "Increment" | Decrement -> "Decrement"
 
 
 let compound_text : Trap.compound_operator -> string = function
@@ -61,13 +61,13 @@ let signature_text (signature : Typing_facts.signature) =
   in
   place signature.position ^ "\t" ^ Reader_lines.name_text signature.name ^ "\t" ^ proof_text (Typing_facts.result_shape signature.result) ^ "\t" ^ Reader_lines.listed parameters
 
-let by_place (one : Lexer.source_position) (other : Lexer.source_position) = compare (one.line, one.column) (other.line, other.column)
+let by_place (one : Source_position.t) (other : Source_position.t) = compare (one.line, one.column) (other.line, other.column)
 
 let section out heading item items =
   Printf.bprintf out "%s\t%d\n" heading (List.length items);
   List.iteri (fun index text -> Printf.bprintf out "%s\t%d\t%s\n" item index text) items
 
-let lines ~(declared_fields : Lexer.source_position list) (proved : Typing.proved) =
+let lines ~(declared_fields : Source_position.t list) (proved : Typing.proved) =
   let facts = proved.typing in
   let out = Buffer.create 1024 in
   section out "traps" "trap" (Long_lists.map trap_text proved.traps);

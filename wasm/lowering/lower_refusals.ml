@@ -1,8 +1,9 @@
 open Ast
+open Operators
 
 type kind = Lowering_gap | Page_contract
 
-type refusal = { what : string; position : Lexer.source_position option; kind : kind }
+type refusal = { what : string; position : Source_position.t option; kind : kind }
 
 exception Refused of refusal
 

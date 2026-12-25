@@ -1,8 +1,4 @@
-type binary_operator = Add | Subtract | Multiply | Divide | Remainder | Power | Strict_equal | Strict_not_equal | Less | Less_or_equal | Greater | Greater_or_equal | Bit_and | Bit_or | Bit_exclusive_or | Shift_left | Shift_right | Shift_right_unsigned
-
-type logical_operator = And | Or | Nullish
-
-type assignment_operator = Set | Combine of binary_operator | Logically of logical_operator
+type assignment_operator = Set | Combine of Operators.binary_operator | Logically of Operators.logical_operator
 
 type form = Ordinary | Makes_instances | Method
 
@@ -14,21 +10,17 @@ type binding = Let | Const | Self_name
 
 type test_placement = Test_first | Test_after
 
-type step = Increment | Decrement
-
-type unary_operator = Not | Negate | Plus | Type_of | Bit_not
-
 type span = { start_offset : int; end_offset : int }
 
-type 'w source_expression = Number of float * Lexer.spelling * Lexer.source_position | Text of string | Template of string list * 'w source_expression list * Lexer.source_position list | Boolean of bool | Null | Undefined | Name of string * slot * Lexer.source_position | Array_lit of 'w source_element list * Lexer.source_position | Object_lit of 'w source_object_part list * Lexer.source_position | Unary of { operator : unary_operator; operand : 'w source_expression; position : Lexer.source_position; span : span } | Binary of { operator : binary_operator; left : 'w source_expression; right : 'w source_expression; position : Lexer.source_position; span : span } | Logical of logical_operator * 'w source_expression * 'w source_expression | Conditional of 'w source_expression * 'w source_expression * 'w source_expression | Written of 'w | Member of { receiver : 'w source_expression; key : string; position : Lexer.source_position; span : span } | Index of { receiver : 'w source_expression; key : 'w source_expression; position : Lexer.source_position; span : span } | Call of { callee : 'w source_expression; arguments : 'w source_element list; position : Lexer.source_position; span : span } | Optional_member of { receiver : 'w source_expression; key : string; position : Lexer.source_position; span : span } | Optional_index of { receiver : 'w source_expression; key : 'w source_expression; position : Lexer.source_position; span : span } | Optional_call of { callee : 'w source_expression; arguments : 'w source_element list; position : Lexer.source_position; span : span } | Chain of 'w source_expression | Function of 'w source_function_definition | New of 'w source_expression * 'w source_element list * Lexer.source_position | Instance of string list * 'w source_expression | Instance_of of 'w source_expression * 'w source_expression * string * Lexer.source_position
+type 'w source_expression = Number of float * Lexer.spelling * Source_position.t | Text of string | Template of string list * 'w source_expression list * Source_position.t list | Boolean of bool | Null | Undefined | Name of string * slot * Source_position.t | Array_lit of 'w source_element list * Source_position.t | Object_lit of 'w source_object_part list * Source_position.t | Unary of { operator : Operators.unary_operator; operand : 'w source_expression; position : Source_position.t; span : span } | Binary of { operator : Operators.binary_operator; left : 'w source_expression; right : 'w source_expression; position : Source_position.t; span : span } | Logical of Operators.logical_operator * 'w source_expression * 'w source_expression | Conditional of 'w source_expression * 'w source_expression * 'w source_expression | Written of 'w | Member of { receiver : 'w source_expression; key : string; position : Source_position.t; span : span } | Index of { receiver : 'w source_expression; key : 'w source_expression; position : Source_position.t; span : span } | Call of { callee : 'w source_expression; arguments : 'w source_element list; position : Source_position.t; span : span } | Optional_member of { receiver : 'w source_expression; key : string; position : Source_position.t; span : span } | Optional_index of { receiver : 'w source_expression; key : 'w source_expression; position : Source_position.t; span : span } | Optional_call of { callee : 'w source_expression; arguments : 'w source_element list; position : Source_position.t; span : span } | Chain of 'w source_expression | Function of 'w source_function_definition | New of 'w source_expression * 'w source_element list * Source_position.t | Instance of string list * 'w source_expression | Instance_of of 'w source_expression * 'w source_expression * string * Source_position.t
 
-and 'w source_write = Assign of { target : 'w source_target; operator : assignment_operator; value : 'w source_expression; position : Lexer.source_position; operator_position : Lexer.source_position; span : span } | Update of { target : 'w source_target; step : step; position : Lexer.source_position; operator_position : Lexer.source_position; span : span } | Destructure of 'w source_pattern * 'w source_expression * Lexer.source_position
+and 'w source_write = Assign of { target : 'w source_target; operator : assignment_operator; value : 'w source_expression; position : Source_position.t; operator_position : Source_position.t; span : span } | Update of { target : 'w source_target; step : Operators.step; position : Source_position.t; operator_position : Source_position.t; span : span } | Destructure of 'w source_pattern * 'w source_expression * Source_position.t
 
 and js = Nested of js source_write [@@unboxed]
 
-and 'w source_element = Single of 'w source_expression | Spread of 'w source_expression * Lexer.source_position
+and 'w source_element = Single of 'w source_expression | Spread of 'w source_expression * Source_position.t
 
-and ('w, 'name) source_function_shape = { name : 'name; parameters : 'w source_parameters; locals : string list; base : Binding.t; statements : 'w source_statement list; captures : bool; form : form; position : Lexer.source_position; number : function_number }
+and ('w, 'name) source_function_shape = { name : 'name; parameters : 'w source_parameters; locals : string list; base : Binding.t; statements : 'w source_statement list; captures : bool; form : form; position : Source_position.t; number : function_number }
 
 and 'w source_function_definition = ('w, string option) source_function_shape
 
@@ -36,7 +28,7 @@ and 'w source_declared_function = ('w, string) source_function_shape
 
 and 'w source_parameters = { names : parameter_name list; binding : 'w source_parameter_binding }
 
-and parameter_name = { name : string; position : Lexer.source_position }
+and parameter_name = { name : string; position : Source_position.t }
 
 and 'w source_parameter_binding = Plain | Patterned of { items : 'w source_defaulted_pattern list; rest : 'w source_pattern option }
 
@@ -48,9 +40,9 @@ and 'w source_array_item = Hole | Item of 'w source_defaulted_pattern
 
 and 'w source_property_pattern = { key : string; value : 'w source_defaulted_pattern }
 
-and 'w source_target = To_name of string * slot * Lexer.source_position | To_member of 'w source_expression * string | To_index of { receiver : 'w source_expression; key : 'w source_expression; position : Lexer.source_position; span : span }
+and 'w source_target = To_name of string * slot * Source_position.t | To_member of 'w source_expression * string | To_index of { receiver : 'w source_expression; key : 'w source_expression; position : Source_position.t; span : span }
 
-and 'w source_statement = Expression of 'w source_expression | Effect of 'w source_write | Declare of binding * 'w source_declarator list | Function_declaration of 'w source_function_declaration | If of 'w source_expression * 'w source_statement * 'w source_statement | While of 'w source_while_loop | For of 'w source_for_loop | For_of of 'w source_for_of_loop | Block_statement of 'w source_block | Return of 'w source_expression | Throw of 'w source_expression * Lexer.source_position | Try of 'w source_try_statement | Switch of 'w source_switch_statement | Break of label option | Continue of label option | Labelled of label * 'w source_statement | Empty
+and 'w source_statement = Expression of 'w source_expression | Effect of 'w source_write | Declare of binding * 'w source_declarator list | Function_declaration of 'w source_function_declaration | If of 'w source_expression * 'w source_statement * 'w source_statement | While of 'w source_while_loop | For of 'w source_for_loop | For_of of 'w source_for_of_loop | Block_statement of 'w source_block | Return of 'w source_expression | Throw of 'w source_expression * Source_position.t | Try of 'w source_try_statement | Switch of 'w source_switch_statement | Break of label option | Continue of label option | Labelled of label * 'w source_statement | Empty
 
 and 'w source_loop_update = Stepped_by of 'w source_write | Evaluated of 'w source_expression
 
@@ -62,11 +54,11 @@ and scope = { names : string list; base : Binding.t }
 
 and 'w source_block = { statements : 'w source_statement list; scope : scope option; captures : bool }
 
-and 'w source_declarator = { pattern : 'w source_pattern; init : 'w source_expression option; position : Lexer.source_position }
+and 'w source_declarator = { pattern : 'w source_pattern; init : 'w source_expression option; position : Source_position.t }
 
 and 'w source_for_loop = { labels : int list; names : string list; base : Binding.t; init : 'w source_statement; test : 'w source_expression option; update : 'w source_loop_update option; body : 'w source_statement; captures : bool }
 
-and 'w source_for_of_loop = { labels : int list; binding : binding; pattern : 'w source_pattern; names : string list; base : Binding.t; iterable : 'w source_expression; body : 'w source_statement; captures : bool; position : Lexer.source_position }
+and 'w source_for_of_loop = { labels : int list; binding : binding; pattern : 'w source_pattern; names : string list; base : Binding.t; iterable : 'w source_expression; body : 'w source_statement; captures : bool; position : Source_position.t }
 
 and 'w source_switch_statement = { discriminant : 'w source_expression; cases : 'w source_case list; scope : scope option; captures : bool }
 
@@ -74,11 +66,11 @@ and 'w source_case = { test : 'w source_expression option; statements : 'w sourc
 
 and 'w source_try_statement = { block : 'w source_block; handler : 'w source_catch_clause option; finalizer : 'w source_block option }
 
-and 'w source_catch_clause = { bound : ('w source_pattern * scope) option; body : 'w source_block; captures : bool; position : Lexer.source_position }
+and 'w source_catch_clause = { bound : ('w source_pattern * scope) option; body : 'w source_block; captures : bool; position : Source_position.t }
 
 and 'w source_while_loop = { test : 'w source_expression; body : 'w source_statement; order : test_placement; labels : int list }
 
-and 'w source_object_part = Field of 'w source_property | Object_spread of 'w source_expression * Lexer.source_position
+and 'w source_object_part = Field of 'w source_property | Object_spread of 'w source_expression * Source_position.t
 
 and 'w source_property = { key : string; value : 'w source_expression }
 

@@ -82,7 +82,7 @@ let line_starts text =
   String.iteri (fun i c -> if c = '\n' then starts := (i + 1) :: !starts) text;
   Array.of_list (List.rev !starts)
 
-let byte_offset starts text (place : Lexer.source_position) =
+let byte_offset starts text (place : Source_position.t) =
   if place.line < 1 || place.line > Array.length starts then broken "line %d, but the text has %d" place.line (Array.length starts);
   let start = starts.(place.line - 1) in
   let line_end = if place.line < Array.length starts then starts.(place.line) - 1 else String.length text in

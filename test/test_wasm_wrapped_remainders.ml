@@ -18,7 +18,7 @@ let kept text =
       let found = ref [] in
       Tree_nodes.iter
         (function
-          | Tree_nodes.An_expression (Ast.Binary { operator = Ast.Remainder; position; _ } as e) when Wrapped_remainders.kept t e <> None ->
+          | Tree_nodes.An_expression (Ast.Binary { operator = Operators.Remainder; position; _ } as e) when Wrapped_remainders.kept t e <> None ->
               found := Printf.sprintf "%d:%d" position.line position.column :: !found
           | _ -> ())
         statements;

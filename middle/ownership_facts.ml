@@ -1,5 +1,5 @@
-type append = { name : Lexer.source_position; operator : Lexer.source_position }
-type take = { dot : Lexer.source_position; call : Lexer.source_position }
+type append = { name : Source_position.t; operator : Source_position.t }
+type take = { dot : Source_position.t; call : Source_position.t }
 type held_mode = Owned | Owned_const | In_out | Lent
 type held = { binding : Binding.t; name : string; mode : held_mode; owner : Ast.function_number option }
 
@@ -13,14 +13,14 @@ type into =
   | Printed
   | Captured
 
-type handover = { binding : Binding.t; name : string; at : Lexer.source_position; into : into }
+type handover = { binding : Binding.t; name : string; at : Source_position.t; into : into }
 
 let is_scalar (shape : Kava_types.shape option) : bool = match shape with Some (Number | Whole _ | Boolean | Big | Union _) -> true | _ -> false
 
 let is_unchanging (shape : Kava_types.shape option) : bool = match shape with Some shape -> Kava_types.is_value shape | None -> false
 
 type found = {
-  moves : Lexer.source_position list;
+  moves : Source_position.t list;
   appends : append list;
   takes : take list;
   held : held list;
@@ -112,16 +112,16 @@ let facts (reader : Reader_facts.t) : facts =
 
 let owned_at facts offset = Hashtbl.find_opt facts.owned offset
 
-let signed_shapes_at facts (position : Lexer.source_position) =
+let signed_shapes_at facts (position : Source_position.t) =
   match position.origin with Written -> Hashtbl.find_opt facts.signed_shapes position.offset | Desugared -> None
 
 let declared_type_at facts offset = Hashtbl.find_opt facts.declared_types offset
 
-let result_at facts (position : Lexer.source_position) =
+let result_at facts (position : Source_position.t) =
   let unknown = { is_owned = false; shape = None; written = None } in
   match position.origin with
   | Written -> Option.value (Hashtbl.find_opt facts.results position.offset) ~default:unknown
   | Desugared -> unknown
-let parameters_at facts (position : Lexer.source_position) = match position.origin with Written -> Hashtbl.find_opt facts.parameters position.offset | Desugared -> None
+let parameters_at facts (position : Source_position.t) = match position.origin with Written -> Hashtbl.find_opt facts.parameters position.offset | Desugared -> None
 let argument_hold_at facts offset : Kava_types.hold = match Hashtbl.find_opt facts.arguments offset with Some hold -> hold | None -> Shared
 let parameter_offsets facts = facts.parameter_offsets

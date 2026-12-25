@@ -70,7 +70,7 @@ let division_instructions e traps (trap : Trap.t) ~constant_divisor =
   let operation, zero = division traps trap in
   Narrow_division.divided (division_writer e) operation (Trap.integer_type trap) (division_plan traps trap ~constant_divisor) ~zero
 
-let binary_checked ~constant_divisor e traps (trap : Trap.t) (operator : Ast.binary_operator) =
+let binary_checked ~constant_divisor e traps (trap : Trap.t) (operator : Operators.binary_operator) =
   Trap_outcomes.recorded traps.outcomes trap Checked;
   let integer_type = Trap.integer_type trap in
   match operator, integer_type with
@@ -93,7 +93,7 @@ let binary_checked ~constant_divisor e traps (trap : Trap.t) (operator : Ast.bin
   | Remainder, _ -> division_instructions e traps trap ~constant_divisor
   | _ -> failwith "lowering bug: a checked operator with no check"
 
-let elided ~constant_divisor e traps trap (operator : Ast.binary_operator) =
+let elided ~constant_divisor e traps trap (operator : Operators.binary_operator) =
   Trap_outcomes.recorded traps.outcomes trap Elided;
   if operator = Remainder then division_instructions e traps trap ~constant_divisor
   else
@@ -118,7 +118,7 @@ let divided_recorded e traps (trap : Trap.t) ~constant_divisor =
   division_instructions e traps trap ~constant_divisor
 
 let wrapped_remainder e traps (trap : Trap.t) ~divisor ~counter =
-  if is_written traps.census trap (Some Ast.Remainder) then begin
+  if is_written traps.census trap (Some Operators.Remainder) then begin
     Trap_outcomes.recorded traps.outcomes trap Checked;
     let _, zero = division traps trap in
     divisor ();

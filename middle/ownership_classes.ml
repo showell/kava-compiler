@@ -1,6 +1,6 @@
 module String_set = Set.Make (String)
 
-type made = { statements : Ast.statement list; position : Lexer.source_position }
+type made = { statements : Ast.statement list; position : Source_position.t }
 
 type t = { makes_new : String_set.t; classes : String_set.t; owned_methods : String_set.t; program_methods : String_set.t; changing_methods : String_set.t }
 
@@ -22,7 +22,7 @@ let functions_by_number (tree : Ast.program) ~literal_methods =
     tree.statements;
   found
 
-let of_program (resolved : Resolve.resolved_program) (reader : Reader_facts.t) ~(is_owned_result : Lexer.source_position -> bool)
+let of_program (resolved : Resolve.resolved_program) (reader : Reader_facts.t) ~(is_owned_result : Source_position.t -> bool)
     ~(is_changing_builtin : string -> bool) : t =
   let literal_methods = ref [] in
   let functions = functions_by_number resolved.tree ~literal_methods in

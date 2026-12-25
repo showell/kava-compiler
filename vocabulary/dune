@@ -1,0 +1,8 @@
+; The vocabulary every layer shares (Steve 12-25, q357): a source position
+; and kava's operators, one home each, so a layer that may use only its
+; input's library can still name them. A leaf library, as stop_texts and
+; number_table are: it depends on nothing.
+(library
+ (name vocabulary)
+ (wrapped false)
+ (flags (:standard -w +a-4-9-30-40-41-42-44-45-70 -warn-error +a)))

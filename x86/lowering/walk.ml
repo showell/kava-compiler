@@ -1,4 +1,5 @@
 open Ast
+open Operators
 open Refusals
 
 type whole = Int of Ir.integer | Known of int64
@@ -36,7 +37,7 @@ type context = {
   locals : (int, local) Hashtbl.t;
   mutable loops : loop list;
   mutable depth : int;
-  mutable place : Lexer.source_position option;
+  mutable place : Source_position.t option;
   mutable fast_copy : (int * (int, Ir.integer) Hashtbl.t) option;
   bodies : (int, Counted_tree.function_body) Hashtbl.t;
   temporaries : (int, Ir.reference) Hashtbl.t;
@@ -211,28 +212,28 @@ let zero_message (message : Trap_texts.messages) =
   | Trap_texts.Remainder_messages { zero } -> zero
   | _ -> kava_bug "a remainder trap with no remainder message"
 
-let arithmetic_operation (operator : binary_operator) : Ir.arithmetic option =
+let arithmetic_operation (operator : Operators.binary_operator) : Ir.arithmetic option =
   match operator with Add -> Some Ir.Add | Subtract -> Some Ir.Subtract | Multiply -> Some Ir.Multiply | _ -> None
 
-let bitwise_operation (operator : binary_operator) : Ir.bitwise option =
+let bitwise_operation (operator : Operators.binary_operator) : Ir.bitwise option =
   match operator with
   | Bit_and -> Some Ir.And | Bit_or -> Some Ir.Or | Bit_exclusive_or -> Some Ir.Exclusive_or
   | Shift_left -> Some Ir.Shift_left | Shift_right -> Some Ir.Shift_right | Shift_right_unsigned -> Some Ir.Shift_right_unsigned
   | _ -> None
 
-let ir_comparison (operator : binary_operator) : Ir.comparison =
+let ir_comparison (operator : Operators.binary_operator) : Ir.comparison =
   match operator with
   | Strict_equal -> Equal | Strict_not_equal -> Unequal | Less -> Less | Less_or_equal -> Less_or_equal
   | Greater -> Greater | Greater_or_equal -> Greater_or_equal
   | _ -> kava_bug "a comparison of no comparing operator"
 
-let plain ?into ctx (operator : binary_operator) a b position : whole =
+let plain ?into ctx (operator : Operators.binary_operator) a b position : whole =
   match arithmetic_operation operator, operator with
   | Some op, _ -> Int (Ir.arithmetic ?into ctx.ir op (as_integer ctx a) (as_source ctx b))
   | None, Remainder -> Int (Ir.remainder ?into ctx.ir (as_integer ctx a) (as_integer ctx b))
   | None, _ -> refuse "an integer operator other than + - * % and the bitwise ones" (Some position)
 
-let integer_operation ?into ctx (operator : binary_operator) a b position (trapped : Counted_tree.trapped option) : whole =
+let integer_operation ?into ctx (operator : Operators.binary_operator) a b position (trapped : Counted_tree.trapped option) : whole =
   match bitwise_operation operator with
   | Some op -> Int (Ir.bitwise ?into ctx.ir op (as_integer ctx a) (as_source ctx b))
   | None -> (
@@ -350,7 +351,7 @@ let stored ?(old_dropped = false) ctx l local_id v position =
       | Some g -> Ir.global_store ctx.ir g.word (value_register ctx g.class_of v)
       | None -> refuse "a write to a binding X2 doesn't compile" (Some position))
 
-let node_place (e : _ Counted_tree.node) : Lexer.source_position =
+let node_place (e : _ Counted_tree.node) : Source_position.t =
   match e.position with Some p -> p | None -> kava_bug "a node with no place"
 
 let placed ctx (e : _ Counted_tree.node) = match e.position with Some p -> ctx.place <- Some p | None -> ()
@@ -403,7 +404,7 @@ and dynamic_int32 ctx w =
 
 and dynamic_as_number ctx (i : Ir.integer) = Ir.double_bits ctx.ir (Ir.double_of_integer ctx.ir i)
 
-and dynamic_operated ctx at (operator : binary_operator) a b =
+and dynamic_operated ctx at (operator : Operators.binary_operator) a b =
   match bitwise_operation operator with
   | Some op ->
       let x = dynamic_int32 ctx a in
@@ -628,7 +629,7 @@ and number ctx (e : Counted_tree.number) : Ir.double =
   | Number_of_dynamic d -> consumed_number ctx d
   | Number_narrowed n -> Ir.double_of_bits ctx.ir (narrowed_word ctx n Dynamic_runtime.tagged_number)
 
-and double_operation (operator : binary_operator) : Ir.double_arithmetic =
+and double_operation (operator : Operators.binary_operator) : Ir.double_arithmetic =
   match operator with Add -> Double_add | Subtract -> Double_subtract | Multiply -> Double_multiply | _ -> Double_divide
 
 and boolean ctx (e : Counted_tree.boolean) : Ir.boolean =

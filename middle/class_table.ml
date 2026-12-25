@@ -1,4 +1,4 @@
-type position = Lexer.source_position
+type position = Source_position.t
 
 type method_place = { method_name : string; position : position }
 
@@ -105,7 +105,7 @@ let table (tree : Ast.program) (classes : Class_desugaring.class_table) ~fields 
         | Declare (_, declarators) ->
           let class_declarators =
             List.filter
-              (fun (declarator : Ast.declarator) -> declarator.position.origin = Lexer.Desugared && Class_desugaring.Offset_map.mem declarator.position.offset classes)
+              (fun (declarator : Ast.declarator) -> declarator.position.origin = Source_position.Desugared && Class_desugaring.Offset_map.mem declarator.position.offset classes)
               declarators
           in
           class_functions class_declarators positions;
@@ -129,7 +129,7 @@ let table (tree : Ast.program) (classes : Class_desugaring.class_table) ~fields 
   List.iter (fun class_name -> Hashtbl.replace named class_name ()) mentioned;
   let signs = Hashtbl.create 16 in
   List.iter (fun offset -> Hashtbl.replace signs offset ()) signed;
-  let is_signed (position : position) : bool = position.origin = Lexer.Written && Hashtbl.mem signs position.offset in
+  let is_signed (position : position) : bool = position.origin = Source_position.Written && Hashtbl.mem signs position.offset in
   let read =
     List.rev_map
       (fun key ->

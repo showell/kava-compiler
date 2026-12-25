@@ -5,17 +5,17 @@ type naming = Written of Ast.js_expression | Shown
 type receiving = Given of Heap.value | Not_given
 
 type calling = { count : int; result_at : int; naming : naming; 
-at : Lexer.source_position; receiving : receiving }
+at : Source_position.t; receiving : receiving }
 
 type received = { machine : Machine.machine; count : int }
 
 type combined_argument = 
-{ operator : Ast.binary_operator; left : Heap.value; right : Heap.value; 
-at : Lexer.source_position }
+{ operator : Operators.binary_operator; left : Heap.value; right : Heap.value; 
+at : Source_position.t }
 
 type template_joined_argument = 
 { piece : Rstr.t; 
-at : Lexer.source_position }
+at : Source_position.t }
 
 type skipped_if_argument = 
 Falsy | Truthy | Defined | Not_undefined
@@ -28,7 +28,7 @@ Bytecode.op_update_boxed
 
 type stored_argument = 
 { key : Heap.value; 
-at : Lexer.source_position }
+at : Source_position.t }
 
 type closure_made_argument = 
 Bytecode.op_make_closure
@@ -41,7 +41,7 @@ type frame_filled_argument =
 
 type constructed_argument = 
 { count : int; callee : Ast.js_expression; 
-at : Lexer.source_position }
+at : Source_position.t }
 
 type timer_set_argument = 
 { repeats : Events.timer_requested_repeats; arguments : Builtin_arguments.t; calling : calling }
@@ -61,7 +61,7 @@ class_, _) -> ((Rlist.contains ~eq:Rstr.is_eq ((class_ : Heap.class_).names) (na
 end
 
 let missing_name (machine : Machine.machine) (name : Rstr.t) (
-at : Lexer.source_position) : Machine.machine =
+at : Source_position.t) : Machine.machine =
 begin
 (Machine.with_rule_answer (machine) ((Value_rules.missing_name_got ((Machine.rules_view machine)) (name) (at))) ((Machine.top machine)))
 end
@@ -108,16 +108,16 @@ let ({ machine = made; id = id; _ } : Machine.placed) = (Machine.placed (machine
 (Machine.with_slot (made) (slot) (Heap.Reference (id)))
 end
 
-let unary (machine : Machine.machine) (operator : Ast.unary_operator) (
-at : Lexer.source_position) : Machine.machine =
+let unary (machine : Machine.machine) (operator : Operators.unary_operator) (
+at : Source_position.t) : Machine.machine =
 begin
 let operand = (Machine.value_at (machine) (1)) in
 (match (operator, operand) with
-| (Ast.Not, _) -> ((Machine.replaced (machine) (1) (Heap.Boolean ((not ((Value_rules.is_truthy (operand))))))))
-| (Ast.Type_of, _) -> ((Machine.replaced (machine) (1) (Heap.Text ((Text_value.of_string ((Value_rules.type_of ((Machine.store machine)) (operand))))))))
-| (Ast.Negate, Heap.Number (number)) -> ((Machine.replaced (machine) (1) (Heap.Number ((F64.negate (number))))))
-| (Ast.Plus, Heap.Number (number)) -> ((Machine.replaced (machine) (1) (Heap.Number (number))))
-| (Ast.Bit_not, Heap.Number (number)) -> ((Machine.replaced (machine) (1) (Heap.Number ((Js_word.bit_not (number))))))
+| (Operators.Not, _) -> ((Machine.replaced (machine) (1) (Heap.Boolean ((not ((Value_rules.is_truthy (operand))))))))
+| (Operators.Type_of, _) -> ((Machine.replaced (machine) (1) (Heap.Text ((Text_value.of_string ((Value_rules.type_of ((Machine.store machine)) (operand))))))))
+| (Operators.Negate, Heap.Number (number)) -> ((Machine.replaced (machine) (1) (Heap.Number ((F64.negate (number))))))
+| (Operators.Plus, Heap.Number (number)) -> ((Machine.replaced (machine) (1) (Heap.Number (number))))
+| (Operators.Bit_not, Heap.Number (number)) -> ((Machine.replaced (machine) (1) (Heap.Number ((Js_word.bit_not (number))))))
 | _ -> (begin
 (let evaluated_2 = (Value_rules.unary ((Machine.rules_view machine)) (operator) (operand) (at)) in
 let evaluated_3 = 
@@ -129,8 +129,8 @@ end
 let combined (machine : Machine.machine) ~operator:(operator) ~left:(left) ~right:(right) ~at:(
 at) : Machine.machine =
 (match operator with
-| Ast.Strict_equal -> ((Machine.replaced (machine) (2) (Heap.Boolean ((Value_rules.is_strictly_equal (left) (right))))))
-| Ast.Strict_not_equal -> ((Machine.replaced (machine) (2) (Heap.Boolean ((not ((Value_rules.is_strictly_equal (left) (right))))))))
+| Operators.Strict_equal -> ((Machine.replaced (machine) (2) (Heap.Boolean ((Value_rules.is_strictly_equal (left) (right))))))
+| Operators.Strict_not_equal -> ((Machine.replaced (machine) (2) (Heap.Boolean ((not ((Value_rules.is_strictly_equal (left) (right))))))))
 | _ -> (begin
 (let evaluated_2 = (Value_rules.binary ((Machine.rules_view machine)) (operator) (left) (right) (at)) in
 let evaluated_3 = 
@@ -138,8 +138,8 @@ let evaluated_3 =
 (Machine.with_rule_answer (machine) (evaluated_2) (evaluated_3)))
 end))
 
-let binary (machine : Machine.machine) (operator : Ast.binary_operator) (
-at : Lexer.source_position) : Machine.machine =
+let binary (machine : Machine.machine) (operator : Operators.binary_operator) (
+at : Source_position.t) : Machine.machine =
 if Machine.numbers_combined machine operator then machine
 else begin
 let right = (Machine.value_at (machine) (1)) in
@@ -236,7 +236,7 @@ let dropped = (Machine.dropped (machine) (3)) in
 end
 
 let items_destructured (machine : Machine.machine) (origin : Value_rules.origin) (
-at : Lexer.source_position) : Machine.machine =
+at : Source_position.t) : Machine.machine =
 begin
 let given = (Machine.value_at (machine) (1)) in
 let is_array = (match given with
@@ -287,7 +287,7 @@ end))
 end
 
 let properties_left (machine : Machine.machine) (keys : Rstr.t Rlist.t) (
-at : Lexer.source_position) : Machine.machine =
+at : Source_position.t) : Machine.machine =
 (match (Value_rules.properties_left ((Machine.store machine)) ((Machine.value_at (machine) (1))) (keys)) with
 | Ok (left) -> (begin
 let ({ machine = made; id = id; _ } : Machine.placed) = (Machine.placed (machine) (Heap.Object (Heap.Properties.of_list left))) in
@@ -296,7 +296,7 @@ end)
 | Error (Run_status.Unsupported (why)) -> ((Machine.with_fault (machine) (((why) ^ ((Value_rules.line_note (at))))))))
 
 let local_appended (machine : Machine.machine) (slot : int) (
-at : Lexer.source_position) : Machine.machine =
+at : Source_position.t) : Machine.machine =
   let piece = Machine.value_at machine 1 in
   match Machine.slot_value machine slot with
   | Heap.Text text -> (
@@ -306,14 +306,14 @@ at : Lexer.source_position) : Machine.machine =
       Machine.replaced (Machine.with_slot machine slot grown) 1 grown
     | Error (Run_status.Unsupported why) -> Machine.with_fault machine (why ^ Value_rules.line_note at))
   | old ->
-    let added = binary (Machine.pushed (Machine.replaced machine 1 old) piece) Ast.Add at in
+    let added = binary (Machine.pushed (Machine.replaced machine 1 old) piece) Operators.Add at in
     if Machine.is_running added then Machine.with_slot added slot (Machine.value_at added 1) else added
 
 let update_answer (({ delta = delta; at = _; _ } : Bytecode.update) : Bytecode.update) (old : float) : Heap.value =
 Heap.Number (F64.plus old delta)
 
 let not_a_number_update (machine : Machine.machine) (current : Heap.value) (
-at : Lexer.source_position) : Machine.machine =
+at : Source_position.t) : Machine.machine =
 (Machine.with_fault (machine) ((let evaluated_1 = ((Value_rules.type_of ((Machine.store machine)) (current))) in
 let evaluated_2 = ((Value_rules.line_note (at))) in
 ("unsupported: `++` or `--` on a " ^ evaluated_1 ^ evaluated_2))))
@@ -337,7 +337,7 @@ let evaluated_2 = (update_answer (step) (old)) in
 end
 
 let fixed_updated (machine : Machine.machine) (
-at : Lexer.source_position) : Machine.machine =
+at : Source_position.t) : Machine.machine =
 (match (Machine.value_at (machine) (1)) with
 | Heap.Number (_) -> ((Machine.with_error (machine) (Heap.Type_error) ("Assignment to constant variable.") (at)))
 | current -> ((not_a_number_update (machine) (current) (at))))
@@ -345,7 +345,7 @@ at : Lexer.source_position) : Machine.machine =
 type own_read = Found_own of Heap.value | Missing_own | Other_holder
 
 let property_read (machine : Machine.machine) (key : Rstr.t) (
-at : Lexer.source_position) : Machine.machine =
+at : Source_position.t) : Machine.machine =
 begin
 let holder = (Machine.value_at (machine) (1)) in
 let found = (match holder with
@@ -426,13 +426,13 @@ end)
 end))
 end
 
-let index_read_by_rules (machine : Machine.machine) (holder : Heap.value) (at : Lexer.source_position) : Machine.machine =
+let index_read_by_rules (machine : Machine.machine) (holder : Heap.value) (at : Source_position.t) : Machine.machine =
   let key = Machine.value_at machine 1 in
   let place = U64.minus (Machine.top machine) 2 in
   Machine.with_rule_answer machine (Value_rules.indexed_value (Machine.rules_view machine) holder key at) place
 
 let index_read (machine : Machine.machine) (
-at : Lexer.source_position) : Machine.machine =
+at : Source_position.t) : Machine.machine =
   let holder = Machine.value_at machine 2 in
   let position = Machine.index_at machine 1 in
   match holder with
@@ -443,7 +443,7 @@ at : Lexer.source_position) : Machine.machine =
   | _ -> index_read_by_rules machine holder at
 
 let index_written (machine : Machine.machine) (
-at : Lexer.source_position) : Machine.machine =
+at : Source_position.t) : Machine.machine =
 begin
 let key = (Machine.value_at (machine) (2)) in
 let value = (Machine.value_at (machine) (1)) in
@@ -488,7 +488,7 @@ let item = (Machine.value_at (machine) (1)) in
 end
 
 let spread_appended (machine : Machine.machine) (source : Ast.js_expression) (
-at : Lexer.source_position) : Machine.machine =
+at : Source_position.t) : Machine.machine =
 begin
 let id = (reference_id ((Machine.value_at (machine) (2)))) in
 let given = (Machine.value_at (machine) (1)) in
@@ -510,7 +510,7 @@ let value = (Machine.value_at (machine) (1)) in
 end
 
 let fields_spread (machine : Machine.machine) (
-at : Lexer.source_position) : Machine.machine =
+at : Source_position.t) : Machine.machine =
 begin
 let id = (reference_id ((Machine.value_at (machine) (2)))) in
 let given = (Machine.value_at (machine) (1)) in
@@ -528,7 +528,7 @@ end)
 end
 
 let property_written (machine : Machine.machine) (key : Rstr.t) (
-at : Lexer.source_position) : Machine.machine =
+at : Source_position.t) : Machine.machine =
 (stored (machine) ~key:(Heap.Text ((Text_value.of_string (key)))) ~at:(at))
 
 let closure_made (machine : Machine.machine) (({ code = code; captures = captures; definition = definition; _ } : closure_made_argument) : closure_made_argument) : Machine.machine =
@@ -547,7 +547,7 @@ let evaluated_5 = Given ((Machine.value_at (machine) ((U64.plus ((site : Bytecod
 ({ count = (site : Bytecode.call_site).count; result_at = evaluated_2; naming = Written ((site : Bytecode.call_site).callee); at = (site : Bytecode.call_site).at; receiving = evaluated_5 } : calling))
 
 let stack_exceeded (machine : Machine.machine) (
-at : Lexer.source_position) : Machine.machine =
+at : Source_position.t) : Machine.machine =
 (Machine.with_error (machine) (Heap.Range_error) ("Maximum call stack size exceeded") (at))
 
 let place_receiver (machine : Machine.machine) (calling : calling) : received =
@@ -630,7 +630,7 @@ end
 let returned (machine : Machine.machine) : Machine.machine = Machine.frame_returned machine
 
 let thrown (machine : Machine.machine) (
-at : Lexer.source_position) : Machine.machine =
+at : Source_position.t) : Machine.machine =
 begin
 let value = (Machine.value_at (machine) (1)) in
 (Machine.with_thrown machine (({ value = value; place = Run_status.throw_place at } : Run_status.throw)))
@@ -653,7 +653,7 @@ end) machine' (items) in
 end
 
 let method_looked_up (machine : Machine.machine) (name : Rstr.t) (
-at : Lexer.source_position) : Machine.machine =
+at : Source_position.t) : Machine.machine =
 begin
 let receiver = (Machine.value_at (machine) (1)) in
 let by_name = (match receiver with
@@ -670,7 +670,7 @@ else (begin
 end))
 end
 
-let array_of_length (machine : Machine.machine) (at : Lexer.source_position) : Machine.machine =
+let array_of_length (machine : Machine.machine) (at : Source_position.t) : Machine.machine =
 let length = (Machine.value_at (machine) (1)) in
 let below = (U64.minus ((Machine.top machine)) (1)) in
 let made = (Builtin_rules.array_of_length ((Machine.rules_view machine)) (length) (at)) in
@@ -710,11 +710,11 @@ let item_at (machine : Machine.machine) (id : int) (position : int) : Heap.value
 | _ -> ((Crash.crash "Instructions.item_at: asked only of an array")))
 
 let not_iterable (machine : Machine.machine) (source : Ast.js_expression) (
-at : Lexer.source_position) : Machine.machine =
+at : Source_position.t) : Machine.machine =
 (Machine.with_error (machine) (Heap.Type_error) ((((Value_rules.source_text (source))) ^ " is not iterable")) (at))
 
 let iteration_started (machine : Machine.machine) (source : Ast.js_expression) (
-at : Lexer.source_position) : Machine.machine =
+at : Source_position.t) : Machine.machine =
 begin
 let given = (Machine.value_at (machine) (1)) in
 (match given with

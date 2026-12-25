@@ -70,7 +70,7 @@ let proved_tables (reader : Reader_facts.t) (state : State.t) flat =
     List.fold_left
       (fun unknowns (at, variable) ->
         match State.variable_binding state variable with
-        | Local (Unknown { why; _ }) when (at : Lexer.source_position).origin = Lexer.Written -> Places.add at why unknowns
+        | Local (Unknown { why; _ }) when (at : Source_position.t).origin = Source_position.Written -> Places.add at why unknowns
         | _ -> unknowns)
       Places.empty (List.rev state.declared)
   in
@@ -123,7 +123,7 @@ let walked (reader : Reader_facts.t) (resolved : Resolve.resolved_program) ~writ
     let grown = Hashtbl.copy inferred in
     let defaulted = ref [] in
     List.iter
-      (fun ((at : Lexer.source_position), variable) ->
+      (fun ((at : Source_position.t), variable) ->
         match State.variable_binding state variable with
         | Local Literal when not (Hashtbl.mem grown at.offset || Hashtbl.mem state.literal_free variable) -> (
           let given = Hashtbl.find_opt state.literal_given variable in

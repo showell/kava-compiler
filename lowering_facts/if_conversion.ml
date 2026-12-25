@@ -12,7 +12,7 @@ type budget = { light_truths : Value_kind.t -> bool; guarded_reads : bool }
 let is_scalar (kind : Value_kind.t option) : bool =
   match kind with Some (Integer | Number | Boolean) -> true | Some (Text | Array _ | Object _ | Map _ | Set _) | None -> false
 
-let every_check_elided census (position : Lexer.source_position) operator : bool =
+let every_check_elided census (position : Source_position.t) operator : bool =
   List.for_all (fun trap -> not (Trap_census.is_written census trap operator)) (Trap_census.traps_at census position)
 
 let rec is_light facts census ~(budget : budget) ~constant_kind (e : expression) : bool =

@@ -1,7 +1,7 @@
 type t
 
 val of_program :
-  Resolve.resolved_program -> Reader_facts.t -> is_owned_result:(Lexer.source_position -> bool) -> is_changing_builtin:(string -> bool) -> t
+  Resolve.resolved_program -> Reader_facts.t -> is_owned_result:(Source_position.t -> bool) -> is_changing_builtin:(string -> bool) -> t
 
 val none : t
 

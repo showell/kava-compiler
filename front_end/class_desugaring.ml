@@ -61,7 +61,7 @@ type class_entry = {
   own_methods : class_method list;
   constructor_number : Ast.function_number;
   maker_number : Ast.function_number;
-  declarator_positions : Lexer.source_position list;
+  declarator_positions : Source_position.t list;
 }
 
 module Offset_map = Map.Make (Int)
@@ -70,7 +70,7 @@ type class_table = class_entry Offset_map.t
 
 let empty_class_table : class_table = Offset_map.empty
 
-let class_added (table : class_table) ~(keyword : Lexer.source_position) (entry : class_entry) : class_table =
+let class_added (table : class_table) ~(keyword : Source_position.t) (entry : class_entry) : class_table =
   if keyword.origin <> Written then invalid_arg "Class_desugaring.class_added: a class keyword's position is Written";
   if Offset_map.mem keyword.offset table then invalid_arg "Class_desugaring.class_added: two classes at one keyword offset";
   Offset_map.add keyword.offset entry table
@@ -157,7 +157,7 @@ let super_key parent method_name = "\195\190super " ^ parent ^ " " ^ method_name
 
 let super_method key = match String.split_on_char ' ' key with [ "\195\190super"; _; method_name ] -> Some method_name | _ -> None
 
-let desugared (position : Lexer.source_position) : Lexer.source_position = { position with origin = Desugared }
+let desugared (position : Source_position.t) : Source_position.t = { position with origin = Desugared }
 
 let super_member ~parent_name ~method_name ~position ~(span : Ast.span) : Ast.js_expression =
   let position = desugared position in

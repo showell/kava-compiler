@@ -3,7 +3,7 @@ open Ast
 type write =
   | Declared of expression option
   | Assigned of assignment_operator * expression
-  | Stepped of step
+  | Stepped of Operators.step
   | Bound
 
 let iter ?(each = fun (_ : Tree_nodes.node) -> ()) (wrote : Binding.t -> write -> unit) (statements : statement list) =

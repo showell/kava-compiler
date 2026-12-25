@@ -9,12 +9,12 @@ val made :
   argument_hold:(int -> Kava_types.hold) ->
   t
 
-val is_loan : t -> function_at:Lexer.source_position -> Binding.t -> bool
+val is_loan : t -> function_at:Source_position.t -> Binding.t -> bool
 
-val function_entered : t -> Lexer.source_position -> string option
+val function_entered : t -> Source_position.t -> string option
 val function_left : t -> string option -> unit
 
-val handed_inside_noted : t -> Binding.t -> name:string -> at:Lexer.source_position -> into:Ownership_facts.into -> bool
+val handed_inside_noted : t -> Binding.t -> name:string -> at:Source_position.t -> into:Ownership_facts.into -> bool
 
 val hooks : t -> Ownership_paths.loan_hooks
 

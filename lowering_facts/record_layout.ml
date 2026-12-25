@@ -52,7 +52,7 @@ and fields_met sets met fields =
 let of_typing (typing : Typing_facts.t) : t =
   let sets = Hashtbl.create 16 and met = Fields_table.create 16 in
   let first : (int, int * string list) Hashtbl.t = Hashtbl.create 16 in
-  let add (position : Lexer.source_position) shape =
+  let add (position : Source_position.t) shape =
     List.iter
       (fun (names, set) ->
         match Hashtbl.find_opt first set with

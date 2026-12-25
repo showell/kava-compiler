@@ -84,10 +84,10 @@ let since appender length =
 type captured_frame = { used : Binding.t appender; seen : (int, unit) Hashtbl.t }
 
 type loan_hooks = {
-  loan_of_read : function_at:Lexer.source_position -> Binding.t -> bool;
-  function_entered : Lexer.source_position -> string option;
+  loan_of_read : function_at:Source_position.t -> Binding.t -> bool;
+  function_entered : Source_position.t -> string option;
   function_left : string option -> unit;
-  handed_inside : Binding.t -> name:string -> at:Lexer.source_position -> into:Ownership_facts.into -> bool;
+  handed_inside : Binding.t -> name:string -> at:Source_position.t -> into:Ownership_facts.into -> bool;
 }
 
 let loanless_hooks =
@@ -103,7 +103,7 @@ type gathered = {
   declared_typed : (int, unit) Hashtbl.t;
   loans : (int, unit) Hashtbl.t;
   bare_items : (int, unit) Hashtbl.t;
-  moves : Lexer.source_position appender;
+  moves : Source_position.t appender;
   appends : Ownership_facts.append appender;
   appended : (int * int, unit) Hashtbl.t;
   takes : Ownership_facts.take appender;
@@ -117,7 +117,7 @@ type gathered = {
   mutable captured_frames : captured_frame list;
   scope_bases : Binding.t option array;
   made_once : (int, unit) Hashtbl.t;
-  mutable plain_bound : (Lexer.source_position * string) option;
+  mutable plain_bound : (Source_position.t * string) option;
   global_loan_hooks : loan_hooks;
 }
 
@@ -165,12 +165,12 @@ let add_declared_typed walk binding = Hashtbl.replace walk.gathered.declared_typ
 let is_declared_typed walk binding : bool = Hashtbl.mem walk.gathered.declared_typed (Binding.to_int binding)
 let add_parameter walk binding = Hashtbl.replace walk.gathered.parameters (Binding.to_int binding) ()
 let is_parameter walk binding : bool = Hashtbl.mem walk.gathered.parameters (Binding.to_int binding)
-let add_made_once walk (at : Lexer.source_position) = Hashtbl.replace walk.gathered.made_once at.offset ()
-let is_made_once walk (at : Lexer.source_position) : bool = Hashtbl.mem walk.gathered.made_once at.offset
+let add_made_once walk (at : Source_position.t) = Hashtbl.replace walk.gathered.made_once at.offset ()
+let is_made_once walk (at : Source_position.t) : bool = Hashtbl.mem walk.gathered.made_once at.offset
 
-let plain_bound_noted walk (at : Lexer.source_position) why =
+let plain_bound_noted walk (at : Source_position.t) why =
   match walk.gathered.plain_bound with
-  | Some ((first : Lexer.source_position), _) when first.offset <= at.offset -> ()
+  | Some ((first : Source_position.t), _) when first.offset <= at.offset -> ()
   | _ -> walk.gathered.plain_bound <- Some (at, why)
 
 let plain_bound walk = walk.gathered.plain_bound
@@ -347,7 +347,7 @@ let add_held walk (tracked : tracked) =
       push walk.gathered.held { binding = tracked.binding; name = tracked.name; mode; owner = owner_number tracked.owner }
     end
 
-let add_handover walk (tracked : tracked) ~(at : Lexer.source_position) (into : Ownership_facts.into) =
+let add_handover walk (tracked : tracked) ~(at : Source_position.t) (into : Ownership_facts.into) =
   (match tracked.mode with
    | Owned | Owned_const -> ()
    | Plain | In_out | Lent_parameter | Part _ -> invalid_arg "Ownership_paths.add_handover: only an owned variable is handed over");

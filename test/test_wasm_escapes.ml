@@ -121,7 +121,7 @@ let live_names ?(nth = 0) text ~owner form =
             | Iterated _ -> "(for-of)"
             | Named b ->
             match Program_facts.Binding_table.find_opt facts.declarations b with
-            | Some (p : Lexer.source_position) ->
+            | Some (p : Source_position.t) ->
                 let rest = String.sub text p.offset (String.length text - p.offset) in
                 let stop = ref 0 in
                 while !stop < String.length rest && (match rest.[!stop] with 'a' .. 'z' | 'A' .. 'Z' | '0' .. '9' | '_' -> true | _ -> false) do incr stop done;
@@ -174,7 +174,7 @@ let holder_names ?(nth = 0) text ~owner form =
         | Iterated _ -> "(for-of)"
         | Named b -> (
             match Program_facts.Binding_table.find_opt facts.declarations b with
-            | Some (p : Lexer.source_position) ->
+            | Some (p : Source_position.t) ->
                 let stop = ref p.offset in
                 while !stop < String.length text && (match text.[!stop] with 'a' .. 'z' | 'A' .. 'Z' | '0' .. '9' | '_' -> true | _ -> false) do incr stop done;
                 String.sub text p.offset (!stop - p.offset)

@@ -11,10 +11,10 @@ let census_of_traps ~messages ~products ~ranges (traps : Trap.t list) =
   List.iter (fun (trap : Trap.t) -> Hashtbl.add by_offset trap.position.offset trap) traps;
   { by_offset; order = traps; messages; products; ranges }
 
-let found census (position : Lexer.source_position) ~is_wanted =
+let found census (position : Source_position.t) ~is_wanted =
   List.find_opt (fun (trap : Trap.t) -> is_wanted trap.operation) (Hashtbl.find_all census.by_offset position.offset)
 
-let traps_at census (position : Lexer.source_position) = Hashtbl.find_all census.by_offset position.offset
+let traps_at census (position : Source_position.t) = Hashtbl.find_all census.by_offset position.offset
 
 type division_tests = { zero_tested : bool; overflow_tested : bool }
 
@@ -29,7 +29,7 @@ let division_tests census (trap : Trap.t) : division_tests =
   | Integer_trap ((Divided | Floored), integer_type) -> range_division_tests integer_type ~is_quotient:true divisor
   | _ -> failwith "lowering bug: a division's tests asked of a trap that divides nothing"
 
-let is_written census (trap : Trap.t) (operator : Ast.binary_operator option) : bool =
+let is_written census (trap : Trap.t) (operator : Operators.binary_operator option) : bool =
   match trap.operation, operator with
   | Integer_trap (Overflow, integer_type), Some Multiply -> not (Small_products.is_small census.products trap.position integer_type)
   | Integer_trap ((Remainder | Compound Remainder_assign | Divided | Floored), _), _ ->

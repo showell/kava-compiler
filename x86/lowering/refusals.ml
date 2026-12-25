@@ -1,6 +1,6 @@
 type layer = Band | X86
 
-type refusal = { what : string; position : Lexer.source_position option; layer : layer }
+type refusal = { what : string; position : Source_position.t option; layer : layer }
 
 exception Refused of refusal
 

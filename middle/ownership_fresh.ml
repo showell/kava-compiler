@@ -42,7 +42,7 @@ let callback_answer (arguments : Ast.element list) =
   | Single (Function definition) :: _ -> ( match definition.statements with [ Return made ] -> Some made | _ -> None)
   | _ -> None
 
-type refused = { at : Lexer.source_position option; why : string }
+type refused = { at : Source_position.t option; why : string }
 
 let receiver_shape (receiver : Ast.expression) (flow : flow) : Kava_types.shape option =
     match receiver with
@@ -211,7 +211,7 @@ and named ?lending code name slot shape ~into flow =
             { at;
               why = fact (Printf.sprintf "%s: hold it (`own let %s = ...`, with a new value) and hand it over (`own %s`), or build a new value from its fields%s" shares name name typed) }))
 
-let transfer ?given_back ?lending ~into (code : Ast.expression) (shape : Kava_types.shape option) ~(at : Lexer.source_position) (flow : flow) =
+let transfer ?given_back ?lending ~into (code : Ast.expression) (shape : Kava_types.shape option) ~(at : Source_position.t) (flow : flow) =
   match shared_refusal ?given_back ?lending code shape ~into flow with
   | Some refused -> Ownership_names.refuse (Option.value refused.at ~default:at) refused.why
   | None -> ()
@@ -230,7 +230,7 @@ let rec owned_result_call (code : Ast.expression) (flow : flow) : (string * Ast.
   | Chain inner -> owned_result_call inner flow
   | _ -> None
 
-let plain_bound ~name ~fix (code : Ast.expression) ~(at : Lexer.source_position) (flow : flow) =
+let plain_bound ~name ~fix (code : Ast.expression) ~(at : Source_position.t) (flow : flow) =
   match owned_result_call code flow with
   | Some (called, call) ->
     let why =
@@ -247,7 +247,7 @@ let rec receiver_root (receiver : Ast.expression) : (string * Ast.slot) option =
   | Chain inner -> receiver_root inner
   | _ -> None
 
-let put_unheld ~(receiver : Ast.expression) (code : Ast.expression) ~(at : Lexer.source_position) (flow : flow) =
+let put_unheld ~(receiver : Ast.expression) (code : Ast.expression) ~(at : Source_position.t) (flow : flow) =
   match owned_result_call code flow with
   | Some (called, call) ->
     let place = Expression_text.spelling receiver in

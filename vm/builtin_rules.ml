@@ -21,7 +21,7 @@ Rstr.t option
 type globals_name_value = 
 { name : Rstr.t; value : Heap.value }
 
-let error_made (machine : Value_rules.machine) (name : Heap.error_name) (arguments : Builtin_arguments.t) (site : Lexer.source_position) : Value_rules.got =
+let error_made (machine : Value_rules.machine) (name : Heap.error_name) (arguments : Builtin_arguments.t) (site : Source_position.t) : Value_rules.got =
 begin
 let message = (if Builtin_arguments.is_absent arguments 0 then (Ok (""))
 else ((Value_rules.text_of ((machine : Value_rules.machine).store) (Builtin_arguments.at arguments 0)))) in
@@ -30,13 +30,13 @@ else ((Value_rules.text_of ((machine : Value_rules.machine).store) (Builtin_argu
 | Error (Run_status.Unsupported (why)) -> ((Value_rules.fault_got (machine) (((why) ^ ((Value_rules.line_note (site))))))))
 end
 
-let array_of_length (machine : Value_rules.machine) (length : Heap.value) (site : Lexer.source_position) : Value_rules.got =
+let array_of_length (machine : Value_rules.machine) (length : Heap.value) (site : Source_position.t) : Value_rules.got =
 (match length with
 | Heap.Number (n) when ((Float.is_integer (n)) && ((n >= 0.0)) && ((n <= 4294967295.0))) -> ((Value_rules.alloc (machine) (Heap.array_of ((Rlist.of_list ((List.init ((int_of_float (n))) ((fun _ -> Heap.Undefined)))))))))
 | Heap.Number _ -> ((Value_rules.error_got (machine) (Heap.Range_error) ("Invalid array length") (site)))
 | _ -> ((Value_rules.fault_got (machine) (("unsupported: `new Array(x)` of anything but a length" ^ ((Value_rules.line_note (site))))))))
 
-let constructed (machine : Value_rules.machine) (maker : Heap.value) (callee : Ast.js_expression) (arguments : Builtin_arguments.t) (site : Lexer.source_position) : Value_rules.got =
+let constructed (machine : Value_rules.machine) (maker : Heap.value) (callee : Ast.js_expression) (arguments : Builtin_arguments.t) (site : Source_position.t) : Value_rules.got =
 (if (not ((Value_rules.is_running (machine)))) then (begin
 ({ machine = machine; value = Heap.Undefined } : Value_rules.got)
 end)
@@ -59,7 +59,7 @@ let made = (match maker with
 end))
 
 let math (machine : Value_rules.machine) (name : Rstr.t) (arguments : Builtin_arguments.t) (
-function_ : (float -> float)) (site : Lexer.source_position) : Value_rules.got =
+function_ : (float -> float)) (site : Source_position.t) : Value_rules.got =
 (match (Builtin_arguments.number_at arguments 0) with
 | Some (number) -> (({ machine = machine; value = Heap.Number ((function_ (number))) } : Value_rules.got))
 | None -> ((Value_rules.fault_got (machine) (("unsupported: Math." ^ (name) ^ " of anything but a number" ^ ((Value_rules.line_note (site))))))))
@@ -100,7 +100,7 @@ end)
 | (Heap.Number (_) | Heap.Boolean (_)) -> (Ok (Rlist.empty))
 | _ -> (Error (Run_status.Unsupported ("unsupported: `Array.from` of null or undefined"))))
 
-let min_max (machine : Value_rules.machine) (arguments : Builtin_arguments.t) (which : min_max_argument) (site : Lexer.source_position) : Value_rules.got =
+let min_max (machine : Value_rules.machine) (arguments : Builtin_arguments.t) (which : min_max_argument) (site : Source_position.t) : Value_rules.got =
 begin
 let best = ref ((match which with
 | Min -> ((F64.div_by (1.0) (0.0)))
@@ -143,7 +143,7 @@ else (begin
 end))
 end
 
-let object_listing (machine : Value_rules.machine) (arguments : Builtin_arguments.t) (which : Heap.view) (site : Lexer.source_position) : Value_rules.got =
+let object_listing (machine : Value_rules.machine) (arguments : Builtin_arguments.t) (which : Heap.view) (site : Source_position.t) : Value_rules.got =
 begin
 let properties = (match (Builtin_arguments.at arguments 0) with
 | Heap.Reference (id) -> ((match (Heap_store.cell ((machine : Value_rules.machine).store) (id)) with
@@ -203,7 +203,7 @@ end
 let is_mapped (arguments : Builtin_arguments.t) : bool =
 (not (Builtin_arguments.is_absent arguments 1))
 
-let native_called (machine : Value_rules.machine) (native : Heap.native) (arguments : Builtin_arguments.t) (site : Lexer.source_position) : Value_rules.got =
+let native_called (machine : Value_rules.machine) (native : Heap.native) (arguments : Builtin_arguments.t) (site : Source_position.t) : Value_rules.got =
 (match native with
 | Heap.Floor -> ((math (machine) ("floor") (arguments) (floor) (site)))
 | Heap.Ceil -> ((math (machine) ("ceil") (arguments) ((fun x ->

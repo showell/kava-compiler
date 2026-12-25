@@ -4,15 +4,11 @@ type spelling = Integer | Decimal
 
 type break = Same_line | New_line
 
-type origin = Written | Desugared
+type token_kind = Number of float * spelling | Text of string | Name of string | Punct of string | Template_whole of string | Template_head of string * Source_position.t | Template_middle of string * Source_position.t | Template_tail of string | End
 
-type source_position = { line : int; column : int; offset : int; origin : origin }
+type token = { kind : token_kind; position : Source_position.t; before : break; end_offset : int }
 
-type token_kind = Number of float * spelling | Text of string | Name of string | Punct of string | Template_whole of string | Template_head of string * source_position | Template_middle of string * source_position | Template_tail of string | End
-
-type token = { kind : token_kind; position : source_position; before : break; end_offset : int }
-
-type fault = { why : string; position : source_position }
+type fault = { why : string; position : Source_position.t }
 
 type scan = { at : int; line : int; line_start : int; depth : int; open_templates : int list; tokens : token list; before : break }
 
@@ -20,7 +16,7 @@ type piece = Head | Middle
 
 let byte_at (src : string) (index : int) : char = if index < String.length src then src.[index] else '\000'
 
-let position_at ~(line : int) ~(line_start : int) (at : int) : source_position = { line; column = at - line_start + 1; offset = at; origin = Written }
+let position_at ~(line : int) ~(line_start : int) (at : int) : Source_position.t = { line; column = at - line_start + 1; offset = at; origin = Written }
 
 let fault_at (scanner : scan) (why : string) : fault =
   { why; position = position_at ~line:scanner.line ~line_start:scanner.line_start scanner.at }
@@ -75,7 +71,7 @@ let add_escape (out : Buffer.t) (src : string) (scanner : scan) (at : int) : (in
   | '\000' -> Error (fault_at scanner "a string that never ends")
   | c -> add_char c
 
-let with_placed_token (scanner : scan) ~(kind : token_kind) ~(position : source_position) ~(stop : int) : scan =
+let with_placed_token (scanner : scan) ~(kind : token_kind) ~(position : Source_position.t) ~(stop : int) : scan =
   let token = { kind; position; before = scanner.before; end_offset = stop } in
   { scanner with at = stop; tokens = token :: scanner.tokens; before = Same_line }
 

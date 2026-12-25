@@ -1,4 +1,4 @@
-type position = Lexer.source_position
+type position = Source_position.t
 
 type region = Step of int | Body of Ast.function_number
 

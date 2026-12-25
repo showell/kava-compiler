@@ -69,7 +69,7 @@ let numbered_arguments (name : Rstr.t) : int Rlist.t =
 | "fill" -> ((Rlist.of_list [ 1; 2 ]))
 | _ -> (Rlist.empty))
 
-let rec array_method (machine : Value_rules.machine) (id : int) (name : Rstr.t) (arguments : Builtin_arguments.t) (site : Lexer.source_position) : Value_rules.got =
+let rec array_method (machine : Value_rules.machine) (id : int) (name : Rstr.t) (arguments : Builtin_arguments.t) (site : Source_position.t) : Value_rules.got =
 (match name with
 | _ when (not ((Value_rules.is_numbered (arguments) ((numbered_arguments (name)))))) -> (begin
 let places = (numbered_arguments (name)) in

@@ -1,4 +1,4 @@
-type refusal = Refusals.refusal = { what : string; position : Lexer.source_position option; layer : Refusals.layer }
+type refusal = Refusals.refusal = { what : string; position : Source_position.t option; layer : Refusals.layer }
 
 type check_write = { trap : Trap.t; branches : int; writes : int }
 

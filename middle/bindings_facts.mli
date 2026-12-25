@@ -1,4 +1,4 @@
-type position = Lexer.source_position
+type position = Source_position.t
 
 type origin = Parameter | Local | Declared_function
 
@@ -6,8 +6,8 @@ type scope_kind = Program_scope | Function_scope | Block_scope
 
 type assigned =
   | Given of Ast.expression
-  | Combined of { operator : Ast.binary_operator; position : position }
-  | Stepped of { step : Ast.step; position : position }
+  | Combined of { operator : Operators.binary_operator; position : position }
+  | Stepped of { step : Operators.step; position : position }
   | Destructured of position
   | Item_of of position
 

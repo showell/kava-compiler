@@ -29,8 +29,8 @@ let same_text name actual expected =
 
 let refuses name f = check name (match f () with _ -> false | exception Invalid_argument _ -> true)
 
-let written_at offset : Lexer.source_position = { line = 1; column = offset + 1; offset; origin = Written }
-let desugared_at offset : Lexer.source_position = { line = 1; column = offset + 1; offset; origin = Desugared }
+let written_at offset : Source_position.t = { line = 1; column = offset + 1; offset; origin = Written }
+let desugared_at offset : Source_position.t = { line = 1; column = offset + 1; offset; origin = Desugared }
 
 let () =
   section "typing_facts";
@@ -60,7 +60,7 @@ let () =
     (Typing_facts.Position_map.cardinal (Typing_facts.literal_added literal (written_at 6) (Whole I64)).literal_shapes = 1);
   refuses "near miss: a literal given another type is refused" (fun () -> Typing_facts.literal_added literal (written_at 6) Number);
   let fielded = Typing_facts.declared_field_met (Typing_facts.declared_field_met facts (written_at 10)) (written_at 20) in
-  check "the first declared field met is kept" (Option.map (fun (p : Lexer.source_position) -> p.offset) fielded.first_declared_field = Some 10);
+  check "the first declared field met is kept" (Option.map (fun (p : Source_position.t) -> p.offset) fielded.first_declared_field = Some 10);
   check "the compound assignments that trap" (List.filter_map Trap.compound_assignment [ Add; Subtract; Multiply; Remainder ] = [ Add_assign; Subtract_assign; Multiply_assign; Remainder_assign ]);
   check "near miss: a division, a power, a shift and a comparison make none" (List.filter_map Trap.compound_assignment [ Divide; Power; Shift_left; Less ] = [])
 

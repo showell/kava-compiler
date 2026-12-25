@@ -72,16 +72,16 @@ let reaches ?(item_roots = fun _ -> []) (root_binding, frozen_steps) (code : Ast
       || List.exists (fun container -> Binding.compare container root_binding = 0) (item_roots binding))
     (paths code)
 
-type change = { at : Lexer.source_position; done_at : int; what : string }
+type change = { at : Source_position.t; done_at : int; what : string }
 
-let called_method (callee : Ast.expression) : (Ast.expression * string * Lexer.source_position) option =
+let called_method (callee : Ast.expression) : (Ast.expression * string * Source_position.t) option =
   match callee with
   | Member { receiver; key; position; _ } | Optional_member { receiver; key; position; _ } -> Some (receiver, key, position)
   | Index { receiver; key = Text key; position; _ } | Optional_index { receiver; key = Text key; position; _ } -> Some (receiver, key, position)
   | _ -> None
 
 type judged = {
-  argument_hold : Lexer.source_position -> Kava_types.hold;
+  argument_hold : Source_position.t -> Kava_types.hold;
   item_roots : Binding.t -> Binding.t list;
   program_method_changes : string -> bool;
   may_change_bare : callee:Ast.expression -> number:int -> bool;
@@ -146,7 +146,7 @@ let changes ~(frozen : Binding.t * step list) ~(judged : judged) (statements : A
     statements;
   List.rev !found
 
-let root_handed ~(root : Binding.t) ~(argument_hold : Lexer.source_position -> Kava_types.hold) (statements : Ast.statement list) =
+let root_handed ~(root : Binding.t) ~(argument_hold : Source_position.t -> Kava_types.hold) (statements : Ast.statement list) =
   let found = ref None in
   let is_root (e : Ast.expression) : bool =
     match e with Name (_, slot, _) -> ( match Ownership_names.variable slot with Some b -> Binding.compare b root = 0 | None -> false) | _ -> false
@@ -226,7 +226,7 @@ let statements_bytes statements =
     statements;
   if !low <= !high then Some (!low, !high) else None
 
-type live_change = { change : change; item : string; used_at : Lexer.source_position }
+type live_change = { change : change; item : string; used_at : Source_position.t }
 
 let live_change ~(items : Binding.t list) ~changes:(met : change list) (body : Ast.statement) =
   let uses = ref [] and loops = ref [] and calls = ref [] in
@@ -243,7 +243,7 @@ let live_change ~(items : Binding.t list) ~changes:(met : change list) (body : A
     [ body ];
   let inside (start, stop) offset : bool = start <= offset && offset < stop in
   let live_until offset = List.fold_left (fun until (start, stop) -> if start <= offset && offset < stop then max until stop else until) offset !calls in
-  let after (change : change) ((_, (at : Lexer.source_position)) : string * Lexer.source_position) : bool =
+  let after (change : change) ((_, (at : Source_position.t)) : string * Source_position.t) : bool =
     at.offset >= change.done_at || live_until at.offset > change.done_at
     || List.exists (fun bytes -> inside bytes change.at.offset && inside bytes at.offset) !loops
   in

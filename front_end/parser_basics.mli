@@ -49,13 +49,13 @@ val is_punct : state -> string -> bool
 
 val is_word : state -> string -> bool
 
-val current_position : state -> Lexer.source_position
+val current_position : state -> Source_position.t
 
 val consumed_end : state -> int
 
 val fault_here : state -> string -> Lexer.fault
 
-val fault_at : Lexer.source_position -> string -> Lexer.fault
+val fault_at : Source_position.t -> string -> Lexer.fault
 
 val token_text : Lexer.token_kind -> string
 

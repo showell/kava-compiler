@@ -26,8 +26,8 @@ type outcome = Local | Passed_down | Escapes of reason list
 type site = {
   form : form;
   owner : string;
-  position : Lexer.source_position option;
-  near : Lexer.source_position option;
+  position : Source_position.t option;
+  near : Source_position.t option;
   keys : string list;
   outcome : outcome;
 }
@@ -67,7 +67,7 @@ val is_named_by_a_function : t -> Binding.t -> bool
 
 val callees : t -> string -> string list
 
-type holder = Named of Binding.t | Iterated of Lexer.source_position
+type holder = Named of Binding.t | Iterated of Source_position.t
 
 val holders : t -> Ast.expression -> holder list
 

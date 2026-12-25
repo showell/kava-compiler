@@ -14,8 +14,8 @@ type outcome = Local | Passed_down | Escapes of reason list
 type site = {
   form : form;
   owner : string;
-  position : Lexer.source_position option;
-  near : Lexer.source_position option;
+  position : Source_position.t option;
+  near : Source_position.t option;
   keys : string list;
   outcome : outcome;
 }
@@ -80,8 +80,8 @@ let form_number = function
 type made = {
   made_form : form;
   made_unit : int;
-  made_position : Lexer.source_position option;
-  made_near : Lexer.source_position option;
+  made_position : Source_position.t option;
+  made_near : Source_position.t option;
   made_keys : string list;
   made_node : int;
 }
@@ -123,12 +123,12 @@ type state = {
   positioned : (int * int, int) Hashtbl.t;
   objects : int Physical.t;
   boxes : int Physical.t;
-  mutable near : Lexer.source_position option;
+  mutable near : Source_position.t option;
   lent : unit Program_facts.Binding_table.t;
   owned : unit Program_facts.Binding_table.t;
   handovers : (int * int, Ownership_facts.handover) Hashtbl.t;
   met : (int * int, unit) Hashtbl.t;
-  mutable iterations : (Lexer.source_position * int) list;
+  mutable iterations : (Source_position.t * int) list;
   mutable mutations : mutation list;
   local_inits : expression Program_facts.Binding_table.t;
   reassigned : unit Program_facts.Binding_table.t;
@@ -280,11 +280,11 @@ let site st u form ~position (e : expression) ~keys =
   st.made <- { made_form = form; made_unit = u; made_position = position; made_near = st.near; made_keys = keys; made_node = n } :: st.made;
   st.made_count <- number + 1;
   (match position with
-   | Some (p : Lexer.source_position) -> Hashtbl.replace st.positioned (form_number form, p.offset) number
+   | Some (p : Source_position.t) -> Hashtbl.replace st.positioned (form_number form, p.offset) number
    | None -> Physical.replace st.objects e number);
   n
 
-let written_site st u form (p : Lexer.source_position) ~keys =
+let written_site st u form (p : Source_position.t) ~keys =
   let n = fresh st 0 in
   let number = st.made_count in
   st.made <- { made_form = form; made_unit = u; made_position = Some p; made_near = st.near; made_keys = keys; made_node = n } :: st.made;
@@ -659,7 +659,7 @@ let flowed_down st =
         st.fields.(r)
   done
 
-type holder = Named of Binding.t | Iterated of Lexer.source_position
+type holder = Named of Binding.t | Iterated of Source_position.t
 
 type t = {
   all : site array;
@@ -670,7 +670,7 @@ type t = {
   site_roots : int array;
   members : (int, Binding.t) Hashtbl.t;
   parents : (int, int) Hashtbl.t;
-  iterated : (int, Lexer.source_position) Hashtbl.t;
+  iterated : (int, Source_position.t) Hashtbl.t;
   kept_parameters : (string, bool array) Hashtbl.t;
   called : (string, string list) Hashtbl.t;
   global_uses : Global_uses.t;
@@ -964,7 +964,7 @@ let of_frames read facts ~answers ~reached =
   walked (Frames_only names) read facts ~answers
 
 let site_number t (e : expression) =
-  let at form (p : Lexer.source_position) = Hashtbl.find_opt t.at_place (form_number form, p.offset) in
+  let at form (p : Source_position.t) = Hashtbl.find_opt t.at_place (form_number form, p.offset) in
   match if Physical.length t.at_boxed = 0 then None else Physical.find_opt t.at_boxed e with
   | Some n -> Some n
   | None ->

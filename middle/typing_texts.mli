@@ -36,9 +36,9 @@ val reserved_name_refusal : string -> string
 
 val comparator_name : string
 
-val operator_verb : Ast.binary_operator -> string
+val operator_verb : Operators.binary_operator -> string
 
-val compound_text : Ast.binary_operator -> string
+val compound_text : Operators.binary_operator -> string
 
 val signature_text : string -> Typing_shapes.function_types option -> string
 
@@ -60,11 +60,11 @@ val decimal_literal_refusal : Kava_types.shape -> float -> string
 val negative_zero_refusal : Kava_types.shape -> string
 val i32_literal_range_refusal : float -> string
 val global_read_refusal : string -> string
-val read_early_refusal : string -> Lexer.source_position -> string
+val read_early_refusal : string -> Source_position.t -> string
 val function_value_refusal : string -> string
 val literal_given_refusal : Typing_state.literal_given -> string
 val written_value_refusal : written:string -> value:string -> local:string -> string -> string
-val own_local_refusal : text:string -> what:string -> local:string -> typed:string -> declared:Lexer.source_position option -> string
+val own_local_refusal : text:string -> what:string -> local:string -> typed:string -> declared:Source_position.t option -> string
 val inferred_array_text : string
 val kept_in_local_refusal : local:string -> untyped:string -> Kava_types.shape -> string
 val kept_typed_refusal : text:string -> Kava_types.shape -> Known.untyped_place -> string
@@ -85,10 +85,10 @@ val misspelled_operand_refusal : text:string -> Kava_types.shape -> float -> str
 val power_assignment_refusal : string
 val power_range_refusal : literal:string -> Kava_integers.integer_type -> string
 val power_refusal : string -> string
-val mixed_refusal : text:string -> operator:Ast.binary_operator -> narrow:string -> Kava_types.shape -> Kava_types.shape -> string
-val typeof_answer_refusal : text:string -> operator:Ast.binary_operator -> missed:string -> string
+val mixed_refusal : text:string -> operator:Operators.binary_operator -> narrow:string -> Kava_types.shape -> Kava_types.shape -> string
+val typeof_answer_refusal : text:string -> operator:Operators.binary_operator -> missed:string -> string
 val bitwise_refusal : text:string -> Kava_types.shape -> string
-val scalar_operands_refusal : text:string -> operator:Ast.binary_operator -> Kava_types.shape -> string
+val scalar_operands_refusal : text:string -> operator:Operators.binary_operator -> Kava_types.shape -> string
 val integer_division_refusal : text:string -> left:string -> right:string -> Kava_types.shape -> string
 val bit_not_refusal : operand:Ast.expression -> Kava_types.shape -> string
 val typed_function_assigned_refusal : string -> string
@@ -140,7 +140,7 @@ val read_index_refusal : written:string -> key:string -> Kava_types.shape -> str
 val store_index_refusal : written:string -> key:string -> string
 val item_changed_refusal : written:string -> Kava_types.shape -> string
 
-val stepped_text : Ast.step -> string -> string
+val stepped_text : Operators.step -> string -> string
 
 val unknown_collection_method_refusal : text:string -> method_name:string -> owner:Kava_types.shape -> known:string -> string
 val map_methods_known : string
@@ -163,9 +163,9 @@ val union_tag_missing_refusal : tag:string -> Kava_types.union -> string
 val union_literal_refusal : Kava_types.union -> string
 val union_written_refusal : written:string -> Kava_types.union -> string
 val union_compared_refusal : text:string -> string
-val union_tag_never_refusal : text:string -> operator:Ast.binary_operator -> tag:string -> Kava_types.union -> string
+val union_tag_never_refusal : text:string -> operator:Operators.binary_operator -> tag:string -> Kava_types.union -> string
 val union_field_lacking_refusal : tag:string -> key:string -> Kava_types.union -> string
 val union_field_extra_refusal : tag:string -> key:string -> Kava_types.union -> string
 val union_taken_apart_refusal : Kava_types.union -> string
-val union_tag_ordered_refusal : text:string -> operator:Ast.binary_operator -> string
+val union_tag_ordered_refusal : text:string -> operator:Operators.binary_operator -> string
 val union_field_types_refusal : text:string -> local:string -> key:string -> Kava_types.union -> string

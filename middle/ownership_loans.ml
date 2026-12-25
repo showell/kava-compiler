@@ -4,7 +4,7 @@ let fact why = Refusal_kinds.said Fact_left_out why
 let unbuilt why = Refusal_kinds.said Unbuilt why
 let wrong why = Refusal_kinds.said Wrong why
 
-type path = { root_name : string; root_slot : Ast.slot; root_at : Lexer.source_position; reads : Lexer.source_position list }
+type path = { root_name : string; root_slot : Ast.slot; root_at : Source_position.t; reads : Source_position.t list }
 type parsed = Path of path | Optional_read | Map_read | Other
 
 let parsed (code : Ast.expression) : parsed =
@@ -33,7 +33,7 @@ let is_scalar_path (code : Ast.expression) (flow : flow) : bool =
   in
   Ownership_holds.is_value (shape code)
 
-let rec start_place (code : Ast.expression) : Lexer.source_position option =
+let rec start_place (code : Ast.expression) : Source_position.t option =
   match code with
   | Name (_, _, at) | New (_, _, at) -> Some at
   | Member { receiver; _ } | Index { receiver; _ } | Optional_member { receiver; _ } | Optional_index { receiver; _ } -> start_place receiver
@@ -62,7 +62,7 @@ let loan_met ~(callee : Ast.expression) ~(arguments : Ast.element list) (flow : 
           match (hold, parsed tree) with
           | Shared, Path { reads = _ :: _ as reads; _ } -> (
             match parameter with
-            | Some { hold = Lent; _ } -> List.iter (fun (read : Lexer.source_position) -> add_bare_item flow.walk read.offset) reads
+            | Some { hold = Lent; _ } -> List.iter (fun (read : Source_position.t) -> add_bare_item flow.walk read.offset) reads
             | _ -> ())
           | Lent, Optional_read -> Ownership_names.refuse place (wrong (Printf.sprintf "`lent %s` reads its array with `?.`: write `lent xs[k]`, since a typed array is never `undefined`" (Expression_text.spelling tree)))
           | Lent, Map_read ->
@@ -176,7 +176,7 @@ let loan_met ~(callee : Ast.expression) ~(arguments : Ast.element list) (flow : 
                          (Printf.sprintf "%s lends `%s` to this call, and a closure in the call names it, so could change it during the call: read what the closure needs before the call, and pass that" lent_text root_name))
                   | None -> ())
                | None -> ());
-              List.iter (fun (read : Lexer.source_position) -> add_loan flow.walk read.offset) reads
+              List.iter (fun (read : Source_position.t) -> add_loan flow.walk read.offset) reads
             end
           | _ -> ())))
     arguments

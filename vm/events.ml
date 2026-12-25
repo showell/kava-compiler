@@ -4,13 +4,13 @@ type repeat = Once | Every of float
 
 type happening = Timed of { timer : int; callback : Heap.value; every : repeat } | Framed of Heap.closure * int | Clicked of float * float | Collected of Canvas.sweep
 
-type event = { due : float; order : int; site : Lexer.source_position; happening : happening }
+type event = { due : float; order : int; site : Source_position.t; happening : happening }
 
 type queue_firing = 
 Firing of int | Cleared | Idle
 
 type with_click_handler_argument = 
-{ handler : Heap.value; site : Lexer.source_position }
+{ handler : Heap.value; site : Source_position.t }
 
 type queue_on_click = 
 Handler of with_click_handler_argument | No_handler
@@ -18,7 +18,7 @@ Handler of with_click_handler_argument | No_handler
 type queue = { clock : float; pending_events : event Rlist.t; made : int; firing : queue_firing; on_click : queue_on_click; on_collect : queue_on_click }
 
 type with_event_argument = 
-{ due : float; site : Lexer.source_position; happening : happening }
+{ due : float; site : Source_position.t; happening : happening }
 
 type earliest_result = 
 int option
@@ -37,7 +37,7 @@ Once | Repeating
 
 type timer_requested_argument = 
 { repeats : timer_requested_repeats; arguments : Builtin_arguments.t; 
-at : Lexer.source_position; timer : int; clock : float }
+at : Source_position.t; timer : int; clock : float }
 
 type timer_named_result = 
 int option
@@ -50,8 +50,8 @@ match (a, b) with
 
 and with_click_handler_argument_is_eq (a : with_click_handler_argument) (b : with_click_handler_argument) =
 Value_rules.is_strictly_equal a.handler b.handler
-&& U64.is_eq (a.site : Lexer.source_position).line (b.site : Lexer.source_position).line
-&& U64.is_eq (a.site : Lexer.source_position).column (b.site : Lexer.source_position).column
+&& U64.is_eq (a.site : Source_position.t).line (b.site : Source_position.t).line
+&& U64.is_eq (a.site : Source_position.t).column (b.site : Source_position.t).column
 
 let at_start : queue = ({ clock = 0.0; pending_events = Rlist.empty; made = 0; firing = Idle; on_click = No_handler; on_collect = No_handler } : queue)
 
@@ -156,7 +156,7 @@ let ({ clock = clock; pending_events = pending_events; made = made; firing = fir
 end
 
 let timer_refused (machine : Value_rules.machine) (why : Rstr.t) (
-at : Lexer.source_position) : timer_requested_result =
+at : Source_position.t) : timer_requested_result =
 ({ machine = (Value_rules.with_fault (machine) (("unsupported: " ^ (why) ^ ((Value_rules.line_note (at)))))); value = Heap.Undefined; queued = None } : timer_requested_result)
 
 let timer_requested (machine : Value_rules.machine) (({ repeats = repeats; arguments = arguments; at = 

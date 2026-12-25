@@ -4,6 +4,6 @@ type rule =
   | Handovers | Block_functions | Early_calls | Cost | Enforced_only
   | Typing | Contracts | Arity | One_effect
 
-type t = { rule : rule; why : string; position : Lexer.source_position }
+type t = { rule : rule; why : string; position : Source_position.t }
 
 val step_word : rule -> string

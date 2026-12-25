@@ -1,4 +1,4 @@
-type refusal = { what : string; position : Lexer.source_position option }
+type refusal = { what : string; position : Source_position.t option }
 
 exception Refused of refusal
 

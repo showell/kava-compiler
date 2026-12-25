@@ -5,7 +5,7 @@ type writer = {
   known : Value_kind.t -> Ast.expression -> unit;
   local : Value_type.t -> int;
   call : int -> unit;
-  missing : Lexer.source_position -> found:int -> unit;
+  missing : Source_position.t -> found:int -> unit;
   dropped : (found:int -> unit) option;
   counted : bool;
   text_shared : unit -> unit;

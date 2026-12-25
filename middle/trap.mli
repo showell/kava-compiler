@@ -1,4 +1,4 @@
-type position = Lexer.source_position
+type position = Source_position.t
 
 type compound_operator = Add_assign | Subtract_assign | Multiply_assign | Remainder_assign
 
@@ -7,7 +7,7 @@ type integer_operation =
   | Remainder
   | Negated
   | Compound of compound_operator
-  | Stepped of Ast.step
+  | Stepped of Operators.step
   | Divided
   | Floored
   | Converted
@@ -29,6 +29,6 @@ type anchor = { span : Edits.span; operator : position }
 
 type t = { position : position; operation : operation; anchor : anchor }
 
-val compound_assignment : Ast.binary_operator -> compound_operator option
+val compound_assignment : Operators.binary_operator -> compound_operator option
 
 val integer_type : t -> Kava_integers.integer_type

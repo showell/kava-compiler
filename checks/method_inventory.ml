@@ -3,7 +3,7 @@ open Lowering_facts
 
 type form = Called | Read | Item
 
-type site = { receiver : string; form : form; name : string; program : string; at : Lexer.source_position }
+type site = { receiver : string; form : form; name : string; program : string; at : Source_position.t }
 
 let receiver_word facts (receiver : Ast.expression) : string =
   match receiver with

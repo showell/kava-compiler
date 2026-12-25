@@ -8,7 +8,7 @@ type visitor = {
   on_expression : Ast.js_expression -> unit;
   on_function_start : unit -> unit;
   on_function : Ast.function_number -> unit;
-  on_position : string option -> Lexer.source_position -> unit;
+  on_position : string option -> Source_position.t -> unit;
   on_parameter : Ast.parameter_name -> unit;
   on_pattern : Ast.js_pattern -> unit;
   on_statement : Ast.js_statement -> unit;
@@ -125,7 +125,7 @@ and statement v (s : Ast.js_statement) =
 
 let block v (b : Ast.js_block) = run (Long_lists.map (statement v) b.statements)
 
-let binary_spelling (operator : Ast.binary_operator) =
+let binary_spelling (operator : Operators.binary_operator) =
   match operator with
   | Add -> "+" | Subtract -> "-" | Multiply -> "*" | Divide -> "/" | Remainder -> "%" | Power -> "**"
   | Strict_equal -> "===" | Strict_not_equal -> "!==" | Less -> "<" | Less_or_equal -> "<=" | Greater -> ">" | Greater_or_equal -> ">="
@@ -141,7 +141,7 @@ let check_operator_positions (tokens : Lexer.token list) (tree : Ast.js_program)
   let at = Hashtbl.create 256 in
   List.iter (fun (token : Lexer.token) -> Hashtbl.replace at (token.position.line, token.position.column) token.kind) tokens;
   let checked = ref 0 in
-  let expect what (place : Lexer.source_position) spelling =
+  let expect what (place : Source_position.t) spelling =
     incr checked;
     match Hashtbl.find_opt at (place.line, place.column) with
     | Some (Lexer.Punct found) when found = spelling -> ()
@@ -166,7 +166,7 @@ let operation_name operation =
 let check_operation_keys (tree : Ast.js_program) =
   let keys = Hashtbl.create 1024 in
   let desugared = ref [] in
-  let key operation (position : Lexer.source_position) =
+  let key operation (position : Source_position.t) =
     match position.origin with
     | Written ->
       if Hashtbl.mem keys (operation, position.offset) then
@@ -198,7 +198,7 @@ let check_operation_keys (tree : Ast.js_program) =
   in
   block { on_expression; on_function_start = (fun () -> ()); on_function = (fun _ -> ()); on_position = (fun _ _ -> ()); on_parameter = ignore; on_pattern; on_statement = ignore } tree;
   List.iter
-    (fun (operation, (position : Lexer.source_position)) ->
+    (fun (operation, (position : Source_position.t)) ->
       if Hashtbl.mem keys (operation, position.offset) then
         broken "F1: a Desugared node at %d:%d is %s at a C1 key, byte %d, a Written node's" position.line position.column (operation_name operation) position.offset)
     !desugared;
@@ -225,7 +225,7 @@ let check_origins (tokens : Lexer.token list) (tree : Ast.js_program) =
   let at = Hashtbl.create 1024 in
   List.iter (fun (token : Lexer.token) -> Hashtbl.replace at token.position.offset token.kind) tokens;
   let checked = ref 0 in
-  let on_position name (place : Lexer.source_position) =
+  let on_position name (place : Source_position.t) =
     incr checked;
     let token = Hashtbl.find_opt at place.offset in
     let is_desugared_name : bool = match name with Some n -> String.length n > 0 && (n.[0] = '#' || String.starts_with ~prefix:"\195\190" n) | None -> false in
@@ -276,7 +276,7 @@ let operands (e : Ast.js_expression) : Ast.js_expression list =
   | Function definition -> (match definition.statements with [ Return body ] -> [ body ] | _ -> [])
   | Written (Nested (Destructure (_, value, _))) -> [ value ]
 
-let logical_spelling (operator : Ast.logical_operator) = match operator with And -> "&&" | Or -> "||" | Nullish -> "??"
+let logical_spelling (operator : Operators.logical_operator) = match operator with And -> "&&" | Or -> "||" | Nullish -> "??"
 
 let check_operand_extents (tokens : Lexer.token array) index_starting (tree : Ast.js_program) =
   let count = Array.length tokens in
@@ -299,7 +299,7 @@ let check_operand_extents (tokens : Lexer.token array) index_starting (tree : As
     tokens;
   let is_at i kind : bool = i >= 0 && i < count && tokens.(i).kind = kind in
   let byte i = if i >= 0 && i < count then tokens.(i).position.offset else -1 in
-  let token_index what (position : Lexer.source_position) =
+  let token_index what (position : Source_position.t) =
     match Hashtbl.find_opt index_starting position.offset with
     | Some i -> i
     | None -> broken "F6: %s at %d:%d starts no token" what position.line position.column
@@ -460,8 +460,8 @@ let check_operand_extents (tokens : Lexer.token array) index_starting (tree : As
       | Some (expression, extent) -> (match starting_at what expression extent ~own_paren:(-1) body_first with Some run -> placed p run.last | None -> Unwritten)
       | None -> broken "F6: %s at %d:%d has no body after its parameters" what position.line position.column
   in
-  let where what (position : Lexer.source_position) = Printf.sprintf "%s at %d:%d" what position.line position.column in
-  let held what (position : Lexer.source_position) (span : Ast.span) extent =
+  let where what (position : Source_position.t) = Printf.sprintf "%s at %d:%d" what position.line position.column in
+  let held what (position : Source_position.t) (span : Ast.span) extent =
     match extent with
     | Placed run ->
       if tokens.(run.first).position.offset <> span.start_offset || tokens.(run.last).end_offset <> span.end_offset then
@@ -725,7 +725,7 @@ let check_spans (tokens : Lexer.token list) (tree : Ast.js_program) =
     shallower levels.(k).(first) levels.(k).(last + 1 - (1 lsl k))
   in
   let spans = ref [] in
-  let check what (position : Lexer.source_position) (span : Ast.span) (last : Lexer.token_kind -> bool) =
+  let check what (position : Source_position.t) (span : Ast.span) (last : Lexer.token_kind -> bool) =
     spans := (span.start_offset, span.end_offset, what) :: !spans;
     let first = Hashtbl.find_opt index_starting span.start_offset and final = Hashtbl.find_opt index_ending span.end_offset in
     match (first, final) with
@@ -953,7 +953,7 @@ let check_classes (tree : Ast.js_program) (classes : Class_desugaring.class_tabl
     let positions = Long_lists.map (fun (declarator : Ast.js_declarator) -> declarator.position) declarators in
     if positions <> entry.declarator_positions then broken "F8: %s's entry holds %d declarator positions, not its %d declarators'" where (List.length entry.declarator_positions) (List.length positions);
     List.iter
-      (fun (position : Lexer.source_position) ->
+      (fun (position : Source_position.t) ->
         if position.origin <> Desugared || position.offset <> key then broken "F8: %s has a declarator position at %d:%d that is not Desugared at its keyword" where position.line position.column)
       entry.declarator_positions;
     let declared_functions = Hashtbl.create 8 and own_in_tree = Hashtbl.create 8 in

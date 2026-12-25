@@ -7,7 +7,7 @@ let place_steps = ref 0
 
 let place_steps_taken () = !place_steps
 
-let first_place (code : Ast.expression) : Lexer.source_position option =
+let first_place (code : Ast.expression) : Source_position.t option =
   let rec down (code : Ast.expression) fallback =
     incr place_steps;
     match code with
@@ -31,10 +31,10 @@ let void_value_refused (state : State.t) (code : Ast.expression) (known : known)
 
 let is_quotient (code : Ast.expression) : bool = match code with Binary { operator = Divide; _ } -> true | _ -> false
 
-let is_comparison (operator : Ast.binary_operator) : bool =
+let is_comparison (operator : Operators.binary_operator) : bool =
   match operator with Strict_equal | Strict_not_equal | Less | Less_or_equal | Greater | Greater_or_equal -> true | _ -> false
 
-let is_bitwise (operator : Ast.binary_operator) : bool =
+let is_bitwise (operator : Operators.binary_operator) : bool =
   match operator with Bit_and | Bit_or | Bit_exclusive_or | Shift_left | Shift_right | Shift_right_unsigned -> true | _ -> false
 
 let rec plain_chain (code : Ast.expression) : Ast.expression =
@@ -243,9 +243,9 @@ let edits_span (span : Ast.span) : Edits.span = { start = span.start_offset; sto
 
 type operand =
   | Code of Ast.expression
-  | Walked of { text : string Lazy.t; place : Lexer.source_position; read : want -> known; walk_end : Lexer.source_position option }
+  | Walked of { text : string Lazy.t; place : Source_position.t; read : want -> known; walk_end : Source_position.t option }
   | Step_one
-  | Code_walked of { code : Ast.expression; known : known; walk_end : Lexer.source_position option }
+  | Code_walked of { code : Ast.expression; known : known; walk_end : Source_position.t option }
 
 let operand_text = function Code code | Code_walked { code; _ } -> spelling code | Walked { text; _ } -> Lazy.force text | Step_one -> "1"
 
@@ -257,7 +257,7 @@ let operand_code = function Code code | Code_walked { code; _ } -> Some code | W
 let name_operand (state : Typing_state.t) ~local ~slot ~name_at =
   Walked { text = lazy local; place = name_at; read = (fun want -> Typing_reads.name_read state ~local ~slot ~at:name_at ~want); walk_end = None }
 
-type field_read = { place : Lexer.source_position; walk_end : Lexer.source_position option }
+type field_read = { place : Source_position.t; walk_end : Source_position.t option }
 
 let is_method_callee (receiver : Ast.expression) key : bool =
   match receiver with
@@ -852,7 +852,7 @@ and bit_not (state : State.t) ~operand ~(known : known) ~at =
   | Literal -> Literal
   | _ -> unknown Unnamed Own_bitwise
 
-and unary (state : State.t) ~(operator : Ast.unary_operator) ~operand ~at ~span ~want =
+and unary (state : State.t) ~(operator : Operators.unary_operator) ~operand ~at ~span ~want =
   State.move_here state at;
   match (operator, operand) with
   | Negate, Number (value, spelling, literal_at) -> Typing_reads.literal state ~at:literal_at ~value:(-.value) ~spelling ~want
@@ -1193,7 +1193,7 @@ and update (state : State.t) ~(target : Ast.target) ~step ~at ~operator_at ~span
   match target with
   | To_name (local, (Local { binding = variable; _ } as slot), name_at) -> (
     state.narrowed <- Typing_narrowing.killed state.narrowed variable;
-    let operator : Ast.binary_operator = match step with Increment -> Add | Decrement -> Subtract in
+    let operator : Operators.binary_operator = match step with Increment -> Add | Decrement -> Subtract in
     let read = name_operand state ~local ~slot ~name_at in
     let stepped want = binary state ~operator ~left:read ~right:Step_one ~at ~span ~want ~trap:(`Step (step, at, operator_at, edits_span span)) in
     let stepped_text = Typing_texts.stepped_text step (Expression_text.target_spelling target) in
@@ -1326,7 +1326,7 @@ and typed_change (state : State.t) ~(read : field_read) ~written ~field ~change 
   | `Step step ->
     if Typing_shapes.is_numeric field then begin
       implied_read ();
-      let operator : Ast.binary_operator = match step with Increment -> Add | Decrement -> Subtract in
+      let operator : Operators.binary_operator = match step with Increment -> Add | Decrement -> Subtract in
       ignore
         (binary state ~operator ~left:field_operand ~right:Step_one ~at ~span ~want:(Want field)
            ~trap:(`Step (step, at, operator_at, edits_span span)))
@@ -1882,7 +1882,7 @@ and direct_call (state : State.t) ~function_name ~(signature : Typing_shapes.fun
   | Void_result -> unknown Unnamed (Call_void { callee = function_name; is_said = true })
   | Untyped_result -> unknown Unnamed (Call_untyped function_name)
 
-let expect_held_at (state : State.t) (place : Lexer.source_position option) ~(text : unit -> string) (known : known) =
+let expect_held_at (state : State.t) (place : Source_position.t option) ~(text : unit -> string) (known : known) =
   if Array.length state.expect_spans > 0 && state.frames = [] then
     match place with
     | None -> ()

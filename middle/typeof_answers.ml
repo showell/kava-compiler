@@ -2,7 +2,7 @@ let answers = [ "bigint"; "boolean"; "function"; "number"; "object"; "string"; "
 
 let is_answer (text : string) : bool = List.mem text answers
 
-let missed ~(operator : Ast.binary_operator) (left : Ast.expression) (right : Ast.expression) : string option =
+let missed ~(operator : Operators.binary_operator) (left : Ast.expression) (right : Ast.expression) : string option =
   let written (code : Ast.expression) : string option =
     match code with Text text | Template ([ text ], [], _) -> Some text | _ -> None
   in

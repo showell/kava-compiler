@@ -26,7 +26,7 @@ let twin_sum text ~twin =
       let facts = Program_facts.of_read ~exports:[] ~keep:[] read in
       let arrays = Constant_arrays.of_program facts (Call_graph.of_program facts read.compilers_tree) read.compilers_tree.statements in
       let found = ref None in
-      Tree_nodes.iter (function Tree_nodes.An_expression (Ast.Binary { operator = Ast.Add; _ } as e) when !found = None -> found := Some e | _ -> ()) read.compilers_tree.statements;
+      Tree_nodes.iter (function Tree_nodes.An_expression (Ast.Binary { operator = Operators.Add; _ } as e) when !found = None -> found := Some e | _ -> ()) read.compilers_tree.statements;
       let sum = Option.get !found in
       let offset = match sum with Ast.Binary { position; _ } -> position.offset | _ -> -1 in
       let twins = match sum with Ast.Binary b when twin -> [ Ast.Expression (Ast.Binary { b with right = b.right }) ] | _ -> [] in

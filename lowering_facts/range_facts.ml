@@ -247,7 +247,7 @@ let of_program (facts : Program_facts.t) ~(arrays : Constant_arrays.t) (statemen
   let proved key r = Hashtbl.replace t.sites key (match Hashtbl.find_opt t.sites key with Some had -> meet had r | None -> r) in
   let site key node a b ~add = owned key node; match a, b with Some a, Some b -> proved key (sum_range a b ~add) | _ -> () in
   let one = Some { low = 1; high = 1 } in
-  let divisor (position : Lexer.source_position) node e = owned (position.offset, Divisor) node; Option.iter (fun r -> Hashtbl.replace t.sites (position.offset, Divisor) r) (literal_range e) in
+  let divisor (position : Source_position.t) node e = owned (position.offset, Divisor) node; Option.iter (fun r -> Hashtbl.replace t.sites (position.offset, Divisor) r) (literal_range e) in
   Tree_nodes.iter
     (function
       | Tree_nodes.An_expression (Binary { operator = Remainder; right; position; _ } as node) -> divisor position (Of_expression node) right

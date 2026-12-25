@@ -1,4 +1,5 @@
 open Ast
+open Operators
 
 module B = Program_facts.Binding_table
 

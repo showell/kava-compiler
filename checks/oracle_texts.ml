@@ -6,8 +6,8 @@ let found_refusal_lines (refusal : Middle.Refusal.t) =
   Printf.sprintf "kava-found 1\nrefused\t%s\t%d\t%d\t%s\n" (Middle.Refusal.step_word refusal.rule) refusal.position.line refusal.position.column
     refusal.why
 
-let place_lines ~heading ~item (places : Lexer.source_position list) =
-  let numbered = Long_lists.mapi (fun i (p : Lexer.source_position) -> Printf.sprintf "%s\t%d\t%d\t%d\n" item i p.line p.column) places in
+let place_lines ~heading ~item (places : Source_position.t list) =
+  let numbered = Long_lists.mapi (fun i (p : Source_position.t) -> Printf.sprintf "%s\t%d\t%d\t%d\n" item i p.line p.column) places in
   Printf.sprintf "%s\t%d\n%s" heading (List.length places) (String.concat "" numbered)
 
 let found_lines (found : Middle.Ownership_facts.found) =

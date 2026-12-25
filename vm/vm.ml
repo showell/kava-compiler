@@ -18,20 +18,20 @@ type outcome = { ending : ending; steps : int; start_up_cells : int; start_up_li
 type answered = { machine : Machine.machine; value : Heap.value }
 
 type array_call = { id : int; name : Rstr.t; count : int; result_at : int; 
-at : Lexer.source_position }
+at : Source_position.t }
 
 type walk = For_each | Map | Filter | Some_method | Every | Find | Find_index | Flat_map
 
 type v8_sort = { program : Bytecode.program; machine : Machine.machine; unsorted : Heap.value Rlist.t; compare : Heap.value; 
-at : Lexer.source_position }
+at : Source_position.t }
 
 type spread_called_argument = 
 { callee : Ast.js_expression; 
-at : Lexer.source_position }
+at : Source_position.t }
 
 type spread_method_called_argument = 
 { name : Rstr.t; callee : Ast.js_expression; 
-at : Lexer.source_position }
+at : Source_position.t }
 
 type method_called_argument = 
 { name : Rstr.t; site : Bytecode.call_site }
@@ -44,11 +44,11 @@ type emitted_argument =
 
 type closure_called_argument = 
 { environment : int; arguments : Heap.value Rlist.t; 
-at : Lexer.source_position }
+at : Source_position.t }
 
 type call_function_argument = 
 { callee : Heap.value; arguments : Heap.value Rlist.t; 
-at : Lexer.source_position }
+at : Source_position.t }
 
 type array_from_argument = 
 { arguments : Builtin_arguments.t; calling : Instructions.calling }
@@ -67,18 +67,18 @@ type sort_as_v8_result =
 
 type merge_sorted_argument = 
 { items : Heap.value Rlist.t; compare : Heap.value; 
-at : Lexer.source_position }
+at : Source_position.t }
 
 type ordering_of_result = 
 { machine : Machine.machine; order : Inspect.properties_in_key_order_after_before_same }
 
 type ordering_of_argument = 
 { compare : Heap.value; left : Heap.value; right : Heap.value; 
-at : Lexer.source_position }
+at : Source_position.t }
 
 type collection_walk_argument = 
 { id : int; count : int; result_at : int; 
-at : Lexer.source_position }
+at : Source_position.t }
 
 type first_frame_queued_frame_no_frame = 
 Heap.closure option

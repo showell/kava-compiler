@@ -1,6 +1,6 @@
 open Bindings_facts
 
-let refused rule (position : Lexer.source_position) why : (unit, Refusal.t) result = Error { Refusal.rule; why; position }
+let refused rule (position : Source_position.t) why : (unit, Refusal.t) result = Error { Refusal.rule; why; position }
 
 let defaults_held (facts : Bindings_facts.t) =
   match facts.defaults with
@@ -23,8 +23,8 @@ let own_calls (facts : Bindings_facts.t) =
 
 let calls_held (facts : Bindings_facts.t) calls =
   let called = Hashtbl.create 16 in
-  List.iter (fun (_, (position : Lexer.source_position)) -> Hashtbl.replace called position.offset ()) calls;
-  match List.find_opt (fun (_, (position : Lexer.source_position)) -> not (Hashtbl.mem called position.offset)) facts.called_only with
+  List.iter (fun (_, (position : Source_position.t)) -> Hashtbl.replace called position.offset ()) calls;
+  match List.find_opt (fun (_, (position : Source_position.t)) -> not (Hashtbl.mem called position.offset)) facts.called_only with
   | None -> Ok ()
   | Some (name, position) ->
     refused Calls_only position (Printf.sprintf "calls: `%s` is kava's own builtin, written only as a call, `%s(...)`: write the call where it is used, never the bare name" name name)
@@ -66,8 +66,8 @@ let builtins_kept (facts : Bindings_facts.t) kinds =
   in
   let first =
     List.fold_left
-      (fun first ((position : Lexer.source_position), why) ->
-        match first with Some ((kept : Lexer.source_position), _) when kept.offset <= position.offset -> first | _ -> Some (position, why))
+      (fun first ((position : Source_position.t), why) ->
+        match first with Some ((kept : Source_position.t), _) when kept.offset <= position.offset -> first | _ -> Some (position, why))
       None (Long_lists.append reached writes)
   in
   match first with None -> Ok () | Some (position, why) -> refused Builtins position why

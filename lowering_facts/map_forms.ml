@@ -10,7 +10,7 @@ type call = {
   operation : operation;
   key : expression;
   value : expression option;
-  position : Lexer.source_position;
+  position : Source_position.t;
 }
 
 let operation_name = function Get -> "get" | Put -> "set" | Has -> "has" | Delete -> "delete" | Add -> "add"
@@ -85,7 +85,7 @@ let is_made_with_source (e : expression) : bool =
   | New (Name (("Map" | "Set"), Global _, _), _ :: _, _) -> true
   | _ -> false
 
-type target = { name : string; slot : slot; at : Lexer.source_position }
+type target = { name : string; slot : slot; at : Source_position.t }
 
 let named (pattern : pattern) : target option =
   match pattern with
@@ -100,7 +100,7 @@ let entry_targets (pattern : pattern) : (target * target) option =
       | _ -> None)
   | _ -> None
 
-let pattern_bindings (pattern : pattern) : (Binding.t * string * Lexer.source_position) list =
+let pattern_bindings (pattern : pattern) : (Binding.t * string * Source_position.t) list =
   let bound (t : target) = match t.slot with Local { binding; _ } -> [ (binding, t.name, t.at) ] | _ -> [] in
   match named pattern, entry_targets pattern with
   | Some t, _ -> bound t

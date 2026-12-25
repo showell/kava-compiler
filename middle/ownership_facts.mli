@@ -1,6 +1,6 @@
-type append = { name : Lexer.source_position; operator : Lexer.source_position }
+type append = { name : Source_position.t; operator : Source_position.t }
 
-type take = { dot : Lexer.source_position; call : Lexer.source_position }
+type take = { dot : Source_position.t; call : Source_position.t }
 
 type held_mode = Owned | Owned_const | In_out | Lent
 
@@ -16,10 +16,10 @@ type into =
   | Printed
   | Captured
 
-type handover = { binding : Binding.t; name : string; at : Lexer.source_position; into : into }
+type handover = { binding : Binding.t; name : string; at : Source_position.t; into : into }
 
 type found = {
-  moves : Lexer.source_position list;
+  moves : Source_position.t list;
   appends : append list;
   takes : take list;
   held : held list;
@@ -40,15 +40,15 @@ type facts
 
 val facts : Reader_facts.t -> facts
 
-val result_at : facts -> Lexer.source_position -> result
+val result_at : facts -> Source_position.t -> result
 
-val signed_shapes_at : facts -> Lexer.source_position -> Kava_types.shape option list option
+val signed_shapes_at : facts -> Source_position.t -> Kava_types.shape option list option
 
 val declared_type_at : facts -> int -> Kava_types.shape option
 
 val owned_at : facts -> int -> owned option
 
-val parameters_at : facts -> Lexer.source_position -> parameters option
+val parameters_at : facts -> Source_position.t -> parameters option
 
 val argument_hold_at : facts -> int -> Kava_types.hold
 

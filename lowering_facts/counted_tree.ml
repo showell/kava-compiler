@@ -24,7 +24,7 @@ type exit = Break_to of int | Continue_to of int
 
 type key = Ast.expression
 
-type parameter = { parameter_class : held; parameter_at : Lexer.source_position; written : bool }
+type parameter = { parameter_class : held; parameter_at : Source_position.t; written : bool }
 
 type func = {
   func : int;
@@ -33,16 +33,16 @@ type func = {
   result : held option;
   size : int;
   recursive : bool;
-  defined_at : Lexer.source_position;
+  defined_at : Source_position.t;
 }
 
-type call_site = { site : int; callee : func; loops : int; site_at : Lexer.source_position }
+type call_site = { site : int; callee : func; loops : int; site_at : Source_position.t }
 
 type passing = Literal_argument | Local_argument of { local : local; aliasable : bool } | Evaluated_argument
 
 type limit = Constant_limit of int64 | Local_limit of local | Length_limit of local
 
-type span = { span_id : int; index : local; limit : limit; arrays : local list; span_at : Lexer.source_position }
+type span = { span_id : int; index : local; limit : limit; arrays : local list; span_at : Source_position.t }
 
 type proved_access = { span_id : int; proved_array : local }
 
@@ -50,7 +50,7 @@ type check = Proved_safe | Written | Divisor_tested of Trap_census.division_test
 
 type trapped = { trap : Trap.t; check : check; message : Trap_texts.messages }
 
-type 'form node = { form : 'form; key : key; position : Lexer.source_position option }
+type 'form node = { form : 'form; key : key; position : Source_position.t option }
 
 type 'run part = { run : 'run; then_dropped : temporary list }
 
@@ -83,14 +83,14 @@ and integer_form =
   | Integer_common of integer_form common
   | Negated of { value : integer; trapped : trapped option }
   | Bit_not of integer
-  | Arithmetic of { operator : binary_operator; left : integer; right : integer; trapped : trapped option }
+  | Arithmetic of { operator : Operators.binary_operator; left : integer; right : integer; trapped : trapped option }
   | Text_length of text
   | Array_length of array
   | Pushed of { array : array; value : value }
-  | Divided of { floored : bool; left : integer; right : integer; at : Lexer.source_position; trapped : trapped }
-  | Wrapped of { value : integer; at : Lexer.source_position; trapped : trapped option }
-  | Number_wrapped of { value : number; at : Lexer.source_position; trapped : trapped option }
-  | Converted of { width : Kava_integers.integer_type; source : convertible; at : Lexer.source_position; trapped : trapped option }
+  | Divided of { floored : bool; left : integer; right : integer; at : Source_position.t; trapped : trapped }
+  | Wrapped of { value : integer; at : Source_position.t; trapped : trapped option }
+  | Number_wrapped of { value : number; at : Source_position.t; trapped : trapped option }
+  | Converted of { width : Kava_integers.integer_type; source : convertible; at : Source_position.t; trapped : trapped option }
   | Integer_math of { math : Ast.math_function; arguments : integer list; trapped : trapped option }
 
 and convertible = Integer_source of integer | Number_source of number
@@ -100,8 +100,8 @@ and number_form =
   | Number_common of number_form common
   | Widened of integer
   | Number_negated of number
-  | Number_arithmetic of binary_operator * number * number
-  | To_number of { value : number; at : Lexer.source_position; trapped : trapped option }
+  | Number_arithmetic of Operators.binary_operator * number * number
+  | To_number of { value : number; at : Source_position.t; trapped : trapped option }
   | Text_read of text
   | Number_of_dynamic of dynamic
   | Number_narrowed of narrowed
@@ -117,15 +117,15 @@ and boolean_form =
   | Compared of compared
   | Dynamic_truth of dynamic
   | Boolean_narrowed of narrowed
-  | Logical of { operator : logical_operator; left : boolean; right : boolean part }
+  | Logical of { operator : Operators.logical_operator; left : boolean; right : boolean part }
 
 and compared =
-  | Integers_compared of binary_operator * integer * integer
+  | Integers_compared of Operators.binary_operator * integer * integer
   | Booleans_equal of { equal : bool; left : boolean; right : boolean }
-  | Texts_compared of binary_operator * text * text
-  | Numbers_compared of binary_operator * number * number
+  | Texts_compared of Operators.binary_operator * text * text
+  | Numbers_compared of Operators.binary_operator * number * number
   | Never_equal of { unequal : bool; left : value; right : value }
-  | Dynamics_compared of binary_operator * dynamic * dynamic
+  | Dynamics_compared of Operators.binary_operator * dynamic * dynamic
 
 and text_form =
   | Constant_text of string
@@ -157,19 +157,19 @@ and dynamic_form =
   | Dynamic_common of dynamic_form common
   | Undefined_value
   | Null_value
-  | Dynamic_unary of unary_operator * dynamic
-  | Dynamic_binary of binary_operator * dynamic * dynamic
-  | Dynamic_logical of { operator : logical_operator; left : dynamic; right : dynamic part }
+  | Dynamic_unary of Operators.unary_operator * dynamic
+  | Dynamic_binary of Operators.binary_operator * dynamic * dynamic
+  | Dynamic_logical of { operator : Operators.logical_operator; left : dynamic; right : dynamic part }
 
 type write =
   | Assigned of { place : local; value : value }
   | Stored of { array : array; index : integer; value : value; old : old_text; trapped : trapped option; proved : proved_access option }
-  | Integer_compound of { place : local; operator : binary_operator; value : integer; trapped : trapped option }
-  | Number_compound of { place : local; operator : binary_operator; value : number }
-  | Dynamic_compound of { place : local; operator : binary_operator; value : dynamic }
-  | Integer_step of { place : local; step : step; trapped : trapped option }
-  | Number_step of { place : local; step : step }
-  | Dynamic_step of { place : local; step : step }
+  | Integer_compound of { place : local; operator : Operators.binary_operator; value : integer; trapped : trapped option }
+  | Number_compound of { place : local; operator : Operators.binary_operator; value : number }
+  | Dynamic_compound of { place : local; operator : Operators.binary_operator; value : dynamic }
+  | Integer_step of { place : local; step : Operators.step; trapped : trapped option }
+  | Number_step of { place : local; step : Operators.step }
+  | Dynamic_step of { place : local; step : Operators.step }
 
 type 'form case_test = Equal_to of 'form node part | Never_equal_to of value part
 
@@ -177,10 +177,10 @@ type statement =
   | Run of value part
   | Print of text part
   | Print_dynamic of dynamic part
-  | Write of { write : write part; position : Lexer.source_position }
-  | Declare of { local : local; value : value part; held : hold option; position : Lexer.source_position }
-  | Text_write of { place : local; value : text part; old : old_text; position : Lexer.source_position }
-  | Text_append of { place : local; right : piece; then_dropped : temporary list; append : append; position : Lexer.source_position }
+  | Write of { write : write part; position : Source_position.t }
+  | Declare of { local : local; value : value part; held : hold option; position : Source_position.t }
+  | Text_write of { place : local; value : text part; old : old_text; position : Source_position.t }
+  | Text_append of { place : local; right : piece; then_dropped : temporary list; append : append; position : Source_position.t }
   | If of { test : boolean part; yes : block; no : block }
   | Loop of { test_first : boolean part option; body : block; update : statement list; test_after : boolean part option; labels : int list; span : span option }
   | Items of { array : array part; item : local; item_held : hold option; body : block; labels : int list }
@@ -246,14 +246,14 @@ let proved_check (census : Trap_census.census) (trap : Trap.t) operator : check 
       if Trap_census.is_written census trap None then Divisor_tested (Trap_census.division_tests census trap) else Proved_safe
   | _ -> if Trap_census.is_written census trap operator then Written else Proved_safe
 
-let trapped_at b ?operator (at : Lexer.source_position option) is_wanted : trapped option =
+let trapped_at b ?operator (at : Source_position.t option) is_wanted : trapped option =
   Option.bind at (fun at ->
       Option.map (fun (trap : Trap.t) -> { trap; check = proved_check b.census trap operator; message = b.census.messages trap }) (Trap_census.found b.census at ~is_wanted))
 
 let is_integer_trap wanted (operation : Trap.operation) : bool = match operation with Trap.Integer_trap (o, _) -> wanted o | _ -> false
 let is_kept_trap (operation : Trap.operation) : bool = match operation with Trap.Kept _ -> true | _ -> false
 
-let is_bitwise (operator : binary_operator) : bool =
+let is_bitwise (operator : Operators.binary_operator) : bool =
   match operator with Bit_and | Bit_or | Bit_exclusive_or | Shift_left | Shift_right | Shift_right_unsigned -> true | _ -> false
 
 let held_in_block b h =
@@ -867,7 +867,7 @@ and built_write b (w : Ast.write) : write =
   | Assign { target = To_name (name, Local { binding; _ }, _); operator = Combine operator; value; _ }, Some Dynamic_class ->
       Dynamic_compound { place = local b name binding; operator; value = dynamic b value }
   | Update { target = To_name (name, Local { binding; _ }, _); step; _ }, Some Integer_class ->
-      let operator : binary_operator = match step with Increment -> Add | Decrement -> Subtract in
+      let operator : Operators.binary_operator = match step with Increment -> Add | Decrement -> Subtract in
       let trapped = trapped_at b ~operator place (is_integer_trap (function Trap.Stepped _ -> true | _ -> false)) in
       Integer_step { place = local b name binding; step; trapped }
   | Update { target = To_name (name, Local { binding; _ }, _); step; _ }, Some Number_class -> Number_step { place = local b name binding; step }

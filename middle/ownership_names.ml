@@ -4,11 +4,11 @@ type handling = Kept | Lent | Moved of Ownership_facts.into | Handed of Ownershi
 
 exception Refused of Refusal.t
 
-let refuse (at : Lexer.source_position) why = raise (Refused { rule = Ownership; why; position = at })
+let refuse (at : Source_position.t) why = raise (Refused { rule = Ownership; why; position = at })
 
 let variable (slot : Ast.slot) = match slot with Local { binding; _ } -> Some binding | Unresolved | Global _ | Undeclared -> None
 
-let argument_hold walk (at : Lexer.source_position) = Ownership_facts.argument_hold_at (facts walk) at.offset
+let argument_hold walk (at : Source_position.t) = Ownership_facts.argument_hold_at (facts walk) at.offset
 
 let spent_why name status =
   match status with
@@ -20,7 +20,7 @@ let item_kept name container =
   Printf.sprintf "`%s` is an item lent by `%s`, and this use would keep it: use it in place, or take it out of `%s` (`%s.take(...)`)" name container
     container container
 
-let name_used ~name ~slot ~(at : Lexer.source_position) ~handling (flow : flow) : flow =
+let name_used ~name ~slot ~(at : Source_position.t) ~handling (flow : flow) : flow =
   let walk = flow.walk in
   let named = "`" ^ name ^ "`" in
   let refused why = refuse at why in

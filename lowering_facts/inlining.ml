@@ -35,7 +35,7 @@ type argument = Fresh | Aliased of Binding.t | Constant of expression
 
 type copy = { callee : Program_facts.top_function; exit : exit; written : bool array }
 
-type site = { call : expression; callee : int; depth : int; position : Lexer.source_position }
+type site = { call : expression; callee : int; depth : int; position : Source_position.t }
 
 type t = {
   facts : Program_facts.t;

@@ -1,9 +1,9 @@
 open Ast
 
-let write_place (w : 'w source_write) : Lexer.source_position =
+let write_place (w : 'w source_write) : Source_position.t =
   match w with Assign { position; _ } | Update { position; _ } | Destructure (_, _, position) -> position
 
-let rec expression_place (e : expression) : Lexer.source_position option =
+let rec expression_place (e : expression) : Source_position.t option =
   match e with
   | Name (_, _, position) | Array_lit (_, position) | New (_, _, position) | Instance_of (_, _, _, position) -> Some position
   | Number (_, _, position) -> Some position
@@ -17,7 +17,7 @@ let rec expression_place (e : expression) : Lexer.source_position option =
   | Text _ | Template (_, _, []) | Boolean _ | Null | Undefined | Object_lit _ | Function _ -> None
   | Written _ -> .
 
-let statement_form (s : statement) : string * Lexer.source_position option =
+let statement_form (s : statement) : string * Source_position.t option =
   match s with
   | Expression e -> ("an expression statement", expression_place e)
   | Effect w -> ("an expression statement", Some (write_place w))

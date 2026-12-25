@@ -1,4 +1,4 @@
-val redeclaration : Lexer.source_position -> string -> Lexer.fault
+val redeclaration : Source_position.t -> string -> Lexer.fault
 
 val scope_names : string list -> Ast.js_statement list -> (string list, Lexer.fault) result
 

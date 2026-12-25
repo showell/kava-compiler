@@ -2,7 +2,7 @@ open Roc
 
 type throw_place = { line : int; column : int }
 
-val throw_place : Lexer.source_position -> throw_place
+val throw_place : Source_position.t -> throw_place
 
 type throw = { value : Heap.value; place : throw_place }
 

@@ -54,7 +54,7 @@ let slot_conflict (union : Kava_types.union) : string option =
         v.payload)
     union.variants
 
-let made_here : Lexer.source_position = { line = 0; column = 0; offset = -1; origin = Desugared }
+let made_here : Source_position.t = { line = 0; column = 0; offset = -1; origin = Desugared }
 
 let literal_parts fields (parts : Ast.object_part list) : Ast.object_part list =
   match (record_union fields, parts) with
@@ -93,7 +93,7 @@ let rec lowered (shape : Kava_types.shape) : Kava_types.shape =
           if found == fields then shape else Record found)
   | Number | Whole _ | Text | Boolean | Big | Instance _ -> shape
 
-let is_tag_compare (operator : Ast.binary_operator) : bool = operator = Strict_equal || operator = Strict_not_equal
+let is_tag_compare (operator : Operators.binary_operator) : bool = operator = Strict_equal || operator = Strict_not_equal
 
 let compared_tag ~operator ~(tag_union : Ast.expression -> Kava_types.union option) (left : Ast.expression) (right : Ast.expression) :
     (Kava_types.union * string) option =

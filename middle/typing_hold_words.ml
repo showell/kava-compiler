@@ -76,7 +76,7 @@ let refusal (reader : Reader_facts.t) (resolved : Resolve.resolved_program) (sta
           held.holds)
     reader.parameter_holds;
   let declared_at = Hashtbl.create 32 in
-  List.iter (fun ((at : Lexer.source_position), binding) -> Hashtbl.replace declared_at at.offset (at, binding)) state.declared;
+  List.iter (fun ((at : Source_position.t), binding) -> Hashtbl.replace declared_at at.offset (at, binding)) state.declared;
   let typed_names = Hashtbl.create 32 in
   List.iter (fun (typed : Reader_facts.typed_name) -> Hashtbl.replace typed_names typed.name_offset typed.shape) reader.typed_names;
   List.iter
@@ -101,7 +101,7 @@ let refusal (reader : Reader_facts.t) (resolved : Resolve.resolved_program) (sta
                   (Typing_shapes.articled_name (Option.get shape)) (copied shape) (if owned.is_fixed then "const" else "let") name))
       | None -> ())
     reader.owned_declared;
-  let operation operation (position : Lexer.source_position) =
+  let operation operation (position : Source_position.t) =
     Typing_facts.Site_map.find_opt { operation; position } state.facts.operation_shapes
   in
   let rec expression_shape (tree : Ast.expression) : Kava_types.shape option =
@@ -165,7 +165,7 @@ let refusal (reader : Reader_facts.t) (resolved : Resolve.resolved_program) (sta
                   match tree with
                   | Name (_, slot, _) -> (
                     match Option.bind (variable slot) (Hashtbl.find_opt state.declared_places) with
-                    | Some (place : Lexer.source_position) -> Hashtbl.mem constants place.offset
+                    | Some (place : Source_position.t) -> Hashtbl.mem constants place.offset
                     | None -> false)
                   | _ -> false
                 in

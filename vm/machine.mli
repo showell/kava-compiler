@@ -42,7 +42,7 @@ val slot_pushed : machine -> int -> machine
 val slot_stored : machine -> int -> machine
 val local_set : machine -> int -> machine
 
-val numbers_combined : machine -> Ast.binary_operator -> bool
+val numbers_combined : machine -> Operators.binary_operator -> bool
 val local_number_stepped : machine -> int -> Bytecode.update -> bool
 val index_at : machine -> int -> int
 val top_values : machine -> int -> Heap.value Rlist.t
@@ -58,7 +58,7 @@ val status : machine -> Run_status.t
 val is_running : machine -> bool
 val with_fault : machine -> Rstr.t -> machine
 val with_thrown : machine -> Run_status.throw -> machine
-val with_error : machine -> Heap.error_name -> Rstr.t -> Lexer.source_position -> machine
+val with_error : machine -> Heap.error_name -> Rstr.t -> Source_position.t -> machine
 val finished : machine -> machine
 val resumed_for_events : machine -> machine
 

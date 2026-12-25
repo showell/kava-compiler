@@ -63,7 +63,7 @@ and statement (code : Ast.statement) (flow : flow) : out =
   | Return tree ->
     (match flow.walk.result with
      | Some { is_owned = true; shape; _ } ->
-       let at = match Ownership_holds.first_place tree with Some place -> place | None -> Lexer.{ line = 0; column = 0; offset = 0; origin = Desugared } in
+       let at = match Ownership_holds.first_place tree with Some place -> place | None -> Source_position.{ line = 0; column = 0; offset = 0; origin = Desugared } in
        Ownership_fresh.transfer ~into:"this function's `own` result" tree shape ~at flow
      | _ -> ());
     let _given : flow = expression tree (Moved Returned) flow in
@@ -538,7 +538,7 @@ and owned_append ~name ~slot ~name_at ~appended_at ~piece ~append flow =
   let pieced = expression piece Lent read in
   with_append (name_assigned ~name ~slot ~at:name_at pieced) append
 
-and assignment (target : Ast.target) (operator : Ast.assignment_operator) given (at : Lexer.source_position) (flow : flow) : flow =
+and assignment (target : Ast.target) (operator : Ast.assignment_operator) given (at : Source_position.t) (flow : flow) : flow =
   let given_handling = match operator with Combine _ -> Lent | Set | Logically _ -> Moved Stored in
   (match operator with Combine _ -> () | Set | Logically _ -> stored target given at flow);
   match target with
@@ -640,7 +640,7 @@ and method_stored (callee : Ast.expression) ~(receiver : Ownership_holds.reachin
       | _ -> ()))
   | _ -> ()
 
-and call (callee : Ast.expression) arguments (call_at : Lexer.source_position) ~(receiver : Ownership_holds.reaching) ~callee_ids (flow : flow) (called : flow) : flow =
+and call (callee : Ast.expression) arguments (call_at : Source_position.t) ~(receiver : Ownership_holds.reaching) ~callee_ids (flow : flow) (called : flow) : flow =
   let is_log : bool = Ast.is_print_line callee in
   Ownership_holds.method_change_met callee ~receiver called;
   Ownership_holds.take_met ~callee ~call_at called;

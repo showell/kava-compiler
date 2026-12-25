@@ -20,9 +20,9 @@ type jump = Breaking | Continuing
 
 type pattern_mode = Declaring | Assigning
 
-type operator_spelling = { punct : string; operator : Ast.binary_operator }
+type operator_spelling = { punct : string; operator : Operators.binary_operator }
 
-type unary_prefix = Operator of Ast.unary_operator | Prefixed of Ast.step
+type unary_prefix = Operator of Operators.unary_operator | Prefixed of Operators.step
 
 let assignment_operator (kind : Lexer.token_kind) : Ast.assignment_operator option =
   match kind with
@@ -420,7 +420,7 @@ and conditional parser : Ast.js_expression * state =
 
 and logical_or parser : Ast.js_expression * state =
   let rec more built state =
-    let operator = if is_punct state "||" then Some Ast.Or else if is_punct state "??" then Some Ast.Nullish else None in
+    let operator = if is_punct state "||" then Some Operators.Or else if is_punct state "??" then Some Operators.Nullish else None in
     match operator with
     | Some operator ->
       let right, after = logical_and (next_state state) in
@@ -434,7 +434,7 @@ and logical_and parser : Ast.js_expression * state =
   let rec more built state =
     if is_punct state "&&" then
       let right, after = bitwise_or (next_state state) in
-      more (Ast.Logical (Ast.And, built, right)) after
+      more (Ast.Logical (Operators.And, built, right)) after
     else (built, state)
   in
   let first, after = bitwise_or parser in
@@ -453,7 +453,7 @@ and equality parser : Ast.js_expression * state =
 
 and relational parser : Ast.js_expression * state =
   let operators =
-    [ { punct = "<"; operator = Ast.Less }; { punct = "<="; operator = Less_or_equal }; { punct = ">"; operator = Greater }; { punct = ">="; operator = Greater_or_equal } ]
+    [ { punct = "<"; operator = Operators.Less }; { punct = "<="; operator = Less_or_equal }; { punct = ">"; operator = Greater }; { punct = ">="; operator = Greater_or_equal } ]
   in
   let tree, after = binary_level parser operators shift in
   if is_word after "in" then refuse_here after "unsupported: `in`"

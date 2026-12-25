@@ -2687,7 +2687,7 @@ let () =
     | Error (refusal : Refusal.t) -> "refused: " ^ refusal.why
     | Ok typed ->
       let facts = typed.proved.typing in
-      let at (p : Lexer.source_position) = Printf.sprintf "%d:%d" p.line p.column in
+      let at (p : Source_position.t) = Printf.sprintf "%d:%d" p.line p.column in
       let sites =
         Typing_facts.Site_map.fold
           (fun (site : Typing_facts.site) why rows -> rows ^ Printf.sprintf "site %s %s; " (at site.position) (Typing_texts.reason why))

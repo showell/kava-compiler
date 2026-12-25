@@ -29,7 +29,7 @@ type walk = {
   answers : Escapes.holder list option array;
   bindings : Binding.t array;
   summaries : (Bits.t * Bits.t) option Statements.t;
-  mutable iterating : Lexer.source_position list;
+  mutable iterating : Source_position.t list;
   mutable lowest : int;
   after : Escapes.holder list Statements.t;
   looped : unit Statements.t;

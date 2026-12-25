@@ -1,4 +1,4 @@
-type position = Lexer.source_position
+type position = Source_position.t
 type binding =
     Typed of Kava_types.shape
   | Local of Known.known
@@ -94,9 +94,9 @@ val expect_span_at : t -> int -> Edits.span option
 val variable_binding : t -> Binding.t -> binding
 val bound : t -> Binding.t -> binding -> unit
 val with_declared : t -> position -> Binding.t -> unit
-val refused : t -> Lexer.source_position -> string -> unit
-val said_refused : t -> Lexer.source_position -> string -> unit
-val coercion_refused : t -> Lexer.source_position -> string -> unit
+val refused : t -> Source_position.t -> string -> unit
+val said_refused : t -> Source_position.t -> string -> unit
+val coercion_refused : t -> Source_position.t -> string -> unit
 val add_trap :
   t ->
   at:Trap.position ->

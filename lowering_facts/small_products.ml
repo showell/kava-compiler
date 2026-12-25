@@ -23,7 +23,7 @@ let of_statements (ranges : Range_facts.t) (statements : statement list) : t =
     statements;
   { products }
 
-let is_small t (position : Lexer.source_position) (integer_type : Kava_integers.integer_type) : bool =
+let is_small t (position : Source_position.t) (integer_type : Kava_integers.integer_type) : bool =
   match Hashtbl.find_opt t.products position.offset with
   | Some r ->
       let bounds = Kava_integers.range integer_type in

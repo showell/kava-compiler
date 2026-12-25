@@ -9,5 +9,5 @@
 (library
  (name compiler)
  (wrapped false)
- (libraries roc)
+ (libraries roc vocabulary)
  (flags (:standard -w +a-4-9-30-40-41-42-44-45-70 -warn-error +a)))

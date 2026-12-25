@@ -12,12 +12,12 @@ val literal_parts : (string * Kava_types.shape) list -> Ast.object_part list -> 
 
 val lowered : Kava_types.shape -> Kava_types.shape
 
-val is_tag_compare : Ast.binary_operator -> bool
+val is_tag_compare : Operators.binary_operator -> bool
 
 val compared_tag :
-  operator:Ast.binary_operator -> tag_union:(Ast.expression -> Kava_types.union option) -> Ast.expression -> Ast.expression -> (Kava_types.union * string) option
+  operator:Operators.binary_operator -> tag_union:(Ast.expression -> Kava_types.union option) -> Ast.expression -> Ast.expression -> (Kava_types.union * string) option
 
 val compared_tag_receiver :
-  operator:Ast.binary_operator -> tag_union:(Ast.expression -> Kava_types.union option) -> Ast.expression -> Ast.expression -> Ast.expression -> Ast.expression option
+  operator:Operators.binary_operator -> tag_union:(Ast.expression -> Kava_types.union option) -> Ast.expression -> Ast.expression -> Ast.expression -> Ast.expression option
 
 val tag_read_refusal : string

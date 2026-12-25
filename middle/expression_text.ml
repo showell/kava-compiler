@@ -24,7 +24,7 @@ let rec number_text value =
   else
     Printf.sprintf "%.0f" (Float.abs value)
 
-let operator_spelling : Ast.binary_operator -> string = function
+let operator_spelling : Operators.binary_operator -> string = function
   | Add -> "+"
   | Subtract -> "-"
   | Multiply -> "*"
@@ -44,7 +44,7 @@ let operator_spelling : Ast.binary_operator -> string = function
   | Shift_right -> ">>"
   | Shift_right_unsigned -> ">>>"
 
-let unary_spelling : Ast.unary_operator -> string = function Not -> "!" | Negate -> "-" | Plus -> "+" | Type_of -> "typeof " | Bit_not -> "~"
+let unary_spelling : Operators.unary_operator -> string = function Not -> "!" | Negate -> "-" | Plus -> "+" | Type_of -> "typeof " | Bit_not -> "~"
 
 let callee_text (callee : Ast.expression) : string =
   match callee with

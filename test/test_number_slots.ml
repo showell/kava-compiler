@@ -29,18 +29,18 @@ let numbers =
      4294967295.0; 9007199254740993.0; 0.1 |]
 
 let operators =
-  [| Ast.Add; Ast.Subtract; Ast.Multiply; Ast.Divide; Ast.Remainder; Ast.Power; Ast.Less; Ast.Less_or_equal;
-     Ast.Greater; Ast.Greater_or_equal; Ast.Strict_equal; Ast.Strict_not_equal; Ast.Bit_and; Ast.Shift_left |]
+  [| Operators.Add; Operators.Subtract; Operators.Multiply; Operators.Divide; Operators.Remainder; Operators.Power; Operators.Less; Operators.Less_or_equal;
+     Operators.Greater; Operators.Greater_or_equal; Operators.Strict_equal; Operators.Strict_not_equal; Operators.Bit_and; Operators.Shift_left |]
 
-let position : Lexer.source_position = { line = 1; column = 1; offset = 0; origin = Lexer.Written }
+let position : Source_position.t = { line = 1; column = 1; offset = 0; origin = Source_position.Written }
 
-let combined_answer (operator : Ast.binary_operator) (left : Heap.value) (right : Heap.value) : Heap.value option =
+let combined_answer (operator : Operators.binary_operator) (left : Heap.value) (right : Heap.value) : Heap.value option =
   match (operator, left, right) with
-  | (Ast.Strict_equal, Heap.Number _, Heap.Number _) -> Some (Heap.Boolean (Value_rules.is_strictly_equal left right))
-  | (Ast.Strict_not_equal, Heap.Number _, Heap.Number _) ->
+  | (Operators.Strict_equal, Heap.Number _, Heap.Number _) -> Some (Heap.Boolean (Value_rules.is_strictly_equal left right))
+  | (Operators.Strict_not_equal, Heap.Number _, Heap.Number _) ->
     Some (Heap.Boolean (not (Value_rules.is_strictly_equal left right)))
-  | ((Ast.Add | Ast.Subtract | Ast.Multiply | Ast.Divide | Ast.Less | Ast.Less_or_equal | Ast.Greater
-     | Ast.Greater_or_equal), Heap.Number x, Heap.Number y) -> Some (Value_rules.arithmetic operator x y)
+  | ((Operators.Add | Operators.Subtract | Operators.Multiply | Operators.Divide | Operators.Less | Operators.Less_or_equal | Operators.Greater
+     | Operators.Greater_or_equal), Heap.Number x, Heap.Number y) -> Some (Value_rules.arithmetic operator x y)
   | _ -> None
 
 let () =

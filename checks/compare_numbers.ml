@@ -26,7 +26,7 @@ let value_text = function
   | _ -> failwith "arithmetic answered neither a number nor a boolean"
 
 let operator = function
-  | "Add" -> Ast.Add
+  | "Add" -> Operators.Add
   | "Subtract" -> Subtract
   | "Multiply" -> Multiply
   | "Divide" -> Divide
@@ -48,7 +48,7 @@ let operator = function
 
 let empty_heap : Heap_store.t = Heap_store.created ()
 let machine : Value_rules.machine = { store = empty_heap; status = Run_status.running }
-let site : Lexer.source_position = { line = 1; column = 1; offset = 0; origin = Written }
+let site : Source_position.t = { line = 1; column = 1; offset = 0; origin = Written }
 
 let native = function
   | "floor" -> Heap.Floor

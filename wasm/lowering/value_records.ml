@@ -51,7 +51,7 @@ let set_key t fields =
   | Some k -> k
   | None -> let k = Record_layout.key (Record_layout.names_once fields) in Fields_memo.replace t.keys fields k; k
 
-let node_position (e : expression) : Lexer.source_position option =
+let node_position (e : expression) : Source_position.t option =
   match e with
   | Name (_, _, p) | Array_lit (_, p) -> Some p
   | Unary { position; _ } | Binary { position; _ } | Member { position; _ }
@@ -62,11 +62,11 @@ let node_position (e : expression) : Lexer.source_position option =
 type walk = {
   w : t;
   facts_w : Program_facts.t;
-  mutable near : Lexer.source_position option;
+  mutable near : Source_position.t option;
   mutable met : expression list;
 }
 
-let place_text (p : Lexer.source_position option) = match p with Some p -> Printf.sprintf " (%d:%d)" p.line p.column | None -> ""
+let place_text (p : Source_position.t option) = match p with Some p -> Printf.sprintf " (%d:%d)" p.line p.column | None -> ""
 
 let referenced w key why =
   if not (Hashtbl.mem w.w.references key) then Hashtbl.replace w.w.references key (why ^ place_text w.near)

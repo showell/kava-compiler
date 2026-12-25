@@ -137,7 +137,7 @@ let evaluated_2 =
 | _ -> (Some (({ key = Heap.Undefined; value = Heap.Undefined } : Heap.held_standing)))))
 | _ -> (None))
 
-let collection_made (machine : Value_rules.machine) (collection : Value_rules.collection) (arguments : Builtin_arguments.t) (site : Lexer.source_position) : Value_rules.got =
+let collection_made (machine : Value_rules.machine) (collection : Value_rules.collection) (arguments : Builtin_arguments.t) (site : Source_position.t) : Value_rules.got =
 begin
 let ({ machine = made; value = collection_value; _ } : Value_rules.got) = (Value_rules.alloc (machine) ((match collection with
 | Value_rules.Is_map -> (Heap.Map_of (Heap.empty_table))
@@ -176,7 +176,7 @@ end))
 end))
 end
 
-let collection_method (machine : Value_rules.machine) (({ id = id; collection = collection; _ } : collection_method_argument) : collection_method_argument) (name : Rstr.t) (arguments : Builtin_arguments.t) (site : Lexer.source_position) : Value_rules.got =
+let collection_method (machine : Value_rules.machine) (({ id = id; collection = collection; _ } : collection_method_argument) : collection_method_argument) (name : Rstr.t) (arguments : Builtin_arguments.t) (site : Source_position.t) : Value_rules.got =
 begin
 let key = 
 (Builtin_arguments.at arguments 0) in

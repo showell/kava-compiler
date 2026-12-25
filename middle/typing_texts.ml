@@ -256,7 +256,7 @@ let power_allowed =
   "`**` takes two i32s or two i64s (an integer literal takes the other side's type); " ^ "a power of numbers is `math_pow(x, y)` from kava/lib/math.kava, with no operator"
 
 
-let operator_verb : Ast.binary_operator -> string = function
+let operator_verb : Operators.binary_operator -> string = function
   | Add -> "adds"
   | Subtract -> "subtracts"
   | Multiply -> "multiplies"
@@ -341,7 +341,7 @@ let i32_literal_range_refusal value = "`" ^ Expression_text.number_text value ^ 
 
 let global_read_refusal global = "`" ^ global ^ "` reaches every builtin by another name: call a builtin by its own name, where the rules hold it"
 
-let read_early_refusal local (declared : Lexer.source_position) =
+let read_early_refusal local (declared : Source_position.t) =
   "`" ^ local ^ "` is declared at line " ^ string_of_int declared.line ^ "; JavaScript throws if it's read before then: move the declaration up"
 
 let function_value_refusal function_name =
@@ -364,7 +364,7 @@ let literal_given_refusal (given : Typing_state.literal_given) =
 
 let written_value_refusal ~written ~value ~local why = "`" ^ written ^ "` writes `" ^ value ^ "` to `" ^ local ^ "`: " ^ why
 
-let own_local_refusal ~text ~what ~local ~typed ~(declared : Lexer.source_position option) =
+let own_local_refusal ~text ~what ~local ~typed ~(declared : Source_position.t option) =
   let declaration = match declared with Some place -> "its declaration at line " ^ string_of_int place.line | None -> "its declaration" in
   "`" ^ text ^ "` is " ^ what ^ ", and `" ^ local ^ "` " ^ typed ^ ", the type " ^ declaration ^ " gave it: write the value to a local of its own"
 
@@ -457,7 +457,7 @@ let power_range_refusal ~literal (integer_type : Kava_integers.integer_type) =
 let power_refusal power_text = "`" ^ power_text ^ "` isn't an integer power: " ^ power_allowed
 
 let mixed_refusal ~text ~operator ~(narrow : string) one other =
-  let is_compared : bool = match (operator : Ast.binary_operator) with Strict_equal | Strict_not_equal | Less | Less_or_equal | Greater | Greater_or_equal -> true | _ -> false in
+  let is_compared : bool = match (operator : Operators.binary_operator) with Strict_equal | Strict_not_equal | Less | Less_or_equal | Greater | Greater_or_equal -> true | _ -> false in
   let is_text : bool = one = Kava_types.Text || other = Kava_types.Text in
   if (not (Typing_shapes.is_numeric one || Typing_shapes.is_numeric other)) || (is_text && not is_compared) then
     "`" ^ text ^ "` " ^ operator_verb operator ^ " " ^ name one ^ " and " ^ name other
@@ -472,7 +472,7 @@ let mixed_refusal ~text ~operator ~(narrow : string) one other =
   let reason = if is_rounded then ", and " ^ i64_to_number_why else "" in
   "`" ^ text ^ "` " ^ operator_verb operator ^ " " ^ name one ^ " and " ^ name other ^ reason ^ ": convert one (`" ^ convert ^ "(" ^ narrow ^ ")`)"
 
-let typeof_answer_refusal ~text ~(operator : Ast.binary_operator) ~missed =
+let typeof_answer_refusal ~text ~(operator : Operators.binary_operator) ~missed =
   let always = match operator with Strict_not_equal -> "true" | _ -> "false" in
   "`" ^ text ^ "` is always " ^ always ^ ": `typeof` never answers " ^ Printf.sprintf "%S" missed ^ "; its answers are "
   ^ String.concat ", " (List.rev (List.rev_map (Printf.sprintf "%S") Typeof_answers.answers))
@@ -611,7 +611,7 @@ let store_index_refusal ~written ~key =
 let item_changed_refusal ~written array =
   "`" ^ written ^ "` is changed from its old value, an item of a " ^ name array ^ ", which may be `undefined`: write it a new value: `" ^ written ^ " = <a value>`"
 
-let stepped_text (step : Ast.step) target = (match step with Increment -> "++" | Decrement -> "--") ^ target
+let stepped_text (step : Operators.step) target = (match step with Increment -> "++" | Decrement -> "--") ^ target
 
 let unknown_collection_method_refusal ~text ~method_name ~owner ~known =
   "`" ^ text ^ "`: `" ^ method_name ^ "` on a " ^ name owner ^ ", with these arguments, isn't among the methods the type rules know: " ^ known
@@ -689,7 +689,7 @@ let union_compared_refusal ~text =
   Refusal_kinds.said Wrong (Printf.sprintf "`%s` compares unions, which are values with no identity: compare their tags, `.tag`, and their fields" text)
 
 let union_tag_never_refusal ~text ~operator ~tag (union : Kava_types.union) =
-  let answer = match (operator : Ast.binary_operator) with Strict_not_equal -> "true" | _ -> "false" in
+  let answer = match (operator : Operators.binary_operator) with Strict_not_equal -> "true" | _ -> "false" in
   Refusal_kinds.said Wrong (Printf.sprintf "`%s` is always %s: `%s` has no variant \"%s\"; its tags are %s" text answer union.name tag (quoted_tags union))
 
 let union_field_lacking_refusal ~tag ~key (union : Kava_types.union) =

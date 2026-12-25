@@ -1,4 +1,4 @@
-type position = Lexer.source_position
+type position = Source_position.t
 
 type operation = Binary_operation | Unary_operation | Step | Call | Member_read | Index_read | Index_argument | Array_literal | Rest_copy
 
@@ -50,7 +50,7 @@ let nothing_proved =
 
 let written_key table (position : position) =
   match position.origin with
-  | Lexer.Desugared -> invalid_arg (Printf.sprintf "Typing_facts.%s: a Desugared position (byte %d) is no key" table position.offset)
+  | Source_position.Desugared -> invalid_arg (Printf.sprintf "Typing_facts.%s: a Desugared position (byte %d) is no key" table position.offset)
   | Written -> ()
 
 let binding_added facts position shape =

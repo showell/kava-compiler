@@ -23,7 +23,7 @@ type pattern_binding_how =
 Declaring | Assigning
 
 type pattern_binding = { how : pattern_binding_how; origin : Value_rules.origin; 
-at : Lexer.source_position }
+at : Source_position.t }
 
 type emitted = Emitted_ops.emitted = Do of Bytecode.op | Exit of int | Next of int | Short
 
@@ -37,7 +37,7 @@ At_call | At_entry
 type layout = { names : Rstr.t Rlist.t; kinds : Bytecode.kind Rlist.t; parameters : int; capture : bool; boxes : layout_boxes }
 
 type assignment = { target : Ast.js_target; operator : Ast.assignment_operator; value : Ast.js_expression; 
-at : Lexer.source_position }
+at : Source_position.t }
 
 type program_error = 
 Unsupported of Rstr.t
@@ -74,18 +74,18 @@ type exit_target_argument =
 
 type name_declared_argument = 
 { slot : Ast.slot; 
-at : Lexer.source_position }
+at : Source_position.t }
 
 type function_made_result = 
 { state : state; op : Bytecode.op }
 
 type name_read_argument = 
 { name : Rstr.t; slot : Ast.slot; 
-at : Lexer.source_position }
+at : Source_position.t }
 
 type name_write_argument = 
 { name : Rstr.t; 
-at : Lexer.source_position }
+at : Source_position.t }
 
 type write_refusal_error = 
 Writable
@@ -95,11 +95,11 @@ type update_compiled_argument =
 
 type call_compiled_argument = 
 { callee : Ast.js_expression; arguments : Ast.js_element list; 
-at : Lexer.source_position }
+at : Source_position.t }
 
 type chain_call_argument = 
 { callee : Ast.js_expression; arguments : Ast.js_element list; optional : bool; 
-at : Lexer.source_position }
+at : Source_position.t }
 
 type exit_target_found_not_found = 
 int option
@@ -380,21 +380,21 @@ let plain_slot (reached : reached) : int =
 | Own { place = Bytecode.Slot (local); kind = _; ready = _; _ } -> (local)
 | _ -> ((Crash.crash "Compile.plain_slot: asked only of a plain local")))
 
-let skip_for (operator : Ast.logical_operator) (count : int) : Bytecode.op =
+let skip_for (operator : Operators.logical_operator) (count : int) : Bytecode.op =
 (match operator with
-| Ast.And -> (Bytecode.Skip_if_falsy (count))
-| Ast.Or -> (Bytecode.Skip_if_truthy (count))
-| Ast.Nullish -> (Bytecode.Skip_if_defined (count)))
+| Operators.And -> (Bytecode.Skip_if_falsy (count))
+| Operators.Or -> (Bytecode.Skip_if_truthy (count))
+| Operators.Nullish -> (Bytecode.Skip_if_defined (count)))
 
 let self_name_refusal (name : Rstr.t) (
-at : Lexer.source_position) : Bytecode.op =
+at : Source_position.t) : Bytecode.op =
 begin
 let why = "a function expression's own name, which node ignores" in
 Bytecode.Refuse (("unsupported: assigning to `" ^ (name) ^ "`, " ^ (why) ^ ((Value_rules.line_note (at)))))
 end
 
 let undeclared_refusal (name : Rstr.t) (
-at : Lexer.source_position) : Bytecode.op =
+at : Source_position.t) : Bytecode.op =
 Bytecode.Refuse (("unsupported: assigning to `" ^ (name) ^ "`, which is not declared" ^ ((Value_rules.line_note (at)))))
 
 let write_refusal (reached : reached) ~name:(name) ~at:(
@@ -614,7 +614,7 @@ and expression_compiled (state : state) (tree : Ast.js_expression) : compiled =
 | Ast.Null -> ((compiled (state) ((Emitted_ops.of_list [ Do (Bytecode.Push_null) ]))))
 | Ast.Undefined -> ((compiled (state) ((Emitted_ops.of_list [ Do (Bytecode.Push_undefined) ]))))
 | Ast.Template (texts, parts, places) -> (begin
-let rec pieces state ops (parts : Ast.js_expression list) (texts : Rstr.t list) (places : Lexer.source_position list) : compiled =
+let rec pieces state ops (parts : Ast.js_expression list) (texts : Rstr.t list) (places : Source_position.t list) : compiled =
 (match (parts, texts, places) with
 | ([], _, _) -> (compiled state ops)
 | (part :: parts, piece :: texts, at :: places) -> (begin
@@ -666,7 +666,7 @@ end))
 end) parts;
 (compiled (!state') (!ops'))
 end)
-| Ast.Unary { operator = Ast.Type_of; operand; position = site; _ } when (is_undeclared_outside_node (state) (operand)) -> ((compiled (state) ((ops_of ((Rlist.of_list [ Bytecode.Push_undefined; Bytecode.Unary (Ast.Type_of, site) ]))))))
+| Ast.Unary { operator = Operators.Type_of; operand; position = site; _ } when (is_undeclared_outside_node (state) (operand)) -> ((compiled (state) ((ops_of ((Rlist.of_list [ Bytecode.Push_undefined; Bytecode.Unary (Operators.Type_of, site) ]))))))
 | Ast.Unary { operator; operand; position = site; _ } -> (begin
 
 let done_ = (expression_compiled (state) (operand)) in
@@ -692,8 +692,8 @@ end)
 | Ast.Written (Ast.Nested (Ast.Assign { target; operator; value; position = site; operator_position = _ })) -> ((assignment (state) ~target:(target) ~operator:(operator) ~value:(value) ~at:(site)))
 | Ast.Written (Ast.Nested (Ast.Update { target; step; position = site; operator_position = _ })) -> (begin
 let update = ({ delta = (match step with
-| Ast.Increment -> (1.0)
-| Ast.Decrement -> (-1.0)); at = site } : Bytecode.update) in
+| Operators.Increment -> (1.0)
+| Operators.Decrement -> (-1.0)); at = site } : Bytecode.update) in
 (update_compiled (state) ~target:(target) ~update:(update))
 end)
 | Ast.Member { receiver = object_; key; position = site; _ } -> (begin
@@ -755,7 +755,7 @@ let made = (expression_compiled (placed) (value)) in
 let write = (name_write (reached) ~name:(name) ~at:(at)) in
 let ops = (match operator with
 | Ast.Set -> ((Emitted_ops.append ((made : compiled).ops) (Do (write))))
-| Ast.Combine (Ast.Add) when (((is_pure (value))) && ((is_plain_local (reached)))) -> ((Emitted_ops.append ((made : compiled).ops) (Do ((Bytecode.Append_local { slot = (plain_slot (reached)); at = site })))))
+| Ast.Combine (Operators.Add) when (((is_pure (value))) && ((is_plain_local (reached)))) -> ((Emitted_ops.append ((made : compiled).ops) (Do ((Bytecode.Append_local { slot = (plain_slot (reached)); at = site })))))
 | Ast.Combine (binary) -> ((Emitted_ops.append ((Emitted_ops.append ((Emitted_ops.concat ((Emitted_ops.of_list [ Do ((name_peek (reached))) ])) ((made : compiled).ops))) (Do (Bytecode.Binary (binary, site))))) (Do (write))))
 | Ast.Logically (logical) -> (begin
 let read = (name_read (placed) ~name:(name) ~slot:(slot) ~at:(at)) in

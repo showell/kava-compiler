@@ -29,13 +29,13 @@ type at_index_error =
 Out_of_range
 
 type missing_property_argument = 
-{ key : Rstr.t; site : Lexer.source_position }
+{ key : Rstr.t; site : Source_position.t }
 
 let max_depth : int = 10000
 
 let numbered_line_note (line : int) : Rstr.t = " (line " ^ U64.to_str line ^ ")"
 
-let line_note (site : Lexer.source_position) : Rstr.t = numbered_line_note site.line
+let line_note (site : Source_position.t) : Rstr.t = numbered_line_note site.line
 
 let instance_property (store : Heap_store.t) (({ class_; properties; key } : Heap.instance_read) : Heap.instance_read) : (Heap.value, Heap.entry_value_error) result =
 (match (Heap.found_property (properties) (key)) with
@@ -189,13 +189,13 @@ let is_running (machine : machine) : bool = Run_status.is_running machine.status
 let with_fault (machine : machine) (why : Rstr.t) : machine =
   { machine with status = Run_status.faulted machine.status why }
 
-let with_thrown (machine : machine) (value : Heap.value) (site : Lexer.source_position) : machine =
+let with_thrown (machine : machine) (value : Heap.value) (site : Source_position.t) : machine =
   { machine with status = Run_status.thrown machine.status { value; place = Run_status.throw_place site } }
 
 let fault_got (machine : machine) (why : Rstr.t) : got =
 ({ machine = (with_fault (machine) (why)); value = Heap.Undefined } : got)
 
-let with_error (machine : machine) (name : Heap.error_name) (message : Rstr.t) (site : Lexer.source_position) : machine =
+let with_error (machine : machine) (name : Heap.error_name) (message : Rstr.t) (site : Source_position.t) : machine =
 (if (not ((is_running (machine)))) then (begin
 machine
 end)
@@ -204,7 +204,7 @@ let ({ machine = made; value = error; _ } : got) = (alloc (machine) (Heap.Failur
 (with_thrown (made) (error) (site))
 end))
 
-let error_got (machine : machine) (name : Heap.error_name) (message : Rstr.t) (site : Lexer.source_position) : got =
+let error_got (machine : machine) (name : Heap.error_name) (message : Rstr.t) (site : Source_position.t) : got =
 ({ machine = (with_error (machine) (name) (message) (site)); value = Heap.Undefined } : got)
 
 let rec add_source_text (buffer : Buffer.t) (expression : Ast.js_expression) : unit =
@@ -412,7 +412,7 @@ Some (Builtin_arguments.of_values !out)
 end
 with Early_return value -> value
 
-let unnumbered_why (name : Rstr.t) (site : Lexer.source_position) : Rstr.t =
+let unnumbered_why (name : Rstr.t) (site : Source_position.t) : Rstr.t =
 begin
 let why = "a string other than an index, or an object, which node would make a number" in
 ("unsupported: `" ^ (name) ^ "` given " ^ (why) ^ ((line_note (site))))
@@ -478,7 +478,7 @@ let is_callable (store : Heap_store.t) (value : Heap.value) : bool =
 let unready_message (name : Rstr.t) : Rstr.t =
 ("Cannot access '" ^ (name) ^ "' before initialization")
 
-let missing_name_got (machine : machine) (name : Rstr.t) (site : Lexer.source_position) : got =
+let missing_name_got (machine : machine) (name : Rstr.t) (site : Source_position.t) : got =
 (if (Node_globals.is_node_global (name)) then (begin
 (fault_got (machine) (("unsupported: the builtin `" ^ (name) ^ "`" ^ ((line_note (site))))))
 end)
@@ -486,21 +486,21 @@ else (begin
 (error_got (machine) (Heap.Reference_error) (((name) ^ " is not defined")) (site))
 end))
 
-let unary (machine : machine) (operator : Ast.unary_operator) (subject : Heap.value) (site : Lexer.source_position) : got =
+let unary (machine : machine) (operator : Operators.unary_operator) (subject : Heap.value) (site : Source_position.t) : got =
 (match operator with
-| Ast.Not -> (({ machine = machine; value = Heap.Boolean ((not ((is_truthy (subject))))) } : got))
-| Ast.Type_of -> (({ machine = machine; value = Heap.Text ((Text_value.of_string ((type_of ((machine).store) (subject))))) } : got))
-| Ast.Negate -> ((match subject with
+| Operators.Not -> (({ machine = machine; value = Heap.Boolean ((not ((is_truthy (subject))))) } : got))
+| Operators.Type_of -> (({ machine = machine; value = Heap.Text ((Text_value.of_string ((type_of ((machine).store) (subject))))) } : got))
+| Operators.Negate -> ((match subject with
 | Heap.Number (number) -> (({ machine = machine; value = Heap.Number ((F64.negate (number))) } : got))
 | _ -> ((fault_got (machine) ((let evaluated_1 = ((type_of ((machine).store) (subject))) in
 let evaluated_2 = ((line_note (site))) in
 ("unsupported: `-` on a " ^ evaluated_1 ^ " (a coercion)" ^ evaluated_2)))))))
-| Ast.Plus -> ((match subject with
+| Operators.Plus -> ((match subject with
 | Heap.Number (number) -> (({ machine = machine; value = Heap.Number (number) } : got))
 | _ -> ((fault_got (machine) ((let evaluated_1 = ((type_of ((machine).store) (subject))) in
 let evaluated_2 = ((line_note (site))) in
 ("unsupported: `+` on a " ^ evaluated_1 ^ " (a coercion)" ^ evaluated_2)))))))
-| Ast.Bit_not -> ((match subject with
+| Operators.Bit_not -> ((match subject with
 | Heap.Number (number) -> (({ machine = machine; value = Heap.Number ((Js_word.bit_not (number))) } : got))
 | _ -> (begin
 let kind = (type_of ((machine).store) (subject)) in
@@ -508,7 +508,7 @@ let note = (line_note (site)) in
 (fault_got (machine) (("unsupported: `~` on a " ^ (kind) ^ " (a coercion)" ^ (note))))
 end))))
 
-let add (machine : machine) (left : Heap.value) (right : Heap.value) (site : Lexer.source_position) : got =
+let add (machine : machine) (left : Heap.value) (right : Heap.value) (site : Source_position.t) : got =
 (match (left, right) with
 | (Heap.Number (x), Heap.Number (y)) -> (({ machine = machine; value = Heap.Number ((F64.plus (x) (y))) } : got))
 | _ -> (begin
@@ -552,40 +552,40 @@ else (begin
 (F64.rem_by (x) (y))
 end))))
 
-let arithmetic (operator : Ast.binary_operator) (x : float) (y : float) : Heap.value =
+let arithmetic (operator : Operators.binary_operator) (x : float) (y : float) : Heap.value =
 (match operator with
-| Ast.Subtract -> (Heap.Number ((F64.minus (x) (y))))
-| Ast.Multiply -> (Heap.Number ((F64.times (x) (y))))
-| Ast.Divide -> (Heap.Number ((F64.div_by (x) (y))))
-| Ast.Remainder -> (Heap.Number ((remainder (x) (y))))
-| Ast.Power -> (Heap.Number ((power (x) (y))))
-| Ast.Less -> (Heap.Boolean ((F64.is_lt (x) (y))))
-| Ast.Less_or_equal -> (Heap.Boolean ((F64.is_lte (x) (y))))
-| Ast.Greater -> (Heap.Boolean ((F64.is_gt (x) (y))))
-| Ast.Greater_or_equal -> (Heap.Boolean ((F64.is_gte (x) (y))))
-| Ast.Add -> (Heap.Number ((F64.plus (x) (y))))
-| Ast.Strict_equal -> (Heap.Boolean ((F64.is_eq (x) (y))))
-| Ast.Strict_not_equal -> (Heap.Boolean (not (F64.is_eq (x) (y))))
-| Ast.Bit_and -> (Heap.Number ((Js_word.bit_and (x) (y))))
-| Ast.Bit_or -> (Heap.Number ((Js_word.bit_or (x) (y))))
-| Ast.Bit_exclusive_or -> (Heap.Number ((Js_word.bit_xor (x) (y))))
-| Ast.Shift_left -> (Heap.Number ((Js_word.shift_left (x) (y))))
-| Ast.Shift_right -> (Heap.Number ((Js_word.shift_right (x) (y))))
-| Ast.Shift_right_unsigned -> (Heap.Number ((Js_word.shift_right_unsigned (x) (y)))))
+| Operators.Subtract -> (Heap.Number ((F64.minus (x) (y))))
+| Operators.Multiply -> (Heap.Number ((F64.times (x) (y))))
+| Operators.Divide -> (Heap.Number ((F64.div_by (x) (y))))
+| Operators.Remainder -> (Heap.Number ((remainder (x) (y))))
+| Operators.Power -> (Heap.Number ((power (x) (y))))
+| Operators.Less -> (Heap.Boolean ((F64.is_lt (x) (y))))
+| Operators.Less_or_equal -> (Heap.Boolean ((F64.is_lte (x) (y))))
+| Operators.Greater -> (Heap.Boolean ((F64.is_gt (x) (y))))
+| Operators.Greater_or_equal -> (Heap.Boolean ((F64.is_gte (x) (y))))
+| Operators.Add -> (Heap.Number ((F64.plus (x) (y))))
+| Operators.Strict_equal -> (Heap.Boolean ((F64.is_eq (x) (y))))
+| Operators.Strict_not_equal -> (Heap.Boolean (not (F64.is_eq (x) (y))))
+| Operators.Bit_and -> (Heap.Number ((Js_word.bit_and (x) (y))))
+| Operators.Bit_or -> (Heap.Number ((Js_word.bit_or (x) (y))))
+| Operators.Bit_exclusive_or -> (Heap.Number ((Js_word.bit_xor (x) (y))))
+| Operators.Shift_left -> (Heap.Number ((Js_word.shift_left (x) (y))))
+| Operators.Shift_right -> (Heap.Number ((Js_word.shift_right (x) (y))))
+| Operators.Shift_right_unsigned -> (Heap.Number ((Js_word.shift_right_unsigned (x) (y)))))
 
-let binary (machine : machine) (operator : Ast.binary_operator) (left : Heap.value) (right : Heap.value) (site : Lexer.source_position) : got =
+let binary (machine : machine) (operator : Operators.binary_operator) (left : Heap.value) (right : Heap.value) (site : Source_position.t) : got =
 (match operator with
-| Ast.Strict_equal -> (({ machine = machine; value = Heap.Boolean ((is_strictly_equal (left) (right))) } : got))
-| Ast.Strict_not_equal -> (({ machine = machine; value = Heap.Boolean ((not ((is_strictly_equal (left) (right))))) } : got))
-| Ast.Add -> ((add (machine) (left) (right) (site)))
+| Operators.Strict_equal -> (({ machine = machine; value = Heap.Boolean ((is_strictly_equal (left) (right))) } : got))
+| Operators.Strict_not_equal -> (({ machine = machine; value = Heap.Boolean ((not ((is_strictly_equal (left) (right))))) } : got))
+| Operators.Add -> ((add (machine) (left) (right) (site)))
 | _ -> ((match (left, right) with
 | (Heap.Number (x), Heap.Number (y)) -> (({ machine = machine; value = (arithmetic (operator) (x) (y)) } : got))
 | (Heap.Text (x), Heap.Text (y)) -> (let order = (ordering_of_sign ((Text_value.compare_bytes (x) (y)))) in
 (match operator with
-| Ast.Less -> (({ machine = machine; value = Heap.Boolean (((order) = (Inspect.Before))) } : got))
-| Ast.Less_or_equal -> (({ machine = machine; value = Heap.Boolean (((order) <> (Inspect.After))) } : got))
-| Ast.Greater -> (({ machine = machine; value = Heap.Boolean (((order) = (Inspect.After))) } : got))
-| Ast.Greater_or_equal -> (({ machine = machine; value = Heap.Boolean (((order) <> (Inspect.Before))) } : got))
+| Operators.Less -> (({ machine = machine; value = Heap.Boolean (((order) = (Inspect.Before))) } : got))
+| Operators.Less_or_equal -> (({ machine = machine; value = Heap.Boolean (((order) <> (Inspect.After))) } : got))
+| Operators.Greater -> (({ machine = machine; value = Heap.Boolean (((order) = (Inspect.After))) } : got))
+| Operators.Greater_or_equal -> (({ machine = machine; value = Heap.Boolean (((order) <> (Inspect.Before))) } : got))
 | _ -> ((fault_got (machine) (("unsupported: arithmetic on strings (a coercion)" ^ ((line_note (site)))))))))
 | _ -> ((fault_got (machine) ((let evaluated_1 = ((type_of ((machine).store) (left))) in
 let evaluated_2 = ((type_of ((machine).store) (right))) in
@@ -640,7 +640,7 @@ let source = (match origin with
 | (_, []) -> (("Cannot destructure '" ^ (source) ^ "' as it is " ^ (nothing) ^ ".")))
 end
 
-let with_not_iterable (machine : machine) (subject : Heap.value) (origin : origin) (site : Lexer.source_position) : machine =
+let with_not_iterable (machine : machine) (subject : Heap.value) (origin : origin) (site : Source_position.t) : machine =
 begin
 let message = (match origin with
 | Written (expression) -> ((((source_text (expression))) ^ " is not iterable"))
@@ -680,7 +680,7 @@ let units_sliced (text : Text_value.t) ~(first : int) ~(last : int) : (Heap.valu
     else Ok (Heap.Text (Text_value.sub text ~start_byte ~length_in_bytes:(end_byte - start_byte)))
   | _ -> Error lone_surrogate_why
 
-let char_at (machine : machine) (text : Text_value.t) (position : int) (site : Lexer.source_position) : got =
+let char_at (machine : machine) (text : Text_value.t) (position : int) (site : Source_position.t) : got =
 if position >= Text_value.length_in_utf16_units text then { machine; value = Heap.Undefined }
 else
   match units_sliced text ~first:position ~last:(position + 1) with
@@ -692,7 +692,7 @@ let collection_name (collection : collection) : Rstr.t =
 | Is_map -> ("Map")
 | Is_set -> ("Set"))
 
-let collection_property (machine : machine) (collection : collection) (table : Heap.table) (key : Rstr.t) (site : Lexer.source_position) : got =
+let collection_property (machine : machine) (collection : collection) (table : Heap.table) (key : Rstr.t) (site : Source_position.t) : got =
 (if (Rstr.is_eq (key) ("size")) then (begin
 ({ machine = machine; value = Heap.Number ((U64.to_f64 ((table : Heap.table).size))) } : got)
 end)
@@ -704,7 +704,7 @@ else (begin
 end))))
 
 let property (machine : machine) (
-object_ : Heap.value) (key : Rstr.t) (site : Lexer.source_position) : got =
+object_ : Heap.value) (key : Rstr.t) (site : Source_position.t) : got =
 (match object_ with
 | Heap.Reference (id) -> ((match (Heap_store.cell ((machine).store) (id)) with
 | Heap.Object (properties) -> ((match (Heap.found_property (properties) (key)) with
@@ -768,13 +768,13 @@ let evaluated_3 = ((line_note (site))) in
 ("unsupported: the property `" ^ (key) ^ "` of a " ^ evaluated_2 ^ evaluated_3))))))
 
 let property_by_value (machine : machine) (
-object_ : Heap.value) (key : Heap.value) (site : Lexer.source_position) : got =
+object_ : Heap.value) (key : Heap.value) (site : Source_position.t) : got =
 (match (key_of (key)) with
 | Ok (key_value) -> ((property (machine) (object_) (key_value) (site)))
 | Error (Run_status.Unsupported (why)) -> ((fault_got (machine) (((why) ^ ((line_note (site))))))))
 
 let indexed_value (machine : machine) (
-object_ : Heap.value) (key : Heap.value) (site : Lexer.source_position) : got =
+object_ : Heap.value) (key : Heap.value) (site : Source_position.t) : got =
 (match (object_, (index_of (key))) with
 | (Heap.Reference (id), Ok (position)) -> ((match (Heap_store.cell ((machine).store) (id)) with
 | Heap.Array (items) -> (({ machine = machine; value = Heap.Items.value_at items position } : got))
@@ -783,7 +783,7 @@ object_ : Heap.value) (key : Heap.value) (site : Lexer.source_position) : got =
 | _ -> ((property_by_value (machine) (object_) (key) (site))))
 
 let with_stored (machine : machine) (
-object_ : Heap.value) (key : Heap.value) (value : Heap.value) (site : Lexer.source_position) : got =
+object_ : Heap.value) (key : Heap.value) (value : Heap.value) (site : Source_position.t) : got =
 (if (not ((is_running (machine)))) then (begin
 ({ machine = machine; value = value } : got)
 end)

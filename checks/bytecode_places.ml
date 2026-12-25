@@ -5,9 +5,9 @@ let form_text : Ast.form -> string = function
   | Makes_instances -> "MakesInstances"
   | Method -> "Method"
 
-let where_text (at : Lexer.source_position) = Printf.sprintf "%d:%d" at.line at.column
+let where_text (at : Source_position.t) = Printf.sprintf "%d:%d" at.line at.column
 
-let instruction_place (op : Bytecode.op) : (string * Lexer.source_position) option =
+let instruction_place (op : Bytecode.op) : (string * Source_position.t) option =
   match op with
   | Push_number _ | Push_text _ | Push_boolean _ | Push_null | Push_undefined | Pop | Duplicate | Duplicate_pair | Nip | Swap | Rotate
   | Load_local _ | Store_local _ | Set_local _ | Peek_boxed _ | Set_boxed _ | New_box _ | Copy_box _ | Load_builtin _ | Refuse _ | Jump _

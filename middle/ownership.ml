@@ -32,7 +32,7 @@ let declared_shapes_noted (resolved : Resolve.resolved_program) walk =
     else if List.for_all is_text items then Some (Array_of Text)
     else None
   in
-  let note binding (at : Lexer.source_position) (init : Ast.expression option) =
+  let note binding (at : Source_position.t) (init : Ast.expression option) =
     let shape =
       match (Ownership_facts.declared_type_at facts at.offset, init) with
       | Some shape, _ -> Some shape
