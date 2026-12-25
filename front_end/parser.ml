@@ -332,30 +332,34 @@ and function_body parser ~name ~parameters ~position ~functions_before : Ast.js_
   (definition, { after with functions = after.functions + 1; next_number = after.next_number + 1; enclosing = parser.enclosing })
 
 and parameter_list parser : Ast.js_parameters * state =
-  let rec more state ~names ~seen ~items ~rest ~plain =
-    if is_punct state ")" then
-      let binding = if plain then Ast.Plain else Ast.Patterned { items = List.rev items; rest } in
-      (({ names = List.rev names; binding } : Ast.js_parameters), next_state state)
+  let rec more state ~seen ~each ~rest =
+    if is_punct state ")" then (({ each = List.rev each; rest } : Ast.js_parameters), next_state state)
     else begin
       let rests = is_punct state "..." in
       let bound, after_pattern = pattern (if rests then next_state state else state) Declaring in
-      let add (names, seen) (bound : Ast.parameter_name) =
+      let add seen (bound : Ast.parameter_name) =
         if Name_set.mem bound.name seen then refuse_here state ("unsupported: two parameters named `" ^ bound.name ^ "`")
-        else (bound :: names, Name_set.add bound.name seen)
+        else Name_set.add bound.name seen
       in
-      let names, seen = List.fold_left add (names, seen) (Ast.pattern_bindings bound) in
+      let seen = List.fold_left add seen (Ast.pattern_bindings bound) in
       if rests then begin
         if not (is_punct after_pattern ")") then refuse_here after_pattern "SyntaxError: Rest parameter must be last formal parameter";
-        more after_pattern ~names ~seen ~items ~rest:(Some bound) ~plain:false
+        let rest : Ast.js_rest =
+          match bound with Leaf (To_name (name, slot, position)) -> Named_rest { name; slot; position } | _ -> Destructured_rest bound
+        in
+        more after_pattern ~seen ~each ~rest:(Some rest)
       end
       else
         let default, after_default = default_after after_pattern bound in
-        let plain = plain && match (bound, default) with Leaf _, None -> true | _ -> false in
-        let item : Ast.js_defaulted_pattern = { pattern = bound; default } in
-        more (or_fault (after_part after_default ")" "the parameters")) ~names ~seen ~items:(item :: items) ~rest ~plain
+        let parameter : Ast.js_parameter =
+          match bound with
+          | Leaf (To_name (name, slot, position)) -> Named_parameter { name; slot; position; default }
+          | _ -> Destructured_parameter { pattern = bound; default }
+        in
+        more (or_fault (after_part after_default ")" "the parameters")) ~seen ~each:(parameter :: each) ~rest
     end
   in
-  more (or_fault (expect_punct parser "(")) ~names:[] ~seen:Name_set.empty ~items:[] ~rest:None ~plain:true
+  more (or_fault (expect_punct parser "(")) ~seen:Name_set.empty ~each:[] ~rest:None
 
 and default_after parser bound : Ast.js_expression option * state =
   if is_punct parser "=" then
@@ -393,7 +397,7 @@ and arrow parser : Ast.js_expression * state =
     match (current_token parser).kind with
     | Name _ ->
       let name, after = or_fault (name_here parser "a parameter's name") in
-      (({ names = [ { name; position = site } ]; binding = Ast.Plain } : Ast.js_parameters), after)
+      (({ each = [ Named_parameter { name; slot = Unresolved; position = site; default = None } ]; rest = None } : Ast.js_parameters), after)
     | _ -> parameter_list parser
   in
   let onward = or_fault (expect_punct after_parameters "=>") in
@@ -632,7 +636,7 @@ and function_expression parser site : Ast.js_expression * state =
       { pattern = Leaf (To_name (name, Unresolved, desugared_site)); init = Some (Function definition); position = site }
     in
     let wrapper : Ast.js_function_definition =
-      { name = None; parameters = { names = []; binding = Plain }; locals = [ name ]; base = Binding.unminted;
+      { name = None; parameters = { each = []; rest = None }; locals = [ name ]; base = Binding.unminted;
         statements = [ Ast.Declare (Self_name, [ self ]); Ast.Return (Ast.Name (name, Unresolved, desugared_site)) ];
         captures = true; form = Ordinary; position = desugared_site; number = after.next_number }
     in

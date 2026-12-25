@@ -482,7 +482,7 @@ let of_program (read : Kava_program.read) (facts : Program_facts.t) ~escapes ~in
     Long_lists.map
       (fun (f : Program_facts.top_function) ->
         ( { name = f.definition.name; is_start = false; statements = f.definition.statements;
-            parameters = Long_lists.mapi (fun i _ -> Binding.nth f.definition.base i) f.definition.parameters.names },
+            parameters = Long_lists.mapi (fun i _ -> Binding.nth f.definition.base i) (Ast.parameter_bindings f.definition.parameters) },
           f ))
       facts.function_order
   in

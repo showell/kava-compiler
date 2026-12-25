@@ -19,7 +19,7 @@ let iter visit (statements_given : Ast.statement list) =
   let function_parts : 'name. 'name Ast.function_shape -> node list -> node list =
    fun definition pending ->
     let pending = statements definition.statements pending in
-    match definition.parameters.binding with
+    match Ast.parameter_binding definition.parameters with
     | Plain -> pending
     | Patterned { items; rest } -> pattern_rest rest (List.fold_left (fun pending item -> defaulted item pending) pending items)
   in

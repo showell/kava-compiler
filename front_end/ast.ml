@@ -26,7 +26,13 @@ and 'w source_function_definition = ('w, string option) source_function_shape
 
 and 'w source_declared_function = ('w, string) source_function_shape
 
-and 'w source_parameters = { names : parameter_name list; binding : 'w source_parameter_binding }
+and 'w source_parameters = { each : 'w source_parameter list; rest : 'w source_rest option }
+
+and 'w source_parameter =
+  | Named_parameter of { name : string; slot : slot; position : Source_position.t; default : 'w source_expression option }
+  | Destructured_parameter of { pattern : 'w source_pattern; default : 'w source_expression option }
+
+and 'w source_rest = Named_rest of { name : string; slot : slot; position : Source_position.t } | Destructured_rest of 'w source_pattern
 
 and parameter_name = { name : string; position : Source_position.t }
 
@@ -98,6 +104,8 @@ type 'name function_shape = (kava, 'name) source_function_shape
 type function_definition = kava source_function_definition
 type declared_function = kava source_declared_function
 type parameters = kava source_parameters
+type parameter = kava source_parameter
+type rest = kava source_rest
 type parameter_binding = kava source_parameter_binding
 type defaulted_pattern = kava source_defaulted_pattern
 type pattern = kava source_pattern
@@ -128,6 +136,8 @@ type 'name js_function_shape = (js, 'name) source_function_shape
 type js_function_definition = js source_function_definition
 type js_declared_function = js source_declared_function
 type js_parameters = js source_parameters
+type js_parameter = js source_parameter
+type js_rest = js source_rest
 type js_parameter_binding = js source_parameter_binding
 type js_defaulted_pattern = js source_defaulted_pattern
 type js_pattern = js source_pattern
@@ -179,7 +189,28 @@ let pattern_bindings (pattern : 'w source_pattern) : parameter_name list =
 
 let pattern_names (pattern : 'w source_pattern) : string list = Long_lists.map (fun (bound : parameter_name) -> bound.name) (pattern_bindings pattern)
 
-let parameter_names (parameters : 'w source_parameters) : string list = Long_lists.map (fun (bound : parameter_name) -> bound.name) parameters.names
+let parameter_bindings (parameters : 'w source_parameters) : parameter_name list =
+  let each_bound (parameter : 'w source_parameter) =
+    match parameter with
+    | Named_parameter { name; position; _ } -> [ ({ name; position } : parameter_name) ]
+    | Destructured_parameter { pattern; _ } -> pattern_bindings pattern
+  in
+  let rest_bound = match parameters.rest with Some (Named_rest { name; position; _ }) -> [ ({ name; position } : parameter_name) ] | Some (Destructured_rest pattern) -> pattern_bindings pattern | None -> [] in
+  Long_lists.append (Long_lists.concat_map each_bound parameters.each) rest_bound
+
+let parameter_binding (parameters : 'w source_parameters) : 'w source_parameter_binding =
+  let is_bare (parameter : 'w source_parameter) : bool = match parameter with Named_parameter { default = None; _ } -> true | Named_parameter _ | Destructured_parameter _ -> false in
+  if parameters.rest = None && List.for_all is_bare parameters.each then Plain
+  else
+    let item (parameter : 'w source_parameter) : 'w source_defaulted_pattern =
+      match parameter with
+      | Named_parameter { name; slot; position; default } -> { pattern = Leaf (To_name (name, slot, position)); default }
+      | Destructured_parameter { pattern; default } -> { pattern; default }
+    in
+    let rest = match parameters.rest with Some (Named_rest { name; slot; position }) -> Some (Leaf (To_name (name, slot, position))) | Some (Destructured_rest pattern) -> Some pattern | None -> None in
+    Patterned { items = Long_lists.map item parameters.each; rest }
+
+let parameter_names (parameters : 'w source_parameters) : string list = Long_lists.map (fun (bound : parameter_name) -> bound.name) (parameter_bindings parameters)
 
 type math_function = Floor | Ceil | Round | Trunc | Abs | Sign | Sqrt | Min | Max | Fround | Imul
 

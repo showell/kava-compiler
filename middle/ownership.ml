@@ -47,8 +47,8 @@ let declared_shapes_noted (resolved : Resolve.resolved_program) walk =
   in
   let parameters : 'name. 'name Ast.function_shape -> unit =
    fun definition ->
-    match definition.parameters.binding with
-    | Plain -> List.iteri (fun number (named : Ast.parameter_name) -> note (Binding.nth definition.base number) named.position None) definition.parameters.names
+    match Ast.parameter_binding definition.parameters with
+    | Plain -> List.iteri (fun number (named : Ast.parameter_name) -> note (Binding.nth definition.base number) named.position None) (Ast.parameter_bindings definition.parameters)
     | Patterned _ -> ()
   in
   Tree_nodes.iter

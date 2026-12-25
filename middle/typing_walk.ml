@@ -144,8 +144,8 @@ let class_part_name local =
   match drop "#methods " local with Some class_name -> Some class_name | None -> drop "#construct " local
 
 let named_function_noted (state : State.t) variable (signature : Typing_shapes.function_types) (definition : _ Ast.function_shape) =
-  (match definition.parameters.binding with
-   | Plain -> Hashtbl.replace state.parameter_counts variable (List.length definition.parameters.names)
+  (match Ast.parameter_binding definition.parameters with
+   | Plain -> Hashtbl.replace state.parameter_counts variable (List.length (Ast.parameter_bindings definition.parameters))
    | Patterned _ -> ());
   if signature.result = Untyped_result then begin
     if returns_closure definition.statements then Hashtbl.replace state.closure_makers variable ();
@@ -1753,10 +1753,10 @@ and hold_stores (state : State.t) ~item ~(arguments : Ast.element list) =
 and comparator_placed (state : State.t) ~method_name ~(arguments : Ast.element list) ~item =
   match (method_name, arguments) with
   | "sort", [ Single (Function definition) ] ->
-    let is_two_plain : bool = definition.parameters.binding = Plain && List.length definition.parameters.names = 2 in
+    let is_two_plain : bool = (Ast.parameter_binding definition.parameters) = Plain && List.length (Ast.parameter_bindings definition.parameters) = 2 in
     if not is_two_plain then State.refused state definition.position Typing_texts.comparator_parameters_refusal
     else
-      let parameters = Long_lists.map (fun (parameter : Ast.parameter_name) : Typing_shapes.parameter_types -> { name = parameter.name; shape = Some item; is_rest = false }) definition.parameters.names in
+      let parameters = Long_lists.map (fun (parameter : Ast.parameter_name) : Typing_shapes.parameter_types -> { name = parameter.name; shape = Some item; is_rest = false }) (Ast.parameter_bindings definition.parameters) in
       let result : Typing_shapes.result_type = Typed_result (if Typing_shapes.is_numeric item then item else Number) in
       Hashtbl.replace state.placed definition.position.offset { name = None; parameters; result }
   | _ -> ()
@@ -1767,10 +1767,10 @@ and callbacks_held (state : State.t) ~method_name ~(arguments : Ast.element list
   let takes_callback : bool = List.mem method_name walking || method_name = "reduce" || method_name = "sort" in
   (match arguments with
    | Single (Function definition) :: _ -> (
-     let count = match definition.parameters.binding with Plain -> Some (List.length definition.parameters.names) | Patterned { rest = Some _; _ } -> None | Patterned { items; rest = None } -> Some (List.length items) in
+     let count = match Ast.parameter_binding definition.parameters with Plain -> Some (List.length (Ast.parameter_bindings definition.parameters)) | Patterned { rest = Some _; _ } -> None | Patterned { items; rest = None } -> Some (List.length items) in
      match (array_slot, count) with
      | Some slot, Some taken when taken > slot ->
-       let parameter = Option.map (fun (named : Ast.parameter_name) -> named.name) (List.nth_opt definition.parameters.names slot) in
+       let parameter = Option.map (fun (named : Ast.parameter_name) -> named.name) (List.nth_opt (Ast.parameter_bindings definition.parameters) slot) in
        State.refused state at (Typing_texts.array_slot_refusal ~parameter array)
      | Some _, None -> State.refused state at (Typing_texts.rest_slot_refusal array)
      | _ -> ())
@@ -2160,7 +2160,7 @@ let function_walked (state : State.t) (definition : Ast.function_definition) =
          | _ -> ());
         State.bound state variable binding;
         { name = parameter.name; position = parameter.position; shape = (match binding with Typed shape -> Some shape | _ -> None); required_range = None })
-      definition.parameters.names
+      (Ast.parameter_bindings definition.parameters)
   in
   let result : Typing_facts.result =
     match signature.result with

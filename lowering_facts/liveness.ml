@@ -277,7 +277,7 @@ let of_program (read : Kava_program.read) (facts : Program_facts.t) (escapes : E
   List.iter
     (fun (f : Program_facts.top_function) ->
       let d = f.definition in
-      walked ~parameters:(Long_lists.mapi (fun i (p : parameter_name) -> (Binding.nth d.base i, p.name)) d.parameters.names) d.statements)
+      walked ~parameters:(Long_lists.mapi (fun i (p : parameter_name) -> (Binding.nth d.base i, p.name)) (Ast.parameter_bindings d.parameters)) d.statements)
     facts.function_order;
   walked ~parameters:[] read.compilers_tree.statements;
   { facts; escapes; answers; names; after; looped }

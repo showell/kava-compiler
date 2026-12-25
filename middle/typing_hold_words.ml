@@ -25,9 +25,9 @@ let refusal (reader : Reader_facts.t) (resolved : Resolve.resolved_program) (sta
     (fun node ->
       match node with
       | An_expression (Function definition) ->
-        Hashtbl.replace functions definition.position.offset { name = definition.name; names = definition.parameters.names }
+        Hashtbl.replace functions definition.position.offset { name = definition.name; names = (Ast.parameter_bindings definition.parameters) }
       | A_statement (Function_declaration { definition; _ }) ->
-        Hashtbl.replace functions definition.position.offset { name = Some definition.name; names = definition.parameters.names }
+        Hashtbl.replace functions definition.position.offset { name = Some definition.name; names = (Ast.parameter_bindings definition.parameters) }
       | An_expression (Call { callee; arguments; _ }) -> calls := (callee, arguments) :: !calls
       | A_statement (Declare (_, declarators)) ->
         List.iter

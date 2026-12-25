@@ -50,7 +50,7 @@ let item_containers (statements : statement list) : Binding.t -> Binding.t list 
           List.iter
             (fun (argument : element) ->
               match argument with
-              | Single (Function definition) when definition.parameters.names <> [] -> add (Binding.nth definition.base 0) (Ownership_freeze.roots receiver)
+              | Single (Function definition) when (Ast.parameter_bindings definition.parameters) <> [] -> add (Binding.nth definition.base 0) (Ownership_freeze.roots receiver)
               | _ -> ())
             arguments
         | None -> ())

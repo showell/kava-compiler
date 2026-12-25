@@ -372,12 +372,12 @@ and function_made : 'name. 'name Ast.function_shape -> flow -> Ownership_holds.v
   let walk = in_function (scope_entered outer_walk scope) definition.number ~result:(Ownership_facts.result_at (facts outer_walk) definition.position) in
   captures_entered walk;
   if Ownership_facts.parameters_at (facts outer_walk) definition.position <> None then add_matched walk definition.position.offset;
-  (match definition.parameters.binding with
+  (match Ast.parameter_binding definition.parameters with
    | Plain -> List.iteri (fun number _ -> add_parameter walk (Binding.nth definition.base number)) (Ast.parameter_names definition.parameters)
    | Patterned _ -> ());
   let inside = Ownership_scopes.parameters_tracked definition fact lent_items { path = outer_path; walk } in
   let bound =
-    match definition.parameters.binding with
+    match Ast.parameter_binding definition.parameters with
     | Plain -> inside
     | Patterned { items; rest } ->
       let flow = List.fold_left (fun flow (item : Ast.defaulted_pattern) -> pattern_declared item.pattern flow) inside items in

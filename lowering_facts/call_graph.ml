@@ -82,19 +82,20 @@ let direct_functions (facts : Program_facts.t) (program : program) =
   B.iter
     (fun binding (_, (f : Program_facts.top_function)) ->
       let d = f.definition in
-      let count = List.length d.parameters.names in
+      let count = List.length (Ast.parameter_bindings d.parameters) in
       let calls = List.rev (Option.value ~default:[] (B.find_opt calls binding)) in
       let singles (arguments : element list) = List.filter_map (function Single e -> Some e | Spread _ -> None) arguments in
       let is_direct : bool =
         B.find_opt named binding = B.find_opt called binding
         && (not (List.mem d.name facts.exports))
-        && d.parameters.binding = Plain
+        && (Ast.parameter_binding d.parameters) = Plain
         && List.for_all (fun (arguments : element list) -> List.length (singles arguments) = count && List.length arguments = count) calls
       in
       if is_direct then begin
         let written = Array.make count false in
+        let names = Ast.parameter_bindings d.parameters in
         Local_writes.iter
-          (fun b _ -> List.iteri (fun i _ -> if Binding.compare b (Binding.nth d.base i) = 0 then written.(i) <- true) d.parameters.names)
+          (fun b _ -> List.iteri (fun i _ -> if Binding.compare b (Binding.nth d.base i) = 0 then written.(i) <- true) names)
           d.statements;
         B.replace direct binding { arguments = Long_lists.map singles calls; written }
       end)

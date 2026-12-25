@@ -183,13 +183,13 @@ let facts (resolved : Resolve.resolved_program) =
   in
   let function_walk ~(name : string option) ?(constructed : string option) (definition : _ Ast.function_shape) =
     let outer_position = st.pattern_position in
-    (match definition.parameters.binding with
-     | Plain -> List.iter (fun (bound : Ast.parameter_name) -> name_met bound.name bound.position) definition.parameters.names
+    (match Ast.parameter_binding definition.parameters with
+     | Plain -> List.iter (fun (bound : Ast.parameter_name) -> name_met bound.name bound.position) (Ast.parameter_bindings definition.parameters)
      | Patterned _ -> ());
     locals_declared st Function_scope definition.base definition.locals;
-    List.iteri (fun index _ -> st.origins.(Binding.to_int (Binding.nth definition.base index)) <- Some Parameter) definition.parameters.names;
+    List.iteri (fun index _ -> st.origins.(Binding.to_int (Binding.nth definition.base index)) <- Some Parameter) (Ast.parameter_bindings definition.parameters);
     let parameters =
-      match definition.parameters.binding with
+      match Ast.parameter_binding definition.parameters with
       | Plain -> []
       | Patterned { items; rest } ->
         let item_tasks (item : Ast.defaulted_pattern) =

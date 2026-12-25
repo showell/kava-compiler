@@ -116,7 +116,7 @@ and function_declarations : 'name. _ -> 'name function_shape -> unit =
  fun table f ->
   List.iteri
     (fun i (p : parameter_name) -> Binding_table.replace table (Binding.nth f.base i) p.position)
-    f.parameters.names;
+    (Ast.parameter_bindings f.parameters);
   List.iter (statement_declarations table) f.statements
 
 let of_read ~exports ~keep (read : Kava_program.read) : t =

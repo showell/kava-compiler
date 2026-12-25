@@ -79,11 +79,12 @@ let () =
   in
   check "an arrow's lone parameter is at its name, Written"
     (match functions_of "(ab => ab);" with
-     | Some { parameters = { names = [ { name = "ab"; position } ]; _ }; _ } -> position = { line = 1; column = 2; offset = 1; origin = Written }
+     | Some { parameters = { each = [ Named_parameter { name = "ab"; position; _ } ]; _ }; _ } -> position = { line = 1; column = 2; offset = 1; origin = Written }
      | _ -> false);
   check "a destructured parameter's names each at its own token"
     (match functions_of "(function ([a, { k: b }]) {});" with
-     | Some { parameters = { names = [ a; b ]; _ }; _ } -> a.position.offset = 12 && b.position.offset = 20 && a.position.origin = Written
+     | Some { parameters = { each = [ Destructured_parameter _ ]; rest = None } as parameters; _ } -> (
+       match Ast.parameter_bindings parameters with [ a; b ] -> a.position.offset = 12 && b.position.offset = 20 && a.position.origin = Written | _ -> false)
      | _ -> false);
   check "a top-level expect is an item of its own"
     (match Parser.unresolved_program "let a = 1;\nexpect a === 1;\n" with
@@ -101,7 +102,7 @@ let () =
      | [ table; construct; maker ] ->
        table.position = { line = 1; column = 1; offset = 0; origin = Desugared }
        && (match construct.init with
-           | Some (Function { parameters = { names = [ this ]; _ }; position; _ }) -> this.name = "this" && this.position.origin = Desugared && position.origin = Desugared
+           | Some (Function { parameters = { each = [ Named_parameter this ]; _ }; position; _ }) -> this.name = "this" && this.position.origin = Desugared && position.origin = Desugared
            | _ -> false)
        && (match maker.init with Some (Function { position; _ }) -> position.origin = Desugared | _ -> false)
      | _ -> false);
@@ -109,7 +110,7 @@ let () =
     (match class_declarators "class A { m(x) {} }" with
      | [ table; _; _ ] -> (
        match table.init with
-       | Some (Object_lit ([ Field { value = Function { parameters = { names = [ this; x ]; _ }; _ }; _ } ], _)) ->
+       | Some (Object_lit ([ Field { value = Function { parameters = { each = [ Named_parameter this; Named_parameter x ]; _ }; _ }; _ } ], _)) ->
          this.position.origin = Desugared && x.position = { line = 1; column = 13; offset = 12; origin = Written }
        | _ -> false)
      | _ -> false);

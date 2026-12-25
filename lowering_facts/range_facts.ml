@@ -131,7 +131,7 @@ let pattern_leaves (pattern : pattern) add =
 let written_afar (statements : statement list) =
   let afar = Bindings.create 16 in
   let parameters_declared declared (f : _ function_shape) =
-    List.iteri (fun i _ -> Bindings.replace declared (Binding.nth f.base i) ()) f.parameters.names
+    List.iteri (fun i _ -> Bindings.replace declared (Binding.nth f.base i) ()) (Ast.parameter_bindings f.parameters)
   in
   let checked (f : _ function_shape) =
     let declared = Bindings.create 16 and written = Bindings.create 16 in

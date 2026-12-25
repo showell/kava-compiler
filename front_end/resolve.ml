@@ -169,11 +169,19 @@ and function_definition : 'name. scopes -> 'name Ast.js_function_shape -> 'name 
     base;
     parameters =
       {
-        definition.parameters with
-        binding =
-          (match definition.parameters.binding with
-           | Plain -> Plain
-           | Patterned { items; rest } -> Ast.Patterned { items = Long_lists.map (defaulted_pattern inner) items; rest = Option.map (pattern inner) rest });
+        each =
+          Long_lists.map
+            (fun (parameter : Ast.js_parameter) : Ast.js_parameter ->
+              match parameter with
+              | Named_parameter named -> Named_parameter { named with slot = slot inner named.name; default = Option.map (expression inner) named.default }
+              | Destructured_parameter { pattern = given; default } ->
+                Destructured_parameter { pattern = pattern inner given; default = Option.map (expression inner) default })
+            definition.parameters.each;
+        rest =
+          Option.map
+            (fun (rest : Ast.js_rest) : Ast.js_rest ->
+              match rest with Named_rest named -> Named_rest { named with slot = slot inner named.name } | Destructured_rest given -> Destructured_rest (pattern inner given))
+            definition.parameters.rest;
       };
     statements = Long_lists.map (statement inner) definition.statements;
   }

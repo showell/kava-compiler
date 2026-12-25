@@ -206,7 +206,7 @@ and plain_expression facts own ~at (e : expression) =
       arguments_checked facts own ~at:(Some position) arguments;
       let f = snd (Program_facts.Binding_table.find facts.functions binding) in
       let kinds = Program_facts.parameter_kinds f in
-      if List.length arguments > List.length f.definition.parameters.names then
+      if List.length arguments > List.length (Ast.parameter_bindings f.definition.parameters) then
         refuse "a call with more arguments than its function's parameters" (Some position);
       List.iteri
         (fun i argument ->
@@ -528,9 +528,9 @@ and plain_statement facts own ~result ~top ~at (s : statement) =
 and function_checked facts (f : declared_function) =
   let at = Some f.position in
   if f.form <> Ordinary then refuse "a method or a class's function" at;
-  (match f.parameters.binding with Plain -> () | Patterned _ -> refuse "a patterned parameter" at);
+  (match Ast.parameter_binding f.parameters with Plain -> () | Patterned _ -> refuse "a patterned parameter" at);
   let own = Program_facts.Binding_table.create 16 in
-  List.iteri (fun i _ -> Program_facts.Binding_table.replace own (Binding.nth f.base i) ()) f.parameters.names;
+  List.iteri (fun i _ -> Program_facts.Binding_table.replace own (Binding.nth f.base i) ()) (Ast.parameter_bindings f.parameters);
   Program_facts.Binding_table.iter
     (fun binding _ -> Program_facts.Binding_table.replace own binding ())
     (let t = Program_facts.Binding_table.create 16 in
@@ -538,7 +538,7 @@ and function_checked facts (f : declared_function) =
      t);
   List.iteri
     (fun i (p : parameter_name) -> kind_named facts (Binding.nth f.base i) (Some p.position))
-    f.parameters.names;
+    (Ast.parameter_bindings f.parameters);
   let result =
     match Typing_facts.Function_map.find_opt f.number facts.typing.signatures with
     | Some { result = Value shape; _ } -> Value_kind.of_shape shape

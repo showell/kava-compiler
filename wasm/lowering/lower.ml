@@ -3015,7 +3015,7 @@ let top_function shared ~order (f : Program_facts.top_function) =
             if Value_records.is_flat_binding values binding then (binding, kind, Some (Inline_layout.kinds records (object_fields kind)))
             else (binding, kind, None)
         | _ -> invalid_arg "Lower: a parameter with no kind")
-      definition.parameters.names
+      (Ast.parameter_bindings definition.parameters)
   in
   let count = List.fold_left (fun n (_, _, s) -> n + match s with Some ks -> List.length ks | None -> 1) 0 parameter_slots in
   let flat_result =

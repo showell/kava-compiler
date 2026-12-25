@@ -1054,7 +1054,7 @@ let function_body b (binding, (f : Program_facts.top_function)) : function_body 
             Program_facts.Binding_table.replace b.locals binding l;
             l
         | Static _ -> local b p.name binding)
-      (Long_lists.combine definition.parameters.names signature.parameters)
+      (Long_lists.combine (Ast.parameter_bindings definition.parameters) signature.parameters)
   in
   let calls = call_sites b definition.statements in
   b.returns <- signature.result;
@@ -1307,12 +1307,12 @@ and statement_returns_one gives (s : Ast.statement) : bool =
 let func_record (graph : Call_graph.t) i (binding, (f : Program_facts.top_function)) : func =
   let definition = f.definition in
   let position = Some definition.position in
-  (match definition.parameters.binding with
+  (match Ast.parameter_binding definition.parameters with
    | Plain -> ()
    | Patterned { rest = Some _; _ } -> refuse "a function's rest parameter" position
    | Patterned { rest = None; _ } -> refuse "a function's parameter pattern or default" position);
   let signature = match f.signature with Some s -> s | None -> refuse "a function with no signature (no type written on its parameters or result)" position in
-  if List.length signature.parameters <> List.length definition.parameters.names then refuse "a function whose signature has no entry for each parameter" position;
+  if List.length signature.parameters <> List.length (Ast.parameter_bindings definition.parameters) then refuse "a function whose signature has no entry for each parameter" position;
   let written = Inlining.written_bindings definition.statements in
   let parameters =
     Long_lists.mapi
@@ -1324,7 +1324,7 @@ let func_record (graph : Call_graph.t) i (binding, (f : Program_facts.top_functi
             match Classes.of_shape shape with
             | Some c -> { parameter_class = Static c; parameter_at = name.position; written }
             | None -> refuse "a parameter of no class (a bigint or a class instance)" (Some name.position)))
-      (Long_lists.combine signature.parameters definition.parameters.names)
+      (Long_lists.combine signature.parameters (Ast.parameter_bindings definition.parameters))
   in
   let result : held option =
     match signature.result with

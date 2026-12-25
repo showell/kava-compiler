@@ -169,7 +169,7 @@ let distinct items =
 
 let class_desugared ~name ~(parent : parent) ~(body : class_body) ~position ~(span : Ast.span) ~(next_number : Ast.function_number) : class_desugared =
   let position = desugared position in
-  let parameter_named name : Ast.parameter_name = { name; position } in
+  let parameter_named name : Ast.js_parameter = Named_parameter { name; slot = Unresolved; position; default = None } in
   let named text = Ast.Name (text, Unresolved, position) in
   let bound text = Ast.Leaf (To_name (text, Unresolved, position)) in
   let declared text init : Ast.js_declarator = { pattern = bound text; init = Some init; position = position } in
@@ -178,31 +178,25 @@ let class_desugared ~name ~(parent : parent) ~(body : class_body) ~position ~(sp
     match parent with Extends parent_class -> parent_class | Base -> { name = ""; lineage = []; methods = String_set.empty; statics = [] }
   in
   let supers = distinct body.supers in
-  let passed_on = Ast.Patterned { items = []; rest = Some (bound "#arguments") } in
+  let passed_on : Ast.js_parameters = { each = []; rest = Some (Named_rest { name = "#arguments"; slot = Unresolved; position }) } in
   let constructor : Ast.js_function_definition =
     match body.constructor with
     | Declared declared -> declared
     | Default -> (
       let plain : Ast.js_function_definition =
-        { name = None; parameters = { names = []; binding = Plain }; locals = []; base = Binding.unminted; statements = [];
+        { name = None; parameters = { each = []; rest = None }; locals = []; base = Binding.unminted; statements = [];
           captures = false; form = Ordinary; position = position; number = next_number }
       in
       match parent with
       | Base -> plain
       | Extends parent_class ->
         let forwarded = Ast.Call { callee = named (constructor_name parent_class.name); arguments = [ Ast.Single this; Spread (named "#arguments", position) ]; position; span } in
-        { plain with parameters = { names = [ parameter_named "#arguments" ]; binding = passed_on }; locals = [ "#arguments" ];
+        { plain with parameters = passed_on; locals = [ "#arguments" ];
           statements = [ Ast.Expression forwarded ] })
   in
   let with_this (definition : Ast.js_function_definition) : Ast.js_function_definition =
-    let instance_parameter : Ast.js_defaulted_pattern = { pattern = bound "this"; default = None } in
-    let binding : Ast.js_parameter_binding =
-      match definition.parameters.binding with
-      | Plain -> Plain
-      | Patterned { items; rest } -> Patterned { items = instance_parameter :: items; rest }
-    in
     { definition with
-      parameters = { names = parameter_named "this" :: definition.parameters.names; binding };
+      parameters = { definition.parameters with each = parameter_named "this" :: definition.parameters.each };
       locals = "this" :: definition.locals }
   in
   let inherited_parts, super_parts =
@@ -222,13 +216,13 @@ let class_desugared ~name ~(parent : parent) ~(body : class_body) ~position ~(sp
   in
   let methods_table = Ast.Object_lit (Long_lists.append inherited_parts (Long_lists.append own_parts super_parts), position) in
   let construct = { (with_this constructor) with name = None } in
-  let parameters, binding, forwarded =
-    match constructor.parameters.binding with
+  let parameters, forwarded =
+    let names = Ast.parameter_bindings constructor.parameters in
+    match Ast.parameter_binding constructor.parameters with
     | Plain ->
-      ( Long_lists.map (fun (parameter : Ast.parameter_name) -> parameter_named parameter.name) constructor.parameters.names,
-        Ast.Plain,
-        List.rev (List.fold_left (fun forwarded (parameter : Ast.parameter_name) -> Ast.Single (named parameter.name) :: forwarded) [] constructor.parameters.names) )
-    | Patterned _ -> ([ parameter_named "#arguments" ], passed_on, [ Ast.Spread (named "#arguments", position) ])
+      ( ({ each = Long_lists.map (fun (parameter : Ast.parameter_name) -> parameter_named parameter.name) names; rest = None } : Ast.js_parameters),
+        List.rev (List.fold_left (fun forwarded (parameter : Ast.parameter_name) -> Ast.Single (named parameter.name) :: forwarded) [] names) )
+    | Patterned _ -> (passed_on, [ Ast.Spread (named "#arguments", position) ])
   in
   let maker_number = match body.constructor with Default -> next_number + 1 | Declared _ -> next_number in
   let lineage = name :: inherited.lineage in
@@ -236,8 +230,8 @@ let class_desugared ~name ~(parent : parent) ~(body : class_body) ~position ~(sp
   let own_table = named (methods_name name) in
   let maker : Ast.js_function_definition =
     { name = Some name;
-      parameters = { names = parameters; binding };
-      locals = Long_lists.append (Long_lists.map (fun (parameter : Ast.parameter_name) -> parameter.name) parameters) [ "this" ];
+      parameters;
+      locals = Long_lists.append (Ast.parameter_names parameters) [ "this" ];
       base = Binding.unminted;
       statements =
         [ Ast.Declare (Const, [ declared "this" (Instance (lineage, own_table)) ]); Expression constructs; Return this ];

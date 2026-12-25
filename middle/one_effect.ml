@@ -83,14 +83,15 @@ and function_shape : 'name. 'name js_function_shape -> 'name function_shape =
     captures = given.captures; form = given.form; position = given.position; number = given.number }
 
 and parameters (given : js_parameters) : parameters =
-  let binding : parameter_binding =
-    match given.binding with
-    | Plain -> Plain
-    | Patterned { items; rest } ->
-      let items = Long_lists.map defaulted items in
-      Patterned { items; rest = Option.map pattern rest }
+  let each (parameter : js_parameter) : parameter =
+    match parameter with
+    | Named_parameter { name; slot; position; default } -> Named_parameter { name; slot; position; default = Option.map expression default }
+    | Destructured_parameter { pattern = bound; default } -> Destructured_parameter { pattern = pattern bound; default = Option.map expression default }
   in
-  { names = given.names; binding }
+  let rest (given : js_rest) : rest =
+    match given with Named_rest { name; slot; position } -> Named_rest { name; slot; position } | Destructured_rest bound -> Destructured_rest (pattern bound)
+  in
+  { each = Long_lists.map each given.each; rest = Option.map rest given.rest }
 
 and defaulted (given : js_defaulted_pattern) : defaulted_pattern =
   let pattern = pattern given.pattern in

@@ -346,7 +346,7 @@ let flat_parameter t f i =
   | None -> false
   | Some facts -> (
       match B.find_opt facts.functions f with
-      | Some (_, top) when not (Program_facts.is_comparator facts f) -> i < List.length top.definition.parameters.names && is_flat_binding t (Binding.nth top.definition.base i)
+      | Some (_, top) when not (Program_facts.is_comparator facts f) -> i < List.length (Ast.parameter_bindings top.definition.parameters) && is_flat_binding t (Binding.nth top.definition.base i)
       | _ -> false)
 
 let rec flat_place t (e : expression) =

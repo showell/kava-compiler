@@ -173,7 +173,7 @@ let of_program ?(is_owner = fun (_ : Binding.t) -> false) ?(counted = false) (re
     (fun (f : Program_facts.top_function) ->
       let d = f.definition in
       w.owner <- d.name;
-      List.iteri (fun i _ -> let b = Binding.nth d.base i in if is_object facts b then add_source w b From_other) d.parameters.names;
+      List.iteri (fun i _ -> let b = Binding.nth d.base i in if is_object facts b then add_source w b From_other) (Ast.parameter_bindings d.parameters);
       List.iter (statement w) d.statements)
     facts.function_order;
   w.owner <- "_start";

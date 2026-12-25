@@ -83,9 +83,17 @@ and function_shape : 'name. visitor -> 'name Ast.js_function_shape -> step =
     (fun () ->
       v.on_function_start ();
       v.on_position None f.position;
-      List.iter (fun (parameter : Ast.parameter_name) -> v.on_position (Some parameter.name) parameter.position; v.on_parameter parameter) f.parameters.names;
+      let is_bare (bound : Ast.js_pattern) : bool = match bound with Leaf (To_name _) -> true | Leaf _ | Array_pattern _ | Object_pattern _ -> false in
+      List.iter
+        (fun (parameter : Ast.js_parameter) ->
+          match parameter with
+          | Destructured_parameter { pattern = bound; _ } when is_bare bound -> raise (Broken "P1: a destructured parameter is a bare name, which is a Named_parameter")
+          | Named_parameter _ | Destructured_parameter _ -> ())
+        f.parameters.each;
+      (match f.parameters.rest with Some (Destructured_rest bound) when is_bare bound -> raise (Broken "P1: a destructured rest is a bare name, which is a Named_rest") | _ -> ());
+      List.iter (fun (parameter : Ast.parameter_name) -> v.on_position (Some parameter.name) parameter.position; v.on_parameter parameter) (Ast.parameter_bindings f.parameters);
       let parameters =
-        match f.parameters.binding with
+        match Ast.parameter_binding f.parameters with
         | Plain -> []
         | Patterned { items; rest } -> Long_lists.append (Long_lists.map (defaulted v) items) (optional_step (pattern v) rest)
       in
@@ -624,7 +632,7 @@ let check_operand_extents (tokens : Lexer.token array) index_starting (tree : As
   let rest_work rest = match rest with Some inner -> [ Walk_pattern inner ] | None -> [] in
   let function_walks : 'name. 'name Ast.js_function_shape -> body_is_operand:bool -> extent_work list =
    fun f ~body_is_operand ->
-    let parameters = match f.parameters.binding with Plain -> [] | Patterned { items; rest } -> Long_lists.append (Long_lists.concat_map defaulted_work items) (rest_work rest) in
+    let parameters = match Ast.parameter_binding f.parameters with Plain -> [] | Patterned { items; rest } -> Long_lists.append (Long_lists.concat_map defaulted_work items) (rest_work rest) in
     if body_is_operand then parameters else Long_lists.append parameters (Long_lists.map (fun s -> Walk_statement s) f.statements)
   in
   let statement_work (s : Ast.js_statement) : extent_work list =
@@ -874,7 +882,7 @@ let check_bindings (resolved : Resolve.js_resolved_program) =
       (fun () ->
         let inner = open_scope stack f.locals f.base "a function" in
         let parameters =
-          match f.parameters.binding with
+          match Ast.parameter_binding f.parameters with
           | Plain -> []
           | Patterned { items; rest } -> Long_lists.append (Long_lists.map (defaulted inner) items) (optional_step (pattern inner) rest)
         in
@@ -937,7 +945,7 @@ let check_classes (tree : Ast.js_program) (classes : Class_desugaring.class_tabl
   let met = Hashtbl.create 16 in
   let key_of_class_name = Hashtbl.create 16 in
   Class_desugaring.Offset_map.iter (fun key (entry : Class_desugaring.class_entry) -> Hashtbl.replace key_of_class_name entry.class_name key) classes;
-  let takes_this (f : Ast.js_function_definition) : bool = match f.parameters.names with first :: _ -> first.name = "this" | [] -> false in
+  let takes_this (f : Ast.js_function_definition) : bool = match (Ast.parameter_bindings f.parameters) with first :: _ -> first.name = "this" | [] -> false in
   let class_met (maker : Ast.js_function_definition) (declarators : Ast.js_declarator list) =
     let key = maker.position.offset in
     let where = Printf.sprintf "the class at %d:%d (byte %d)" maker.position.line maker.position.column key in

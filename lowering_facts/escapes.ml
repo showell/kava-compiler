@@ -697,7 +697,7 @@ let walked (context : context) (read : Kava_program.read) (facts : Program_facts
         else
           let f = functions.(i - 1) in
           { name = f.definition.name; return_node; passed = []; callees = Hashtbl.create 8; callee_order = [];
-            parameter_nodes = Array.of_list (Long_lists.mapi (fun number _ -> binding_node st i (Binding.nth f.definition.base number)) f.definition.parameters.names) });
+            parameter_nodes = Array.of_list (Long_lists.mapi (fun number _ -> binding_node st i (Binding.nth f.definition.base number)) (Ast.parameter_bindings f.definition.parameters)) });
   let units = st.units in
   List.iter
     (fun (h : Ownership_facts.held) ->
@@ -763,7 +763,7 @@ let walked (context : context) (read : Kava_program.read) (facts : Program_facts
        let parameter_at = Program_facts.Binding_table.create 16 in
        Array.iteri
          (fun i (f : Program_facts.top_function) ->
-           List.iteri (fun number _ -> Program_facts.Binding_table.replace parameter_at (Binding.nth f.definition.base number) (i + 1, number)) f.definition.parameters.names)
+           List.iteri (fun number _ -> Program_facts.Binding_table.replace parameter_at (Binding.nth f.definition.base number) (i + 1, number)) (Ast.parameter_bindings f.definition.parameters))
          functions;
        let rec is_new_block (e : expression) : bool =
          match e with

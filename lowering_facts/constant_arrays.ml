@@ -54,7 +54,7 @@ let of_program (facts : Program_facts.t) (graph : Call_graph.t) (statements : st
             (fun i _ ->
               let p = Binding.nth f.definition.base i in
               if (not direct.written.(i)) && is_integer_array facts p then B.replace parameters p (f_binding, i))
-            f.definition.parameters.names
+            (Ast.parameter_bindings f.definition.parameters)
       | None -> ())
     facts.functions;
   let is_candidate b : bool = B.mem roots b || B.mem parameters b in

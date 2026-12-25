@@ -192,7 +192,7 @@ let proved_loops (read : Kava_program.read) (facts : Program_facts.t) (escapes :
     :: Long_lists.map
          (fun (f : Program_facts.top_function) ->
            let d = f.definition in
-           (d.name, Long_lists.mapi (fun i _ -> Binding.nth d.base i) d.parameters.names, d.statements))
+           (d.name, Long_lists.mapi (fun i _ -> Binding.nth d.base i) (Ast.parameter_bindings d.parameters), d.statements))
          facts.function_order
   in
   let walked = Hashtbl.create 16 in

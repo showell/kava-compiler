@@ -545,13 +545,13 @@ end
 
 and function_made (state : state) (definition : Ast.js_function_definition) : function_made_result =
 begin
-let ready = (match definition.parameters.binding with
-| Ast.Plain -> ((List.length (definition.parameters.names)))
+let ready = (match Ast.parameter_binding definition.parameters with
+| Ast.Plain -> ((List.length ((Ast.parameter_bindings definition.parameters))))
 | Ast.Patterned (_) -> (0)) in
 let inner = ({ (state) with functions = (Rlist.append ((state).functions) (no_function_yet)); breakables = Rlist.empty; tries = Rlist.empty } : state) in
 let names = Rlist.of_list definition.locals in
 let entered = (entered_scope (inner) (({ names = names; kinds = (kinds_of (names) (definition.statements)); parameters = ready; capture = definition.captures; boxes = At_call } : layout))) in
-let taken = (match definition.parameters.binding with
+let taken = (match Ast.parameter_binding definition.parameters with
 | Ast.Plain -> (({ state = (entered : compiled).state; ops = Emitted_ops.empty; arguments = Bytecode.Each (ready) } : function_made_arguments_ops_state))
 | Ast.Patterned { items; rest } -> (begin
 let ({ state = placed; slot = packed; _ } : with_hidden_slots_result) = (with_hidden_slots ((entered : compiled).state) (1)) in

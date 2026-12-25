@@ -149,7 +149,7 @@ let decided (facts : Program_facts.t) (program : program) ~(limits : limits) ~(m
            else Inlinable);
         if verdicts.(u) = Inlinable then begin
           let written_set = written_bindings d.statements in
-          let written = Array.of_list (Long_lists.mapi (fun i _ -> B.mem written_set (Binding.nth d.base i)) d.parameters.names) in
+          let written = Array.of_list (Long_lists.mapi (fun i _ -> B.mem written_set (Binding.nth d.base i)) (Ast.parameter_bindings d.parameters)) in
           copies.(u) <- Some { callee = f; exit = exit_shape f; written }
         end
       end;

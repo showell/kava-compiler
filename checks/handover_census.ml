@@ -65,13 +65,13 @@ let tree_facts (program : Ast.program) : tree_facts =
     (match definition.position.origin with
      | Written ->
        let bindings =
-         match definition.parameters.binding with
+         match Ast.parameter_binding definition.parameters with
          | Plain ->
            List.filter_map
              (fun (p : Ast.parameter_name) ->
                if p.position.origin <> Written then None
                else Some (Option.map (fun i -> Binding.nth definition.base i) (first_index p.name definition.locals)))
-             definition.parameters.names
+             (Ast.parameter_bindings definition.parameters)
          | Patterned { items; rest } ->
            List.filter_map
              (fun (pattern : Ast.pattern) ->
@@ -83,7 +83,7 @@ let tree_facts (program : Ast.program) : tree_facts =
        in
        Hashtbl.replace facts.parameters definition.position.offset bindings
      | Desugared -> ());
-    (match definition.parameters.binding with
+    (match Ast.parameter_binding definition.parameters with
      | Plain -> ()
      | Patterned { items; rest } -> List.iter defaulted items; Option.iter pattern rest);
     List.iter statement definition.statements

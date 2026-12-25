@@ -403,12 +403,12 @@ and print_expressions printer ~parent ~field expressions =
 
 and print_function : 'name. printer -> parent:int -> field:string -> name_text:('name -> string) -> 'name Ast.js_function_shape -> unit =
  fun printer ~parent ~field ~name_text
-    ({ name = function_name; parameters = { names = parameter_names; binding }; locals = function_locals; statements = function_statements; captures = function_captures; form = function_form; position = function_position } :
+    ({ name = function_name; parameters = function_parameters; locals = function_locals; statements = function_statements; captures = function_captures; form = function_form; position = function_position } :
       _ Ast.js_function_shape) ->
   let id = print_node printer ~parent ~field "FunctionDefinition" in
   print_text printer ~parent:id ~field:"name" (name_text function_name);
-  print_texts printer ~parent:id ~field:"parameters" (Long_lists.map (fun (parameter : Ast.parameter_name) -> parameter.name) parameter_names);
-  print_parameter_binding printer ~parent:id ~field:"binding" binding;
+  print_texts printer ~parent:id ~field:"parameters" (Ast.parameter_names function_parameters);
+  print_parameter_binding printer ~parent:id ~field:"binding" (Ast.parameter_binding function_parameters);
   print_texts printer ~parent:id ~field:"names" function_locals;
   print_statements printer ~parent:id ~field:"statements" function_statements;
   print_attribute printer ~parent:id ~field:"capture" [ capture_text function_captures ];

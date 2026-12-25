@@ -22,7 +22,7 @@ let owned_declared ~name ~slot ~(at : Source_position.t) ~count ~(init : Ast.exp
     Ownership_names.declared ~name ~slot ~mode ~shape flow
 
 let added_parameters (definition : 'name Ast.function_shape) =
-  match definition.parameters.names with { name = "this"; position = { origin = Desugared; _ } } :: _ -> 1 | _ -> 0
+  match (Ast.parameter_bindings definition.parameters) with { name = "this"; position = { origin = Desugared; _ } } :: _ -> 1 | _ -> 0
 
 let parameters_held (definition : 'name Ast.function_shape) (fact : Ownership_facts.parameters option) : Ownership_facts.parameters =
   let added = added_parameters definition in
@@ -35,7 +35,7 @@ let parameters_held (definition : 'name Ast.function_shape) (fact : Ownership_fa
       shapes = (if fact.shapes = [] then [] else Long_lists.append (Long_lists.map (fun _ -> None) added_names) fact.shapes) }
 
 let maker_parameters (definition : 'name Ast.function_shape) walk : Ownership_facts.parameters option =
-  match (definition.form, definition.parameters.binding, definition.statements) with
+  match (definition.form, (Ast.parameter_binding definition.parameters), definition.statements) with
   | Makes_instances, Plain, [ _; Expression (Call { callee = Name (_, slot, _); _ }); _ ] -> (
     match Option.bind (Ownership_names.variable slot) (callee walk) with
     | Some (found : callee) ->
@@ -75,16 +75,15 @@ let hoisted_flow statements flow =
       | _ -> flow)
     flow statements
 
-let parameter_binding (definition : 'name Ast.function_shape) number =
-  match definition.parameters.binding with
-  | Plain -> if number < List.length definition.parameters.names then Some (Binding.nth definition.base number) else None
-  | Patterned { items; rest } -> (
-    let leaf =
-      match List.nth_opt items number with
-      | Some (item : Ast.defaulted_pattern) -> Some item.pattern
-      | None -> if number = List.length items then rest else None
-    in
-    match leaf with Some (Leaf (To_name (_, Local { hops = 0; binding; _ }, _))) -> Some binding | _ -> None)
+let numbered_binding (definition : 'name Ast.function_shape) number =
+  let bound (slot : Ast.slot) = match slot with Local { hops = 0; binding; _ } -> Some binding | Local _ | Global _ | Undeclared | Unresolved -> None in
+  match List.nth_opt definition.parameters.each number with
+  | Some (Named_parameter { slot; _ }) -> bound slot
+  | Some (Destructured_parameter _) -> None
+  | None -> (
+    match definition.parameters.rest with
+    | Some (Named_rest { slot; _ }) when number = List.length definition.parameters.each -> bound slot
+    | Some (Named_rest _ | Destructured_rest _) | None -> None)
 
 let parameters_tracked (definition : 'name Ast.function_shape) (fact : Ownership_facts.parameters option) lent_items (flow : flow) : flow =
   let { holds; shapes } : Ownership_facts.parameters = parameters_held definition fact in
@@ -104,7 +103,7 @@ let parameters_tracked (definition : 'name Ast.function_shape) (fact : Ownership
           | In_out, _ -> (In_out, declared)
         in
         let path =
-          match (mode, parameter_binding definition number) with
+          match (mode, numbered_binding definition number) with
           | Plain, _ | _, None -> path
           | _, Some binding ->
             let tracked = { binding; name = held.name; mode; status = Live; owner; shape } in

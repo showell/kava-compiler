@@ -71,7 +71,7 @@ let early_calls_held (resolved : Resolve.resolved_program) =
     Hashtbl.replace names number said;
     let body = Body number in
     let parameters =
-      match definition.parameters.binding with
+      match Ast.parameter_binding definition.parameters with
       | Plain -> []
       | Patterned { items; rest } ->
         Long_lists.append (Long_lists.concat_map (defaulted_tasks body ~is_written:false) items)
