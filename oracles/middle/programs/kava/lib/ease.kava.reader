@@ -99,22 +99,8 @@ argument_holds	0
 drafted	0
 contracts	Proved
 contracted_functions	0
-typed_names	2
-typed_names	0	{index=56, shape=number, text="number"}
-typed_names	1	{index=90, shape=number, text="number"}
-signatures	5
-signatures	0	{site=21, parameters=[{name="t", shape=Typed(number, "number"), rest=false}], result=Typed(number, "number")}
-signatures	1	{site=45, parameters=[{name="t", shape=Typed(number, "number"), rest=false}], result=Typed(number, "number")}
-signatures	2	{site=79, parameters=[{name="t", shape=Typed(number, "number"), rest=false}], result=Typed(number, "number")}
-signatures	3	{site=121, parameters=[{name="t", shape=Typed(number, "number"), rest=false}, {name="every", shape=Typed(number, "number"), rest=false}], result=Typed(number, "number")}
-signatures	4	{site=148, parameters=[{name="into", shape=Typed(number, "number"), rest=false}, {name="w", shape=Typed(Record([("from", number), ("to", number), ("fade_in", number), ("fade_out", number)]), "Window"), rest=false}], result=Typed(number, "number")}
-typed_parameters	7
-typed_parameters	0	{index=24, shape=number}
-typed_parameters	1	{index=48, shape=number}
-typed_parameters	2	{index=82, shape=number}
-typed_parameters	3	{index=124, shape=number}
-typed_parameters	4	{index=128, shape=number}
-typed_parameters	5	{index=151, shape=number}
-typed_parameters	6	{index=155, shape=Record([("from", number), ("to", number), ("fade_in", number), ("fade_out", number)])}
+typed_names	0
+signatures	0
+typed_parameters	0
 typed_fields	0
 tree_cuts	0

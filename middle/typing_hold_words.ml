@@ -38,8 +38,7 @@ let refusal (reader : Reader_facts.t) (resolved : Resolve.resolved_program) (sta
           declarators
       | _ -> ())
     (Ast.program_statements resolved.tree);
-  let signatures = Hashtbl.create 32 in
-  List.iter (fun (signed : Reader_facts.signature) -> Hashtbl.replace signatures signed.function_offset signed) reader.signatures;
+  let signatures = state.types.signatures in
   List.iter
     (fun (held : Reader_facts.parameter_holds) ->
       match Hashtbl.find_opt functions held.function_offset with
@@ -48,8 +47,7 @@ let refusal (reader : Reader_facts.t) (resolved : Resolve.resolved_program) (sta
         let names = List.filter (fun (named : Ast.parameter_name) -> named.position.origin = Written) written.names in
         let shapes =
           match Hashtbl.find_opt signatures held.function_offset with
-          | Some signed ->
-            Long_lists.map (fun (parameter : Reader_facts.signed_parameter) -> match parameter.shape with Typed typed -> Some typed.shape | Untyped -> None) signed.parameters
+          | Some signed -> Long_lists.map (fun (parameter : Typing_shapes.parameter_types) -> parameter.shape) signed.parameters
           | None -> []
         in
         List.iteri
@@ -77,8 +75,6 @@ let refusal (reader : Reader_facts.t) (resolved : Resolve.resolved_program) (sta
     reader.parameter_holds;
   let declared_at = Hashtbl.create 32 in
   List.iter (fun ((at : Source_position.t), binding) -> Hashtbl.replace declared_at at.offset (at, binding)) state.declared;
-  let typed_names = Hashtbl.create 32 in
-  List.iter (fun (typed : Reader_facts.typed_name) -> Hashtbl.replace typed_names typed.name_offset typed.shape) reader.typed_names;
   List.iter
     (fun (owned : Reader_facts.owned_declaration) ->
       match Hashtbl.find_opt declared_at owned.name_offset with
@@ -89,7 +85,7 @@ let refusal (reader : Reader_facts.t) (resolved : Resolve.resolved_program) (sta
           | _ -> None
         in
         let shape =
-          match (Hashtbl.find_opt typed_names owned.name_offset, variable_shape state binding) with
+          match (Hashtbl.find_opt state.types.names owned.name_offset, variable_shape state binding) with
           | Some shape, _ | None, Some shape -> Some shape
           | None, None -> literal_shape
         in
@@ -123,17 +119,17 @@ let refusal (reader : Reader_facts.t) (resolved : Resolve.resolved_program) (sta
   List.iter
     (fun offset ->
       match Hashtbl.find_opt signatures offset with
-      | Some { Reader_facts.result = Typed_result typed; _ } when Ownership_facts.is_scalar (Some typed.shape) -> (
+      | Some { Typing_shapes.result = Typed_result shape; _ } when Ownership_facts.is_scalar (Some shape) -> (
         match Tokens.index_at_offset reader.tokens offset with
         | Some index ->
           let at = (Tokens.get reader.tokens index).position in
           add
             (wrong at
                (Printf.sprintf "`own` on a result of %s does nothing, since %s is copied: drop it, `): %s`"
-                  (Typing_shapes.articled_name typed.shape) (copied (Some typed.shape)) (Kava_types.spelling typed.shape)))
+                  (Typing_shapes.articled_name shape) (copied (Some shape)) (Kava_types.spelling shape)))
         | None -> ())
       | _ -> ())
-    reader.owned_results;
+    state.types.owned_results;
   let holds = Hashtbl.create 32 in
   List.iter (fun (held : Reader_facts.argument_hold) -> Hashtbl.replace holds held.argument_offset held.hold) reader.argument_holds;
   let constants = Hashtbl.create 32 in

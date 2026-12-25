@@ -36,9 +36,7 @@ contracts	Proved
 contracted_functions	1
 contracted_functions	0	{site=0, name="f", parameters=[{name="x", shape=Typed(number, "number")}], clauses=[{word=Requires, text="x > 0", at=9}]}
 typed_names	0
-signatures	1
-signatures	0	{site=0, parameters=[{name="x", shape=Typed(number, "number"), rest=false}], result=Typed(number, "number")}
-typed_parameters	1
-typed_parameters	0	{index=3, shape=number}
+signatures	0
+typed_parameters	0
 typed_fields	0
 tree_cuts	0

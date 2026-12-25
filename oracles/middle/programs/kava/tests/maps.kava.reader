@@ -157,21 +157,8 @@ argument_holds	0
 drafted	0
 contracts	Proved
 contracted_functions	0
-typed_names	7
-typed_names	0	{index=25, shape=i64, text="i64"}
-typed_names	1	{index=75, shape=Keyed(string, i32), text="Map<string, i32>"}
-typed_names	2	{index=150, shape=Members(i64), text="Set<i64>"}
-typed_names	3	{index=177, shape=i64, text="i64"}
-typed_names	4	{index=203, shape=Keyed(string, Record([("balance", i64)])), text="Map<string, Account>"}
-typed_names	5	{index=255, shape=Keyed(string, i32), text="Map<string, i32>"}
-typed_names	6	{index=276, shape=i32, text="i32"}
-signatures	3
-signatures	0	{site=9, parameters=[{name="accounts", shape=Typed(Keyed(string, Record([("balance", i64)])), "Map<string, Account>"), rest=false}], result=Typed(i64, "i64")}
-signatures	1	{site=57, parameters=[{name="words", shape=Typed(Items(string), "string[]"), rest=false}], result=Typed(Keyed(string, i32), "Map<string, i32>")}
-signatures	2	{site=137, parameters=[{name="ids", shape=Typed(Items(i64), "i64[]"), rest=false}], result=Typed(i64, "i64")}
-typed_parameters	3
-typed_parameters	0	{index=12, shape=Keyed(string, Record([("balance", i64)]))}
-typed_parameters	1	{index=60, shape=Items(string)}
-typed_parameters	2	{index=140, shape=Items(i64)}
+typed_names	0
+signatures	0
+typed_parameters	0
 typed_fields	0
 tree_cuts	0

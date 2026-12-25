@@ -235,28 +235,8 @@ contracted_functions	0	{site=0, name="withdraw", parameters=[{name="account", sh
 contracted_functions	1	{site=77, name="sumTo", parameters=[{name="n", shape=Typed(i32, "i32")}], clauses=[{word=Requires, text="n >= 0", at=86}, {word=Ensures, text="result === n * (n + 1) / 2", at=90}]}
 contracted_functions	2	{site=186, name="", parameters=[], clauses=[{word=Requires, text="this.count > 0", at=189}]}
 contracted_functions	3	{site=487, name="", parameters=[{name="x", shape=Typed(number, "number")}], clauses=[{word=Requires, text="x >= 0", at=494}]}
-typed_names	3
-typed_names	0	{index=514, shape=i32, text="i32"}
-typed_names	1	{index=521, shape=string, text="string"}
-typed_names	2	{index=527, shape=Items(boolean), text="boolean[]"}
-signatures	8
-signatures	0	{site=0, parameters=[{name="account", shape=Typed(Record([("owner", string), ("balance", i64)]), "{ owner: string, balance: i64 }"), rest=false}, {name="amount", shape=Typed(i64, "i64"), rest=false}], result=Typed(Record([("owner", string), ("balance", i64)]), "{ owner: string, balance: i64 }")}
-signatures	1	{site=77, parameters=[{name="n", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
-signatures	2	{site=154, parameters=[{name="start", shape=Typed(number, "number"), rest=false}], result=Untyped}
-signatures	3	{site=168, parameters=[], result=Typed(number, "number")}
-signatures	4	{site=204, parameters=[{name="xs", shape=Typed(Items(number), "number[]"), rest=false}, {name="x", shape=Typed(number, "number"), rest=false}], result=Typed(Items(number), "own number[]")}
-signatures	5	{site=235, parameters=[{name="xs", shape=Typed(Items(number), "number[]"), rest=false}], result=Typed(number, "number")}
-signatures	6	{site=268, parameters=[{name="xs", shape=Typed(Items(number), "number[]"), rest=false}], result=Typed(number, "number")}
-signatures	7	{site=487, parameters=[{name="x", shape=Typed(number, "number"), rest=false}], result=Typed(number, "number")}
-typed_parameters	9
-typed_parameters	0	{index=3, shape=Record([("owner", string), ("balance", i64)])}
-typed_parameters	1	{index=15, shape=i64}
-typed_parameters	2	{index=80, shape=i32}
-typed_parameters	3	{index=156, shape=number}
-typed_parameters	4	{index=208, shape=Items(number)}
-typed_parameters	5	{index=214, shape=number}
-typed_parameters	6	{index=239, shape=Items(number)}
-typed_parameters	7	{index=271, shape=Items(number)}
-typed_parameters	8	{index=488, shape=number}
+typed_names	0
+signatures	0
+typed_parameters	0
 typed_fields	0
 tree_cuts	0

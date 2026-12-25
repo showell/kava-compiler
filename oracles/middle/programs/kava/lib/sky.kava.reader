@@ -117,20 +117,8 @@ argument_holds	0
 drafted	0
 contracts	Proved
 contracted_functions	0
-typed_names	9
-typed_names	0	{index=17, shape=Instance("V3"), text="V3"}
-typed_names	1	{index=42, shape=Instance("V3"), text="V3"}
-typed_names	2	{index=66, shape=number, text="number"}
-typed_names	3	{index=89, shape=number, text="number"}
-typed_names	4	{index=104, shape=number, text="number"}
-typed_names	5	{index=113, shape=number, text="number"}
-typed_names	6	{index=128, shape=number, text="number"}
-typed_names	7	{index=147, shape=number, text="number"}
-typed_names	8	{index=170, shape=Instance("Rgb"), text="Rgb"}
-signatures	1
-signatures	0	{site=0, parameters=[{name="cam", shape=Typed(Instance("Cam"), "Cam"), rest=false}, {name="out", shape=Typed(Items(Instance("Polygon")), "Polygon[]"), rest=false}], result=Void}
-typed_parameters	2
-typed_parameters	0	{index=3, shape=Instance("Cam")}
-typed_parameters	1	{index=7, shape=Items(Instance("Polygon"))}
+typed_names	0
+signatures	0
+typed_parameters	0
 typed_fields	0
 tree_cuts	0

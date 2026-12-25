@@ -53,9 +53,7 @@ drafted	0
 contracts	Proved
 contracted_functions	0
 typed_names	0
-signatures	1
-signatures	0	{site=0, parameters=[{name="words", shape=Typed(Items(string), "string[]"), rest=false}], result=Typed(i64, "i64")}
-typed_parameters	1
-typed_parameters	0	{index=3, shape=Items(string)}
+signatures	0
+typed_parameters	0
 typed_fields	0
 tree_cuts	0

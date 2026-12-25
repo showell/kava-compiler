@@ -407,57 +407,8 @@ argument_holds	10	{index=977, hold=InOut}
 drafted	0
 contracts	Proved
 contracted_functions	0
-typed_names	32
-typed_names	0	{index=27, shape=Items(Instance("Pixel")), text="Pixel[]"}
-typed_names	1	{index=41, shape=Items(number), text="number[]"}
-typed_names	2	{index=56, shape=Items(Instance("Pixel")), text="Pixel[]"}
-typed_names	3	{index=70, shape=Items(number), text="number[]"}
-typed_names	4	{index=87, shape=number, text="number"}
-typed_names	5	{index=94, shape=number, text="number"}
-typed_names	6	{index=101, shape=number, text="number"}
-typed_names	7	{index=124, shape=number, text="number"}
-typed_names	8	{index=148, shape=number, text="number"}
-typed_names	9	{index=163, shape=number, text="number"}
-typed_names	10	{index=251, shape=Instance("Pixel"), text="Pixel"}
-typed_names	11	{index=269, shape=i64, text="i64"}
-typed_names	12	{index=326, shape=Items(Instance("Polygon")), text="Polygon[]"}
-typed_names	13	{index=338, shape=number, text="number"}
-typed_names	14	{index=350, shape=number, text="number"}
-typed_names	15	{index=365, shape=number, text="number"}
-typed_names	16	{index=383, shape=Items(Instance("Polygon")), text="Polygon[]"}
-typed_names	17	{index=393, shape=number, text="number"}
-typed_names	18	{index=474, shape=i64, text="i64"}
-typed_names	19	{index=483, shape=number, text="number"}
-typed_names	20	{index=497, shape=number, text="number"}
-typed_names	21	{index=535, shape=i64, text="i64"}
-typed_names	22	{index=559, shape=number, text="number"}
-typed_names	23	{index=571, shape=number, text="number"}
-typed_names	24	{index=598, shape=number, text="number"}
-typed_names	25	{index=692, shape=i64, text="i64"}
-typed_names	26	{index=762, shape=Instance("Pixel"), text="Pixel"}
-typed_names	27	{index=780, shape=i64, text="i64"}
-typed_names	28	{index=823, shape=i64, text="i64"}
-typed_names	29	{index=845, shape=i64, text="i64"}
-typed_names	30	{index=906, shape=Items(Instance("Pixel")), text="Pixel[]"}
-typed_names	31	{index=920, shape=i64, text="i64"}
-signatures	4
-signatures	0	{site=0, parameters=[{name="w", shape=Typed(i64, "i64"), rest=false}, {name="h", shape=Typed(i64, "i64"), rest=false}], result=Typed(Items(Instance("Pixel")), "own Pixel[]")}
-signatures	1	{site=107, parameters=[{name="S", shape=Typed(Instance("Play"), "Play"), rest=false}, {name="wall", shape=Typed(number, "number"), rest=false}], result=Typed(number, "number")}
-signatures	2	{site=204, parameters=[{name="hold", shape=Typed(number, "number"), rest=false}, {name="share", shape=Typed(number, "number"), rest=false}, {name="n", shape=Typed(i64, "i64"), rest=false}, {name="w", shape=Typed(i64, "i64"), rest=false}, {name="h", shape=Typed(i64, "i64"), rest=false}], result=Void}
-signatures	3	{site=448, parameters=[{name="t", shape=Typed(number, "number"), rest=false}, {name="px", shape=Typed(Items(Instance("Pixel")), "Pixel[]"), rest=false}, {name="w", shape=Typed(i64, "i64"), rest=false}, {name="h", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
-typed_parameters	13
-typed_parameters	0	{index=3, shape=i64}
-typed_parameters	1	{index=7, shape=i64}
-typed_parameters	2	{index=110, shape=Instance("Play")}
-typed_parameters	3	{index=114, shape=number}
-typed_parameters	4	{index=207, shape=number}
-typed_parameters	5	{index=211, shape=number}
-typed_parameters	6	{index=215, shape=i64}
-typed_parameters	7	{index=219, shape=i64}
-typed_parameters	8	{index=223, shape=i64}
-typed_parameters	9	{index=451, shape=number}
-typed_parameters	10	{index=456, shape=Items(Instance("Pixel"))}
-typed_parameters	11	{index=462, shape=i64}
-typed_parameters	12	{index=466, shape=i64}
+typed_names	0
+signatures	0
+typed_parameters	0
 typed_fields	0
 tree_cuts	0

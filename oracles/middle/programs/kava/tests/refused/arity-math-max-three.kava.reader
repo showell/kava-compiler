@@ -34,10 +34,7 @@ argument_holds	0
 drafted	0
 contracts	Proved
 contracted_functions	0
-typed_names	3
-typed_names	0	{index=1, shape=i64, text="i64"}
-typed_names	1	{index=8, shape=i64, text="i64"}
-typed_names	2	{index=15, shape=i64, text="i64"}
+typed_names	0
 signatures	0
 typed_parameters	0
 typed_fields	0

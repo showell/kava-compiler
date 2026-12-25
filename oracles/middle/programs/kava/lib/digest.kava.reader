@@ -83,15 +83,8 @@ argument_holds	0
 drafted	0
 contracts	Proved
 contracted_functions	0
-typed_names	4
-typed_names	0	{index=17, shape=number, text="number"}
-typed_names	1	{index=24, shape=number, text="number"}
-typed_names	2	{index=31, shape=number, text="number"}
-typed_names	3	{index=38, shape=number, text="number"}
-signatures	1
-signatures	0	{site=0, parameters=[{name="t", shape=Typed(number, "number"), rest=false}, {name="polys", shape=Typed(Items(Instance("Polygon")), "Polygon[]"), rest=false}], result=Void}
-typed_parameters	2
-typed_parameters	0	{index=3, shape=number}
-typed_parameters	1	{index=7, shape=Items(Instance("Polygon"))}
+typed_names	0
+signatures	0
+typed_parameters	0
 typed_fields	0
 tree_cuts	0

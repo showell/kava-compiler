@@ -103,20 +103,8 @@ argument_holds	0
 drafted	0
 contracts	Proved
 contracted_functions	0
-typed_names	6
-typed_names	0	{index=15, shape=Record([("w", i32), ("h", i32)]), text="{ w: i32, h: i32 }"}
-typed_names	1	{index=82, shape=number, text="number"}
-typed_names	2	{index=89, shape=string, text="string"}
-typed_names	3	{index=98, shape=i32, text="i32"}
-typed_names	4	{index=113, shape=Record([("x", i32), ("y", i32)]), text="{ x: i32, y: i32 }"}
-typed_names	5	{index=135, shape=Record([("x", i32), ("y", number), ("on", boolean), ("name", string)]), text="{ x: i32, y: number, on: boolean, name: string }"}
-signatures	2
-signatures	0	{site=0, parameters=[{name="w", shape=Typed(i32, "i32"), rest=false}, {name="h", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
-signatures	1	{site=47, parameters=[{name="x", shape=Typed(i32, "i32"), rest=false}, {name="y", shape=Typed(i32, "i32"), rest=false}], result=Typed(Record([("x", i32), ("y", i32)]), "{ x: i32, y: i32 }")}
-typed_parameters	4
-typed_parameters	0	{index=3, shape=i32}
-typed_parameters	1	{index=7, shape=i32}
-typed_parameters	2	{index=50, shape=i32}
-typed_parameters	3	{index=54, shape=i32}
+typed_names	0
+signatures	0
+typed_parameters	0
 typed_fields	0
 tree_cuts	0

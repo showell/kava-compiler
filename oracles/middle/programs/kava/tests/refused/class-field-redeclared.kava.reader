@@ -38,10 +38,8 @@ drafted	0
 contracts	Proved
 contracted_functions	0
 typed_names	0
-signatures	1
-signatures	0	{site=22, parameters=[{name="a", shape=Typed(Instance("A"), "A"), rest=false}], result=Typed(i32, "i32")}
-typed_parameters	1
-typed_parameters	0	{index=25, shape=Instance("A")}
+signatures	0
+typed_parameters	0
 typed_fields	2
 typed_fields	0	{class_name="A", index=3, shape=i32, initializer={first=7, past=8}}
 typed_fields	1	{class_name="B", index=15, shape=number, initializer={first=19, past=20}}

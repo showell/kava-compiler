@@ -534,77 +534,8 @@ argument_holds	0
 drafted	0
 contracts	Proved
 contracted_functions	0
-typed_names	46
-typed_names	0	{index=13, shape=number, text="number"}
-typed_names	1	{index=22, shape=i64, text="i64"}
-typed_names	2	{index=68, shape=Items(number), text="number[]"}
-typed_names	3	{index=78, shape=Items(number), text="number[]"}
-typed_names	4	{index=90, shape=number, text="number"}
-typed_names	5	{index=122, shape=Items(number), text="number[]"}
-typed_names	6	{index=134, shape=number, text="number"}
-typed_names	7	{index=188, shape=Items(number), text="number[]"}
-typed_names	8	{index=198, shape=Items(number), text="number[]"}
-typed_names	9	{index=209, shape=number, text="number"}
-typed_names	10	{index=232, shape=number, text="number"}
-typed_names	11	{index=255, shape=Items(number), text="number[]"}
-typed_names	12	{index=267, shape=number, text="number"}
-typed_names	13	{index=332, shape=Items(number), text="number[]"}
-typed_names	14	{index=342, shape=Record([("items", Items(number)), ("count", number)]), text="{ items: number[], count: number }"}
-typed_names	15	{index=367, shape=Items(Items(number)), text="number[][]"}
-typed_names	16	{index=382, shape=number, text="number"}
-typed_names	17	{index=417, shape=Items(number), text="number[]"}
-typed_names	18	{index=429, shape=number, text="number"}
-typed_names	19	{index=452, shape=number, text="number"}
-typed_names	20	{index=511, shape=number, text="number"}
-typed_names	21	{index=553, shape=Items(number), text="number[]"}
-typed_names	22	{index=564, shape=number, text="number"}
-typed_names	23	{index=576, shape=Items(number), text="number[]"}
-typed_names	24	{index=617, shape=Items(boolean), text="boolean[]"}
-typed_names	25	{index=629, shape=number, text="number"}
-typed_names	26	{index=654, shape=Items(string), text="string[]"}
-typed_names	27	{index=666, shape=number, text="number"}
-typed_names	28	{index=689, shape=number, text="number"}
-typed_names	29	{index=745, shape=Items(Items(number)), text="number[][]"}
-typed_names	30	{index=759, shape=number, text="number"}
-typed_names	31	{index=774, shape=Items(number), text="number[]"}
-typed_names	32	{index=808, shape=number, text="number"}
-typed_names	33	{index=962, shape=Items(Record([("k0", number), ("k1", number), ("k2", number), ("k3", number), ("k4", number), ("k5", number), ("k6", number), ("k7", number), ("k8", number), ("k9", number)])), text="Wide[]"}
-typed_names	34	{index=974, shape=number, text="number"}
-typed_names	35	{index=998, shape=number, text="number"}
-typed_names	36	{index=1052, shape=Items(number), text="number[]"}
-typed_names	37	{index=1064, shape=number, text="number"}
-typed_names	38	{index=1085, shape=number, text="number"}
-typed_names	39	{index=1094, shape=number, text="number"}
-typed_names	40	{index=1109, shape=Items(number), text="number[]"}
-typed_names	41	{index=1121, shape=number, text="number"}
-typed_names	42	{index=1150, shape=Items(number), text="number[]"}
-typed_names	43	{index=1162, shape=number, text="number"}
-typed_names	44	{index=1198, shape=Items(number), text="number[]"}
-typed_names	45	{index=1210, shape=number, text="number"}
-signatures	11
-signatures	0	{site=0, parameters=[{name="a", shape=Typed(Items(number), "number[]"), rest=false}], result=Typed(number, "number")}
-signatures	1	{site=57, parameters=[{name="n", shape=Typed(number, "number"), rest=false}], result=Typed(number, "number")}
-signatures	2	{site=177, parameters=[{name="n", shape=Typed(number, "number"), rest=false}], result=Typed(number, "number")}
-signatures	3	{site=321, parameters=[{name="n", shape=Typed(number, "number"), rest=false}], result=Typed(number, "number")}
-signatures	4	{site=492, parameters=[{name="a", shape=Typed(Items(number), "number[]"), rest=false}, {name="n", shape=Typed(number, "number"), rest=false}], result=Typed(number, "number")}
-signatures	5	{site=542, parameters=[{name="n", shape=Typed(number, "number"), rest=false}], result=Typed(number, "number")}
-signatures	6	{site=606, parameters=[{name="n", shape=Typed(number, "number"), rest=false}], result=Typed(number, "number")}
-signatures	7	{site=734, parameters=[{name="n", shape=Typed(number, "number"), rest=false}], result=Typed(number, "number")}
-signatures	8	{site=879, parameters=[{name="i", shape=Typed(number, "number"), rest=false}], result=Typed(Record([("k0", number), ("k1", number), ("k2", number), ("k3", number), ("k4", number), ("k5", number), ("k6", number), ("k7", number), ("k8", number), ("k9", number)]), "Wide")}
-signatures	9	{site=951, parameters=[{name="n", shape=Typed(number, "number"), rest=false}], result=Typed(number, "number")}
-signatures	10	{site=1041, parameters=[{name="n", shape=Typed(number, "number"), rest=false}], result=Typed(number, "number")}
-typed_parameters	12
-typed_parameters	0	{index=3, shape=Items(number)}
-typed_parameters	1	{index=60, shape=number}
-typed_parameters	2	{index=180, shape=number}
-typed_parameters	3	{index=324, shape=number}
-typed_parameters	4	{index=495, shape=Items(number)}
-typed_parameters	5	{index=501, shape=number}
-typed_parameters	6	{index=545, shape=number}
-typed_parameters	7	{index=609, shape=number}
-typed_parameters	8	{index=737, shape=number}
-typed_parameters	9	{index=882, shape=number}
-typed_parameters	10	{index=954, shape=number}
-typed_parameters	11	{index=1044, shape=number}
+typed_names	0
+signatures	0
+typed_parameters	0
 typed_fields	0
 tree_cuts	0

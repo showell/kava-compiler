@@ -144,15 +144,7 @@ argument_holds	0
 drafted	0
 contracts	Proved
 contracted_functions	0
-typed_names	8
-typed_names	0	{index=1, shape=Record([("n", i32), ("ok", boolean), ("s", string), ("a", Items(i32)), ("p", Record([("q", i32)]))]), text="{ n: i32, ok: boolean, s: string, a: i32[], p: { q: i32 } }"}
-typed_names	1	{index=188, shape=i32, text="i32"}
-typed_names	2	{index=202, shape=i32, text="i32"}
-typed_names	3	{index=216, shape=i32, text="i32"}
-typed_names	4	{index=252, shape=i32, text="i32"}
-typed_names	5	{index=261, shape=i32, text="i32"}
-typed_names	6	{index=320, shape=Record([("hits", i32), ("misses", i32)]), text="{ hits: i32, misses: i32 }"}
-typed_names	7	{index=345, shape=i32, text="i32"}
+typed_names	0
 signatures	0
 typed_parameters	0
 typed_fields	0

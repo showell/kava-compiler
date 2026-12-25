@@ -151,22 +151,8 @@ argument_holds	0
 drafted	0
 contracts	Proved
 contracted_functions	0
-typed_names	7
-typed_names	0	{index=197, shape=i32, text="i32"}
-typed_names	1	{index=234, shape=Record([("count", i32)]), text="Counter"}
-typed_names	2	{index=245, shape=Record([("count", i32)]), text="Counter"}
-typed_names	3	{index=283, shape=Record([("x", i32), ("y", i32), ("inner", Record([("sum", i32)]))]), text="Made"}
-typed_names	4	{index=295, shape=Record([("x", i32), ("y", i32), ("inner", Record([("sum", i32)]))]), text="Made"}
-typed_names	5	{index=338, shape=Record([("items", Items(i32)), ("inner", Record([("sum", i32)]))]), text="Stack"}
-typed_names	6	{index=401, shape=Record([("k0", i32), ("k1", i32), ("k2", i32), ("k3", i32), ("k4", i32), ("k5", i32), ("k6", i32), ("k7", i32), ("k8", i32), ("k9", i32), ("k10", i32), ("k11", i32), ("k12", i32), ("k13", i32), ("k14", i32), ("k15", i32), ("k16", i32), ("k17", i32), ("last", string)]), text="Wide"}
-signatures	3
-signatures	0	{site=130, parameters=[{name="c", shape=Typed(Record([("count", i32)]), "Counter"), rest=false}], result=Typed(Record([("count", i32)]), "Counter")}
-signatures	1	{site=150, parameters=[{name="x", shape=Typed(i32, "i32"), rest=false}, {name="y", shape=Typed(i32, "i32"), rest=false}], result=Typed(Record([("x", i32), ("y", i32), ("inner", Record([("sum", i32)]))]), "Made")}
-signatures	2	{site=186, parameters=[{name="st", shape=Typed(Record([("items", Items(i32)), ("inner", Record([("sum", i32)]))]), "Stack"), rest=false}], result=Typed(i32, "i32")}
-typed_parameters	4
-typed_parameters	0	{index=133, shape=Record([("count", i32)])}
-typed_parameters	1	{index=153, shape=i32}
-typed_parameters	2	{index=157, shape=i32}
-typed_parameters	3	{index=189, shape=Record([("items", Items(i32)), ("inner", Record([("sum", i32)]))])}
+typed_names	0
+signatures	0
+typed_parameters	0
 typed_fields	0
 tree_cuts	0

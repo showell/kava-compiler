@@ -93,16 +93,7 @@ argument_holds	0
 drafted	0
 contracts	Proved
 contracted_functions	0
-typed_names	9
-typed_names	0	{index=1, shape=boolean, text="boolean"}
-typed_names	1	{index=8, shape=i32, text="i32"}
-typed_names	2	{index=46, shape=boolean, text="boolean"}
-typed_names	3	{index=55, shape=i32, text="i32"}
-typed_names	4	{index=95, shape=boolean, text="boolean"}
-typed_names	5	{index=104, shape=boolean, text="boolean"}
-typed_names	6	{index=155, shape=boolean, text="boolean"}
-typed_names	7	{index=164, shape=i32, text="i32"}
-typed_names	8	{index=192, shape=boolean, text="boolean"}
+typed_names	0
 signatures	0
 typed_parameters	0
 typed_fields	0

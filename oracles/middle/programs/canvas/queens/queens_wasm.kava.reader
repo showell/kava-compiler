@@ -331,29 +331,8 @@ argument_holds	2	{index=405, hold=InOut}
 drafted	0
 contracts	Proved
 contracted_functions	0
-typed_names	10
-typed_names	0	{index=1, shape=Items(string), text="string[]"}
-typed_names	1	{index=40, shape=number, text="number"}
-typed_names	2	{index=153, shape=Instance("Board"), text="Board"}
-typed_names	3	{index=163, shape=Instance("At"), text="At"}
-typed_names	4	{index=172, shape=Instance("Timed"), text="Timed"}
-typed_names	5	{index=182, shape=Items(number), text="number[]"}
-typed_names	6	{index=525, shape=Instance("Plan"), text="Plan"}
-typed_names	7	{index=535, shape=Items(number), text="number[]"}
-typed_names	8	{index=597, shape=Items(number), text="number[]"}
-typed_names	9	{index=609, shape=Items(number), text="number[]"}
-signatures	5
-signatures	0	{site=23, parameters=[{name="names", shape=Typed(Items(string), "string[]"), rest=false}, {name="name", shape=Typed(string, "string"), rest=false}], result=Typed(number, "number")}
-signatures	1	{site=75, parameters=[{name="b", shape=Typed(boolean, "boolean"), rest=false}], result=Typed(number, "number")}
-signatures	2	{site=93, parameters=[{name="out", shape=Typed(Items(number), "number[]"), rest=false}, {name="xs", shape=Typed(Items(i32), "i32[]"), rest=false}], result=Void}
-signatures	3	{site=139, parameters=[{name="t", shape=Typed(number, "number"), rest=false}], result=Typed(Items(number), "own number[]")}
-signatures	4	{site=514, parameters=[], result=Typed(Items(number), "own number[]")}
-typed_parameters	6
-typed_parameters	0	{index=26, shape=Items(string)}
-typed_parameters	1	{index=32, shape=string}
-typed_parameters	2	{index=78, shape=boolean}
-typed_parameters	3	{index=97, shape=Items(number)}
-typed_parameters	4	{index=103, shape=Items(i32)}
-typed_parameters	5	{index=142, shape=number}
+typed_names	0
+signatures	0
+typed_parameters	0
 typed_fields	0
 tree_cuts	0

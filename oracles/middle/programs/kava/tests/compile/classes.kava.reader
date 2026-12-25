@@ -29,8 +29,7 @@ drafted	0
 contracts	Proved
 contracted_functions	0
 typed_names	0
-signatures	1
-signatures	0	{site=9, parameters=[], result=Void}
+signatures	0
 typed_parameters	0
 typed_fields	1
 typed_fields	0	{class_name="Box_K", index=3, shape=i64, initializer={first=7, past=8}}

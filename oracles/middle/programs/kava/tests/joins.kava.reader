@@ -85,15 +85,7 @@ argument_holds	0
 drafted	0
 contracts	Proved
 contracted_functions	0
-typed_names	8
-typed_names	0	{index=1, shape=Items(boolean), text="boolean[]"}
-typed_names	1	{index=14, shape=Items(boolean), text="boolean[]"}
-typed_names	2	{index=38, shape=Items(boolean), text="boolean[]"}
-typed_names	3	{index=63, shape=Items(boolean), text="boolean[]"}
-typed_names	4	{index=75, shape=Items(boolean), text="boolean[]"}
-typed_names	5	{index=111, shape=Items(Record([("a", i64)])), text="{ a: i64 }[]"}
-typed_names	6	{index=130, shape=Items(Record([("a", i64)])), text="{ a: i64 }[]"}
-typed_names	7	{index=167, shape=i64, text="i64"}
+typed_names	0
 signatures	0
 typed_parameters	0
 typed_fields	0

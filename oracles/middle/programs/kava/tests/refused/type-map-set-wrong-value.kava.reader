@@ -31,8 +31,7 @@ argument_holds	0
 drafted	0
 contracts	Proved
 contracted_functions	0
-typed_names	1
-typed_names	0	{index=2, shape=Keyed(string, Items(number)), text="Map<string, number[]>"}
+typed_names	0
 signatures	0
 typed_parameters	0
 typed_fields	0

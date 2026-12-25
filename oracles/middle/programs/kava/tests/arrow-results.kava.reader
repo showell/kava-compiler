@@ -112,24 +112,8 @@ argument_holds	0
 drafted	0
 contracts	Proved
 contracted_functions	0
-typed_names	2
-typed_names	0	{index=1, shape=Items(number), text="number[]"}
-typed_names	1	{index=119, shape=Keyed(string, number), text="Map<string, number>"}
-signatures	8
-signatures	0	{site=18, parameters=[], result=Typed(boolean, "boolean")}
-signatures	1	{site=33, parameters=[{name="i", shape=Typed(i32, "i32"), rest=false}], result=Typed(number, "number")}
-signatures	2	{site=49, parameters=[{name="i", shape=Typed(i32, "i32"), rest=false}, {name="j", shape=Typed(i32, "i32"), rest=false}], result=Typed(number, "number")}
-signatures	3	{site=74, parameters=[{name="i", shape=Typed(i32, "i32"), rest=false}], result=Typed(Record([("v", number)]), "{ v: number }")}
-signatures	4	{site=100, parameters=[{name="i", shape=Typed(i32, "i32"), rest=false}], result=Typed(number, "number")}
-signatures	5	{site=145, parameters=[], result=Typed(number, "number")}
-signatures	6	{site=197, parameters=[{name="x", shape=Typed(i32, "i32"), rest=false}], result=Typed(number, "number")}
-signatures	7	{site=209, parameters=[], result=Typed(number, "number")}
-typed_parameters	6
-typed_parameters	0	{index=34, shape=i32}
-typed_parameters	1	{index=50, shape=i32}
-typed_parameters	2	{index=54, shape=i32}
-typed_parameters	3	{index=75, shape=i32}
-typed_parameters	4	{index=101, shape=i32}
-typed_parameters	5	{index=198, shape=i32}
+typed_names	0
+signatures	0
+typed_parameters	0
 typed_fields	0
 tree_cuts	0

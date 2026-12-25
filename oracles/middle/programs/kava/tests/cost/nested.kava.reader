@@ -207,25 +207,8 @@ argument_holds	0
 drafted	0
 contracts	Proved
 contracted_functions	0
-typed_names	7
-typed_names	0	{index=22, shape=i64, text="i64"}
-typed_names	1	{index=95, shape=i64, text="i64"}
-typed_names	2	{index=110, shape=i32, text="i32"}
-typed_names	3	{index=188, shape=i64, text="i64"}
-typed_names	4	{index=195, shape=Items(Items(i64)), text="i64[][]"}
-typed_names	5	{index=235, shape=Keyed(i64, Items(i64)), text="Map<i64, i64[]>"}
-typed_names	6	{index=331, shape=i64, text="i64"}
-signatures	5
-signatures	0	{site=0, parameters=[{name="grid", shape=Typed(Items(Items(i64)), "i64[][]"), rest=false}], result=Typed(i64, "i64")}
-signatures	1	{site=73, parameters=[{name="grid", shape=Typed(Items(Items(i64)), "i64[][]"), rest=false}], result=Typed(i64, "i64")}
-signatures	2	{site=166, parameters=[{name="grid", shape=Typed(Items(Items(i64)), "i64[][]"), rest=false}], result=Typed(i64, "i64")}
-signatures	3	{site=316, parameters=[{name="g", shape=Typed(Items(Items(i64)), "i64[][]"), rest=false}], result=Typed(i64, "i64")}
-signatures	4	{site=355, parameters=[{name="grid", shape=Typed(Items(Items(i64)), "i64[][]"), rest=false}], result=Typed(i64, "i64")}
-typed_parameters	5
-typed_parameters	0	{index=3, shape=Items(Items(i64))}
-typed_parameters	1	{index=76, shape=Items(Items(i64))}
-typed_parameters	2	{index=169, shape=Items(Items(i64))}
-typed_parameters	3	{index=319, shape=Items(Items(i64))}
-typed_parameters	4	{index=358, shape=Items(Items(i64))}
+typed_names	0
+signatures	0
+typed_parameters	0
 typed_fields	0
 tree_cuts	0

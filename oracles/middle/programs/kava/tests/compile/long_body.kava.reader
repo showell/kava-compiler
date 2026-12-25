@@ -51,14 +51,8 @@ argument_holds	0
 drafted	0
 contracts	Proved
 contracted_functions	0
-typed_names	2
-typed_names	0	{index=19, shape=number, text="number"}
-typed_names	1	{index=26, shape=number, text="number"}
-signatures	1
-signatures	0	{site=0, parameters=[{name="scale", shape=Typed(number, "number"), rest=false}, {name="limit", shape=Typed(number, "number"), rest=false}, {name="weight", shape=Typed(number, "number"), rest=false}], result=Typed(number, "number")}
-typed_parameters	3
-typed_parameters	0	{index=3, shape=number}
-typed_parameters	1	{index=7, shape=number}
-typed_parameters	2	{index=11, shape=number}
+typed_names	0
+signatures	0
+typed_parameters	0
 typed_fields	0
 tree_cuts	0

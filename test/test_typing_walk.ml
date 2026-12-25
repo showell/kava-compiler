@@ -112,10 +112,10 @@ let () =
 let typing_words text =
   let ok = function Ok v -> v | Error (refusal : Refusal.t) -> failwith ("a growth program refused: " ^ refusal.why) in
   let ruled = ok (Kava_program.ruled ~file:"pin.kava" text) in
-  let { Kava_program.reader; tree; bindings; _ } = ruled.owned in
+  let { Kava_program.reader; types; tree; bindings; _ } = ruled.owned in
   Gc.full_major ();
   let before = Gc.allocated_bytes () in
-  ignore (ok (Typing.proved_program reader tree ~written_methods:bindings.written_methods));
+  ignore (ok (Typing.proved_program reader ~types tree ~written_methods:bindings.written_methods));
   (Gc.allocated_bytes () -. before) /. float_of_int (Sys.word_size / 8)
 
 let () =

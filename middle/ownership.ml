@@ -73,8 +73,8 @@ let builtin_method_names =
 
 let is_builtin_method name : bool = Hashtbl.mem builtin_method_names name
 
-let found_with_spends (reader : Reader_facts.t) (resolved : Resolve.resolved_program) ~(uses : Global_uses.t) =
-  let facts = Ownership_facts.facts reader in
+let found_with_spends (reader : Reader_facts.t) (types : Tree_types.t) (resolved : Resolve.resolved_program) ~(uses : Global_uses.t) =
+  let facts = Ownership_facts.facts reader types in
   let classes =
     Ownership_classes.of_program resolved reader
       ~is_owned_result:(fun position -> (Ownership_facts.result_at facts position).is_owned)
@@ -115,4 +115,4 @@ let found_with_spends (reader : Reader_facts.t) (resolved : Resolve.resolved_pro
       | None -> Ok (Ownership_paths.found walk, Ownership_paths.owned_spends walk))
   with Ownership_names.Refused refusal -> Error refusal
 
-let found reader resolved ~uses = Result.map fst (found_with_spends reader resolved ~uses)
+let found reader types resolved ~uses = Result.map fst (found_with_spends reader types resolved ~uses)

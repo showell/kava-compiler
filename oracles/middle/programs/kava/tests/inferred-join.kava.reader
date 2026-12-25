@@ -57,13 +57,8 @@ argument_holds	0
 drafted	0
 contracts	Proved
 contracted_functions	0
-typed_names	2
-typed_names	0	{index=20, shape=string, text="string"}
-typed_names	1	{index=40, shape=string, text="string"}
-signatures	1
-signatures	0	{site=0, parameters=[{name="word", shape=Typed(string, "string"), rest=false}, {name="c", shape=Typed(boolean, "boolean"), rest=false}], result=Typed(string, "string")}
-typed_parameters	2
-typed_parameters	0	{index=3, shape=string}
-typed_parameters	1	{index=7, shape=boolean}
+typed_names	0
+signatures	0
+typed_parameters	0
 typed_fields	0
 tree_cuts	0

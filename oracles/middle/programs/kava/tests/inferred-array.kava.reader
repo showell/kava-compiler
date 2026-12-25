@@ -82,15 +82,8 @@ argument_holds	0
 drafted	0
 contracts	Proved
 contracted_functions	0
-typed_names	2
-typed_names	0	{index=11, shape=i64, text="i64"}
-typed_names	1	{index=31, shape=i64, text="i64"}
-signatures	2
-signatures	0	{site=0, parameters=[{name="n", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
-signatures	1	{site=53, parameters=[{name="a", shape=Typed(i32, "i32"), rest=false}, {name="b", shape=Typed(i32, "i32"), rest=false}], result=Typed(i64, "i64")}
-typed_parameters	3
-typed_parameters	0	{index=3, shape=i64}
-typed_parameters	1	{index=56, shape=i32}
-typed_parameters	2	{index=60, shape=i32}
+typed_names	0
+signatures	0
+typed_parameters	0
 typed_fields	0
 tree_cuts	0

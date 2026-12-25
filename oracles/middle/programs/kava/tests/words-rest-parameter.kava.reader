@@ -49,12 +49,8 @@ argument_holds	0
 drafted	0
 contracts	Proved
 contracted_functions	0
-typed_names	1
-typed_names	0	{index=48, shape=Items(i64), text="i64[]"}
-signatures	2
-signatures	0	{site=0, parameters=[{name="xs", shape=Typed(Items(i64), "i64[]"), rest=true}], result=Typed(i64, "i64")}
-signatures	1	{site=40, parameters=[], result=Void}
-typed_parameters	1
-typed_parameters	0	{index=4, shape=Items(i64)}
+typed_names	0
+signatures	0
+typed_parameters	0
 typed_fields	0
 tree_cuts	0

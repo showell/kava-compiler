@@ -99,14 +99,7 @@ argument_holds	1	{index=65, hold=Owned}
 drafted	0
 contracts	Proved
 contracted_functions	0
-typed_names	7
-typed_names	0	{index=2, shape=Keyed(string, Items(number)), text="Map<string, number[]>"}
-typed_names	1	{index=20, shape=Items(number), text="number[]"}
-typed_names	2	{index=34, shape=Items(number), text="number[]"}
-typed_names	3	{index=69, shape=i64, text="i64"}
-typed_names	4	{index=97, shape=i64, text="i64"}
-typed_names	5	{index=120, shape=i64, text="i64"}
-typed_names	6	{index=144, shape=Items(number), text="number[]"}
+typed_names	0
 signatures	0
 typed_parameters	0
 typed_fields	0

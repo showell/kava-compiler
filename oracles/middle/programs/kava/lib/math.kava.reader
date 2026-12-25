@@ -493,77 +493,8 @@ argument_holds	0
 drafted	0
 contracts	Proved
 contracted_functions	0
-typed_names	42
-typed_names	0	{index=1, shape=number, text="number"}
-typed_names	1	{index=8, shape=number, text="number"}
-typed_names	2	{index=15, shape=number, text="number"}
-typed_names	3	{index=22, shape=number, text="number"}
-typed_names	4	{index=29, shape=number, text="number"}
-typed_names	5	{index=36, shape=number, text="number"}
-typed_names	6	{index=43, shape=number, text="number"}
-typed_names	7	{index=50, shape=number, text="number"}
-typed_names	8	{index=57, shape=number, text="number"}
-typed_names	9	{index=74, shape=number, text="number"}
-typed_names	10	{index=81, shape=number, text="number"}
-typed_names	11	{index=105, shape=number, text="number"}
-typed_names	12	{index=191, shape=number, text="number"}
-typed_names	13	{index=203, shape=number, text="number"}
-typed_names	14	{index=220, shape=number, text="number"}
-typed_names	15	{index=227, shape=number, text="number"}
-typed_names	16	{index=234, shape=number, text="number"}
-typed_names	17	{index=325, shape=number, text="number"}
-typed_names	18	{index=332, shape=number, text="number"}
-typed_names	19	{index=419, shape=number, text="number"}
-typed_names	20	{index=436, shape=number, text="number"}
-typed_names	21	{index=445, shape=number, text="number"}
-typed_names	22	{index=452, shape=number, text="number"}
-typed_names	23	{index=459, shape=number, text="number"}
-typed_names	24	{index=579, shape=number, text="number"}
-typed_names	25	{index=633, shape=number, text="number"}
-typed_names	26	{index=642, shape=number, text="number"}
-typed_names	27	{index=649, shape=number, text="number"}
-typed_names	28	{index=656, shape=number, text="number"}
-typed_names	29	{index=714, shape=number, text="number"}
-typed_names	30	{index=723, shape=number, text="number"}
-typed_names	31	{index=730, shape=number, text="number"}
-typed_names	32	{index=737, shape=number, text="number"}
-typed_names	33	{index=817, shape=number, text="number"}
-typed_names	34	{index=829, shape=number, text="number"}
-typed_names	35	{index=846, shape=number, text="number"}
-typed_names	36	{index=855, shape=number, text="number"}
-typed_names	37	{index=1051, shape=number, text="number"}
-typed_names	38	{index=1060, shape=number, text="number"}
-typed_names	39	{index=1067, shape=number, text="number"}
-typed_names	40	{index=1074, shape=number, text="number"}
-typed_names	41	{index=1081, shape=number, text="number"}
-signatures	12
-signatures	0	{site=63, parameters=[{name="k", shape=Typed(number, "number"), rest=false}], result=Typed(number, "number")}
-signatures	1	{site=152, parameters=[{name="x", shape=Typed(number, "number"), rest=false}], result=Typed(number, "number")}
-signatures	2	{site=277, parameters=[{name="x", shape=Typed(number, "number"), rest=false}], result=Typed(number, "number")}
-signatures	3	{site=503, parameters=[{name="x", shape=Typed(number, "number"), rest=false}, {name="y", shape=Typed(number, "number"), rest=false}], result=Typed(number, "number")}
-signatures	4	{site=622, parameters=[{name="r", shape=Typed(number, "number"), rest=false}], result=Typed(number, "number")}
-signatures	5	{site=703, parameters=[{name="r", shape=Typed(number, "number"), rest=false}], result=Typed(number, "number")}
-signatures	6	{site=784, parameters=[{name="x", shape=Typed(number, "number"), rest=false}, {name="shift", shape=Typed(number, "number"), rest=false}], result=Typed(number, "number")}
-signatures	7	{site=915, parameters=[{name="x", shape=Typed(number, "number"), rest=false}], result=Typed(number, "number")}
-signatures	8	{site=934, parameters=[{name="x", shape=Typed(number, "number"), rest=false}], result=Typed(number, "number")}
-signatures	9	{site=953, parameters=[{name="x", shape=Typed(number, "number"), rest=false}], result=Typed(number, "number")}
-signatures	10	{site=975, parameters=[{name="x", shape=Typed(number, "number"), rest=false}], result=Typed(number, "number")}
-signatures	11	{site=1127, parameters=[{name="y", shape=Typed(number, "number"), rest=false}, {name="x", shape=Typed(number, "number"), rest=false}], result=Typed(number, "number")}
-typed_parameters	15
-typed_parameters	0	{index=66, shape=number}
-typed_parameters	1	{index=155, shape=number}
-typed_parameters	2	{index=280, shape=number}
-typed_parameters	3	{index=506, shape=number}
-typed_parameters	4	{index=510, shape=number}
-typed_parameters	5	{index=625, shape=number}
-typed_parameters	6	{index=706, shape=number}
-typed_parameters	7	{index=787, shape=number}
-typed_parameters	8	{index=791, shape=number}
-typed_parameters	9	{index=918, shape=number}
-typed_parameters	10	{index=937, shape=number}
-typed_parameters	11	{index=956, shape=number}
-typed_parameters	12	{index=978, shape=number}
-typed_parameters	13	{index=1130, shape=number}
-typed_parameters	14	{index=1134, shape=number}
+typed_names	0
+signatures	0
+typed_parameters	0
 typed_fields	0
 tree_cuts	0

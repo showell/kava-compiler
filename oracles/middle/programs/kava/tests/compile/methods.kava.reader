@@ -54,22 +54,8 @@ drafted	0
 contracts	Proved
 contracted_functions	0
 typed_names	0
-signatures	2
-signatures	0	{site=9, parameters=[{name="a", shape=Typed(i64, "i64"), rest=false}, {name="b", shape=Typed(i64, "i64"), rest=false}, {name="c", shape=Typed(i64, "i64"), rest=false}, {name="d", shape=Typed(i64, "i64"), rest=false}, {name="e", shape=Typed(i64, "i64"), rest=false}, {name="f", shape=Typed(i64, "i64"), rest=false}], result=Void}
-signatures	1	{site=39, parameters=[{name="a", shape=Typed(i64, "i64"), rest=false}, {name="b", shape=Typed(i64, "i64"), rest=false}, {name="c", shape=Typed(i64, "i64"), rest=false}, {name="d", shape=Typed(i64, "i64"), rest=false}, {name="e", shape=Typed(i64, "i64"), rest=false}, {name="f", shape=Typed(i64, "i64"), rest=false}], result=Void}
-typed_parameters	12
-typed_parameters	0	{index=11, shape=i64}
-typed_parameters	1	{index=15, shape=i64}
-typed_parameters	2	{index=19, shape=i64}
-typed_parameters	3	{index=23, shape=i64}
-typed_parameters	4	{index=27, shape=i64}
-typed_parameters	5	{index=31, shape=i64}
-typed_parameters	6	{index=41, shape=i64}
-typed_parameters	7	{index=45, shape=i64}
-typed_parameters	8	{index=49, shape=i64}
-typed_parameters	9	{index=53, shape=i64}
-typed_parameters	10	{index=57, shape=i64}
-typed_parameters	11	{index=61, shape=i64}
+signatures	0
+typed_parameters	0
 typed_fields	1
 typed_fields	0	{class_name="Gauge", index=3, shape=i64, initializer={first=7, past=8}}
 tree_cuts	2

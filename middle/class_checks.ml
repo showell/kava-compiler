@@ -28,17 +28,6 @@ let token_text (reader : Reader_facts.t) index = Tokens.one_line reader.tokens r
 
 let field_owner (field : Reader_facts.typed_field) = Option.value field.class_name ~default:""
 
-let function_types (signature : Reader_facts.signature) : Typing_shapes.function_types =
-  { name = None;
-    parameters =
-      Long_lists.map
-        (fun (parameter : Reader_facts.signed_parameter) : Typing_shapes.parameter_types ->
-          { name = (match parameter.name with Named name -> name | Patterned -> "");
-            shape = (match parameter.shape with Typed typed -> Some typed.shape | Untyped -> None);
-            is_rest = parameter.is_rest })
-        signature.parameters;
-    result = (match signature.result with Typed_result typed -> Typed_result typed.shape | Void_result -> Void_result | Untyped_result -> Untyped_result) }
-
 type own = Own_field of Kava_types.shape | Own_method of Source_position.t
 
 let override_checked classes signatures ~class_name ~member_name ~own ~(position : Source_position.t) =
@@ -91,30 +80,13 @@ let field_value_checked (reader : Reader_facts.t) (field : Reader_facts.typed_fi
       | _ -> refused here (Field_unliteral { owner = field_owner field; field_name; shape = field.shape; written })
     end)
 
-let checked (reader : Reader_facts.t) (resolved : Resolve.resolved_program) =
-  let placed_newest_first =
-    List.fold_left (fun placed (typed : Reader_facts.typed_name) -> (typed.shape, Offset typed.name_offset) :: placed) [] reader.typed_names
+let checked (reader : Reader_facts.t) (types : Tree_types.t) (resolved : Resolve.resolved_program) =
+  let mentioned = Long_lists.map (fun (mention : Tree_types.mention) -> (mention.shape, Offset mention.offset, mention.offset)) types.mentions in
+  let fielded =
+    Long_lists.map (fun (field : Reader_facts.typed_field) -> (field.shape, Token field.name_index, Tokens.start_offset reader.tokens field.name_index)) reader.typed_fields
   in
-  let placed_newest_first =
-    List.fold_left
-      (fun placed (signature : Reader_facts.signature) ->
-        let at = Offset signature.function_offset in
-        let placed =
-          List.fold_left
-            (fun placed (parameter : Reader_facts.signed_parameter) -> match parameter.shape with Typed typed -> (typed.shape, at) :: placed | Untyped -> placed)
-            placed signature.parameters
-        in
-        match signature.result with Typed_result typed -> (typed.shape, at) :: placed | Void_result | Untyped_result -> placed)
-      placed_newest_first reader.signatures
-  in
-  let placed_newest_first =
-    List.fold_left (fun placed (field : Reader_facts.typed_field) -> (field.shape, Token field.name_index) :: placed) placed_newest_first reader.typed_fields
-  in
-  let places =
-    List.fold_left
-      (fun places (shape, at) -> List.fold_left (fun places class_name -> (class_name, at) :: places) places (List.rev (classes_named shape)))
-      [] placed_newest_first
-  in
+  let placed = List.stable_sort (fun (_, _, one) (_, _, other) -> Int.compare one other) (Long_lists.append mentioned fielded) in
+  let places = Long_lists.concat_map (fun (shape, at, _) -> Long_lists.map (fun class_name -> (class_name, at)) (classes_named shape)) placed in
   let fields =
     Long_lists.map
       (fun (field : Reader_facts.typed_field) : Class_table.declared_field ->
@@ -123,7 +95,7 @@ let checked (reader : Reader_facts.t) (resolved : Resolve.resolved_program) =
   in
   let classes =
     Class_table.table (Ast.as_block resolved.tree) resolved.classes ~fields ~mentioned:(Long_lists.map fst places)
-      ~signed:(Long_lists.map (fun (signature : Reader_facts.signature) -> signature.function_offset) reader.signatures)
+      ~signed:(Hashtbl.fold (fun offset _ signed -> offset :: signed) types.signatures [])
   in
   List.iter
     (fun (class_name, at) ->
@@ -133,23 +105,18 @@ let checked (reader : Reader_facts.t) (resolved : Resolve.resolved_program) =
       if Class_table.class_named classes class_name = None then refused position (Class_missing class_name))
     places;
   List.iter (field_value_checked reader) reader.typed_fields;
-  let signatures = Hashtbl.create 16 in
-  List.iter
-    (fun (signature : Reader_facts.signature) ->
-      if not (Hashtbl.mem signatures signature.function_offset) then Hashtbl.replace signatures signature.function_offset (function_types signature))
-    reader.signatures;
   List.iter
     (fun (field : Reader_facts.typed_field) ->
-      override_checked classes signatures ~class_name:(field_owner field) ~member_name:(token_text reader field.name_index) ~own:(Own_field field.shape)
+      override_checked classes types.signatures ~class_name:(field_owner field) ~member_name:(token_text reader field.name_index) ~own:(Own_field field.shape)
         ~position:(Tokens.get reader.tokens field.name_index).position)
     reader.typed_fields;
   List.iter
     (fun (facts : Class_table.class_facts) ->
       List.iter
         (fun (place : Class_table.method_place) ->
-          override_checked classes signatures ~class_name:facts.class_name ~member_name:place.method_name ~own:(Own_method place.position) ~position:place.position)
+          override_checked classes types.signatures ~class_name:facts.class_name ~member_name:place.method_name ~own:(Own_method place.position) ~position:place.position)
         facts.methods)
     (Class_table.classes_in_order classes);
   classes
 
-let checked_classes reader resolved = match checked reader resolved with classes -> Ok classes | exception Refused refusal -> Error refusal
+let checked_classes reader types resolved = match checked reader types resolved with classes -> Ok classes | exception Refused refusal -> Error refusal

@@ -191,34 +191,8 @@ contracted_functions	4	{site=129, name="below", parameters=[{name="x", shape=Typ
 contracted_functions	5	{site=153, name="rewritten", parameters=[{name="x", shape=Typed(i64, "i64")}], clauses=[{word=Requires, text="0 <= x", at=162}]}
 contracted_functions	6	{site=179, name="atLeastZero", parameters=[{name="a", shape=Typed(i64, "i64")}], clauses=[{word=Ensures, text="result >= 0", at=188}]}
 contracted_functions	7	{site=216, name="leaf", parameters=[{name="x", shape=Typed(i64, "i64")}], clauses=[{word=Requires, text="0 <= x", at=225}]}
-typed_names	3
-typed_names	0	{index=194, shape=i64, text="i64"}
-typed_names	1	{index=247, shape=i64, text="i64"}
-typed_names	2	{index=256, shape=i64, text="i64"}
-signatures	10
-signatures	0	{site=0, parameters=[{name="x", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
-signatures	1	{site=20, parameters=[{name="x", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
-signatures	2	{site=36, parameters=[{name="x", shape=Typed(i64, "i64"), rest=false}, {name="y", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
-signatures	3	{site=72, parameters=[{name="x", shape=Typed(i64, "i64"), rest=false}, {name="y", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
-signatures	4	{site=104, parameters=[{name="x", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
-signatures	5	{site=129, parameters=[{name="x", shape=Typed(i64, "i64"), rest=false}, {name="y", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
-signatures	6	{site=153, parameters=[{name="x", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
-signatures	7	{site=179, parameters=[{name="a", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
-signatures	8	{site=216, parameters=[{name="x", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
-signatures	9	{site=236, parameters=[{name="n", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
-typed_parameters	13
-typed_parameters	0	{index=3, shape=i64}
-typed_parameters	1	{index=23, shape=i64}
-typed_parameters	2	{index=39, shape=i64}
-typed_parameters	3	{index=43, shape=i64}
-typed_parameters	4	{index=75, shape=i64}
-typed_parameters	5	{index=79, shape=i64}
-typed_parameters	6	{index=107, shape=i64}
-typed_parameters	7	{index=132, shape=i64}
-typed_parameters	8	{index=136, shape=i64}
-typed_parameters	9	{index=156, shape=i64}
-typed_parameters	10	{index=182, shape=i64}
-typed_parameters	11	{index=219, shape=i64}
-typed_parameters	12	{index=239, shape=i64}
+typed_names	0
+signatures	0
+typed_parameters	0
 typed_fields	0
 tree_cuts	0

@@ -123,19 +123,8 @@ argument_holds	0
 drafted	0
 contracts	Proved
 contracted_functions	0
-typed_names	2
-typed_names	0	{index=357, shape=string, text="string"}
-typed_names	1	{index=389, shape=string, text="string"}
-signatures	3
-signatures	0	{site=0, parameters=[{name="a", shape=Typed(string, "string"), rest=false}, {name="b", shape=Typed(string, "string"), rest=false}], result=Typed(string, "string")}
-signatures	1	{site=308, parameters=[{name="a", shape=Typed(string, "string"), rest=false}, {name="b", shape=Typed(string, "string"), rest=false}], result=Typed(string, "string")}
-signatures	2	{site=332, parameters=[{name="a", shape=Typed(string, "string"), rest=false}, {name="b", shape=Typed(string, "string"), rest=false}], result=Typed(string, "string")}
-typed_parameters	6
-typed_parameters	0	{index=3, shape=string}
-typed_parameters	1	{index=7, shape=string}
-typed_parameters	2	{index=311, shape=string}
-typed_parameters	3	{index=315, shape=string}
-typed_parameters	4	{index=335, shape=string}
-typed_parameters	5	{index=339, shape=string}
+typed_names	0
+signatures	0
+typed_parameters	0
 typed_fields	0
 tree_cuts	0

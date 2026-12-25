@@ -474,67 +474,8 @@ argument_holds	0
 drafted	0
 contracts	Proved
 contracted_functions	0
-typed_names	15
-typed_names	0	{index=355, shape=number, text="number"}
-typed_names	1	{index=531, shape=number, text="number"}
-typed_names	2	{index=540, shape=number, text="number"}
-typed_names	3	{index=550, shape=Record([("x", number), ("y", number), ("z", number)]), text="V3"}
-typed_names	4	{index=831, shape=number, text="number"}
-typed_names	5	{index=852, shape=Record([("x", number), ("y", number), ("z", number)]), text="V3"}
-typed_names	6	{index=884, shape=Record([("x", number), ("y", number), ("z", number)]), text="V3"}
-typed_names	7	{index=925, shape=Record([("x", number), ("y", number), ("z", number)]), text="V3"}
-typed_names	8	{index=937, shape=number, text="number"}
-typed_names	9	{index=1021, shape=Record([("x", number), ("y", number), ("z", number)]), text="V3"}
-typed_names	10	{index=1046, shape=Record([("x", number), ("y", number), ("z", number)]), text="V3"}
-typed_names	11	{index=1089, shape=Record([("x", number), ("y", number), ("z", number)]), text="V3"}
-typed_names	12	{index=1103, shape=Record([("x", number), ("y", number), ("z", number)]), text="V3"}
-typed_names	13	{index=1117, shape=Record([("x", number), ("y", number), ("z", number)]), text="V3"}
-typed_names	14	{index=1131, shape=Record([("x", number), ("y", number), ("z", number)]), text="V3"}
-signatures	16
-signatures	0	{site=38, parameters=[{name="x", shape=Typed(number, "number"), rest=false}, {name="y", shape=Typed(number, "number"), rest=false}, {name="z", shape=Typed(number, "number"), rest=false}], result=Typed(Record([("x", number), ("y", number), ("z", number)]), "V3")}
-signatures	1	{site=72, parameters=[{name="a", shape=Typed(Record([("x", number), ("y", number), ("z", number)]), "V3"), rest=false}, {name="b", shape=Typed(Record([("x", number), ("y", number), ("z", number)]), "V3"), rest=false}], result=Typed(Record([("x", number), ("y", number), ("z", number)]), "V3")}
-signatures	2	{site=120, parameters=[{name="a", shape=Typed(Record([("x", number), ("y", number), ("z", number)]), "V3"), rest=false}, {name="b", shape=Typed(Record([("x", number), ("y", number), ("z", number)]), "V3"), rest=false}], result=Typed(Record([("x", number), ("y", number), ("z", number)]), "V3")}
-signatures	3	{site=168, parameters=[{name="a", shape=Typed(Record([("x", number), ("y", number), ("z", number)]), "V3"), rest=false}, {name="k", shape=Typed(number, "number"), rest=false}], result=Typed(Record([("x", number), ("y", number), ("z", number)]), "V3")}
-signatures	4	{site=210, parameters=[{name="a", shape=Typed(Record([("x", number), ("y", number), ("z", number)]), "V3"), rest=false}, {name="b", shape=Typed(Record([("x", number), ("y", number), ("z", number)]), "V3"), rest=false}], result=Typed(number, "number")}
-signatures	5	{site=250, parameters=[{name="a", shape=Typed(Record([("x", number), ("y", number), ("z", number)]), "V3"), rest=false}, {name="b", shape=Typed(Record([("x", number), ("y", number), ("z", number)]), "V3"), rest=false}], result=Typed(Record([("x", number), ("y", number), ("z", number)]), "V3")}
-signatures	6	{site=322, parameters=[{name="a", shape=Typed(Record([("x", number), ("y", number), ("z", number)]), "V3"), rest=false}], result=Typed(number, "number")}
-signatures	7	{site=344, parameters=[{name="a", shape=Typed(Record([("x", number), ("y", number), ("z", number)]), "V3"), rest=false}], result=Typed(Record([("x", number), ("y", number), ("z", number)]), "V3")}
-signatures	8	{site=413, parameters=[{name="a", shape=Typed(Record([("x", number), ("y", number), ("z", number)]), "V3"), rest=false}, {name="b", shape=Typed(Record([("x", number), ("y", number), ("z", number)]), "V3"), rest=false}, {name="s", shape=Typed(number, "number"), rest=false}], result=Typed(Record([("x", number), ("y", number), ("z", number)]), "V3")}
-signatures	9	{site=489, parameters=[], result=Typed(Record([("x", number), ("y", number), ("z", number), ("w", number)]), "Quat")}
-signatures	10	{site=516, parameters=[{name="axis", shape=Typed(Record([("x", number), ("y", number), ("z", number)]), "V3"), rest=false}, {name="angle", shape=Typed(number, "number"), rest=false}], result=Typed(Record([("x", number), ("y", number), ("z", number), ("w", number)]), "Quat")}
-signatures	11	{site=594, parameters=[{name="yaw", shape=Typed(number, "number"), rest=false}], result=Typed(Record([("x", number), ("y", number), ("z", number), ("w", number)]), "Quat")}
-signatures	12	{site=620, parameters=[{name="a", shape=Typed(Record([("x", number), ("y", number), ("z", number), ("w", number)]), "Quat"), rest=false}, {name="b", shape=Typed(Record([("x", number), ("y", number), ("z", number), ("w", number)]), "Quat"), rest=false}], result=Typed(Record([("x", number), ("y", number), ("z", number), ("w", number)]), "Quat")}
-signatures	13	{site=775, parameters=[{name="q", shape=Typed(Record([("x", number), ("y", number), ("z", number), ("w", number)]), "Quat"), rest=false}], result=Typed(Record([("x", number), ("y", number), ("z", number), ("w", number)]), "Quat")}
-signatures	14	{site=816, parameters=[{name="a", shape=Typed(Record([("x", number), ("y", number), ("z", number)]), "V3"), rest=false}, {name="b", shape=Typed(Record([("x", number), ("y", number), ("z", number)]), "V3"), rest=false}], result=Typed(Record([("x", number), ("y", number), ("z", number), ("w", number)]), "Quat")}
-signatures	15	{site=1006, parameters=[{name="v", shape=Typed(Record([("x", number), ("y", number), ("z", number)]), "V3"), rest=false}, {name="q", shape=Typed(Record([("x", number), ("y", number), ("z", number), ("w", number)]), "Quat"), rest=false}], result=Typed(Record([("x", number), ("y", number), ("z", number)]), "V3")}
-typed_parameters	28
-typed_parameters	0	{index=41, shape=number}
-typed_parameters	1	{index=45, shape=number}
-typed_parameters	2	{index=49, shape=number}
-typed_parameters	3	{index=75, shape=Record([("x", number), ("y", number), ("z", number)])}
-typed_parameters	4	{index=79, shape=Record([("x", number), ("y", number), ("z", number)])}
-typed_parameters	5	{index=123, shape=Record([("x", number), ("y", number), ("z", number)])}
-typed_parameters	6	{index=127, shape=Record([("x", number), ("y", number), ("z", number)])}
-typed_parameters	7	{index=171, shape=Record([("x", number), ("y", number), ("z", number)])}
-typed_parameters	8	{index=175, shape=number}
-typed_parameters	9	{index=213, shape=Record([("x", number), ("y", number), ("z", number)])}
-typed_parameters	10	{index=217, shape=Record([("x", number), ("y", number), ("z", number)])}
-typed_parameters	11	{index=253, shape=Record([("x", number), ("y", number), ("z", number)])}
-typed_parameters	12	{index=257, shape=Record([("x", number), ("y", number), ("z", number)])}
-typed_parameters	13	{index=325, shape=Record([("x", number), ("y", number), ("z", number)])}
-typed_parameters	14	{index=347, shape=Record([("x", number), ("y", number), ("z", number)])}
-typed_parameters	15	{index=416, shape=Record([("x", number), ("y", number), ("z", number)])}
-typed_parameters	16	{index=420, shape=Record([("x", number), ("y", number), ("z", number)])}
-typed_parameters	17	{index=424, shape=number}
-typed_parameters	18	{index=519, shape=Record([("x", number), ("y", number), ("z", number)])}
-typed_parameters	19	{index=523, shape=number}
-typed_parameters	20	{index=597, shape=number}
-typed_parameters	21	{index=623, shape=Record([("x", number), ("y", number), ("z", number), ("w", number)])}
-typed_parameters	22	{index=627, shape=Record([("x", number), ("y", number), ("z", number), ("w", number)])}
-typed_parameters	23	{index=778, shape=Record([("x", number), ("y", number), ("z", number), ("w", number)])}
-typed_parameters	24	{index=819, shape=Record([("x", number), ("y", number), ("z", number)])}
-typed_parameters	25	{index=823, shape=Record([("x", number), ("y", number), ("z", number)])}
-typed_parameters	26	{index=1009, shape=Record([("x", number), ("y", number), ("z", number)])}
-typed_parameters	27	{index=1013, shape=Record([("x", number), ("y", number), ("z", number), ("w", number)])}
+typed_names	0
+signatures	0
+typed_parameters	0
 typed_fields	0
 tree_cuts	0

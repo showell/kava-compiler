@@ -179,34 +179,8 @@ argument_holds	0
 drafted	0
 contracts	Proved
 contracted_functions	0
-typed_names	10
-typed_names	0	{index=153, shape=i32, text="i32"}
-typed_names	1	{index=162, shape=i32, text="i32"}
-typed_names	2	{index=211, shape=number, text="number"}
-typed_names	3	{index=220, shape=i32, text="i32"}
-typed_names	4	{index=263, shape=number, text="number"}
-typed_names	5	{index=272, shape=i32, text="i32"}
-typed_names	6	{index=307, shape=i32, text="i32"}
-typed_names	7	{index=316, shape=i32, text="i32"}
-typed_names	8	{index=380, shape=number, text="number"}
-typed_names	9	{index=389, shape=i32, text="i32"}
-signatures	6
-signatures	0	{site=0, parameters=[{name="i", shape=Typed(i32, "i32"), rest=false}, {name="k", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
-signatures	1	{site=22, parameters=[{name="n", shape=Typed(number, "number"), rest=false}, {name="x", shape=Typed(number, "number"), rest=false}], result=Typed(number, "number")}
-signatures	2	{site=42, parameters=[{name="n", shape=Typed(number, "number"), rest=false}], result=Typed(number, "number")}
-signatures	3	{site=62, parameters=[{name="n", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
-signatures	4	{site=92, parameters=[{name="n", shape=Typed(i32, "i32"), rest=false}, {name="w", shape=Typed(i32, "i32"), rest=false}], result=Typed(number, "number")}
-signatures	5	{site=121, parameters=[{name="bits", shape=Typed(i32, "i32"), rest=false}, {name="place", shape=Typed(i32, "i32"), rest=false}], result=Typed(number, "number")}
-typed_parameters	10
-typed_parameters	0	{index=3, shape=i32}
-typed_parameters	1	{index=7, shape=i32}
-typed_parameters	2	{index=25, shape=number}
-typed_parameters	3	{index=29, shape=number}
-typed_parameters	4	{index=45, shape=number}
-typed_parameters	5	{index=65, shape=i32}
-typed_parameters	6	{index=95, shape=i32}
-typed_parameters	7	{index=99, shape=i32}
-typed_parameters	8	{index=124, shape=i32}
-typed_parameters	9	{index=128, shape=i32}
+typed_names	0
+signatures	0
+typed_parameters	0
 typed_fields	0
 tree_cuts	0

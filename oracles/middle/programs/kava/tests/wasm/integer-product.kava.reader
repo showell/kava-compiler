@@ -115,24 +115,8 @@ argument_holds	0
 drafted	0
 contracts	Proved
 contracted_functions	0
-typed_names	4
-typed_names	0	{index=79, shape=Items(i32), text="i32[]"}
-typed_names	1	{index=105, shape=number, text="number"}
-typed_names	2	{index=286, shape=number, text="number"}
-typed_names	3	{index=295, shape=i32, text="i32"}
-signatures	3
-signatures	0	{site=0, parameters=[{name="s", shape=Typed(i32, "i32"), rest=false}, {name="d", shape=Typed(i32, "i32"), rest=false}, {name="keep", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
-signatures	1	{site=26, parameters=[{name="s", shape=Typed(i32, "i32"), rest=false}, {name="d", shape=Typed(i32, "i32"), rest=false}, {name="keep", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
-signatures	2	{site=52, parameters=[{name="s", shape=Typed(i64, "i64"), rest=false}, {name="d", shape=Typed(i64, "i64"), rest=false}, {name="k", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
-typed_parameters	9
-typed_parameters	0	{index=3, shape=i32}
-typed_parameters	1	{index=7, shape=i32}
-typed_parameters	2	{index=11, shape=i32}
-typed_parameters	3	{index=29, shape=i32}
-typed_parameters	4	{index=33, shape=i32}
-typed_parameters	5	{index=37, shape=i32}
-typed_parameters	6	{index=55, shape=i64}
-typed_parameters	7	{index=59, shape=i64}
-typed_parameters	8	{index=63, shape=i64}
+typed_names	0
+signatures	0
+typed_parameters	0
 typed_fields	0
 tree_cuts	0

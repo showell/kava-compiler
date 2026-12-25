@@ -273,45 +273,8 @@ argument_holds	0
 drafted	0
 contracts	Proved
 contracted_functions	0
-typed_names	17
-typed_names	0	{index=29, shape=i64, text="i64"}
-typed_names	1	{index=39, shape=i64, text="i64"}
-typed_names	2	{index=49, shape=i64, text="i64"}
-typed_names	3	{index=59, shape=i64, text="i64"}
-typed_names	4	{index=99, shape=i64, text="i64"}
-typed_names	5	{index=123, shape=i64, text="i64"}
-typed_names	6	{index=148, shape=i32, text="i32"}
-typed_names	7	{index=158, shape=i32, text="i32"}
-typed_names	8	{index=200, shape=i64, text="i64"}
-typed_names	9	{index=257, shape=i64, text="i64"}
-typed_names	10	{index=303, shape=Items(i64), text="i64[]"}
-typed_names	11	{index=327, shape=i64, text="i64"}
-typed_names	12	{index=374, shape=i64, text="i64"}
-typed_names	13	{index=381, shape=i64, text="i64"}
-typed_names	14	{index=390, shape=i64, text="i64"}
-typed_names	15	{index=526, shape=i64, text="i64"}
-typed_names	16	{index=619, shape=i64, text="i64"}
-signatures	11
-signatures	0	{site=0, parameters=[{name="x", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
-signatures	1	{site=14, parameters=[{name="x", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
-signatures	2	{site=192, parameters=[], result=Typed(i64, "i64")}
-signatures	3	{site=212, parameters=[], result=Void}
-signatures	4	{site=249, parameters=[], result=Typed(i64, "i64")}
-signatures	5	{site=278, parameters=[], result=Typed(i64, "i64")}
-signatures	6	{site=357, parameters=[{name="values", shape=Typed(Items(i64), "i64[]"), rest=false}, {name="by", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
-signatures	7	{site=495, parameters=[{name="x", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
-signatures	8	{site=511, parameters=[{name="n", shape=Typed(i64, "i64"), rest=false}, {name="by", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
-signatures	9	{site=589, parameters=[{name="by", shape=Typed(i64, "i64"), rest=false}], result=Untyped}
-signatures	10	{site=609, parameters=[{name="x", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
-typed_parameters	9
-typed_parameters	0	{index=3, shape=i64}
-typed_parameters	1	{index=17, shape=i32}
-typed_parameters	2	{index=360, shape=Items(i64)}
-typed_parameters	3	{index=366, shape=i64}
-typed_parameters	4	{index=496, shape=i64}
-typed_parameters	5	{index=514, shape=i64}
-typed_parameters	6	{index=518, shape=i64}
-typed_parameters	7	{index=591, shape=i64}
-typed_parameters	8	{index=611, shape=i64}
+typed_names	0
+signatures	0
+typed_parameters	0
 typed_fields	0
 tree_cuts	0

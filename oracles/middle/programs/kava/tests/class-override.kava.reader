@@ -88,16 +88,8 @@ drafted	0
 contracts	Proved
 contracted_functions	0
 typed_names	0
-signatures	5
-signatures	0	{site=9, parameters=[], result=Typed(i32, "i32")}
-signatures	1	{site=21, parameters=[{name="by", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
-signatures	2	{site=48, parameters=[], result=Typed(i32, "i32")}
-signatures	3	{site=62, parameters=[{name="factor", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
-signatures	4	{site=78, parameters=[{name="a", shape=Typed(Instance("A"), "A"), rest=false}], result=Typed(i64, "i64")}
-typed_parameters	3
-typed_parameters	0	{index=23, shape=i64}
-typed_parameters	1	{index=64, shape=i64}
-typed_parameters	2	{index=81, shape=Instance("A")}
+signatures	0
+typed_parameters	0
 typed_fields	2
 typed_fields	0	{class_name="A", index=3, shape=i32, initializer={first=7, past=8}}
 typed_fields	1	{class_name="B", index=42, shape=i32, initializer={first=46, past=47}}

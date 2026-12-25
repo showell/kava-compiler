@@ -1,5 +1,6 @@
 type owned = {
   reader : Reader_facts.t;
+  types : Tree_types.t;
   tree : Resolve.resolved_program;
   bindings : Bindings_facts.t;
   kinds : Receiver_kinds.t;

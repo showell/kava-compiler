@@ -111,21 +111,8 @@ contracted_functions	3
 contracted_functions	0	{site=0, name="scan", parameters=[{name="k", shape=Typed(i32, "i32")}], clauses=[{word=Requires, text="0 <= k", at=9}]}
 contracted_functions	1	{site=68, name="rows", parameters=[{name="k", shape=Typed(i32, "i32")}, {name="n", shape=Typed(i32, "i32")}], clauses=[{word=Requires, text="0 <= k && k <= n", at=81}]}
 contracted_functions	2	{site=105, name="rows", parameters=[{name="k", shape=Typed(i32, "i32")}, {name="n", shape=Typed(i32, "i32")}], clauses=[{word=Requires, text="0 <= k", at=118}]}
-typed_names	4
-typed_names	0	{index=20, shape=i32, text="i32"}
-typed_names	1	{index=29, shape=i32, text="i32"}
-typed_names	2	{index=129, shape=i32, text="i32"}
-typed_names	3	{index=138, shape=i32, text="i32"}
-signatures	4
-signatures	0	{site=0, parameters=[{name="k", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
-signatures	1	{site=61, parameters=[], result=Typed(i32, "i32")}
-signatures	2	{site=68, parameters=[{name="k", shape=Typed(i32, "i32"), rest=false}, {name="n", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
-signatures	3	{site=105, parameters=[{name="k", shape=Typed(i32, "i32"), rest=false}, {name="n", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
-typed_parameters	5
-typed_parameters	0	{index=3, shape=i32}
-typed_parameters	1	{index=71, shape=i32}
-typed_parameters	2	{index=75, shape=i32}
-typed_parameters	3	{index=108, shape=i32}
-typed_parameters	4	{index=112, shape=i32}
+typed_names	0
+signatures	0
+typed_parameters	0
 typed_fields	0
 tree_cuts	0

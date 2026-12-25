@@ -95,24 +95,8 @@ argument_holds	0
 drafted	0
 contracts	Proved
 contracted_functions	0
-typed_names	6
-typed_names	0	{index=11, shape=i32, text="i32"}
-typed_names	1	{index=20, shape=i32, text="i32"}
-typed_names	2	{index=106, shape=i32, text="i32"}
-typed_names	3	{index=113, shape=i64, text="i64"}
-typed_names	4	{index=121, shape=string, text="string"}
-typed_names	5	{index=128, shape=boolean, text="boolean"}
-signatures	4
-signatures	0	{site=0, parameters=[{name="n", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
-signatures	1	{site=41, parameters=[{name="n", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
-signatures	2	{site=60, parameters=[{name="total", shape=Typed(number, "number"), rest=false}, {name="count", shape=Typed(i64, "i64"), rest=false}], result=Typed(number, "number")}
-signatures	3	{site=83, parameters=[{name="word", shape=Typed(string, "string"), rest=false}, {name="times", shape=Typed(i32, "i32"), rest=false}], result=Typed(string, "string")}
-typed_parameters	6
-typed_parameters	0	{index=3, shape=i32}
-typed_parameters	1	{index=44, shape=i64}
-typed_parameters	2	{index=63, shape=number}
-typed_parameters	3	{index=67, shape=i64}
-typed_parameters	4	{index=86, shape=string}
-typed_parameters	5	{index=90, shape=i32}
+typed_names	0
+signatures	0
+typed_parameters	0
 typed_fields	0
 tree_cuts	0

@@ -49,13 +49,7 @@ drafted	0
 contracts	Proved
 contracted_functions	0
 typed_names	0
-signatures	3
-signatures	0	{site=3, parameters=[{name="x", shape=Typed(number, "number"), rest=false}], result=Typed(number, "number")}
-signatures	1	{site=22, parameters=[{name="x", shape=Typed(i32, "i32"), rest=false}], result=Typed(number, "number")}
-signatures	2	{site=38, parameters=[{name="a", shape=Typed(Instance("A"), "A"), rest=false}], result=Typed(number, "number")}
-typed_parameters	3
-typed_parameters	0	{index=5, shape=number}
-typed_parameters	1	{index=24, shape=i32}
-typed_parameters	2	{index=41, shape=Instance("A")}
+signatures	0
+typed_parameters	0
 typed_fields	0
 tree_cuts	0

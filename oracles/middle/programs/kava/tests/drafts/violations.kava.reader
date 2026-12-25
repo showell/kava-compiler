@@ -167,18 +167,8 @@ drafted	1	{what="`invariant`", index=127}
 contracts	Proved
 contracted_functions	1
 contracted_functions	0	{site=40, name="withdraw", parameters=[{name="balance", shape=Typed(number, "number")}, {name="amount", shape=Typed(number, "number")}], clauses=[{word=Requires, text="amount > 0", at=53}, {word=Ensures, text="result >= 0", at=57}, {word=Ensures, text="result === old(balance) - amount", at=61}]}
-typed_names	1
-typed_names	0	{index=416, shape=i32, text="i32"}
-signatures	4
-signatures	0	{site=40, parameters=[{name="balance", shape=Typed(number, "number"), rest=false}, {name="amount", shape=Typed(number, "number"), rest=false}], result=Typed(number, "number")}
-signatures	1	{site=90, parameters=[{name="n", shape=Typed(number, "number"), rest=false}], result=Typed(number, "number")}
-signatures	2	{site=164, parameters=[{name="n", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
-signatures	3	{site=180, parameters=[{name="who", shape=Typed(Record([("first", string), ("last", string)]), "{ first: string, last: string }"), rest=false}], result=Typed(string, "string")}
-typed_parameters	5
-typed_parameters	0	{index=43, shape=number}
-typed_parameters	1	{index=47, shape=number}
-typed_parameters	2	{index=93, shape=number}
-typed_parameters	3	{index=167, shape=i32}
-typed_parameters	4	{index=183, shape=Record([("first", string), ("last", string)])}
+typed_names	0
+signatures	0
+typed_parameters	0
 typed_fields	0
 tree_cuts	0

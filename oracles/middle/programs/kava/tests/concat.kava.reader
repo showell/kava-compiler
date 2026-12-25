@@ -86,19 +86,8 @@ argument_holds	0
 drafted	0
 contracts	Proved
 contracted_functions	0
-typed_names	4
-typed_names	0	{index=47, shape=Items(string), text="string[]"}
-typed_names	1	{index=81, shape=Items(i32), text="i32[]"}
-typed_names	2	{index=104, shape=Items(i64), text="i64[]"}
-typed_names	3	{index=117, shape=Items(i32), text="i32[]"}
-signatures	3
-signatures	0	{site=0, parameters=[{name="xs", shape=Typed(Items(i64), "i64[]"), rest=false}, {name="ys", shape=Typed(Items(i64), "i64[]"), rest=false}], result=Typed(Items(i64), "i64[]")}
-signatures	1	{site=34, parameters=[{name="words", shape=Typed(Items(string), "string[]"), rest=false}], result=Typed(i64, "i64")}
-signatures	2	{site=66, parameters=[{name="xs", shape=Typed(Items(i32), "i32[]"), rest=false}], result=Typed(Items(i32), "i32[]")}
-typed_parameters	4
-typed_parameters	0	{index=3, shape=Items(i64)}
-typed_parameters	1	{index=9, shape=Items(i64)}
-typed_parameters	2	{index=37, shape=Items(string)}
-typed_parameters	3	{index=69, shape=Items(i32)}
+typed_names	0
+signatures	0
+typed_parameters	0
 typed_fields	0
 tree_cuts	0

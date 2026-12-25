@@ -86,17 +86,8 @@ contracts	Proved
 contracted_functions	2
 contracted_functions	0	{site=0, name="scan", parameters=[{name="k", shape=Typed(i32, "i32")}], clauses=[{word=Requires, text="0 <= k", at=9}]}
 contracted_functions	1	{site=61, name="rows", parameters=[{name="k", shape=Typed(i32, "i32")}, {name="n", shape=Typed(i32, "i32")}], clauses=[{word=Requires, text="0 <= k", at=74}]}
-typed_names	4
-typed_names	0	{index=20, shape=i32, text="i32"}
-typed_names	1	{index=29, shape=i32, text="i32"}
-typed_names	2	{index=85, shape=i32, text="i32"}
-typed_names	3	{index=94, shape=i32, text="i32"}
-signatures	2
-signatures	0	{site=0, parameters=[{name="k", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
-signatures	1	{site=61, parameters=[{name="k", shape=Typed(i32, "i32"), rest=false}, {name="n", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
-typed_parameters	3
-typed_parameters	0	{index=3, shape=i32}
-typed_parameters	1	{index=64, shape=i32}
-typed_parameters	2	{index=68, shape=i32}
+typed_names	0
+signatures	0
+typed_parameters	0
 typed_fields	0
 tree_cuts	0

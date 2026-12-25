@@ -45,11 +45,7 @@ contracts	Proved
 contracted_functions	1
 contracted_functions	0	{site=0, name="half", parameters=[{name="n", shape=Typed(i32, "i32")}], clauses=[{word=Requires, text="0 <= n", at=9}]}
 typed_names	0
-signatures	2
-signatures	0	{site=0, parameters=[{name="n", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
-signatures	1	{site=18, parameters=[{name="n", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
-typed_parameters	2
-typed_parameters	0	{index=3, shape=i32}
-typed_parameters	1	{index=21, shape=i32}
+signatures	0
+typed_parameters	0
 typed_fields	0
 tree_cuts	0

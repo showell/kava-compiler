@@ -163,32 +163,8 @@ argument_holds	0
 drafted	0
 contracts	Proved
 contracted_functions	0
-typed_names	16
-typed_names	0	{index=1, shape=i32, text="i32"}
-typed_names	1	{index=8, shape=i64, text="i64"}
-typed_names	2	{index=15, shape=i64, text="i64"}
-typed_names	3	{index=22, shape=i64, text="i64"}
-typed_names	4	{index=29, shape=i64, text="i64"}
-typed_names	5	{index=36, shape=i64, text="i64"}
-typed_names	6	{index=157, shape=i64, text="i64"}
-typed_names	7	{index=169, shape=i64, text="i64"}
-typed_names	8	{index=178, shape=i64, text="i64"}
-typed_names	9	{index=224, shape=Items(i64), text="i64[]"}
-typed_names	10	{index=245, shape=i64, text="i64"}
-typed_names	11	{index=252, shape=i64, text="i64"}
-typed_names	12	{index=259, shape=i64, text="i64"}
-typed_names	13	{index=268, shape=i64, text="i64"}
-typed_names	14	{index=283, shape=i64, text="i64"}
-typed_names	15	{index=292, shape=i64, text="i64"}
-signatures	3
-signatures	0	{site=65, parameters=[{name="run", shape=Typed(i64, "i64"), rest=false}, {name="op", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
-signatures	1	{site=140, parameters=[{name="bits", shape=Typed(i64, "i64"), rest=false}, {name="places", shape=Typed(Items(i64), "i64[]"), rest=false}], result=Typed(boolean, "boolean")}
-signatures	2	{site=213, parameters=[{name="rounds", shape=Typed(i64, "i64"), rest=false}], result=Void}
-typed_parameters	5
-typed_parameters	0	{index=68, shape=i64}
-typed_parameters	1	{index=72, shape=i64}
-typed_parameters	2	{index=143, shape=i64}
-typed_parameters	3	{index=147, shape=Items(i64)}
-typed_parameters	4	{index=216, shape=i64}
+typed_names	0
+signatures	0
+typed_parameters	0
 typed_fields	0
 tree_cuts	0

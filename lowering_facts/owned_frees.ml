@@ -82,7 +82,7 @@ let of_program (read : Kava_program.read) (facts : Program_facts.t) (escapes : E
     | _ -> ()
   in
   Tree_nodes.iter visit read.compilers_tree.statements;
-  let ownership = Ownership_facts.facts read.typed.ruled.owned.reader in
+  let ownership = Ownership_facts.facts read.typed.ruled.owned.reader read.typed.ruled.owned.types in
   List.iter
     (fun (f : Program_facts.top_function) ->
       if (Ownership_facts.result_at ownership f.definition.position).is_owned then

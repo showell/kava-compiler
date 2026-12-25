@@ -72,15 +72,7 @@ contracted_functions	0	{site=0, name="less", parameters=[{name="w", shape=Typed(
 contracted_functions	1	{site=26, name="greater", parameters=[{name="w", shape=Typed(i64, "i64")}], clauses=[{word=Requires, text="w + 4 * 4 > w + 3 * 3", at=35}]}
 contracted_functions	2	{site=52, name="atMost", parameters=[{name="w", shape=Typed(i64, "i64")}], clauses=[{word=Requires, text="w + 4 * 4 <= w + 5 * 5", at=61}]}
 typed_names	0
-signatures	4
-signatures	0	{site=0, parameters=[{name="w", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
-signatures	1	{site=26, parameters=[{name="w", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
-signatures	2	{site=52, parameters=[{name="w", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
-signatures	3	{site=78, parameters=[{name="v", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
-typed_parameters	4
-typed_parameters	0	{index=3, shape=i64}
-typed_parameters	1	{index=29, shape=i64}
-typed_parameters	2	{index=55, shape=i64}
-typed_parameters	3	{index=81, shape=i64}
+signatures	0
+typed_parameters	0
 typed_fields	0
 tree_cuts	0

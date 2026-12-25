@@ -167,7 +167,7 @@ and declaration st kind =
      | Let -> ());
     if S.is_punct st ":" then begin
       let typed = Reader_annotations.annotation st ~is_proved:(name <> None) in
-      if name <> None then begin
+      if name <> None && S.is_out_of_tree st then begin
         let fact = { Reader_facts.name_offset = start_offset st first; shape = typed.shape; written = typed.written } in
         S.record st (fun b -> { b with typed_names = fact :: b.typed_names })
       end
@@ -405,7 +405,7 @@ and method_rest st (placing : F.placing) =
 
 and contract_head st ~site ~name ~parameters ~is_constructor =
   F.add_holds st ~site parameters;
-  if S.is_punct st ":" && (S.next_token st).kind = Name "own" then begin
+  if S.is_punct st ":" && (S.next_token st).kind = Name "own" && S.is_out_of_tree st then begin
     let offset = Tokens.start_offset (S.tokens st) site in
     S.record st (fun b -> { b with owned_results = offset :: b.owned_results })
   end;
@@ -744,7 +744,7 @@ and declared_field st ~class_name ~name_index =
   let value : Reader_facts.field_value =
     if S.is_punct st "=" then begin
       S.advance st;
-      expression st Sy.Statement_end;
+      S.cut_from_tree st (fun () -> expression st Sy.Statement_end);
       Initialized { first = Tokens.next type_past; past = S.at st }
     end
     else Uninitialized { type_past }
@@ -794,7 +794,7 @@ and size_generator st =
   if List.mem name (S.building st).sized_functions then S.refuse st ("a second `size` generator for `" ^ name ^ "`");
   let kept = (S.building st).strip_cuts in
   S.set_place st (Tokens.plus keyword 2);
-  method_rest st { F.member = Plain_function; kind = Function; name = None; site = keyword };
+  S.cut_from_tree st (fun () -> method_rest st { F.member = Plain_function; kind = Function; name = None; site = keyword });
   let whole =
     Edits.deletion (S.text st) { start = start_offset st keyword; stop = end_offset st (Tokens.previous (S.at st)) } Edits.Spaces_after
   in

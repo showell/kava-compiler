@@ -139,25 +139,8 @@ argument_holds	0
 drafted	0
 contracts	Proved
 contracted_functions	0
-typed_names	6
-typed_names	0	{index=13, shape=number, text="number"}
-typed_names	1	{index=55, shape=i64, text="i64"}
-typed_names	2	{index=109, shape=i32, text="i32"}
-typed_names	3	{index=153, shape=i64, text="i64"}
-typed_names	4	{index=192, shape=Items(number), text="number[]"}
-typed_names	5	{index=245, shape=Items(number), text="number[]"}
-signatures	4
-signatures	0	{site=0, parameters=[{name="items", shape=Typed(Items(number), "number[]"), rest=false}], result=Typed(number, "number")}
-signatures	1	{site=36, parameters=[{name="items", shape=Typed(Items(number), "number[]"), rest=false}, {name="wanted", shape=Typed(number, "number"), rest=false}], result=Typed(boolean, "boolean")}
-signatures	2	{site=88, parameters=[{name="items", shape=Typed(Items(number), "number[]"), rest=false}, {name="count", shape=Typed(i32, "i32"), rest=false}], result=Typed(Items(number), "number[]")}
-signatures	3	{site=136, parameters=[{name="items", shape=Typed(Items(number), "number[]"), rest=false}, {name="k", shape=Typed(number, "number"), rest=false}], result=Typed(i64, "i64")}
-typed_parameters	7
-typed_parameters	0	{index=3, shape=Items(number)}
-typed_parameters	1	{index=39, shape=Items(number)}
-typed_parameters	2	{index=45, shape=number}
-typed_parameters	3	{index=91, shape=Items(number)}
-typed_parameters	4	{index=97, shape=i32}
-typed_parameters	5	{index=139, shape=Items(number)}
-typed_parameters	6	{index=145, shape=number}
+typed_names	0
+signatures	0
+typed_parameters	0
 typed_fields	0
 tree_cuts	0

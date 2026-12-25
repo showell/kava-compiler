@@ -32,12 +32,9 @@ let made_type st ~made =
   in
   match shape_read with
   | Some read ->
-    let shape = Type_aliases.resolved (S.aliases st) read.shape in
     let written = S.one_line st { first = at; past = read.next } in
     S.delete_type st { first = Tokens.next at; past = read.next };
-    if S.code st = Ordinary then
-      S.record st (fun b -> { b with typed_makes = { made_offset = Tokens.start_offset (S.tokens st) at; shape; written } :: b.typed_makes })
-    else S.record st (fun b -> { b with drafted = { addition = Type_annotation { written }; index = at } :: b.drafted });
+    if S.code st <> Ordinary then S.record st (fun b -> { b with drafted = { addition = Type_annotation { written }; index = at } :: b.drafted });
     S.set_place st read.next
   | None ->
     S.advance st;
@@ -47,7 +44,7 @@ let is_typed (parameter : Reader_facts.parameter) : bool = match parameter.shape
 
 let add_signature st ~site ~(parameters : Reader_facts.parameter list) ~(result : Reader_facts.result_type) =
   let has_result : bool = match result with Typed_result _ | Void_result -> true | Untyped_result -> false in
-  if has_result || List.exists is_typed parameters then begin
+  if S.is_out_of_tree st && (has_result || List.exists is_typed parameters) then begin
     let tokens = S.tokens st in
     let signed (parameter : Reader_facts.parameter) = { Reader_facts.name = parameter.name; shape = parameter.shape; is_rest = parameter.rest } in
     let signature =

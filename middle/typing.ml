@@ -64,7 +64,7 @@ let proved_tables (reader : Reader_facts.t) (state : State.t) flat =
         | _ -> bindings)
       Places.empty (List.rev state.declared)
   in
-  let bindings = List.fold_left (fun bindings (parameter : Reader_facts.typed_parameter) -> Places.add (place parameter.name_offset) parameter.shape bindings) bindings reader.typed_parameters in
+  let bindings = Hashtbl.fold (fun offset shape bindings -> Places.add (place offset) shape bindings) state.types.parameters bindings in
   let facts = Places.fold (fun at shape facts -> Typing_facts.binding_added facts at shape) bindings state.facts in
   let unknowns =
     List.fold_left
@@ -98,19 +98,10 @@ let settled_shape ~(writes : Kava_types.shape list) ~(reads : Kava_types.shape l
   in
   List.find_opt fits candidates
 
-let walked (reader : Reader_facts.t) (resolved : Resolve.resolved_program) ~written_methods ~loans ~bare_items classes =
-  let typed_names = Hashtbl.create 16 in
-  List.iter (fun (typed : Reader_facts.typed_name) -> Hashtbl.replace typed_names typed.name_offset typed.shape) reader.typed_names;
-  let typed_makes = Hashtbl.create 8 in
-  List.iter (fun (made : Reader_facts.typed_make) -> Hashtbl.replace typed_makes made.made_offset made.shape) reader.typed_makes;
-  let signatures = Hashtbl.create 16 in
-  List.iter
-    (fun (signature : Reader_facts.signature) ->
-      if not (Hashtbl.mem signatures signature.function_offset) then Hashtbl.replace signatures signature.function_offset (Class_checks.function_types signature))
-    reader.signatures;
+let walked (reader : Reader_facts.t) (types : Tree_types.t) (resolved : Resolve.resolved_program) ~written_methods ~loans ~bare_items classes =
   let walk inferred =
     let state =
-      State.start ~tokens:reader.tokens ~classes ~typed_names ~inferred_names:inferred ~typed_makes ~signatures ~written_methods ~power_literals:(power_literals reader) ~loans ~bare_items
+      State.start ~tokens:reader.tokens ~classes ~types ~inferred_names:inferred ~written_methods ~power_literals:(power_literals reader) ~loans ~bare_items
     in
     Typing_walk.program state resolved.tree;
     state
@@ -155,7 +146,7 @@ let walked (reader : Reader_facts.t) (resolved : Resolve.resolved_program) ~writ
   | [], None, [] -> (
     match Typing_hold_words.refusal reader resolved state with Some refused -> Error refused | None -> Ok (proved_tables reader state flat))
 
-let proved_program ?(loans = []) ?(bare_items = []) (reader : Reader_facts.t) (resolved : Resolve.resolved_program) ~written_methods =
+let proved_program ?(loans = []) ?(bare_items = []) (reader : Reader_facts.t) ~(types : Tree_types.t) (resolved : Resolve.resolved_program) ~written_methods =
   match reserved_name_refusal reader with
   | Some refused -> Error refused
-  | None -> ( match Class_checks.checked_classes reader resolved with Error refused -> Error refused | Ok classes -> walked reader resolved ~written_methods ~loans ~bare_items classes)
+  | None -> ( match Class_checks.checked_classes reader types resolved with Error refused -> Error refused | Ok classes -> walked reader types resolved ~written_methods ~loans ~bare_items classes)

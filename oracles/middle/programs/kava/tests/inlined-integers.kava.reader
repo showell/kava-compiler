@@ -213,43 +213,8 @@ argument_holds	0
 drafted	0
 contracts	Proved
 contracted_functions	0
-typed_names	10
-typed_names	0	{index=83, shape=i64, text="i64"}
-typed_names	1	{index=149, shape=i32, text="i32"}
-typed_names	2	{index=158, shape=i32, text="i32"}
-typed_names	3	{index=222, shape=i64, text="i64"}
-typed_names	4	{index=231, shape=i64, text="i64"}
-typed_names	5	{index=292, shape=number, text="number"}
-typed_names	6	{index=301, shape=i64, text="i64"}
-typed_names	7	{index=354, shape=number, text="number"}
-typed_names	8	{index=363, shape=i64, text="i64"}
-typed_names	9	{index=393, shape=Items(i64), text="i64[]"}
-signatures	10
-signatures	0	{site=0, parameters=[{name="run", shape=Typed(i64, "i64"), rest=false}, {name="op", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
-signatures	1	{site=62, parameters=[{name="places", shape=Typed(Items(i64), "i64[]"), rest=false}, {name="program", shape=Typed(i64, "i64"), rest=false}, {name="start", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
-signatures	2	{site=116, parameters=[{name="x", shape=Typed(i32, "i32"), rest=false}, {name="y", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
-signatures	3	{site=138, parameters=[{name="n", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
-signatures	4	{site=191, parameters=[{name="x", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
-signatures	5	{site=207, parameters=[{name="n", shape=Typed(i64, "i64"), rest=false}, {name="top", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
-signatures	6	{site=265, parameters=[{name="x", shape=Typed(number, "number"), rest=false}], result=Typed(number, "number")}
-signatures	7	{site=281, parameters=[{name="n", shape=Typed(i64, "i64"), rest=false}], result=Typed(number, "number")}
-signatures	8	{site=327, parameters=[{name="x", shape=Typed(number, "number"), rest=false}], result=Typed(number, "number")}
-signatures	9	{site=343, parameters=[{name="n", shape=Typed(i64, "i64"), rest=false}], result=Typed(number, "number")}
-typed_parameters	15
-typed_parameters	0	{index=3, shape=i64}
-typed_parameters	1	{index=7, shape=i64}
-typed_parameters	2	{index=65, shape=Items(i64)}
-typed_parameters	3	{index=71, shape=i64}
-typed_parameters	4	{index=75, shape=i64}
-typed_parameters	5	{index=119, shape=i32}
-typed_parameters	6	{index=123, shape=i32}
-typed_parameters	7	{index=141, shape=i32}
-typed_parameters	8	{index=194, shape=i64}
-typed_parameters	9	{index=210, shape=i64}
-typed_parameters	10	{index=214, shape=i64}
-typed_parameters	11	{index=268, shape=number}
-typed_parameters	12	{index=284, shape=i64}
-typed_parameters	13	{index=330, shape=number}
-typed_parameters	14	{index=346, shape=i64}
+typed_names	0
+signatures	0
+typed_parameters	0
 typed_fields	0
 tree_cuts	0

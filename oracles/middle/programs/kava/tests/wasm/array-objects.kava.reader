@@ -232,31 +232,8 @@ argument_holds	0
 drafted	0
 contracts	Proved
 contracted_functions	0
-typed_names	9
-typed_names	0	{index=105, shape=number, text="number"}
-typed_names	1	{index=171, shape=Items(Record([("x", number), ("y", number)])), text="{ x: number, y: number }[]"}
-typed_names	2	{index=244, shape=i64, text="i64"}
-typed_names	3	{index=284, shape=Items(Record([("x", number), ("y", number)])), text="{ x: number, y: number }[]"}
-typed_names	4	{index=304, shape=i32, text="i32"}
-typed_names	5	{index=439, shape=Items(Record([("x", number), ("y", number)])), text="{ x: number, y: number }[]"}
-typed_names	6	{index=493, shape=Items(Record([("x", number), ("y", number)])), text="{ x: number, y: number }[]"}
-typed_names	7	{index=586, shape=Record([("name", string), ("points", Items(Record([("x", number), ("y", number)]))), ("count", i32)]), text="{ name: string, points: { x: number, y: number }[], count: i32 }"}
-typed_names	8	{index=667, shape=number, text="number"}
-signatures	5
-signatures	0	{site=0, parameters=[{name="x", shape=Typed(number, "number"), rest=false}, {name="y", shape=Typed(number, "number"), rest=false}], result=Typed(Record([("x", number), ("y", number)]), "{ x: number, y: number }")}
-signatures	1	{site=34, parameters=[{name="p", shape=Typed(Record([("x", number), ("y", number)]), "{ x: number, y: number }"), rest=false}, {name="d", shape=Typed(number, "number"), rest=false}], result=Typed(Record([("x", number), ("y", number)]), "{ x: number, y: number }")}
-signatures	2	{site=84, parameters=[{name="ps", shape=Typed(Items(Record([("x", number), ("y", number)])), "{ x: number, y: number }[]"), rest=false}], result=Typed(number, "number")}
-signatures	3	{site=136, parameters=[{name="ps", shape=Typed(Items(Record([("x", number), ("y", number)])), "{ x: number, y: number }[]"), rest=false}, {name="d", shape=Typed(number, "number"), rest=false}], result=Typed(Items(Record([("x", number), ("y", number)])), "{ x: number, y: number }[]")}
-signatures	4	{site=211, parameters=[{name="ps", shape=Typed(Items(Record([("x", number), ("y", number)])), "{ x: number, y: number }[]"), rest=false}, {name="k", shape=Typed(i64, "i64"), rest=false}], result=Typed(Record([("x", number), ("y", number)]), "{ x: number, y: number }")}
-typed_parameters	9
-typed_parameters	0	{index=3, shape=number}
-typed_parameters	1	{index=7, shape=number}
-typed_parameters	2	{index=37, shape=Record([("x", number), ("y", number)])}
-typed_parameters	3	{index=49, shape=number}
-typed_parameters	4	{index=87, shape=Items(Record([("x", number), ("y", number)]))}
-typed_parameters	5	{index=139, shape=Items(Record([("x", number), ("y", number)]))}
-typed_parameters	6	{index=153, shape=number}
-typed_parameters	7	{index=214, shape=Items(Record([("x", number), ("y", number)]))}
-typed_parameters	8	{index=228, shape=i64}
+typed_names	0
+signatures	0
+typed_parameters	0
 typed_fields	0
 tree_cuts	0

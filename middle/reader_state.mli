@@ -22,7 +22,6 @@ type building = {
   drafted : Reader_facts.draft list;
   contracted_functions : Reader_facts.contracted list;
   typed_names : Reader_facts.typed_name list;
-  typed_makes : Reader_facts.typed_make list;
   signatures : Reader_facts.signature list;
   typed_parameters : Reader_facts.typed_parameter list;
   typed_fields : Reader_facts.typed_field list;
@@ -66,6 +65,10 @@ val one_line : t -> Reader_facts.stretch -> string
 val code : t -> Reader_facts.code
 
 val with_code : t -> Reader_facts.code -> (unit -> 'a) -> 'a
+
+val cut_from_tree : t -> (unit -> 'a) -> 'a
+
+val is_out_of_tree : t -> bool
 
 val building : t -> building
 val record : t -> (building -> building) -> unit

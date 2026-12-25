@@ -72,13 +72,8 @@ argument_holds	0
 drafted	0
 contracts	Proved
 contracted_functions	0
-typed_names	2
-typed_names	0	{index=57, shape=Items(Record([("id", i64), ("age", i32)])), text="Person[]"}
-typed_names	1	{index=114, shape=Items(i64), text="i64[]"}
-signatures	1
-signatures	0	{site=13, parameters=[{name="a", shape=Typed(Record([("id", i64), ("age", i32)]), "Person"), rest=false}, {name="b", shape=Typed(Record([("id", i64), ("age", i32)]), "Person"), rest=false}], result=Typed(i64, "i64")}
-typed_parameters	2
-typed_parameters	0	{index=16, shape=Record([("id", i64), ("age", i32)])}
-typed_parameters	1	{index=20, shape=Record([("id", i64), ("age", i32)])}
+typed_names	0
+signatures	0
+typed_parameters	0
 typed_fields	0
 tree_cuts	0

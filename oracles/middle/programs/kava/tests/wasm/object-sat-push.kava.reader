@@ -322,48 +322,8 @@ argument_holds	0
 drafted	0
 contracts	Proved
 contracted_functions	0
-typed_names	24
-typed_names	0	{index=56, shape=Items(i32), text="i32[]"}
-typed_names	1	{index=68, shape=i32, text="i32"}
-typed_names	2	{index=139, shape=Items(i32), text="i32[]"}
-typed_names	3	{index=150, shape=Items(i32), text="i32[]"}
-typed_names	4	{index=161, shape=i32, text="i32"}
-typed_names	5	{index=175, shape=i32, text="i32"}
-typed_names	6	{index=196, shape=i32, text="i32"}
-typed_names	7	{index=213, shape=i32, text="i32"}
-typed_names	8	{index=232, shape=i32, text="i32"}
-typed_names	9	{index=246, shape=i32, text="i32"}
-typed_names	10	{index=278, shape=i32, text="i32"}
-typed_names	11	{index=317, shape=i32, text="i32"}
-typed_names	12	{index=363, shape=i32, text="i32"}
-typed_names	13	{index=443, shape=i32, text="i32"}
-typed_names	14	{index=452, shape=i32, text="i32"}
-typed_names	15	{index=490, shape=i32, text="i32"}
-typed_names	16	{index=497, shape=Record([("pool", Items(i32)), ("wofs", Items(i32)), ("wlen", Items(i32)), ("wcap", Items(i32))]), text="{ pool: i32[], wofs: i32[], wlen: i32[], wcap: i32[] }"}
-typed_names	17	{index=564, shape=i32, text="i32"}
-typed_names	18	{index=571, shape=i64, text="i64"}
-typed_names	19	{index=580, shape=i32, text="i32"}
-typed_names	20	{index=608, shape=i32, text="i32"}
-typed_names	21	{index=653, shape=i32, text="i32"}
-typed_names	22	{index=675, shape=i32, text="i32"}
-typed_names	23	{index=745, shape=Items(i32), text="i32[]"}
-signatures	5
-signatures	0	{site=0, parameters=[{name="xs", shape=Typed(Items(i32), "i32[]"), rest=false}, {name="k", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
-signatures	1	{site=39, parameters=[{name="n", shape=Typed(i32, "i32"), rest=false}, {name="x", shape=Typed(i32, "i32"), rest=false}], result=Typed(Items(i32), "i32[]")}
-signatures	2	{site=92, parameters=[{name="st", shape=Typed(Record([("pool", Items(i32)), ("wofs", Items(i32)), ("wlen", Items(i32)), ("wcap", Items(i32))]), "{ pool: i32[], wofs: i32[], wlen: i32[], wcap: i32[] }"), rest=false}, {name="lit", shape=Typed(i32, "i32"), rest=false}, {name="blocker", shape=Typed(i32, "i32"), rest=false}, {name="cref", shape=Typed(i32, "i32"), rest=false}], result=Void}
-signatures	3	{site=406, parameters=[{name="seed", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
-signatures	4	{site=428, parameters=[{name="x", shape=Typed(i32, "i32"), rest=false}, {name="places", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
-typed_parameters	11
-typed_parameters	0	{index=3, shape=Items(i32)}
-typed_parameters	1	{index=9, shape=i32}
-typed_parameters	2	{index=42, shape=i32}
-typed_parameters	3	{index=46, shape=i32}
-typed_parameters	4	{index=95, shape=Record([("pool", Items(i32)), ("wofs", Items(i32)), ("wlen", Items(i32)), ("wcap", Items(i32))])}
-typed_parameters	5	{index=123, shape=i32}
-typed_parameters	6	{index=127, shape=i32}
-typed_parameters	7	{index=131, shape=i32}
-typed_parameters	8	{index=409, shape=i32}
-typed_parameters	9	{index=431, shape=i32}
-typed_parameters	10	{index=435, shape=i32}
+typed_names	0
+signatures	0
+typed_parameters	0
 typed_fields	0
 tree_cuts	0

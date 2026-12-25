@@ -49,10 +49,7 @@ drafted	0
 contracts	Proved
 contracted_functions	0
 typed_names	0
-signatures	1
-signatures	0	{site=0, parameters=[{name="xs", shape=Typed(Items(number), "number[]"), rest=false}, {name="x", shape=Typed(number, "number"), rest=false}], result=Typed(Items(number), "own number[]")}
-typed_parameters	2
-typed_parameters	0	{index=4, shape=Items(number)}
-typed_parameters	1	{index=10, shape=number}
+signatures	0
+typed_parameters	0
 typed_fields	0
 tree_cuts	0

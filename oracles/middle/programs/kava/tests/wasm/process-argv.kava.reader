@@ -60,11 +60,7 @@ argument_holds	0
 drafted	0
 contracts	Proved
 contracted_functions	0
-typed_names	4
-typed_names	0	{index=1, shape=Items(string), text="string[]"}
-typed_names	1	{index=23, shape=i64, text="i64"}
-typed_names	2	{index=47, shape=number, text="number"}
-typed_names	3	{index=56, shape=i64, text="i64"}
+typed_names	0
 signatures	0
 typed_parameters	0
 typed_fields	0

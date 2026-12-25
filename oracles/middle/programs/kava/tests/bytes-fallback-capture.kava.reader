@@ -43,11 +43,7 @@ drafted	0
 contracts	Proved
 contracted_functions	0
 typed_names	0
-signatures	3
-signatures	0	{site=0, parameters=[{name="a", shape=Typed(Items(boolean), "boolean[]"), rest=false}], result=Typed(boolean, "boolean")}
-signatures	1	{site=15, parameters=[], result=Typed(boolean, "boolean")}
-signatures	2	{site=31, parameters=[], result=Void}
-typed_parameters	1
-typed_parameters	0	{index=3, shape=Items(boolean)}
+signatures	0
+typed_parameters	0
 typed_fields	0
 tree_cuts	0

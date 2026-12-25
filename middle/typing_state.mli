@@ -37,10 +37,8 @@ module Bindings : Map.S with type key = Binding.t
 type t = {
   tokens : Tokens.t;
   classes : Class_table.t;
-  typed_names : (int, Kava_types.shape) Hashtbl.t;
+  types : Tree_types.t;
   inferred_names : (int, Kava_types.shape) Hashtbl.t;
-  typed_makes : (int, Kava_types.shape) Hashtbl.t;
-  signatures : (int, Typing_shapes.function_types) Hashtbl.t;
   written_methods : Bindings_facts.Names.t;
   power_literals : (int, string * string) Hashtbl.t;
   bindings : (Binding.t, binding) Hashtbl.t;
@@ -80,10 +78,8 @@ type t = {
 val start :
   tokens:Tokens.t ->
   classes:Class_table.t ->
-  typed_names:(int, Kava_types.shape) Hashtbl.t ->
+  types:Tree_types.t ->
   inferred_names:(int, Kava_types.shape) Hashtbl.t ->
-  typed_makes:(int, Kava_types.shape) Hashtbl.t ->
-  signatures:(int, Typing_shapes.function_types) Hashtbl.t ->
   written_methods:Bindings_facts.Names.t ->
   power_literals:(int, string * string) Hashtbl.t ->
   loans:int list ->

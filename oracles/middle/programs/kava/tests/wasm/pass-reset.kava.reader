@@ -386,69 +386,8 @@ argument_holds	0
 drafted	0
 contracts	Proved
 contracted_functions	0
-typed_names	39
-typed_names	0	{index=11, shape=number, text="number"}
-typed_names	1	{index=20, shape=number, text="number"}
-typed_names	2	{index=35, shape=Items(number), text="number[]"}
-typed_names	3	{index=85, shape=Items(number), text="number[]"}
-typed_names	4	{index=100, shape=number, text="number"}
-typed_names	5	{index=125, shape=Items(number), text="number[]"}
-typed_names	6	{index=159, shape=Items(number), text="number[]"}
-typed_names	7	{index=213, shape=Items(Items(number)), text="number[][]"}
-typed_names	8	{index=227, shape=number, text="number"}
-typed_names	9	{index=242, shape=Items(number), text="number[]"}
-typed_names	10	{index=264, shape=Items(number), text="number[]"}
-typed_names	11	{index=296, shape=number, text="number"}
-typed_names	12	{index=344, shape=number, text="number"}
-typed_names	13	{index=359, shape=Items(number), text="number[]"}
-typed_names	14	{index=383, shape=Items(number), text="number[]"}
-typed_names	15	{index=431, shape=number, text="number"}
-typed_names	16	{index=440, shape=number, text="number"}
-typed_names	17	{index=455, shape=Items(number), text="number[]"}
-typed_names	18	{index=472, shape=number, text="number"}
-typed_names	19	{index=487, shape=Items(number), text="number[]"}
-typed_names	20	{index=532, shape=Items(Items(number)), text="number[][]"}
-typed_names	21	{index=587, shape=number, text="number"}
-typed_names	22	{index=596, shape=number, text="number"}
-typed_names	23	{index=626, shape=Items(number), text="number[]"}
-typed_names	24	{index=651, shape=number, text="number"}
-typed_names	25	{index=690, shape=string, text="string"}
-typed_names	26	{index=699, shape=number, text="number"}
-typed_names	27	{index=714, shape=string, text="string"}
-typed_names	28	{index=746, shape=number, text="number"}
-typed_names	29	{index=755, shape=number, text="number"}
-typed_names	30	{index=770, shape=string, text="string"}
-typed_names	31	{index=815, shape=i32, text="i32"}
-typed_names	32	{index=824, shape=i64, text="i64"}
-typed_names	33	{index=839, shape=Items(i32), text="i32[]"}
-typed_names	34	{index=884, shape=Items(number), text="number[]"}
-typed_names	35	{index=896, shape=Items(number), text="number[]"}
-typed_names	36	{index=939, shape=Items(number), text="number[]"}
-typed_names	37	{index=951, shape=Items(number), text="number[]"}
-typed_names	38	{index=1026, shape=Items(i32), text="i32[]"}
-signatures	10
-signatures	0	{site=0, parameters=[{name="n", shape=Typed(number, "number"), rest=false}], result=Typed(number, "number")}
-signatures	1	{site=72, parameters=[{name="n", shape=Typed(number, "number"), rest=false}], result=Typed(Items(number), "number[]")}
-signatures	2	{site=202, parameters=[{name="n", shape=Typed(number, "number"), rest=false}], result=Typed(number, "number")}
-signatures	3	{site=329, parameters=[{name="n", shape=Typed(number, "number"), rest=false}], result=Typed(Items(number), "number[]")}
-signatures	4	{site=420, parameters=[{name="n", shape=Typed(number, "number"), rest=false}], result=Typed(number, "number")}
-signatures	5	{site=548, parameters=[{name="a", shape=Typed(Items(number), "number[]"), rest=false}], result=Typed(number, "number")}
-signatures	6	{site=576, parameters=[{name="n", shape=Typed(number, "number"), rest=false}], result=Typed(number, "number")}
-signatures	7	{site=679, parameters=[{name="n", shape=Typed(number, "number"), rest=false}], result=Typed(string, "string")}
-signatures	8	{site=735, parameters=[{name="n", shape=Typed(number, "number"), rest=false}], result=Typed(number, "number")}
-signatures	9	{site=794, parameters=[{name="px", shape=Typed(Items(i32), "i32[]"), rest=false}, {name="from", shape=Typed(i64, "i64"), rest=false}, {name="to", shape=Typed(i64, "i64"), rest=false}], result=Typed(i32, "i32")}
-typed_parameters	12
-typed_parameters	0	{index=3, shape=number}
-typed_parameters	1	{index=75, shape=number}
-typed_parameters	2	{index=205, shape=number}
-typed_parameters	3	{index=332, shape=number}
-typed_parameters	4	{index=423, shape=number}
-typed_parameters	5	{index=551, shape=Items(number)}
-typed_parameters	6	{index=579, shape=number}
-typed_parameters	7	{index=682, shape=number}
-typed_parameters	8	{index=738, shape=number}
-typed_parameters	9	{index=797, shape=Items(i32)}
-typed_parameters	10	{index=803, shape=i64}
-typed_parameters	11	{index=807, shape=i64}
+typed_names	0
+signatures	0
+typed_parameters	0
 typed_fields	0
 tree_cuts	0

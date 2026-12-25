@@ -270,46 +270,8 @@ contracted_functions	5	{site=332, name="next", parameters=[{name="n", shape=Type
 contracted_functions	6	{site=361, name="total", parameters=[{name="n", shape=Typed(i32, "i32")}], clauses=[{word=Requires, text="0 <= n && n <= 100", at=370}]}
 contracted_functions	7	{site=413, name="digit16", parameters=[{name="d", shape=Typed(i32, "i32")}], clauses=[{word=Requires, text="0 <= d && d < 16", at=422}]}
 contracted_functions	8	{site=435, name="digit_sum", parameters=[{name="n", shape=Typed(i32, "i32")}], clauses=[{word=Requires, text="0 <= n", at=444}]}
-typed_names	11
-typed_names	0	{index=87, shape=i32, text="i32"}
-typed_names	1	{index=96, shape=i32, text="i32"}
-typed_names	2	{index=143, shape=i32, text="i32"}
-typed_names	3	{index=160, shape=i32, text="i32"}
-typed_names	4	{index=223, shape=i32, text="i32"}
-typed_names	5	{index=279, shape=i32, text="i32"}
-typed_names	6	{index=296, shape=i32, text="i32"}
-typed_names	7	{index=380, shape=i32, text="i32"}
-typed_names	8	{index=389, shape=i32, text="i32"}
-typed_names	9	{index=450, shape=i32, text="i32"}
-typed_names	10	{index=457, shape=i32, text="i32"}
-signatures	9
-signatures	0	{site=0, parameters=[{name="x", shape=Typed(i32, "i32"), rest=false}, {name="lo", shape=Typed(i32, "i32"), rest=false}, {name="hi", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
-signatures	1	{site=52, parameters=[{name="from", shape=Typed(i32, "i32"), rest=false}, {name="to", shape=Typed(i32, "i32"), rest=false}, {name="width", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
-signatures	2	{site=116, parameters=[{name="a", shape=Typed(i32, "i32"), rest=false}, {name="b", shape=Typed(i32, "i32"), rest=false}, {name="width", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
-signatures	3	{site=196, parameters=[{name="to", shape=Typed(i32, "i32"), rest=false}, {name="width", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
-signatures	4	{site=252, parameters=[{name="a", shape=Typed(i32, "i32"), rest=false}, {name="b", shape=Typed(i32, "i32"), rest=false}, {name="width", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
-signatures	5	{site=332, parameters=[{name="n", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
-signatures	6	{site=361, parameters=[{name="n", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
-signatures	7	{site=413, parameters=[{name="d", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
-signatures	8	{site=435, parameters=[{name="n", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
-typed_parameters	18
-typed_parameters	0	{index=3, shape=i32}
-typed_parameters	1	{index=7, shape=i32}
-typed_parameters	2	{index=11, shape=i32}
-typed_parameters	3	{index=55, shape=i32}
-typed_parameters	4	{index=59, shape=i32}
-typed_parameters	5	{index=63, shape=i32}
-typed_parameters	6	{index=119, shape=i32}
-typed_parameters	7	{index=123, shape=i32}
-typed_parameters	8	{index=127, shape=i32}
-typed_parameters	9	{index=199, shape=i32}
-typed_parameters	10	{index=203, shape=i32}
-typed_parameters	11	{index=255, shape=i32}
-typed_parameters	12	{index=259, shape=i32}
-typed_parameters	13	{index=263, shape=i32}
-typed_parameters	14	{index=335, shape=i32}
-typed_parameters	15	{index=364, shape=i32}
-typed_parameters	16	{index=416, shape=i32}
-typed_parameters	17	{index=438, shape=i32}
+typed_names	0
+signatures	0
+typed_parameters	0
 typed_fields	0
 tree_cuts	0

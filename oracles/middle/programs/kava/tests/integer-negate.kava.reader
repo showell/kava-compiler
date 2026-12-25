@@ -176,34 +176,8 @@ argument_holds	0
 drafted	0
 contracts	Proved
 contracted_functions	0
-typed_names	7
-typed_names	0	{index=163, shape=i64, text="i64"}
-typed_names	1	{index=172, shape=i64, text="i64"}
-typed_names	2	{index=195, shape=i64, text="i64"}
-typed_names	3	{index=203, shape=i64, text="i64"}
-typed_names	4	{index=210, shape=i32, text="i32"}
-typed_names	5	{index=350, shape=i64, text="i64"}
-typed_names	6	{index=360, shape=i64, text="i64"}
-signatures	9
-signatures	0	{site=0, parameters=[{name="x", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
-signatures	1	{site=16, parameters=[{name="x", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
-signatures	2	{site=32, parameters=[{name="a", shape=Typed(i64, "i64"), rest=false}, {name="b", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
-signatures	3	{site=54, parameters=[{name="x", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
-signatures	4	{site=69, parameters=[{name="x", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
-signatures	5	{site=98, parameters=[{name="x", shape=Typed(i64, "i64"), rest=false}], result=Void}
-signatures	6	{site=115, parameters=[{name="x", shape=Typed(i32, "i32"), rest=false}], result=Typed(number, "number")}
-signatures	7	{site=132, parameters=[{name="x", shape=Typed(i64, "i64"), rest=false}], result=Typed(number, "number")}
-signatures	8	{site=152, parameters=[{name="n", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
-typed_parameters	10
-typed_parameters	0	{index=3, shape=i64}
-typed_parameters	1	{index=19, shape=i32}
-typed_parameters	2	{index=35, shape=i64}
-typed_parameters	3	{index=39, shape=i64}
-typed_parameters	4	{index=57, shape=i64}
-typed_parameters	5	{index=72, shape=i32}
-typed_parameters	6	{index=101, shape=i64}
-typed_parameters	7	{index=118, shape=i32}
-typed_parameters	8	{index=135, shape=i64}
-typed_parameters	9	{index=155, shape=i64}
+typed_names	0
+signatures	0
+typed_parameters	0
 typed_fields	0
 tree_cuts	0

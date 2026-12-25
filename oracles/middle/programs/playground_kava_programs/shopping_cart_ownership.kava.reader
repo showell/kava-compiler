@@ -111,19 +111,8 @@ argument_holds	4	{index=170, hold=Owned}
 drafted	0
 contracts	Proved
 contracted_functions	0
-typed_names	3
-typed_names	0	{index=43, shape=i64, text="i64"}
-typed_names	1	{index=107, shape=Items(string), text="string[]"}
-typed_names	2	{index=163, shape=string, text="string"}
-signatures	3
-signatures	0	{site=0, parameters=[{name="cart", shape=Typed(Items(string), "string[]"), rest=false}, {name="item", shape=Typed(string, "string"), rest=false}], result=Void}
-signatures	1	{site=25, parameters=[{name="cart", shape=Typed(Items(string), "string[]"), rest=false}, {name="item", shape=Typed(string, "string"), rest=false}], result=Typed(i64, "i64")}
-signatures	2	{site=69, parameters=[{name="cart", shape=Typed(Items(string), "string[]"), rest=false}], result=Typed(string, "string")}
-typed_parameters	5
-typed_parameters	0	{index=4, shape=Items(string)}
-typed_parameters	1	{index=10, shape=string}
-typed_parameters	2	{index=29, shape=Items(string)}
-typed_parameters	3	{index=35, shape=string}
-typed_parameters	4	{index=73, shape=Items(string)}
+typed_names	0
+signatures	0
+typed_parameters	0
 typed_fields	0
 tree_cuts	0

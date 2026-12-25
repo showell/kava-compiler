@@ -60,12 +60,8 @@ argument_holds	0
 drafted	0
 contracts	Proved
 contracted_functions	0
-typed_names	1
-typed_names	0	{index=1, shape=Items(boolean), text="boolean[]"}
-signatures	2
-signatures	0	{site=15, parameters=[{name="i", shape=Typed(i64, "i64"), rest=false}], result=Typed(boolean, "boolean")}
-signatures	1	{site=43, parameters=[], result=Void}
-typed_parameters	1
-typed_parameters	0	{index=18, shape=i64}
+typed_names	0
+signatures	0
+typed_parameters	0
 typed_fields	0
 tree_cuts	0

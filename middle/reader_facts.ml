@@ -85,8 +85,6 @@ type contracted = {
 
 type typed_name = { name_offset : int; shape : Kava_types.shape; written : string }
 
-type typed_make = { made_offset : int; shape : Kava_types.shape; written : string }
-
 type signed_parameter = { name : parameter_name; shape : parameter_type; is_rest : bool }
 
 type signature = { function_offset : int; parameters : signed_parameter list; result : result_type }
@@ -105,6 +103,7 @@ type t = {
   file : string;
   tokens : Tokens.t;
   text : string;
+  aliases : Type_aliases.t;
   strip_cuts : cut list;
   uses : use list;
   constants : Tokens.index list;
@@ -126,7 +125,6 @@ type t = {
   drafted : draft list;
   contracted_functions : contracted list;
   typed_names : typed_name list;
-  typed_makes : typed_make list;
   signatures : signature list;
   typed_parameters : typed_parameter list;
   typed_fields : typed_field list;

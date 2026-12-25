@@ -45,12 +45,8 @@ argument_holds	0
 drafted	0
 contracts	Proved
 contracted_functions	0
-typed_names	1
-typed_names	0	{index=30, shape=Record([("owner", string), ("balance", i64)]), text="{ owner: string, balance: i64 }"}
-signatures	1
-signatures	0	{site=0, parameters=[{name="account", shape=Typed(Record([("owner", string), ("balance", i64)]), "{ owner: string, balance: i64 }"), rest=false}, {name="amount", shape=Typed(i64, "i64"), rest=false}], result=Void}
-typed_parameters	2
-typed_parameters	0	{index=3, shape=Record([("owner", string), ("balance", i64)])}
-typed_parameters	1	{index=15, shape=i64}
+typed_names	0
+signatures	0
+typed_parameters	0
 typed_fields	0
 tree_cuts	0

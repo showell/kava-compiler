@@ -306,40 +306,8 @@ argument_holds	0
 drafted	0
 contracts	Proved
 contracted_functions	0
-typed_names	26
-typed_names	0	{index=13, shape=Items(boolean), text="boolean[]"}
-typed_names	1	{index=25, shape=i64, text="i64"}
-typed_names	2	{index=66, shape=string, text="string"}
-typed_names	3	{index=96, shape=Items(boolean), text="boolean[]"}
-typed_names	4	{index=166, shape=i64, text="i64"}
-typed_names	5	{index=175, shape=i64, text="i64"}
-typed_names	6	{index=203, shape=i64, text="i64"}
-typed_names	7	{index=212, shape=i64, text="i64"}
-typed_names	8	{index=259, shape=Items(Items(boolean)), text="boolean[][]"}
-typed_names	9	{index=299, shape=string, text="string"}
-typed_names	10	{index=335, shape=Record([("name", string), ("flags", Items(boolean))]), text="{ name: string, flags: boolean[] }"}
-typed_names	11	{index=406, shape=Items(boolean), text="boolean[]"}
-typed_names	12	{index=419, shape=i64, text="i64"}
-typed_names	13	{index=448, shape=i64, text="i64"}
-typed_names	14	{index=469, shape=Items(number), text="number[]"}
-typed_names	15	{index=482, shape=i64, text="i64"}
-typed_names	16	{index=510, shape=Items(string), text="string[]"}
-typed_names	17	{index=522, shape=i64, text="i64"}
-typed_names	18	{index=545, shape=Items(boolean), text="boolean[]"}
-typed_names	19	{index=557, shape=i64, text="i64"}
-typed_names	20	{index=588, shape=number, text="number"}
-typed_names	21	{index=608, shape=string, text="string"}
-typed_names	22	{index=664, shape=Items(boolean), text="boolean[]"}
-typed_names	23	{index=674, shape=Items(boolean), text="boolean[]"}
-typed_names	24	{index=686, shape=i64, text="i64"}
-typed_names	25	{index=770, shape=Items(boolean), text="boolean[]"}
-signatures	3
-signatures	0	{site=0, parameters=[{name="n", shape=Typed(i64, "i64"), rest=false}], result=Typed(Items(boolean), "boolean[]")}
-signatures	1	{site=53, parameters=[{name="flags", shape=Typed(Items(boolean), "boolean[]"), rest=false}], result=Typed(string, "string")}
-signatures	2	{site=653, parameters=[{name="n", shape=Typed(i64, "i64"), rest=false}], result=Typed(string, "string")}
-typed_parameters	3
-typed_parameters	0	{index=3, shape=i64}
-typed_parameters	1	{index=56, shape=Items(boolean)}
-typed_parameters	2	{index=656, shape=i64}
+typed_names	0
+signatures	0
+typed_parameters	0
 typed_fields	0
 tree_cuts	0

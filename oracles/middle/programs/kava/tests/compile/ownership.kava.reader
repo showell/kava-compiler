@@ -65,13 +65,8 @@ argument_holds	0	{index=62, hold=Owned}
 drafted	0
 contracts	Proved
 contracted_functions	0
-typed_names	1
-typed_names	0	{index=28, shape=i64, text="i64"}
-signatures	2
-signatures	0	{site=0, parameters=[{name="text", shape=Typed(string, "string"), rest=false}], result=Typed(i64, "i64")}
-signatures	1	{site=17, parameters=[{name="flag", shape=Typed(boolean, "boolean"), rest=false}], result=Typed(i64, "i64")}
-typed_parameters	2
-typed_parameters	0	{index=4, shape=string}
-typed_parameters	1	{index=20, shape=boolean}
+typed_names	0
+signatures	0
+typed_parameters	0
 typed_fields	0
 tree_cuts	0

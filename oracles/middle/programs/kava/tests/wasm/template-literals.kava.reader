@@ -75,15 +75,8 @@ argument_holds	0
 drafted	0
 contracts	Proved
 contracted_functions	0
-typed_names	4
-typed_names	0	{index=1, shape=i32, text="i32"}
-typed_names	1	{index=8, shape=string, text="string"}
-typed_names	2	{index=139, shape=string, text="string"}
-typed_names	3	{index=148, shape=i32, text="i32"}
-signatures	1
-signatures	0	{site=116, parameters=[{name="x", shape=Typed(number, "number"), rest=false}, {name="big", shape=Typed(boolean, "boolean"), rest=false}], result=Typed(string, "string")}
-typed_parameters	2
-typed_parameters	0	{index=119, shape=number}
-typed_parameters	1	{index=123, shape=boolean}
+typed_names	0
+signatures	0
+typed_parameters	0
 typed_fields	0
 tree_cuts	0

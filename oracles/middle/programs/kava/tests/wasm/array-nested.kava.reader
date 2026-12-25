@@ -264,40 +264,8 @@ argument_holds	0
 drafted	0
 contracts	Proved
 contracted_functions	0
-typed_names	17
-typed_names	0	{index=19, shape=Items(Items(i32)), text="i32[][]"}
-typed_names	1	{index=33, shape=i32, text="i32"}
-typed_names	2	{index=48, shape=Items(i32), text="i32[]"}
-typed_names	3	{index=60, shape=i32, text="i32"}
-typed_names	4	{index=117, shape=i64, text="i64"}
-typed_names	5	{index=170, shape=i64, text="i64"}
-typed_names	6	{index=247, shape=i64, text="i64"}
-typed_names	7	{index=312, shape=i64, text="i64"}
-typed_names	8	{index=348, shape=Items(Items(i32)), text="i32[][]"}
-typed_names	9	{index=377, shape=i32, text="i32"}
-typed_names	10	{index=446, shape=Items(Items(i32)), text="i32[][]"}
-typed_names	11	{index=524, shape=Items(Items(string)), text="string[][]"}
-typed_names	12	{index=580, shape=Items(Record([("id", i32), ("kids", Items(Record([("id", i32)])))])), text="{ id: i32, kids: { id: i32 }[] }[]"}
-typed_names	13	{index=606, shape=i32, text="i32"}
-typed_names	14	{index=621, shape=Items(Record([("id", i32)])), text="{ id: i32 }[]"}
-typed_names	15	{index=637, shape=i32, text="i32"}
-typed_names	16	{index=682, shape=i32, text="i32"}
-signatures	5
-signatures	0	{site=0, parameters=[{name="rows", shape=Typed(i32, "i32"), rest=false}, {name="cols", shape=Typed(i32, "i32"), rest=false}], result=Typed(Items(Items(i32)), "i32[][]")}
-signatures	1	{site=96, parameters=[{name="g", shape=Typed(Items(Items(i32)), "i32[][]"), rest=false}, {name="k", shape=Typed(i64, "i64"), rest=false}], result=Typed(Items(i32), "i32[]")}
-signatures	2	{site=149, parameters=[{name="g", shape=Typed(Items(Items(string)), "string[][]"), rest=false}, {name="k", shape=Typed(i64, "i64"), rest=false}], result=Typed(Items(string), "string[]")}
-signatures	3	{site=202, parameters=[{name="ts", shape=Typed(Items(Record([("id", i32), ("kids", Items(Record([("id", i32)])))])), "{ id: i32, kids: { id: i32 }[] }[]"), rest=false}, {name="k", shape=Typed(i64, "i64"), rest=false}], result=Typed(Record([("id", i32), ("kids", Items(Record([("id", i32)])))]), "{ id: i32, kids: { id: i32 }[] }")}
-signatures	4	{site=287, parameters=[{name="ks", shape=Typed(Items(Record([("id", i32)])), "{ id: i32 }[]"), rest=false}, {name="k", shape=Typed(i64, "i64"), rest=false}], result=Typed(Record([("id", i32)]), "{ id: i32 }")}
-typed_parameters	10
-typed_parameters	0	{index=3, shape=i32}
-typed_parameters	1	{index=7, shape=i32}
-typed_parameters	2	{index=99, shape=Items(Items(i32))}
-typed_parameters	3	{index=107, shape=i64}
-typed_parameters	4	{index=152, shape=Items(Items(string))}
-typed_parameters	5	{index=160, shape=i64}
-typed_parameters	6	{index=205, shape=Items(Record([("id", i32), ("kids", Items(Record([("id", i32)])))]))}
-typed_parameters	7	{index=225, shape=i64}
-typed_parameters	8	{index=290, shape=Items(Record([("id", i32)]))}
-typed_parameters	9	{index=300, shape=i64}
+typed_names	0
+signatures	0
+typed_parameters	0
 typed_fields	0
 tree_cuts	0

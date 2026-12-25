@@ -38,7 +38,7 @@ type result = { is_owned : bool; shape : Kava_types.shape option; written : stri
 
 type facts
 
-val facts : Reader_facts.t -> facts
+val facts : Reader_facts.t -> Tree_types.t -> facts
 
 val result_at : facts -> Source_position.t -> result
 

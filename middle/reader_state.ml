@@ -20,7 +20,6 @@ type building = {
   drafted : Reader_facts.draft list;
   contracted_functions : Reader_facts.contracted list;
   typed_names : Reader_facts.typed_name list;
-  typed_makes : Reader_facts.typed_make list;
   signatures : Reader_facts.signature list;
   typed_parameters : Reader_facts.typed_parameter list;
   typed_fields : Reader_facts.typed_field list;
@@ -33,7 +32,7 @@ let nothing_built =
     strip_cuts = []; uses = []; constants = []; ghost_names = [];
     ghost_fields = []; loops = []; bodies = []; loop_bodies = []; sites = []; cost_claims = []; loop_claim_words = [];
     sized_functions = []; declared_functions = []; bodies_typed = []; owned_declared = []; parameter_holds = [];
-    argument_holds = []; owned_results = []; drafted = []; contracted_functions = []; typed_names = []; typed_makes = []; signatures = []; typed_parameters = [];
+    argument_holds = []; owned_results = []; drafted = []; contracted_functions = []; typed_names = []; signatures = []; typed_parameters = [];
     typed_fields = []; tree_cuts = []; expect_keywords = [];
   }
 
@@ -45,13 +44,14 @@ type t = {
   mutable at : Tokens.index;
   mutable code : Reader_facts.code;
   mutable function_depth : int;
+  mutable is_cut_from_tree : bool;
   mutable building : building;
 }
 
 exception Refused of Refusal.t
 
 let create ~file ~text tokens aliases =
-  { file; text; tokens; aliases; at = Tokens.first; code = Ordinary; function_depth = 0; building = nothing_built }
+  { file; text; tokens; aliases; at = Tokens.first; code = Ordinary; function_depth = 0; is_cut_from_tree = false; building = nothing_built }
 
 let file st = st.file
 let text st = st.text
@@ -96,6 +96,13 @@ let with_code st code read =
   let before = st.code in
   st.code <- code;
   Fun.protect ~finally:(fun () -> st.code <- before) read
+
+let cut_from_tree st read =
+  let before = st.is_cut_from_tree in
+  st.is_cut_from_tree <- true;
+  Fun.protect ~finally:(fun () -> st.is_cut_from_tree <- before) read
+
+let is_out_of_tree st : bool = st.is_cut_from_tree || st.code <> Ordinary
 
 let building st = st.building
 let record st change = st.building <- change st.building
@@ -143,18 +150,19 @@ let close_frame st =
   st.function_depth <- st.function_depth - 1
 
 let speculating st read =
-  let at = st.at and code = st.code and function_depth = st.function_depth and building = st.building in
+  let at = st.at and code = st.code and function_depth = st.function_depth and is_cut_from_tree = st.is_cut_from_tree and building = st.building in
   let outcome = match read () with value -> Ok value | exception Refused refusal -> Error refusal in
   st.at <- at;
   st.code <- code;
   st.function_depth <- function_depth;
+  st.is_cut_from_tree <- is_cut_from_tree;
   st.building <- building;
   outcome
 
 let facts st : Reader_facts.t =
   let b = st.building in
   {
-    file = st.file; tokens = st.tokens; text = st.text; strip_cuts = List.rev b.strip_cuts;
+    file = st.file; tokens = st.tokens; text = st.text; aliases = st.aliases; strip_cuts = List.rev b.strip_cuts;
     uses = List.rev b.uses; constants = List.rev b.constants; ghost_names = List.rev b.ghost_names;
     ghost_fields = List.rev b.ghost_fields; loops = List.rev b.loops; bodies = List.rev b.bodies; loop_bodies = List.rev b.loop_bodies;
     sites = List.rev b.sites; cost_claims = List.rev b.cost_claims; loop_claim_words = List.rev b.loop_claim_words;
@@ -162,7 +170,7 @@ let facts st : Reader_facts.t =
     bodies_typed = List.rev b.bodies_typed; owned_declared = List.rev b.owned_declared;
     parameter_holds = List.rev b.parameter_holds; argument_holds = List.rev b.argument_holds;
     owned_results = List.rev b.owned_results; drafted = List.rev b.drafted;
-    contracted_functions = List.rev b.contracted_functions; typed_names = List.rev b.typed_names; typed_makes = List.rev b.typed_makes; signatures = List.rev b.signatures;
+    contracted_functions = List.rev b.contracted_functions; typed_names = List.rev b.typed_names; signatures = List.rev b.signatures;
     typed_parameters = List.rev b.typed_parameters; typed_fields = List.rev b.typed_fields; tree_cuts = List.rev b.tree_cuts;
   }
 

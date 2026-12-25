@@ -56,12 +56,8 @@ drafted	0
 contracts	Proved
 contracted_functions	1
 contracted_functions	0	{site=0, name="f", parameters=[{name="n", shape=Typed(i32, "i32")}], clauses=[{word=Requires, text="0 <= n && n <= 1000", at=9}]}
-typed_names	2
-typed_names	0	{index=24, shape=i32, text="i32"}
-typed_names	1	{index=39, shape=i32, text="i32"}
-signatures	1
-signatures	0	{site=0, parameters=[{name="n", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
-typed_parameters	1
-typed_parameters	0	{index=3, shape=i32}
+typed_names	0
+signatures	0
+typed_parameters	0
 typed_fields	0
 tree_cuts	0

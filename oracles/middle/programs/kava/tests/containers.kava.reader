@@ -316,15 +316,7 @@ argument_holds	10	{index=584, hold=Lent}
 drafted	0
 contracts	Proved
 contracted_functions	0
-typed_names	8
-typed_names	0	{index=119, shape=Keyed(string, Items(number)), text="Map<string, number[]>"}
-typed_names	1	{index=137, shape=Items(number), text="number[]"}
-typed_names	2	{index=151, shape=Items(number), text="number[]"}
-typed_names	3	{index=280, shape=Items(number), text="number[]"}
-typed_names	4	{index=301, shape=i64, text="i64"}
-typed_names	5	{index=473, shape=Record([("x", number), ("y", number)]), text="{ x: number, y: number }"}
-typed_names	6	{index=504, shape=Items(number), text="number[]"}
-typed_names	7	{index=527, shape=number, text="number"}
+typed_names	0
 signatures	0
 typed_parameters	0
 typed_fields	0

@@ -152,27 +152,8 @@ argument_holds	0
 drafted	0
 contracts	Proved
 contracted_functions	0
-typed_names	2
-typed_names	0	{index=145, shape=i64, text="i64"}
-typed_names	1	{index=206, shape=number, text="number"}
-signatures	8
-signatures	0	{site=0, parameters=[{name="xs", shape=Typed(Items(i32), "i32[]"), rest=true}], result=Typed(i32, "i32")}
-signatures	1	{site=48, parameters=[{name="xs", shape=Typed(Items(i32), "i32[]"), rest=true}], result=Typed(i32, "i32")}
-signatures	2	{site=84, parameters=[{name="n", shape=Typed(i32, "i32"), rest=false}, {name="xs", shape=Typed(Items(i32), "i32[]"), rest=true}], result=Typed(i32, "i32")}
-signatures	3	{site=131, parameters=[{name="xs", shape=Typed(Items(i64), "i64[]"), rest=true}], result=Typed(i64, "i64")}
-signatures	4	{site=192, parameters=[{name="xs", shape=Typed(Items(number), "number[]"), rest=true}], result=Typed(number, "number")}
-signatures	5	{site=246, parameters=[{name="xs", shape=Typed(Items(i32), "i32[]"), rest=true}], result=Typed(i32, "i32")}
-signatures	6	{site=273, parameters=[{name="ys", shape=Typed(Items(i32), "i32[]"), rest=true}], result=Typed(i32, "i32")}
-signatures	7	{site=295, parameters=[{name="a", shape=Typed(Instance("A"), "A"), rest=false}], result=Typed(i32, "i32")}
-typed_parameters	9
-typed_parameters	0	{index=4, shape=Items(i32)}
-typed_parameters	1	{index=52, shape=Items(i32)}
-typed_parameters	2	{index=87, shape=i32}
-typed_parameters	3	{index=92, shape=Items(i32)}
-typed_parameters	4	{index=135, shape=Items(i64)}
-typed_parameters	5	{index=196, shape=Items(number)}
-typed_parameters	6	{index=249, shape=Items(i32)}
-typed_parameters	7	{index=276, shape=Items(i32)}
-typed_parameters	8	{index=298, shape=Instance("A")}
+typed_names	0
+signatures	0
+typed_parameters	0
 typed_fields	0
 tree_cuts	0

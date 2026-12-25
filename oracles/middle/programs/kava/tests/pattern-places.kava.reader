@@ -58,13 +58,8 @@ argument_holds	0
 drafted	0
 contracts	Proved
 contracted_functions	0
-typed_names	4
-typed_names	0	{index=8, shape=Items(i64), text="i64[]"}
-typed_names	1	{index=30, shape=Items(i64), text="i64[]"}
-typed_names	2	{index=46, shape=i64, text="i64"}
-typed_names	3	{index=73, shape=Record([("a", i64)]), text="{ a: i64 }"}
-signatures	1
-signatures	0	{site=0, parameters=[], result=Typed(string, "string")}
+typed_names	0
+signatures	0
 typed_parameters	0
 typed_fields	0
 tree_cuts	0

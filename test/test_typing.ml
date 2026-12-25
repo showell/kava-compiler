@@ -281,13 +281,13 @@ let class_outcome text =
   match Kava_program.owned ~file:"t.kava" text with
   | Error refusal -> "before typing: " ^ refusal.why
   | Ok owned -> (
-    match Class_checks.checked_classes owned.reader owned.tree with
+    match Class_checks.checked_classes owned.reader owned.types owned.tree with
     | Ok _ -> "ok"
     | Error refusal -> Printf.sprintf "kava: %s (line %d, column %d)" refusal.why refusal.position.line refusal.position.column)
 
 let classes_read text =
   let owned = owned text in
-  match Class_checks.checked_classes owned.reader owned.tree with Ok classes -> classes | Error refusal -> failwith ("refused: " ^ refusal.why)
+  match Class_checks.checked_classes owned.reader owned.types owned.tree with Ok classes -> classes | Error refusal -> failwith ("refused: " ^ refusal.why)
 
 let () =
   section "class_table";
@@ -328,7 +328,7 @@ let () =
   let words length =
     let owned = owned (chain length) in
     let before = Gc.minor_words () in
-    ignore (Class_checks.checked_classes owned.reader owned.tree);
+    ignore (Class_checks.checked_classes owned.reader owned.types owned.tree);
     Gc.minor_words () -. before
   in
   let ratio = words 2000 /. words 500 in
@@ -421,7 +421,7 @@ let () =
       match Kava_program.owned ~file:path (Corpus.read_source path) with
       | Error _ -> ()
       | Ok owned -> (
-        match Class_checks.checked_classes owned.reader owned.tree with
+        match Class_checks.checked_classes owned.reader owned.types owned.tree with
         | Ok _ ->
           let held = Option.value (held_refusal path) ~default:"" in
           let words =

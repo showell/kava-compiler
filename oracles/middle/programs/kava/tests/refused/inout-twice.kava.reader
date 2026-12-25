@@ -49,12 +49,8 @@ argument_holds	0	{index=49, hold=InOut}
 drafted	0
 contracts	Proved
 contracted_functions	0
-typed_names	1
-typed_names	0	{index=36, shape=Items(number), text="number[]"}
-signatures	1
-signatures	0	{site=0, parameters=[{name="xs", shape=Typed(Items(number), "number[]"), rest=false}, {name="ys", shape=Typed(Items(number), "number[]"), rest=false}], result=Void}
-typed_parameters	2
-typed_parameters	0	{index=4, shape=Items(number)}
-typed_parameters	1	{index=10, shape=Items(number)}
+typed_names	0
+signatures	0
+typed_parameters	0
 typed_fields	0
 tree_cuts	0

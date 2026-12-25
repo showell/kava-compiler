@@ -51,12 +51,7 @@ contracted_functions	2
 contracted_functions	0	{site=0, name="small", parameters=[{name="q", shape=Typed(i64, "i64")}], clauses=[{word=Requires, text="q <= 100", at=9}]}
 contracted_functions	1	{site=18, name="share", parameters=[{name="a", shape=Typed(i64, "i64")}, {name="b", shape=Typed(i64, "i64")}], clauses=[{word=Requires, text="0 <= a && a <= 100", at=31}]}
 typed_names	0
-signatures	2
-signatures	0	{site=0, parameters=[{name="q", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
-signatures	1	{site=18, parameters=[{name="a", shape=Typed(i64, "i64"), rest=false}, {name="b", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
-typed_parameters	3
-typed_parameters	0	{index=3, shape=i64}
-typed_parameters	1	{index=21, shape=i64}
-typed_parameters	2	{index=25, shape=i64}
+signatures	0
+typed_parameters	0
 typed_fields	0
 tree_cuts	0

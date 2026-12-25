@@ -23,10 +23,8 @@ end)
 type t = {
   tokens : Tokens.t;
   classes : Class_table.t;
-  typed_names : (int, Kava_types.shape) Hashtbl.t;
+  types : Tree_types.t;
   inferred_names : (int, Kava_types.shape) Hashtbl.t;
-  typed_makes : (int, Kava_types.shape) Hashtbl.t;
-  signatures : (int, Typing_shapes.function_types) Hashtbl.t;
   written_methods : Bindings_facts.Names.t;
   power_literals : (int, string * string) Hashtbl.t;
   bindings : (Binding.t, binding) Hashtbl.t;
@@ -64,13 +62,13 @@ type t = {
   mutable has_unions : bool;
 }
 
-let start ~tokens ~classes ~typed_names ~inferred_names ~typed_makes ~signatures ~written_methods ~power_literals ~loans ~bare_items =
+let start ~tokens ~classes ~types ~inferred_names ~written_methods ~power_literals ~loans ~bare_items =
   let table offsets =
     let found = Hashtbl.create 8 in
     List.iter (fun offset -> Hashtbl.replace found offset ()) offsets;
     found
   in
-  { tokens; classes; typed_names; inferred_names; typed_makes; signatures; written_methods; power_literals;
+  { tokens; classes; types; inferred_names; written_methods; power_literals;
     bindings = Hashtbl.create 64; placed = Hashtbl.create 8; declared_places = Hashtbl.create 64; bodies = Hashtbl.create 16;
     literal_given = Hashtbl.create 8; literal_wanted = Hashtbl.create 8; literal_free = Hashtbl.create 8; literal_bitwise = Hashtbl.create 8; untyped_declared = Hashtbl.create 8; closure_makers = Hashtbl.create 8; untyped_bodies = Hashtbl.create 8; valueless_settled = Hashtbl.create 8; parameter_counts = Hashtbl.create 16; discarded_call = None; lone_expect = None; frames = []; findings = [];
     here = { line = 1; column = 1; offset = 0; origin = Written }; here_moves = 0; in_class = None; declared = []; facts = Typing_facts.nothing_proved;
@@ -120,7 +118,7 @@ let add_literal_shape state position (known : Known.known) =
   | Plain _ | Literal | Unassigned | Unknown _ -> ()
 
 let signature_at state (position : position) : Typing_shapes.function_types =
-  match Hashtbl.find_opt state.signatures position.offset with Some signature -> signature | None -> { name = None; parameters = []; result = Untyped_result }
+  match Hashtbl.find_opt state.types.signatures position.offset with Some signature -> signature | None -> { name = None; parameters = []; result = Untyped_result }
 
 
 let is_held_code state : bool =

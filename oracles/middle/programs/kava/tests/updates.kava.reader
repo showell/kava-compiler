@@ -55,13 +55,8 @@ argument_holds	0
 drafted	0
 contracts	Proved
 contracted_functions	0
-typed_names	2
-typed_names	0	{index=55, shape=Record([("id", i64), ("balance", i64), ("deposits", i64)]), text="Account"}
-typed_names	1	{index=74, shape=Record([("id", i64), ("balance", i64), ("deposits", i64)]), text="Account"}
-signatures	1
-signatures	0	{site=17, parameters=[{name="a", shape=Typed(Record([("id", i64), ("balance", i64), ("deposits", i64)]), "Account"), rest=false}, {name="amount", shape=Typed(i64, "i64"), rest=false}], result=Typed(Record([("id", i64), ("balance", i64), ("deposits", i64)]), "Account")}
-typed_parameters	2
-typed_parameters	0	{index=20, shape=Record([("id", i64), ("balance", i64), ("deposits", i64)])}
-typed_parameters	1	{index=24, shape=i64}
+typed_names	0
+signatures	0
+typed_parameters	0
 typed_fields	0
 tree_cuts	0

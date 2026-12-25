@@ -386,59 +386,8 @@ contracted_functions	3
 contracted_functions	0	{site=143, name="required", parameters=[{name="xs", shape=Typed(Items(i64), "i64[]")}, {name="k", shape=Typed(i64, "i64")}], clauses=[{word=Requires, text="0 <= k", at=158}]}
 contracted_functions	1	{site=466, name="fraction", parameters=[{name="n", shape=Typed(number, "number")}, {name="x", shape=Typed(number, "number")}, {name="w", shape=Typed(number, "number")}], clauses=[{word=Requires, text="0 <= x", at=483}]}
 contracted_functions	2	{site=697, name="down", parameters=[{name="n", shape=Typed(i64, "i64")}], clauses=[{word=Requires, text="0 <= n", at=706}]}
-typed_names	30
-typed_names	0	{index=26, shape=i64, text="i64"}
-typed_names	1	{index=33, shape=i64, text="i64"}
-typed_names	2	{index=44, shape=i64, text="i64"}
-typed_names	3	{index=59, shape=i64, text="i64"}
-typed_names	4	{index=70, shape=i64, text="i64"}
-typed_names	5	{index=171, shape=i64, text="i64"}
-typed_names	6	{index=180, shape=i64, text="i64"}
-typed_names	7	{index=241, shape=i64, text="i64"}
-typed_names	8	{index=248, shape=i64, text="i64"}
-typed_names	9	{index=259, shape=i64, text="i64"}
-typed_names	10	{index=274, shape=i64, text="i64"}
-typed_names	11	{index=283, shape=i64, text="i64"}
-typed_names	12	{index=345, shape=i64, text="i64"}
-typed_names	13	{index=352, shape=i64, text="i64"}
-typed_names	14	{index=363, shape=i64, text="i64"}
-typed_names	15	{index=378, shape=i64, text="i64"}
-typed_names	16	{index=393, shape=i64, text="i64"}
-typed_names	17	{index=494, shape=number, text="number"}
-typed_names	18	{index=501, shape=number, text="number"}
-typed_names	19	{index=512, shape=number, text="number"}
-typed_names	20	{index=564, shape=i64, text="i64"}
-typed_names	21	{index=571, shape=i64, text="i64"}
-typed_names	22	{index=578, shape=i64, text="i64"}
-typed_names	23	{index=589, shape=i64, text="i64"}
-typed_names	24	{index=637, shape=i64, text="i64"}
-typed_names	25	{index=646, shape=i64, text="i64"}
-typed_names	26	{index=664, shape=i64, text="i64"}
-typed_names	27	{index=717, shape=i64, text="i64"}
-typed_names	28	{index=724, shape=i64, text="i64"}
-typed_names	29	{index=735, shape=i64, text="i64"}
-signatures	8
-signatures	0	{site=0, parameters=[{name="cells", shape=Typed(Items(boolean), "boolean[]"), rest=false}, {name="width", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
-signatures	1	{site=143, parameters=[{name="xs", shape=Typed(Items(i64), "i64[]"), rest=false}, {name="k", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
-signatures	2	{site=221, parameters=[{name="xs", shape=Typed(Items(i64), "i64[]"), rest=false}], result=Typed(i64, "i64")}
-signatures	3	{site=319, parameters=[{name="cells", shape=Typed(Items(boolean), "boolean[]"), rest=false}, {name="width", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
-signatures	4	{site=466, parameters=[{name="n", shape=Typed(number, "number"), rest=false}, {name="x", shape=Typed(number, "number"), rest=false}, {name="w", shape=Typed(number, "number"), rest=false}], result=Typed(number, "number")}
-signatures	5	{site=548, parameters=[{name="n", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
-signatures	6	{site=621, parameters=[{name="n", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
-signatures	7	{site=697, parameters=[{name="n", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
-typed_parameters	13
-typed_parameters	0	{index=3, shape=Items(boolean)}
-typed_parameters	1	{index=9, shape=i64}
-typed_parameters	2	{index=146, shape=Items(i64)}
-typed_parameters	3	{index=152, shape=i64}
-typed_parameters	4	{index=224, shape=Items(i64)}
-typed_parameters	5	{index=322, shape=Items(boolean)}
-typed_parameters	6	{index=328, shape=i64}
-typed_parameters	7	{index=469, shape=number}
-typed_parameters	8	{index=473, shape=number}
-typed_parameters	9	{index=477, shape=number}
-typed_parameters	10	{index=551, shape=i64}
-typed_parameters	11	{index=624, shape=i64}
-typed_parameters	12	{index=700, shape=i64}
+typed_names	0
+signatures	0
+typed_parameters	0
 typed_fields	0
 tree_cuts	0

@@ -399,6 +399,10 @@ let reader_refusal text =
 
 let facts_of text = match Kava_reader.read ~file:"t.kava" text with Ok facts -> facts | Error refusal -> failwith ("refused: " ^ refusal.why)
 
+let tree_types reader = match Ownership.parse_blanked reader with Ok tree -> Tree_types.of_program reader tree | Error (refusal : Refusal.t) -> failwith ("refused: " ^ refusal.why)
+
+let ownership_facts_read text = let reader = facts_of text in Ownership_facts.facts reader (tree_types reader)
+
 let () =
   let old = "`cost O(...)` is the old spelling of a claim: write " in
   same "the old spelling, its size from `where n = e`" (reader_refusal "function f(xs) cost O(n) where n = xs.length { return 1; }")
@@ -447,12 +451,12 @@ let () =
   same "near miss: closed, it reads" (reader_refusal "class C {\n m() {\n return 1;\n }\n}\n") "<read>"
 
 let () =
-  let facts = Ownership_facts.facts (facts_of "own let s = \"a\";\nown const t: string = \"b\";\nlet u = 1;\n") in
+  let facts = ownership_facts_read ("own let s = \"a\";\nown const t: string = \"b\";\nlet u = 1;\n") in
   check "an `own let` name is owned, not fixed, untyped" (Ownership_facts.owned_at facts 8 = Some { is_fixed = false; shape = None });
   check "an `own const` name is fixed, its type the declared one" (Ownership_facts.owned_at facts 27 = Some { is_fixed = true; shape = Some Kava_types.Text });
   check "near miss: a plain `let` is no owned declaration" (Ownership_facts.owned_at facts 52 = None);
   check "a bare argument is shared" (Ownership_facts.argument_hold_at facts 0 = Shared);
-  let held = Ownership_facts.facts (facts_of "function f(own a, lent b) { return a; }\nf(own x, lent y);\n") in
+  let held = ownership_facts_read ("function f(own a, lent b) { return a; }\nf(own x, lent y);\n") in
   check "a function's holds, by its offset"
     (match Ownership_facts.parameters_at held { line = 1; column = 1; offset = 0; origin = Written } with
      | Some { holds = [ { name = "a"; hold = Owned }; { name = "b"; hold = Lent } ]; _ } -> true
@@ -462,7 +466,7 @@ let () =
     (Ownership_facts.parameters_at held { line = 1; column = 1; offset = 0; origin = Desugared } = None);
   check "two facts at one offset are kava's fault, never one hiding the other"
     (let reader = facts_of "function f(own a) { return a; }\n" in
-     match Ownership_facts.facts { reader with parameter_holds = reader.parameter_holds @ reader.parameter_holds } with
+     match Ownership_facts.facts { reader with parameter_holds = reader.parameter_holds @ reader.parameter_holds } (tree_types reader) with
      | _ -> false
      | exception Invalid_argument _ -> true);
   check "an `own` argument's hold, by its first token after the word" (Ownership_facts.argument_hold_at held 46 = Owned);
@@ -491,7 +495,7 @@ let () =
     (match out.falls with Some path -> status_of path 0 = Some (Spent 4) && status_of path 1 = None && status_of path 2 = None | None -> false);
   check "renew makes a variable live again" (status_of (Ownership_paths.renew left (binding 0)) 0 = Some Live);
   check "near miss: renew of a variable not tracked changes nothing" (Ownership_paths.is_same (Ownership_paths.renew left (binding 5)) left);
-  let walk = Ownership_paths.started (Ownership_facts.facts (facts_of "")) ~classes:Ownership_classes.none ~loan_hooks:Ownership_paths.loanless_hooks ~binding_count:4 in
+  let walk = Ownership_paths.started (ownership_facts_read "") ~classes:Ownership_classes.none ~loan_hooks:Ownership_paths.loanless_hooks ~binding_count:4 in
   let entry : Ownership_paths.flow = { path = path_of [ tracked 0 Live ]; walk } in
   let passes = ref 0 in
   let out =
@@ -505,7 +509,7 @@ let () =
     (match out.falls with Some path -> status_of path 0 = Some (Maybe_spent 3) | None -> false);
   check "loop_out: two passes settle it" (!passes = 2);
   check "the spends are gathered" (Ownership_paths.spent_count walk = 2);
-  let walk = Ownership_paths.started (Ownership_facts.facts (facts_of "")) ~classes:Ownership_classes.none ~loan_hooks:Ownership_paths.loanless_hooks ~binding_count:4 in
+  let walk = Ownership_paths.started (ownership_facts_read "") ~classes:Ownership_classes.none ~loan_hooks:Ownership_paths.loanless_hooks ~binding_count:4 in
   let empty_open = Ownership_paths.scope_entered walk { base = binding 2; count = 0 } in
   let inner = Ownership_paths.scope_entered empty_open { base = binding 2; count = 1 } in
   let before = Ownership_paths.spent_count inner in
@@ -523,7 +527,7 @@ let handovers_outcome text =
     match Ownership.parse_blanked reader with
     | Error refusal -> "parse: " ^ refusal.why
     | Ok tree -> (
-      match Ownership.found reader tree ~uses:(Global_uses.of_program (Ast.as_block tree.tree)) with
+      match Ownership.found reader (Tree_types.of_program reader tree) tree ~uses:(Global_uses.of_program (Ast.as_block tree.tree)) with
       | Error refusal -> "found: " ^ refusal.why
       | Ok found ->
         let id binding = "#" ^ string_of_int (Binding.to_int binding) in
@@ -820,8 +824,9 @@ let ownership_input text =
 let found_words text =
   let reader, tree = ownership_input text in
   let uses = Global_uses.of_program (Ast.as_block tree.tree) in
+  let types = Tree_types.of_program reader tree in
   let before = Gc.minor_words () in
-  let _ : (Ownership_facts.found, Refusal.t) result = Ownership.found reader tree ~uses in
+  let _ : (Ownership_facts.found, Refusal.t) result = Ownership.found reader types tree ~uses in
   Gc.minor_words () -. before
 
 let words_ratio_bound = 5.0

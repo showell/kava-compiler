@@ -100,14 +100,7 @@ argument_holds	0
 drafted	0
 contracts	Proved
 contracted_functions	0
-typed_names	7
-typed_names	0	{index=1, shape=Record([("x", number), ("y", number)]), text="{ x: number, y: number }"}
-typed_names	1	{index=46, shape=Record([("on", boolean), ("off", boolean)]), text="{ on: boolean, off: boolean }"}
-typed_names	2	{index=119, shape=Record([("name", string), ("empty", string)]), text="{ name: string, empty: string }"}
-typed_names	3	{index=169, shape=Record([("items", Items(i32)), ("none", Items(i32))]), text="{ items: i32[], none: i32[] }"}
-typed_names	4	{index=227, shape=Record([("inner", Record([("depth", i32), ("deeper", Record([("depth", i32)]))])), ("depth", i32)]), text="{ inner: { depth: i32, deeper: { depth: i32 } }, depth: i32 }"}
-typed_names	5	{index=297, shape=Record([("a", i32), ("b", i32)]), text="{ a: i32, b: i32 }"}
-typed_names	6	{index=337, shape=Record([]), text="{}"}
+typed_names	0
 signatures	0
 typed_parameters	0
 typed_fields	0

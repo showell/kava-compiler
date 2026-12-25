@@ -174,33 +174,8 @@ argument_holds	0
 drafted	0
 contracts	Proved
 contracted_functions	0
-typed_names	1
-typed_names	0	{index=307, shape=Items(i64), text="i64[]"}
-signatures	12
-signatures	0	{site=0, parameters=[{name="n", shape=Typed(i64, "i64"), rest=false}], result=Typed(string, "string")}
-signatures	1	{site=25, parameters=[{name="n", shape=Typed(i64, "i64"), rest=false}], result=Typed(string, "string")}
-signatures	2	{site=52, parameters=[{name="n", shape=Typed(i64, "i64"), rest=false}], result=Typed(string, "string")}
-signatures	3	{site=77, parameters=[{name="n", shape=Typed(i64, "i64"), rest=false}], result=Typed(string, "string")}
-signatures	4	{site=102, parameters=[{name="n", shape=Typed(i64, "i64"), rest=false}], result=Typed(string, "string")}
-signatures	5	{site=127, parameters=[{name="n", shape=Typed(i64, "i64"), rest=false}], result=Typed(string, "string")}
-signatures	6	{site=154, parameters=[{name="n", shape=Typed(i64, "i64"), rest=false}], result=Typed(string, "string")}
-signatures	7	{site=179, parameters=[{name="n", shape=Typed(i64, "i64"), rest=false}], result=Typed(string, "string")}
-signatures	8	{site=204, parameters=[{name="n", shape=Typed(i64, "i64"), rest=false}], result=Typed(string, "string")}
-signatures	9	{site=229, parameters=[{name="n", shape=Typed(i64, "i64"), rest=false}], result=Typed(string, "string")}
-signatures	10	{site=256, parameters=[{name="n", shape=Typed(i64, "i64"), rest=false}], result=Typed(string, "string")}
-signatures	11	{site=281, parameters=[{name="n", shape=Typed(i64, "i64"), rest=false}], result=Typed(string, "string")}
-typed_parameters	12
-typed_parameters	0	{index=3, shape=i64}
-typed_parameters	1	{index=28, shape=i64}
-typed_parameters	2	{index=55, shape=i64}
-typed_parameters	3	{index=80, shape=i64}
-typed_parameters	4	{index=105, shape=i64}
-typed_parameters	5	{index=130, shape=i64}
-typed_parameters	6	{index=157, shape=i64}
-typed_parameters	7	{index=182, shape=i64}
-typed_parameters	8	{index=207, shape=i64}
-typed_parameters	9	{index=232, shape=i64}
-typed_parameters	10	{index=259, shape=i64}
-typed_parameters	11	{index=284, shape=i64}
+typed_names	0
+signatures	0
+typed_parameters	0
 typed_fields	0
 tree_cuts	0

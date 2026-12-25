@@ -90,15 +90,8 @@ argument_holds	0	{index=114, hold=InOut}
 drafted	0
 contracts	Proved
 contracted_functions	0
-typed_names	1
-typed_names	0	{index=101, shape=Record([("sum", i32)]), text="Checksum"}
-signatures	2
-signatures	0	{site=9, parameters=[{name="checksum", shape=Typed(Record([("sum", i32)]), "Checksum"), rest=false}, {name="text", shape=Typed(string, "string"), rest=false}], result=Void}
-signatures	1	{site=56, parameters=[{name="a", shape=Typed(i32, "i32"), rest=false}, {name="b", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
-typed_parameters	4
-typed_parameters	0	{index=13, shape=Record([("sum", i32)])}
-typed_parameters	1	{index=17, shape=string}
-typed_parameters	2	{index=59, shape=i32}
-typed_parameters	3	{index=63, shape=i32}
+typed_names	0
+signatures	0
+typed_parameters	0
 typed_fields	0
 tree_cuts	0

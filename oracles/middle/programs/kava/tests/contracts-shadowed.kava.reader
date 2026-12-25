@@ -90,17 +90,7 @@ contracted_functions	1	{site=22, name="small", parameters=[], clauses=[{word=Ens
 contracted_functions	2	{site=41, name="digit16", parameters=[{name="d", shape=Typed(i32, "i32")}], clauses=[{word=Requires, text="0 <= d && d < 16", at=50}]}
 contracted_functions	3	{site=100, name="small", parameters=[], clauses=[{word=Ensures, text="0 <= result && result <= 15", at=106}]}
 typed_names	0
-signatures	7
-signatures	0	{site=0, parameters=[{name="b", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
-signatures	1	{site=22, parameters=[], result=Typed(i32, "i32")}
-signatures	2	{site=41, parameters=[{name="d", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
-signatures	3	{site=63, parameters=[], result=Typed(i32, "i32")}
-signatures	4	{site=70, parameters=[{name="b", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
-signatures	5	{site=93, parameters=[], result=Typed(i32, "i32")}
-signatures	6	{site=100, parameters=[], result=Typed(i32, "i32")}
-typed_parameters	3
-typed_parameters	0	{index=3, shape=i32}
-typed_parameters	1	{index=44, shape=i32}
-typed_parameters	2	{index=73, shape=i32}
+signatures	0
+typed_parameters	0
 typed_fields	0
 tree_cuts	0

@@ -375,78 +375,8 @@ argument_holds	0
 drafted	0
 contracts	Proved
 contracted_functions	0
-typed_names	15
-typed_names	0	{index=1, shape=i64, text="i64"}
-typed_names	1	{index=8, shape=number, text="number"}
-typed_names	2	{index=94, shape=i64, text="i64"}
-typed_names	3	{index=134, shape=i64, text="i64"}
-typed_names	4	{index=177, shape=i64, text="i64"}
-typed_names	5	{index=212, shape=i64, text="i64"}
-typed_names	6	{index=249, shape=i32, text="i32"}
-typed_names	7	{index=439, shape=i64, text="i64"}
-typed_names	8	{index=453, shape=i64, text="i64"}
-typed_names	9	{index=511, shape=i64, text="i64"}
-typed_names	10	{index=518, shape=i64, text="i64"}
-typed_names	11	{index=534, shape=i64, text="i64"}
-typed_names	12	{index=1011, shape=Items(i64), text="i64[]"}
-typed_names	13	{index=1026, shape=Items(i64), text="i64[]"}
-typed_names	14	{index=1058, shape=Items(i64), text="i64[]"}
-signatures	18
-signatures	0	{site=14, parameters=[{name="s", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
-signatures	1	{site=34, parameters=[{name="s", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
-signatures	2	{site=54, parameters=[{name="a", shape=Typed(i64, "i64"), rest=false}, {name="b", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
-signatures	3	{site=79, parameters=[{name="a", shape=Typed(i64, "i64"), rest=false}, {name="b", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
-signatures	4	{site=111, parameters=[{name="a", shape=Typed(i64, "i64"), rest=false}, {name="b", shape=Typed(i64, "i64"), rest=false}, {name="x", shape=Typed(i64, "i64"), rest=false}, {name="y", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
-signatures	5	{site=154, parameters=[{name="a", shape=Typed(i64, "i64"), rest=false}, {name="b", shape=Typed(i64, "i64"), rest=false}, {name="x", shape=Typed(i64, "i64"), rest=false}, {name="y", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
-signatures	6	{site=193, parameters=[{name="a", shape=Typed(i64, "i64"), rest=false}, {name="b", shape=Typed(i64, "i64"), rest=false}, {name="x", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
-signatures	7	{site=234, parameters=[{name="a", shape=Typed(i32, "i32"), rest=false}, {name="b", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
-signatures	8	{site=266, parameters=[{name="a", shape=Typed(i64, "i64"), rest=false}, {name="b", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
-signatures	9	{site=294, parameters=[{name="x", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
-signatures	10	{site=310, parameters=[{name="a", shape=Typed(i64, "i64"), rest=false}, {name="b", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
-signatures	11	{site=337, parameters=[{name="a", shape=Typed(i64, "i64"), rest=false}, {name="b", shape=Typed(i64, "i64"), rest=false}, {name="d", shape=Typed(number, "number"), rest=false}], result=Typed(number, "number")}
-signatures	12	{site=365, parameters=[{name="a", shape=Typed(i64, "i64"), rest=false}, {name="b", shape=Typed(i64, "i64"), rest=false}], result=Typed(number, "number")}
-signatures	13	{site=389, parameters=[{name="a", shape=Typed(i64, "i64"), rest=false}, {name="b", shape=Typed(i64, "i64"), rest=false}], result=Typed(number, "number")}
-signatures	14	{site=413, parameters=[{name="a", shape=Typed(i64, "i64"), rest=false}, {name="b", shape=Typed(i64, "i64"), rest=false}], result=Typed(number, "number")}
-signatures	15	{site=445, parameters=[], result=Typed(i64, "i64")}
-signatures	16	{site=466, parameters=[{name="a", shape=Typed(i64, "i64"), rest=false}, {name="b", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
-signatures	17	{site=492, parameters=[{name="a", shape=Typed(Items(i64), "i64[]"), rest=false}, {name="b", shape=Typed(Items(i64), "i64[]"), rest=false}], result=Void}
-typed_parameters	37
-typed_parameters	0	{index=17, shape=i64}
-typed_parameters	1	{index=37, shape=i64}
-typed_parameters	2	{index=57, shape=i64}
-typed_parameters	3	{index=61, shape=i64}
-typed_parameters	4	{index=82, shape=i64}
-typed_parameters	5	{index=86, shape=i64}
-typed_parameters	6	{index=114, shape=i64}
-typed_parameters	7	{index=118, shape=i64}
-typed_parameters	8	{index=122, shape=i64}
-typed_parameters	9	{index=126, shape=i64}
-typed_parameters	10	{index=157, shape=i64}
-typed_parameters	11	{index=161, shape=i64}
-typed_parameters	12	{index=165, shape=i64}
-typed_parameters	13	{index=169, shape=i64}
-typed_parameters	14	{index=196, shape=i64}
-typed_parameters	15	{index=200, shape=i64}
-typed_parameters	16	{index=204, shape=i64}
-typed_parameters	17	{index=237, shape=i32}
-typed_parameters	18	{index=241, shape=i32}
-typed_parameters	19	{index=269, shape=i64}
-typed_parameters	20	{index=273, shape=i64}
-typed_parameters	21	{index=297, shape=i64}
-typed_parameters	22	{index=313, shape=i64}
-typed_parameters	23	{index=317, shape=i64}
-typed_parameters	24	{index=340, shape=i64}
-typed_parameters	25	{index=344, shape=i64}
-typed_parameters	26	{index=348, shape=number}
-typed_parameters	27	{index=368, shape=i64}
-typed_parameters	28	{index=372, shape=i64}
-typed_parameters	29	{index=392, shape=i64}
-typed_parameters	30	{index=396, shape=i64}
-typed_parameters	31	{index=416, shape=i64}
-typed_parameters	32	{index=420, shape=i64}
-typed_parameters	33	{index=469, shape=i64}
-typed_parameters	34	{index=473, shape=i64}
-typed_parameters	35	{index=495, shape=Items(i64)}
-typed_parameters	36	{index=501, shape=Items(i64)}
+typed_names	0
+signatures	0
+typed_parameters	0
 typed_fields	0
 tree_cuts	0

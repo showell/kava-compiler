@@ -86,20 +86,8 @@ argument_holds	1	{index=144, hold=InOut}
 drafted	0
 contracts	Proved
 contracted_functions	0
-typed_names	4
-typed_names	0	{index=52, shape=Instance("Pixel"), text="Pixel"}
-typed_names	1	{index=70, shape=i64, text="i64"}
-typed_names	2	{index=121, shape=Items(Instance("Pixel")), text="Pixel[]"}
-typed_names	3	{index=135, shape=i64, text="i64"}
-signatures	2
-signatures	0	{site=0, parameters=[{name="w", shape=Typed(i64, "i64"), rest=false}, {name="h", shape=Typed(i64, "i64"), rest=false}], result=Typed(Items(Instance("Pixel")), "own Pixel[]")}
-signatures	1	{site=26, parameters=[{name="t", shape=Typed(number, "number"), rest=false}, {name="px", shape=Typed(Items(Instance("Pixel")), "Pixel[]"), rest=false}, {name="w", shape=Typed(i64, "i64"), rest=false}, {name="h", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
-typed_parameters	6
-typed_parameters	0	{index=3, shape=i64}
-typed_parameters	1	{index=7, shape=i64}
-typed_parameters	2	{index=29, shape=number}
-typed_parameters	3	{index=34, shape=Items(Instance("Pixel"))}
-typed_parameters	4	{index=40, shape=i64}
-typed_parameters	5	{index=44, shape=i64}
+typed_names	0
+signatures	0
+typed_parameters	0
 typed_fields	0
 tree_cuts	0

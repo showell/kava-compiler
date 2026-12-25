@@ -1,5 +1,6 @@
 type owned = {
   reader : Reader_facts.t;
+  types : Tree_types.t;
   tree : Resolve.resolved_program;
   bindings : Bindings_facts.t;
   kinds : Receiver_kinds.t;
@@ -24,8 +25,9 @@ let owned ~file text =
   let* () = Rules_on_bindings.builtins_kept bindings kinds in
   let* () = Builtin_spellings.spellings_held reader in
   let uses = Global_uses.of_program (Ast.as_block tree.tree) in
-  let* found = Ownership.found reader tree ~uses in
-  Ok { reader; tree; bindings; kinds; uses; found }
+  let types = Tree_types.of_program reader tree in
+  let* found = Ownership.found reader types tree ~uses in
+  Ok { reader; types; tree; bindings; kinds; uses; found }
 
 type ruled = { owned : owned }
 
@@ -45,8 +47,8 @@ type typed = { ruled : ruled; proved : Typing.proved }
 let typed ~file text =
   let ( let* ) = Result.bind in
   let* ruled = ruled ~file text in
-  let { reader; tree; bindings; found; _ } = ruled.owned in
-  let* proved = Typing.proved_program ~loans:found.loans ~bare_items:found.bare_items reader tree ~written_methods:bindings.written_methods in
+  let { reader; types; tree; bindings; found; _ } = ruled.owned in
+  let* proved = Typing.proved_program ~loans:found.loans ~bare_items:found.bare_items reader ~types tree ~written_methods:bindings.written_methods in
   Ok { ruled; proved }
 
 type read = { typed : typed; compilers_tree : Ast.program; program_traps : Trap.t list; expect_traps : Trap.t list }

@@ -388,49 +388,8 @@ argument_holds	8	{index=833, hold=InOut}
 drafted	0
 contracts	Proved
 contracted_functions	0
-typed_names	19
-typed_names	0	{index=1, shape=i64, text="i64"}
-typed_names	1	{index=8, shape=i64, text="i64"}
-typed_names	2	{index=15, shape=i64, text="i64"}
-typed_names	3	{index=22, shape=i64, text="i64"}
-typed_names	4	{index=29, shape=i64, text="i64"}
-typed_names	5	{index=36, shape=i64, text="i64"}
-typed_names	6	{index=43, shape=i64, text="i64"}
-typed_names	7	{index=50, shape=i64, text="i64"}
-typed_names	8	{index=57, shape=i64, text="i64"}
-typed_names	9	{index=64, shape=i64, text="i64"}
-typed_names	10	{index=283, shape=i64, text="i64"}
-typed_names	11	{index=339, shape=i64, text="i64"}
-typed_names	12	{index=464, shape=i64, text="i64"}
-typed_names	13	{index=626, shape=i64, text="i64"}
-typed_names	14	{index=669, shape=Items(string), text="string[]"}
-typed_names	15	{index=679, shape=Keyed(string, Record([("name", string), ("balance", i64), ("deposits", i64), ("withdrawals", i64), ("declined", i64)])), text="Map<string, Account>"}
-typed_names	16	{index=696, shape=i64, text="i64"}
-typed_names	17	{index=758, shape=Record([("total", i64), ("audits", i64), ("unbalanced", i64)]), text="Ledger"}
-typed_names	18	{index=780, shape=Record([("seed", i64)]), text="Random"}
-signatures	7
-signatures	0	{site=95, parameters=[{name="account", shape=Typed(Record([("name", string), ("balance", i64), ("deposits", i64), ("withdrawals", i64), ("declined", i64)]), "Account"), rest=false}, {name="amount", shape=Typed(i64, "i64"), rest=false}], result=Void}
-signatures	1	{site=131, parameters=[{name="account", shape=Typed(Record([("name", string), ("balance", i64), ("deposits", i64), ("withdrawals", i64), ("declined", i64)]), "Account"), rest=false}, {name="amount", shape=Typed(i64, "i64"), rest=false}], result=Typed(boolean, "boolean")}
-signatures	2	{site=202, parameters=[{name="random", shape=Typed(Record([("seed", i64)]), "Random"), rest=false}], result=Void}
-signatures	3	{site=245, parameters=[{name="number", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
-signatures	4	{site=267, parameters=[{name="accounts", shape=Typed(Keyed(string, Record([("name", string), ("balance", i64), ("deposits", i64), ("withdrawals", i64), ("declined", i64)])), "Map<string, Account>"), rest=false}], result=Typed(i64, "i64")}
-signatures	5	{site=317, parameters=[{name="accounts", shape=Typed(Keyed(string, Record([("name", string), ("balance", i64), ("deposits", i64), ("withdrawals", i64), ("declined", i64)])), "Map<string, Account>"), rest=false}, {name="names", shape=Typed(Items(string), "string[]"), rest=false}], result=Typed(i64, "i64")}
-signatures	6	{site=424, parameters=[{name="accounts", shape=Typed(Keyed(string, Record([("name", string), ("balance", i64), ("deposits", i64), ("withdrawals", i64), ("declined", i64)])), "Map<string, Account>"), rest=false}, {name="names", shape=Typed(Items(string), "string[]"), rest=false}, {name="ledger", shape=Typed(Record([("total", i64), ("audits", i64), ("unbalanced", i64)]), "Ledger"), rest=false}, {name="random", shape=Typed(Record([("seed", i64)]), "Random"), rest=false}, {name="from", shape=Typed(i64, "i64"), rest=false}, {name="to", shape=Typed(i64, "i64"), rest=false}], result=Void}
-typed_parameters	15
-typed_parameters	0	{index=99, shape=Record([("name", string), ("balance", i64), ("deposits", i64), ("withdrawals", i64), ("declined", i64)])}
-typed_parameters	1	{index=103, shape=i64}
-typed_parameters	2	{index=135, shape=Record([("name", string), ("balance", i64), ("deposits", i64), ("withdrawals", i64), ("declined", i64)])}
-typed_parameters	3	{index=139, shape=i64}
-typed_parameters	4	{index=206, shape=Record([("seed", i64)])}
-typed_parameters	5	{index=248, shape=i64}
-typed_parameters	6	{index=270, shape=Keyed(string, Record([("name", string), ("balance", i64), ("deposits", i64), ("withdrawals", i64), ("declined", i64)]))}
-typed_parameters	7	{index=320, shape=Keyed(string, Record([("name", string), ("balance", i64), ("deposits", i64), ("withdrawals", i64), ("declined", i64)]))}
-typed_parameters	8	{index=329, shape=Items(string)}
-typed_parameters	9	{index=427, shape=Keyed(string, Record([("name", string), ("balance", i64), ("deposits", i64), ("withdrawals", i64), ("declined", i64)]))}
-typed_parameters	10	{index=436, shape=Items(string)}
-typed_parameters	11	{index=443, shape=Record([("total", i64), ("audits", i64), ("unbalanced", i64)])}
-typed_parameters	12	{index=448, shape=Record([("seed", i64)])}
-typed_parameters	13	{index=452, shape=i64}
-typed_parameters	14	{index=456, shape=i64}
+typed_names	0
+signatures	0
+typed_parameters	0
 typed_fields	0
 tree_cuts	0

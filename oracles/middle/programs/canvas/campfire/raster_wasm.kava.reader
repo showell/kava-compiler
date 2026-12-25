@@ -176,32 +176,8 @@ argument_holds	1	{index=344, hold=InOut}
 drafted	0
 contracts	Proved
 contracted_functions	0
-typed_names	12
-typed_names	0	{index=15, shape=Items(number), text="number[]"}
-typed_names	1	{index=27, shape=i64, text="i64"}
-typed_names	2	{index=66, shape=Items(Instance("Poly")), text="Poly[]"}
-typed_names	3	{index=76, shape=i64, text="i64"}
-typed_names	4	{index=92, shape=i64, text="i64"}
-typed_names	5	{index=105, shape=Items(number), text="number[]"}
-typed_names	6	{index=117, shape=i64, text="i64"}
-typed_names	7	{index=259, shape=Instance("Pixel"), text="Pixel"}
-typed_names	8	{index=277, shape=i64, text="i64"}
-typed_names	9	{index=318, shape=Items(Instance("Pixel")), text="Pixel[]"}
-typed_names	10	{index=332, shape=i64, text="i64"}
-typed_names	11	{index=352, shape=Items(string), text="string[]"}
-signatures	4
-signatures	0	{site=0, parameters=[{name="n", shape=Typed(i64, "i64"), rest=false}], result=Typed(Items(number), "own number[]")}
-signatures	1	{site=51, parameters=[{name="stream", shape=Typed(Items(number), "number[]"), rest=false}], result=Typed(Items(Instance("Poly")), "Poly[]")}
-signatures	2	{site=205, parameters=[{name="w", shape=Typed(i64, "i64"), rest=false}, {name="h", shape=Typed(i64, "i64"), rest=false}], result=Typed(Items(Instance("Pixel")), "own Pixel[]")}
-signatures	3	{site=231, parameters=[{name="stream", shape=Typed(Items(number), "number[]"), rest=false}, {name="px", shape=Typed(Items(Instance("Pixel")), "Pixel[]"), rest=false}, {name="w", shape=Typed(i64, "i64"), rest=false}, {name="h", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
-typed_parameters	8
-typed_parameters	0	{index=3, shape=i64}
-typed_parameters	1	{index=54, shape=Items(number)}
-typed_parameters	2	{index=208, shape=i64}
-typed_parameters	3	{index=212, shape=i64}
-typed_parameters	4	{index=234, shape=Items(number)}
-typed_parameters	5	{index=241, shape=Items(Instance("Pixel"))}
-typed_parameters	6	{index=247, shape=i64}
-typed_parameters	7	{index=251, shape=i64}
+typed_names	0
+signatures	0
+typed_parameters	0
 typed_fields	0
 tree_cuts	0

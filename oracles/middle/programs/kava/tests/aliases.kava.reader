@@ -145,27 +145,8 @@ argument_holds	0
 drafted	0
 contracts	Proved
 contracted_functions	0
-typed_names	9
-typed_names	0	{index=106, shape=Items(Record([("x", number), ("y", number)])), text="Path"}
-typed_names	1	{index=115, shape=Record([("x", number), ("y", number)]), text="Point"}
-typed_names	2	{index=161, shape=Record([("x", number), ("y", number)]), text="{ x: number, y: number }"}
-typed_names	3	{index=184, shape=Record([("x", number), ("y", number)]), text="Point"}
-typed_names	4	{index=191, shape=i32, text="Count"}
-typed_names	5	{index=246, shape=i32, text="Count"}
-typed_names	6	{index=267, shape=Items(Record([("dx", number), ("dy", number)])), text="Step[]"}
-typed_names	7	{index=307, shape=Items(Record([("x", number), ("y", number)])), text="Path"}
-typed_names	8	{index=327, shape=Record([("from", Record([("x", number), ("y", number)])), ("to", Record([("x", number), ("y", number)]))]), text="Segment"}
-signatures	4
-signatures	0	{site=0, parameters=[{name="p", shape=Typed(Record([("x", number), ("y", number)]), "Point"), rest=false}, {name="by", shape=Typed(Record([("dx", number), ("dy", number)]), "Step"), rest=false}], result=Typed(Record([("x", number), ("y", number)]), "Point")}
-signatures	1	{site=89, parameters=[{name="start", shape=Typed(Record([("x", number), ("y", number)]), "Point"), rest=false}, {name="steps", shape=Typed(Items(Record([("dx", number), ("dy", number)])), "Step[]"), rest=false}], result=Typed(Items(Record([("x", number), ("y", number)])), "Path")}
-signatures	2	{site=150, parameters=[{name="path", shape=Typed(Items(Record([("x", number), ("y", number)])), "Path"), rest=false}], result=Typed(Record([("from", Record([("x", number), ("y", number)])), ("to", Record([("x", number), ("y", number)]))]), "Segment")}
-signatures	3	{site=235, parameters=[{name="path", shape=Typed(Items(Record([("x", number), ("y", number)])), "Path"), rest=false}], result=Typed(i32, "Count")}
-typed_parameters	6
-typed_parameters	0	{index=3, shape=Record([("x", number), ("y", number)])}
-typed_parameters	1	{index=7, shape=Record([("dx", number), ("dy", number)])}
-typed_parameters	2	{index=92, shape=Record([("x", number), ("y", number)])}
-typed_parameters	3	{index=96, shape=Items(Record([("dx", number), ("dy", number)]))}
-typed_parameters	4	{index=153, shape=Items(Record([("x", number), ("y", number)]))}
-typed_parameters	5	{index=238, shape=Items(Record([("x", number), ("y", number)]))}
+typed_names	0
+signatures	0
+typed_parameters	0
 typed_fields	0
 tree_cuts	0

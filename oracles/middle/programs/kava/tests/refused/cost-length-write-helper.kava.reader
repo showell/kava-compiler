@@ -72,17 +72,8 @@ argument_holds	0
 drafted	0
 contracts	Proved
 contracted_functions	0
-typed_names	2
-typed_names	0	{index=67, shape=i64, text="i64"}
-typed_names	1	{index=76, shape=i64, text="i64"}
-signatures	2
-signatures	0	{site=0, parameters=[{name="a", shape=Typed(Record([("length", i64)]), "{ length: i64 }"), rest=false}, {name="k", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
-signatures	1	{site=28, parameters=[{name="xs", shape=Typed(Items(i64), "i64[]"), rest=false}, {name="k", shape=Typed(i64, "i64"), rest=false}, {name="rs", shape=Typed(Record([("length", i64)]), "{ length: i64 }"), rest=false}], result=Typed(i64, "i64")}
-typed_parameters	5
-typed_parameters	0	{index=3, shape=Record([("length", i64)])}
-typed_parameters	1	{index=11, shape=i64}
-typed_parameters	2	{index=31, shape=Items(i64)}
-typed_parameters	3	{index=37, shape=i64}
-typed_parameters	4	{index=41, shape=Record([("length", i64)])}
+typed_names	0
+signatures	0
+typed_parameters	0
 typed_fields	0
 tree_cuts	0

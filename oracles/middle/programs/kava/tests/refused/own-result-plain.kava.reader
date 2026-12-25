@@ -43,10 +43,7 @@ drafted	0
 contracts	Proved
 contracted_functions	0
 typed_names	0
-signatures	2
-signatures	0	{site=11, parameters=[{name="n", shape=Typed(number, "number"), rest=false}], result=Typed(Record([("tags", Items(string))]), "own P")}
-signatures	1	{site=34, parameters=[], result=Void}
-typed_parameters	1
-typed_parameters	0	{index=14, shape=number}
+signatures	0
+typed_parameters	0
 typed_fields	0
 tree_cuts	0

@@ -123,16 +123,8 @@ argument_holds	0
 drafted	0
 contracts	Proved
 contracted_functions	0
-typed_names	6
-typed_names	0	{index=13, shape=Items(string), text="string[]"}
-typed_names	1	{index=25, shape=i32, text="i32"}
-typed_names	2	{index=52, shape=Items(string), text="string[]"}
-typed_names	3	{index=135, shape=Items(string), text="string[]"}
-typed_names	4	{index=212, shape=Items(string), text="string[]"}
-typed_names	5	{index=259, shape=Items(string), text="string[]"}
-signatures	1
-signatures	0	{site=0, parameters=[{name="n", shape=Typed(i32, "i32"), rest=false}], result=Typed(Items(string), "string[]")}
-typed_parameters	1
-typed_parameters	0	{index=3, shape=i32}
+typed_names	0
+signatures	0
+typed_parameters	0
 typed_fields	0
 tree_cuts	0

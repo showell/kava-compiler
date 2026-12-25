@@ -111,15 +111,7 @@ argument_holds	0
 drafted	0
 contracts	Proved
 contracted_functions	0
-typed_names	8
-typed_names	0	{index=1, shape=Items(i32), text="i32[]"}
-typed_names	1	{index=18, shape=i64, text="i64"}
-typed_names	2	{index=60, shape=i32, text="i32"}
-typed_names	3	{index=108, shape=i32, text="i32"}
-typed_names	4	{index=153, shape=Items(i32), text="i32[]"}
-typed_names	5	{index=177, shape=i32, text="i32"}
-typed_names	6	{index=184, shape=Items(i32), text="i32[]"}
-typed_names	7	{index=199, shape=Items(i32), text="i32[]"}
+typed_names	0
 signatures	0
 typed_parameters	0
 typed_fields	0

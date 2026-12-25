@@ -421,10 +421,10 @@ and expression_walked (state : State.t) (code : Ast.expression) (want : want) : 
     let signature = State.constructor_types state class_name in
     ignore (direct_call state ~function_name:class_name ~signature ~arguments ~at:name_at);
     Declared (Instance class_name)
-  | New (Name (("Map" | "Set"), Global _, name_at), _, _, new_at) -> (
-    match Hashtbl.find_opt state.typed_makes name_at.offset with
+  | New (Name (("Map" | "Set"), Global _, _), _, made, new_at) -> (
+    match made with
     | Some made ->
-      let known = collection_made state code (Want made) in
+      let known = collection_made state code (Want (Tree_types.made_shape state.types made)) in
       site_kept state Call new_at known;
       known
     | None -> collection_made state code want)
@@ -1904,8 +1904,8 @@ let declaration (state : State.t) ~(binding : Ast.binding) ~(declarator : Ast.de
   match declarator.pattern with
   | Leaf (To_name (local, Local { binding = variable; _ }, at)) -> (
     let held =
-      match Hashtbl.find_opt state.typed_names at.offset with
-      | Some shape -> Some (shape, State.Typed shape)
+      match declarator.written with
+      | Some written -> let shape = Tree_types.written_shape state.types written in Some (shape, State.Typed shape)
       | None -> Option.map (fun shape -> (shape, State.Local (Declared shape))) (Hashtbl.find_opt state.inferred_names at.offset)
     in
     match held with
@@ -2215,8 +2215,8 @@ let program (state : State.t) (tree : Ast.written_program) =
     || (match types.result with Typed_result shape -> has_union shape | Void_result | Untyped_result -> false)
   in
   state.has_unions <-
-    Hashtbl.fold (fun _ shape found -> found || has_union shape) state.typed_names false
-    || Hashtbl.fold (fun _ types found -> found || signed types) state.signatures false;
+    Hashtbl.fold (fun _ shape found -> found || has_union shape) state.types.names false
+    || Hashtbl.fold (fun _ types found -> found || signed types) state.types.signatures false;
   if state.has_unions then
     Hashtbl.iter (fun binding () -> Hashtbl.replace state.closure_written binding ()) (Typing_narrowing.closure_written (Ast.program_statements tree));
   let outer_pending = state.pending in

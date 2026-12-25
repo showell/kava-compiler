@@ -141,27 +141,8 @@ contracts	Proved
 contracted_functions	2
 contracted_functions	0	{site=0, name="seeded_cells", parameters=[{name="size", shape=Typed(i64, "i64")}, {name="density", shape=Typed(i64, "i64")}, {name="seed", shape=Typed(i64, "i64")}], clauses=[{word=Requires, text="0 <= seed", at=19}]}
 contracted_functions	1	{site=110, name="race_line", parameters=[{name="maps", shape=Typed(i64, "i64")}, {name="size", shape=Typed(i64, "i64")}, {name="density", shape=Typed(i64, "i64")}, {name="seed", shape=Typed(i64, "i64")}], clauses=[{word=Requires, text="0 <= seed", at=131}]}
-typed_names	10
-typed_names	0	{index=25, shape=Items(boolean), text="boolean[]"}
-typed_names	1	{index=35, shape=i64, text="i64"}
-typed_names	2	{index=42, shape=i64, text="i64"}
-typed_names	3	{index=53, shape=i64, text="i64"}
-typed_names	4	{index=137, shape=i64, text="i64"}
-typed_names	5	{index=146, shape=i64, text="i64"}
-typed_names	6	{index=214, shape=i64, text="i64"}
-typed_names	7	{index=234, shape=i64, text="i64"}
-typed_names	8	{index=254, shape=i64, text="i64"}
-typed_names	9	{index=274, shape=i64, text="i64"}
-signatures	2
-signatures	0	{site=0, parameters=[{name="size", shape=Typed(i64, "i64"), rest=false}, {name="density", shape=Typed(i64, "i64"), rest=false}, {name="seed", shape=Typed(i64, "i64"), rest=false}], result=Typed(Items(boolean), "boolean[]")}
-signatures	1	{site=110, parameters=[{name="maps", shape=Typed(i64, "i64"), rest=false}, {name="size", shape=Typed(i64, "i64"), rest=false}, {name="density", shape=Typed(i64, "i64"), rest=false}, {name="seed", shape=Typed(i64, "i64"), rest=false}], result=Typed(string, "string")}
-typed_parameters	7
-typed_parameters	0	{index=3, shape=i64}
-typed_parameters	1	{index=7, shape=i64}
-typed_parameters	2	{index=11, shape=i64}
-typed_parameters	3	{index=113, shape=i64}
-typed_parameters	4	{index=117, shape=i64}
-typed_parameters	5	{index=121, shape=i64}
-typed_parameters	6	{index=125, shape=i64}
+typed_names	0
+signatures	0
+typed_parameters	0
 typed_fields	0
 tree_cuts	0

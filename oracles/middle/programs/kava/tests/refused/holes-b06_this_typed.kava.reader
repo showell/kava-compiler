@@ -46,13 +46,9 @@ argument_holds	0
 drafted	0
 contracts	Proved
 contracted_functions	0
-typed_names	1
-typed_names	0	{index=40, shape=Instance("Box"), text="Box"}
-signatures	2
-signatures	0	{site=12, parameters=[{name="k", shape=Typed(i64, "i64"), rest=false}], result=Void}
-signatures	1	{site=32, parameters=[], result=Typed(i64, "i64")}
-typed_parameters	1
-typed_parameters	0	{index=14, shape=i64}
+typed_names	0
+signatures	0
+typed_parameters	0
 typed_fields	1
 typed_fields	0	{class_name="Box", index=3, shape=Items(i64), initializer={first=9, past=11}}
 tree_cuts	2
