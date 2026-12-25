@@ -1,0 +1,6 @@
+12502500
+true true false
+1500 1500 1498
+100
+Uncaught RangeError: Maximum call stack size exceeded (line 36)
+[exit 1]

@@ -1,0 +1,499 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	FunctionDeclaration
+n	2	1	FunctionDefinition
+a	3	name	sumTo
+a	3	parameters	n
+n	3	binding	Plain
+a	3	names	n
+n	3	statements	Return
+n	5	1	Conditional
+n	6	1	Binary
+a	7	1	StrictEqual
+n	7	2	Name
+a	8	1	n
+a	8	2	Local	0	0
+a	8	3	6	10
+n	7	3	Number
+a	9	1	0000000000000000
+a	9	2	Integer
+a	7	4	6	12
+n	6	2	Number
+a	10	1	0000000000000000
+a	10	2	Integer
+n	6	3	Binary
+a	11	1	Add
+n	11	2	Name
+a	12	1	n
+a	12	2	Local	0	0
+a	12	3	6	24
+n	11	3	Call
+n	13	1	Name
+a	14	1	sumTo
+a	14	2	Local	1	0
+a	14	3	6	28
+n	13	2	Single
+n	15	1	Binary
+a	16	1	Subtract
+n	16	2	Name
+a	17	1	n
+a	17	2	Local	0	0
+a	17	3	6	34
+n	16	3	Number
+a	18	1	3ff0000000000000
+a	18	2	Integer
+a	16	4	6	36
+a	13	3	6	33
+a	11	4	6	26
+a	3	capture	CapturesNothing
+a	3	at	5	1
+a	2	2	Local	0	0
+n	1	statements	Expression
+n	19	1	Call
+n	20	1	Member
+n	21	1	Name
+a	22	1	console
+a	22	2	Global	0
+a	22	3	8	1
+a	21	2	log
+a	21	3	8	8
+n	20	2	Single
+n	23	1	Call
+n	24	1	Name
+a	25	1	sumTo
+a	25	2	Local	0	0
+a	25	3	8	13
+n	24	2	Single
+n	26	1	Number
+a	27	1	40b3880000000000
+a	27	2	Integer
+a	24	3	8	18
+a	20	3	8	12
+n	1	statements	FunctionDeclaration
+n	28	1	FunctionDefinition
+a	29	name	isEven
+a	29	parameters	n
+n	29	binding	Plain
+a	29	names	n
+n	29	statements	Return
+n	31	1	Conditional
+n	32	1	Binary
+a	33	1	StrictEqual
+n	33	2	Name
+a	34	1	n
+a	34	2	Local	0	0
+a	34	3	11	10
+n	33	3	Number
+a	35	1	0000000000000000
+a	35	2	Integer
+a	33	4	11	12
+n	32	2	Boolean
+a	36	1	True
+n	32	3	Call
+n	37	1	Name
+a	38	1	isOdd
+a	38	2	Local	1	2
+a	38	3	11	27
+n	37	2	Single
+n	39	1	Binary
+a	40	1	Subtract
+n	40	2	Name
+a	41	1	n
+a	41	2	Local	0	0
+a	41	3	11	33
+n	40	3	Number
+a	42	1	3ff0000000000000
+a	42	2	Integer
+a	40	4	11	35
+a	37	3	11	32
+a	29	capture	CapturesNothing
+a	29	at	10	1
+a	28	2	Local	0	1
+n	1	statements	FunctionDeclaration
+n	43	1	FunctionDefinition
+a	44	name	isOdd
+a	44	parameters	n
+n	44	binding	Plain
+a	44	names	n
+n	44	statements	Return
+n	46	1	Conditional
+n	47	1	Binary
+a	48	1	StrictEqual
+n	48	2	Name
+a	49	1	n
+a	49	2	Local	0	0
+a	49	3	14	10
+n	48	3	Number
+a	50	1	0000000000000000
+a	50	2	Integer
+a	48	4	14	12
+n	47	2	Boolean
+a	51	1	False
+n	47	3	Call
+n	52	1	Name
+a	53	1	isEven
+a	53	2	Local	1	1
+a	53	3	14	28
+n	52	2	Single
+n	54	1	Binary
+a	55	1	Subtract
+n	55	2	Name
+a	56	1	n
+a	56	2	Local	0	0
+a	56	3	14	35
+n	55	3	Number
+a	57	1	3ff0000000000000
+a	57	2	Integer
+a	55	4	14	37
+a	52	3	14	34
+a	44	capture	CapturesNothing
+a	44	at	13	1
+a	43	2	Local	0	2
+n	1	statements	Expression
+n	58	1	Call
+n	59	1	Member
+n	60	1	Name
+a	61	1	console
+a	61	2	Global	0
+a	61	3	16	1
+a	60	2	log
+a	60	3	16	8
+n	59	2	Single
+n	62	1	Call
+n	63	1	Name
+a	64	1	isEven
+a	64	2	Local	0	1
+a	64	3	16	13
+n	63	2	Single
+n	65	1	Number
+a	66	1	40af400000000000
+a	66	2	Integer
+a	63	3	16	19
+n	59	2	Single
+n	67	1	Call
+n	68	1	Name
+a	69	1	isOdd
+a	69	2	Local	0	2
+a	69	3	16	27
+n	68	2	Single
+n	70	1	Number
+a	71	1	40af3e0000000000
+a	71	2	Integer
+a	68	3	16	32
+n	59	2	Single
+n	72	1	Call
+n	73	1	Name
+a	74	1	isEven
+a	74	2	Local	0	1
+a	74	3	16	40
+n	73	2	Single
+n	75	1	Number
+a	76	1	40a7720000000000
+a	76	2	Integer
+a	73	3	16	46
+a	59	3	16	12
+n	1	statements	FunctionDeclaration
+n	77	1	FunctionDefinition
+a	78	name	built
+a	78	parameters	n
+n	78	binding	Plain
+a	78	names	n
+n	78	statements	Return
+n	80	1	Conditional
+n	81	1	Binary
+a	82	1	StrictEqual
+n	82	2	Name
+a	83	1	n
+a	83	2	Local	0	0
+a	83	3	20	10
+n	82	3	Number
+a	84	1	0000000000000000
+a	84	2	Integer
+a	82	4	20	12
+n	81	2	Null
+n	81	3	ObjectLit
+n	86	1	Field
+n	87	1	Property
+a	88	key	n
+n	88	value	Name
+a	89	1	n
+a	89	2	Local	0	0
+a	89	3	20	29
+n	86	1	Field
+n	90	1	Property
+a	91	key	next
+n	91	value	Call
+n	92	1	Name
+a	93	1	built
+a	93	2	Local	1	3
+a	93	3	20	38
+n	92	2	Single
+n	94	1	Binary
+a	95	1	Subtract
+n	95	2	Name
+a	96	1	n
+a	96	2	Local	0	0
+a	96	3	20	44
+n	95	3	Number
+a	97	1	3ff0000000000000
+a	97	2	Integer
+a	95	4	20	46
+a	92	3	20	43
+a	78	capture	CapturesNothing
+a	78	at	19	1
+a	77	2	Local	0	3
+n	1	statements	FunctionDeclaration
+n	98	1	FunctionDefinition
+a	99	name	length
+a	99	parameters	list
+n	99	binding	Plain
+a	99	names	list
+n	99	statements	Return
+n	101	1	Conditional
+n	102	1	Binary
+a	103	1	StrictEqual
+n	103	2	Name
+a	104	1	list
+a	104	2	Local	0	0
+a	104	3	23	10
+n	103	3	Null
+a	103	4	23	15
+n	102	2	Number
+a	106	1	0000000000000000
+a	106	2	Integer
+n	102	3	Binary
+a	107	1	Add
+n	107	2	Number
+a	108	1	3ff0000000000000
+a	108	2	Integer
+n	107	3	Call
+n	109	1	Name
+a	110	1	length
+a	110	2	Local	1	4
+a	110	3	23	34
+n	109	2	Single
+n	111	1	Member
+n	112	1	Name
+a	113	1	list
+a	113	2	Local	0	0
+a	113	3	23	41
+a	112	2	next
+a	112	3	23	45
+a	109	3	23	40
+a	107	4	23	32
+a	99	capture	CapturesNothing
+a	99	at	22	1
+a	98	2	Local	0	4
+n	1	statements	Declare
+a	114	1	Const
+n	114	2	Declarator
+n	115	pattern	Leaf
+n	116	1	ToName
+a	117	1	list
+a	117	2	Local	0	5
+a	117	3	25	7
+n	115	init	Initialized
+n	118	1	Call
+n	119	1	Name
+a	120	1	built
+a	120	2	Local	0	3
+a	120	3	25	14
+n	119	2	Single
+n	121	1	Number
+a	122	1	4097700000000000
+a	122	2	Integer
+a	119	3	25	19
+a	115	at	25	7
+n	1	statements	Expression
+n	123	1	Call
+n	124	1	Member
+n	125	1	Name
+a	126	1	console
+a	126	2	Global	0
+a	126	3	26	1
+a	125	2	log
+a	125	3	26	8
+n	124	2	Single
+n	127	1	Call
+n	128	1	Name
+a	129	1	length
+a	129	2	Local	0	4
+a	129	3	26	13
+n	128	2	Single
+n	130	1	Name
+a	131	1	list
+a	131	2	Local	0	5
+a	131	3	26	20
+a	128	3	26	19
+n	124	2	Single
+n	132	1	Member
+n	133	1	Name
+a	134	1	list
+a	134	2	Local	0	5
+a	134	3	26	27
+a	133	2	n
+a	133	3	26	31
+n	124	2	Single
+n	135	1	Member
+n	136	1	Member
+n	137	1	Member
+n	138	1	Name
+a	139	1	list
+a	139	2	Local	0	5
+a	139	3	26	35
+a	138	2	next
+a	138	3	26	39
+a	137	2	next
+a	137	3	26	44
+a	136	2	n
+a	136	3	26	49
+a	124	3	26	12
+n	1	statements	FunctionDeclaration
+n	140	1	FunctionDefinition
+a	141	name	depthByMap
+a	141	parameters	n
+n	141	binding	Plain
+a	141	names	n
+n	141	statements	Return
+n	143	1	Conditional
+n	144	1	Binary
+a	145	1	StrictEqual
+n	145	2	Name
+a	146	1	n
+a	146	2	Local	0	0
+a	146	3	30	10
+n	145	3	Number
+a	147	1	0000000000000000
+a	147	2	Integer
+a	145	4	30	12
+n	144	2	Number
+a	148	1	0000000000000000
+a	148	2	Integer
+n	144	3	Binary
+a	149	1	Add
+n	149	2	Index
+n	150	1	Call
+n	151	1	Member
+n	152	1	ArrayLit
+n	153	1	Single
+n	154	1	Name
+a	155	1	n
+a	155	2	Local	0	0
+a	155	3	30	25
+a	153	2	30	24
+a	152	2	map
+a	152	3	30	27
+n	151	2	Single
+n	156	1	Function
+n	157	1	FunctionDefinition
+a	158	name	
+a	158	parameters	x
+n	158	binding	Plain
+a	158	names	x
+n	158	statements	Return
+n	160	1	Call
+n	161	1	Name
+a	162	1	depthByMap
+a	162	2	Local	2	6
+a	162	3	30	39
+n	161	2	Single
+n	163	1	Binary
+a	164	1	Subtract
+n	164	2	Name
+a	165	1	x
+a	165	2	Local	0	0
+a	165	3	30	50
+n	164	3	Number
+a	166	1	3ff0000000000000
+a	166	2	Integer
+a	164	4	30	52
+a	161	3	30	49
+a	158	capture	CapturesNothing
+a	158	at	30	32
+a	151	3	30	31
+n	150	2	Number
+a	167	1	0000000000000000
+a	167	2	Integer
+a	150	3	30	57
+n	149	3	Number
+a	168	1	3ff0000000000000
+a	168	2	Integer
+a	149	4	30	61
+a	141	capture	Captures
+a	141	at	29	1
+a	140	2	Local	0	6
+n	1	statements	Expression
+n	169	1	Call
+n	170	1	Member
+n	171	1	Name
+a	172	1	console
+a	172	2	Global	0
+a	172	3	32	1
+a	171	2	log
+a	171	3	32	8
+n	170	2	Single
+n	173	1	Call
+n	174	1	Name
+a	175	1	depthByMap
+a	175	2	Local	0	6
+a	175	3	32	13
+n	174	2	Single
+n	176	1	Number
+a	177	1	4059000000000000
+a	177	2	Integer
+a	174	3	32	23
+a	170	3	32	12
+n	1	statements	FunctionDeclaration
+n	178	1	FunctionDefinition
+a	179	name	forever
+a	179	parameters	n
+n	179	binding	Plain
+a	179	names	n
+n	179	statements	Return
+n	181	1	Binary
+a	182	1	Add
+n	182	2	Call
+n	183	1	Name
+a	184	1	forever
+a	184	2	Local	1	7
+a	184	3	36	10
+n	183	2	Single
+n	185	1	Binary
+a	186	1	Add
+n	186	2	Name
+a	187	1	n
+a	187	2	Local	0	0
+a	187	3	36	18
+n	186	3	Number
+a	188	1	3ff0000000000000
+a	188	2	Integer
+a	186	4	36	20
+a	183	3	36	17
+n	182	3	Number
+a	189	1	3ff0000000000000
+a	189	2	Integer
+a	182	4	36	25
+a	179	capture	CapturesNothing
+a	179	at	35	1
+a	178	2	Local	0	7
+n	1	statements	Expression
+n	190	1	Call
+n	191	1	Name
+a	192	1	forever
+a	192	2	Local	0	7
+a	192	3	38	1
+n	191	2	Single
+n	193	1	Number
+a	194	1	0000000000000000
+a	194	2	Integer
+a	191	3	38	8
+n	1	scoping	Scoped
+a	195	1	sumTo
+a	195	1	isEven
+a	195	1	isOdd
+a	195	1	built
+a	195	1	length
+a	195	1	list
+a	195	1	depthByMap
+a	195	1	forever
+a	1	capture	Captures
