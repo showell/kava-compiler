@@ -39,11 +39,63 @@ it is not the target.
 
 ## The order
 
-1. q341 removes JavaScript from the compiler: the strip and checked mode
-   go, and `checked_edits` with them, which leaves the blanking as the one
-   reader of `strip_cuts` outside the reader.
-2. A brief design note on the tree's annotations across the whole
-   language, rows before columns, reviewed by a cold review agent.
-3. The front end grows kava's grammar, and the middle's modules move from
-   `Reader_facts` lookups to node fields, one family of annotations at a
-   time, until `Reader_facts` is empty and goes.
+1. q341 removed JavaScript from the compiler (done 12-25).
+2. The design of the tree's annotations across the whole language, below (decided 12-25).
+3. The build, one family at a time, in the order below, until `Reader_facts` is empty and goes.
+
+## The tree's annotations
+
+Decided (Steve 12-25, agreeing to each lean of q356's design note, reviewed twice by cold agents): the three principles below, and "For #4 your instinct is good to refuse": `own let a = 1, b = 2` is refused, its fix one `own let` for each name, since the owned declaration's type holds one name.
+
+### Three principles
+
+1. **The front end holds syntax as it is written, and the middle gives it meaning.** `Type_syntax` splits. The front end gains a tree of written types (below). The middle keeps a function from that tree to `Kava_types.shape`, which makes the refusals of meaning, such as a Map's key rules and unknown names. `Type_aliases` reads tokens only to find classes and aliases ahead of time, so once aliases are items of the tree, it needs none.
+2. **One tree.** The parser gives `'w = js`, and `One_effect.kava_tree` gives `'w = kava`. The `'w` parameter marks the step before and after that pass, not a language. The annotations are fields of the shared `source_*` types, so both steps carry them, and a program written in plain JavaScript (the VM's corpus, until q339) parses with each field empty.
+3. **Each annotation carries its own position,** so a refusal's place comes from the tree. A message that quotes the source quotes the tree's own spelling of it.
+
+### The written type
+
+`type_syntax` is `Named of name`, `Array_of`, `Record of field list`, `Generic of { name; arguments }` (`Map<K, V>`, `Set<T>`), or `Held of Own_type | Lent_type * type_syntax` (`own T`, `lent T`, also nested, as in a Map's value). Each carries its position. An alias's body is `Plain of type_syntax`, or `Variants of variant list`, whose literal tags can stand only there. The middle maps each written hold to `Kava_types.hold`, and it refuses what is meaning, not syntax: a `Generic` that is not `Map` or `Set`, or a wrong count of arguments.
+
+### The fields, node by node
+
+| Node | Gains |
+|---|---|
+| the program | a list of top-level items: a statement, `Expect of expression`, `Type_alias of { name; body }` or `Size_generator of { name; definition }`. These three are refused anywhere else today, so the type makes nesting them unwritable |
+| a statement | `Ghost of statement`, for `ghost let`, `ghost <statement>` and `ghost { }` |
+| a declaration | each declarator's `written : type_syntax option`, for a pattern too, which `enforced_only` refuses. `own let` and `own const` are a statement of their own, `Declare_owned of { binding; name; position; written; value }`, with one name (question 4) |
+| a value after `=` | wherever the reader takes `own x` after `=`, the value is `Plain of expression` or `Handed of { name; position }`: a declarator's initializer, a plain assignment's value (not `+=`), a parameter's or a pattern's default, and a class field's value |
+| a function's parameters | a list, each `Named of { name; position; hold : Own \| Lent \| Inout option; written; default }`, `Destructured of { pattern; owned : bool; written; default }` (a pattern takes `own` alone) or `Rest of { binding : Named or Destructured, without a default }`. It replaces `names` and `binding`; the flat list of names, and whether the parameters are plain, derive from it |
+| a function (`source_function_shape`) | `result : Unsaid \| Void_said \| Typed_said of type_syntax` (the `own` in `: own T` is the written type's `Held`), `cost : claim option`, and `contract : { word : Requires \| Ensures; condition : expression } list` |
+| a call's arguments | their own type, no longer `element`: `Single`, `Spread`, `Own of { name; position }`, `Inout of { name; position }` or `Lent of { place : expression; position }`. An array literal keeps `element`, so `[own x]` is unwritable, and so are `own f()` and a held spread |
+| `New` | `type_argument : type_syntax option` |
+| a loop | `for`, `for-of` and a test-first `while` carry `costs : claim list` and `invariants : expression list`; a do-while carries none, as the reader refuses them there. A `for-of` binding gains `written` |
+| a class | no class node exists: classes desugar into declarators, so the front end's class table (`Class_desugaring.class_entry`) gains `fields : { name; written; value; ghost : bool; is_static; position } list` and `invariants : expression list`, and accessors keep their types through their functions |
+
+A claim is `{ over : Constant | Over of { class_word; size : expression }; position }`. The size is an expression, as the reader parses it now, so the middle's `Claim_sizes` reads a tree, not text. Clause and claim expressions are clausal by where they stand: no mark is needed.
+
+**What then derives from the tree, and goes:** `uses` (a handed use is a `Held` element or a `Handed` value), `constants`, `loops`, `bodies`, `loop_bodies`, `sites`, `declared_functions`, `typed_names`, `typed_parameters`, `signatures`, `expects` and `drafted` (`enforced_only` walks the fields). So do `strip_cuts` and `tree_cuts` with the blanking, and the text and tokens. The front end's output record is the tree, its class table and the counts `Resolve` gives now.
+
+**What the types forbid:** an annotation without its node, `lent` or `inout` on a pattern, a held array item or spread, `own` of anything but a name, `inout T` as a type, an expect or an alias inside a block, function clauses on a loop, two grammars that drift, and a later layer reaching back to characters. **What stays the middle's to refuse,** as meaning, not syntax: a hold or an `own` declaration in ghost code or a clause, an invariant on a loop whose body is no block, and a `Generic` or a `new`'s type argument other than `Map` or `Set`.
+
+### The order of the build
+
+Each step is one family, and each is gated. The parser reads the family from the text as written, every pass between the parser and the middle carries its fields (`One_effect`, `Class_desugaring`, `Resolve`, `Ast_places`, `Ast_lines`), the reader stops blanking and collecting it, and the middle reads the field in place of `Reader_facts`:
+
+1. expects, as top-level items;
+2. the parameter list reshaped, with no new syntax: a refactor through every reader of `names` and `binding` (31 files, the backends among them), so the families after it have a parameter to sit on;
+3. written types everywhere, with `own` and `lent` inside them and owned results, aliases, and signatures derived;
+4. holds: parameters, call arguments, `own` declarations and `Handed` values;
+5. claims and clauses;
+6. ghosts and size generators;
+7. the reader, the blanking, `Reader_facts`, and the tokens past the front end go.
+
+The reader's type grammar and its alias table last until step 6, since the reader still reads ghost regions and size generators, which it cuts whole. So from step 3 to step 6, two type grammars and two alias tables live side by side. That is the overlap of the transition, and step 7 ends it. The overlap is scaffolding, listed in q356 with what removes it.
+
+### Known unknowns
+
+- **The parser must decide what the reader decides with token lookahead:** `a < b` against `new Map<K, V>`, and an arrow's typed parameters (`Type_aliases.is_declaration_start`, speculative reads). This is the first place step 2 can break.
+- **Trap messages, the expect split's quoted line (`Reader_expects.joined_line`) and some refusals quote token spellings.** Spelled from the tree, a few oracles' bytes may move, each move deliberate.
+- **The VM's JavaScript corpus runs through a grammar with contextual words** (`own`, `ghost`, `expect`, `size`, `type`, `cost`), each a word only where an annotation can stand.
+- **Refusal places,** for a refusal that moves from the reader's step to the parser's.
+
