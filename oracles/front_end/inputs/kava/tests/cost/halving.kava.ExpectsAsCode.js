@@ -1,7 +1,7 @@
 // A binary search halves the gap between two integers each trip, so it
 // runs log n times: `cost logarithmic` holds, statically and by its counts,
 // which grow by a constant step a doubling. The cost runner must pass it.
-function first_at_least(xs: number[], x: number): i32                             {
+function first_at_least(xs: number[], x: number): i32 cost logarithmic(xs.length) {
   let lo: i32 = 0;
   let hi: i32 = to_i32(xs.length);
   while (lo < hi) {

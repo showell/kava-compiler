@@ -36,8 +36,7 @@ bodies	1	{first=46, past=65}
 bodies	2	{first=72, past=80}
 loop_bodies	0
 sites	0
-cost_claims	1
-cost_claims	0	{name="deepest", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=38, line=5, column=34}, body=Framed({open=131, close=195}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, index=30}], result_said=true, bound_to=""}
+cost_claims	0
 loop_claims	0
 sizes	1
 sizes	0	"deepest"

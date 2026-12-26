@@ -3,7 +3,7 @@ function h(g: i64[]): i64 {
   for (const x of g) ++t;
   return t;
 }
-function main(xs: i64[], ys: i64[]): i64                        {
+function main(xs: i64[], ys: i64[]): i64 cost linear(xs.length) {
   return h(ys);
 }
               

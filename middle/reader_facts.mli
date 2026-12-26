@@ -30,7 +30,7 @@ type charge = Called of string | Spread | Grown of string | Grown_by of string
 
 type charged_site = { index : Tokens.index; charge : charge }
 
-type sized_class = Logarithmic | Linear | Linearithmic | Quadratic | Cubic
+type sized_class = Ast.sized_class = Logarithmic | Linear | Linearithmic | Quadratic | Cubic
 
 type claim_over = Constant | Over of { sized_class : sized_class; size : Claim_sizes.claim_size }
 

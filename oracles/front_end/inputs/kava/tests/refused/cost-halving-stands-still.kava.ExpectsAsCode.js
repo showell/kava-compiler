@@ -1,4 +1,4 @@
-function last_at_most(xs: number[], x: number): i32                             {
+function last_at_most(xs: number[], x: number): i32 cost logarithmic(xs.length) {
   let lo: i32 = 0;
   let hi: i32 = to_i32(xs.length - 1);
   while (lo < hi) {

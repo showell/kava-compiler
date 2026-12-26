@@ -40,8 +40,7 @@ loop_bodies	1
 loop_bodies	0	{line=6, first=33, past=55}
 sites	1
 sites	0	{index=72, kind=Called("map")}
-cost_claims	1
-cost_claims	0	{name="heads", claim={over=Over({class=Linear, size={text="words.length", terms=[Plain({root="words", measure=Length})]}}), token=11, line=4, column=38}, body=Framed({open=236, close=347}), kind=Function, parameters=[{name=Named("words"), shape=Typed(Items(string), "string[]"), hold=Shared, rest=false, index=3}], result_said=true, bound_to=""}
+cost_claims	0
 loop_claims	0
 sizes	1
 sizes	0	"heads"

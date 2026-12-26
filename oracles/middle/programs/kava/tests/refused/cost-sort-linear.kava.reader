@@ -59,8 +59,7 @@ sites	0	{index=27, kind=Spread}
 sites	1	{index=33, kind=Called("sort")}
 sites	2	{index=60, kind=Grown("total")}
 sites	3	{index=96, kind=Called("push")}
-cost_claims	1
-cost_claims	0	{name="ranked", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=11, line=2, column=33}, body=Framed({open=124, close=257}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, index=3}], result_said=true, bound_to=""}
+cost_claims	0
 loop_claims	0
 sizes	1
 sizes	0	"ranked"

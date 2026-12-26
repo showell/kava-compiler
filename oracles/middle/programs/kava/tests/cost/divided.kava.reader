@@ -75,9 +75,7 @@ loop_bodies	1	{line=19, first=134, past=141}
 sites	2
 sites	0	{index=54, kind=Grown("s")}
 sites	1	{index=134, kind=Grown("s")}
-cost_claims	2
-cost_claims	0	{name="halved", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=11, line=5, column=33}, body=Framed({open=342, close=463}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, index=3}], result_said=true, bound_to=""}
-cost_claims	1	{name="thirds", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=91, line=16, column=33}, body=Framed({open=563, close=686}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, index=83}], result_said=true, bound_to=""}
+cost_claims	0
 loop_claims	0
 sizes	2
 sizes	0	"halved"

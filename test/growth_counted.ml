@@ -72,7 +72,9 @@ let prepared spec =
   match kind with
   | "claims" ->
     let reader = match Kava_reader.read ~file:"t.kava" (claimed n) with Ok facts -> facts | Error refusal -> failwith ("refused: " ^ refusal.why) in
-    (nothing, fun () -> ignore (Rules_on_reader.claims_measured reader : (unit, Refusal.t) result))
+    let tree = match Ownership.parse_blanked reader with Ok tree -> tree | Error refusal -> failwith ("refused: " ^ refusal.why) in
+    let types = Tree_types.of_program reader tree in
+    (nothing, fun () -> ignore (Rules_on_reader.claims_measured reader types tree : (unit, Refusal.t) result))
   | "resolved" ->
     let text = functions n in
     (nothing, fun () -> ignore (Ast_lines.resolved_lines text))

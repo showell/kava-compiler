@@ -3,7 +3,7 @@
 // to, the length of a parameter typed as an array or a `string`, or of a
 // local made from an array literal; and a down-loop's floor is judged as
 // an up-loop's start is, so `k + 1` with `requires 0 <= k` holds.
-function typed_array(n: i64, xs: i64[]): i64                {
+function typed_array(n: i64, xs: i64[]): i64 cost linear(n) {
   let count: i64 = 0;
   for (let j: i64 = xs.length; j < n; ++j) ++count;
   return count;
@@ -13,7 +13,7 @@ function typed_array(n: i64, xs: i64[]): i64                {
                         
  
 
-function typed_string(n: i64, s: string): i64                {
+function typed_string(n: i64, s: string): i64 cost linear(n) {
   let count: i64 = 0;
   for (let j: i64 = s.length; j < n; ++j) ++count;
   return count;
@@ -23,7 +23,7 @@ function typed_string(n: i64, s: string): i64                {
                     
  
 
-function literal(n: i64): i64                {
+function literal(n: i64): i64 cost linear(n) {
   let count: i64 = 0;
   const xs = ["a", "b", "c"];
   for (let j: i64 = xs.length; j < n; ++j) ++count;
@@ -34,7 +34,7 @@ function literal(n: i64): i64                {
              
  
 
-function down_to_length(n: i64, xs: i64[]): i64                {
+function down_to_length(n: i64, xs: i64[]): i64 cost linear(n) {
   let count: i64 = 0;
   for (let i: i64 = n; i > xs.length; --i) ++count;
   return count;
@@ -44,7 +44,7 @@ function down_to_length(n: i64, xs: i64[]): i64                {
                         
  
 
-function down_plus(n: i64, k: i64): i64                                {
+function down_plus(n: i64, k: i64): i64                 cost linear(n) {
   let count: i64 = 0;
   for (let i: i64 = n; i > k + 1; --i) ++count;
   return count;

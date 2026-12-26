@@ -1,4 +1,4 @@
-function f(xs: i64[]): i64                           {
+function f(xs: i64[]): i64 cost quadratic(xs.length) {
   // An alias made in the inner loop grows `b` n^2 times: fresh.kava's
   // `aliased` reads through one and grows nothing.
   const b: i64[] = [];

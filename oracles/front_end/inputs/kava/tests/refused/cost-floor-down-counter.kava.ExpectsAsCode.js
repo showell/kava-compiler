@@ -1,4 +1,4 @@
-function pairs(cells: boolean[], width: i64): i64                                      {
+function pairs(cells: boolean[], width: i64): i64 cost quadratic(cells.length + width) {
   let count: i64 = 0;
   const cell_count: i64 = cells.length;
   for (let i: i64 = cell_count - 1; i >= 0; --i) {

@@ -1,4 +1,4 @@
-function work(xs: i64[], ys: i64[]): i64                        {
+function work(xs: i64[], ys: i64[]): i64 cost linear(xs.length) {
   let m: i64 = ys.length;
   m += 5;
   let c: i64 = xs.length;

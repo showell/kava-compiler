@@ -1,4 +1,4 @@
-function f(xs: i64[]): i64                           {
+function f(xs: i64[]): i64 cost quadratic(xs.length) {
   const m = xs.length * xs.length;
   // Strings doubled under a counter write: fresh.kava's `overwritten`
   // overwrites numbers.

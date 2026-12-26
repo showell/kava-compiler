@@ -4,7 +4,7 @@ function h(a, c = [...a]) {
   return c.length;
 }
 
-function main(xs)               {
+function main(xs) cost constant {
   return h(xs);
 }
 

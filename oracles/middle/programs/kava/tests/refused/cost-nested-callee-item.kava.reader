@@ -47,8 +47,7 @@ loop_bodies	0	{line=4, first=36, past=39}
 loop_bodies	1	{line=3, first=28, past=40}
 sites	1
 sites	0	{index=85, kind=Called("map")}
-cost_claims	1
-cost_claims	0	{name="main", claim={over=Over({class=Quadratic, size={text="grid.length", terms=[Plain({root="grid", measure=Length})]}}), token=57, line=8, column=35}, body=Framed({open=187, close=209}), kind=Function, parameters=[{name=Named("grid"), shape=Typed(Items(Items(i64)), "i64[][]"), hold=Shared, rest=false, index=47}], result_said=true, bound_to=""}
+cost_claims	0
 loop_claims	0
 sizes	1
 sizes	0	"main"

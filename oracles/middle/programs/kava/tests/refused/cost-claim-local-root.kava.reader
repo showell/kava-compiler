@@ -34,8 +34,7 @@ loop_bodies	1
 loop_bodies	0	{line=6, first=42, past=46}
 sites	1
 sites	0	{index=42, kind=Grown("s")}
-cost_claims	1
-cost_claims	0	{name="total", claim={over=Over({class=Linear, size={text="n", terms=[Plain({root="n", measure=Value})]}}), token=6, line=3, column=23}, body=Framed({open=143, close=237}), kind=Function, parameters=[], result_said=true, bound_to=""}
+cost_claims	0
 loop_claims	0
 sizes	1
 sizes	0	"total"

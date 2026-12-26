@@ -7,198 +7,206 @@ a	3	parameters	xs
 n	3	binding	Plain
 a	3	parameter_type	0	i64[]
 a	3	result	i64
+a	3	cost	quadratic
+n	3	cost_size	Member
+n	5	1	Name
+a	6	1	xs
+a	6	2	Local	0	0
+a	6	3	1	43
+a	5	2	length
+a	5	3	1	45
 a	3	names	xs
 a	3	names	b
 a	3	names	t
 n	3	statements	Declare
-a	5	1	Const
-n	5	2	Declarator
-n	6	pattern	Leaf
-n	7	1	ToName
-a	8	1	b
-a	8	2	Local	0	1
-a	8	3	4	9
-a	6	written	i64[]
-n	6	init	Initialized
-n	9	1	ArrayLit
-a	10	2	4	20
-a	6	at	4	9
+a	7	1	Const
+n	7	2	Declarator
+n	8	pattern	Leaf
+n	9	1	ToName
+a	10	1	b
+a	10	2	Local	0	1
+a	10	3	4	9
+a	8	written	i64[]
+n	8	init	Initialized
+n	11	1	ArrayLit
+a	12	2	4	20
+a	8	at	4	9
 n	3	statements	ForOf
-n	11	1	ForOfLoop
-a	12	binding	Const
-n	12	pattern	Leaf
-n	13	1	ToName
-a	14	1	x
-a	14	2	Local	0	0
-a	14	3	5	14
-a	12	names	x
-n	12	iterable	Name
-a	15	1	xs
-a	15	2	Local	0	0
-a	15	3	5	19
-n	12	body	BlockStatement
-n	16	1	Block
-n	17	statements	ForOf
-n	18	1	ForOfLoop
-a	19	binding	Const
-n	19	pattern	Leaf
-n	20	1	ToName
-a	21	1	y
-a	21	2	Local	0	0
-a	21	3	6	16
-a	19	names	y
-n	19	iterable	Name
-a	22	1	xs
-a	22	2	Local	1	0
-a	22	3	6	21
-n	19	body	BlockStatement
-n	23	1	Block
-n	24	statements	Declare
-a	25	1	Const
-n	25	2	Declarator
-n	26	pattern	Leaf
-n	27	1	ToName
-a	28	1	a
-a	28	2	Local	0	0
-a	28	3	7	13
-n	26	init	Initialized
-n	29	1	Name
-a	30	1	b
-a	30	2	Local	3	1
-a	30	3	7	17
-a	26	at	7	13
-n	24	statements	Expression
-n	31	1	Call
-n	32	1	Member
-n	33	1	Name
-a	34	1	a
-a	34	2	Local	0	0
-a	34	3	8	7
-a	33	2	push
-a	33	3	8	8
-n	32	2	Single
+n	13	1	ForOfLoop
+a	14	binding	Const
+n	14	pattern	Leaf
+n	15	1	ToName
+a	16	1	x
+a	16	2	Local	0	0
+a	16	3	5	14
+a	14	names	x
+n	14	iterable	Name
+a	17	1	xs
+a	17	2	Local	0	0
+a	17	3	5	19
+n	14	body	BlockStatement
+n	18	1	Block
+n	19	statements	ForOf
+n	20	1	ForOfLoop
+a	21	binding	Const
+n	21	pattern	Leaf
+n	22	1	ToName
+a	23	1	y
+a	23	2	Local	0	0
+a	23	3	6	16
+a	21	names	y
+n	21	iterable	Name
+a	24	1	xs
+a	24	2	Local	1	0
+a	24	3	6	21
+n	21	body	BlockStatement
+n	25	1	Block
+n	26	statements	Declare
+a	27	1	Const
+n	27	2	Declarator
+n	28	pattern	Leaf
+n	29	1	ToName
+a	30	1	a
+a	30	2	Local	0	0
+a	30	3	7	13
+n	28	init	Initialized
+n	31	1	Name
+a	32	1	b
+a	32	2	Local	3	1
+a	32	3	7	17
+a	28	at	7	13
+n	26	statements	Expression
+n	33	1	Call
+n	34	1	Member
 n	35	1	Name
-a	36	1	y
-a	36	2	Local	1	0
-a	36	3	8	14
-a	32	3	8	13
-n	24	scoping	Scoped
-a	37	1	a
-a	24	capture	CapturesNothing
+a	36	1	a
+a	36	2	Local	0	0
+a	36	3	8	7
+a	35	2	push
+a	35	3	8	8
+n	34	2	Single
+n	37	1	Name
+a	38	1	y
+a	38	2	Local	1	0
+a	38	3	8	14
+a	34	3	8	13
+n	26	scoping	Scoped
+a	39	1	a
+a	26	capture	CapturesNothing
+a	21	capture	CapturesNothing
+a	21	at	6	16
+n	19	scoping	Unscoped
 a	19	capture	CapturesNothing
-a	19	at	6	16
-n	17	scoping	Unscoped
-a	17	capture	CapturesNothing
-a	12	capture	CapturesNothing
-a	12	at	5	14
+a	14	capture	CapturesNothing
+a	14	at	5	14
 n	3	statements	Declare
-a	39	1	Let
-n	39	2	Declarator
-n	40	pattern	Leaf
-n	41	1	ToName
-a	42	1	t
-a	42	2	Local	0	2
-a	42	3	11	7
-a	40	written	i64
-n	40	init	Initialized
-n	43	1	Number
-a	44	1	0000000000000000
-a	44	2	Integer
-a	40	at	11	7
+a	41	1	Let
+n	41	2	Declarator
+n	42	pattern	Leaf
+n	43	1	ToName
+a	44	1	t
+a	44	2	Local	0	2
+a	44	3	11	7
+a	42	written	i64
+n	42	init	Initialized
+n	45	1	Number
+a	46	1	0000000000000000
+a	46	2	Integer
+a	42	at	11	7
 n	3	statements	ForOf
-n	45	1	ForOfLoop
-a	46	binding	Const
-n	46	pattern	Leaf
-n	47	1	ToName
-a	48	1	v
-a	48	2	Local	0	0
-a	48	3	12	14
-a	46	names	v
-n	46	iterable	Name
-a	49	1	b
-a	49	2	Local	0	1
-a	49	3	12	19
-n	46	body	BlockStatement
-n	50	1	Block
-n	51	statements	ForOf
-n	52	1	ForOfLoop
-a	53	binding	Const
-n	53	pattern	Leaf
-n	54	1	ToName
-a	55	1	z
-a	55	2	Local	0	0
-a	55	3	13	16
-a	53	names	z
-n	53	iterable	Name
-a	56	1	xs
-a	56	2	Local	1	0
-a	56	3	13	21
-n	53	body	Expression
-n	57	1	Assign
-n	58	1	ToName
-a	59	1	t
-a	59	2	Local	2	2
-a	59	3	13	25
-a	58	2	Combine	Add
-n	58	3	Binary
-a	60	1	Add
-n	60	2	Name
-a	61	1	v
-a	61	2	Local	1	0
-a	61	3	13	30
-n	60	3	Name
-a	62	1	z
-a	62	2	Local	0	0
-a	62	3	13	34
-a	60	4	13	32
-a	58	4	13	25
+n	47	1	ForOfLoop
+a	48	binding	Const
+n	48	pattern	Leaf
+n	49	1	ToName
+a	50	1	v
+a	50	2	Local	0	0
+a	50	3	12	14
+a	48	names	v
+n	48	iterable	Name
+a	51	1	b
+a	51	2	Local	0	1
+a	51	3	12	19
+n	48	body	BlockStatement
+n	52	1	Block
+n	53	statements	ForOf
+n	54	1	ForOfLoop
+a	55	binding	Const
+n	55	pattern	Leaf
+n	56	1	ToName
+a	57	1	z
+a	57	2	Local	0	0
+a	57	3	13	16
+a	55	names	z
+n	55	iterable	Name
+a	58	1	xs
+a	58	2	Local	1	0
+a	58	3	13	21
+n	55	body	Expression
+n	59	1	Assign
+n	60	1	ToName
+a	61	1	t
+a	61	2	Local	2	2
+a	61	3	13	25
+a	60	2	Combine	Add
+n	60	3	Binary
+a	62	1	Add
+n	62	2	Name
+a	63	1	v
+a	63	2	Local	1	0
+a	63	3	13	30
+n	62	3	Name
+a	64	1	z
+a	64	2	Local	0	0
+a	64	3	13	34
+a	62	4	13	32
+a	60	4	13	25
+a	55	capture	CapturesNothing
+a	55	at	13	16
+n	53	scoping	Unscoped
 a	53	capture	CapturesNothing
-a	53	at	13	16
-n	51	scoping	Unscoped
-a	51	capture	CapturesNothing
-a	46	capture	CapturesNothing
-a	46	at	12	14
+a	48	capture	CapturesNothing
+a	48	at	12	14
 n	3	statements	Return
-n	64	1	Name
-a	65	1	t
-a	65	2	Local	0	2
-a	65	3	15	10
+n	66	1	Name
+a	67	1	t
+a	67	2	Local	0	2
+a	67	3	15	10
 a	3	capture	CapturesNothing
 a	3	at	1	1
 a	2	2	Local	0	0
 n	1	statements	Expression
-n	66	1	Call
-n	67	1	Name
-a	68	1	print_line
-a	68	2	Global	12
-a	68	3	20	1
-n	67	2	Single
-n	69	1	Template
-a	70	1	
-a	70	1	
-n	70	2	Call
-n	71	1	Name
-a	72	1	f
-a	72	2	Local	0	0
-a	72	3	20	15
-n	71	2	Single
-n	73	1	ArrayLit
-n	74	1	Single
-n	75	1	Number
-a	76	1	3ff0000000000000
-a	76	2	Integer
-n	74	1	Single
+n	68	1	Call
+n	69	1	Name
+a	70	1	print_line
+a	70	2	Global	12
+a	70	3	20	1
+n	69	2	Single
+n	71	1	Template
+a	72	1	
+a	72	1	
+n	72	2	Call
+n	73	1	Name
+a	74	1	f
+a	74	2	Local	0	0
+a	74	3	20	15
+n	73	2	Single
+n	75	1	ArrayLit
+n	76	1	Single
 n	77	1	Number
-a	78	1	4000000000000000
+a	78	1	3ff0000000000000
 a	78	2	Integer
-n	74	1	Single
+n	76	1	Single
 n	79	1	Number
-a	80	1	4008000000000000
+a	80	1	4000000000000000
 a	80	2	Integer
-a	74	2	20	17
-a	71	3	20	16
-a	70	3	20	13
-a	67	3	20	11
+n	76	1	Single
+n	81	1	Number
+a	82	1	4008000000000000
+a	82	2	Integer
+a	76	2	20	17
+a	73	3	20	16
+a	72	3	20	13
+a	69	3	20	11
 n	1	scoping	Scoped
-a	81	1	f
+a	83	1	f
 a	1	capture	Captures

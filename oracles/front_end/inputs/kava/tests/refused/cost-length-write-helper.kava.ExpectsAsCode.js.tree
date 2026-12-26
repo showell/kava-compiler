@@ -43,144 +43,152 @@ a	13	parameter_type	0	i64[]
 a	13	parameter_type	1	i64
 a	13	parameter_type	2	{ length: i64 }
 a	13	result	i64
+a	13	cost	linear
+n	13	cost_size	Member
+n	15	1	Name
+a	16	1	xs
+a	16	2	Local	0	0
+a	16	3	2	72
+a	15	2	length
+a	15	3	2	74
 a	13	names	xs
 a	13	names	k
 a	13	names	rs
 a	13	names	c
 n	13	statements	Expression
-n	15	1	Call
-n	16	1	Name
-a	17	1	setlen
-a	17	2	Local	1	0
-a	17	3	3	3
-n	16	2	Single
+n	17	1	Call
 n	18	1	Name
-a	19	1	rs
-a	19	2	Local	0	2
-a	19	3	3	10
-n	16	2	Single
+a	19	1	setlen
+a	19	2	Local	1	0
+a	19	3	3	3
+n	18	2	Single
 n	20	1	Name
-a	21	1	k
-a	21	2	Local	0	1
-a	21	3	3	14
-a	16	3	3	9
+a	21	1	rs
+a	21	2	Local	0	2
+a	21	3	3	10
+n	18	2	Single
+n	22	1	Name
+a	23	1	k
+a	23	2	Local	0	1
+a	23	3	3	14
+a	18	3	3	9
 n	13	statements	Declare
-a	22	1	Let
-n	22	2	Declarator
-n	23	pattern	Leaf
-n	24	1	ToName
-a	25	1	c
-a	25	2	Local	0	3
-a	25	3	4	7
-a	23	written	i64
-n	23	init	Initialized
-n	26	1	Number
-a	27	1	0000000000000000
-a	27	2	Integer
-a	23	at	4	7
+a	24	1	Let
+n	24	2	Declarator
+n	25	pattern	Leaf
+n	26	1	ToName
+a	27	1	c
+a	27	2	Local	0	3
+a	27	3	4	7
+a	25	written	i64
+n	25	init	Initialized
+n	28	1	Number
+a	29	1	0000000000000000
+a	29	2	Integer
+a	25	at	4	7
 n	13	statements	For
-n	28	1	ForLoop
-a	29	names	i
-n	29	init	Declare
-a	30	1	Let
-n	30	2	Declarator
-n	31	pattern	Leaf
-n	32	1	ToName
-a	33	1	i
-a	33	2	Local	0	0
-a	33	3	5	12
-a	31	written	i64
-n	31	init	Initialized
-n	34	1	Number
-a	35	1	0000000000000000
-a	35	2	Integer
-a	31	at	5	12
-n	29	test	Tested
-n	36	1	Binary
-a	37	1	Less
-n	37	2	Name
-a	38	1	i
-a	38	2	Local	0	0
-a	38	3	5	24
-n	37	3	Member
-n	39	1	Name
-a	40	1	xs
-a	40	2	Local	1	0
-a	40	3	5	28
-a	39	2	length
-a	39	3	5	30
-a	37	4	5	26
-n	29	update	Updated
-n	41	1	Update
-n	42	1	ToName
-a	43	1	i
-a	43	2	Local	0	0
-a	43	3	5	41
-a	42	2	Increment
-a	42	3	5	39
-n	29	body	Expression
-n	44	1	Update
-n	45	1	ToName
-a	46	1	c
-a	46	2	Local	1	3
-a	46	3	5	46
-a	45	2	Increment
-a	45	3	5	44
-a	29	capture	CapturesNothing
-n	13	statements	Return
-n	47	1	Name
+n	30	1	ForLoop
+a	31	names	i
+n	31	init	Declare
+a	32	1	Let
+n	32	2	Declarator
+n	33	pattern	Leaf
+n	34	1	ToName
+a	35	1	i
+a	35	2	Local	0	0
+a	35	3	5	12
+a	33	written	i64
+n	33	init	Initialized
+n	36	1	Number
+a	37	1	0000000000000000
+a	37	2	Integer
+a	33	at	5	12
+n	31	test	Tested
+n	38	1	Binary
+a	39	1	Less
+n	39	2	Name
+a	40	1	i
+a	40	2	Local	0	0
+a	40	3	5	24
+n	39	3	Member
+n	41	1	Name
+a	42	1	xs
+a	42	2	Local	1	0
+a	42	3	5	28
+a	41	2	length
+a	41	3	5	30
+a	39	4	5	26
+n	31	update	Updated
+n	43	1	Update
+n	44	1	ToName
+a	45	1	i
+a	45	2	Local	0	0
+a	45	3	5	41
+a	44	2	Increment
+a	44	3	5	39
+n	31	body	Expression
+n	46	1	Update
+n	47	1	ToName
 a	48	1	c
-a	48	2	Local	0	3
-a	48	3	6	10
+a	48	2	Local	1	3
+a	48	3	5	46
+a	47	2	Increment
+a	47	3	5	44
+a	31	capture	CapturesNothing
+n	13	statements	Return
+n	49	1	Name
+a	50	1	c
+a	50	2	Local	0	3
+a	50	3	6	10
 a	13	capture	CapturesNothing
 a	13	at	2	1
 a	12	2	Local	0	1
 n	1	statements	Expression
-n	49	1	Call
-n	50	1	Name
-a	51	1	print_line
-a	51	2	Global	12
-a	51	3	12	1
-n	50	2	Single
-n	52	1	Template
-a	53	1	
-a	53	1	
-n	53	2	Call
-n	54	1	Name
-a	55	1	main
-a	55	2	Local	0	1
-a	55	3	12	15
-n	54	2	Single
-n	56	1	ArrayLit
-n	57	1	Single
-n	58	1	Number
-a	59	1	3ff0000000000000
-a	59	2	Integer
-n	57	1	Single
+n	51	1	Call
+n	52	1	Name
+a	53	1	print_line
+a	53	2	Global	12
+a	53	3	12	1
+n	52	2	Single
+n	54	1	Template
+a	55	1	
+a	55	1	
+n	55	2	Call
+n	56	1	Name
+a	57	1	main
+a	57	2	Local	0	1
+a	57	3	12	15
+n	56	2	Single
+n	58	1	ArrayLit
+n	59	1	Single
 n	60	1	Number
-a	61	1	4000000000000000
+a	61	1	3ff0000000000000
 a	61	2	Integer
-n	57	1	Single
+n	59	1	Single
 n	62	1	Number
-a	63	1	4008000000000000
+a	63	1	4000000000000000
 a	63	2	Integer
-a	57	2	12	20
-n	54	2	Single
+n	59	1	Single
 n	64	1	Number
-a	65	1	4000000000000000
+a	65	1	4008000000000000
 a	65	2	Integer
-n	54	2	Single
-n	66	1	ObjectLit
-n	67	1	Field
-n	68	1	Property
-a	69	key	length
-n	69	value	Number
-a	70	1	0000000000000000
-a	70	2	Integer
-a	54	3	12	19
-a	53	3	12	13
-a	50	3	12	11
+a	59	2	12	20
+n	56	2	Single
+n	66	1	Number
+a	67	1	4000000000000000
+a	67	2	Integer
+n	56	2	Single
+n	68	1	ObjectLit
+n	69	1	Field
+n	70	1	Property
+a	71	key	length
+n	71	value	Number
+a	72	1	0000000000000000
+a	72	2	Integer
+a	56	3	12	19
+a	55	3	12	13
+a	52	3	12	11
 n	1	scoping	Scoped
-a	71	1	setlen
-a	71	1	main
+a	73	1	setlen
+a	73	1	main
 a	1	capture	Captures

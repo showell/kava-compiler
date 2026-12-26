@@ -59,9 +59,7 @@ loop_bodies	1	{line=17, first=97, past=103}
 sites	2
 sites	0	{index=39, kind=GrownBy("s")}
 sites	1	{index=99, kind=GrownBy("s")}
-cost_claims	2
-cost_claims	0	{name="owned", claim={over=Over({class=Linear, size={text="n", terms=[Plain({root="n", measure=Value})]}}), token=9, line=5, column=29}, body=Framed({open=307, close=394}), kind=Function, parameters=[{name=Named("n"), shape=Typed(i64, "i64"), hold=Shared, rest=false, index=3}], result_said=true, bound_to=""}
-cost_claims	1	{name="copied", claim={over=Over({class=Linear, size={text="n", terms=[Plain({root="n", measure=Value})]}}), token=70, line=15, column=30}, body=Framed({open=475, close=558}), kind=Function, parameters=[{name=Named("n"), shape=Typed(i64, "i64"), hold=Shared, rest=false, index=64}], result_said=true, bound_to=""}
+cost_claims	0
 loop_claims	0
 sizes	2
 sizes	0	"owned"

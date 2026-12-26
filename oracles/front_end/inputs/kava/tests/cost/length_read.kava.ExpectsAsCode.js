@@ -4,7 +4,7 @@ function measure(a: i64[], k: i64): i64 {
   return a.length + k;
 }
 
-function main(xs: i64[], k: i64): i64                        {
+function main(xs: i64[], k: i64): i64 cost linear(xs.length) {
   const zs = xs;
   const m = measure(xs, k);
   let c: i64 = 0;

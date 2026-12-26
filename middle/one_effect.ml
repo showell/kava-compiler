@@ -74,8 +74,13 @@ and declarator (given : js_declarator) : declarator =
 and function_shape : 'name. 'name js_function_shape -> 'name function_shape =
  fun given ->
   let parameters = parameters given.parameters in
-  { name = given.name; parameters; result = given.result; locals = given.locals; base = given.base; statements = Long_lists.map statement given.statements;
+  { name = given.name; parameters; result = given.result; cost = Option.map claim given.cost; locals = given.locals; base = given.base; statements = Long_lists.map statement given.statements;
     captures = given.captures; position = given.position; number = given.number }
+
+and claim (given : js_claim) : claim =
+  match given.over with
+  | Constant -> { over = Constant; position = given.position }
+  | Over { sized_class; size } -> { over = Over { sized_class; size = expression size }; position = given.position }
 
 and parameters (given : js_parameters) : parameters =
   let each (parameter : js_parameter) : parameter =

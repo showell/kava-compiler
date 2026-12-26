@@ -7,86 +7,91 @@ a	3	parameters	n
 n	3	binding	Plain
 a	3	parameter_type	0	i64
 a	3	result	i64
+a	3	cost	linear
+n	3	cost_size	Name
+a	5	1	n
+a	5	2	Local	0	0
+a	5	3	1	42
 a	3	names	n
 a	3	names	s
 n	3	statements	Declare
-a	5	1	Let
-n	5	2	Declarator
-n	6	pattern	Leaf
-n	7	1	ToName
-a	8	1	s
-a	8	2	Local	0	1
-a	8	3	2	7
-n	6	init	Initialized
-n	9	1	Text
-a	10	1	
-a	6	at	2	7
+a	6	1	Let
+n	6	2	Declarator
+n	7	pattern	Leaf
+n	8	1	ToName
+a	9	1	s
+a	9	2	Local	0	1
+a	9	3	2	7
+n	7	init	Initialized
+n	10	1	Text
+a	11	1	
+a	7	at	2	7
 n	3	statements	For
-n	11	1	ForLoop
-a	12	names	i
-n	12	init	Declare
-a	13	1	Let
-n	13	2	Declarator
-n	14	pattern	Leaf
-n	15	1	ToName
-a	16	1	i
-a	16	2	Local	0	0
-a	16	3	3	12
-a	14	written	i64
-n	14	init	Initialized
-n	17	1	Number
-a	18	1	0000000000000000
-a	18	2	Integer
-a	14	at	3	12
-n	12	test	Tested
-n	19	1	Binary
-a	20	1	Less
-n	20	2	Name
-a	21	1	i
-a	21	2	Local	0	0
-a	21	3	3	24
-n	20	3	Name
-a	22	1	n
-a	22	2	Local	1	0
-a	22	3	3	28
-a	20	4	3	26
-n	12	update	Updated
-n	23	1	Update
-n	24	1	ToName
-a	25	1	i
-a	25	2	Local	0	0
-a	25	3	3	33
-a	24	2	Increment
-a	24	3	3	31
-n	12	body	Expression
-n	26	1	Assign
-n	27	1	ToName
-a	28	1	s
-a	28	2	Local	1	1
-a	28	3	3	36
-a	27	2	Set
-n	27	3	Binary
-a	29	1	Add
-n	29	2	Name
-a	30	1	s
-a	30	2	Local	1	1
-a	30	3	3	40
-n	29	3	Text
-a	31	1	ab
-a	29	4	3	42
-a	27	4	3	36
-a	12	capture	CapturesNothing
+n	12	1	ForLoop
+a	13	names	i
+n	13	init	Declare
+a	14	1	Let
+n	14	2	Declarator
+n	15	pattern	Leaf
+n	16	1	ToName
+a	17	1	i
+a	17	2	Local	0	0
+a	17	3	3	12
+a	15	written	i64
+n	15	init	Initialized
+n	18	1	Number
+a	19	1	0000000000000000
+a	19	2	Integer
+a	15	at	3	12
+n	13	test	Tested
+n	20	1	Binary
+a	21	1	Less
+n	21	2	Name
+a	22	1	i
+a	22	2	Local	0	0
+a	22	3	3	24
+n	21	3	Name
+a	23	1	n
+a	23	2	Local	1	0
+a	23	3	3	28
+a	21	4	3	26
+n	13	update	Updated
+n	24	1	Update
+n	25	1	ToName
+a	26	1	i
+a	26	2	Local	0	0
+a	26	3	3	33
+a	25	2	Increment
+a	25	3	3	31
+n	13	body	Expression
+n	27	1	Assign
+n	28	1	ToName
+a	29	1	s
+a	29	2	Local	1	1
+a	29	3	3	36
+a	28	2	Set
+n	28	3	Binary
+a	30	1	Add
+n	30	2	Name
+a	31	1	s
+a	31	2	Local	1	1
+a	31	3	3	40
+n	30	3	Text
+a	32	1	ab
+a	30	4	3	42
+a	28	4	3	36
+a	13	capture	CapturesNothing
 n	3	statements	Return
-n	32	1	Member
-n	33	1	Name
-a	34	1	s
-a	34	2	Local	0	1
-a	34	3	4	10
-a	33	2	length
-a	33	3	4	11
+n	33	1	Member
+n	34	1	Name
+a	35	1	s
+a	35	2	Local	0	1
+a	35	3	4	10
+a	34	2	length
+a	34	3	4	11
 a	3	capture	CapturesNothing
 a	3	at	1	1
 a	2	2	Local	0	0
 n	1	scoping	Scoped
-a	35	1	copied
+a	36	1	copied
 a	1	capture	Captures

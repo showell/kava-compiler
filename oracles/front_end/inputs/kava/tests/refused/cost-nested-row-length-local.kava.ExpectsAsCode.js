@@ -1,4 +1,4 @@
-function widest(grid: i64[][]): i64                          {
+function widest(grid: i64[][]): i64 cost linear(grid.length) {
   let w: i64 = 0;
   for (const row of grid) w = row.length;
   let t: i64 = 0;

@@ -1,4 +1,4 @@
-function f(xs: i64[]): i64                           {
+function f(xs: i64[]): i64 cost quadratic(xs.length) {
   // n^2 items, then n^3 work: kava/tests/cost/fresh.kava is the near miss.
   const ys: i64[] = [];
   for (const a of xs) {

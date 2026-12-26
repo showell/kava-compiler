@@ -24,11 +24,12 @@ let enforced_spellings =
 
 let classes_named lead = lead ^ ": write " ^ enforced_spellings
 
-let cut_claim st ~first ~past ~side =
+let cut_claim st ~first ~past ~side ~is_in_tree =
   let tokens = S.tokens st in
   let start = Tokens.start_offset tokens first in
   let stop = Tokens.end_offset tokens (Tokens.previous past) in
-  S.add_cuts st [ Edits.deletion (S.text st) { start; stop } side ]
+  let cut = Edits.deletion (S.text st) { start; stop } side in
+  if is_in_tree then S.add_vm_cuts st [ cut ] else S.add_cuts st [ cut ]
 
 let ported_spelling claim size =
   let sized word = "`cost " ^ word ^ "(" ^ size ^ ")`" in

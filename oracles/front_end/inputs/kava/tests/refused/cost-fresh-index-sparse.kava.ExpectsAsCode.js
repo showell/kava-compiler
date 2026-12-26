@@ -1,4 +1,4 @@
-function f(xs: i64[]): i64                        {
+function f(xs: i64[]): i64 cost linear(xs.length) {
   // One write at index i * n makes the length n^2.
   const b: i64[] = [];
   for (let i: i64 = 0; i < xs.length; ++i) b[i * xs.length] = 1;

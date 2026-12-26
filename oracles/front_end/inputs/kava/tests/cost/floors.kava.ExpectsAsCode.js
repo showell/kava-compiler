@@ -3,7 +3,7 @@
 // plus 1, a floored parameter plus 1, a local holding a counter, a
 // remainder by a negative divisor, a fraction's remainder, a chain of
 // locals, a counter stepped by 2, and a down-loop's floor in a local.
-function remainder(cells: boolean[], width: i64): i64                                      {
+function remainder(cells: boolean[], width: i64): i64 cost quadratic(cells.length + width) {
   let count: i64 = 0;
   const cell_count: i64 = cells.length;
   for (let i: i64 = 0; i < cell_count; ++i) {
@@ -20,7 +20,7 @@ function remainder(cells: boolean[], width: i64): i64                           
                         
  
 
-function required(xs: i64[], k: i64): i64                                        {
+function required(xs: i64[], k: i64): i64                 cost linear(xs.length) {
   let count: i64 = 0;
   for (let j: i64 = k + 1; j < xs.length; ++j) ++count;
   return count;
@@ -30,7 +30,7 @@ function required(xs: i64[], k: i64): i64                                       
                        
  
 
-function held(xs: i64[]): i64                           {
+function held(xs: i64[]): i64 cost quadratic(xs.length) {
   let count: i64 = 0;
   const n: i64 = xs.length;
   for (let i: i64 = 0; i < n; ++i) {
@@ -44,7 +44,7 @@ function held(xs: i64[]): i64                           {
                     
  
 
-function divisor(cells: boolean[], width: i64): i64                                      {
+function divisor(cells: boolean[], width: i64): i64 cost quadratic(cells.length + width) {
   let count: i64 = 0;
   const cell_count: i64 = cells.length;
   for (let i: i64 = 0; i < cell_count; ++i) {
@@ -61,7 +61,7 @@ function divisor(cells: boolean[], width: i64): i64                             
                         
  
 
-function fraction(n: number, x: number, w: number): number                                {
+function fraction(n: number, x: number, w: number): number                 cost linear(n) {
   let count: number = 0;
   const start: number = x % w;
   for (let j: number = start; j < n; ++j) ++count;
@@ -72,7 +72,7 @@ function fraction(n: number, x: number, w: number): number                      
                      
  
 
-function chained(n: i64): i64                {
+function chained(n: i64): i64 cost linear(n) {
   let count: i64 = 0;
   const b: i64 = 1;
   const a: i64 = b + 1;
@@ -84,7 +84,7 @@ function chained(n: i64): i64                {
              
  
 
-function stepped(n: i64): i64                   {
+function stepped(n: i64): i64 cost quadratic(n) {
   let count: i64 = 0;
   for (let i: i64 = 0; i < n; i += 2) {
     for (let j: i64 = i; j < n; ++j) ++count;
@@ -96,7 +96,7 @@ function stepped(n: i64): i64                   {
              
  
 
-function down(n: i64): i64                                {
+function down(n: i64): i64                 cost linear(n) {
   let count: i64 = 0;
   const low: i64 = n % 3;
   for (let i: i64 = n; i > low; --i) ++count;

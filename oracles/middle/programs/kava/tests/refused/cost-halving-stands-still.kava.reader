@@ -60,8 +60,7 @@ loop_bodies	0	{line=4, first=50, past=86}
 loop_bodies	1	{line=14, first=116, past=123}
 sites	1
 sites	0	{index=118, kind=Called("push")}
-cost_claims	1
-cost_claims	0	{name="last_at_most", claim={over=Over({class=Logarithmic, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=15, line=1, column=53}, body=Framed({open=81, close=276}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(number), "number[]"), hold=Shared, rest=false, index=3}, {name=Named("x"), shape=Typed(number, "number"), hold=Shared, rest=false, index=9}], result_said=true, bound_to=""}
+cost_claims	0
 loop_claims	0
 sizes	1
 sizes	0	"last_at_most"

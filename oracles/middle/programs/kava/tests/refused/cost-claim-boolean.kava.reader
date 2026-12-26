@@ -23,8 +23,7 @@ bodies	0	{first=15, past=25}
 bodies	1	{first=32, past=37}
 loop_bodies	0
 sites	0
-cost_claims	1
-cost_claims	0	{name="total", claim={over=Over({class=Linear, size={text="b", terms=[Plain({root="b", measure=Value})]}}), token=9, line=2, column=33}, body=Framed({open=73, close=104}), kind=Function, parameters=[{name=Named("b"), shape=Typed(boolean, "boolean"), hold=Shared, rest=false, index=3}], result_said=true, bound_to=""}
+cost_claims	0
 loop_claims	0
 sizes	1
 sizes	0	"total"

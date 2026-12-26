@@ -1,4 +1,4 @@
-function f(xs: i64[]): i64                           {
+function f(xs: i64[]): i64 cost quadratic(xs.length) {
   // Held in `h`, `b` may be grown through another name, unseen.
   const b: i64[] = [];
   const h: i64[][] = [b];

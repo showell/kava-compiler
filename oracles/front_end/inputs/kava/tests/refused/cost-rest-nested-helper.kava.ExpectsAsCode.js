@@ -5,7 +5,7 @@ function h(g: string[]): i64 {
   return g.length;
 }
 
-function main(words: string[]): i64                           {
+function main(words: string[]): i64 cost linear(words.length) {
   return h(words) + words.length;
 }
 

@@ -21,7 +21,7 @@ and 'w source_argument = Single of 'w source_expression | Spread of 'w source_ex
 
 and 'w source_element = Single of 'w source_expression | Spread of 'w source_expression * Source_position.t
 
-and ('w, 'name) source_function_shape = { name : 'name; parameters : 'w source_parameters; result : result_type; locals : string list; base : Binding.t; statements : 'w source_statement list; captures : bool; position : Source_position.t; number : function_number }
+and ('w, 'name) source_function_shape = { name : 'name; parameters : 'w source_parameters; result : result_type; cost : 'w source_claim option; locals : string list; base : Binding.t; statements : 'w source_statement list; captures : bool; position : Source_position.t; number : function_number }
 
 and 'w source_function_definition = ('w, string option) source_function_shape
 
@@ -36,6 +36,12 @@ and 'w source_parameter =
 and 'w source_rest = Named_rest of { name : string; slot : slot; position : Source_position.t; hold : parameter_hold option; written : Written_type.t option } | Destructured_rest of { pattern : 'w source_pattern; owned : bool; written : Written_type.t option }
 
 and parameter_hold = Own | Lent | Inout
+
+and sized_class = Logarithmic | Linear | Linearithmic | Quadratic | Cubic
+
+and 'w source_claim = { over : 'w source_claim_over; position : Source_position.t }
+
+and 'w source_claim_over = Constant | Over of { sized_class : sized_class; size : 'w source_expression }
 
 and parameter_name = { name : string; position : Source_position.t }
 
@@ -125,6 +131,8 @@ type function_declaration = kava source_function_declaration
 type block = kava source_block
 type declarator = kava source_declarator
 type value = kava source_value
+
+type claim = kava source_claim
 type owned_declaration = kava source_owned_declaration
 type for_loop = kava source_for_loop
 type for_of_loop = kava source_for_of_loop
@@ -158,6 +166,8 @@ type js_function_declaration = js source_function_declaration
 type js_block = js source_block
 type js_declarator = js source_declarator
 type js_value = js source_value
+
+type js_claim = js source_claim
 type js_owned_declaration = js source_owned_declaration
 type js_for_loop = js source_for_loop
 type js_for_of_loop = js source_for_of_loop
@@ -204,6 +214,9 @@ let declarators (statement : 'w source_statement) : 'w source_declarator list =
   match statement with Declare (_, declared) -> declared | Declare_owned owned -> [ owned_declarator owned ] | _ -> []
 
 let hold_spelling (hold : parameter_hold) : string = match hold with Own -> "own" | Lent -> "lent" | Inout -> "inout"
+
+let sized_class_spelling (sized_class : sized_class) : string =
+  match sized_class with Logarithmic -> "logarithmic" | Linear -> "linear" | Linearithmic -> "linearithmic" | Quadratic -> "quadratic" | Cubic -> "cubic"
 
 let pattern_bindings (pattern : 'w source_pattern) : parameter_name list =
   let rec add names (pattern : 'w source_pattern) =

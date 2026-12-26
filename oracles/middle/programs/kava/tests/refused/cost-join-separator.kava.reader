@@ -33,8 +33,7 @@ loop_bodies	0
 sites	2
 sites	0	{index=26, kind=Called("join")}
 sites	1	{index=49, kind=Called("repeat")}
-cost_claims	1
-cost_claims	0	{name="main", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=15, line=1, column=42}, body=Framed({open=65, close=94}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, index=3}, {name=Named("s"), shape=Typed(string, "string"), hold=Shared, rest=false, index=9}], result_said=true, bound_to=""}
+cost_claims	0
 loop_claims	0
 sizes	1
 sizes	0	"main"

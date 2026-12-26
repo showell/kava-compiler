@@ -54,8 +54,7 @@ loop_bodies	2	{line=15, first=96, past=103}
 sites	2
 sites	0	{index=56, kind=Grown("total")}
 sites	1	{index=98, kind=Called("push")}
-cost_claims	1
-cost_claims	0	{name="window_sums", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=17, line=5, column=60}, body=Framed({open=355, close=484}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(number), "number[]"), hold=Shared, rest=false, index=3}, {name=Named("runs"), shape=Typed(Items(number), "number[]"), hold=Shared, rest=false, index=9}], result_said=true, bound_to=""}
+cost_claims	0
 loop_claims	0
 sizes	1
 sizes	0	"window_sums"

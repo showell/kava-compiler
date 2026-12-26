@@ -1,4 +1,4 @@
-function main(xs: i64[], ys: i64[]): i64                        {
+function main(xs: i64[], ys: i64[]): i64 cost linear(xs.length) {
   const c: i64[] = [...ys];
   return c.length + xs.length;
 }

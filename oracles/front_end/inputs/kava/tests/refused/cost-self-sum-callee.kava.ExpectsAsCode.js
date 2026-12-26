@@ -1,4 +1,4 @@
-function scan(k: i64): i64                {
+function scan(k: i64): i64 cost linear(k) {
   let t: i64 = 0;
   for (let i: i64 = 0; i < k; ++i) t += 1;
   return t;
@@ -6,7 +6,7 @@ function scan(k: i64): i64                {
               
              
  
-function f(xs: i64[]): i64                        {
+function f(xs: i64[]): i64 cost linear(xs.length) {
   let n: i64 = xs.length;
   for (const x of xs) n = xs.length + n;
   return scan(n);

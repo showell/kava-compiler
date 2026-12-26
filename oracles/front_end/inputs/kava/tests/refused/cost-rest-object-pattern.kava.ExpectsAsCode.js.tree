@@ -7,67 +7,75 @@ a	3	parameters	words
 n	3	binding	Plain
 a	3	parameter_type	0	string[]
 a	3	result	i64
+a	3	cost	linear
+n	3	cost_size	Member
+n	5	1	Name
+a	6	1	words
+a	6	2	Local	0	0
+a	6	3	2	49
+a	5	2	length
+a	5	3	2	54
 a	3	names	words
 a	3	names	r
 n	3	statements	Declare
-a	5	1	Const
-n	5	2	Declarator
-n	6	pattern	ObjectPattern
-n	7	1	PropertyPattern
-a	8	key	0
-n	8	pattern	ArrayPattern
-n	9	2	RestOf
-n	10	1	Leaf
-n	11	1	ToName
-a	12	1	r
-a	12	2	Local	0	1
-a	12	3	3	18
-n	8	default	NoDefault
-n	7	2	NoRest
-n	6	init	Initialized
-n	15	1	Name
-a	16	1	words
-a	16	2	Local	0	0
-a	16	3	3	25
-a	6	at	3	9
+a	7	1	Const
+n	7	2	Declarator
+n	8	pattern	ObjectPattern
+n	9	1	PropertyPattern
+a	10	key	0
+n	10	pattern	ArrayPattern
+n	11	2	RestOf
+n	12	1	Leaf
+n	13	1	ToName
+a	14	1	r
+a	14	2	Local	0	1
+a	14	3	3	18
+n	10	default	NoDefault
+n	9	2	NoRest
+n	8	init	Initialized
+n	17	1	Name
+a	18	1	words
+a	18	2	Local	0	0
+a	18	3	3	25
+a	8	at	3	9
 n	3	statements	Return
-n	17	1	Member
-n	18	1	Name
-a	19	1	words
-a	19	2	Local	0	0
-a	19	3	4	10
-a	18	2	length
-a	18	3	4	15
+n	19	1	Member
+n	20	1	Name
+a	21	1	words
+a	21	2	Local	0	0
+a	21	3	4	10
+a	20	2	length
+a	20	3	4	15
 a	3	capture	CapturesNothing
 a	3	at	2	1
 a	2	2	Local	0	0
 n	1	statements	Expression
-n	20	1	Call
-n	21	1	Name
-a	22	1	print_line
-a	22	2	Global	12
-a	22	3	10	1
-n	21	2	Single
-n	23	1	Template
-a	24	1	
-a	24	1	
-n	24	2	Call
-n	25	1	Name
-a	26	1	main
-a	26	2	Local	0	0
-a	26	3	10	15
-n	25	2	Single
-n	27	1	ArrayLit
-n	28	1	Single
-n	29	1	Text
-a	30	1	ab
-n	28	1	Single
+n	22	1	Call
+n	23	1	Name
+a	24	1	print_line
+a	24	2	Global	12
+a	24	3	10	1
+n	23	2	Single
+n	25	1	Template
+a	26	1	
+a	26	1	
+n	26	2	Call
+n	27	1	Name
+a	28	1	main
+a	28	2	Local	0	0
+a	28	3	10	15
+n	27	2	Single
+n	29	1	ArrayLit
+n	30	1	Single
 n	31	1	Text
-a	32	1	c
-a	28	2	10	20
-a	25	3	10	19
-a	24	3	10	13
-a	21	3	10	11
+a	32	1	ab
+n	30	1	Single
+n	33	1	Text
+a	34	1	c
+a	30	2	10	20
+a	27	3	10	19
+a	26	3	10	13
+a	23	3	10	11
 n	1	scoping	Scoped
-a	33	1	main
+a	35	1	main
 a	1	capture	Captures

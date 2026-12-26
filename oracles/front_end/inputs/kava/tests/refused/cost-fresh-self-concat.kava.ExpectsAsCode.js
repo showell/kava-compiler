@@ -1,4 +1,4 @@
-function f(xs: i64[]): i64                           {
+function f(xs: i64[]): i64 cost quadratic(xs.length) {
   // n items concatenated n times: n^2 long.
   const zs: i64[] = [];
   for (const a of xs) zs.push(1);

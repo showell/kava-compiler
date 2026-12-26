@@ -8,7 +8,7 @@ function isVowel(c: string): boolean {
   return "aeiou".includes(c);
 }
 
-function vowels(s: string): i64                       {
+function vowels(s: string): i64 cost linear(s.length) {
   let count: i64 = 0;
   for (const c of s) {
     if (isVowel(c)) ++count;
@@ -22,7 +22,7 @@ function vowels(s: string): i64                       {
              
  
 
-function firstThree(xs: i64[]): i64               {
+function firstThree(xs: i64[]): i64 cost constant {
   let t: i64 = 0;
   for (let i: i64 = 0; i < 3; ++i) t += xs[i];
   return t;
@@ -32,7 +32,7 @@ function firstThree(xs: i64[]): i64               {
                     
  
 
-function sum(xs: i64[]): i64                        {
+function sum(xs: i64[]): i64 cost linear(xs.length) {
   let s: i64 = 0;
   for (const x of xs) s += x;
   return s;
@@ -42,7 +42,7 @@ function sum(xs: i64[]): i64                        {
                     
  
 
-function weighted(xs: i64[]): i64                           {
+function weighted(xs: i64[]): i64 cost quadratic(xs.length) {
   let count: i64 = 0;
   for (const x of xs) count += x * sum(xs);
   return count;

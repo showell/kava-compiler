@@ -367,15 +367,7 @@ sites	13	{index=676, kind=Grown("t")}
 sites	14	{index=737, kind=Called("push")}
 sites	15	{index=744, kind=Called("map")}
 sites	16	{index=769, kind=Grown("t")}
-cost_claims	8
-cost_claims	0	{name="pairs", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=11, line=8, column=32}, body=Framed({open=461, close=631}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, index=3}], result_said=true, bound_to=""}
-cost_claims	1	{name="rows", claim={over=Over({class=Quadratic, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=113, line=23, column=31}, body=Framed({open=871, close=1062}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, index=105}], result_said=true, bound_to=""}
-cost_claims	2	{name="counted", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=217, line=39, column=34}, body=Framed({open=1287, close=1406}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, index=209}], result_said=true, bound_to=""}
-cost_claims	3	{name="joined", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=299, line=53, column=33}, body=Framed({open=1668, close=1807}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, index=291}], result_said=true, bound_to=""}
-cost_claims	4	{name="reset", claim={over=Over({class=Quadratic, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=388, line=68, column=32}, body=Framed({open=2059, close=2260}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, index=380}], result_said=true, bound_to=""}
-cost_claims	5	{name="overwritten", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=497, line=85, column=38}, body=Framed({open=2487, close=2717}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, index=489}], result_said=true, bound_to=""}
-cost_claims	6	{name="spread", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=625, line=101, column=33}, body=Framed({open=2951, close=3082}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, index=617}], result_said=true, bound_to=""}
-cost_claims	7	{name="looked_up", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=710, line=114, column=36}, body=Framed({open=3254, close=3397}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, index=702}], result_said=true, bound_to=""}
+cost_claims	0
 loop_claims	0
 sizes	8
 sizes	0	"pairs"

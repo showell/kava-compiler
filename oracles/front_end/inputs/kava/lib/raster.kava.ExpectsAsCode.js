@@ -193,7 +193,7 @@ function span_fill(inout px: Pixel[], w: i64, h: i64, y: i64, from: Sub, to: Sub
                                                                
                                                                                                       
                     
-                       
+	cost linear(to - from)
 {
 	const keep: Byte = 255 - alpha;
 	const sr: Byte = r * alpha + 127;

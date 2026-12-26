@@ -4,7 +4,7 @@ function h([...r]) {
   return r.length;
 }
 
-function main(xs: string, ys: i64[]): i64                        {
+function main(xs: string, ys: i64[]): i64 cost linear(ys.length) {
   h(xs); return ys.length;
 }
 

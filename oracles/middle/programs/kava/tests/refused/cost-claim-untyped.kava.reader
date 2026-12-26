@@ -38,8 +38,7 @@ loop_bodies	1
 loop_bodies	0	{line=6, first=44, past=48}
 sites	1
 sites	0	{index=44, kind=Grown("s")}
-cost_claims	1
-cost_claims	0	{name="total", claim={over=Over({class=Linear, size={text="xs.length + n", terms=[Plain({root="xs", measure=Length}), Plain({root="n", measure=Value})]}}), token=11, line=4, column=33}, body=Framed({open=258, close=332}), kind=Function, parameters=[{name=Named("xs"), shape=Untyped, hold=Shared, rest=false, index=3}, {name=Named("n"), shape=Typed(i64, "i64"), hold=Shared, rest=false, index=5}], result_said=true, bound_to=""}
+cost_claims	0
 loop_claims	0
 sizes	1
 sizes	0	"total"

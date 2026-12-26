@@ -36,7 +36,7 @@ and statement st =
     declaration_statement st Let
   | Name "function" ->
     S.advance st;
-    function_rest st
+    function_rest st ~is_declared:true
   | Name "class" -> S.refuse st (Shared_refusal.refusal_text Classes)
   | Name "if" ->
     S.advance st;
@@ -237,7 +237,7 @@ and term st stop =
   | Template_head _ -> template st
   | Name "function" ->
     S.advance st;
-    function_rest st
+    function_rest st ~is_declared:false
   | Name "class" when not (Reader_syntax.is_after_member_dot st) -> S.refuse st (Shared_refusal.refusal_text Classes)
   | Name "new" when not (Reader_syntax.is_after_member_dot st) -> S.refuse st (Shared_refusal.refusal_text New)
   | Name word when next.kind = Punct "=>" && not (Reader_words.is_keyword word) ->
@@ -325,7 +325,7 @@ and object_literal st =
   while not (S.is_punct st "}" || is_end st) do
     let current = S.token st in
     let after = (S.next_token st).kind in
-    let placing = { F.kind = Method; name = None; site = S.at st } in
+    let placing = { F.kind = Method; name = None; site = S.at st; is_declared = false } in
     if S.is_punct st "..." then begin
       Reader_uses.spread_met st;
       expression st Sy.Element_end
@@ -360,18 +360,20 @@ and object_literal st =
   S.expect_punct st "}";
   Reader_uses.drop_pattern_spreads st ~opener ~sites_mark
 
-and function_rest st =
+and function_rest st ~is_declared =
   let site = Tokens.previous (S.at st) in
   let name = Reader_uses.bound_name st in
-  method_rest st { F.kind = Function; name; site }
+  method_rest st { F.kind = Function; name; site; is_declared }
 
 and method_rest st (placing : F.placing) =
   let binding_name = F.binding_name st placing in
   let parameters = parameter_list st in
-  let head = contract_head st ~site:placing.site ~name:placing.name ~parameters in
-  function_body st { F.parameters; result = head.result; kind = placing.kind; binding_name; name = placing.name; claims = head.claims }
+  let is_in_tree : bool = placing.is_declared && not (S.is_out_of_tree st) in
+  let head = contract_head st ~site:placing.site ~name:placing.name ~parameters ~is_in_tree in
+  let claims = if is_in_tree then [] else head.claims in
+  function_body st { F.parameters; result = head.result; kind = placing.kind; binding_name; name = placing.name; claims }
 
-and contract_head st ~site ~name ~parameters =
+and contract_head st ~site ~name ~parameters ~is_in_tree =
   if S.is_punct st ":" && (S.next_token st).kind = Name "own" && S.is_out_of_tree st then begin
     let offset = Tokens.start_offset (S.tokens st) site in
     S.record st (fun b -> { b with owned_results = offset :: b.owned_results })
@@ -379,12 +381,12 @@ and contract_head st ~site ~name ~parameters =
   let result = Reader_annotations.result_type st in
   Reader_annotations.check_result_said st ~site ~name ~parameters ~result;
   Reader_annotations.add_signature st ~site ~parameters ~result;
-  let claims, proved = function_clauses st in
+  let claims, proved = function_clauses st ~is_in_tree in
   F.add_contracted st ~site ~name parameters proved;
   { result; claims }
 
 and arrow_rest st ~parameters ~stop ~site =
-  let head = contract_head st ~site ~name:None ~parameters in
+  let head = contract_head st ~site ~name:None ~parameters ~is_in_tree:false in
   let costing = { F.parameters; result = head.result; kind = Arrow; binding_name = None; name = None; claims = head.claims } in
   S.expect_punct st "=>";
   if S.is_punct st "{" then function_body st costing
@@ -430,12 +432,12 @@ and parameter_list st =
   S.expect_punct st ")";
   parameters
 
-and function_clauses st =
+and function_clauses st ~is_in_tree =
   let rec each claims proved_newest_first =
     if not (Reader_syntax.is_clause_word (S.token st).kind) then (claims, List.rev proved_newest_first)
     else if S.is_word st "cost" then begin
       if claims <> [] then S.refuse st "a function takes one `cost` clause";
-      let claim = cost_clause st ~is_loop:false in
+      let claim = cost_clause st ~is_loop:false ~is_in_tree in
       each [ claim ] proved_newest_first
     end
     else begin
@@ -458,7 +460,7 @@ and clause st stop ~is_drafted =
   if is_drafted then add_drafted st Invariant_clause keyword;
   S.one_line st { first; past = S.at st }
 
-and cost_clause st ~is_loop : Reader_facts.claim =
+and cost_clause st ~is_loop ~is_in_tree : Reader_facts.claim =
   let cost_word = S.at st in
   let class_at = Tokens.next cost_word in
   let word =
@@ -482,7 +484,7 @@ and cost_clause st ~is_loop : Reader_facts.claim =
       | Some size -> Over { sized_class; size }
       | None -> S.refuse_at st cost_word ("cost: " ^ Claim_sizes.unread_text size))
   in
-  Reader_claims.cut_claim st ~first:cost_word ~past:(S.at st) ~side:Spaces_before;
+  Reader_claims.cut_claim st ~first:cost_word ~past:(S.at st) ~side:Spaces_before ~is_in_tree;
   (match over with Over { sized_class; _ } when Reader_claims.is_drafted sized_class && not is_loop -> add_drafted st Cubic_claim class_at | _ -> ());
   { over; cost_word }
 
@@ -584,7 +586,7 @@ and loop_rest st keyword =
     end
     else if Reader_claims.is_cost_start st then begin
       let cost_word = S.at st in
-      ignore (cost_clause st ~is_loop:true);
+      ignore (cost_clause st ~is_loop:true ~is_in_tree:false);
       S.record st (fun b -> { b with loop_claim_words = cost_word :: b.loop_claim_words });
       add_drafted st Loop_cost cost_word;
       read_clauses has_invariant
@@ -634,7 +636,7 @@ and size_generator st =
   if List.mem name (S.building st).sized_functions then S.refuse st ("a second `size` generator for `" ^ name ^ "`");
   let kept = (S.building st).strip_cuts in
   S.set_place st (Tokens.plus keyword 2);
-  S.cut_from_tree st (fun () -> method_rest st { F.kind = Function; name = None; site = keyword });
+  S.cut_from_tree st (fun () -> method_rest st { F.kind = Function; name = None; site = keyword; is_declared = false });
   let whole =
     Edits.deletion (S.text st) { start = start_offset st keyword; stop = end_offset st (Tokens.previous (S.at st)) } Edits.Spaces_after
   in

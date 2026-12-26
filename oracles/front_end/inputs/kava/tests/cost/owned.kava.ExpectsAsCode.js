@@ -2,7 +2,7 @@
 // so a function that builds one in a loop is O(n). The same code on a
 // string that isn't owned copies the string at every append: the cost
 // runner finds the O(n^2) cliff and names it.
-function owned(n: i64): i64                {
+function owned(n: i64): i64 cost linear(n) {
   own let s = "";
   for (let i: i64 = 0; i < n; ++i) s = s + "ab";
   return s.length;
@@ -12,7 +12,7 @@ function owned(n: i64): i64                {
              
  
 
-function copied(n: i64): i64                {
+function copied(n: i64): i64 cost linear(n) {
   let s = "";
   for (let i: i64 = 0; i < n; ++i) s = s + "ab";
   return s.length;

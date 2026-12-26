@@ -29,8 +29,7 @@ bodies	1	{first=42, past=50}
 loop_bodies	1
 loop_bodies	0	{line=3, first=28, past=32}
 sites	0
-cost_claims	1
-cost_claims	0	{name="last", claim={over=Constant, token=11, line=1, column=31}, body=Framed({open=45, close=117}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, index=3}], result_said=true, bound_to=""}
+cost_claims	0
 loop_claims	0
 sizes	1
 sizes	0	"last"

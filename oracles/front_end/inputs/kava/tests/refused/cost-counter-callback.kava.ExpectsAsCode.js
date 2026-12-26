@@ -1,4 +1,4 @@
-function f(xs: i64[], ys: i64[]): i64                        {
+function f(xs: i64[], ys: i64[]): i64 cost linear(xs.length) {
   let n: i64 = 0;
   xs.for_each((x) => { ++n; });
   let s: i64 = 0;

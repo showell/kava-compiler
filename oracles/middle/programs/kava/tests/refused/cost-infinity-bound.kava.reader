@@ -71,9 +71,7 @@ loop_bodies	1	{line=11, first=104, past=123}
 sites	2
 sites	0	{index=33, kind=Grown("s")}
 sites	1	{index=118, kind=Grown("s")}
-cost_claims	2
-cost_claims	0	{name="total", claim={over=Over({class=Linear, size={text="vs.length", terms=[Plain({root="vs", measure=Length})]}}), token=11, line=1, column=32}, body=Framed({open=55, close=116}), kind=Function, parameters=[{name=Named("vs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, index=3}], result_said=true, bound_to=""}
-cost_claims	1	{name="work", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=73, line=9, column=42}, body=Framed({open=222, close=381}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, index=59}, {name=Named("ys"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, index=65}], result_said=true, bound_to=""}
+cost_claims	0
 loop_claims	0
 sizes	2
 sizes	0	"total"

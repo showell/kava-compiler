@@ -43,8 +43,7 @@ loop_bodies	0
 sites	2
 sites	0	{index=71, kind=Called("map")}
 sites	1	{index=78, kind=Called("repeat")}
-cost_claims	1
-cost_claims	0	{name="main", claim={over=Over({class=Linear, size={text="words.length", terms=[Plain({root="words", measure=Length})]}}), token=39, line=8, column=37}, body=Framed({open=237, close=272}), kind=Function, parameters=[{name=Named("words"), shape=Typed(Items(string), "string[]"), hold=Shared, rest=false, index=31}], result_said=true, bound_to=""}
+cost_claims	0
 loop_claims	0
 sizes	1
 sizes	0	"main"

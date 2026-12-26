@@ -53,8 +53,7 @@ loop_bodies	2	{line=14, first=90, past=97}
 sites	2
 sites	0	{index=55, kind=Grown("total")}
 sites	1	{index=92, kind=Called("push")}
-cost_claims	1
-cost_claims	0	{name="passes", claim={over=Over({class=Linearithmic, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=11, line=4, column=39}, body=Framed({open=296, close=445}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(number), "number[]"), hold=Shared, rest=false, index=3}], result_said=true, bound_to=""}
+cost_claims	0
 loop_claims	0
 sizes	1
 sizes	0	"passes"

@@ -52,9 +52,7 @@ sites	3
 sites	0	{index=9, kind=Called("index_of")}
 sites	1	{index=31, kind=Called("repeat")}
 sites	2	{index=98, kind=Called("map")}
-cost_claims	2
-cost_claims	0	{name="h", claim={over=Constant, token=14, line=3, column=36}, body=Framed({open=174, close=187}), kind=Function, parameters=[{name=Named("a"), shape=Untyped, hold=Shared, rest=false, index=3}, {name=Named("k"), shape=Untyped, hold=Shared, rest=false, index=5}], result_said=false, bound_to=""}
-cost_claims	1	{name="main", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=49, line=11, column=34}, body=Framed({open=288, close=356}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(string), "string[]"), hold=Shared, rest=false, index=41}], result_said=true, bound_to=""}
+cost_claims	0
 loop_claims	0
 sizes	2
 sizes	0	"h"

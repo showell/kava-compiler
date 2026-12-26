@@ -63,9 +63,7 @@ bodies	3	{first=116, past=128}
 loop_bodies	1
 loop_bodies	0	{line=3, first=42, past=45}
 sites	0
-cost_claims	2
-cost_claims	0	{name="scan", claim={over=Over({class=Linear, size={text="k", terms=[Plain({root="k", measure=Value})]}}), token=13, line=1, column=44}, body=Framed({open=59, close=130}), kind=Function, parameters=[{name=Named("k"), shape=Typed(i32, "i32"), hold=Shared, rest=false, index=3}], result_said=true, bound_to=""}
-cost_claims	1	{name="rows", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=88, line=9, column=83}, body=Framed({open=269, close=308}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i32), "i32[]"), hold=Shared, rest=false, index=64}, {name=Named("k"), shape=Typed(i32, "i32"), hold=Shared, rest=false, index=70}, {name=Named("length"), shape=Typed(i32, "i32"), hold=Shared, rest=false, index=74}], result_said=true, bound_to=""}
+cost_claims	0
 loop_claims	0
 sizes	2
 sizes	0	"scan"

@@ -133,11 +133,7 @@ sites	2	{index=143, kind=Grown("t")}
 sites	3	{index=202, kind=Grown("s")}
 sites	4	{index=258, kind=Grown("count")}
 sites	5	{index=284, kind=Called("map")}
-cost_claims	4
-cost_claims	0	{name="vowels", claim={over=Over({class=Linear, size={text="s.length", terms=[Plain({root="s", measure=Length})]}}), token=28, line=11, column=33}, body=Framed({open=511, close=606}), kind=Function, parameters=[{name=Named("s"), shape=Typed(string, "string"), hold=Shared, rest=false, index=22}], result_said=true, bound_to=""}
-cost_claims	1	{name="firstThree", claim={over=Constant, token=117, line=25, column=37}, body=Framed({open=758, close=836}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, index=109}], result_said=true, bound_to=""}
-cost_claims	2	{name="sum", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=180, line=35, column=30}, body=Framed({open=937, close=998}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, index=172}], result_said=true, bound_to=""}
-cost_claims	3	{name="weighted", claim={over=Over({class=Quadratic, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=236, line=45, column=35}, body=Framed({open=1100, close=1183}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, index=228}], result_said=true, bound_to=""}
+cost_claims	0
 loop_claims	0
 sizes	4
 sizes	0	"vowels"

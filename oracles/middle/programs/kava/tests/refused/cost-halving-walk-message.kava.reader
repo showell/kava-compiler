@@ -64,8 +64,7 @@ loop_bodies	1	{line=16, first=118, past=125}
 sites	2
 sites	0	{index=67, kind=Called("index_of")}
 sites	1	{index=120, kind=Called("push")}
-cost_claims	1
-cost_claims	0	{name="searched", claim={over=Over({class=Logarithmic, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=15, line=3, column=49}, body=Framed({open=231, close=434}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(number), "number[]"), hold=Shared, rest=false, index=3}, {name=Named("x"), shape=Typed(number, "number"), hold=Shared, rest=false, index=9}], result_said=true, bound_to=""}
+cost_claims	0
 loop_claims	0
 sizes	1
 sizes	0	"searched"

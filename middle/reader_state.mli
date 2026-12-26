@@ -72,6 +72,7 @@ val record : t -> (building -> building) -> unit
 val added_since : 'a list -> mark:'a list -> 'a list
 
 val add_cuts : t -> Edits.span list -> unit
+val add_vm_cuts : t -> Edits.span list -> unit
 
 val delete_stretch : t -> Reader_facts.stretch -> unit
 

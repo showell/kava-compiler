@@ -80,62 +80,70 @@ a	30	parameters	grid
 n	30	binding	Plain
 a	30	parameter_type	0	i64[][]
 a	30	result	i64
+a	30	cost	quadratic
+n	30	cost_size	Member
+n	32	1	Name
+a	33	1	grid
+a	33	2	Local	0	0
+a	33	3	8	50
+a	32	2	length
+a	32	3	8	54
 a	30	names	grid
 n	30	statements	Return
-n	32	1	Call
-n	33	1	Name
-a	34	1	walk
-a	34	2	Local	1	0
-a	34	3	9	10
-n	33	2	Single
+n	34	1	Call
 n	35	1	Name
-a	36	1	grid
-a	36	2	Local	0	0
-a	36	3	9	15
-a	33	3	9	14
+a	36	1	walk
+a	36	2	Local	1	0
+a	36	3	9	10
+n	35	2	Single
+n	37	1	Name
+a	38	1	grid
+a	38	2	Local	0	0
+a	38	3	9	15
+a	35	3	9	14
 a	30	capture	CapturesNothing
 a	30	at	8	1
 a	29	2	Local	0	1
 n	1	statements	Expression
-n	37	1	Call
-n	38	1	Name
-a	39	1	print_line
-a	39	2	Global	12
-a	39	3	14	1
-n	38	2	Single
-n	40	1	Template
-a	41	1	
-a	41	1	
-n	41	2	Call
-n	42	1	Name
-a	43	1	main
-a	43	2	Local	0	1
-a	43	3	14	15
-n	42	2	Single
-n	44	1	ArrayLit
-n	45	1	Single
+n	39	1	Call
+n	40	1	Name
+a	41	1	print_line
+a	41	2	Global	12
+a	41	3	14	1
+n	40	2	Single
+n	42	1	Template
+a	43	1	
+a	43	1	
+n	43	2	Call
+n	44	1	Name
+a	45	1	main
+a	45	2	Local	0	1
+a	45	3	14	15
+n	44	2	Single
 n	46	1	ArrayLit
 n	47	1	Single
-n	48	1	Number
-a	49	1	3ff0000000000000
-a	49	2	Integer
-n	47	1	Single
+n	48	1	ArrayLit
+n	49	1	Single
 n	50	1	Number
-a	51	1	4000000000000000
+a	51	1	3ff0000000000000
 a	51	2	Integer
-a	47	2	14	21
-n	45	1	Single
-n	52	1	ArrayLit
-n	53	1	Single
-n	54	1	Number
-a	55	1	4008000000000000
-a	55	2	Integer
-a	53	2	14	29
-a	45	2	14	20
-a	42	3	14	19
-a	41	3	14	13
-a	38	3	14	11
+n	49	1	Single
+n	52	1	Number
+a	53	1	4000000000000000
+a	53	2	Integer
+a	49	2	14	21
+n	47	1	Single
+n	54	1	ArrayLit
+n	55	1	Single
+n	56	1	Number
+a	57	1	4008000000000000
+a	57	2	Integer
+a	55	2	14	29
+a	47	2	14	20
+a	44	3	14	19
+a	43	3	14	13
+a	40	3	14	11
 n	1	scoping	Scoped
-a	56	1	walk
-a	56	1	main
+a	58	1	walk
+a	58	1	main
 a	1	capture	Captures

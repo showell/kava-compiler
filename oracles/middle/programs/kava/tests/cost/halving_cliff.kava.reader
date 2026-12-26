@@ -63,8 +63,7 @@ loop_bodies	1	{line=17, first=116, past=123}
 sites	2
 sites	0	{index=74, kind=GrownBy("lo")}
 sites	1	{index=118, kind=Called("push")}
-cost_claims	1
-cost_claims	0	{name="first_at_least", claim={over=Over({class=Logarithmic, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=15, line=4, column=55}, body=Framed({open=265, close=457}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(number), "number[]"), hold=Shared, rest=false, index=3}, {name=Named("x"), shape=Typed(number, "number"), hold=Shared, rest=false, index=9}], result_said=true, bound_to=""}
+cost_claims	0
 loop_claims	0
 sizes	1
 sizes	0	"first_at_least"

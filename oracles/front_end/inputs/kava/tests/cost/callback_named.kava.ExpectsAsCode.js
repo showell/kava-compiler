@@ -6,7 +6,7 @@ function bump(x) {
   return x + 1;
 }
 
-function main(xs: i64[]): i64                        {
+function main(xs: i64[]): i64 cost linear(xs.length) {
   const joined = xs.join(",");
   const ws = [1, 2];
   ws.map(bump);

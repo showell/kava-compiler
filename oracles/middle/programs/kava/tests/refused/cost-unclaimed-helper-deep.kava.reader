@@ -59,8 +59,7 @@ loop_bodies	0	{line=3, first=26, past=29}
 sites	2
 sites	0	{index=105, kind=Called("map")}
 sites	1	{index=118, kind=Called("map")}
-cost_claims	1
-cost_claims	0	{name="main", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=75, line=9, column=42}, body=Framed({open=206, close=227}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, index=61}, {name=Named("ys"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, index=67}], result_said=true, bound_to=""}
+cost_claims	0
 loop_claims	0
 sizes	1
 sizes	0	"main"

@@ -1,4 +1,4 @@
-function f(xs: i64[]): i64                           {
+function f(xs: i64[]): i64 cost quadratic(xs.length) {
   const ys: i64[] = [];
   for (const a of xs) {
     for (const b of xs) ys.push(a * 31 + b);

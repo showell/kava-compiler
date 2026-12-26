@@ -29,6 +29,7 @@ a	15	3	3	27
 a	14	2	3	24
 a	13	2	3	23
 n	4	rest	NoRest
+a	3	cost	constant
 a	3	names	xs
 a	3	names	c
 n	3	statements	Return

@@ -1,7 +1,7 @@
 // A search that steps `lo` by one looks like a binary search but runs n
 // times: `cost logarithmic` must not hold. The cost runner must refuse it,
 // statically and by its counts.
-function first_at_least(xs: number[], x: number): i32                             {
+function first_at_least(xs: number[], x: number): i32 cost logarithmic(xs.length) {
   let lo: i32 = 0;
   let hi: i32 = to_i32(xs.length);
   while (lo < hi) {

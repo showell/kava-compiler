@@ -75,8 +75,7 @@ sites	3
 sites	0	{index=82, kind=Grown("s")}
 sites	1	{index=110, kind=Grown("s")}
 sites	2	{index=119, kind=Grown("s")}
-cost_claims	1
-cost_claims	0	{name="measured", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=48, line=13, column=35}, body=Framed({open=416, close=659}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, index=40}], result_said=true, bound_to=""}
+cost_claims	0
 loop_claims	0
 sizes	1
 sizes	0	"measured"

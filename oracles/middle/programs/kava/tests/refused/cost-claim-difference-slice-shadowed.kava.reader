@@ -47,8 +47,7 @@ bodies	1	{first=82, past=94}
 loop_bodies	0
 sites	1
 sites	0	{index=55, kind=Called("slice")}
-cost_claims	1
-cost_claims	0	{name="main", claim={over=Over({class=Linear, size={text="to - from", terms=[Difference({larger={root="to", measure=Value}, smaller="from"})]}}), token=27, line=1, column=84}, body=Framed({open=107, close=234}), kind=Function, parameters=[{name=Named("from"), shape=Typed(i32, "i32"), hold=Shared, rest=false, index=3}, {name=Named("to"), shape=Typed(i32, "i32"), hold=Shared, rest=false, index=7}, {name=Named("ys"), shape=Typed(Items(i32), "i32[]"), hold=Shared, rest=false, index=11}], result_said=true, bound_to=""}
+cost_claims	0
 loop_claims	0
 sizes	1
 sizes	0	"main"

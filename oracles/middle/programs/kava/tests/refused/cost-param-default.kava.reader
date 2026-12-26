@@ -32,8 +32,7 @@ loop_bodies	0
 sites	2
 sites	0	{index=8, kind=Spread}
 sites	1	{index=47, kind=Called("map")}
-cost_claims	1
-cost_claims	0	{name="main", claim={over=Constant, token=24, line=7, column=19}, body=Framed({open=216, close=233}), kind=Function, parameters=[{name=Named("xs"), shape=Untyped, hold=Shared, rest=false, index=22}], result_said=false, bound_to=""}
+cost_claims	0
 loop_claims	0
 sizes	1
 sizes	0	"main"

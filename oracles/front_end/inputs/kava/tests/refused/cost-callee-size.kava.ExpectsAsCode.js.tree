@@ -7,94 +7,110 @@ a	3	parameters	vs
 n	3	binding	Plain
 a	3	parameter_type	0	i64[]
 a	3	result	i64
+a	3	cost	linear
+n	3	cost_size	Member
+n	5	1	Name
+a	6	1	vs
+a	6	2	Local	0	0
+a	6	3	1	44
+a	5	2	length
+a	5	3	1	46
 a	3	names	vs
 a	3	names	s
 n	3	statements	Declare
-a	5	1	Let
-n	5	2	Declarator
-n	6	pattern	Leaf
-n	7	1	ToName
-a	8	1	s
-a	8	2	Local	0	1
-a	8	3	2	7
-a	6	written	i64
-n	6	init	Initialized
-n	9	1	Number
-a	10	1	0000000000000000
-a	10	2	Integer
-a	6	at	2	7
+a	7	1	Let
+n	7	2	Declarator
+n	8	pattern	Leaf
+n	9	1	ToName
+a	10	1	s
+a	10	2	Local	0	1
+a	10	3	2	7
+a	8	written	i64
+n	8	init	Initialized
+n	11	1	Number
+a	12	1	0000000000000000
+a	12	2	Integer
+a	8	at	2	7
 n	3	statements	ForOf
-n	11	1	ForOfLoop
-a	12	binding	Const
-n	12	pattern	Leaf
-n	13	1	ToName
-a	14	1	v
-a	14	2	Local	0	0
-a	14	3	3	14
-a	12	names	v
-n	12	iterable	Name
-a	15	1	vs
-a	15	2	Local	0	0
-a	15	3	3	19
-n	12	body	Expression
-n	16	1	Assign
-n	17	1	ToName
-a	18	1	s
-a	18	2	Local	1	1
-a	18	3	3	23
-a	17	2	Combine	Add
-n	17	3	Name
-a	19	1	v
-a	19	2	Local	0	0
-a	19	3	3	28
-a	17	4	3	23
-a	12	capture	CapturesNothing
-a	12	at	3	14
+n	13	1	ForOfLoop
+a	14	binding	Const
+n	14	pattern	Leaf
+n	15	1	ToName
+a	16	1	v
+a	16	2	Local	0	0
+a	16	3	3	14
+a	14	names	v
+n	14	iterable	Name
+a	17	1	vs
+a	17	2	Local	0	0
+a	17	3	3	19
+n	14	body	Expression
+n	18	1	Assign
+n	19	1	ToName
+a	20	1	s
+a	20	2	Local	1	1
+a	20	3	3	23
+a	19	2	Combine	Add
+n	19	3	Name
+a	21	1	v
+a	21	2	Local	0	0
+a	21	3	3	28
+a	19	4	3	23
+a	14	capture	CapturesNothing
+a	14	at	3	14
 n	3	statements	Return
-n	20	1	Name
-a	21	1	s
-a	21	2	Local	0	1
-a	21	3	4	10
+n	22	1	Name
+a	23	1	s
+a	23	2	Local	0	1
+a	23	3	4	10
 a	3	capture	CapturesNothing
 a	3	at	1	1
 a	2	2	Local	0	0
 n	1	statements	FunctionDeclaration
-n	22	1	FunctionDefinition
-a	23	name	work
-a	23	parameters	xs
-a	23	parameters	ys
-n	23	binding	Plain
-a	23	parameter_type	0	i64[]
-a	23	parameter_type	1	i64[]
-a	23	result	i64
-a	23	names	xs
-a	23	names	ys
-n	23	statements	Return
-n	25	1	Binary
-a	26	1	Add
-n	26	2	Call
+n	24	1	FunctionDefinition
+a	25	name	work
+a	25	parameters	xs
+a	25	parameters	ys
+n	25	binding	Plain
+a	25	parameter_type	0	i64[]
+a	25	parameter_type	1	i64[]
+a	25	result	i64
+a	25	cost	linear
+n	25	cost_size	Member
 n	27	1	Name
-a	28	1	total
-a	28	2	Local	1	0
-a	28	3	8	10
-n	27	2	Single
-n	29	1	Name
-a	30	1	ys
-a	30	2	Local	0	1
-a	30	3	8	16
-a	27	3	8	15
-n	26	3	Member
+a	28	1	xs
+a	28	2	Local	0	0
+a	28	3	7	54
+a	27	2	length
+a	27	3	7	56
+a	25	names	xs
+a	25	names	ys
+n	25	statements	Return
+n	29	1	Binary
+a	30	1	Add
+n	30	2	Call
 n	31	1	Name
-a	32	1	xs
-a	32	2	Local	0	0
-a	32	3	8	22
-a	31	2	length
-a	31	3	8	24
-a	26	4	8	20
-a	23	capture	CapturesNothing
-a	23	at	7	1
-a	22	2	Local	0	1
+a	32	1	total
+a	32	2	Local	1	0
+a	32	3	8	10
+n	31	2	Single
+n	33	1	Name
+a	34	1	ys
+a	34	2	Local	0	1
+a	34	3	8	16
+a	31	3	8	15
+n	30	3	Member
+n	35	1	Name
+a	36	1	xs
+a	36	2	Local	0	0
+a	36	3	8	22
+a	35	2	length
+a	35	3	8	24
+a	30	4	8	20
+a	25	capture	CapturesNothing
+a	25	at	7	1
+a	24	2	Local	0	1
 n	1	scoping	Scoped
-a	33	1	total
-a	33	1	work
+a	37	1	total
+a	37	1	work
 a	1	capture	Captures

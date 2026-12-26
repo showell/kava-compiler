@@ -11,7 +11,7 @@ function seenBefore(xs: i64[], i: i64): boolean {
   return xs.index_of(xs[i]) < i;
 }
 
-function uniqueCount(xs: i64[]): i64                        {
+function uniqueCount(xs: i64[]): i64 cost linear(xs.length) {
   let count: i64 = 0;
   for (let i: i64 = 0; i < xs.length; ++i) {
     if (!seenBefore(xs, i)) ++count;
@@ -25,7 +25,7 @@ function uniqueCount(xs: i64[]): i64                        {
               
  
 
-function sum(xs: i64[]): i64                        {
+function sum(xs: i64[]): i64 cost linear(xs.length) {
   let s: i64 = 0;
   for (const x of xs) s += x;
   return s;
@@ -35,7 +35,7 @@ function sum(xs: i64[]): i64                        {
                     
  
 
-function total(rows: i64[][]): i64                             {
+function total(rows: i64[][]): i64 cost quadratic(rows.length) {
   let t: i64 = 0;
   for (const row of rows) t += sum(row);
   return t;
@@ -45,7 +45,7 @@ function total(rows: i64[][]): i64                             {
                                          
  
 
-function joined(words: string[]): string                              {
+function joined(words: string[]): string cost quadratic(words.length) {
   let s = "";
   for (const w of words) s += w;
   return s;

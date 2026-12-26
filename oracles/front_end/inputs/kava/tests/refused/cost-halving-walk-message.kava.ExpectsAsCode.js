@@ -1,6 +1,6 @@
 // Adversarial pass 14: a binary search's halving loop runs log n times, so
 // a linear walk in its `if` makes it linearithmic, and the fault says log n.
-function searched(xs: number[], x: number): i32                             {
+function searched(xs: number[], x: number): i32 cost logarithmic(xs.length) {
   let lo: i32 = 0;
   let hi: i32 = to_i32(xs.length);
   while (lo < hi) {

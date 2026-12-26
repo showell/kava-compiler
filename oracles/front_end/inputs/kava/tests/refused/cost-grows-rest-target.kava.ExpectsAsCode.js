@@ -1,4 +1,4 @@
-function f(xs: i64[]): i64                        {
+function f(xs: i64[]): i64 cost linear(xs.length) {
   const n0 = xs.length;
   const big: i64[] = [];
   let s: i64 = 0; let zs = [];

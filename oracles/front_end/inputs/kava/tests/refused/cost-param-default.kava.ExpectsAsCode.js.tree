@@ -47,6 +47,7 @@ n	20	1	FunctionDefinition
 a	21	name	main
 a	21	parameters	xs
 n	21	binding	Plain
+a	21	cost	constant
 a	21	names	xs
 n	21	statements	Return
 n	23	1	Call

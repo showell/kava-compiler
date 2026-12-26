@@ -1,4 +1,4 @@
-function f(xs: i64[]): i64                        {
+function f(xs: i64[]): i64 cost linear(xs.length) {
   // An honest overwrite kava can't prove below the length: fresh.kava's
   // `overwritten` loops over `out.length` instead.
   const out: i64[] = [];

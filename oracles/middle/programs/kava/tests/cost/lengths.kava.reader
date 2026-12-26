@@ -146,12 +146,7 @@ loop_bodies	2	{line=29, first=189, past=192}
 loop_bodies	3	{line=39, first=254, past=257}
 loop_bodies	4	{line=49, first=329, past=332}
 sites	0
-cost_claims	5
-cost_claims	0	{name="typed_array", claim={over=Over({class=Linear, size={text="n", terms=[Plain({root="n", measure=Value})]}}), token=15, line=6, column=46}, body=Framed({open=405, close=496}), kind=Function, parameters=[{name=Named("n"), shape=Typed(i64, "i64"), hold=Shared, rest=false, index=3}, {name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, index=7}], result_said=true, bound_to=""}
-cost_claims	1	{name="typed_string", claim={over=Over({class=Linear, size={text="n", terms=[Plain({root="n", measure=Value})]}}), token=86, line=16, column=47}, body=Framed({open=611, close=701}), kind=Function, parameters=[{name=Named("n"), shape=Typed(i64, "i64"), hold=Shared, rest=false, index=76}, {name=Named("s"), shape=Typed(string, "string"), hold=Shared, rest=false, index=80}], result_said=true, bound_to=""}
-cost_claims	2	{name="literal", claim={over=Over({class=Linear, size={text="n", terms=[Plain({root="n", measure=Value})]}}), token=147, line=26, column=31}, body=Framed({open=797, close=918}), kind=Function, parameters=[{name=Named("n"), shape=Typed(i64, "i64"), hold=Shared, rest=false, index=141}], result_said=true, bound_to=""}
-cost_claims	3	{name="down_to_length", claim={over=Over({class=Linear, size={text="n", terms=[Plain({root="n", measure=Value})]}}), token=223, line=37, column=49}, body=Framed({open=1020, close=1111}), kind=Function, parameters=[{name=Named("n"), shape=Typed(i64, "i64"), hold=Shared, rest=false, index=211}, {name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, index=215}], result_said=true, bound_to=""}
-cost_claims	4	{name="down_plus", claim={over=Over({class=Linear, size={text="n", terms=[Plain({root="n", measure=Value})]}}), token=298, line=47, column=57}, body=Framed({open=1239, close=1326}), kind=Function, parameters=[{name=Named("n"), shape=Typed(i64, "i64"), hold=Shared, rest=false, index=284}, {name=Named("k"), shape=Typed(i64, "i64"), hold=Shared, rest=false, index=288}], result_said=true, bound_to=""}
+cost_claims	0
 loop_claims	0
 sizes	5
 sizes	0	"typed_array"

@@ -1,6 +1,6 @@
 // A nested function's own `rs`, an array it is given, hides the claimed
 // function's record `rs`: the `length` it writes is an array's.
-function f(rs: { length: i64 }, xs: i64[]): i64                        {
+function f(rs: { length: i64 }, xs: i64[]): i64 cost linear(xs.length) {
   function g(rs) {
     rs.length = 0;
   }

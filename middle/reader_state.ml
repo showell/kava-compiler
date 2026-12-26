@@ -119,15 +119,18 @@ let add_cuts st cuts =
   | Ordinary -> record st (fun b -> { b with strip_cuts = List.fold_left (fun newest_first cut -> Reader_facts.Cut_for_both cut :: newest_first) b.strip_cuts cuts })
   | Ghostly | Clausal -> ()
 
+let add_vm_cuts st cuts =
+  match st.code with
+  | Ordinary -> record st (fun b -> { b with strip_cuts = List.fold_left (fun newest_first cut -> Reader_facts.Cut_for_vm cut :: newest_first) b.strip_cuts cuts })
+  | Ghostly | Clausal -> ()
+
 let delete_stretch st (stretch : Reader_facts.stretch) =
   let bytes = { Edits.start = Tokens.start_offset st.tokens stretch.first; stop = Tokens.end_offset st.tokens (Tokens.previous stretch.past) } in
   add_cuts st [ Edits.deletion st.text bytes Edits.Spaces_before ]
 
 let delete_type st (stretch : Reader_facts.stretch) =
   let bytes = { Edits.start = Tokens.start_offset st.tokens stretch.first; stop = Tokens.end_offset st.tokens (Tokens.previous stretch.past) } in
-  match st.code with
-  | Ordinary -> record st (fun b -> { b with strip_cuts = Reader_facts.Cut_for_vm (Edits.deletion st.text bytes Edits.Spaces_before) :: b.strip_cuts })
-  | Ghostly | Clausal -> ()
+  add_vm_cuts st [ Edits.deletion st.text bytes Edits.Spaces_before ]
 
 let delete_ghost st keyword =
   let start = Tokens.start_offset st.tokens keyword in

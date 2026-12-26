@@ -3,7 +3,7 @@ function fill(b: i64[], xs: i64[]): void {
     for (const y of xs) b.push(y);
   }
 }
-function f(xs: i64[]): i64                           {
+function f(xs: i64[]): i64 cost quadratic(xs.length) {
   // A helper may grow what it is given unseen.
   const b: i64[] = [];
   fill(b, xs);

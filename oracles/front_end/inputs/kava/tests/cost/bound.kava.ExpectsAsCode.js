@@ -5,7 +5,7 @@
 // argument under a literal bound, a step and a start the function's own
 // `requires` bounds, and a `requires` beside a nested function of the same
 // name. Each walks only what its claim names.
-function shadowed(xs: i64[]): i64                        {
+function shadowed(xs: i64[]): i64 cost linear(xs.length) {
   function inner(): i64 {
     const xs: i64[] = [];
     return xs.length;
@@ -19,7 +19,7 @@ function shadowed(xs: i64[]): i64                        {
                     
  
 
-function declarators(xs: i64[]): i64                        {
+function declarators(xs: i64[]): i64 cost linear(xs.length) {
   let a: i64 = 0, zs = xs;
   for (const z of zs) a += z;
   return a;
@@ -29,7 +29,7 @@ function declarators(xs: i64[]): i64                        {
                     
  
 
-function countdown(xs: i64[]): i64                        {
+function countdown(xs: i64[]): i64 cost linear(xs.length) {
   let s: i64 = 0;
   for (let i: i64 = xs.length; i > 0; --i) s += i;
   for (let j: i64 = 0; xs.length > j; ++j) s += j;
@@ -40,7 +40,7 @@ function countdown(xs: i64[]): i64                        {
                     
  
 
-function chained(xs: i64[]): i64                        {
+function chained(xs: i64[]): i64 cost linear(xs.length) {
   let zs: i64[] = [];
   let a: i64[] = [];
   zs = (xs);
@@ -56,7 +56,7 @@ function chained(xs: i64[]): i64                        {
                     
  
 
-function joined(xs: i64[]): i64                        {
+function joined(xs: i64[]): i64 cost linear(xs.length) {
   let t: i64 = 0;
   for (let k: i64 = 0; k < 3; ++k) {
     const ks: i64[] = [k];
@@ -69,7 +69,7 @@ function joined(xs: i64[]): i64                        {
                     
  
 
-function stepped(n: i32, step: i32): i32                                             {
+function stepped(n: i32, step: i32): i32                              cost linear(n) {
   let t: i32 = 0;
   for (let i: i32 = 0; i < n; i += step) ++t;
   return t;
@@ -79,7 +79,7 @@ function stepped(n: i32, step: i32): i32                                        
                 
  
 
-function floored(n: i32, from: i32): i32                                                {
+function floored(n: i32, from: i32): i32                                 cost linear(n) {
   let t: i32 = 0;
   for (let i: i32 = from; i < n; ++i) ++t;
   return t;
@@ -89,7 +89,7 @@ function floored(n: i32, from: i32): i32                                        
                 
  
 
-function scan(k: i32): i32                                {
+function scan(k: i32): i32                 cost linear(k) {
   let t: i32 = 0;
   for (let i: i32 = 0; i < k; ++i) ++t;
   return t;
@@ -106,7 +106,7 @@ function helper(): i32 {
   return rows(1, 2);
 }
 
-function rows(k: i32, n: i32): i32                                          {
+function rows(k: i32, n: i32): i32                           cost linear(n) {
   return scan(k);
 }
 

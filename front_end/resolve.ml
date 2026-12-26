@@ -176,8 +176,12 @@ and function_definition : 'name. scopes -> 'name Ast.js_function_shape -> 'name 
               match rest with Named_rest named -> Named_rest { named with slot = slot inner named.name } | Destructured_rest ({ pattern = given; _ } as destructured) -> Destructured_rest { destructured with pattern = pattern inner given })
             definition.parameters.rest;
       };
+    cost = Option.map (claim inner) definition.cost;
     statements = Long_lists.map (statement inner) definition.statements;
   }
+
+and claim (scopes : scopes) (given : Ast.js_claim) : Ast.js_claim =
+  match given.over with Constant -> given | Over over -> { given with over = Over { over with size = expression scopes over.size } }
 
 and pattern (scopes : scopes) (given : Ast.js_pattern) : Ast.js_pattern =
   match given with

@@ -70,7 +70,7 @@ Decided (Steve 12-25, agreeing to each lean of q356's design note, reviewed twic
 | a call's arguments | their own type, no longer `element`: `Single`, `Spread`, `Own of { name; position }`, `Inout of { name; position }` or `Lent of { place : expression; position }`. An array literal keeps `element`, so `[own x]` is unwritable, and so are `own f()` and a held spread |
 | a loop | `for`, `for-of` and a test-first `while` carry `costs : claim list` and `invariants : expression list`; a do-while carries none, as the reader refuses them there. A `for-of` binding gains `written` |
 
-A claim is `{ over : Constant | Over of { class_word; size : expression }; position }`. The size is an expression, as the reader parses it now, so the middle's `Claim_sizes` reads a tree, not text. Clause and claim expressions are clausal by where they stand: no mark is needed.
+A claim is `{ over : Constant | Over of { sized_class; size : expression }; position }`. The size is an expression, as the reader parses it now, so the middle's `Claim_sizes` reads a tree, not text. Clause and claim expressions are clausal by where they stand: no mark is needed.
 
 **What then derives from the tree, and goes:** `uses` (a handed use is a `Held` element or a `Handed` value), `constants`, `loops`, `bodies`, `loop_bodies`, `sites`, `declared_functions`, `typed_names`, `typed_parameters`, `signatures`, `expects` and `drafted` (`enforced_only` walks the fields). So do `strip_cuts` with the blanking, and the text and tokens. The front end's output record is the tree and the counts `Resolve` gives now.
 

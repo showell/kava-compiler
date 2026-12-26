@@ -1,5 +1,5 @@
 const G = [1, 2, 3];
-function f()                       {
+function f() cost linear(G.length) {
   let s = 0;
   for (let i = 0; i < G.length; ++i) s += 1;
   return s;

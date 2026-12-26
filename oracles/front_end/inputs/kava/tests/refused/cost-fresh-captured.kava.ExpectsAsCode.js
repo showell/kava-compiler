@@ -1,4 +1,4 @@
-function f(xs: i64[]): i64                           {
+function f(xs: i64[]): i64 cost quadratic(xs.length) {
   // A callback hands `b` to `grow`, which grows it once a call, n calls:
   // fresh.kava's `looked_up` reads it in a callback as a receiver alone.
   const b: i64[] = [];

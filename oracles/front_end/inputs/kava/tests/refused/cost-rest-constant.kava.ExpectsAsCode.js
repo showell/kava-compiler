@@ -1,4 +1,4 @@
-function main(xs)               {
+function main(xs) cost constant {
   const [a, ...rest] = xs;
   return rest.length;
 }

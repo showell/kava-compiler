@@ -54,8 +54,7 @@ sites	0	{index=44, kind=Called("includes")}
 sites	1	{index=51, kind=Called("push")}
 sites	2	{index=89, kind=Called("push")}
 sites	3	{index=122, kind=Called("join")}
-cost_claims	1
-cost_claims	0	{name="dedupe", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=13, line=4, column=41}, body=Framed({open=263, close=373}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(string), "string[]"), hold=Shared, rest=false, index=3}], result_said=true, bound_to=""}
+cost_claims	0
 loop_claims	0
 sizes	1
 sizes	0	"dedupe"

@@ -1,6 +1,6 @@
 // Adversarial pass 13: a claimed callee's default value `k =
 // a.indexOf("x")` walks a, and main calls it once per index.
-function h(a, k = a.index_of("x"))               {
+function h(a, k = a.index_of("x")) cost constant {
   return k;
 }
 
@@ -8,7 +8,7 @@ function h(a, k = a.index_of("x"))               {
                          
  
 
-function main(xs: string[]): i64                        {
+function main(xs: string[]): i64 cost linear(xs.length) {
   let t: i64 = 0;
   for (const s of xs) { h(s); ++t; }
   return t;

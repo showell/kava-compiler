@@ -46,8 +46,7 @@ loop_bodies	1	{line=27, first=77, past=86}
 sites	2
 sites	0	{index=42, kind=GrownBy("hits")}
 sites	1	{index=79, kind=Called("push")}
-cost_claims	1
-cost_claims	0	{name="count_K", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=11, line=17, column=34}, body=Framed({open=802, close=899}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i32), "i32[]"), hold=Shared, rest=false, index=3}], result_said=true, bound_to=""}
+cost_claims	0
 loop_claims	0
 sizes	1
 sizes	0	"count_K"

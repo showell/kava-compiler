@@ -5,6 +5,7 @@ n	2	1	FunctionDefinition
 a	3	name	main
 a	3	parameters	xs
 n	3	binding	Plain
+a	3	cost	constant
 a	3	names	xs
 a	3	names	a
 a	3	names	rest

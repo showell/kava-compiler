@@ -42,8 +42,7 @@ loop_bodies	0	{line=4, first=50, past=53}
 loop_bodies	1	{line=3, first=33, past=54}
 sites	1
 sites	0	{index=71, kind=Called("map")}
-cost_claims	1
-cost_claims	0	{name="spans", claim={over=Over({class=Quadratic, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=11, line=1, column=32}, body=Framed({open=58, close=159}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i32), "i32[]"), hold=Shared, rest=false, index=3}], result_said=true, bound_to=""}
+cost_claims	0
 loop_claims	0
 sizes	1
 sizes	0	"spans"

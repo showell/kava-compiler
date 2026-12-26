@@ -32,8 +32,7 @@ loop_bodies	1
 loop_bodies	0	{line=3, first=36, past=42}
 sites	1
 sites	0	{index=38, kind=GrownBy("s")}
-cost_claims	1
-cost_claims	0	{name="copied", claim={over=Over({class=Linear, size={text="n", terms=[Plain({root="n", measure=Value})]}}), token=9, line=1, column=30}, body=Framed({open=45, close=128}), kind=Function, parameters=[{name=Named("n"), shape=Typed(i64, "i64"), hold=Shared, rest=false, index=3}], result_said=true, bound_to=""}
+cost_claims	0
 loop_claims	0
 sizes	1
 sizes	0	"copied"

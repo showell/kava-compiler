@@ -5,7 +5,7 @@ function walk(g: i64[][]): i64 {
   }
   return t;
 }
-function main(grid: i64[][]): i64                             {
+function main(grid: i64[][]): i64 cost quadratic(grid.length) {
   return walk(grid);
 }
               

@@ -129,12 +129,7 @@ loop_bodies	1	{line=17, first=119, past=122}
 loop_bodies	2	{line=27, first=185, past=188}
 loop_bodies	3	{line=37, first=245, past=248}
 sites	0
-cost_claims	5
-cost_claims	0	{name="difference", claim={over=Over({class=Linear, size={text="ys.length", terms=[Plain({root="ys", measure=Length})]}}), token=11, line=4, column=37}, body=Framed({open=224, close=319}), kind=Function, parameters=[{name=Named("ys"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, index=3}], result_said=true, bound_to=""}
-cost_claims	1	{name="sum", claim={over=Over({class=Linear, size={text="ys.length", terms=[Plain({root="ys", measure=Length})]}}), token=79, line=14, column=30}, body=Framed({open=420, close=530}), kind=Function, parameters=[{name=Named("ys"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, index=71}], result_said=true, bound_to=""}
-cost_claims	2	{name="bound", claim={over=Over({class=Linear, size={text="ys.length", terms=[Plain({root="ys", measure=Length})]}}), token=152, line=25, column=32}, body=Framed({open=626, close=717}), kind=Function, parameters=[{name=Named("ys"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, index=144}], result_said=true, bound_to=""}
-cost_claims	3	{name="scan", claim={over=Over({class=Linear, size={text="k", terms=[Plain({root="k", measure=Value})]}}), token=216, line=35, column=28}, body=Framed({open=803, close=886}), kind=Function, parameters=[{name=Named("k"), shape=Typed(i64, "i64"), hold=Shared, rest=false, index=210}], result_said=true, bound_to=""}
-cost_claims	4	{name="passed", claim={over=Over({class=Linear, size={text="ys.length", terms=[Plain({root="ys", measure=Length})]}}), token=275, line=45, column=33}, body=Framed({open=977, close=1004}), kind=Function, parameters=[{name=Named("ys"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, index=267}], result_said=true, bound_to=""}
+cost_claims	0
 loop_claims	0
 sizes	5
 sizes	0	"difference"

@@ -2,7 +2,7 @@
 // local, is another variable than the typed `half`, so its call takes no
 // guard.
 function half(n: i32): i32 { return div_trunc(n, 2); }
-function scan(k: i64): i64                {
+function scan(k: i64): i64 cost linear(k) {
   let count: i64 = 0;
   for (let j: i64 = 0; j < k; ++j) ++count;
   return count;

@@ -62,8 +62,7 @@ loop_bodies	0	{line=12, first=98, past=118}
 sites	2
 sites	0	{index=36, kind=Called("push")}
 sites	1	{index=99, kind=Grown("s")}
-cost_claims	1
-cost_claims	0	{name="f", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=53, line=8, column=28}, body=Framed({open=154, close=321}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, index=45}], result_said=true, bound_to=""}
+cost_claims	0
 loop_claims	0
 sizes	1
 sizes	0	"f"

@@ -11,11 +11,12 @@ type owned = {
 let owned ~file text =
   let ( let* ) = Result.bind in
   let* reader = Kava_reader.read ~file text in
-  let* () = Rules_on_reader.claims_measured reader in
   let* () = Rules_on_reader.ghosts_kept_apart reader in
   let* parsed = Ownership.parsed_blanked reader in
   let* () = Expects_read_only.writes_refused reader parsed.tree in
   let* tree = One_effect.kava_tree parsed in
+  let types = Tree_types.of_program reader tree in
+  let* () = Rules_on_reader.claims_measured reader types tree in
   let* () = Expects_read_only.expects_read_only reader tree.tree in
   let bindings = Bindings_walk.facts tree in
   let kinds = Receiver_kinds.table bindings in
@@ -25,7 +26,6 @@ let owned ~file text =
   let* () = Rules_on_bindings.builtins_kept bindings kinds in
   let* () = Builtin_spellings.spellings_held reader in
   let uses = Global_uses.of_program (Ast.as_block tree.tree) in
-  let types = Tree_types.of_program reader tree in
   let* found = Ownership.found types tree ~uses in
   Ok { reader; types; tree; bindings; kinds; uses; found }
 

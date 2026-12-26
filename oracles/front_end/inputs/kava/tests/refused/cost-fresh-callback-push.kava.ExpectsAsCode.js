@@ -1,4 +1,4 @@
-function f(xs: i64[]): i64                           {
+function f(xs: i64[]): i64 cost quadratic(xs.length) {
   // A push in a callback runs as often as the callback is called.
   const ys: i64[] = [];
   xs.for_each((a) => ys.push(1));

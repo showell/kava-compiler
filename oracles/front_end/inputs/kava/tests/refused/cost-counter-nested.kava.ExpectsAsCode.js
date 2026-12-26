@@ -1,4 +1,4 @@
-function f(xs: i64[], ys: i64[]): i64                           {
+function f(xs: i64[], ys: i64[]): i64 cost quadratic(xs.length) {
   let n: i64 = 0;
   for (const x of xs) {
     for (const y of xs) ++n;

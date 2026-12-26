@@ -5,7 +5,7 @@ function stash(a: i64[]): void {
 function growG(): void {
   G.push(0);
 }
-function f(xs: i64[]): i64                        {
+function f(xs: i64[]): i64 cost linear(xs.length) {
   const n0 = xs.length;
   stash(xs);
   let s: i64 = 0;

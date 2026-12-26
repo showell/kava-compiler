@@ -126,10 +126,7 @@ sites	1	{index=160, kind=Called("push")}
 sites	2	{index=175, kind=Grown("t")}
 sites	3	{index=240, kind=GrownBy("n")}
 sites	4	{index=267, kind=Grown("s")}
-cost_claims	3
-cost_claims	0	{name="counted", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=11, line=7, column=34}, body=Framed({open=470, close=600}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, index=3}], result_said=true, bound_to=""}
-cost_claims	1	{name="copied", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=115, line=25, column=33}, body=Framed({open=753, close=920}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, index=107}], result_said=true, bound_to=""}
-cost_claims	2	{name="tallied", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=216, line=37, column=34}, body=Framed({open=1021, close=1146}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, index=208}], result_said=true, bound_to=""}
+cost_claims	0
 loop_claims	0
 sizes	3
 sizes	0	"counted"

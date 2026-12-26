@@ -1,4 +1,4 @@
-function scan(k: i32): i32                                {
+function scan(k: i32): i32                 cost linear(k) {
   let t: i32 = 0;
   for (let i: i32 = 0; i < k; ++i) ++t;
   return t;
@@ -6,7 +6,7 @@ function scan(k: i32): i32                                {
               
              
  
-function rows(xs: i32[], k: i32, length: i32): i32                                                       {
+function rows(xs: i32[], k: i32, length: i32): i32                                cost linear(xs.length) {
   return scan(k) + to_i32(xs.length);
 }
               

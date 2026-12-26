@@ -1,4 +1,4 @@
-function consonants(xs: string[]): i64                        {
+function consonants(xs: string[]): i64 cost linear(xs.length) {
   const seen: string[] = [];
   for (const x of xs) {
     const vowel = "aeiou".index_of(x) >= 0 || ["y", "w"].includes(x);

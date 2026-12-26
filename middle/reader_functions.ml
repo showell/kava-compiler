@@ -1,6 +1,6 @@
 module S = Reader_state
 
-type placing = { kind : Reader_facts.function_kind; name : string option; site : Tokens.index }
+type placing = { kind : Reader_facts.function_kind; name : string option; site : Tokens.index; is_declared : bool }
 
 type costing = {
   parameters : Reader_facts.parameter list;

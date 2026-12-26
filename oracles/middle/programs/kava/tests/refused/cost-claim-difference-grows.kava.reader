@@ -44,8 +44,7 @@ loop_bodies	1
 loop_bodies	0	{line=3, first=58, past=70}
 sites	1
 sites	0	{index=64, kind=Called("push")}
-cost_claims	1
-cost_claims	0	{name="main", claim={over=Over({class=Linear, size={text="xs.length - from", terms=[Difference({larger={root="xs", measure=Length}, smaller="from"})]}}), token=25, line=1, column=82}, body=Framed({open=112, close=215}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i32), "i32[]"), hold=Shared, rest=false, index=3}, {name=Named("from"), shape=Typed(i32, "i32"), hold=Shared, rest=false, index=9}], result_said=true, bound_to=""}
+cost_claims	0
 loop_claims	0
 sizes	1
 sizes	0	"main"

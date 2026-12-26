@@ -142,11 +142,7 @@ sites	3	{index=225, kind=Grown("t")}
 sites	4	{index=249, kind=Called("map")}
 sites	5	{index=296, kind=Grown("s")}
 sites	6	{index=317, kind=Called("map")}
-cost_claims	4
-cost_claims	0	{name="uniqueCount", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=41, line=14, column=38}, body=Framed({open=783, close=908}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, index=33}], result_said=true, bound_to=""}
-cost_claims	1	{name="sum", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=145, line=28, column=30}, body=Framed({open=1069, close=1130}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, index=137}], result_said=true, bound_to=""}
-cost_claims	2	{name="total", claim={over=Over({class=Quadratic, size={text="rows.length", terms=[Plain({root="rows", measure=Length})]}}), token=203, line=38, column=36}, body=Framed({open=1235, close=1307}), kind=Function, parameters=[{name=Named("rows"), shape=Typed(Items(Items(i64)), "i64[][]"), hold=Shared, rest=false, index=193}], result_said=true, bound_to=""}
-cost_claims	3	{name="joined", claim={over=Over({class=Quadratic, size={text="words.length", terms=[Plain({root="words", measure=Length})]}}), token=276, line=48, column=42}, body=Framed({open=1442, close=1502}), kind=Function, parameters=[{name=Named("words"), shape=Typed(Items(string), "string[]"), hold=Shared, rest=false, index=268}], result_said=true, bound_to=""}
+cost_claims	0
 loop_claims	0
 sizes	4
 sizes	0	"uniqueCount"

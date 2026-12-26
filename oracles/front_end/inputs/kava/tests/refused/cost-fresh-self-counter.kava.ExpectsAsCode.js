@@ -1,4 +1,4 @@
-function f(xs: i64[]): i64                           {
+function f(xs: i64[]): i64 cost quadratic(xs.length) {
   // n = n + 1 in nested loops: n^2, then a loop to n inside a loop.
   let n: i64 = 0;
   for (const a of xs) {

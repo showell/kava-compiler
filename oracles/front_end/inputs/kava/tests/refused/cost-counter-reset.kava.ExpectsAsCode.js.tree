@@ -7,198 +7,206 @@ a	3	parameters	xs
 n	3	binding	Plain
 a	3	parameter_type	0	i64[]
 a	3	result	i64
+a	3	cost	linear
+n	3	cost_size	Member
+n	5	1	Name
+a	6	1	xs
+a	6	2	Local	0	0
+a	6	3	1	40
+a	5	2	length
+a	5	3	1	42
 a	3	names	xs
 a	3	names	s
 a	3	names	r
 n	3	statements	Declare
-a	5	1	Let
-n	5	2	Declarator
-n	6	pattern	Leaf
-n	7	1	ToName
-a	8	1	s
-a	8	2	Local	0	1
-a	8	3	2	7
-a	6	written	i64
-n	6	init	Initialized
-n	9	1	Number
-a	10	1	0000000000000000
-a	10	2	Integer
-a	6	at	2	7
+a	7	1	Let
+n	7	2	Declarator
+n	8	pattern	Leaf
+n	9	1	ToName
+a	10	1	s
+a	10	2	Local	0	1
+a	10	3	2	7
+a	8	written	i64
+n	8	init	Initialized
+n	11	1	Number
+a	12	1	0000000000000000
+a	12	2	Integer
+a	8	at	2	7
 n	3	statements	Declare
-a	11	1	Let
-n	11	2	Declarator
-n	12	pattern	Leaf
-n	13	1	ToName
-a	14	1	r
-a	14	2	Local	0	2
-a	14	3	3	7
-a	12	written	i64
-n	12	init	Initialized
-n	15	1	Number
-a	16	1	0000000000000000
-a	16	2	Integer
-a	12	at	3	7
+a	13	1	Let
+n	13	2	Declarator
+n	14	pattern	Leaf
+n	15	1	ToName
+a	16	1	r
+a	16	2	Local	0	2
+a	16	3	3	7
+a	14	written	i64
+n	14	init	Initialized
+n	17	1	Number
+a	18	1	0000000000000000
+a	18	2	Integer
+a	14	at	3	7
 n	3	statements	For
-n	17	1	ForLoop
-a	18	names	i
-n	18	init	Declare
-a	19	1	Let
-n	19	2	Declarator
-n	20	pattern	Leaf
-n	21	1	ToName
-a	22	1	i
-a	22	2	Local	0	0
-a	22	3	4	12
-a	20	written	i64
-n	20	init	Initialized
-n	23	1	Number
-a	24	1	0000000000000000
-a	24	2	Integer
-a	20	at	4	12
-n	18	test	Tested
-n	25	1	Binary
-a	26	1	Less
-n	26	2	Name
-a	27	1	i
-a	27	2	Local	0	0
-a	27	3	4	24
-n	26	3	Member
-n	28	1	Name
-a	29	1	xs
-a	29	2	Local	1	0
-a	29	3	4	28
-a	28	2	length
-a	28	3	4	30
-a	26	4	4	26
-n	18	update	Updated
-n	30	1	Update
-n	31	1	ToName
-a	32	1	i
-a	32	2	Local	0	0
-a	32	3	4	41
-a	31	2	Increment
-a	31	3	4	39
-n	18	body	BlockStatement
-n	33	1	Block
-n	34	statements	Expression
-n	35	1	Assign
-n	36	1	ToName
-a	37	1	s
-a	37	2	Local	1	1
-a	37	3	5	5
-a	36	2	Combine	Add
-n	36	3	Number
-a	38	1	3ff0000000000000
-a	38	2	Integer
-a	36	4	5	5
-n	34	statements	If
-n	39	1	Logical
-a	40	1	And
-n	40	2	Binary
-a	41	1	StrictEqual
-n	41	2	Name
-a	42	1	i
-a	42	2	Local	0	0
-a	42	3	6	9
-n	41	3	Binary
-a	43	1	Subtract
-n	43	2	Member
-n	44	1	Name
-a	45	1	xs
-a	45	2	Local	1	0
-a	45	3	6	15
-a	44	2	length
-a	44	3	6	17
-n	43	3	Number
-a	46	1	3ff0000000000000
-a	46	2	Integer
-a	43	4	6	25
-a	41	4	6	11
-n	40	3	Binary
-a	47	1	Less
-n	47	2	Name
-a	48	1	r
-a	48	2	Local	1	2
-a	48	3	6	32
-n	47	3	Member
-n	49	1	Name
-a	50	1	xs
-a	50	2	Local	1	0
-a	50	3	6	36
-a	49	2	length
-a	49	3	6	38
-a	47	4	6	34
-n	39	2	BlockStatement
-n	51	1	Block
-n	52	statements	Expression
-n	53	1	Update
-n	54	1	ToName
-a	55	1	r
-a	55	2	Local	1	2
-a	55	3	6	51
-a	54	2	Increment
-a	54	3	6	49
-n	52	statements	Expression
-n	56	1	Assign
-n	57	1	ToName
-a	58	1	i
-a	58	2	Local	0	0
-a	58	3	6	54
-a	57	2	Set
-n	57	3	Unary
-a	59	1	Negate
-n	59	2	Number
-a	60	1	3ff0000000000000
-a	60	2	Integer
-a	59	3	6	58
-a	57	4	6	54
-n	52	scoping	Unscoped
-a	52	capture	CapturesNothing
-n	39	3	Empty
-n	34	scoping	Unscoped
-a	34	capture	CapturesNothing
-a	18	capture	CapturesNothing
+n	19	1	ForLoop
+a	20	names	i
+n	20	init	Declare
+a	21	1	Let
+n	21	2	Declarator
+n	22	pattern	Leaf
+n	23	1	ToName
+a	24	1	i
+a	24	2	Local	0	0
+a	24	3	4	12
+a	22	written	i64
+n	22	init	Initialized
+n	25	1	Number
+a	26	1	0000000000000000
+a	26	2	Integer
+a	22	at	4	12
+n	20	test	Tested
+n	27	1	Binary
+a	28	1	Less
+n	28	2	Name
+a	29	1	i
+a	29	2	Local	0	0
+a	29	3	4	24
+n	28	3	Member
+n	30	1	Name
+a	31	1	xs
+a	31	2	Local	1	0
+a	31	3	4	28
+a	30	2	length
+a	30	3	4	30
+a	28	4	4	26
+n	20	update	Updated
+n	32	1	Update
+n	33	1	ToName
+a	34	1	i
+a	34	2	Local	0	0
+a	34	3	4	41
+a	33	2	Increment
+a	33	3	4	39
+n	20	body	BlockStatement
+n	35	1	Block
+n	36	statements	Expression
+n	37	1	Assign
+n	38	1	ToName
+a	39	1	s
+a	39	2	Local	1	1
+a	39	3	5	5
+a	38	2	Combine	Add
+n	38	3	Number
+a	40	1	3ff0000000000000
+a	40	2	Integer
+a	38	4	5	5
+n	36	statements	If
+n	41	1	Logical
+a	42	1	And
+n	42	2	Binary
+a	43	1	StrictEqual
+n	43	2	Name
+a	44	1	i
+a	44	2	Local	0	0
+a	44	3	6	9
+n	43	3	Binary
+a	45	1	Subtract
+n	45	2	Member
+n	46	1	Name
+a	47	1	xs
+a	47	2	Local	1	0
+a	47	3	6	15
+a	46	2	length
+a	46	3	6	17
+n	45	3	Number
+a	48	1	3ff0000000000000
+a	48	2	Integer
+a	45	4	6	25
+a	43	4	6	11
+n	42	3	Binary
+a	49	1	Less
+n	49	2	Name
+a	50	1	r
+a	50	2	Local	1	2
+a	50	3	6	32
+n	49	3	Member
+n	51	1	Name
+a	52	1	xs
+a	52	2	Local	1	0
+a	52	3	6	36
+a	51	2	length
+a	51	3	6	38
+a	49	4	6	34
+n	41	2	BlockStatement
+n	53	1	Block
+n	54	statements	Expression
+n	55	1	Update
+n	56	1	ToName
+a	57	1	r
+a	57	2	Local	1	2
+a	57	3	6	51
+a	56	2	Increment
+a	56	3	6	49
+n	54	statements	Expression
+n	58	1	Assign
+n	59	1	ToName
+a	60	1	i
+a	60	2	Local	0	0
+a	60	3	6	54
+a	59	2	Set
+n	59	3	Unary
+a	61	1	Negate
+n	61	2	Number
+a	62	1	3ff0000000000000
+a	62	2	Integer
+a	61	3	6	58
+a	59	4	6	54
+n	54	scoping	Unscoped
+a	54	capture	CapturesNothing
+n	41	3	Empty
+n	36	scoping	Unscoped
+a	36	capture	CapturesNothing
+a	20	capture	CapturesNothing
 n	3	statements	Return
-n	64	1	Name
-a	65	1	s
-a	65	2	Local	0	1
-a	65	3	8	10
+n	66	1	Name
+a	67	1	s
+a	67	2	Local	0	1
+a	67	3	8	10
 a	3	capture	CapturesNothing
 a	3	at	1	1
 a	2	2	Local	0	0
 n	1	statements	Expression
-n	66	1	Call
-n	67	1	Name
-a	68	1	print_line
-a	68	2	Global	12
-a	68	3	13	1
-n	67	2	Single
-n	69	1	Template
-a	70	1	
-a	70	1	
-n	70	2	Call
-n	71	1	Name
-a	72	1	f
-a	72	2	Local	0	0
-a	72	3	13	15
-n	71	2	Single
-n	73	1	ArrayLit
-n	74	1	Single
-n	75	1	Number
-a	76	1	3ff0000000000000
-a	76	2	Integer
-n	74	1	Single
+n	68	1	Call
+n	69	1	Name
+a	70	1	print_line
+a	70	2	Global	12
+a	70	3	13	1
+n	69	2	Single
+n	71	1	Template
+a	72	1	
+a	72	1	
+n	72	2	Call
+n	73	1	Name
+a	74	1	f
+a	74	2	Local	0	0
+a	74	3	13	15
+n	73	2	Single
+n	75	1	ArrayLit
+n	76	1	Single
 n	77	1	Number
-a	78	1	4000000000000000
+a	78	1	3ff0000000000000
 a	78	2	Integer
-n	74	1	Single
+n	76	1	Single
 n	79	1	Number
-a	80	1	4008000000000000
+a	80	1	4000000000000000
 a	80	2	Integer
-a	74	2	13	17
-a	71	3	13	16
-a	70	3	13	13
-a	67	3	13	11
+n	76	1	Single
+n	81	1	Number
+a	82	1	4008000000000000
+a	82	2	Integer
+a	76	2	13	17
+a	73	3	13	16
+a	72	3	13	13
+a	69	3	13	11
 n	1	scoping	Scoped
-a	81	1	f
+a	83	1	f
 a	1	capture	Captures

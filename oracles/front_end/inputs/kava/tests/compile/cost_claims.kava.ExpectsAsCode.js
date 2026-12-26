@@ -14,7 +14,7 @@
 //@ n 2
 //@ bound 2.15
 //@ repeat
-function count_K(xs: i32[]): i32                        {
+function count_K(xs: i32[]): i32 cost linear(xs.length) {
   let hits: i32 = 0;
   for (const x of xs) {
     if (x > 3) hits = hits + 1;

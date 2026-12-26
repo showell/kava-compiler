@@ -12,7 +12,7 @@
 // The work is about rows × width², which is cells.length × width. kava's
 // claim has one size and a degree in it, so the claim is quadratic in
 // cells.length + width (README.md, "The cost claim").
-function count_squares(cells: boolean[], width: i64): i64                                      {
+function count_squares(cells: boolean[], width: i64): i64 cost quadratic(cells.length + width) {
   let count: i64 = 0;
   const cell_count: i64 = cells.length;
   for (let i: i64 = 0; i < cell_count; ++i) {

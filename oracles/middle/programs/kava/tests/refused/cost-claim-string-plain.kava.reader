@@ -36,8 +36,7 @@ loop_bodies	0	{line=4, first=40, past=44}
 sites	2
 sites	0	{index=40, kind=Grown("t")}
 sites	1	{index=58, kind=Called("repeat")}
-cost_claims	1
-cost_claims	0	{name="total", claim={over=Over({class=Linear, size={text="s", terms=[Plain({root="s", measure=Value})]}}), token=9, line=2, column=32}, body=Framed({open=108, close=189}), kind=Function, parameters=[{name=Named("s"), shape=Typed(string, "string"), hold=Shared, rest=false, index=3}], result_said=true, bound_to=""}
+cost_claims	0
 loop_claims	0
 sizes	1
 sizes	0	"total"

@@ -41,8 +41,7 @@ loop_bodies	2
 loop_bodies	0	{line=4, first=47, past=58}
 loop_bodies	1	{line=3, first=39, past=59}
 sites	0
-cost_claims	1
-cost_claims	0	{name="pairs", claim={over=Over({class=Quadratic, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=17, line=1, column=43}, body=Framed({open=69, close=194}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, index=3}, {name=Named("ys"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, index=9}], result_said=true, bound_to=""}
+cost_claims	0
 loop_claims	0
 sizes	1
 sizes	0	"pairs"

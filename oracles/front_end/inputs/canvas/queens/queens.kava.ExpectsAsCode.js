@@ -107,7 +107,7 @@ function distance(a: i32, b: i32): i32 {
 }
 
 // Cost: one look at each queen below the row, so linear in the row.
-function is_safe(cols: i32[], row: i32, col: i32): boolean                                    {
+function is_safe(cols: i32[], row: i32, col: i32): boolean                   cost linear(row) {
 	for (let below: i32 = 0; below < row; ++below) {
 		const other: i32 = cols[below];
 		if (other === col || distance(other, col) === row - below) return false;
@@ -117,7 +117,7 @@ function is_safe(cols: i32[], row: i32, col: i32): boolean                      
 
 // The search's step. Cost: each column of the row against each queen
 // below it, so quadratic in the board's size (the row is below n).
-function first_safe(cols: i32[], row: i32, from: i32, n: i32): i32                                                              {
+function first_safe(cols: i32[], row: i32, from: i32, n: i32): i32                                            cost quadratic(n) {
 	for (let col: i32 = from; col < n; ++col) {
 		if (is_safe(cols, row, col)) return col;
 	}
@@ -435,7 +435,7 @@ function plan_made(): Plan {
 
 // Event `k` of the plan, found by a walk (an index read of a record
 // holding arrays is refused). Cost: linear in the events.
-function event_numbered(events: Timed[], k: i32): Timed                            {
+function event_numbered(events: Timed[], k: i32): Timed cost linear(events.length) {
 	let i: i32 = 0;
 	for (const e of events) {
 		if (i === k) return e;
@@ -464,7 +464,7 @@ function plan(): Plan {
 
 // The last event starting at or before `looped`, by halving. Cost: a
 // binary search, logarithmic in the events (LANGUAGE.md 2.11).
-function start_at(starts: number[], looped: number): i32                                 {
+function start_at(starts: number[], looped: number): i32 cost logarithmic(starts.length) {
 	let lo: i32 = 0;
 	let hi: i32 = to_i32(starts.length - 1);
 	while (lo < hi) {

@@ -145,10 +145,7 @@ sites	0	{index=44, kind=Grown("s")}
 sites	1	{index=182, kind=Grown("s")}
 sites	2	{index=267, kind=Spread}
 sites	3	{index=324, kind=Grown("s")}
-cost_claims	3
-cost_claims	0	{name="f", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=11, line=7, column=28}, body=Framed({open=456, close=668}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, index=3}], result_said=true, bound_to=""}
-cost_claims	1	{name="g", claim={over=Over({class=Linear, size={text="a.length", terms=[Plain({root="a", measure=Length})]}}), token=144, line=30, column=37}, body=Framed({open=819, close=932}), kind=Function, parameters=[{name=Named("a"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, index=130}, {name=Named("b"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, index=136}], result_said=true, bound_to=""}
-cost_claims	2	{name="h", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=251, line=45, column=28}, body=Framed({open=1098, close=1327}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, index=243}], result_said=true, bound_to=""}
+cost_claims	0
 loop_claims	0
 sizes	3
 sizes	0	"f"

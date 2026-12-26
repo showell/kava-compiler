@@ -84,9 +84,7 @@ sites	0	{index=42, kind=GrownBy("hits")}
 sites	1	{index=79, kind=Called("push")}
 sites	2	{index=134, kind=GrownBy("hits")}
 sites	3	{index=176, kind=Called("push")}
-cost_claims	2
-cost_claims	0	{name="chain_0", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=11, line=14, column=34}, body=Framed({open=720, close=817}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i32), "i32[]"), hold=Shared, rest=false, index=3}], result_said=true, bound_to=""}
-cost_claims	1	{name="chain_K", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=103, line=29, column=34}, body=Framed({open=987, close=1098}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i32), "i32[]"), hold=Shared, rest=false, index=95}], result_said=true, bound_to=""}
+cost_claims	0
 loop_claims	0
 sizes	2
 sizes	0	"chain_0"

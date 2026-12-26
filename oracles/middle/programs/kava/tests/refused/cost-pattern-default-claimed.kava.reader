@@ -66,9 +66,7 @@ sites	3
 sites	0	{index=46, kind=Grown("t")}
 sites	1	{index=67, kind=Called("map")}
 sites	2	{index=140, kind=Called("map")}
-cost_claims	2
-cost_claims	0	{name="total", claim={over=Over({class=Linear, size={text="g.length", terms=[Plain({root="g", measure=Length})]}}), token=13, line=3, column=33}, body=Framed({open=153, close=234}), kind=Function, parameters=[{name=Named("g"), shape=Typed(Items(Items(i64)), "i64[][]"), hold=Shared, rest=false, index=3}], result_said=true, bound_to=""}
-cost_claims	1	{name="heads", claim={over=Over({class=Linear, size={text="grid.length", terms=[Plain({root="grid", measure=Length})]}}), token=91, line=13, column=36}, body=Framed({open=352, close=428}), kind=Function, parameters=[{name=Named("grid"), shape=Typed(Items(Items(i64)), "i64[][]"), hold=Shared, rest=false, index=81}], result_said=true, bound_to=""}
+cost_claims	0
 loop_claims	0
 sizes	2
 sizes	0	"total"

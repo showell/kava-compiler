@@ -39,8 +39,7 @@ loop_bodies	1
 loop_bodies	0	{line=3, first=51, past=54}
 sites	1
 sites	0	{index=47, kind=Grown("i")}
-cost_claims	1
-cost_claims	0	{name="strided", claim={over=Over({class=Linear, size={text="n", terms=[Plain({root="n", measure=Value})]}}), token=21, line=1, column=71}, body=Framed({open=86, close=163}), kind=Function, parameters=[{name=Named("n"), shape=Typed(i32, "i32"), hold=Shared, rest=false, index=3}, {name=Named("step"), shape=Typed(i32, "i32"), hold=Shared, rest=false, index=7}], result_said=true, bound_to=""}
+cost_claims	0
 loop_claims	0
 sizes	1
 sizes	0	"strided"

@@ -51,8 +51,7 @@ sites	3
 sites	0	{index=36, kind=Called("join")}
 sites	1	{index=52, kind=Called("map")}
 sites	2	{index=72, kind=Grown("s")}
-cost_claims	1
-cost_claims	0	{name="main", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=23, line=9, column=31}, body=Framed({open=359, close=514}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, index=15}], result_said=true, bound_to=""}
+cost_claims	0
 loop_claims	0
 sizes	1
 sizes	0	"main"

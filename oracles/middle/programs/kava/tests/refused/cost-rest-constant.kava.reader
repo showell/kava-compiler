@@ -26,8 +26,7 @@ bodies	0	{first=8, past=23}
 bodies	1	{first=30, past=38}
 loop_bodies	0
 sites	0
-cost_claims	1
-cost_claims	0	{name="main", claim={over=Constant, token=5, line=1, column=19}, body=Framed({open=33, close=83}), kind=Function, parameters=[{name=Named("xs"), shape=Untyped, hold=Shared, rest=false, index=3}], result_said=false, bound_to=""}
+cost_claims	0
 loop_claims	0
 sizes	1
 sizes	0	"main"

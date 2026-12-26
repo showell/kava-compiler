@@ -1,5 +1,5 @@
 const box = { push: (v) => 0 };
-function f(xs: i64[]): i64                        {
+function f(xs: i64[]): i64 cost linear(xs.length) {
   let s: i64 = 0;
   for (const x of xs) { box.push(x); ++s; }
   return s;

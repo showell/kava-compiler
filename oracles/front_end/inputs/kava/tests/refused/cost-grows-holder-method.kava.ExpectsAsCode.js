@@ -1,4 +1,4 @@
-function f(xs: i64[]): i64                        {
+function f(xs: i64[]): i64 cost linear(xs.length) {
   // A holder's method result (`h.slice(0, 1)`) is read as an element of the
   // holder, as `m.get(0)` is, so a growth through it is held to the claim.
   const n0 = xs.length;

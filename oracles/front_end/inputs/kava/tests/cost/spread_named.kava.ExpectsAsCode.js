@@ -1,6 +1,6 @@
 // The near misses of refused/cost-spread-unnamed-* and cost-rest-*: a
 // spread and a rest of the walked array, whose size the claim names.
-function main(xs: i64[]): i64                        {
+function main(xs: i64[]): i64 cost linear(xs.length) {
   const c: i64[] = [...xs];
   const [first, ...rest] = xs;
   c.push(xs.length);

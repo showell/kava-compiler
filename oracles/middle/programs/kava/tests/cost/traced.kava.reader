@@ -198,13 +198,7 @@ sites	3	{index=158, kind=Called("slice")}
 sites	4	{index=181, kind=Grown("s")}
 sites	5	{index=263, kind=Grown("s")}
 sites	6	{index=416, kind=Grown("t")}
-cost_claims	6
-cost_claims	0	{name="total", claim={over=Over({class=Linear, size={text="vs.length", terms=[Plain({root="vs", measure=Length})]}}), token=11, line=6, column=32}, body=Framed({open=407, close=468}), kind=Function, parameters=[{name=Named("vs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, index=3}], result_said=true, bound_to=""}
-cost_claims	1	{name="wrapped", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=67, line=16, column=34}, body=Framed({open=568, close=664}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, index=59}], result_said=true, bound_to=""}
-cost_claims	2	{name="reassigned", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=141, line=26, column=37}, body=Framed({open=769, close=876}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, index=133}], result_said=true, bound_to=""}
-cost_claims	3	{name="counted", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=215, line=38, column=34}, body=Framed({open=981, close=1104}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, index=207}], result_said=true, bound_to=""}
-cost_claims	4	{name="scan", claim={over=Over({class=Linear, size={text="k", terms=[Plain({root="k", measure=Value})]}}), token=302, line=50, column=44}, body=Framed({open=1208, close=1279}), kind=Function, parameters=[{name=Named("k"), shape=Typed(i32, "i32"), hold=Shared, rest=false, index=292}], result_said=true, bound_to=""}
-cost_claims	5	{name="rows", claim={over=Over({class=Quadratic, size={text="n", terms=[Plain({root="n", measure=Value})]}}), token=371, line=60, column=62}, body=Framed({open=1394, close=1535}), kind=Function, parameters=[{name=Named("k"), shape=Typed(i32, "i32"), hold=Shared, rest=false, index=353}, {name=Named("n"), shape=Typed(i32, "i32"), hold=Shared, rest=false, index=357}], result_said=true, bound_to=""}
+cost_claims	0
 loop_claims	0
 sizes	6
 sizes	0	"total"

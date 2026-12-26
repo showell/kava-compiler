@@ -3,7 +3,7 @@
 // a `requires` bound beside a nested function that binds another name, and a
 // counter built in the body and used as a bound, fresh as any local built
 // there. Each walks only what its claim names.
-function total(vs: i64[]): i64                        {
+function total(vs: i64[]): i64 cost linear(vs.length) {
   let s: i64 = 0;
   for (const v of vs) s += v;
   return s;
@@ -13,7 +13,7 @@ function total(vs: i64[]): i64                        {
                     
  
 
-function wrapped(xs: i64[]): i64                        {
+function wrapped(xs: i64[]): i64 cost linear(xs.length) {
   let s: i64 = 0;
   for (const x of (xs)) s += x;
   return s + (xs).index_of(3) + total((xs));
@@ -23,7 +23,7 @@ function wrapped(xs: i64[]): i64                        {
                     
  
 
-function reassigned(xs: i64[]): i64                        {
+function reassigned(xs: i64[]): i64 cost linear(xs.length) {
   let zs = xs;
   zs = xs.slice(1, xs.length);
   let s: i64 = 0;
@@ -35,7 +35,7 @@ function reassigned(xs: i64[]): i64                        {
                     
  
 
-function counted(xs: i64[]): i64                        {
+function counted(xs: i64[]): i64 cost linear(xs.length) {
   let n: i64 = 0;
   for (const x of xs) ++n;
   let s: i64 = 0;
@@ -47,7 +47,7 @@ function counted(xs: i64[]): i64                        {
                     
  
 
-function scan(k: i32): i32                                {
+function scan(k: i32): i32                 cost linear(k) {
   let t: i32 = 0;
   for (let i: i32 = 0; i < k; ++i) ++t;
   return t;
@@ -57,7 +57,7 @@ function scan(k: i32): i32                                {
              
  
 
-function rows(k: i32, n: i32): i32                                             {
+function rows(k: i32, n: i32): i32                           cost quadratic(n) {
   function twice(j: i32): i32 {
     return j + j;
   }

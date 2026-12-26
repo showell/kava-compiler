@@ -1,4 +1,4 @@
-function main(xs: i64[], s: string): i64                        {
+function main(xs: i64[], s: string): i64 cost linear(xs.length) {
   return xs.join(s).length;
 }
 

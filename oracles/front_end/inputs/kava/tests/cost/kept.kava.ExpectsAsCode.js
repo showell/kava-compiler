@@ -4,7 +4,7 @@
 // it walks, and passes the walked array to a helper that keeps it; and a
 // counter that adds to itself from nothing outside, an i64 grown by
 // `n = n + 1`, which is a number, not a string.
-function counted(xs: i64[]): i64                        {
+function counted(xs: i64[]): i64 cost linear(xs.length) {
   let s: i64 = 0;
   let r: i64 = 0;
   for (let i: i64 = 0; i < xs.length; ++i) {
@@ -22,7 +22,7 @@ function first(vs: i64[]): i64 {
   return vs[0];
 }
 
-function copied(xs: i64[]): i64                        {
+function copied(xs: i64[]): i64 cost linear(xs.length) {
   const out: i64[] = [];
   let t: i64 = 0;
   for (let i: i64 = 0; i < xs.length; ++i) out.push(xs[i]);
@@ -34,7 +34,7 @@ function copied(xs: i64[]): i64                        {
                     
  
 
-function tallied(xs: i64[]): i64                        {
+function tallied(xs: i64[]): i64 cost linear(xs.length) {
   let n: i64 = 0;
   for (const x of xs) n = n + 1;
   let s: i64 = 0;

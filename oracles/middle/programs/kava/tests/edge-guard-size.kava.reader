@@ -41,8 +41,7 @@ bodies	2	{first=70, past=78}
 loop_bodies	1
 loop_bodies	0	{line=10, first=57, past=60}
 sites	0
-cost_claims	1
-cost_claims	0	{name="scan", claim={over=Over({class=Linear, size={text="k", terms=[Plain({root="k", measure=Value})]}}), token=28, line=8, column=28}, body=Framed({open=478, close=561}), kind=Function, parameters=[{name=Named("k"), shape=Typed(i64, "i64"), hold=Shared, rest=false, index=22}], result_said=true, bound_to=""}
+cost_claims	0
 loop_claims	0
 sizes	1
 sizes	0	"scan"

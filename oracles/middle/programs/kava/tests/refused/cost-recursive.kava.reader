@@ -22,8 +22,7 @@ bodies	0	{first=15, past=34}
 bodies	1	{first=41, past=46}
 loop_bodies	0
 sites	0
-cost_claims	1
-cost_claims	0	{name="countDown", claim={over=Over({class=Linear, size={text="n", terms=[Plain({root="n", measure=Value})]}}), token=9, line=1, column=33}, body=Framed({open=48, close=105}), kind=Function, parameters=[{name=Named("n"), shape=Typed(i64, "i64"), hold=Shared, rest=false, index=3}], result_said=true, bound_to=""}
+cost_claims	0
 loop_claims	0
 sizes	1
 sizes	0	"countDown"

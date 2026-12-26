@@ -2,7 +2,7 @@
 // of times, so it costs nothing more inside a linear pass. The type rules
 // want a typed counter to index an array, so the count reads past the type
 // (`j: i64`). The cost runner must pass it.
-function window_sums(xs: number[], runs: number[]): number                        {
+function window_sums(xs: number[], runs: number[]): number cost linear(xs.length) {
   let total: number = 0;
   for (const x of xs) {
     for (let j: i64 = 0; j < 8; ++j) total += runs[j] * x;

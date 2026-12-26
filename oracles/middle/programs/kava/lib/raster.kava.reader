@@ -964,8 +964,7 @@ sites	18	{index=2642, kind=Called("push")}
 sites	19	{index=2703, kind=Called("push")}
 sites	20	{index=2722, kind=Called("push")}
 sites	21	{index=2800, kind=Called("push")}
-cost_claims	1
-cost_claims	0	{name="span_fill", claim={over=Over({class=Linear, size={text="to - from", terms=[Difference({larger={root="to", measure=Value}, smaller="from"})]}}), token=1040, line=196, column=2}, body=Framed({open=7932, close=8932}), kind=Function, parameters=[{name=Named("px"), shape=Typed(Items(i32), "Pixel[]"), hold=InOut, rest=false, index=936}, {name=Named("w"), shape=Typed(i64, "i64"), hold=Shared, rest=false, index=942}, {name=Named("h"), shape=Typed(i64, "i64"), hold=Shared, rest=false, index=946}, {name=Named("y"), shape=Typed(i64, "i64"), hold=Shared, rest=false, index=950}, {name=Named("from"), shape=Typed(i64, "Sub"), hold=Shared, rest=false, index=954}, {name=Named("to"), shape=Typed(i64, "Sub"), hold=Shared, rest=false, index=958}, {name=Named("r"), shape=Typed(i32, "Byte"), hold=Shared, rest=false, index=962}, {name=Named("g"), shape=Typed(i32, "Byte"), hold=Shared, rest=false, index=966}, {name=Named("b"), shape=Typed(i32, "Byte"), hold=Shared, rest=false, index=970}, {name=Named("alpha"), shape=Typed(i32, "Byte"), hold=Shared, rest=false, index=974}, {name=Named("add"), shape=Typed(i32, "i32"), hold=Shared, rest=false, index=978}], result_said=true, bound_to=""}
+cost_claims	0
 loop_claims	0
 sizes	1
 sizes	0	"span_fill"

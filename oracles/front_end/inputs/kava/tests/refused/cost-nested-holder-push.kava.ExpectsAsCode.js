@@ -1,4 +1,4 @@
-function main(grid: i64[][]): i64                             {
+function main(grid: i64[][]): i64 cost quadratic(grid.length) {
   let t: i64 = 0;
   for (const row of grid) {
     const h: i64[][] = [];

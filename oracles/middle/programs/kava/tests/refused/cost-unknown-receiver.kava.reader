@@ -40,8 +40,7 @@ loop_bodies	1
 loop_bodies	0	{line=4, first=46, past=58}
 sites	1
 sites	0	{index=49, kind=Called("push")}
-cost_claims	1
-cost_claims	0	{name="f", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=24, line=2, column=28}, body=Framed({open=83, close=158}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, index=16}], result_said=true, bound_to=""}
+cost_claims	0
 loop_claims	0
 sizes	1
 sizes	0	"f"

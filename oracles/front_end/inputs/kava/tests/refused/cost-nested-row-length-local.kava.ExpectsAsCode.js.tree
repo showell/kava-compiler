@@ -7,160 +7,168 @@ a	3	parameters	grid
 n	3	binding	Plain
 a	3	parameter_type	0	i64[][]
 a	3	result	i64
+a	3	cost	linear
+n	3	cost_size	Member
+n	5	1	Name
+a	6	1	grid
+a	6	2	Local	0	0
+a	6	3	1	49
+a	5	2	length
+a	5	3	1	53
 a	3	names	grid
 a	3	names	w
 a	3	names	t
 n	3	statements	Declare
-a	5	1	Let
-n	5	2	Declarator
-n	6	pattern	Leaf
-n	7	1	ToName
-a	8	1	w
-a	8	2	Local	0	1
-a	8	3	2	7
-a	6	written	i64
-n	6	init	Initialized
-n	9	1	Number
-a	10	1	0000000000000000
-a	10	2	Integer
-a	6	at	2	7
+a	7	1	Let
+n	7	2	Declarator
+n	8	pattern	Leaf
+n	9	1	ToName
+a	10	1	w
+a	10	2	Local	0	1
+a	10	3	2	7
+a	8	written	i64
+n	8	init	Initialized
+n	11	1	Number
+a	12	1	0000000000000000
+a	12	2	Integer
+a	8	at	2	7
 n	3	statements	ForOf
-n	11	1	ForOfLoop
-a	12	binding	Const
-n	12	pattern	Leaf
-n	13	1	ToName
-a	14	1	row
-a	14	2	Local	0	0
-a	14	3	3	14
-a	12	names	row
-n	12	iterable	Name
-a	15	1	grid
-a	15	2	Local	0	0
-a	15	3	3	21
-n	12	body	Expression
-n	16	1	Assign
-n	17	1	ToName
-a	18	1	w
-a	18	2	Local	1	1
-a	18	3	3	27
-a	17	2	Set
-n	17	3	Member
-n	19	1	Name
-a	20	1	row
-a	20	2	Local	0	0
-a	20	3	3	31
-a	19	2	length
-a	19	3	3	34
-a	17	4	3	27
-a	12	capture	CapturesNothing
-a	12	at	3	14
+n	13	1	ForOfLoop
+a	14	binding	Const
+n	14	pattern	Leaf
+n	15	1	ToName
+a	16	1	row
+a	16	2	Local	0	0
+a	16	3	3	14
+a	14	names	row
+n	14	iterable	Name
+a	17	1	grid
+a	17	2	Local	0	0
+a	17	3	3	21
+n	14	body	Expression
+n	18	1	Assign
+n	19	1	ToName
+a	20	1	w
+a	20	2	Local	1	1
+a	20	3	3	27
+a	19	2	Set
+n	19	3	Member
+n	21	1	Name
+a	22	1	row
+a	22	2	Local	0	0
+a	22	3	3	31
+a	21	2	length
+a	21	3	3	34
+a	19	4	3	27
+a	14	capture	CapturesNothing
+a	14	at	3	14
 n	3	statements	Declare
-a	21	1	Let
-n	21	2	Declarator
-n	22	pattern	Leaf
-n	23	1	ToName
-a	24	1	t
-a	24	2	Local	0	2
-a	24	3	4	7
-a	22	written	i64
-n	22	init	Initialized
-n	25	1	Number
-a	26	1	0000000000000000
-a	26	2	Integer
-a	22	at	4	7
+a	23	1	Let
+n	23	2	Declarator
+n	24	pattern	Leaf
+n	25	1	ToName
+a	26	1	t
+a	26	2	Local	0	2
+a	26	3	4	7
+a	24	written	i64
+n	24	init	Initialized
+n	27	1	Number
+a	28	1	0000000000000000
+a	28	2	Integer
+a	24	at	4	7
 n	3	statements	For
-n	27	1	ForLoop
-a	28	names	i
-n	28	init	Declare
-a	29	1	Let
-n	29	2	Declarator
-n	30	pattern	Leaf
-n	31	1	ToName
-a	32	1	i
-a	32	2	Local	0	0
-a	32	3	5	12
-a	30	written	i64
-n	30	init	Initialized
-n	33	1	Number
-a	34	1	0000000000000000
-a	34	2	Integer
-a	30	at	5	12
-n	28	test	Tested
-n	35	1	Binary
-a	36	1	Less
-n	36	2	Name
-a	37	1	i
-a	37	2	Local	0	0
-a	37	3	5	24
-n	36	3	Name
-a	38	1	w
-a	38	2	Local	1	1
-a	38	3	5	28
-a	36	4	5	26
-n	28	update	Updated
-n	39	1	Update
-n	40	1	ToName
-a	41	1	i
-a	41	2	Local	0	0
-a	41	3	5	33
-a	40	2	Increment
-a	40	3	5	31
-n	28	body	Expression
-n	42	1	Update
-n	43	1	ToName
-a	44	1	t
-a	44	2	Local	1	2
-a	44	3	5	38
-a	43	2	Increment
-a	43	3	5	36
-a	28	capture	CapturesNothing
-n	3	statements	Return
-n	45	1	Name
+n	29	1	ForLoop
+a	30	names	i
+n	30	init	Declare
+a	31	1	Let
+n	31	2	Declarator
+n	32	pattern	Leaf
+n	33	1	ToName
+a	34	1	i
+a	34	2	Local	0	0
+a	34	3	5	12
+a	32	written	i64
+n	32	init	Initialized
+n	35	1	Number
+a	36	1	0000000000000000
+a	36	2	Integer
+a	32	at	5	12
+n	30	test	Tested
+n	37	1	Binary
+a	38	1	Less
+n	38	2	Name
+a	39	1	i
+a	39	2	Local	0	0
+a	39	3	5	24
+n	38	3	Name
+a	40	1	w
+a	40	2	Local	1	1
+a	40	3	5	28
+a	38	4	5	26
+n	30	update	Updated
+n	41	1	Update
+n	42	1	ToName
+a	43	1	i
+a	43	2	Local	0	0
+a	43	3	5	33
+a	42	2	Increment
+a	42	3	5	31
+n	30	body	Expression
+n	44	1	Update
+n	45	1	ToName
 a	46	1	t
-a	46	2	Local	0	2
-a	46	3	6	10
+a	46	2	Local	1	2
+a	46	3	5	38
+a	45	2	Increment
+a	45	3	5	36
+a	30	capture	CapturesNothing
+n	3	statements	Return
+n	47	1	Name
+a	48	1	t
+a	48	2	Local	0	2
+a	48	3	6	10
 a	3	capture	CapturesNothing
 a	3	at	1	1
 a	2	2	Local	0	0
 n	1	statements	Expression
-n	47	1	Call
-n	48	1	Name
-a	49	1	print_line
-a	49	2	Global	12
-a	49	3	11	1
-n	48	2	Single
-n	50	1	Template
-a	51	1	
-a	51	1	
-n	51	2	Call
-n	52	1	Name
-a	53	1	widest
-a	53	2	Local	0	0
-a	53	3	11	15
-n	52	2	Single
-n	54	1	ArrayLit
-n	55	1	Single
+n	49	1	Call
+n	50	1	Name
+a	51	1	print_line
+a	51	2	Global	12
+a	51	3	11	1
+n	50	2	Single
+n	52	1	Template
+a	53	1	
+a	53	1	
+n	53	2	Call
+n	54	1	Name
+a	55	1	widest
+a	55	2	Local	0	0
+a	55	3	11	15
+n	54	2	Single
 n	56	1	ArrayLit
 n	57	1	Single
-n	58	1	Number
-a	59	1	3ff0000000000000
-a	59	2	Integer
-n	57	1	Single
+n	58	1	ArrayLit
+n	59	1	Single
 n	60	1	Number
-a	61	1	4000000000000000
+a	61	1	3ff0000000000000
 a	61	2	Integer
-a	57	2	11	23
-n	55	1	Single
-n	62	1	ArrayLit
-n	63	1	Single
-n	64	1	Number
-a	65	1	4008000000000000
-a	65	2	Integer
-a	63	2	11	31
-a	55	2	11	22
-a	52	3	11	21
-a	51	3	11	13
-a	48	3	11	11
+n	59	1	Single
+n	62	1	Number
+a	63	1	4000000000000000
+a	63	2	Integer
+a	59	2	11	23
+n	57	1	Single
+n	64	1	ArrayLit
+n	65	1	Single
+n	66	1	Number
+a	67	1	4008000000000000
+a	67	2	Integer
+a	65	2	11	31
+a	57	2	11	22
+a	54	3	11	21
+a	53	3	11	13
+a	50	3	11	11
 n	1	scoping	Scoped
-a	66	1	widest
+a	68	1	widest
 a	1	capture	Captures

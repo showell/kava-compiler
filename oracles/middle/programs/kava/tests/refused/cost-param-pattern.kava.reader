@@ -40,8 +40,7 @@ loop_bodies	0
 sites	2
 sites	0	{index=59, kind=Called("repeat")}
 sites	1	{index=69, kind=Called("map")}
-cost_claims	1
-cost_claims	0	{name="main", claim={over=Over({class=Linear, size={text="ys.length", terms=[Plain({root="ys", measure=Length})]}}), token=30, line=7, column=43}, body=Framed({open=241, close=269}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(string, "string"), hold=Shared, rest=false, index=18}, {name=Named("ys"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, index=22}], result_said=true, bound_to=""}
+cost_claims	0
 loop_claims	0
 sizes	1
 sizes	0	"main"

@@ -1,4 +1,4 @@
-function main(xs: i64[], ys: i64[]): i64                             {
+function main(xs: i64[], ys: i64[]): i64 cost logarithmic(xs.length) {
   let lo: i64 = 0;
   let hi: i64 = ys.length;
   while (lo < hi) {

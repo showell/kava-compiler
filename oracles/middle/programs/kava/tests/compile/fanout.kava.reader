@@ -40,8 +40,7 @@ bodies	1	{first=72, past=77}
 loop_bodies	1
 loop_bodies	0	{line=29, first=59, past=62}
 sites	0
-cost_claims	1
-cost_claims	0	{name="spin", claim={over=Over({class=Linear, size={text="n", terms=[Plain({root="n", measure=Value})]}}), token=9, line=22, column=28}, body=Framed({open=1248, close=1412}), kind=Function, parameters=[{name=Named("n"), shape=Typed(i64, "i64"), hold=Shared, rest=false, index=3}], result_said=true, bound_to=""}
+cost_claims	0
 loop_claims	0
 sizes	1
 sizes	0	"spin"

@@ -7,86 +7,91 @@ a	3	parameters	xs
 n	3	binding	Plain
 a	3	parameter_type	0	i64[]
 a	3	result	i64
+a	3	cost	linear
+n	3	cost_size	Name
+a	5	1	xs
+a	5	2	Local	0	0
+a	5	3	3	44
 a	3	names	xs
 a	3	names	s
 n	3	statements	Declare
-a	5	1	Let
-n	5	2	Declarator
-n	6	pattern	Leaf
-n	7	1	ToName
-a	8	1	s
-a	8	2	Local	0	1
-a	8	3	4	7
-a	6	written	i64
-n	6	init	Initialized
-n	9	1	Number
-a	10	1	0000000000000000
-a	10	2	Integer
-a	6	at	4	7
+a	6	1	Let
+n	6	2	Declarator
+n	7	pattern	Leaf
+n	8	1	ToName
+a	9	1	s
+a	9	2	Local	0	1
+a	9	3	4	7
+a	7	written	i64
+n	7	init	Initialized
+n	10	1	Number
+a	11	1	0000000000000000
+a	11	2	Integer
+a	7	at	4	7
 n	3	statements	ForOf
-n	11	1	ForOfLoop
-a	12	binding	Const
-n	12	pattern	Leaf
-n	13	1	ToName
-a	14	1	x
-a	14	2	Local	0	0
-a	14	3	5	14
-a	12	names	x
-n	12	iterable	Name
-a	15	1	xs
+n	12	1	ForOfLoop
+a	13	binding	Const
+n	13	pattern	Leaf
+n	14	1	ToName
+a	15	1	x
 a	15	2	Local	0	0
-a	15	3	5	19
-n	12	body	Expression
-n	16	1	Assign
-n	17	1	ToName
-a	18	1	s
-a	18	2	Local	1	1
-a	18	3	5	23
-a	17	2	Combine	Add
-n	17	3	Name
-a	19	1	x
-a	19	2	Local	0	0
-a	19	3	5	28
-a	17	4	5	23
-a	12	capture	CapturesNothing
-a	12	at	5	14
+a	15	3	5	14
+a	13	names	x
+n	13	iterable	Name
+a	16	1	xs
+a	16	2	Local	0	0
+a	16	3	5	19
+n	13	body	Expression
+n	17	1	Assign
+n	18	1	ToName
+a	19	1	s
+a	19	2	Local	1	1
+a	19	3	5	23
+a	18	2	Combine	Add
+n	18	3	Name
+a	20	1	x
+a	20	2	Local	0	0
+a	20	3	5	28
+a	18	4	5	23
+a	13	capture	CapturesNothing
+a	13	at	5	14
 n	3	statements	Return
-n	20	1	Name
-a	21	1	s
-a	21	2	Local	0	1
-a	21	3	6	10
+n	21	1	Name
+a	22	1	s
+a	22	2	Local	0	1
+a	22	3	6	10
 a	3	capture	CapturesNothing
 a	3	at	3	1
 a	2	2	Local	0	0
 n	1	statements	Expression
-n	22	1	Call
-n	23	1	Name
-a	24	1	print_line
-a	24	2	Global	12
-a	24	3	13	1
-n	23	2	Single
-n	25	1	Template
-a	26	1	
-a	26	1	
-n	26	2	Call
-n	27	1	Name
-a	28	1	total
-a	28	2	Local	0	0
-a	28	3	13	15
-n	27	2	Single
-n	29	1	ArrayLit
-n	30	1	Single
-n	31	1	Number
-a	32	1	3ff0000000000000
-a	32	2	Integer
-n	30	1	Single
-n	33	1	Number
-a	34	1	4000000000000000
-a	34	2	Integer
-a	30	2	13	21
-a	27	3	13	20
-a	26	3	13	13
-a	23	3	13	11
+n	23	1	Call
+n	24	1	Name
+a	25	1	print_line
+a	25	2	Global	12
+a	25	3	13	1
+n	24	2	Single
+n	26	1	Template
+a	27	1	
+a	27	1	
+n	27	2	Call
+n	28	1	Name
+a	29	1	total
+a	29	2	Local	0	0
+a	29	3	13	15
+n	28	2	Single
+n	30	1	ArrayLit
+n	31	1	Single
+n	32	1	Number
+a	33	1	3ff0000000000000
+a	33	2	Integer
+n	31	1	Single
+n	34	1	Number
+a	35	1	4000000000000000
+a	35	2	Integer
+a	31	2	13	21
+a	28	3	13	20
+a	27	3	13	13
+a	24	3	13	11
 n	1	scoping	Scoped
-a	35	1	total
+a	36	1	total
 a	1	capture	Captures

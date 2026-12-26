@@ -43,8 +43,7 @@ sites	3
 sites	0	{index=44, kind=Called("includes")}
 sites	1	{index=51, kind=Called("push")}
 sites	2	{index=74, kind=Called("map")}
-cost_claims	1
-cost_claims	0	{name="dedupe", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=13, line=1, column=41}, body=Framed({open=64, close=174}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(string), "string[]"), hold=Shared, rest=false, index=3}], result_said=true, bound_to=""}
+cost_claims	0
 loop_claims	0
 sizes	1
 sizes	0	"dedupe"

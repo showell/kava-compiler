@@ -57,9 +57,7 @@ loop_bodies	1	{line=9, first=74, past=81}
 sites	2
 sites	0	{index=33, kind=Grown("s")}
 sites	1	{index=74, kind=Grown("t")}
-cost_claims	2
-cost_claims	0	{name="sum", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=11, line=1, column=30}, body=Framed({open=53, close=114}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, index=3}], result_said=true, bound_to=""}
-cost_claims	1	{name="total", claim={over=Over({class=Linear, size={text="rows.length", terms=[Plain({root="rows", measure=Length})]}}), token=52, line=7, column=34}, body=Framed({open=176, close=249}), kind=Function, parameters=[{name=Named("rows"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, index=44}], result_said=true, bound_to=""}
+cost_claims	0
 loop_claims	0
 sizes	2
 sizes	0	"sum"

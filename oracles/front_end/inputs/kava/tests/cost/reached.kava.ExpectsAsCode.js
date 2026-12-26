@@ -4,7 +4,7 @@
 // made of a copy, a holder of no member of the family, and a helper
 // given an array written in place (once a rest parameter, which the check
 // now refuses: adversarial pass 13).
-function f(xs: i64[]): i64                        {
+function f(xs: i64[]): i64 cost linear(xs.length) {
   let s: i64 = 0;
   for (let i: i64 = 0; i < xs.length; ++i) s += a();
   return s;
@@ -27,7 +27,7 @@ function peek(p: i64[]): i64 {
   return p.length;
 }
 
-function g(a: i64[], b: i64[]): i64                       {
+function g(a: i64[], b: i64[]): i64 cost linear(a.length) {
   const c = b;
   let s: i64 = 0;
   for (let i: i64 = 0; i < a.length; ++i) s += c.length + peek(b);
@@ -42,7 +42,7 @@ function note(p: i64, rest: i64[]): i64 {
   return p + rest.length;
 }
 
-function h(xs: i64[]): i64                        {
+function h(xs: i64[]): i64 cost linear(xs.length) {
   const copy: i64[] = [...xs];
   const holder: i64[] = [1];
   let first = 0;

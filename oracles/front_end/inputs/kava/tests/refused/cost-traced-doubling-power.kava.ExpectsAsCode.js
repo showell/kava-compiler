@@ -1,4 +1,4 @@
-function f(xs: i64[], ys: i64[]): i64                              {
+function f(xs: i64[], ys: i64[]): i64 cost linearithmic(xs.length) {
   const big: i64 = 2 ** xs.length;
   let c: i64 = 0;
   for (let w: i64 = 1; w < big; w *= 2) {

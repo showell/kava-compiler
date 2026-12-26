@@ -5,7 +5,7 @@
 // (kava/lib/raster.kava's `span_fill`). The near miss:
 // edge-guard-size-shadow.kava.
 function half(n: i32): i32 { return div_trunc(n, 2); }
-function scan(k: i64): i64                {
+function scan(k: i64): i64 cost linear(k) {
   let count: i64 = 0;
   for (let j: i64 = 0; j < k; ++j) ++count;
   return count;

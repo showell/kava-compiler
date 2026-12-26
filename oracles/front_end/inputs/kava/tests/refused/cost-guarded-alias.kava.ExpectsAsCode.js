@@ -1,4 +1,4 @@
-function g(a: i64[], b: i64[]): i64                       {
+function g(a: i64[], b: i64[]): i64 cost linear(a.length) {
   const n0 = a.length;
   const c = b;
   let s: i64 = 0;
@@ -11,7 +11,7 @@ function g(a: i64[], b: i64[]): i64                       {
            
                         
  
-function f(xs: i64[]): i64                        {
+function f(xs: i64[]): i64 cost linear(xs.length) {
   return g(xs, xs);
 }
            

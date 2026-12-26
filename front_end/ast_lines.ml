@@ -417,7 +417,7 @@ and print_expressions printer ~parent ~field expressions =
 
 and print_function : 'name. printer -> parent:int -> field:string -> name_text:('name -> string) -> 'name Ast.js_function_shape -> unit =
  fun printer ~parent ~field ~name_text
-    ({ name = function_name; parameters = function_parameters; result = function_result; locals = function_locals; statements = function_statements; captures = function_captures; position = function_position } :
+    ({ name = function_name; parameters = function_parameters; result = function_result; cost = function_cost; locals = function_locals; statements = function_statements; captures = function_captures; position = function_position } :
       _ Ast.js_function_shape) ->
   let id = print_node printer ~parent ~field "FunctionDefinition" in
   print_text printer ~parent:id ~field:"name" (name_text function_name);
@@ -438,6 +438,12 @@ and print_function : 'name. printer -> parent:int -> field:string -> name_text:(
    | Unsaid -> ()
    | Void_said -> print_attribute printer ~parent:id ~field:"result" [ "void" ]
    | Typed_said typed -> print_text printer ~parent:id ~field:"result" (written_text typed));
+  (match function_cost with
+   | None -> ()
+   | Some { over = Constant; _ } -> print_attribute printer ~parent:id ~field:"cost" [ "constant" ]
+   | Some { over = Over { sized_class; size }; _ } ->
+     print_attribute printer ~parent:id ~field:"cost" [ Ast.sized_class_spelling sized_class ];
+     print_expression printer ~parent:id ~field:"cost_size" size);
   print_texts printer ~parent:id ~field:"names" function_locals;
   print_statements printer ~parent:id ~field:"statements" function_statements;
   print_attribute printer ~parent:id ~field:"capture" [ capture_text function_captures ];

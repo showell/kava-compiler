@@ -186,11 +186,11 @@ and parenthesized parser : Ast.js_expression * state =
   let test, after = expression opened in
   (test, or_fault (expect_punct after ")"))
 
-and function_body parser ~name ~parameters ~result ~position ~functions_before : Ast.js_function_definition * state =
+and function_body parser ~name ~parameters ~result ~cost ~position ~functions_before : Ast.js_function_definition * state =
   let body, after = block { parser with enclosing = [] } in
   let locals = or_fault (Scope_layout.scope_names (Ast.parameter_names parameters) body.statements) in
   let definition : Ast.js_function_definition =
-    { name = name; parameters = parameters; result; locals; base = Binding.unminted;
+    { name = name; parameters = parameters; result; cost; locals; base = Binding.unminted;
       statements = body.statements; captures = capture_since after functions_before;
       position = position; number = after.next_number }
   in
@@ -325,12 +325,12 @@ and arrow parser : Ast.js_expression * state =
   let result, after_result = result_after after_parameters in
   let onward = or_fault (expect_punct after_result "=>") in
   if is_punct onward "{" then
-    let definition, after = function_body onward ~name:None ~parameters ~result ~position:site ~functions_before in
+    let definition, after = function_body onward ~name:None ~parameters ~result ~cost:None ~position:site ~functions_before in
     (Ast.Function definition, after)
   else
     let value, after = assignment onward in
     let definition : Ast.js_function_definition =
-      { name = None; parameters = parameters; result; locals = Ast.parameter_names parameters; base = Binding.unminted;
+      { name = None; parameters = parameters; result; cost = None; locals = Ast.parameter_names parameters; base = Binding.unminted;
         statements = [ Ast.Return value ]; captures = capture_since after functions_before;
         position = site; number = after.next_number }
     in
@@ -560,12 +560,12 @@ and function_declaration parser : Ast.js_statement * state =
     | Some name, after -> (name, after)
     | None, _ -> refuse_here onward "a function declaration without a name"
   in
-  let definition, after = function_rest after_name ~name:(Some name) ~position:site in
+  let definition, after = function_rest after_name ~name:(Some name) ~position:site ~is_declared:true in
   (Ast.Function_declaration { definition = { definition with name }; slot = Unresolved }, after)
 
 and function_expression parser site : Ast.js_expression * state =
   let name, after_name = function_name parser in
-  let definition, after = function_rest after_name ~name ~position:site in
+  let definition, after = function_rest after_name ~name ~position:site ~is_declared:false in
   match name with
   | None -> (Ast.Function definition, after)
   | Some name ->
@@ -574,7 +574,7 @@ and function_expression parser site : Ast.js_expression * state =
       { pattern = Leaf (To_name (name, Unresolved, desugared_site)); written = None; init = Some (Plain_value (Function definition)); position = site }
     in
     let wrapper : Ast.js_function_definition =
-      { name = None; parameters = { each = []; rest = None }; result = Ast.Unsaid; locals = [ name ]; base = Binding.unminted;
+      { name = None; parameters = { each = []; rest = None }; result = Ast.Unsaid; cost = None; locals = [ name ]; base = Binding.unminted;
         statements = [ Ast.Declare (Self_name, [ self ]); Ast.Return (Ast.Name (name, Unresolved, desugared_site)) ];
         captures = true; position = desugared_site; number = after.next_number }
     in
@@ -589,10 +589,32 @@ and function_name parser : string option * state =
       (Some name, after)
     | _ -> (None, parser)
 
-and function_rest parser ~name ~position : Ast.js_function_definition * state =
+and function_rest parser ~name ~position ~is_declared : Ast.js_function_definition * state =
   let parameters, after_list = parameter_list parser in
-  let result, after_parameters = result_after after_list in
-  function_body after_parameters ~name ~parameters ~result ~position ~functions_before:parser.functions
+  let result, after_result = result_after after_list in
+  let cost, after_parameters = if is_declared then claim_after after_result else (None, after_result) in
+  function_body after_parameters ~name ~parameters ~result ~cost ~position ~functions_before:parser.functions
+
+and claim_after parser : Ast.js_claim option * state =
+  let class_word : Ast.sized_class option option =
+    if not (is_word parser "cost") then None
+    else
+      match (next_token parser).kind with
+      | Name "constant" -> Some None
+      | Name "logarithmic" -> Some (Some Ast.Logarithmic)
+      | Name "linear" -> Some (Some Ast.Linear)
+      | Name "linearithmic" -> Some (Some Ast.Linearithmic)
+      | Name "quadratic" -> Some (Some Ast.Quadratic)
+      | Name "cubic" -> Some (Some Ast.Cubic)
+      | _ -> None
+  in
+  let position = current_position parser in
+  match class_word with
+  | None -> (None, parser)
+  | Some None -> (Some { over = Constant; position }, next_state (next_state parser))
+  | Some (Some sized_class) ->
+    let size, closed = parenthesized (next_state (next_state parser)) in
+    (Some { over = Over { sized_class; size }; position }, closed)
 
 and object_rest parser site : Ast.js_expression * state =
   let rec more state parts =
@@ -632,7 +654,7 @@ and property parser : Ast.js_property * state =
   else if is_punct after_key "(" then
     let parameters, after_list = parameter_list after_key in
     let result, after_parameters = result_after after_list in
-    let definition, after = function_body after_parameters ~name:(Some key) ~parameters ~result ~position:site ~functions_before:after_key.functions in
+    let definition, after = function_body after_parameters ~name:(Some key) ~parameters ~result ~cost:None ~position:site ~functions_before:after_key.functions in
     ({ key = key; value = Ast.Function definition }, after)
   else
     match current.kind with

@@ -5,7 +5,7 @@
 
 // Grown in one loop, walked in a loop round a walk (near cost-fresh-nested
 // and cost-fresh-nested-sort, which grow `ys` in nested loops).
-function pairs(xs: i64[]): i64                        {
+function pairs(xs: i64[]): i64 cost linear(xs.length) {
   const ys: i64[] = [];
   for (const a of xs) ys.push(a + 1);
   let t: i64 = 0;
@@ -20,7 +20,7 @@ function pairs(xs: i64[]): i64                        {
 
 // A row made fresh on each pass, so only the inner loop grows it, and
 // walked: a fresh array is taken as n long, so the walk is n a pass.
-function rows(xs: i64[]): i64                           {
+function rows(xs: i64[]): i64 cost quadratic(xs.length) {
   let t: i64 = 0;
   const one: i64 = 1;
   for (const a of xs) {
@@ -36,7 +36,7 @@ function rows(xs: i64[]): i64                           {
 
 // A counter stepped by `++` in one loop is sized by that loop (near
 // cost-fresh-self-counter, `n = n + 1` in nested loops).
-function counted(xs: i64[]): i64                        {
+function counted(xs: i64[]): i64 cost linear(xs.length) {
   let n: i64 = 0;
   for (const a of xs) ++n;
   let t: i64 = 0;
@@ -50,7 +50,7 @@ function counted(xs: i64[]): i64                        {
 // Written from itself once, outside any loop (near cost-fresh-self-concat),
 // and grown by a push in a loop, not a callback (near
 // cost-fresh-callback-push).
-function joined(xs: i64[]): i64                        {
+function joined(xs: i64[]): i64 cost linear(xs.length) {
   let ys: i64[] = [];
   for (const a of xs) ys.push(a);
   ys = ys.concat(ys);
@@ -65,7 +65,7 @@ function joined(xs: i64[]): i64                        {
 // A buffer declared once and reset to `[]` as its loop body's first
 // statement, so only the inner loop grows it; walked as `rows` walks
 // its row.
-function reset(xs: i64[]): i64                           {
+function reset(xs: i64[]): i64 cost quadratic(xs.length) {
   let buf: i64[] = [];
   let t: i64 = 0;
   const one: i64 = 1;
@@ -82,7 +82,7 @@ function reset(xs: i64[]): i64                           {
 
 // Overwritten by index below its length, in nested loops (near
 // cost-fresh-index-overwrite and cost-fresh-index-sparse).
-function overwritten(xs: i64[]): i64                        {
+function overwritten(xs: i64[]): i64 cost linear(xs.length) {
   const out: i64[] = [];
   for (const x of xs) out.push(0);
   for (let r: i64 = 0; r < 2; ++r) {
@@ -98,7 +98,7 @@ function overwritten(xs: i64[]): i64                        {
 
 // Grown once a trip of one loop, one value a push, and read through an
 // alias that grows nothing (near cost-fresh-alias-push).
-function spread(xs: i64[]): i64                        {
+function spread(xs: i64[]): i64 cost linear(xs.length) {
   const b: i64[] = [];
   for (const x of xs) b.push(x);
   const a = b;
@@ -111,7 +111,7 @@ function spread(xs: i64[]): i64                        {
  
 
 // Read in a callback as a receiver alone (near cost-fresh-captured).
-function looked_up(xs: i64[]): i64                        {
+function looked_up(xs: i64[]): i64 cost linear(xs.length) {
   const b: i64[] = [];
   for (const x of xs) b.push(x);
   xs.map((x) => b.length);

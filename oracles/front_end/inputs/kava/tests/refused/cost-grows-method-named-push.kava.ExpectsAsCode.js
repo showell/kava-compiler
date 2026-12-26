@@ -1,4 +1,4 @@
-function f(xs: i64[]): i64                        {
+function f(xs: i64[]): i64 cost linear(xs.length) {
   const n0 = xs.length;
   const o = { push: () => { if (xs.length < n0 * n0) xs.push(0); } };
   let s: i64 = 0;
