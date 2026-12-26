@@ -66,7 +66,6 @@ uses	45	{name="swapped", index=201, line=26, column=15, role=Read, code=Ordinary
 constants	2
 constants	0	116
 constants	1	125
-ghost_names	0
 loops	3
 loops	0	{first=40, past=86}
 loops	1	{first=23, past=87}

@@ -12,7 +12,6 @@ uses	6	{name="rows", index=29, line=5, column=15, role=Read, code=Ordinary}
 uses	7	{name="map", index=31, line=5, column=20, role=Field, code=Ordinary}
 uses	8	{name="keep", index=33, line=5, column=24, role=Read, code=Ordinary}
 constants	0
-ghost_names	0
 loops	0
 bodies	1
 bodies	0	{first=6, past=11}

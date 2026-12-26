@@ -11,7 +11,6 @@ type owned = {
 let owned ~file text =
   let ( let* ) = Result.bind in
   let* reader = Kava_reader.read ~file text in
-  let* () = Rules_on_reader.ghosts_kept_apart reader in
   let* parsed = Ownership.parsed_blanked reader in
   let* () = Expects_read_only.writes_refused reader parsed.tree in
   let* tree = One_effect.kava_tree parsed in

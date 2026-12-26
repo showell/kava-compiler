@@ -40,7 +40,6 @@ uses	25	{name="print_line", index=102, line=19, column=1, role=Read, code=Ordina
 uses	26	{name="go", index=105, line=19, column=15, role=Read, code=Ordinary}
 uses	27	{name="go", index=112, line=19, column=42, role=Read, code=Ordinary}
 constants	0
-ghost_names	0
 loops	1
 loops	0	{first=53, past=98}
 bodies	3

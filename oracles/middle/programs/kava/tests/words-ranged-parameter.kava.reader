@@ -30,7 +30,6 @@ constants	3
 constants	0	22
 constants	1	44
 constants	2	59
-ghost_names	0
 loops	1
 loops	0	{first=19, past=32}
 bodies	2

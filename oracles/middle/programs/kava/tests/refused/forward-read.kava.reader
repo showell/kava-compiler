@@ -18,7 +18,6 @@ uses	8	{name="limit", index=30, line=5, column=24, role=Read, code=Ordinary}
 uses	9	{name="limit", index=36, line=6, column=7, role=Bound, code=Ordinary}
 constants	1
 constants	0	36
-ghost_names	0
 loops	0
 bodies	1
 bodies	0	{first=14, past=22}

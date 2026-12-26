@@ -24,7 +24,6 @@ uses	15	{name="g", index=65, line=9, column=15, role=Read, code=Ordinary}
 constants	2
 constants	0	8
 constants	1	21
-ghost_names	0
 loops	0
 bodies	2
 bodies	0	{first=40, past=49}

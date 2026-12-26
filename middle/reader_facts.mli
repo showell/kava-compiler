@@ -1,4 +1,4 @@
-type code = Ordinary | Ghostly | Clausal
+type code = Ordinary | Clausal
 
 type role =
   | Read
@@ -93,7 +93,6 @@ type t = {
   strip_cuts : cut list;
   uses : use list;
   constants : Tokens.index list;
-  ghost_names : string list;
   loops : stretch list;
   bodies : stretch list;
   loop_bodies : loop_body list;

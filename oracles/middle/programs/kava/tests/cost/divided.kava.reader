@@ -60,7 +60,6 @@ uses	42	{name="thirds", index=174, line=27, column=36, role=Read, code=Ordinary}
 constants	2
 constants	0	20
 constants	1	100
-ghost_names	0
 loops	2
 loops	0	{first=38, past=61}
 loops	1	{first=118, past=141}

@@ -16,7 +16,6 @@ uses	7	{name="said", index=33, line=9, column=1, role=Updated, code=Ordinary}
 uses	8	{name="print_line", index=37, line=10, column=1, role=Read, code=Ordinary}
 uses	9	{name="said", index=39, line=10, column=12, role=Read, code=Ordinary}
 constants	0
-ghost_names	0
 loops	0
 bodies	1
 bodies	0	{first=18, past=21}

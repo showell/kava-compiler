@@ -59,7 +59,6 @@ uses	39	{name="widened", index=158, line=25, column=15, role=Read, code=Ordinary
 uses	40	{name="print_line", index=165, line=26, column=1, role=Read, code=Ordinary}
 uses	41	{name="go", index=168, line=26, column=15, role=Read, code=Ordinary}
 constants	0
-ghost_names	0
 loops	2
 loops	0	{first=57, past=92}
 loops	1	{first=113, past=151}

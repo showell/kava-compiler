@@ -314,7 +314,6 @@ uses	308	{name="print_line", index=1026, line=139, column=1, role=Read, code=Ord
 uses	309	{name="local", index=1029, line=139, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	950
-ghost_names	0
 loops	13
 loops	0	{first=31, past=54}
 loops	1	{first=63, past=86}

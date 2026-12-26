@@ -52,7 +52,7 @@ let handed_name st ~is_whole ~fix =
   let from = S.at st in
   let named = Tokens.next from in
   let name = match (S.token_at st named).kind with Name word when is_whole -> word | _ -> S.refuse st fix in
-  (match S.code st with Ordinary -> () | Ghostly | Clausal -> S.refuse st "a ghost or a clause can't hand a value over");
+  (match S.code st with Ordinary -> () | Clausal -> S.refuse st "a clause can't hand a value over");
   S.add_use st ~index:named ~name ~role:Handed;
   S.set_place st (Tokens.plus from 2)
 
@@ -73,13 +73,13 @@ let lending_for_change st =
     | Name word, Punct ("," | ")") -> word
     | _ -> S.refuse st (Shared_refusal.refusal_text Inout_argument_name)
   in
-  (match S.code st with Ordinary -> () | Ghostly | Clausal -> S.refuse st "a ghost or a clause can't lend a value for change");
+  (match S.code st with Ordinary -> () | Clausal -> S.refuse st "a clause can't lend a value for change");
   S.add_use st ~index:named ~name ~role:Read;
   S.set_place st (Tokens.plus from 2)
 
 let owned_marked st =
   let from = S.at st in
-  (match S.code st with Ordinary -> () | Ghostly | Clausal -> S.refuse st "a ghost or a clause can't declare an owned value");
+  (match S.code st with Ordinary -> () | Clausal -> S.refuse st "a clause can't declare an owned value");
   let name_index = Tokens.plus from 2 in
   let is_named : bool = match (S.token_at st name_index).kind with Name word -> not (Reader_words.is_keyword word) | _ -> false in
   if not is_named then S.refuse st (Shared_refusal.refusal_text Owned_declares_name)

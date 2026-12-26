@@ -8,7 +8,6 @@ uses	2	{name="o", index=14, line=4, column=1, role=Read, code=Ordinary}
 uses	3	{name="f", index=16, line=4, column=3, role=Field, code=Ordinary}
 constants	1
 constants	0	1
-ghost_names	0
 loops	0
 bodies	0
 loop_bodies	0

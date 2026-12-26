@@ -16,7 +16,6 @@ uses	10	{name="keep", index=42, line=11, column=15, role=Read, code=Ordinary}
 uses	11	{name="x", index=45, line=11, column=24, role=Handed, code=Ordinary}
 constants	1
 constants	0	14
-ghost_names	0
 loops	0
 bodies	1
 bodies	0	{first=7, past=12}

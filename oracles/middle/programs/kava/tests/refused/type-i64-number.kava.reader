@@ -12,7 +12,6 @@ uses	4	{name="x", index=17, line=6, column=15, role=Read, code=Ordinary}
 constants	2
 constants	0	1
 constants	1	8
-ghost_names	0
 loops	0
 bodies	0
 loop_bodies	0

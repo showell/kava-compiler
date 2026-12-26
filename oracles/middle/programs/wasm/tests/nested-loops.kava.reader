@@ -48,7 +48,6 @@ uses	42	{name="count", index=207, line=32, column=3, role=Updated, code=Ordinary
 uses	43	{name="print_line", index=212, line=34, column=1, role=Read, code=Ordinary}
 uses	44	{name="count", index=215, line=34, column=15, role=Read, code=Ordinary}
 constants	0
-ghost_names	0
 loops	5
 loops	0	{first=22, past=77}
 loops	1	{first=7, past=78}

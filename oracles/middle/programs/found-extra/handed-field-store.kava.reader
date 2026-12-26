@@ -13,7 +13,6 @@ uses	7	{name="o", index=29, line=6, column=15, role=Read, code=Ordinary}
 uses	8	{name="k", index=31, line=6, column=17, role=Field, code=Ordinary}
 constants	1
 constants	0	11
-ghost_names	0
 loops	0
 bodies	0
 loop_bodies	0

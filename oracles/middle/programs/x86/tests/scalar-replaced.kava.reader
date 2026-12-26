@@ -308,7 +308,6 @@ constants	16	788
 constants	17	876
 constants	18	902
 constants	19	1022
-ghost_names	0
 loops	6
 loops	0	{first=383, past=402}
 loops	1	{first=529, past=567}

@@ -67,7 +67,6 @@ uses	41	{name="scan", index=180, line=23, column=15, role=Read, code=Ordinary}
 uses	42	{name="helper", index=185, line=23, column=26, role=Read, code=Ordinary}
 uses	43	{name="rows", index=189, line=23, column=38, role=Read, code=Ordinary}
 constants	0
-ghost_names	0
 loops	2
 loops	0	{first=26, past=45}
 loops	1	{first=135, past=154}

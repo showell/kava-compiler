@@ -30,7 +30,6 @@ uses	17	{name="run", index=70, line=14, column=10, role=Read, code=Ordinary}
 uses	18	{name="print_line", index=73, line=17, column=1, role=Read, code=Ordinary}
 uses	19	{name="stepped", index=76, line=17, column=15, role=Read, code=Ordinary}
 constants	0
-ghost_names	0
 loops	1
 loops	0	{first=37, past=69}
 bodies	2

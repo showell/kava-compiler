@@ -25,7 +25,6 @@ uses	12	{name="b", index=47, line=5, column=29, role=Read, code=Ordinary}
 uses	13	{name="print_line", index=52, line=7, column=1, role=Read, code=Ordinary}
 uses	14	{name="share", index=55, line=7, column=15, role=Read, code=Ordinary}
 constants	0
-ghost_names	0
 loops	0
 bodies	2
 bodies	0	{first=14, past=17}

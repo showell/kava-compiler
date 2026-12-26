@@ -124,7 +124,6 @@ uses	118	{name="nan", index=573, line=80, column=110, role=Read, code=Ordinary}
 constants	2
 constants	0	1
 constants	1	337
-ghost_names	0
 loops	3
 loops	0	{first=256, past=283}
 loops	1	{first=241, past=290}

@@ -249,7 +249,6 @@ uses	243	{name="nested", index=806, line=107, column=15, role=Read, code=Ordinar
 uses	244	{name="point", index=808, line=107, column=22, role=Read, code=Ordinary}
 constants	1
 constants	0	231
-ghost_names	0
 loops	9
 loops	0	{first=28, past=74}
 loops	1	{first=151, past=218}

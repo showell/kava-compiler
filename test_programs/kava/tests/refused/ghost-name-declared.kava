@@ -1,6 +1,0 @@
-ghost let seen = 0;
-function count(xs) {
-  ghost seen += xs.length;
-  for (const seen of xs) print_line(`${seen}`);
-}
-count([1]);

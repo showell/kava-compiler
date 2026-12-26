@@ -19,7 +19,6 @@ uses	13	{name="sorted", index=61, line=19, column=15, role=Read, code=Ordinary}
 uses	14	{name="handed", index=65, line=19, column=27, role=Read, code=Ordinary}
 constants	1
 constants	0	19
-ghost_names	0
 loops	0
 bodies	3
 bodies	0	{first=7, past=12}

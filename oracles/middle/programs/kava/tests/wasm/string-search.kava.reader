@@ -48,7 +48,6 @@ uses	41	{name="index_of_starting_at", index=192, line=8, column=121, role=Read, 
 uses	42	{name="t", index=194, line=8, column=142, role=Read, code=Ordinary}
 constants	1
 constants	0	1
-ghost_names	0
 loops	0
 bodies	0
 loop_bodies	0

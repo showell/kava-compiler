@@ -28,7 +28,6 @@ uses	22	{name="inc", index=85, line=13, column=60, role=Read, code=Ordinary}
 uses	23	{name="main", index=90, line=16, column=1, role=Read, code=Ordinary}
 constants	1
 constants	0	52
-ghost_names	0
 loops	1
 loops	0	{first=22, past=51}
 bodies	2

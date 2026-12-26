@@ -19,7 +19,6 @@ uses	13	{name="index_of_starting_at", index=57, line=8, column=15, role=Read, co
 constants	2
 constants	0	1
 constants	1	34
-ghost_names	0
 loops	0
 bodies	1
 bodies	0	{first=14, past=15}

@@ -7,7 +7,6 @@ uses	1	{name="print_line", index=5, line=4, column=1, role=Read, code=Ordinary}
 uses	2	{name="repeat", index=10, line=4, column=22, role=Field, code=Ordinary}
 uses	3	{name="length", index=15, line=4, column=40, role=Field, code=Ordinary}
 constants	0
-ghost_names	0
 loops	0
 bodies	0
 loop_bodies	0

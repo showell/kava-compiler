@@ -21,7 +21,6 @@ uses	10	{name="draw", index=49, line=14, column=24, role=Read, code=Ordinary}
 constants	2
 constants	0	17
 constants	1	27
-ghost_names	0
 loops	0
 bodies	2
 bodies	0	{first=10, past=15}

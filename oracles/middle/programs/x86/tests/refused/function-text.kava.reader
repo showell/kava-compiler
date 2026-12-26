@@ -7,7 +7,6 @@ uses	1	{name="print_line", index=8, line=3, column=1, role=Read, code=Ordinary}
 uses	2	{name="f", index=12, line=3, column=17, role=Read, code=Ordinary}
 constants	1
 constants	0	1
-ghost_names	0
 loops	0
 bodies	1
 bodies	0	{first=6, past=7}

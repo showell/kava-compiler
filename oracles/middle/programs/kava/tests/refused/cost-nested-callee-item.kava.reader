@@ -33,7 +33,6 @@ uses	20	{name="main", index=102, line=14, column=15, role=Read, code=Ordinary}
 constants	2
 constants	0	24
 constants	1	32
-ghost_names	0
 loops	2
 loops	0	{first=29, past=39}
 loops	1	{first=21, past=40}

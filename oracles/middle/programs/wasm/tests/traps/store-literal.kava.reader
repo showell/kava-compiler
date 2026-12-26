@@ -10,7 +10,6 @@ uses	3	{name="xs", index=21, line=3, column=15, role=Read, code=Ordinary}
 uses	4	{name="length", index=23, line=3, column=18, role=Field, code=Ordinary}
 constants	1
 constants	0	1
-ghost_names	0
 loops	0
 bodies	0
 loop_bodies	0

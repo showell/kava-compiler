@@ -20,7 +20,6 @@ uses	12	{name="people", index=70, line=11, column=15, role=Read, code=Ordinary}
 uses	13	{name="length", index=72, line=11, column=22, role=Field, code=Ordinary}
 constants	1
 constants	0	32
-ghost_names	0
 loops	0
 bodies	1
 bodies	0	{first=21, past=30}

@@ -77,7 +77,6 @@ uses	58	{name="join", index=275, line=40, column=21, role=Field, code=Ordinary}
 constants	2
 constants	0	154
 constants	1	215
-ghost_names	0
 loops	2
 loops	0	{first=151, past=162}
 loops	1	{first=212, past=223}

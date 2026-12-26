@@ -38,7 +38,6 @@ uses	26	{name="u", index=114, line=20, column=12, role=Read, code=Ordinary}
 uses	27	{name="print_line", index=117, line=21, column=1, role=Read, code=Ordinary}
 uses	28	{name="print_line", index=151, line=22, column=1, role=Read, code=Ordinary}
 constants	0
-ghost_names	0
 loops	3
 loops	0	{first=7, past=31}
 loops	1	{first=43, past=65}

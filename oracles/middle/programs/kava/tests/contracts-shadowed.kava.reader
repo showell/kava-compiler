@@ -47,7 +47,6 @@ uses	27	{name="byte", index=139, line=32, column=36, role=Read, code=Ordinary}
 uses	28	{name="digit16", index=144, line=32, column=47, role=Read, code=Ordinary}
 uses	29	{name="small", index=146, line=32, column=55, role=Read, code=Ordinary}
 constants	0
-ghost_names	0
 loops	0
 bodies	7
 bodies	0	{first=18, past=21}

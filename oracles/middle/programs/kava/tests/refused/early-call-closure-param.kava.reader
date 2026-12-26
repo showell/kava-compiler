@@ -18,7 +18,6 @@ uses	8	{name="K", index=41, line=8, column=7, role=Bound, code=Ordinary}
 constants	2
 constants	0	8
 constants	1	41
-ghost_names	0
 loops	0
 bodies	2
 bodies	0	{first=18, past=21}

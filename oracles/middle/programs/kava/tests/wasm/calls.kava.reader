@@ -59,7 +59,6 @@ uses	38	{name="triple", index=185, line=24, column=10, role=Bound, code=Ordinary
 uses	39	{name="x", index=187, line=24, column=17, role=Bound, code=Ordinary}
 uses	40	{name="x", index=197, line=25, column=14, role=Read, code=Ordinary}
 constants	0
-ghost_names	0
 loops	0
 bodies	6
 bodies	0	{first=10, past=15}

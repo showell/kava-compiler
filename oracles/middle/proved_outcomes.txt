@@ -150,7 +150,6 @@ oracles/middle/programs/kava/tests/cost/traced_open.kava	reads
 oracles/middle/programs/kava/tests/cost/typed_cliff.kava	reads
 oracles/middle/programs/kava/tests/cost/typed_counted.kava	reads
 oracles/middle/programs/kava/tests/cost/unclaimed.kava	reads
-oracles/middle/programs/kava/tests/edge-guard-ghost-unparsed.kava	reads
 oracles/middle/programs/kava/tests/edge-guard-inner-block.kava	reads
 oracles/middle/programs/kava/tests/edge-guard-later-declaration.kava	reads
 oracles/middle/programs/kava/tests/edge-guard-plain.kava	reads
@@ -563,9 +562,7 @@ oracles/middle/programs/kava/tests/refused/for-of-item.kava	refused alike
 oracles/middle/programs/kava/tests/refused/forward-call.kava	refused alike
 oracles/middle/programs/kava/tests/refused/forward-read.kava	refused alike
 oracles/middle/programs/kava/tests/refused/function-in-block.kava	refused alike
-oracles/middle/programs/kava/tests/refused/ghost-name-declared.kava	refused alike
-oracles/middle/programs/kava/tests/refused/ghost-read.kava	refused alike
-oracles/middle/programs/kava/tests/refused/ghost-writes-ordinary.kava	refused alike
+oracles/middle/programs/kava/tests/refused/ghost-code.kava	refused alike
 oracles/middle/programs/kava/tests/refused/handover-const-hidden.kava	refused alike
 oracles/middle/programs/kava/tests/refused/holes-a01_untyped_param_escape.kava	refused alike
 oracles/middle/programs/kava/tests/refused/holes-a03_comma_object.kava	refused alike
@@ -847,7 +844,6 @@ oracles/middle/programs/kava/tests/refused/type-compound-too-wide.kava	refused a
 oracles/middle/programs/kava/tests/refused/type-conversion-unknown.kava	refused alike
 oracles/middle/programs/kava/tests/refused/type-function-value.kava	refused alike
 oracles/middle/programs/kava/tests/refused/type-i64-number.kava	refused alike
-oracles/middle/programs/kava/tests/refused/type-in-ghost.kava	refused alike
 oracles/middle/programs/kava/tests/refused/type-infinity-number.kava	refused alike
 oracles/middle/programs/kava/tests/refused/type-integer-divide.kava	refused alike
 oracles/middle/programs/kava/tests/refused/type-item-read.kava	refused alike

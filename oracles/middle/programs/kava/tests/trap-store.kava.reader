@@ -29,7 +29,6 @@ uses	18	{name="put", index=79, line=10, column=15, role=Read, code=Ordinary}
 uses	19	{name="xs", index=81, line=10, column=19, role=Read, code=Ordinary}
 constants	1
 constants	0	34
-ghost_names	0
 loops	0
 bodies	1
 bodies	0	{first=20, past=32}

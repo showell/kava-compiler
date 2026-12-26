@@ -95,7 +95,6 @@ uses	75	{name="down", index=378, line=54, column=15, role=Read, code=Ordinary}
 uses	76	{name="down", index=380, line=54, column=23, role=Read, code=Ordinary}
 uses	77	{name="down", index=384, line=54, column=35, role=Read, code=Ordinary}
 constants	0
-ghost_names	0
 loops	6
 loops	0	{first=171, past=185}
 loops	1	{first=202, past=215}

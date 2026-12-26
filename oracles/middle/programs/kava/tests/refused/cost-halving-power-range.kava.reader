@@ -37,7 +37,6 @@ uses	25	{name="range", index=98, line=12, column=11, role=Read, code=Ordinary}
 uses	26	{name="n", index=100, line=12, column=17, role=Read, code=Ordinary}
 constants	1
 constants	0	55
-ghost_names	0
 loops	1
 loops	0	{first=47, past=86}
 bodies	2

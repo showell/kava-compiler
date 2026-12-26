@@ -19,7 +19,6 @@ uses	13	{name="b", index=48, line=7, column=27, role=Read, code=Ordinary}
 uses	14	{name="join", index=50, line=7, column=29, role=Field, code=Ordinary}
 constants	1
 constants	0	6
-ghost_names	0
 loops	0
 bodies	1
 bodies	0	{first=27, past=38}

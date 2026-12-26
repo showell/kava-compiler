@@ -17,7 +17,6 @@ uses	10	{name="XS", index=44, line=9, column=15, role=Read, code=Ordinary}
 uses	11	{name="length", index=46, line=9, column=18, role=Field, code=Ordinary}
 constants	1
 constants	0	1
-ghost_names	0
 loops	0
 bodies	2
 bodies	0	{first=16, past=22}

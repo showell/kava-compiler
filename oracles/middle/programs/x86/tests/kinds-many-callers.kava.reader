@@ -19,7 +19,6 @@ uses	13	{name="z", index=48, line=7, column=15, role=Read, code=Ordinary}
 uses	14	{name="same", index=50, line=7, column=20, role=Read, code=Ordinary}
 uses	15	{name="z", index=52, line=7, column=25, role=Read, code=Ordinary}
 constants	0
-ghost_names	0
 loops	0
 bodies	1
 bodies	0	{first=6, past=9}

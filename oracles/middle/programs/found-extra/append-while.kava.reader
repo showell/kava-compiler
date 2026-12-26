@@ -14,7 +14,6 @@ uses	8	{name="s", index=33, line=9, column=10, role=Read, code=Ordinary}
 uses	9	{name="print_line", index=36, line=11, column=1, role=Read, code=Ordinary}
 uses	10	{name="grow", index=39, line=11, column=15, role=Read, code=Ordinary}
 constants	0
-ghost_names	0
 loops	1
 loops	0	{first=17, past=32}
 bodies	1

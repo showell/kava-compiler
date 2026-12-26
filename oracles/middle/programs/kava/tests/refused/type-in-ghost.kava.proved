@@ -1,2 +1,0 @@
-kava-proved 1
-refused	enforced-only	1	12	a type (`: i32`) isn't enforced yet, so a program can't use it

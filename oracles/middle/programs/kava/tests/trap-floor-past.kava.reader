@@ -23,7 +23,6 @@ uses	13	{name="floor32", index=56, line=10, column=15, role=Read, code=Ordinary}
 uses	14	{name="least", index=58, line=10, column=23, role=Read, code=Ordinary}
 constants	1
 constants	0	24
-ghost_names	0
 loops	0
 bodies	1
 bodies	0	{first=14, past=22}

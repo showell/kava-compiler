@@ -9,7 +9,6 @@ uses	3	{name="print_line", index=17, line=5, column=1, role=Read, code=Ordinary}
 uses	4	{name="searched", index=20, line=5, column=15, role=Read, code=Ordinary}
 uses	5	{name="index_of_starting_at", index=22, line=5, column=24, role=Read, code=Ordinary}
 constants	0
-ghost_names	0
 loops	0
 bodies	1
 bodies	0	{first=6, past=16}

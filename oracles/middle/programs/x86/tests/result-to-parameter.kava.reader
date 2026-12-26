@@ -47,7 +47,6 @@ uses	41	{name="shout", index=166, line=31, column=24, role=Read, code=Ordinary}
 uses	42	{name="never", index=172, line=31, column=51, role=Read, code=Ordinary}
 constants	1
 constants	0	63
-ghost_names	0
 loops	2
 loops	0	{first=60, past=76}
 loops	1	{first=109, past=161}

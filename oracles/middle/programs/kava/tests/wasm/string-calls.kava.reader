@@ -102,7 +102,6 @@ uses	76	{name="greet", index=325, line=35, column=31, role=Read, code=Ordinary}
 uses	77	{name="twice", index=327, line=35, column=37, role=Read, code=Ordinary}
 uses	78	{name="length", index=333, line=35, column=52, role=Field, code=Ordinary}
 constants	0
-ghost_names	0
 loops	2
 loops	0	{first=89, past=109}
 loops	1	{first=281, past=306}

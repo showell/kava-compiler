@@ -34,7 +34,6 @@ uses	20	{name="count_from", index=87, line=13, column=15, role=Read, code=Ordina
 uses	21	{name="print_line", index=100, line=14, column=1, role=Read, code=Ordinary}
 uses	22	{name="count_from", index=103, line=14, column=15, role=Read, code=Ordinary}
 constants	0
-ghost_names	0
 loops	1
 loops	0	{first=47, past=80}
 bodies	2

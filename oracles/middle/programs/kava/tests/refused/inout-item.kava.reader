@@ -25,7 +25,6 @@ uses	14	{name="ledgers", index=68, line=12, column=15, role=Read, code=Ordinary}
 uses	15	{name="sum", index=73, line=12, column=26, role=Field, code=Ordinary}
 constants	1
 constants	0	41
-ghost_names	0
 loops	0
 bodies	1
 bodies	0	{first=24, past=39}

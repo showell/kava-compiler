@@ -81,7 +81,6 @@ constants	1	57
 constants	2	142
 constants	3	165
 constants	4	182
-ghost_names	0
 loops	2
 loops	0	{first=23, past=98}
 loops	1	{first=126, past=222}

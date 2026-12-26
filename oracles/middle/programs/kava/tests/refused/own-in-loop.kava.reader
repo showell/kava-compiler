@@ -13,7 +13,6 @@ uses	7	{name="i", index=34, line=3, column=26, role=Updated, code=Ordinary}
 uses	8	{name="keep", index=37, line=4, column=3, role=Read, code=Ordinary}
 uses	9	{name="xs", index=40, line=4, column=12, role=Handed, code=Ordinary}
 constants	0
-ghost_names	0
 loops	1
 loops	0	{first=22, past=44}
 bodies	1

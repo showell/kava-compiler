@@ -19,7 +19,6 @@ uses	13	{name="fib", index=54, line=8, column=15, role=Read, code=Ordinary}
 uses	14	{name="print_line", index=61, line=9, column=1, role=Read, code=Ordinary}
 uses	15	{name="fib", index=64, line=9, column=15, role=Read, code=Ordinary}
 constants	0
-ghost_names	0
 loops	0
 bodies	1
 bodies	0	{first=6, past=30}

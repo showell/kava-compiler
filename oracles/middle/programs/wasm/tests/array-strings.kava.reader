@@ -80,7 +80,6 @@ constants	2	195
 constants	3	215
 constants	4	239
 constants	5	254
-ghost_names	0
 loops	4
 loops	0	{first=13, past=52}
 loops	1	{first=68, past=91}

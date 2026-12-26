@@ -14,7 +14,7 @@ let is_member_dot (kind : Lexer.token_kind) : bool = match kind with Punct ("." 
 
 let record_site st =
   match S.code st with
-  | Ghostly | Clausal -> ()
+  | Clausal -> ()
   | Ordinary -> (
     let at = S.at st in
     let current = S.token st in
@@ -32,7 +32,7 @@ let record_site st =
     | _ -> ())
 
 let spread_met st =
-  (match S.code st with Ordinary -> add_charged st Spread | Ghostly | Clausal -> ());
+  (match S.code st with Ordinary -> add_charged st Spread | Clausal -> ());
   S.advance st
 
 let drop_pattern_spreads st ~opener ~sites_mark =
@@ -64,10 +64,6 @@ let name_met st word =
     else Read
   in
   S.add_use st ~index:at ~name:word ~role
-
-let bound_names st ~uses_mark =
-  let added = S.added_since (S.building st).uses ~mark:uses_mark in
-  List.filter_map (fun (met : Reader_facts.use) -> if met.role = Bound then Some met.name else None) added
 
 let bound_name st =
   match (S.token st).kind with

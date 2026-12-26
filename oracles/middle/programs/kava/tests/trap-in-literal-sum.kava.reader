@@ -28,7 +28,6 @@ uses	16	{name="print_line", index=89, line=15, column=1, role=Read, code=Ordinar
 uses	17	{name="doubled", index=92, line=15, column=15, role=Read, code=Ordinary}
 uses	18	{name="doubled", index=97, line=15, column=29, role=Read, code=Ordinary}
 constants	0
-ghost_names	0
 loops	1
 loops	0	{first=17, past=49}
 bodies	2

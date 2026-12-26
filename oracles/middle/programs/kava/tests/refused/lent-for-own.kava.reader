@@ -11,7 +11,6 @@ uses	5	{name="print_line", index=23, line=3, column=1, role=Read, code=Ordinary}
 uses	6	{name="keep", index=26, line=3, column=15, role=Read, code=Ordinary}
 uses	7	{name="items", index=29, line=3, column=25, role=Read, code=Ordinary}
 constants	0
-ghost_names	0
 loops	0
 bodies	1
 bodies	0	{first=7, past=12}

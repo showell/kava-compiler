@@ -9,7 +9,6 @@ uses	3	{name="sort", index=14, line=3, column=21, role=Field, code=Ordinary}
 uses	4	{name="join", index=18, line=3, column=28, role=Field, code=Ordinary}
 constants	1
 constants	0	1
-ghost_names	0
 loops	0
 bodies	0
 loop_bodies	0

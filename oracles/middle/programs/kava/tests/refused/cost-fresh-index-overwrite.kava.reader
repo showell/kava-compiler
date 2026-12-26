@@ -50,7 +50,6 @@ uses	35	{name="f", index=142, line=16, column=15, role=Read, code=Ordinary}
 constants	2
 constants	0	20
 constants	1	112
-ghost_names	0
 loops	4
 loops	0	{first=29, past=54}
 loops	1	{first=71, past=101}

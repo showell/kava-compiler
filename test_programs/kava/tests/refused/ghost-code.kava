@@ -1,4 +1,3 @@
 let balance = 10;
 ghost let audited = 0;
-ghost { balance = 0; audited = 1; }
 print_line(`${balance}`);

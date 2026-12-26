@@ -23,7 +23,6 @@ uses	11	{name="n", index=54, line=8, column=11, role=Read, code=Ordinary}
 uses	12	{name="print_line", index=58, line=11, column=1, role=Read, code=Ordinary}
 uses	13	{name="scan", index=61, line=11, column=15, role=Read, code=Ordinary}
 constants	0
-ghost_names	0
 loops	1
 loops	0	{first=22, past=42}
 bodies	2

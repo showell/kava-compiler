@@ -8,7 +8,6 @@ uses	2	{name="Number", index=8, line=5, column=31, role=Read, code=Ordinary}
 uses	3	{name="print_line", index=15, line=6, column=1, role=Read, code=Ordinary}
 uses	4	{name="Number", index=18, line=6, column=15, role=Read, code=Ordinary}
 constants	0
-ghost_names	0
 loops	0
 bodies	0
 loop_bodies	0

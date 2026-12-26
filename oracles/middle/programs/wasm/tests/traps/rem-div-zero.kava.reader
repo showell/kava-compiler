@@ -26,7 +26,6 @@ uses	15	{name="split", index=58, line=9, column=15, role=Read, code=Ordinary}
 constants	2
 constants	0	15
 constants	1	24
-ghost_names	0
 loops	0
 bodies	1
 bodies	0	{first=14, past=42}

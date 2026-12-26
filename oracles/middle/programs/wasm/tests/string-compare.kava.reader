@@ -30,7 +30,6 @@ uses	24	{name="b", index=143, line=16, column=9, role=Read, code=Ordinary}
 uses	25	{name="print_line", index=149, line=18, column=5, role=Read, code=Ordinary}
 uses	26	{name="print_line", index=159, line=21, column=5, role=Read, code=Ordinary}
 constants	0
-ghost_names	0
 loops	1
 loops	0	{first=93, past=134}
 bodies	0

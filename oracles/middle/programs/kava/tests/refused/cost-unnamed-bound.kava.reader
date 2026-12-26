@@ -30,7 +30,6 @@ uses	17	{name="n", index=69, line=8, column=17, role=Read, code=Ordinary}
 uses	18	{name="range", index=72, line=8, column=21, role=Read, code=Ordinary}
 uses	19	{name="n", index=74, line=8, column=27, role=Read, code=Ordinary}
 constants	0
-ghost_names	0
 loops	1
 loops	0	{first=34, past=55}
 bodies	2

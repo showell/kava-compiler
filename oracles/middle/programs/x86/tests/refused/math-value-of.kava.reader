@@ -28,7 +28,6 @@ uses	22	{name="items", index=84, line=19, column=27, role=Read, code=Ordinary}
 uses	23	{name="length", index=86, line=19, column=33, role=Field, code=Ordinary}
 constants	1
 constants	0	44
-ghost_names	0
 loops	1
 loops	0	{first=11, past=39}
 bodies	2

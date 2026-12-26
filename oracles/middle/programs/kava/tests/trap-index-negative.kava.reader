@@ -27,7 +27,6 @@ uses	15	{name="down", index=62, line=10, column=15, role=Read, code=Ordinary}
 uses	16	{name="print_line", index=79, line=11, column=1, role=Read, code=Ordinary}
 uses	17	{name="down", index=82, line=11, column=15, role=Read, code=Ordinary}
 constants	0
-ghost_names	0
 loops	1
 loops	0	{first=27, past=55}
 bodies	1

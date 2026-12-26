@@ -10,7 +10,6 @@ uses	4	{name="a", index=12, line=3, column=10, role=Read, code=Ordinary}
 uses	5	{name="print_line", index=16, line=5, column=1, role=Read, code=Ordinary}
 uses	6	{name="slice", index=21, line=5, column=20, role=Field, code=Ordinary}
 constants	0
-ghost_names	0
 loops	0
 bodies	1
 bodies	0	{first=11, past=14}

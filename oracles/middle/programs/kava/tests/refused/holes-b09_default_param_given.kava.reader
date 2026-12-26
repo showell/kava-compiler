@@ -21,7 +21,6 @@ uses	14	{name="length", index=63, line=12, column=18, role=Field, code=Ordinary}
 constants	2
 constants	0	1
 constants	1	32
-ghost_names	0
 loops	0
 bodies	2
 bodies	0	{first=18, past=25}

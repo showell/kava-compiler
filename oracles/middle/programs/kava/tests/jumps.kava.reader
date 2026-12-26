@@ -42,7 +42,6 @@ uses	29	{name="i", index=154, line=26, column=11, role=Read, code=Ordinary}
 uses	30	{name="print_line", index=157, line=28, column=1, role=Read, code=Ordinary}
 uses	31	{name="kept", index=160, line=28, column=15, role=Read, code=Ordinary}
 constants	0
-ghost_names	0
 loops	4
 loops	0	{first=26, past=75}
 loops	1	{first=9, past=76}

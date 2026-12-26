@@ -22,7 +22,6 @@ uses	15	{name="o", index=56, line=10, column=23, role=Read, code=Ordinary}
 uses	16	{name="length", index=58, line=10, column=25, role=Field, code=Ordinary}
 constants	1
 constants	0	39
-ghost_names	0
 loops	1
 loops	0	{first=17, past=34}
 bodies	1

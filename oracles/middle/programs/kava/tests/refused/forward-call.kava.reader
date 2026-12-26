@@ -14,7 +14,6 @@ uses	5	{name="report", index=30, line=8, column=1, role=Read, code=Ordinary}
 uses	6	{name="base", index=35, line=9, column=7, role=Bound, code=Ordinary}
 constants	1
 constants	0	35
-ghost_names	0
 loops	0
 bodies	2
 bodies	0	{first=7, past=16}

@@ -11,7 +11,6 @@ uses	5	{name="f", index=25, line=6, column=23, role=Read, code=Ordinary}
 uses	6	{name="f", index=30, line=6, column=31, role=Read, code=Ordinary}
 uses	7	{name="f", index=37, line=6, column=45, role=Read, code=Ordinary}
 constants	0
-ghost_names	0
 loops	0
 bodies	1
 bodies	0	{first=6, past=16}

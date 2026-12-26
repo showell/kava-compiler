@@ -57,7 +57,6 @@ uses	51	{name="slice", index=198, line=9, column=162, role=Field, code=Ordinary}
 uses	52	{name="length", index=204, line=9, column=174, role=Field, code=Ordinary}
 constants	1
 constants	0	1
-ghost_names	0
 loops	0
 bodies	0
 loop_bodies	0

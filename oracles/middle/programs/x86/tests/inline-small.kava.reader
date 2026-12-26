@@ -140,7 +140,6 @@ uses	134	{name="nudge", index=404, line=67, column=31, role=Read, code=Ordinary}
 uses	135	{name="nudge", index=409, line=67, column=43, role=Read, code=Ordinary}
 uses	136	{name="main", index=417, line=70, column=1, role=Read, code=Ordinary}
 constants	0
-ghost_names	0
 loops	2
 loops	0	{first=123, past=158}
 loops	1	{first=173, past=362}

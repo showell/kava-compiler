@@ -19,7 +19,6 @@ uses	10	{name="items", index=53, line=8, column=37, role=Field, code=Ordinary}
 uses	11	{name="main", index=61, line=10, column=1, role=Read, code=Ordinary}
 constants	1
 constants	0	19
-ghost_names	0
 loops	0
 bodies	1
 bodies	0	{first=18, past=60}

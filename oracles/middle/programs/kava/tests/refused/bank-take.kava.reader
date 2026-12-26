@@ -24,7 +24,6 @@ uses	14	{name="accounts", index=77, line=14, column=1, role=Read, code=Ordinary}
 uses	15	{name="push", index=79, line=14, column=10, role=Field, code=Ordinary}
 uses	16	{name="payee", index=82, line=14, column=19, role=Handed, code=Ordinary}
 constants	0
-ghost_names	0
 loops	0
 bodies	0
 loop_bodies	0

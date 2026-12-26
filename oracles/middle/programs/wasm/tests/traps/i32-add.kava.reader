@@ -23,7 +23,6 @@ uses	11	{name="b", index=49, line=4, column=46, role=Read, code=Ordinary}
 uses	12	{name="print_line", index=52, line=5, column=1, role=Read, code=Ordinary}
 uses	13	{name="g", index=55, line=5, column=15, role=Read, code=Ordinary}
 constants	0
-ghost_names	0
 loops	0
 bodies	2
 bodies	0	{first=14, past=19}

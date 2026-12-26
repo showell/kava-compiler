@@ -29,7 +29,6 @@ uses	17	{name="print_line", index=81, line=11, column=1, role=Read, code=Ordinar
 uses	18	{name="spans", index=84, line=11, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	29
-ghost_names	0
 loops	2
 loops	0	{first=34, past=53}
 loops	1	{first=26, past=54}

@@ -33,7 +33,6 @@ uses	20	{name="n", index=79, line=8, column=27, role=Read, code=Ordinary}
 uses	21	{name="print_line", index=84, line=10, column=1, role=Read, code=Ordinary}
 uses	22	{name="f", index=87, line=10, column=15, role=Read, code=Ordinary}
 constants	0
-ghost_names	0
 loops	1
 loops	0	{first=39, past=56}
 bodies	2

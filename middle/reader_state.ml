@@ -2,7 +2,6 @@ type building = {
   strip_cuts : Reader_facts.cut list;
   uses : Reader_facts.use list;
   constants : Tokens.index list;
-  ghost_names : string list;
   loops : Reader_facts.stretch list;
   bodies : Reader_facts.stretch list;
   loop_bodies : Reader_facts.loop_body list;
@@ -22,7 +21,7 @@ type building = {
 
 let nothing_built =
   {
-    strip_cuts = []; uses = []; constants = []; ghost_names = [];
+    strip_cuts = []; uses = []; constants = [];
     loops = []; bodies = []; loop_bodies = []; sites = []; cost_claims = [];
     sized_functions = []; declared_functions = []; bodies_typed = [];
     owned_results = []; drafted = []; contracted_functions = []; typed_names = []; signatures = []; typed_parameters = [];
@@ -116,12 +115,12 @@ let added_since current ~mark =
 let add_cuts st cuts =
   match st.code with
   | Ordinary -> record st (fun b -> { b with strip_cuts = List.fold_left (fun newest_first cut -> Reader_facts.Cut_for_both cut :: newest_first) b.strip_cuts cuts })
-  | Ghostly | Clausal -> ()
+  | Clausal -> ()
 
 let add_vm_cuts st cuts =
   match st.code with
   | Ordinary -> record st (fun b -> { b with strip_cuts = List.fold_left (fun newest_first cut -> Reader_facts.Cut_for_vm cut :: newest_first) b.strip_cuts cuts })
-  | Ghostly | Clausal -> ()
+  | Clausal -> ()
 
 let delete_stretch st (stretch : Reader_facts.stretch) =
   let bytes = { Edits.start = Tokens.start_offset st.tokens stretch.first; stop = Tokens.end_offset st.tokens (Tokens.previous stretch.past) } in
@@ -131,16 +130,12 @@ let delete_vm_stretch st (stretch : Reader_facts.stretch) =
   let bytes = { Edits.start = Tokens.start_offset st.tokens stretch.first; stop = Tokens.end_offset st.tokens (Tokens.previous stretch.past) } in
   add_vm_cuts st [ Edits.deletion st.text bytes Edits.Spaces_before ]
 
-let delete_ghost st keyword =
-  let start = Tokens.start_offset st.tokens keyword in
-  add_cuts st [ Edits.deletion st.text { start; stop = Tokens.end_offset st.tokens (Tokens.previous st.at) } Edits.Spaces_after ]
-
 let add_use st ~index ~name ~role =
   let met = { Reader_facts.name; index; role; code = st.code } in
   record st (fun b -> { b with uses = met :: b.uses })
 
 let add_loop_body st ~(code : Reader_facts.code) body =
-  match code with Ordinary -> record st (fun b -> { b with loop_bodies = body :: b.loop_bodies }) | Ghostly | Clausal -> ()
+  match code with Ordinary -> record st (fun b -> { b with loop_bodies = body :: b.loop_bodies }) | Clausal -> ()
 
 let open_frame st = st.function_depth <- st.function_depth + 1
 
@@ -164,8 +159,7 @@ let facts st : Reader_facts.t =
   let b = st.building in
   {
     file = st.file; tokens = st.tokens; text = st.text; aliases = st.aliases; strip_cuts = List.rev b.strip_cuts;
-    uses = List.rev b.uses; constants = List.rev b.constants; ghost_names = List.rev b.ghost_names;
-    loops = List.rev b.loops; bodies = List.rev b.bodies; loop_bodies = List.rev b.loop_bodies;
+    uses = List.rev b.uses; constants = List.rev b.constants;    loops = List.rev b.loops; bodies = List.rev b.bodies; loop_bodies = List.rev b.loop_bodies;
     sites = List.rev b.sites; cost_claims = List.rev b.cost_claims;
     sized_functions = List.rev b.sized_functions; declared_functions = List.rev b.declared_functions;
     bodies_typed = List.rev b.bodies_typed;

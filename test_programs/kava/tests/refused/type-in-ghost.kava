@@ -1,2 +1,0 @@
-ghost let n: i32 = 1;
-print_line(`${1}`);

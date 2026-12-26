@@ -40,7 +40,6 @@ uses	34	{name="sum", index=288, line=22, column=50, role=Read, code=Ordinary}
 uses	35	{name="sum", index=292, line=22, column=63, role=Read, code=Ordinary}
 constants	1
 constants	0	151
-ghost_names	0
 loops	2
 loops	0	{first=156, past=182}
 loops	1	{first=253, past=275}

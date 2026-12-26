@@ -4,7 +4,6 @@ strip_edits	0
 uses	1
 uses	0	{name="push", index=6, line=2, column=8, role=Field, code=Ordinary}
 constants	0
-ghost_names	0
 loops	0
 bodies	0
 loop_bodies	0

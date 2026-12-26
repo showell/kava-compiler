@@ -130,7 +130,6 @@ uses	90	{name="print_line", index=420, line=62, column=1, role=Read, code=Ordina
 uses	91	{name="leaves", index=423, line=62, column=15, role=Read, code=Ordinary}
 uses	92	{name="leaf", index=428, line=62, column=28, role=Read, code=Ordinary}
 constants	0
-ghost_names	0
 loops	2
 loops	0	{first=200, past=212}
 loops	1	{first=253, past=283}

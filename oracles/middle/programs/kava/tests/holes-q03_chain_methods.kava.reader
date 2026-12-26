@@ -19,7 +19,6 @@ uses	10	{name="print_line", index=39, line=6, column=1, role=Read, code=Ordinary
 uses	11	{name="grow", index=42, line=6, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	20
-ghost_names	0
 loops	0
 bodies	1
 bodies	0	{first=12, past=38}

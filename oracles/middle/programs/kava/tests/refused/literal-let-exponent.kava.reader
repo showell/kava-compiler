@@ -9,7 +9,6 @@ uses	2	{name="i", index=9, line=3, column=5, role=Read, code=Ordinary}
 uses	3	{name="print_line", index=13, line=4, column=1, role=Read, code=Ordinary}
 uses	4	{name="i", index=16, line=4, column=15, role=Read, code=Ordinary}
 constants	0
-ghost_names	0
 loops	0
 bodies	0
 loop_bodies	0

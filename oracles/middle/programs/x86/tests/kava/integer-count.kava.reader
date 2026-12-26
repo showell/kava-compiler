@@ -11,7 +11,6 @@ uses	3	{name="n", index=13, line=7, column=14, role=Read, code=Ordinary}
 uses	4	{name="print_line", index=16, line=9, column=1, role=Read, code=Ordinary}
 uses	5	{name="sq", index=19, line=9, column=15, role=Read, code=Ordinary}
 constants	0
-ghost_names	0
 loops	0
 bodies	1
 bodies	0	{first=10, past=15}

@@ -34,7 +34,6 @@ uses	24	{name="join", index=97, line=13, column=39, role=Field, code=Ordinary}
 uses	25	{name="main", index=105, line=15, column=1, role=Read, code=Ordinary}
 constants	1
 constants	0	1
-ghost_names	0
 loops	0
 bodies	2
 bodies	0	{first=25, past=42}

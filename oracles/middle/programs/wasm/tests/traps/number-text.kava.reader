@@ -11,7 +11,6 @@ uses	4	{name="Number", index=14, line=5, column=15, role=Read, code=Ordinary}
 uses	5	{name="args", index=16, line=5, column=22, role=Read, code=Ordinary}
 constants	1
 constants	0	1
-ghost_names	0
 loops	0
 bodies	0
 loop_bodies	0

@@ -121,7 +121,6 @@ uses	80	{name="down_to_length", index=381, line=58, column=15, role=Read, code=O
 uses	81	{name="down_plus", index=392, line=58, column=44, role=Read, code=Ordinary}
 constants	1
 constants	0	161
-ghost_names	0
 loops	5
 loops	0	{first=28, past=49}
 loops	1	{first=99, past=120}

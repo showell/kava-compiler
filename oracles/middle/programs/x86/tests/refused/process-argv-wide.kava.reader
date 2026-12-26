@@ -7,7 +7,6 @@ uses	1	{name="process", index=3, line=5, column=15, role=Read, code=Ordinary}
 uses	2	{name="argv", index=5, line=5, column=23, role=Field, code=Ordinary}
 uses	3	{name="length", index=10, line=5, column=31, role=Field, code=Ordinary}
 constants	0
-ghost_names	0
 loops	0
 bodies	0
 loop_bodies	0

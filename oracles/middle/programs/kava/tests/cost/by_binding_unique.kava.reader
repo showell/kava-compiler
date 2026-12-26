@@ -45,7 +45,6 @@ uses	27	{name="n", index=121, line=23, column=17, role=Read, code=Ordinary}
 uses	28	{name="print_line", index=126, line=25, column=1, role=Read, code=Ordinary}
 uses	29	{name="main", index=129, line=25, column=15, role=Read, code=Ordinary}
 constants	0
-ghost_names	0
 loops	1
 loops	0	{first=73, past=107}
 bodies	5

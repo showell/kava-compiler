@@ -9,7 +9,6 @@ uses	2	{name="math_min", index=10, line=2, column=15, role=Read, code=Ordinary}
 uses	3	{name="a", index=12, line=2, column=24, role=Read, code=Ordinary}
 constants	1
 constants	0	1
-ghost_names	0
 loops	0
 bodies	0
 loop_bodies	0

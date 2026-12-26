@@ -33,7 +33,6 @@ uses	19	{name="print_line", index=86, line=14, column=1, role=Read, code=Ordinar
 uses	20	{name="spin", index=89, line=14, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	31
-ghost_names	0
 loops	1
 loops	0	{first=41, past=60}
 bodies	2

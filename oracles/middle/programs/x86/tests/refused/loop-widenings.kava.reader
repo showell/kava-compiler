@@ -67,7 +67,6 @@ uses	61	{name="a20", index=173, line=11, column=3, role=Assigned, code=Ordinary}
 uses	62	{name="print_line", index=178, line=13, column=1, role=Read, code=Ordinary}
 uses	63	{name="a1", index=181, line=13, column=15, role=Read, code=Ordinary}
 constants	0
-ghost_names	0
 loops	1
 loops	0	{first=82, past=178}
 bodies	0

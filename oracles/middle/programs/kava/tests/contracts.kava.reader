@@ -209,7 +209,6 @@ uses	150	{name="digit_sum", index=607, line=76, column=33, role=Read, code=Ordin
 constants	2
 constants	0	279
 constants	1	296
-ghost_names	0
 loops	3
 loops	0	{first=93, past=112}
 loops	1	{first=386, past=409}

@@ -4,7 +4,6 @@ type building = {
   strip_cuts : Reader_facts.cut list;
   uses : Reader_facts.use list;
   constants : Tokens.index list;
-  ghost_names : string list;
   loops : Reader_facts.stretch list;
   bodies : Reader_facts.stretch list;
   loop_bodies : Reader_facts.loop_body list;
@@ -77,7 +76,6 @@ val delete_stretch : t -> Reader_facts.stretch -> unit
 
 val delete_vm_stretch : t -> Reader_facts.stretch -> unit
 
-val delete_ghost : t -> Tokens.index -> unit
 
 val add_use : t -> index:Tokens.index -> name:string -> role:Reader_facts.role -> unit
 

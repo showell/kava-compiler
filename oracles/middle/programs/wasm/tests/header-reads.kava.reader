@@ -161,7 +161,6 @@ uses	155	{name="print_line", index=540, line=72, column=1, role=Read, code=Ordin
 uses	156	{name="copied", index=543, line=72, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	411
-ghost_names	0
 loops	8
 loops	0	{first=11, past=36}
 loops	1	{first=51, past=91}

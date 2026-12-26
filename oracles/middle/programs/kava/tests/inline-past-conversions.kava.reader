@@ -142,7 +142,6 @@ uses	112	{name="values", index=475, line=68, column=14, role=Read, code=Ordinary
 uses	113	{name="join", index=477, line=68, column=21, role=Field, code=Ordinary}
 constants	1
 constants	0	57
-ghost_names	0
 loops	6
 loops	0	{first=54, past=77}
 loops	1	{first=98, past=128}

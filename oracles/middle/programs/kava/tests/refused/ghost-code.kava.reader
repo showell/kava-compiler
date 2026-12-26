@@ -1,0 +1,2 @@
+kava-reader 1
+refused	reader	2	1	unsupported: ghost code: kava has none: take the `ghost` code out, or write the check as an `expect` at the top level

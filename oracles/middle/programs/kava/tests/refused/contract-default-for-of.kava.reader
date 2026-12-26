@@ -15,7 +15,6 @@ uses	6	{name="print_line", index=39, line=5, column=3, role=Read, code=Ordinary}
 uses	7	{name="a", index=42, line=5, column=17, role=Read, code=Ordinary}
 constants	1
 constants	0	24
-ghost_names	0
 loops	1
 loops	0	{first=20, past=47}
 bodies	1

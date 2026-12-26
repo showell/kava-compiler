@@ -52,7 +52,7 @@ Kava is a strict, typed language whose syntax is JavaScript's: a JavaScript subs
 
 So the loop is: compile, apply the fix the refusal names, compile again.
 
-**Kava's syntax only adds to JavaScript's.** What Kava says beyond JavaScript (a type, an ownership word, a cost claim, a contract, a ghost) is an annotation added to JavaScript's syntax, never a second syntax for something JavaScript says, so a program's JavaScript is the program with its annotations taken out. The compiler writes no JavaScript (Steve 12-22: "we simply don't need JavaScript anywhere in the compiler"): node's one look at a new program runs JavaScript an agent writes for it by hand (section 2.19; section 2.1, "No -0", says where Kava's meaning differs on purpose).
+**Kava's syntax only adds to JavaScript's.** What Kava says beyond JavaScript (a type, an ownership word, a cost claim, a contract) is an annotation added to JavaScript's syntax, never a second syntax for something JavaScript says, so a program's JavaScript is the program with its annotations taken out. The compiler writes no JavaScript (Steve 12-22: "we simply don't need JavaScript anywhere in the compiler"): node's one look at a new program runs JavaScript an agent writes for it by hand (section 2.19; section 2.1, "No -0", says where Kava's meaning differs on purpose).
 
 ## 2. The rules
 
@@ -369,7 +369,7 @@ Code that claims a cost says what each value is: **[Status: Built]** a claim's m
 
 ### 2.12 Ghosts
 
-**[Status: Built]** `ghost let x = e;`, `ghost <statement>`, `ghost { ... }` are code for checking, which no target runs. Ordinary code may not read, write or redeclare a ghost, and a ghost may not write ordinary state (`refused/ghost-read.kava`, `refused/ghost-name-declared.kava`, `refused/ghost-writes-ordinary.kava`).
+**[Status: Decided]** Kava has no ghost code (Steve, 12-26: "agree", that it leaves, since no program needed it and it had no design through the layers). `ghost` before a statement is refused by name, with the fix: take the code out, or write the check as a top-level `expect` (`refused/ghost-code.kava`). It comes back as a column with a design.
 
 ### 2.13 Checked mode's guards
 
@@ -407,7 +407,7 @@ Gone, with checked mode (Steve 12-25, q341): nothing falls back to a check at ru
 |---|---|
 | `invariant e` on a loop | `refused/unenforced-loop-invariant.kava` |
 | a cost claim on a loop | `refused/unenforced-loop-cost.kava` |
-| a type on a ghost, a static field or a pattern | `refused/type-in-ghost.kava`, `refused/unenforced-type.kava` |
+| a type on a static field or a pattern | `refused/unenforced-type.kava` |
 
 ### 2.17 Expects
 

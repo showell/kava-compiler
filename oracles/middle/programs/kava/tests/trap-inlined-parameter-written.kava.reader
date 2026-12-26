@@ -55,7 +55,6 @@ uses	37	{name="wide", index=144, line=27, column=15, role=Read, code=Ordinary}
 uses	38	{name="print_line", index=151, line=28, column=1, role=Read, code=Ordinary}
 uses	39	{name="go", index=154, line=28, column=15, role=Read, code=Ordinary}
 constants	0
-ghost_names	0
 loops	2
 loops	0	{first=57, past=82}
 loops	1	{first=103, past=137}

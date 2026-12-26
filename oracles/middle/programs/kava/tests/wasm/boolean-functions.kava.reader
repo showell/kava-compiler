@@ -69,7 +69,6 @@ uses	47	{name="debugging", index=236, line=28, column=31, role=Read, code=Ordina
 constants	2
 constants	0	83
 constants	1	127
-ghost_names	0
 loops	1
 loops	0	{first=109, past=144}
 bodies	5

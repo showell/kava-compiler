@@ -42,7 +42,6 @@ uses	29	{name="print_line", index=122, line=13, column=1, role=Read, code=Ordina
 uses	30	{name="main", index=125, line=13, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	77
-ghost_names	0
 loops	1
 loops	0	{first=55, past=76}
 bodies	3

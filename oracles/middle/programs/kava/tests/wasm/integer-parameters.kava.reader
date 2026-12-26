@@ -130,7 +130,6 @@ uses	98	{name="bits", index=415, line=46, column=88, role=Read, code=Ordinary}
 uses	99	{name="print_line", index=420, line=47, column=1, role=Read, code=Ordinary}
 uses	100	{name="digits", index=423, line=47, column=15, role=Read, code=Ordinary}
 constants	0
-ghost_names	0
 loops	5
 loops	0	{first=159, past=188}
 loops	1	{first=217, past=255}

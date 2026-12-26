@@ -95,7 +95,6 @@ constants	4	178
 constants	5	211
 constants	6	236
 constants	7	267
-ghost_names	0
 loops	0
 bodies	6
 bodies	0	{first=9, past=16}

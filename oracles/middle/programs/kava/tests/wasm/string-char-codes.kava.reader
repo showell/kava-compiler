@@ -26,7 +26,6 @@ uses	19	{name="char_code_at", index=70, line=7, column=53, role=Field, code=Ordi
 uses	20	{name="char_code_at", index=77, line=7, column=78, role=Field, code=Ordinary}
 constants	1
 constants	0	1
-ghost_names	0
 loops	0
 bodies	0
 loop_bodies	0

@@ -35,7 +35,6 @@ uses	24	{name="print_line", index=92, line=12, column=1, role=Read, code=Ordinar
 uses	25	{name="ranked", index=95, line=12, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	20
-ghost_names	0
 loops	0
 bodies	4
 bodies	0	{first=41, past=54}

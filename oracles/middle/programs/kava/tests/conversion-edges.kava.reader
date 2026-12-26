@@ -46,7 +46,6 @@ uses	35	{name="radix", index=164, line=27, column=1, role=Read, code=Ordinary}
 uses	36	{name="radix", index=171, line=28, column=1, role=Read, code=Ordinary}
 uses	37	{name="radix", index=178, line=29, column=1, role=Read, code=Ordinary}
 constants	0
-ghost_names	0
 loops	0
 bodies	2
 bodies	0	{first=10, past=41}

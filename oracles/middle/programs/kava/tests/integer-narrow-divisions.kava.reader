@@ -206,7 +206,6 @@ uses	157	{name="signedMasks", index=807, line=78, column=80, role=Read, code=Ord
 uses	158	{name="print_line", index=814, line=79, column=1, role=Read, code=Ordinary}
 uses	159	{name="narrowRem", index=817, line=79, column=15, role=Read, code=Ordinary}
 constants	0
-ghost_names	0
 loops	3
 loops	0	{first=212, past=238}
 loops	1	{first=282, past=313}

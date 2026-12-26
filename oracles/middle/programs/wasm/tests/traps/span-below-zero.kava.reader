@@ -42,7 +42,6 @@ uses	27	{name="px", index=120, line=14, column=24, role=Read, code=Ordinary}
 constants	2
 constants	0	49
 constants	1	79
-ghost_names	0
 loops	1
 loops	0	{first=31, past=74}
 bodies	1

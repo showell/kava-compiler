@@ -11,7 +11,6 @@ uses	4	{name="i", index=20, line=4, column=17, role=Read, code=Ordinary}
 uses	5	{name="i", index=26, line=5, column=7, role=Read, code=Ordinary}
 uses	6	{name="i", index=30, line=5, column=16, role=Assigned, code=Ordinary}
 constants	0
-ghost_names	0
 loops	1
 loops	0	{first=0, past=35}
 bodies	0

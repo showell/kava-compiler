@@ -11,7 +11,6 @@ uses	5	{name="values", index=33, line=6, column=15, role=Read, code=Ordinary}
 uses	6	{name="concat", index=38, line=6, column=25, role=Field, code=Ordinary}
 constants	1
 constants	0	1
-ghost_names	0
 loops	0
 bodies	0
 loop_bodies	0

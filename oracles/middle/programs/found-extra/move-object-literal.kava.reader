@@ -10,7 +10,6 @@ uses	4	{name="o", index=18, line=4, column=15, role=Read, code=Ordinary}
 uses	5	{name="k", index=20, line=4, column=17, role=Field, code=Ordinary}
 constants	1
 constants	0	7
-ghost_names	0
 loops	0
 bodies	0
 loop_bodies	0

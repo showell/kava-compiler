@@ -143,7 +143,6 @@ constants	1	83
 constants	2	195
 constants	3	244
 constants	4	271
-ghost_names	0
 loops	0
 bodies	5
 bodies	0	{first=24, past=50}

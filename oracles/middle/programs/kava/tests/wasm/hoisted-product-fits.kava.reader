@@ -33,7 +33,6 @@ uses	21	{name="at", index=99, line=14, column=15, role=Read, code=Ordinary}
 uses	22	{name="print_line", index=110, line=15, column=1, role=Read, code=Ordinary}
 uses	23	{name="at", index=113, line=15, column=15, role=Read, code=Ordinary}
 constants	0
-ghost_names	0
 loops	1
 loops	0	{first=25, past=49}
 bodies	1

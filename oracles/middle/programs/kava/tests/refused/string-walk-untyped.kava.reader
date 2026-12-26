@@ -23,7 +23,6 @@ uses	13	{name="print_line", index=57, line=13, column=1, role=Read, code=Ordinar
 uses	14	{name="vowels", index=60, line=13, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	37
-ghost_names	0
 loops	1
 loops	0	{first=34, past=53}
 bodies	2

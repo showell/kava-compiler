@@ -59,7 +59,6 @@ uses	53	{name="run", index=213, line=42, column=1, role=Read, code=Ordinary}
 constants	2
 constants	0	116
 constants	1	160
-ghost_names	0
 loops	4
 loops	0	{first=16, past=41}
 loops	1	{first=46, past=73}

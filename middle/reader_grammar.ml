@@ -61,7 +61,8 @@ and statement st =
   | Name ("try" | "catch" | "finally" | "throw") -> S.refuse st (Shared_refusal.refusal_text Exceptions)
   | Name "switch" -> switch_statement st
   | Name ("break" | "continue") -> jump st
-  | Name "ghost" when on_line && Reader_syntax.is_ghost_start next_kind -> ghost_statement st
+  | Name "ghost" when on_line && Reader_syntax.is_ghost_start next_kind ->
+    S.refuse st "unsupported: ghost code: kava has none: take the `ghost` code out, or write the check as an `expect` at the top level"
   | Name "size" when on_line && Reader_syntax.is_size_start st -> size_generator st
   | Name "expect" -> Reader_expects.refuse_misplaced st
   | Name "type" when Type_aliases.alias_name_at (S.tokens st) (S.at st) <> None -> type_alias st
@@ -546,7 +547,7 @@ and function_body st (costing : F.costing) =
   F.close_block_body st costing ~open_offset ~close_offset:(start_offset st closing) ~stretch:{ first; past = closing }
 
 and return_statement st =
-  if S.code st <> Ordinary then S.refuse st "a ghost or a clause can't return";
+  if S.code st <> Ordinary then S.refuse st "a clause can't return";
   if not (S.is_in_function st) then S.refuse st "a `return` outside a function";
   S.advance st;
   let after = S.token st in
@@ -612,20 +613,6 @@ and do_while st =
   if S.is_punct st ";" then S.advance st;
   S.add_loop_body st ~code { keyword; body = { first = Tokens.next keyword; past = body_past } };
   S.record st (fun b -> { b with loops = { first = keyword; past = S.at st } :: b.loops })
-
-and ghost_statement st =
-  let keyword = S.at st in
-  S.with_code st Ghostly (fun () ->
-      S.advance st;
-      let uses_mark = (S.building st).uses in
-      let declared = if S.is_word st "let" then Some Let else if S.is_word st "const" then Some Const else None in
-      match declared with
-      | Some kind ->
-        declaration_statement st kind;
-        let bound = Reader_uses.bound_names st ~uses_mark in
-        S.record st (fun b -> { b with ghost_names = List.rev_append bound b.ghost_names })
-      | None -> statement st);
-  S.delete_ghost st keyword
 
 and size_generator st =
   let keyword = S.at st in

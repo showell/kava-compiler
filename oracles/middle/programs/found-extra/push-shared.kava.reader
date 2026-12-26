@@ -15,7 +15,6 @@ uses	9	{name="back", index=35, line=5, column=15, role=Read, code=Ordinary}
 uses	10	{name="length", index=37, line=5, column=20, role=Field, code=Ordinary}
 constants	1
 constants	0	23
-ghost_names	0
 loops	0
 bodies	0
 loop_bodies	0

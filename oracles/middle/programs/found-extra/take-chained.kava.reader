@@ -12,7 +12,6 @@ uses	6	{name="cell", index=36, line=4, column=15, role=Read, code=Ordinary}
 uses	7	{name="length", index=38, line=4, column=20, role=Field, code=Ordinary}
 constants	1
 constants	0	19
-ghost_names	0
 loops	0
 bodies	0
 loop_bodies	0

@@ -35,7 +35,6 @@ uses	21	{name="half", index=91, line=14, column=15, role=Read, code=Ordinary}
 uses	22	{name="scan", index=96, line=14, column=26, role=Read, code=Ordinary}
 constants	1
 constants	0	71
-ghost_names	0
 loops	1
 loops	0	{first=41, past=60}
 bodies	4

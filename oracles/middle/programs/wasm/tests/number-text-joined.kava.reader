@@ -80,7 +80,6 @@ uses	74	{name="t", index=248, line=40, column=15, role=Read, code=Ordinary}
 constants	2
 constants	0	85
 constants	1	224
-ghost_names	0
 loops	1
 loops	0	{first=208, past=245}
 bodies	2

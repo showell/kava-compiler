@@ -83,7 +83,6 @@ uses	70	{name="f", index=280, line=14, column=1, role=Read, code=Ordinary}
 constants	2
 constants	0	171
 constants	1	186
-ghost_names	0
 loops	0
 bodies	5
 bodies	0	{first=131, past=134}

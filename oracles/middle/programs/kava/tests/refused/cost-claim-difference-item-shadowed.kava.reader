@@ -35,7 +35,6 @@ uses	21	{name="range", index=88, line=10, column=17, role=Read, code=Ordinary}
 uses	22	{name="n", index=90, line=10, column=23, role=Read, code=Ordinary}
 constants	1
 constants	0	45
-ghost_names	0
 loops	2
 loops	0	{first=54, past=71}
 loops	1	{first=42, past=72}

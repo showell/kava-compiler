@@ -17,7 +17,6 @@ uses	8	{name="print_line", index=35, line=5, column=1, role=Read, code=Ordinary}
 uses	9	{name="h", index=38, line=5, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	21
-ghost_names	0
 loops	0
 bodies	2
 bodies	0	{first=14, past=19}

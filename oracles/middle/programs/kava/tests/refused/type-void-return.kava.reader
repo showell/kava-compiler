@@ -10,7 +10,6 @@ uses	2	{name="n", index=12, line=3, column=7, role=Read, code=Ordinary}
 uses	3	{name="n", index=19, line=4, column=10, role=Read, code=Ordinary}
 uses	4	{name="show", index=22, line=6, column=1, role=Read, code=Ordinary}
 constants	0
-ghost_names	0
 loops	0
 bodies	1
 bodies	0	{first=10, past=21}

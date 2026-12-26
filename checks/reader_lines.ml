@@ -60,7 +60,7 @@ let role_text (role : Reader_facts.role) =
   | Shorthand -> "Shorthand"
   | Handed -> "Handed"
 
-let code_text (code : Reader_facts.code) = match code with Ordinary -> "Ordinary" | Ghostly -> "Ghostly" | Clausal -> "Clausal"
+let code_text (code : Reader_facts.code) = match code with Ordinary -> "Ordinary" | Clausal -> "Clausal"
 
 let hold_text (hold : Kava_types.hold) = match hold with Shared -> "Shared" | Owned -> "Owned" | Lent -> "Lent" | In_out -> "InOut"
 
@@ -116,7 +116,6 @@ let facts_lines (facts : Reader_facts.t) =
              ("role", role_text met.role); ("code", code_text met.code) ])
        facts.uses);
   section "constants" (Long_lists.map index_text facts.constants);
-  section "ghost_names" (Long_lists.map quoted facts.ghost_names);
   section "loops" (Long_lists.map stretch_text facts.loops);
   section "bodies" (Long_lists.map stretch_text facts.bodies);
   section "loop_bodies"

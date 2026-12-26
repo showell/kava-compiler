@@ -28,7 +28,6 @@ uses	16	{name="f", index=97, line=13, column=21, role=Field, code=Ordinary}
 constants	2
 constants	0	1
 constants	1	20
-ghost_names	0
 loops	0
 bodies	1
 bodies	0	{first=54, past=67}

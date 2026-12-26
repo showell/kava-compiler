@@ -14,7 +14,6 @@ uses	8	{name="length", index=39, line=5, column=29, role=Field, code=Ordinary}
 uses	9	{name="q", index=41, line=5, column=39, role=Read, code=Ordinary}
 uses	10	{name="length", index=43, line=5, column=41, role=Field, code=Ordinary}
 constants	0
-ghost_names	0
 loops	0
 bodies	1
 bodies	0	{first=7, past=15}

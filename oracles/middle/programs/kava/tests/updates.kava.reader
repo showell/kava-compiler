@@ -34,7 +34,6 @@ uses	22	{name="balance", index=107, line=12, column=69, role=Field, code=Ordinar
 constants	2
 constants	0	55
 constants	1	74
-ghost_names	0
 loops	0
 bodies	1
 bodies	0	{first=31, past=53}

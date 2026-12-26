@@ -23,7 +23,6 @@ uses	15	{name="values", index=63, line=14, column=14, role=Read, code=Ordinary}
 uses	16	{name="join", index=65, line=14, column=21, role=Field, code=Ordinary}
 constants	1
 constants	0	25
-ghost_names	0
 loops	0
 bodies	4
 bodies	0	{first=10, past=18}

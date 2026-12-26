@@ -122,7 +122,6 @@ uses	116	{name="math_floor", index=500, line=40, column=44, role=Read, code=Ordi
 uses	117	{name="math_floor", index=508, line=40, column=66, role=Read, code=Ordinary}
 constants	1
 constants	0	414
-ghost_names	0
 loops	10
 loops	0	{first=15, past=44}
 loops	1	{first=53, past=82}

@@ -29,7 +29,6 @@ uses	16	{name="length", index=114, line=14, column=69, role=Field, code=Ordinary
 uses	17	{name="origin", index=116, line=14, column=79, role=Read, code=Ordinary}
 uses	18	{name="y", index=131, line=14, column=109, role=Field, code=Ordinary}
 constants	0
-ghost_names	0
 loops	0
 bodies	2
 bodies	0	{first=31, past=48}

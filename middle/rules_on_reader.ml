@@ -177,19 +177,3 @@ let claims_measured (reader : Reader_facts.t) types (tree : Resolve.resolved_pro
   | Some (offset, _, _) when (match drafted_first with Some first -> first < offset | None -> false) -> enforced_only reader Claims
   | Some (_, position, why) -> Error { Refusal.rule = Claims; why; position }
 
-let ghosts_kept_apart (reader : Reader_facts.t) =
-  let set listed = let table = Hashtbl.create 16 in List.iter (fun name -> Hashtbl.replace table name ()) listed; table in
-  let ghost_names = set reader.ghost_names in
-  let broken (met : use) =
-    let is_ghost : bool = Hashtbl.mem ghost_names met.name in
-    let named = "`" ^ met.name ^ "`" in
-    match (met.code, met.role) with
-    | Ordinary, Bound when is_ghost -> Some (named ^ " is a ghost's name, and ordinary code may not declare it")
-    | Ordinary, (Bound | Field | Field_written) -> None
-    | Ordinary, _ when is_ghost -> Some ("ordinary code may not read or write the ghost " ^ named)
-    | Ghostly, (Assigned | Updated) when not is_ghost -> Some ("a ghost may not write " ^ named ^ ", which is no ghost")
-    | Ghostly, Field_written -> Some ("a ghost may not write the field " ^ named ^ ": a ghost writes only a ghost variable, whole")
-    | _ -> None
-  in
-  let rec uses (listed : use list) = match listed with [] -> Ok () | met :: rest -> ( match broken met with Some why -> refused reader Ghosts met.index why | None -> uses rest) in
-  uses reader.uses

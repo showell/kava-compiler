@@ -79,7 +79,6 @@ uses	73	{name="print_line", index=333, line=54, column=1, role=Read, code=Ordina
 uses	74	{name="flags", index=336, line=54, column=15, role=Read, code=Ordinary}
 uses	75	{name="flags", index=338, line=54, column=24, role=Read, code=Ordinary}
 constants	0
-ghost_names	0
 loops	2
 loops	0	{first=178, past=215}
 loops	1	{first=249, past=273}

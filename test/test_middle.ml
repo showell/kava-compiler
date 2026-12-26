@@ -24,9 +24,9 @@ let applied text (spans : Edits.span list) =
   go 0 (List.sort (fun (a : Edits.span) (b : Edits.span) -> compare a.start b.start) spans)
 
 let () =
-  let words = Refusal.[ Tokens; Reader; Claims; Ghosts; Parse; Expects; Defaults; Calls_only; Builtins; Ownership ] in
+  let words = Refusal.[ Tokens; Reader; Claims; Parse; Expects; Defaults; Calls_only; Builtins; Ownership ] in
   same "the ten found steps' words, in order" (String.concat " " (List.map Refusal.step_word words))
-    "tokens reader claims ghosts tree expects defaults calls-only builtins found";
+    "tokens reader claims tree expects defaults calls-only builtins found";
   let later = Refusal.[ Handovers; Block_functions; Early_calls; Cost; Enforced_only; Typing; Contracts; Arity ] in
   same "the read steps' words, in order, as `kava-proved 1` prints them" (String.concat " " (List.map Refusal.step_word later))
     "handovers block-functions early-calls cost enforced-only typing contracts arity"
@@ -344,7 +344,7 @@ let () =
   let st = state_of "a b c d" in
   let cut n = span n (n + 1) in
   Reader_state.add_cuts st [ cut 0 ];
-  Reader_state.with_code st Ghostly (fun () -> Reader_state.add_cuts st [ cut 2 ]);
+  Reader_state.with_code st Clausal (fun () -> Reader_state.add_cuts st [ cut 2 ]);
   Reader_state.with_code st Clausal (fun () -> Reader_state.add_cuts st [ cut 4 ]);
   Reader_state.add_cuts st [ cut 6; cut 4 ];
   match Reader_state.read_whole st (fun () -> ()) with
@@ -377,11 +377,11 @@ let () =
   Reader_state.add_use st ~index:(at 0) ~name:"result" ~role:Read;
   let mark = (Reader_state.building st).uses in
   Reader_state.add_use st ~index:(at 1) ~name:"x" ~role:Assigned;
-  Reader_state.with_code st Ghostly (fun () -> Reader_state.add_use st ~index:(at 2) ~name:"result" ~role:Read);
+  Reader_state.with_code st Clausal (fun () -> Reader_state.add_use st ~index:(at 2) ~name:"result" ~role:Read);
   let added = Reader_state.added_since (Reader_state.building st).uses ~mark in
   check "added_since: the uses after the mark, in order" (List.map (fun (u : Reader_facts.use) -> u.name) added = [ "x"; "result" ]);
   check "near miss: since the empty list, every one" (List.length (Reader_state.added_since (Reader_state.building st).uses ~mark:[]) = 3);
-  check "a use takes the code it stands in" (match added with [ _; u ] -> u.code = Ghostly | _ -> false);
+  check "a use takes the code it stands in" (match added with [ _; u ] -> u.code = Clausal | _ -> false);
   check "a mark that isn't one fails loud"
     (match Reader_state.added_since [ 1; 2 ] ~mark:[ 3 ] with _ -> false | exception Invalid_argument _ -> true)
 
@@ -396,15 +396,14 @@ let () =
   check "near miss: closing a frame that isn't open fails loud" (match Reader_state.close_frame st with () -> false | exception Invalid_argument _ -> true)
 
 let () =
-  let text = "f(a) requires a > 0 {\n  ghost n = 1;\n}" in
+  let text = "f(a) requires a > 0 {\n  n = 1;\n}" in
   let st = state_of text in
   Reader_state.delete_stretch st { first = at 4; past = at 8 };
   Reader_state.set_place st (at 14);
-  Reader_state.delete_ghost st (at 9);
   match Reader_state.read_whole st (fun () -> ()) with
-  | Error _ -> check "the deletions read" false
+  | Error _ -> check "the deletion reads" false
   | Ok facts ->
-    same "the cuts: the clause and the whole ghost" (applied text (Reader_facts.vm_spans facts)) "f(a) {\n\n}"
+    same "the cut: the clause" (applied text (Reader_facts.vm_spans facts)) "f(a) {\n  n = 1;\n}"
 
 let reader_refusal text =
   match Kava_reader.read ~file:"t.kava" text with
@@ -882,14 +881,8 @@ let () =
     "claims 1:25 a `cost` claim on an arrow function isn't enforced yet, so a program can't use it"
 
 let () =
-  let ghostly body = "let balance = 10;\nghost let audited = 0;\nghost { " ^ body ^ " }\nprint_line(`${balance}`);\n" in
-  same "a ghost writing an ordinary variable is refused" (found_of_outcome (ghostly "balance = 0;")) "ghosts 3:9 a ghost may not write `balance`, which is no ghost";
-  same "near miss: a ghost writing a ghost" (found_of_outcome (ghostly "audited = 1;")) "found";
-  same "ordinary code reading a ghost is refused" (found_of_outcome "ghost let total = 0;\nprint_line(`${total}`);\n")
-    "ghosts 2:15 ordinary code may not read or write the ghost `total`";
-  same "near miss: a ghost reading it" (found_of_outcome "ghost let total = 0;\nghost { total = total + 1; }\nprint_line(`${1}`);\n") "found";
-  same "ordinary code declaring a ghost's name is refused" (found_of_outcome "ghost let seen = 0;\nfunction f() {\n  let seen = 1;\n  return seen;\n}\nprint_line(`${f()}`);\n")
-    "ghosts 3:7 `seen` is a ghost's name, and ordinary code may not declare it"
+  same "ghost code is refused by name" (found_of_outcome "ghost let total = 0;\nprint_line(`${1}`);\n") "reader 1:1 unsupported: ghost code: kava has none: take the `ghost` code out, or write the check as an `expect` at the top level";
+  same "near miss: a function named ghost is ordinary" (found_of_outcome "function ghost(n) {\n  return n;\n}\nprint_line(`${ghost(1)}`);\n") "found"
 
 let () =
   same "a parameter's default is refused" (found_of_outcome "function f(a = 1) {\n  return a;\n}\nprint_line(`${f(2)}`);\n")
@@ -1189,7 +1182,6 @@ let () =
 
 let () =
   same "near miss: a claim on a declared function, not an arrow" (found_of_outcome "function f(n: i64): i64 cost linear(n) {\n  return n;\n}\nsize f(n) {\n  return [n];\n}\nprint_line(`${f(1)}`);\n") "found";
-  same "near miss: ordinary code declaring another name" (found_of_outcome "ghost let seen = 0;\nfunction f() {\n  let unseen = 1;\n  return unseen;\n}\nprint_line(`${f()}`);\n") "found";
   same "near miss: a difference's smaller side a number"
     (found_of_outcome "function total(n: i64, k: i64): i64 cost linear(n - k) {\n  return n;\n}\nsize total(n) {\n  return [n, 0];\n}\nprint_line(`${total(2, 1)}`);\n") "found";
   let given ?(spread = false) count : Coercions.call_given = { argument_count = count; has_spread = spread; receiver = Unspelled } in

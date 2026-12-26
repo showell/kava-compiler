@@ -37,7 +37,6 @@ uses	24	{name="fib", index=97, line=15, column=15, role=Read, code=Ordinary}
 uses	25	{name="fib", index=102, line=15, column=28, role=Read, code=Ordinary}
 constants	1
 constants	0	42
-ghost_names	0
 loops	2
 loops	0	{first=24, past=59}
 loops	1	{first=63, past=94}

@@ -11,7 +11,6 @@ uses	5	{name="print_line", index=17, line=9, column=1, role=Read, code=Ordinary}
 uses	6	{name="wrap", index=20, line=9, column=15, role=Read, code=Ordinary}
 uses	7	{name="flat", index=26, line=9, column=24, role=Field, code=Ordinary}
 constants	0
-ghost_names	0
 loops	0
 bodies	1
 bodies	0	{first=6, past=16}
