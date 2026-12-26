@@ -11,12 +11,8 @@ type building = {
   cost_claims : Reader_facts.costed list;
   declared_functions : Reader_facts.declared_function list;
   bodies_typed : Reader_facts.typed_body list;
-  owned_results : int list;
   drafted : Reader_facts.draft list;
   contracted_functions : Reader_facts.contracted list;
-  typed_names : Reader_facts.typed_name list;
-  signatures : Reader_facts.signature list;
-  typed_parameters : Reader_facts.typed_parameter list;
   expect_keywords : Tokens.index list;
 }
 

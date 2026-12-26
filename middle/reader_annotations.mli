@@ -1,8 +1,5 @@
 val annotation : Reader_state.t -> is_proved:bool -> Reader_facts.typed
 
-
-val add_signature : Reader_state.t -> site:Tokens.index -> parameters:Reader_facts.parameter list -> result:Reader_facts.result_type -> unit
-
 val result_type : Reader_state.t -> Reader_facts.result_type
 
 val check_result_said :

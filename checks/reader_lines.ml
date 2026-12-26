@@ -182,31 +182,6 @@ let facts_lines (facts : Reader_facts.t) =
            [ ("site", offset_index_text tokens contracted.function_offset); ("name", name_text contracted.function_name);
              ("parameters", listed (Long_lists.map parameter contracted.parameters)); ("clauses", listed (Long_lists.map clause contracted.clauses)) ])
        facts.contracted_functions);
-  section "typed_names"
-    (Long_lists.map
-       (fun (named : Reader_facts.typed_name) ->
-         record [ ("index", offset_index_text tokens named.name_offset); ("shape", shape_text named.shape); ("text", quoted named.written) ])
-       facts.typed_names);
-  section "signatures"
-    (Long_lists.map
-       (fun (signature : Reader_facts.signature) ->
-         let parameter (each : Reader_facts.signed_parameter) =
-           record [ ("name", parameter_name_text each.name); ("shape", typed_text each.shape); ("rest", bool_text each.is_rest) ]
-         in
-         let result =
-           match signature.result with
-           | Typed_result typed -> tagged "Typed" [ shape_text typed.shape; quoted typed.written ]
-           | Void_result -> "Void"
-           | Untyped_result -> "Untyped"
-         in
-         record
-           [ ("site", offset_index_text tokens signature.function_offset); ("parameters", listed (Long_lists.map parameter signature.parameters));
-             ("result", result) ])
-       facts.signatures);
-  section "typed_parameters"
-    (Long_lists.map
-       (fun (typed : Reader_facts.typed_parameter) -> record [ ("index", offset_index_text tokens typed.name_offset); ("shape", shape_text typed.shape) ])
-       facts.typed_parameters);
   Buffer.contents out
 
 let lines ~file text =

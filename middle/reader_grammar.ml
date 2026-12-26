@@ -126,7 +126,6 @@ and declaration_statement st kind =
 and declaration st kind =
   S.advance st;
   let rec declarator () =
-    let first = S.at st in
     let name = match (S.token st).kind with Name word -> Some word | _ -> None in
     let uses_mark = (S.building st).uses in
     binding st;
@@ -140,13 +139,7 @@ and declaration st kind =
                List.fold_left (fun newest_first (met : Reader_facts.use) -> if met.role = Bound then met.index :: newest_first else newest_first) b.constants bound;
            })
      | Let -> ());
-    if S.is_punct st ":" then begin
-      let typed = Reader_annotations.annotation st ~is_proved:(name <> None) in
-      if name <> None && S.is_out_of_tree st then begin
-        let fact = { Reader_facts.name_offset = start_offset st first; shape = typed.shape; written = typed.written } in
-        S.record st (fun b -> { b with typed_names = fact :: b.typed_names })
-      end
-    end;
+    if S.is_punct st ":" then ignore (Reader_annotations.annotation st ~is_proved:(name <> None));
     if S.is_punct st "=" then begin
       S.advance st;
       expression st Sy.Declarator_end
@@ -376,13 +369,8 @@ and method_rest st (placing : F.placing) =
   function_body st { F.parameters; result = head.result; kind = placing.kind; binding_name; name = placing.name; claims }
 
 and contract_head st ~site ~name ~parameters ~is_in_tree =
-  if S.is_punct st ":" && (S.next_token st).kind = Name "own" && S.is_out_of_tree st then begin
-    let offset = Tokens.start_offset (S.tokens st) site in
-    S.record st (fun b -> { b with owned_results = offset :: b.owned_results })
-  end;
   let result = Reader_annotations.result_type st in
   Reader_annotations.check_result_said st ~site ~name ~parameters ~result;
-  Reader_annotations.add_signature st ~site ~parameters ~result;
   let claims, proved = function_clauses st ~is_in_tree in
   if not is_in_tree then F.add_contracted st ~site ~name parameters proved;
   { result; claims }

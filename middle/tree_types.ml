@@ -24,17 +24,6 @@ let written_shape t (written : Written_type.t) =
   | Ok shape -> shape
   | Error (misnamed : Written_shapes.misnamed) -> invalid_arg (Printf.sprintf "Tree_types: at byte %d, %s, which the reader refuses: a fault of kava's own" misnamed.position.offset misnamed.why)
 
-let signature_types (signature : Reader_facts.signature) : Typing_shapes.function_types =
-  { name = None;
-    parameters =
-      Long_lists.map
-        (fun (parameter : Reader_facts.signed_parameter) : Typing_shapes.parameter_types ->
-          { name = (match parameter.name with Named name -> name | Patterned -> "");
-            shape = (match parameter.shape with Typed typed -> Some typed.shape | Untyped -> None);
-            is_rest = parameter.is_rest })
-        signature.parameters;
-    result = (match signature.result with Typed_result typed -> Typed_result typed.shape | Void_result -> Void_result | Untyped_result -> Untyped_result) }
-
 let is_written (position : Source_position.t) : bool = position.origin = Written
 
 let added what table key item =
@@ -147,12 +136,9 @@ let of_program (reader : Reader_facts.t) (resolved : Resolve.resolved_program) :
       | A_statement (Function_declaration { definition; _ }) -> definition_met definition
       | _ -> ())
     (Ast.program_statements resolved.tree);
-  List.iter (fun (typed : Reader_facts.typed_name) -> name_typed typed.name_offset typed.shape) reader.typed_names;
-  List.iter (fun (typed : Reader_facts.typed_parameter) -> added "typed parameters" t.parameters typed.name_offset typed.shape) reader.typed_parameters;
-  List.iter (fun (signature : Reader_facts.signature) -> signed signature.function_offset (signature_types signature)) reader.signatures;
   let by_offset (one : mention) (other : mention) = Int.compare one.offset other.offset in
   { t with
-    owned_results = List.sort_uniq Int.compare (Long_lists.append !owned reader.owned_results);
+    owned_results = List.sort_uniq Int.compare !owned;
     mentions = List.stable_sort by_offset (List.rev !mentions);
     owned_declared = List.rev !owned_declared;
     argument_holds = List.rev !handed;

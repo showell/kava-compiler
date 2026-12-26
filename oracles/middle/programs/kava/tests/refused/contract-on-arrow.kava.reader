@@ -26,6 +26,3 @@ drafted	0
 contracts	Proved
 contracted_functions	1
 contracted_functions	0	{site=3, name="", parameters=[{name="x", shape=Typed(i32, "i32")}], clauses=[{word=Requires, text="x >= 0", at=10}]}
-typed_names	0
-signatures	0
-typed_parameters	0

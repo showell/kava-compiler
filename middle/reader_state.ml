@@ -9,12 +9,8 @@ type building = {
   cost_claims : Reader_facts.costed list;
   declared_functions : Reader_facts.declared_function list;
   bodies_typed : Reader_facts.typed_body list;
-  owned_results : int list;
   drafted : Reader_facts.draft list;
   contracted_functions : Reader_facts.contracted list;
-  typed_names : Reader_facts.typed_name list;
-  signatures : Reader_facts.signature list;
-  typed_parameters : Reader_facts.typed_parameter list;
   expect_keywords : Tokens.index list;
 }
 
@@ -23,7 +19,7 @@ let nothing_built =
     strip_cuts = []; uses = []; constants = [];
     loops = []; bodies = []; loop_bodies = []; sites = []; cost_claims = [];
     declared_functions = []; bodies_typed = [];
-    owned_results = []; drafted = []; contracted_functions = []; typed_names = []; signatures = []; typed_parameters = [];
+    drafted = []; contracted_functions = [];
     expect_keywords = [];
   }
 
@@ -155,9 +151,8 @@ let facts st : Reader_facts.t =
     sites = List.rev b.sites; cost_claims = List.rev b.cost_claims;
     declared_functions = List.rev b.declared_functions;
     bodies_typed = List.rev b.bodies_typed;
-    owned_results = List.rev b.owned_results; drafted = List.rev b.drafted;
-    contracted_functions = List.rev b.contracted_functions; typed_names = List.rev b.typed_names; signatures = List.rev b.signatures;
-    typed_parameters = List.rev b.typed_parameters;
+    drafted = List.rev b.drafted;
+    contracted_functions = List.rev b.contracted_functions;
   }
 
 let read_whole st read = match read () with () -> Ok (facts st) | exception Refused refusal -> Error refusal

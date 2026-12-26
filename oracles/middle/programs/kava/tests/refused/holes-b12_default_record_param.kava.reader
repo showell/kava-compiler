@@ -31,6 +31,3 @@ bodies_typed	0	{first=26, past=42, typed=false}
 drafted	0
 contracts	Proved
 contracted_functions	0
-typed_names	0
-signatures	0
-typed_parameters	0

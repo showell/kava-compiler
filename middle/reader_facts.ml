@@ -75,14 +75,6 @@ type contracted = {
   clauses : proved_clause list;
 }
 
-type typed_name = { name_offset : int; shape : Kava_types.shape; written : string }
-
-type signed_parameter = { name : parameter_name; shape : parameter_type; is_rest : bool }
-
-type signature = { function_offset : int; parameters : signed_parameter list; result : result_type }
-
-type typed_parameter = { name_offset : int; shape : Kava_types.shape }
-
 type cut = Cut_for_both of Edits.span | Cut_for_vm of Edits.span
 
 type t = {
@@ -100,12 +92,8 @@ type t = {
   cost_claims : costed list;
   declared_functions : declared_function list;
   bodies_typed : typed_body list;
-  owned_results : int list;
   drafted : draft list;
   contracted_functions : contracted list;
-  typed_names : typed_name list;
-  signatures : signature list;
-  typed_parameters : typed_parameter list;
 }
 
 let drafted_text = function

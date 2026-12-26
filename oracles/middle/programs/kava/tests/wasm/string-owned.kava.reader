@@ -497,6 +497,3 @@ bodies_typed	13	{first=949, past=1023, typed=true}
 drafted	0
 contracts	Proved
 contracted_functions	0
-typed_names	0
-signatures	0
-typed_parameters	0

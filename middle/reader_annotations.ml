@@ -16,29 +16,6 @@ let annotation st ~is_proved = annotated st ~is_proved ~delete:S.delete_vm_stret
 
 let is_typed (parameter : Reader_facts.parameter) : bool = match parameter.shape with Typed _ -> true | Untyped -> false
 
-let add_signature st ~site ~(parameters : Reader_facts.parameter list) ~(result : Reader_facts.result_type) =
-  let has_result : bool = match result with Typed_result _ | Void_result -> true | Untyped_result -> false in
-  if S.is_out_of_tree st && (has_result || List.exists is_typed parameters) then begin
-    let tokens = S.tokens st in
-    let signed (parameter : Reader_facts.parameter) = { Reader_facts.name = parameter.name; shape = parameter.shape; is_rest = parameter.rest } in
-    let signature =
-      {
-        Reader_facts.function_offset = Tokens.start_offset tokens site;
-        parameters = Long_lists.map signed parameters;
-        result;
-      }
-    in
-    let typed_parameters =
-      List.fold_left
-        (fun newest_first (parameter : Reader_facts.parameter) ->
-          match (parameter.name, parameter.shape) with
-          | Named _, Typed typed -> { Reader_facts.name_offset = Tokens.start_offset tokens parameter.index; shape = typed.shape } :: newest_first
-          | _ -> newest_first)
-        (S.building st).typed_parameters parameters
-    in
-    S.record st (fun b -> { b with signatures = signature :: b.signatures; typed_parameters })
-  end
-
 let result_type st : Reader_facts.result_type =
   if S.is_punct st ":" && (S.next_token st).kind = Name "void" then begin
     let past = Tokens.plus (S.at st) 2 in

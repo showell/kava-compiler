@@ -12,8 +12,7 @@ const READER_FIELDS = {
   "file", "strip_edits", "uses", "constants",
   "loops", "bodies", "loop_bodies", "sites",
   "cost_claims", "functions", "bodies_typed",
-  "drafted", "contracts", "contracted_functions", "typed_names",
-  "signatures", "typed_parameters",
+  "drafted", "contracts", "contracted_functions",
 }
 const READER_SCALARS = {file = true, contracts = true}
 

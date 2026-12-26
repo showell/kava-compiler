@@ -310,6 +310,3 @@ bodies_typed	9	{first=743, past=802, typed=false}
 drafted	0
 contracts	Proved
 contracted_functions	0
-typed_names	0
-signatures	0
-typed_parameters	0
