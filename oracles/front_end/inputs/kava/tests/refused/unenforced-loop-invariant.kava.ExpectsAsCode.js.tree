@@ -25,35 +25,46 @@ n	10	3	Number
 a	12	1	4008000000000000
 a	12	2	Integer
 a	10	4	2	10
+n	9	invariant	Binary
+a	13	1	LessOrEqual
+n	13	2	Name
+a	14	1	i
+a	14	2	Local	0	0
+a	14	3	2	25
+n	13	3	Number
+a	15	1	4008000000000000
+a	15	2	Integer
+a	13	4	2	27
+a	9	invariant_at	2	15
 n	9	body	BlockStatement
-n	13	1	Block
-n	14	statements	Expression
-n	15	1	Update
-n	16	1	ToName
-a	17	1	i
-a	17	2	Local	0	0
-a	17	3	3	5
-a	16	2	Increment
-a	16	3	3	3
-n	14	scoping	Unscoped
-a	14	capture	CapturesNothing
+n	16	1	Block
+n	17	statements	Expression
+n	18	1	Update
+n	19	1	ToName
+a	20	1	i
+a	20	2	Local	0	0
+a	20	3	3	5
+a	19	2	Increment
+a	19	3	3	3
+n	17	scoping	Unscoped
+a	17	capture	CapturesNothing
 a	9	order	TestFirst
 n	1	statements	Expression
-n	19	1	Call
-n	20	1	Name
-a	21	1	print_line
-a	21	2	Global	12
-a	21	3	5	1
-n	20	2	Single
-n	22	1	Template
-a	23	1	
-a	23	1	
-n	23	2	Name
-a	24	1	i
-a	24	2	Local	0	0
-a	24	3	5	15
-a	23	3	5	13
-a	20	3	5	11
+n	22	1	Call
+n	23	1	Name
+a	24	1	print_line
+a	24	2	Global	12
+a	24	3	5	1
+n	23	2	Single
+n	25	1	Template
+a	26	1	
+a	26	1	
+n	26	2	Name
+a	27	1	i
+a	27	2	Local	0	0
+a	27	3	5	15
+a	26	3	5	13
+a	23	3	5	11
 n	1	scoping	Scoped
-a	25	1	i
+a	28	1	i
 a	1	capture	CapturesNothing

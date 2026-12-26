@@ -41,7 +41,6 @@ loop_bodies	0	{line=7, first=52, past=72}
 sites	1
 sites	0	{index=53, kind=Grown("sum")}
 cost_claims	0
-loop_claims	0
 sizes	0
 functions	2
 functions	0	{name="digit16", first=18, past=21}

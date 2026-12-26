@@ -222,7 +222,6 @@ sites	44	{index=553, kind=Called("slice")}
 sites	45	{index=560, kind=Called("slice")}
 sites	46	{index=570, kind=Called("slice")}
 cost_claims	0
-loop_claims	0
 sizes	0
 functions	0
 bodies_typed	0

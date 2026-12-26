@@ -137,7 +137,6 @@ sites	3	{index=164, kind=Called("push")}
 sites	4	{index=209, kind=GrownBy("s")}
 sites	5	{index=296, kind=GrownBy("j")}
 cost_claims	0
-loop_claims	0
 sizes	0
 functions	3
 functions	0	{name="addInto", first=25, past=169}

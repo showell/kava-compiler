@@ -127,7 +127,6 @@ sites	2	{index=175, kind=Grown("t")}
 sites	3	{index=240, kind=GrownBy("n")}
 sites	4	{index=267, kind=Grown("s")}
 cost_claims	0
-loop_claims	0
 sizes	3
 sizes	0	"counted"
 sizes	1	"copied"

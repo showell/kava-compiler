@@ -176,7 +176,6 @@ sites	8	{index=319, kind=Called("push")}
 sites	9	{index=350, kind=GrownBy("s")}
 sites	10	{index=387, kind=Called("push")}
 cost_claims	0
-loop_claims	0
 sizes	0
 functions	4
 functions	0	{name="proved", first=6, past=110}

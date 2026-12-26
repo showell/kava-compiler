@@ -176,11 +176,12 @@ and print_statement printer ~parent ~field (statement : Ast.js_statement) =
     let id = print_node printer ~parent ~field "While" in
     let id = print_node printer ~parent:id ~field:"1" "WhileLoop" in
     print_expression printer ~parent:id ~field:"test" while_test;
+    (match while_order with Test_first clauses -> print_loop_clauses printer ~parent:id clauses | Test_after -> ());
     print_statement printer ~parent:id ~field:"body" while_body;
-    let order_text = match while_order with Test_first -> "TestFirst" | Test_after -> "TestAfter" in
+    let order_text = match while_order with Test_first _ -> "TestFirst" | Test_after -> "TestAfter" in
     print_attribute printer ~parent:id ~field:"order" [ order_text ];
     print_numbers printer ~parent:id ~field:"labels" while_labels
-  | For { labels = for_labels; names = for_names; init = for_init; test = for_test; update = for_update; body = for_body; captures = for_captures } ->
+  | For { labels = for_labels; names = for_names; init = for_init; test = for_test; update = for_update; clauses = for_clauses; body = for_body; captures = for_captures } ->
     let id = print_node printer ~parent ~field "For" in
     let id = print_node printer ~parent:id ~field:"1" "ForLoop" in
     print_numbers printer ~parent:id ~field:"labels" for_labels;
@@ -196,9 +197,10 @@ and print_statement printer ~parent ~field (statement : Ast.js_statement) =
        let id = print_node printer ~parent:id ~field:"update" "Updated" in
        (match update with Stepped_by w -> print_write printer ~parent:id ~field:"1" w | Evaluated e -> print_expression printer ~parent:id ~field:"1" e)
      | None -> print_leaf printer ~parent:id ~field:"update" "NoUpdate");
+    print_loop_clauses printer ~parent:id for_clauses;
     print_statement printer ~parent:id ~field:"body" for_body;
     print_attribute printer ~parent:id ~field:"capture" [ capture_text for_captures ]
-  | For_of { labels = for_of_labels; binding = for_of_binding; pattern = for_of_pattern; written = for_of_written; names = for_of_names; iterable = for_of_iterable; body = for_of_body; captures = for_of_captures; position = for_of_position } ->
+  | For_of { labels = for_of_labels; binding = for_of_binding; pattern = for_of_pattern; written = for_of_written; names = for_of_names; iterable = for_of_iterable; clauses = for_of_clauses; body = for_of_body; captures = for_of_captures; position = for_of_position } ->
     let id = print_node printer ~parent ~field "ForOf" in
     let id = print_node printer ~parent:id ~field:"1" "ForOfLoop" in
     print_numbers printer ~parent:id ~field:"labels" for_of_labels;
@@ -207,6 +209,7 @@ and print_statement printer ~parent ~field (statement : Ast.js_statement) =
     print_written printer ~parent:id ~field:"written" for_of_written;
     print_texts printer ~parent:id ~field:"names" for_of_names;
     print_expression printer ~parent:id ~field:"iterable" for_of_iterable;
+    print_loop_clauses printer ~parent:id for_of_clauses;
     print_statement printer ~parent:id ~field:"body" for_of_body;
     print_attribute printer ~parent:id ~field:"capture" [ capture_text for_of_captures ];
     print_place printer ~parent:id ~field:"at" for_of_position
@@ -412,6 +415,21 @@ and print_write printer ~parent ~field (w : Ast.js_write) =
     print_value printer ~parent:id ~field:"2" assigned;
     print_place printer ~parent:id ~field:"3" position
 
+and print_cost printer ~parent (cost : Ast.js_claim option) =
+  match cost with
+  | None -> ()
+  | Some { over = Constant; _ } -> print_attribute printer ~parent ~field:"cost" [ "constant" ]
+  | Some { over = Over { sized_class; size }; _ } ->
+    print_attribute printer ~parent ~field:"cost" [ Ast.sized_class_spelling sized_class ];
+    print_expression printer ~parent ~field:"cost_size" size
+
+and print_loop_clauses printer ~parent ({ cost; invariants } : Ast.js_loop_clauses) =
+  print_cost printer ~parent cost;
+  invariants
+  |> List.iter (fun ({ condition; position } : Ast.js_invariant) ->
+         print_expression printer ~parent ~field:"invariant" condition;
+         print_place printer ~parent ~field:"invariant_at" position)
+
 and print_expressions printer ~parent ~field expressions =
   expressions |> List.iter (fun expression -> print_expression printer ~parent ~field expression)
 
@@ -438,12 +456,7 @@ and print_function : 'name. printer -> parent:int -> field:string -> name_text:(
    | Unsaid -> ()
    | Void_said -> print_attribute printer ~parent:id ~field:"result" [ "void" ]
    | Typed_said typed -> print_text printer ~parent:id ~field:"result" (written_text typed));
-  (match function_cost with
-   | None -> ()
-   | Some { over = Constant; _ } -> print_attribute printer ~parent:id ~field:"cost" [ "constant" ]
-   | Some { over = Over { sized_class; size }; _ } ->
-     print_attribute printer ~parent:id ~field:"cost" [ Ast.sized_class_spelling sized_class ];
-     print_expression printer ~parent:id ~field:"cost_size" size);
+  print_cost printer ~parent:id function_cost;
   print_texts printer ~parent:id ~field:"names" function_locals;
   print_statements printer ~parent:id ~field:"statements" function_statements;
   print_attribute printer ~parent:id ~field:"capture" [ capture_text function_captures ];

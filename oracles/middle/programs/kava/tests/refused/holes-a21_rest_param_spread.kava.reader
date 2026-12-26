@@ -26,7 +26,6 @@ loop_bodies	0
 sites	1
 sites	0	{index=40, kind=Spread}
 cost_claims	0
-loop_claims	0
 sizes	0
 functions	2
 functions	0	{name="f", first=13, past=18}

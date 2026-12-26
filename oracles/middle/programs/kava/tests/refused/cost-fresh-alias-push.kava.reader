@@ -61,7 +61,6 @@ sites	2
 sites	0	{index=52, kind=Called("push")}
 sites	1	{index=81, kind=Grown("t")}
 cost_claims	0
-loop_claims	0
 sizes	1
 sizes	0	"f"
 functions	1

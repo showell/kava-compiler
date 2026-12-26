@@ -34,7 +34,6 @@ sites	1	{index=52, kind=Called("take")}
 sites	2	{index=71, kind=Called("push")}
 sites	3	{index=79, kind=Called("push")}
 cost_claims	0
-loop_claims	0
 sizes	0
 functions	0
 bodies_typed	0

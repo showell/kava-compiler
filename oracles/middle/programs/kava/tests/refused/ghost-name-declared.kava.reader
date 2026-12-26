@@ -27,7 +27,6 @@ loop_bodies	1
 loop_bodies	0	{line=4, first=26, past=33}
 sites	0
 cost_claims	0
-loop_claims	0
 sizes	0
 functions	1
 functions	0	{name="count", first=12, past=33}

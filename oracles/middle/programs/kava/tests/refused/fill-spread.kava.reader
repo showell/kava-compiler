@@ -18,7 +18,6 @@ sites	2
 sites	0	{index=15, kind=Called("fill")}
 sites	1	{index=17, kind=Spread}
 cost_claims	0
-loop_claims	0
 sizes	0
 functions	0
 bodies_typed	0

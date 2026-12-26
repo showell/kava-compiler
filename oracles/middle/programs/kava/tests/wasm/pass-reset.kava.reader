@@ -355,7 +355,6 @@ sites	10	{index=724, kind=GrownBy("s")}
 sites	11	{index=780, kind=GrownBy("t")}
 sites	12	{index=856, kind=GrownBy("t")}
 cost_claims	0
-loop_claims	0
 sizes	0
 functions	10
 functions	0	{name="safeSum", first=10, past=71}

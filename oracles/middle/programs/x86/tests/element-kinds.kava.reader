@@ -322,7 +322,6 @@ sites	29	{index=983, kind=Called("filter")}
 sites	30	{index=998, kind=Called("push")}
 sites	31	{index=1028, kind=Called("split")}
 cost_claims	0
-loop_claims	0
 sizes	0
 functions	0
 bodies_typed	4

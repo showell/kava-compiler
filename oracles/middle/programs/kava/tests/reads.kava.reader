@@ -95,7 +95,6 @@ sites	2
 sites	0	{index=131, kind=Called("to_upper_case")}
 sites	1	{index=182, kind=Called("join")}
 cost_claims	0
-loop_claims	0
 sizes	0
 functions	4
 functions	0	{name="scale", first=18, past=51}

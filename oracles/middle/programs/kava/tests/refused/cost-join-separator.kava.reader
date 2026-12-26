@@ -34,7 +34,6 @@ sites	2
 sites	0	{index=26, kind=Called("join")}
 sites	1	{index=49, kind=Called("repeat")}
 cost_claims	0
-loop_claims	0
 sizes	1
 sizes	0	"main"
 functions	1

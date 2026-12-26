@@ -42,7 +42,6 @@ loop_bodies	0	{line=6, first=54, past=64}
 sites	1
 sites	0	{index=56, kind=Called("push")}
 cost_claims	0
-loop_claims	0
 sizes	1
 sizes	0	"labels"
 functions	2

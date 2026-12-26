@@ -173,7 +173,6 @@ sites	22	{index=412, kind=Called("join")}
 sites	23	{index=419, kind=Called("join")}
 sites	24	{index=426, kind=Called("join")}
 cost_claims	0
-loop_claims	0
 sizes	0
 functions	0
 bodies_typed	1

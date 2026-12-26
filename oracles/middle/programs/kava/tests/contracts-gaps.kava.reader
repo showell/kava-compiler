@@ -97,7 +97,6 @@ loop_bodies	0	{line=38, first=184, past=205}
 sites	1
 sites	0	{index=184, kind=Grown("total")}
 cost_claims	0
-loop_claims	0
 sizes	0
 functions	6
 functions	0	{name="gap", first=38, past=43}

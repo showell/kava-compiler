@@ -327,7 +327,6 @@ sites	1	{index=667, kind=GrownBy("step")}
 sites	2	{index=750, kind=Called("push")}
 sites	3	{index=767, kind=GrownBy("i")}
 cost_claims	0
-loop_claims	0
 sizes	0
 functions	11
 functions	0	{name="fresh_account", first=110, past=133}

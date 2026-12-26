@@ -116,7 +116,6 @@ sites	8	{index=258, kind=Called("split")}
 sites	9	{index=263, kind=Grown("joined")}
 sites	10	{index=295, kind=Grown("numbers")}
 cost_claims	0
-loop_claims	0
 sizes	0
 functions	0
 bodies_typed	0

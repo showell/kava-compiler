@@ -111,7 +111,6 @@ sites	16	{index=320, kind=Called("slice")}
 sites	17	{index=329, kind=Called("char_at")}
 sites	18	{index=336, kind=Called("char_code_at")}
 cost_claims	0
-loop_claims	0
 sizes	0
 functions	0
 bodies_typed	0

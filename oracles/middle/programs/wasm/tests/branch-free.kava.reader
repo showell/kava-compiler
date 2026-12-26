@@ -165,7 +165,6 @@ loop_bodies	5	{line=57, first=436, past=452}
 sites	1
 sites	0	{index=238, kind=Grown("twice")}
 cost_claims	0
-loop_claims	0
 sizes	0
 functions	7
 functions	0	{name="bounded", first=10, past=52}

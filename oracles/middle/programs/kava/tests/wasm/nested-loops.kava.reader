@@ -75,7 +75,6 @@ sites	0	{index=76, kind=Grown("total")}
 sites	1	{index=219, kind=Grown("count")}
 sites	2	{index=223, kind=Grown("count")}
 cost_claims	0
-loop_claims	0
 sizes	0
 functions	0
 bodies_typed	0

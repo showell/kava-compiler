@@ -100,7 +100,6 @@ sites	1	{index=91, kind=GrownBy("n")}
 sites	2	{index=140, kind=GrownBy("s")}
 sites	3	{index=227, kind=GrownBy("pairs")}
 cost_claims	0
-loop_claims	0
 sizes	0
 functions	0
 bodies_typed	0

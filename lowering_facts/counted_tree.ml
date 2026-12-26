@@ -935,7 +935,7 @@ and statement b (s : Ast.statement) : statement list =
       let test = part b (test b) condition in
       let yes = nested_block b yes in
       [ If { test; yes; no = nested_block b no } ]
-  | While { test = condition; body; order = Test_first; labels } ->
+  | While { test = condition; body; order = Test_first _; labels } ->
       spanned b s (fun span ->
           let test_first = part b (test b) condition in
           let body = loop_body b ~labels ~is_loop:true (fun () -> nested_block b body) in

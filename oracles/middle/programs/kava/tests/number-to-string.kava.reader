@@ -137,7 +137,6 @@ sites	22	{index=275, kind=Called("to_string")}
 sites	23	{index=315, kind=Called("to_string")}
 sites	24	{index=321, kind=Called("to_string")}
 cost_claims	0
-loop_claims	0
 sizes	0
 functions	1
 functions	0	{name="hex", first=272, past=280}

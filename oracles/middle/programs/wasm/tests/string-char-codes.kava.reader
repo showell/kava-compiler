@@ -40,7 +40,6 @@ sites	6	{index=57, kind=Called("char_code_at")}
 sites	7	{index=68, kind=Called("char_code_at")}
 sites	8	{index=75, kind=Called("char_code_at")}
 cost_claims	0
-loop_claims	0
 sizes	0
 functions	0
 bodies_typed	0

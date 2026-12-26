@@ -189,7 +189,6 @@ sites	2
 sites	0	{index=197, kind=Grown("s")}
 sites	1	{index=201, kind=Grown("s")}
 cost_claims	0
-loop_claims	0
 sizes	0
 functions	3
 functions	0	{name="grown", first=173, past=211}

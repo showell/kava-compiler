@@ -83,7 +83,7 @@ and while_statement (loop : Ast.while_loop) (flow : flow) : out =
   let labels = loop.labels in
   let pass (head : flow) : pass =
     match loop.order with
-    | Test_first ->
+    | Test_first _ ->
       let tested = expression loop.test Test head in
       let out = statement loop.body tested in
       { leaving_paths = [ tested.path ]; back_paths = falls_paths out; out }

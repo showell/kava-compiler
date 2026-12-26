@@ -315,7 +315,6 @@ sites	5	{index=451, kind=Called("slice")}
 sites	6	{index=532, kind=Grown("s")}
 sites	7	{index=609, kind=Grown("s")}
 cost_claims	0
-loop_claims	0
 sizes	9
 sizes	0	"copied"
 sizes	1	"chosen"

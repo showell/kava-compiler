@@ -52,7 +52,6 @@ loop_bodies	0	{line=4, first=69, past=72}
 sites	1
 sites	0	{index=89, kind=Called("for_each")}
 cost_claims	0
-loop_claims	0
 sizes	1
 sizes	0	"main"
 functions	2

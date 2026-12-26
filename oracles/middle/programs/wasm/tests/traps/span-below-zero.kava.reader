@@ -52,7 +52,6 @@ loop_bodies	0	{line=5, first=47, past=74}
 sites	1
 sites	0	{index=69, kind=GrownBy("sum")}
 cost_claims	0
-loop_claims	0
 sizes	0
 functions	1
 functions	0	{name="span_sum", first=24, past=77}

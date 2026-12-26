@@ -71,6 +71,9 @@ val matching_close : state -> int
 val is_pattern_assignment : state -> bool
 
 val is_infix_word : string -> bool
+val is_clause_start : Lexer.token_kind -> bool
+val is_invariant_head : Lexer.token -> Lexer.token -> bool
+val is_cost_head : Lexer.token -> Lexer.token -> bool
 val is_alias_start : state -> bool
 val alias_name : state -> string
 val after_binding : state -> state

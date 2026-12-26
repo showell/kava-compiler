@@ -23,8 +23,6 @@ loop_bodies	0	{line=3, first=25, past=31}
 sites	1
 sites	0	{index=26, kind=Grown("s")}
 cost_claims	0
-loop_claims	1
-loop_claims	0	3
 sizes	0
 functions	0
 bodies_typed	0

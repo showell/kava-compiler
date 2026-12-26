@@ -77,7 +77,6 @@ sites	2
 sites	0	{index=58, kind=Grown("s")}
 sites	1	{index=107, kind=Called("push")}
 cost_claims	0
-loop_claims	0
 sizes	2
 sizes	0	"g"
 sizes	1	"f"

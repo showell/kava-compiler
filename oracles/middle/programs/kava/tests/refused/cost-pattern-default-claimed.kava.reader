@@ -67,7 +67,6 @@ sites	0	{index=46, kind=Grown("t")}
 sites	1	{index=67, kind=Called("map")}
 sites	2	{index=140, kind=Called("map")}
 cost_claims	0
-loop_claims	0
 sizes	2
 sizes	0	"total"
 sizes	1	"heads"

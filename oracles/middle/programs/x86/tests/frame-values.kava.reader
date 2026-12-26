@@ -178,7 +178,6 @@ sites	2	{index=269, kind=GrownBy("t")}
 sites	3	{index=280, kind=GrownBy("i")}
 sites	4	{index=338, kind=GrownBy("i")}
 cost_claims	0
-loop_claims	0
 sizes	0
 functions	7
 functions	0	{name="copies", first=8, past=34}

@@ -45,7 +45,6 @@ sites	0	{index=38, kind=Called("slice")}
 sites	1	{index=96, kind=Called("join")}
 sites	2	{index=105, kind=Called("join")}
 cost_claims	0
-loop_claims	0
 sizes	0
 functions	1
 functions	0	{name="fixed", first=7, past=118}

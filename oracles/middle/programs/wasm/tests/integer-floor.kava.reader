@@ -159,7 +159,6 @@ sites	7	{index=315, kind=GrownBy("by")}
 sites	8	{index=408, kind=Grown("i")}
 sites	9	{index=479, kind=GrownBy("rem")}
 cost_claims	0
-loop_claims	0
 sizes	0
 functions	1
 functions	0	{name="floor_sum", first=10, past=47}

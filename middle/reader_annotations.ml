@@ -12,7 +12,7 @@ let annotated st ~is_proved ~delete : Reader_facts.typed =
   S.set_place st read.next;
   ({ shape; written } : Reader_facts.typed)
 
-let annotation st ~is_proved = annotated st ~is_proved ~delete:S.delete_type
+let annotation st ~is_proved = annotated st ~is_proved ~delete:S.delete_vm_stretch
 
 let is_typed (parameter : Reader_facts.parameter) : bool = match parameter.shape with Typed _ -> true | Untyped -> false
 
@@ -42,7 +42,7 @@ let add_signature st ~site ~(parameters : Reader_facts.parameter list) ~(result 
 let result_type st : Reader_facts.result_type =
   if S.is_punct st ":" && (S.next_token st).kind = Name "void" then begin
     let past = Tokens.plus (S.at st) 2 in
-    S.delete_type st { first = S.at st; past };
+    S.delete_vm_stretch st { first = S.at st; past };
     S.set_place st past;
     Void_result
   end

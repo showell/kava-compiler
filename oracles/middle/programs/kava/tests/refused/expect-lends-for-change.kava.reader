@@ -23,7 +23,6 @@ loop_bodies	0
 sites	1
 sites	0	{index=9, kind=Called("push")}
 cost_claims	0
-loop_claims	0
 sizes	0
 functions	1
 functions	0	{name="grow", first=7, past=19}

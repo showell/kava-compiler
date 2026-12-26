@@ -8,7 +8,6 @@ type building = {
   loop_bodies : Reader_facts.loop_body list;
   sites : Reader_facts.charged_site list;
   cost_claims : Reader_facts.costed list;
-  loop_claim_words : Tokens.index list;
   sized_functions : string list;
   declared_functions : Reader_facts.declared_function list;
   bodies_typed : Reader_facts.typed_body list;
@@ -24,7 +23,7 @@ type building = {
 let nothing_built =
   {
     strip_cuts = []; uses = []; constants = []; ghost_names = [];
-    loops = []; bodies = []; loop_bodies = []; sites = []; cost_claims = []; loop_claim_words = [];
+    loops = []; bodies = []; loop_bodies = []; sites = []; cost_claims = [];
     sized_functions = []; declared_functions = []; bodies_typed = [];
     owned_results = []; drafted = []; contracted_functions = []; typed_names = []; signatures = []; typed_parameters = [];
     expect_keywords = [];
@@ -128,7 +127,7 @@ let delete_stretch st (stretch : Reader_facts.stretch) =
   let bytes = { Edits.start = Tokens.start_offset st.tokens stretch.first; stop = Tokens.end_offset st.tokens (Tokens.previous stretch.past) } in
   add_cuts st [ Edits.deletion st.text bytes Edits.Spaces_before ]
 
-let delete_type st (stretch : Reader_facts.stretch) =
+let delete_vm_stretch st (stretch : Reader_facts.stretch) =
   let bytes = { Edits.start = Tokens.start_offset st.tokens stretch.first; stop = Tokens.end_offset st.tokens (Tokens.previous stretch.past) } in
   add_vm_cuts st [ Edits.deletion st.text bytes Edits.Spaces_before ]
 
@@ -167,7 +166,7 @@ let facts st : Reader_facts.t =
     file = st.file; tokens = st.tokens; text = st.text; aliases = st.aliases; strip_cuts = List.rev b.strip_cuts;
     uses = List.rev b.uses; constants = List.rev b.constants; ghost_names = List.rev b.ghost_names;
     loops = List.rev b.loops; bodies = List.rev b.bodies; loop_bodies = List.rev b.loop_bodies;
-    sites = List.rev b.sites; cost_claims = List.rev b.cost_claims; loop_claim_words = List.rev b.loop_claim_words;
+    sites = List.rev b.sites; cost_claims = List.rev b.cost_claims;
     sized_functions = List.rev b.sized_functions; declared_functions = List.rev b.declared_functions;
     bodies_typed = List.rev b.bodies_typed;
     owned_results = List.rev b.owned_results; drafted = List.rev b.drafted;

@@ -52,7 +52,6 @@ sites	0	{index=36, kind=Called("join")}
 sites	1	{index=52, kind=Called("map")}
 sites	2	{index=72, kind=Grown("s")}
 cost_claims	0
-loop_claims	0
 sizes	1
 sizes	0	"main"
 functions	2

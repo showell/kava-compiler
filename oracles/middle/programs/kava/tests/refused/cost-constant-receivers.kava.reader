@@ -54,7 +54,6 @@ sites	2	{index=67, kind=Called("index_of")}
 sites	3	{index=76, kind=Called("push")}
 sites	4	{index=101, kind=Called("map")}
 cost_claims	0
-loop_claims	0
 sizes	1
 sizes	0	"consonants"
 functions	1

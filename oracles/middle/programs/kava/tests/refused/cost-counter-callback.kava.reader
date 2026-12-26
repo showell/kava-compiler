@@ -50,7 +50,6 @@ sites	2
 sites	0	{index=34, kind=Called("for_each")}
 sites	1	{index=70, kind=Grown("s")}
 cost_claims	0
-loop_claims	0
 sizes	1
 sizes	0	"f"
 functions	1

@@ -99,7 +99,6 @@ type t = {
   loop_bodies : loop_body list;
   sites : charged_site list;
   cost_claims : costed list;
-  loop_claim_words : Tokens.index list;
   sized_functions : string list;
   declared_functions : declared_function list;
   bodies_typed : typed_body list;

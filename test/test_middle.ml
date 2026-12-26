@@ -438,9 +438,7 @@ let () =
   check "near miss: a quadratic claim is no draft" (drafted "function f(xs) cost quadratic(xs.length) { return 1; }" = []);
   check "a loop's cubic claim: the loop's draft alone, at `cost`" (drafted "let n = 1;\nwhile (n > 0) cost cubic(n) { --n; }" = [ ("a loop's `cost`", 11) ]);
   check "a loop's invariant and a typed pattern are drafts"
-    (drafted "let n = 1;\nwhile (n > 0) invariant n >= 0 { --n; }\nlet [a]: number[] = [1];" = [ ("`invariant`", 11); ("a type (`: number[]`)", 24) ]);
-  let facts = facts_of "let n = 1;\nwhile (n > 0) cost cubic(n) { --n; }" in
-  check "a loop's claim by its `cost` word" (List.map (fun (word : Tokens.index) -> (word :> int)) facts.loop_claim_words = [ 11 ])
+    (drafted "let n = 1;\nwhile (n > 0) invariant n >= 0 { --n; }\nlet [a]: number[] = [1];" = [ ("`invariant`", 11); ("a type (`: number[]`)", 24) ])
 
 let () =
   let text = "function f(xs) { return 1; }\nsize f(n: i32): i32[] { return [n]; }\n" in

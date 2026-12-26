@@ -299,7 +299,6 @@ sites	2	{index=263, kind=Called("push")}
 sites	3	{index=299, kind=Called("push")}
 sites	4	{index=334, kind=Called("push")}
 cost_claims	0
-loop_claims	0
 sizes	0
 functions	6
 functions	0	{name="item", first=16, past=38}

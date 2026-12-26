@@ -157,7 +157,6 @@ sites	2
 sites	0	{index=136, kind=GrownBy("i")}
 sites	1	{index=186, kind=GrownBy("i")}
 cost_claims	0
-loop_claims	0
 sizes	0
 functions	5
 functions	0	{name="heavy", first=6, past=88}

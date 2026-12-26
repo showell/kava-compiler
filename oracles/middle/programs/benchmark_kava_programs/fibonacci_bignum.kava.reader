@@ -268,7 +268,6 @@ sites	7	{index=604, kind=Called("slice")}
 sites	8	{index=640, kind=Called("slice")}
 sites	9	{index=651, kind=Called("slice")}
 cost_claims	0
-loop_claims	0
 sizes	0
 functions	6
 functions	0	{name="addInto", first=32, past=176}

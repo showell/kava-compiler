@@ -243,7 +243,6 @@ sites	6	{index=652, kind=Called("push")}
 sites	7	{index=667, kind=Called("push")}
 sites	8	{index=707, kind=GrownBy("ids")}
 cost_claims	0
-loop_claims	0
 sizes	0
 functions	5
 functions	0	{name="grid", first=18, past=95}

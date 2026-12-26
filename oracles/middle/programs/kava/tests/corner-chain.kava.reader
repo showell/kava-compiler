@@ -163,7 +163,6 @@ loop_bodies	0	{line=23, first=230, past=299}
 loop_bodies	1	{line=19, first=182, past=301}
 sites	0
 cost_claims	0
-loop_claims	0
 sizes	0
 functions	3
 functions	0	{name="corner", first=28, past=76}

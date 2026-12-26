@@ -96,7 +96,7 @@ and function_shape : 'name. visitor -> 'name Ast.js_function_shape -> step =
         | Plain -> []
         | Patterned { items; rest } -> Long_lists.append (Long_lists.map (defaulted v) items) (optional_step (pattern v) rest)
       in
-      Long_lists.append parameters (Long_lists.append (Long_lists.map (statement v) f.statements) [ Work (fun () -> v.on_function f.number; []) ]))
+      Long_lists.append parameters (Long_lists.append (Long_lists.map (expression v) (Ast.cost_size f.cost)) (Long_lists.append (Long_lists.map (statement v) f.statements) [ Work (fun () -> v.on_function f.number; []) ])))
 
 and statement v (s : Ast.js_statement) =
   Work
@@ -111,9 +111,11 @@ and statement v (s : Ast.js_statement) =
         Long_lists.map (fun (d : Ast.js_declarator) -> Work (fun () -> v.on_position None d.position; pattern v d.pattern :: optional_step each (Option.map Ast.value_expression d.init))) declarators
       | Function_declaration { definition; _ } -> [ function_shape v definition ]
       | If (test, yes, no) -> [ each test; statement v yes; statement v no ]
-      | While loop -> [ each loop.test; statement v loop.body ]
-      | For loop -> Long_lists.append (statement v loop.init :: optional_step each loop.test) (Long_lists.append (optional_step each (Option.map Ast.js_update_expression loop.update)) [ statement v loop.body ])
-      | For_of loop -> v.on_position None loop.position; [ pattern v loop.pattern; each loop.iterable; statement v loop.body ]
+      | While loop -> each loop.test :: Long_lists.append (Long_lists.map each (Ast.test_first_clauses loop.order)) [ statement v loop.body ]
+      | For loop ->
+        Long_lists.append (statement v loop.init :: optional_step each loop.test)
+          (Long_lists.append (optional_step each (Option.map Ast.js_update_expression loop.update)) (Long_lists.append (Long_lists.map each (Ast.loop_clause_expressions loop.clauses)) [ statement v loop.body ]))
+      | For_of loop -> v.on_position None loop.position; pattern v loop.pattern :: each loop.iterable :: Long_lists.append (Long_lists.map each (Ast.loop_clause_expressions loop.clauses)) [ statement v loop.body ]
       | Block_statement b -> Long_lists.map (statement v) b.statements
       | Switch s ->
         each s.discriminant
@@ -592,7 +594,8 @@ let check_operand_extents (tokens : Lexer.token array) index_starting (tree : As
   let function_walks : 'name. 'name Ast.js_function_shape -> body_is_operand:bool -> extent_work list =
    fun f ~body_is_operand ->
     let parameters = match Ast.parameter_binding f.parameters with Plain -> [] | Patterned { items; rest } -> Long_lists.append (Long_lists.concat_map defaulted_work items) (rest_work rest) in
-    if body_is_operand then parameters else Long_lists.append parameters (Long_lists.map (fun s -> Walk_statement s) f.statements)
+    let sizes = Long_lists.concat_map root (Ast.cost_size f.cost) in
+    if body_is_operand then Long_lists.append parameters sizes else Long_lists.append parameters (Long_lists.append sizes (Long_lists.map (fun s -> Walk_statement s) f.statements))
   in
   let statement_work (s : Ast.js_statement) : extent_work list =
     match s with
@@ -603,11 +606,12 @@ let check_operand_extents (tokens : Lexer.token array) index_starting (tree : As
       Long_lists.concat_map (fun (d : Ast.js_declarator) -> Walk_pattern d.pattern :: (match d.init with Some (Plain_value e | Handed_value e) -> root e | None -> [])) declarators
     | Function_declaration { definition; _ } -> function_walks definition ~body_is_operand:false
     | If (test, yes, no) -> Long_lists.append (root test) [ Walk_statement yes; Walk_statement no ]
-    | While loop -> Long_lists.append (root loop.test) [ Walk_statement loop.body ]
+    | While loop -> Long_lists.append (root loop.test) (Long_lists.append (Long_lists.concat_map root (Ast.test_first_clauses loop.order)) [ Walk_statement loop.body ])
     | For loop ->
       Walk_statement loop.init
-      :: Long_lists.append (match loop.test with Some e -> root e | None -> []) (Long_lists.append (match loop.update with Some u -> root (Ast.js_update_expression u) | None -> []) [ Walk_statement loop.body ])
-    | For_of loop -> Walk_pattern loop.pattern :: Long_lists.append (root loop.iterable) [ Walk_statement loop.body ]
+      :: Long_lists.append (match loop.test with Some e -> root e | None -> [])
+           (Long_lists.append (match loop.update with Some u -> root (Ast.js_update_expression u) | None -> []) (Long_lists.append (Long_lists.concat_map root (Ast.loop_clause_expressions loop.clauses)) [ Walk_statement loop.body ]))
+    | For_of loop -> Walk_pattern loop.pattern :: Long_lists.append (root loop.iterable) (Long_lists.append (Long_lists.concat_map root (Ast.loop_clause_expressions loop.clauses)) [ Walk_statement loop.body ])
     | Block_statement b -> Long_lists.map (fun s -> Walk_statement s) b.statements
     | Switch switched ->
       Long_lists.append (root switched.discriminant)

@@ -3,7 +3,7 @@ module S = Reader_state
 let expect_named = "`expect` is kava's: it states an example at the top level (`expect e;`), so a name can't be `expect`: rename it"
 
 let is_expect_start (kind : Lexer.token_kind) : bool =
-  Reader_syntax.is_clause_start kind || match kind with Punct ("(" | "[" | "-") -> true | _ -> false
+  Parser_basics.is_clause_start kind || match kind with Punct ("(" | "[" | "-") -> true | _ -> false
 
 let refuse_misplaced st =
   let next = (S.next_token st).kind in

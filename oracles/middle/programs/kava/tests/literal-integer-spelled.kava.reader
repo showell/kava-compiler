@@ -46,7 +46,6 @@ loop_bodies	0
 sites	1
 sites	0	{index=16, kind=GrownBy("j")}
 cost_claims	0
-loop_claims	0
 sizes	0
 functions	2
 functions	0	{name="f", first=30, past=33}

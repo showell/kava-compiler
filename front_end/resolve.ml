@@ -60,7 +60,9 @@ and statement (scopes : scopes) (source : Ast.js_statement) : Ast.js_statement =
   | Function_declaration declared ->
     Function_declaration { definition = function_definition scopes declared.definition; slot = slot scopes declared.definition.name }
   | If (test, yes, no) -> If (expression scopes test, statement scopes yes, statement scopes no)
-  | While loop -> While { loop with test = expression scopes loop.test; body = statement scopes loop.body }
+  | While loop ->
+    let order : Ast.js_test_placement = match loop.order with Test_first clauses -> Test_first (loop_clauses ~outer:scopes ~inner:scopes clauses) | Test_after -> Test_after in
+    While { loop with test = expression scopes loop.test; order; body = statement scopes loop.body }
   | For loop ->
     let inner, base = enter scopes loop.names in
     For
@@ -70,6 +72,7 @@ and statement (scopes : scopes) (source : Ast.js_statement) : Ast.js_statement =
         init = statement inner loop.init;
         test = Option.map (expression inner) loop.test;
         update = Option.map (fun (u : Ast.js_loop_update) : Ast.js_loop_update -> match u with Stepped_by w -> Stepped_by (write inner w) | Evaluated e -> Evaluated (expression inner e)) loop.update;
+        clauses = loop_clauses ~outer:scopes ~inner loop.clauses;
         body = statement inner loop.body;
       }
   | For_of loop ->
@@ -80,6 +83,7 @@ and statement (scopes : scopes) (source : Ast.js_statement) : Ast.js_statement =
         base;
         pattern = pattern inner loop.pattern;
         iterable = expression scopes loop.iterable;
+        clauses = loop_clauses ~outer:scopes ~inner loop.clauses;
         body = statement inner loop.body;
       }
   | Block_statement inner -> Block_statement (block scopes inner)
@@ -179,6 +183,9 @@ and function_definition : 'name. scopes -> 'name Ast.js_function_shape -> 'name 
     cost = Option.map (claim inner) definition.cost;
     statements = Long_lists.map (statement inner) definition.statements;
   }
+
+and loop_clauses ~outer ~inner (given : Ast.js_loop_clauses) : Ast.js_loop_clauses =
+  { cost = Option.map (claim outer) given.cost; invariants = Long_lists.map (fun (each : Ast.js_invariant) : Ast.js_invariant -> { each with condition = expression inner each.condition }) given.invariants }
 
 and claim (scopes : scopes) (given : Ast.js_claim) : Ast.js_claim =
   match given.over with Constant -> given | Over over -> { given with over = Over { over with size = expression scopes over.size } }

@@ -10,7 +10,6 @@ type building = {
   loop_bodies : Reader_facts.loop_body list;
   sites : Reader_facts.charged_site list;
   cost_claims : Reader_facts.costed list;
-  loop_claim_words : Tokens.index list;
   sized_functions : string list;
   declared_functions : Reader_facts.declared_function list;
   bodies_typed : Reader_facts.typed_body list;
@@ -76,7 +75,7 @@ val add_vm_cuts : t -> Edits.span list -> unit
 
 val delete_stretch : t -> Reader_facts.stretch -> unit
 
-val delete_type : t -> Reader_facts.stretch -> unit
+val delete_vm_stretch : t -> Reader_facts.stretch -> unit
 
 val delete_ghost : t -> Tokens.index -> unit
 

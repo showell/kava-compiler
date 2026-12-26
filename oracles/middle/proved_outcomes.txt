@@ -707,6 +707,7 @@ oracles/middle/programs/kava/tests/refused/inout-literal.kava	refused alike
 oracles/middle/programs/kava/tests/refused/inout-not-a-parameter.kava	refused alike
 oracles/middle/programs/kava/tests/refused/inout-not-written.kava	refused alike
 oracles/middle/programs/kava/tests/refused/inout-twice.kava	refused alike
+oracles/middle/programs/kava/tests/refused/invariant-holds-function.kava	refused alike
 oracles/middle/programs/kava/tests/refused/invariant-needs-block.kava	refused alike
 oracles/middle/programs/kava/tests/refused/item-callback-kept.kava	refused alike
 oracles/middle/programs/kava/tests/refused/item-callback-named.kava	refused alike
@@ -748,6 +749,7 @@ oracles/middle/programs/kava/tests/refused/literal-return-exponent.kava	refused 
 oracles/middle/programs/kava/tests/refused/literal-return-point-zero.kava	refused alike
 oracles/middle/programs/kava/tests/refused/literal-return-trailing-point.kava	refused alike
 oracles/middle/programs/kava/tests/refused/locale-compare.kava	refused alike
+oracles/middle/programs/kava/tests/refused/loop-costs-one.kava	refused alike
 oracles/middle/programs/kava/tests/refused/loop-head-array-mixed.kava	refused alike
 oracles/middle/programs/kava/tests/refused/loop-head-default-declared.kava	refused alike
 oracles/middle/programs/kava/tests/refused/loop-head-default-expression.kava	refused alike
@@ -889,6 +891,7 @@ oracles/middle/programs/kava/tests/refused/type-void-return.kava	refused alike
 oracles/middle/programs/kava/tests/refused/type-void-unsaid.kava	refused alike
 oracles/middle/programs/kava/tests/refused/type-wrap-i64.kava	refused alike
 oracles/middle/programs/kava/tests/refused/unenforced-cost-no-size.kava	refused alike
+oracles/middle/programs/kava/tests/refused/unenforced-for-clauses.kava	refused alike
 oracles/middle/programs/kava/tests/refused/unenforced-loop-cost-cubic.kava	refused alike
 oracles/middle/programs/kava/tests/refused/unenforced-loop-cost.kava	refused alike
 oracles/middle/programs/kava/tests/refused/unenforced-loop-invariant.kava	refused alike

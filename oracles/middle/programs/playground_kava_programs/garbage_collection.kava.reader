@@ -133,7 +133,6 @@ sites	2	{index=243, kind=Called("splice")}
 sites	3	{index=271, kind=Called("reduce")}
 sites	4	{index=283, kind=Called("weight")}
 cost_claims	0
-loop_claims	0
 sizes	0
 functions	2
 functions	0	{name="piece", first=23, past=80}

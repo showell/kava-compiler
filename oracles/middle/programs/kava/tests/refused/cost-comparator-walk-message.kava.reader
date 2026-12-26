@@ -50,7 +50,6 @@ sites	2	{index=43, kind=Called("index_of")}
 sites	3	{index=50, kind=Called("index_of")}
 sites	4	{index=75, kind=Called("map")}
 cost_claims	0
-loop_claims	0
 sizes	1
 sizes	0	"ranked"
 functions	1

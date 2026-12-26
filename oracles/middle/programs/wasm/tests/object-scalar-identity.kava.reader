@@ -52,7 +52,6 @@ sites	0	{index=42, kind=GrownBy("found")}
 sites	1	{index=54, kind=GrownBy("found")}
 sites	2	{index=95, kind=GrownBy("t")}
 cost_claims	0
-loop_claims	0
 sizes	0
 functions	1
 functions	0	{name="same", first=6, past=73}

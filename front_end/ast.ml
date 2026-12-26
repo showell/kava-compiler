@@ -6,8 +6,6 @@ type slot = Unresolved | Local of { hops : int; index : int; binding : Binding.t
 
 type binding = Let | Const | Self_name
 
-type test_placement = Test_first | Test_after
-
 type span = { start_offset : int; end_offset : int }
 
 type result_type = Unsaid | Void_said | Typed_said of Written_type.t
@@ -75,15 +73,21 @@ and 'w source_owned_declaration = { binding : binding; name : string; slot : slo
 
 and 'w source_declarator = { pattern : 'w source_pattern; written : Written_type.t option; init : 'w source_value option; position : Source_position.t }
 
-and 'w source_for_loop = { labels : int list; names : string list; base : Binding.t; init : 'w source_statement; test : 'w source_expression option; update : 'w source_loop_update option; body : 'w source_statement; captures : bool }
+and 'w source_for_loop = { labels : int list; names : string list; base : Binding.t; init : 'w source_statement; test : 'w source_expression option; update : 'w source_loop_update option; clauses : 'w source_loop_clauses; body : 'w source_statement; captures : bool }
 
-and 'w source_for_of_loop = { labels : int list; binding : binding; pattern : 'w source_pattern; written : Written_type.t option; names : string list; base : Binding.t; iterable : 'w source_expression; body : 'w source_statement; captures : bool; position : Source_position.t }
+and 'w source_for_of_loop = { labels : int list; binding : binding; pattern : 'w source_pattern; written : Written_type.t option; names : string list; base : Binding.t; iterable : 'w source_expression; clauses : 'w source_loop_clauses; body : 'w source_statement; captures : bool; position : Source_position.t }
 
 and 'w source_switch_statement = { discriminant : 'w source_expression; cases : 'w source_case list; scope : scope option; captures : bool }
 
 and 'w source_case = { test : 'w source_expression option; statements : 'w source_statement list }
 
-and 'w source_while_loop = { test : 'w source_expression; body : 'w source_statement; order : test_placement; labels : int list }
+and 'w source_while_loop = { test : 'w source_expression; body : 'w source_statement; order : 'w source_test_placement; labels : int list }
+
+and 'w source_test_placement = Test_first of 'w source_loop_clauses | Test_after
+
+and 'w source_loop_clauses = { cost : 'w source_claim option; invariants : 'w source_invariant list }
+
+and 'w source_invariant = { condition : 'w source_expression; position : Source_position.t }
 
 and 'w source_object_part = Field of 'w source_property | Object_spread of 'w source_expression * Source_position.t
 
@@ -133,6 +137,9 @@ type declarator = kava source_declarator
 type value = kava source_value
 
 type claim = kava source_claim
+type loop_clauses = kava source_loop_clauses
+type invariant = kava source_invariant
+type test_placement = kava source_test_placement
 type owned_declaration = kava source_owned_declaration
 type for_loop = kava source_for_loop
 type for_of_loop = kava source_for_of_loop
@@ -168,6 +175,9 @@ type js_declarator = js source_declarator
 type js_value = js source_value
 
 type js_claim = js source_claim
+type js_loop_clauses = js source_loop_clauses
+type js_invariant = js source_invariant
+type js_test_placement = js source_test_placement
 type js_owned_declaration = js source_owned_declaration
 type js_for_loop = js source_for_loop
 type js_for_of_loop = js source_for_of_loop
@@ -214,6 +224,27 @@ let declarators (statement : 'w source_statement) : 'w source_declarator list =
   match statement with Declare (_, declared) -> declared | Declare_owned owned -> [ owned_declarator owned ] | _ -> []
 
 let hold_spelling (hold : parameter_hold) : string = match hold with Own -> "own" | Lent -> "lent" | Inout -> "inout"
+
+type claim_class = Constant_class | Sized of sized_class
+
+let claim_class_named (word : string) : claim_class option =
+  match word with
+  | "constant" -> Some Constant_class
+  | "logarithmic" -> Some (Sized Logarithmic)
+  | "linear" -> Some (Sized Linear)
+  | "linearithmic" -> Some (Sized Linearithmic)
+  | "quadratic" -> Some (Sized Quadratic)
+  | "cubic" -> Some (Sized Cubic)
+  | _ -> None
+
+let cost_size (cost : 'w source_claim option) : 'w source_expression list = match cost with Some { over = Over { size; _ }; _ } -> [ size ] | Some { over = Constant; _ } | None -> []
+
+let loop_clause_expressions (clauses : 'w source_loop_clauses) : 'w source_expression list =
+  let sizes = match clauses.cost with Some { over = Over { size; _ }; position } -> [ (position.offset, size) ] | Some { over = Constant; _ } | None -> [] in
+  let conditions = Long_lists.map (fun (each : 'w source_invariant) -> (each.position.offset, each.condition)) clauses.invariants in
+  Long_lists.map snd (List.stable_sort (fun (a, _) (b, _) -> compare a b) (Long_lists.append sizes conditions))
+
+let test_first_clauses (order : 'w source_test_placement) : 'w source_expression list = match order with Test_first clauses -> loop_clause_expressions clauses | Test_after -> []
 
 let sized_class_spelling (sized_class : sized_class) : string =
   match sized_class with Logarithmic -> "logarithmic" | Linear -> "linear" | Linearithmic -> "linearithmic" | Quadratic -> "quadratic" | Cubic -> "cubic"

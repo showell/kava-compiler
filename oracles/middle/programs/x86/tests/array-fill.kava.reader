@@ -114,7 +114,6 @@ sites	12	{index=285, kind=Called("fill")}
 sites	13	{index=333, kind=Called("fill")}
 sites	14	{index=338, kind=Called("join")}
 cost_claims	0
-loop_claims	0
 sizes	0
 functions	1
 functions	0	{name="filled", first=282, past=290}

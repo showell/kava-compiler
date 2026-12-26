@@ -26,7 +26,6 @@ bodies	1	{first=30, past=47}
 loop_bodies	0
 sites	0
 cost_claims	0
-loop_claims	0
 sizes	0
 functions	2
 functions	0	{name="f", first=15, past=22}

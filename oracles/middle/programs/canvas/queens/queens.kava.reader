@@ -3387,7 +3387,6 @@ sites	43	{index=10299, kind=Called("push")}
 sites	44	{index=10473, kind=Called("push")}
 sites	45	{index=10505, kind=Called("push")}
 cost_claims	0
-loop_claims	0
 sizes	4
 sizes	0	"is_safe"
 sizes	1	"first_safe"

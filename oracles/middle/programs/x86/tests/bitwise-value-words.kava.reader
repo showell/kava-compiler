@@ -208,7 +208,6 @@ sites	1	{index=309, kind=Called("join")}
 sites	2	{index=376, kind=Called("push")}
 sites	3	{index=397, kind=Called("join")}
 cost_claims	0
-loop_claims	0
 sizes	0
 functions	1
 functions	0	{name="pick", first=543, past=558}

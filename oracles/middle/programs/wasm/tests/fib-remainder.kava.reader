@@ -39,7 +39,6 @@ loop_bodies	1
 loop_bodies	0	{line=6, first=32, past=53}
 sites	0
 cost_claims	0
-loop_claims	0
 sizes	0
 functions	1
 functions	0	{name="fib_remainder", first=8, past=56}

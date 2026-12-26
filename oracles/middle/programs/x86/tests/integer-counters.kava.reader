@@ -267,7 +267,6 @@ sites	12	{index=555, kind=Called("push")}
 sites	13	{index=598, kind=GrownBy("letters")}
 sites	14	{index=610, kind=GrownBy("j")}
 cost_claims	0
-loop_claims	0
 sizes	0
 functions	6
 functions	0	{name="counted", first=6, past=155}

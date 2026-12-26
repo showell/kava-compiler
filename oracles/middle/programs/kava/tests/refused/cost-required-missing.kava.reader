@@ -63,7 +63,6 @@ loop_bodies	1	{line=13, first=107, past=114}
 sites	1
 sites	0	{index=107, kind=Grown("t")}
 cost_claims	0
-loop_claims	0
 sizes	2
 sizes	0	"scan"
 sizes	1	"rows"

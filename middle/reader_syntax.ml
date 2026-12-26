@@ -4,12 +4,6 @@ type stop = Statement_end | Declarator_end | Element_end | Close | Colon | Claus
 
 let is_clause_word (kind : Lexer.token_kind) : bool = match kind with Name ("requires" | "ensures" | "cost") -> true | _ -> false
 
-let is_clause_start (kind : Lexer.token_kind) : bool =
-  match kind with
-  | Name word -> not (Parser_basics.is_infix_word word)
-  | Number _ | Text _ | Template_whole _ | Template_head _ | Punct ("!" | "~") -> true
-  | _ -> false
-
 let is_compound_assignment text : bool =
   match text with
   | "+=" | "-=" | "*=" | "/=" | "%=" | "**=" | "<<=" | ">>=" | ">>>=" | "&=" | "|=" | "^=" | "&&=" | "||=" | "??=" -> true

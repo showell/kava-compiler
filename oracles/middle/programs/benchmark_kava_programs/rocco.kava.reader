@@ -801,7 +801,6 @@ sites	7	{index=2178, kind=Called("push")}
 sites	8	{index=2194, kind=Called("push")}
 sites	9	{index=2235, kind=GrownBy("sum")}
 cost_claims	0
-loop_claims	0
 sizes	0
 functions	23
 functions	0	{name="vectorAdd", first=55, past=88}

@@ -24,7 +24,6 @@ sites	0	{index=6, kind=Grown("top")}
 sites	1	{index=21, kind=Grown("s")}
 sites	2	{index=31, kind=GrownBy("top")}
 cost_claims	0
-loop_claims	0
 sizes	0
 functions	1
 functions	0	{name="inner", first=15, past=28}

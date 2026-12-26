@@ -61,7 +61,6 @@ loop_bodies	1	{line=14, first=116, past=123}
 sites	1
 sites	0	{index=118, kind=Called("push")}
 cost_claims	0
-loop_claims	0
 sizes	1
 sizes	0	"last_at_most"
 functions	1

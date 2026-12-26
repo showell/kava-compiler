@@ -116,7 +116,6 @@ sites	2	{index=168, kind=GrownBy("i")}
 sites	3	{index=206, kind=GrownBy("total")}
 sites	4	{index=233, kind=GrownBy("i")}
 cost_claims	0
-loop_claims	0
 sizes	0
 functions	4
 functions	0	{name="mix", first=6, past=108}

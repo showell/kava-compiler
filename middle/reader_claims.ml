@@ -1,23 +1,7 @@
 module S = Reader_state
 
-type class_named = Constant_class | Sized of Reader_facts.sized_class
-
-let class_named word =
-  match word with
-  | "constant" -> Some Constant_class
-  | "logarithmic" -> Some (Sized Logarithmic)
-  | "linear" -> Some (Sized Linear)
-  | "linearithmic" -> Some (Sized Linearithmic)
-  | "quadratic" -> Some (Sized Quadratic)
-  | "cubic" -> Some (Sized Cubic)
-  | _ -> None
-
 let is_drafted (sized_class : Reader_facts.sized_class) : bool =
   match sized_class with Cubic -> true | Logarithmic | Linear | Linearithmic | Quadratic -> false
-
-let is_cost_start st : bool =
-  let is_named : bool = match (S.next_token st).kind with Name word -> not (Parser_basics.is_infix_word word) | _ -> false in
-  S.is_word st "cost" && S.is_next_on_line st && is_named
 
 let enforced_spellings =
   "`cost constant`, `cost logarithmic(size)`, `cost linear(size)`, `cost linearithmic(size)` or `cost quadratic(size)`"

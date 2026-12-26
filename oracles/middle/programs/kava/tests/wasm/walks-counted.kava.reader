@@ -155,7 +155,6 @@ sites	6	{index=258, kind=GrownBy("seen")}
 sites	7	{index=331, kind=GrownBy("sum")}
 sites	8	{index=360, kind=GrownBy("half")}
 cost_claims	0
-loop_claims	0
 sizes	0
 functions	3
 functions	0	{name="walks", first=10, past=292}

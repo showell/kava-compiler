@@ -368,7 +368,6 @@ sites	14	{index=737, kind=Called("push")}
 sites	15	{index=744, kind=Called("map")}
 sites	16	{index=769, kind=Grown("t")}
 cost_claims	0
-loop_claims	0
 sizes	8
 sizes	0	"pairs"
 sizes	1	"rows"

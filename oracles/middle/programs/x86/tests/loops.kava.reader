@@ -74,7 +74,6 @@ loop_bodies	3	{line=36, first=184, past=205}
 sites	1
 sites	0	{index=140, kind=Grown("whole")}
 cost_claims	0
-loop_claims	0
 sizes	0
 functions	3
 functions	0	{name="first_over", first=17, past=48}

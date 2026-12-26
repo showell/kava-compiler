@@ -168,7 +168,7 @@ and statements_before w ~recording targets statements live =
 and head_given w ~recording targets (s : statement) ~head ~exit =
   let depth = next_depth targets in
   match s with
-  | While { test; body; order = Test_first; labels } ->
+  | While { test; body; order = Test_first _; labels } ->
       let frame = { labels; is_loop = true; within_loop = true; exit; continue_at = head; depth } in
       expr w ~recording test (Bits.union exit (stmt w ~recording (frame :: targets) body head))
   | While { test; body; order = Test_after; labels } ->

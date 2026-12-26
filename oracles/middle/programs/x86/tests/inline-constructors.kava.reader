@@ -235,7 +235,6 @@ sites	2
 sites	0	{index=456, kind=Called("push")}
 sites	1	{index=463, kind=GrownBy("sum")}
 cost_claims	0
-loop_claims	0
 sizes	0
 functions	12
 functions	0	{name="add", first=8, past=41}

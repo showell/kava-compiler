@@ -69,7 +69,6 @@ sites	2
 sites	0	{index=90, kind=GrownBy("k")}
 sites	1	{index=117, kind=Grown("t")}
 cost_claims	0
-loop_claims	0
 sizes	2
 sizes	0	"scan"
 sizes	1	"rows"

@@ -43,7 +43,6 @@ bodies	4	{first=46, past=88}
 loop_bodies	0
 sites	0
 cost_claims	0
-loop_claims	0
 sizes	0
 functions	5
 functions	0	{name="peek", first=28, past=34}

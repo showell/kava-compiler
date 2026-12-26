@@ -33,7 +33,6 @@ loop_bodies	0	{line=3, first=36, past=42}
 sites	1
 sites	0	{index=38, kind=GrownBy("s")}
 cost_claims	0
-loop_claims	0
 sizes	1
 sizes	0	"copied"
 functions	1

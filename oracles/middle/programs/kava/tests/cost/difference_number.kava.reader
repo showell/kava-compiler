@@ -42,7 +42,6 @@ loop_bodies	0	{line=5, first=52, past=56}
 sites	1
 sites	0	{index=52, kind=Grown("s")}
 cost_claims	0
-loop_claims	0
 sizes	1
 sizes	0	"f"
 functions	1

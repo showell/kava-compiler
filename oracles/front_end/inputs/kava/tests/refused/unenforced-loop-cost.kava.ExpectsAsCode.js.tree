@@ -50,6 +50,7 @@ n	21	iterable	Name
 a	24	1	xs
 a	24	2	Local	0	0
 a	24	3	3	17
+a	21	cost	constant
 n	21	body	BlockStatement
 n	25	1	Block
 n	26	statements	Expression

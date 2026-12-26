@@ -24,18 +24,21 @@ and statement (given : js_statement) : statement =
     If (test, yes, statement no)
   | While loop ->
     let test = expression loop.test in
-    While { test; body = statement loop.body; order = loop.order; labels = loop.labels }
+    let order : test_placement = match loop.order with Test_first clauses -> Test_first (loop_clauses clauses) | Test_after -> Test_after in
+    While { test; body = statement loop.body; order; labels = loop.labels }
   | For loop ->
     let init = statement loop.init in
     let test = Option.map expression loop.test in
     let update = Option.map loop_update loop.update in
+    let clauses = loop_clauses loop.clauses in
     let body = statement loop.body in
-    For { labels = loop.labels; names = loop.names; base = loop.base; init; test; update; body; captures = loop.captures }
+    For { labels = loop.labels; names = loop.names; base = loop.base; init; test; update; clauses; body; captures = loop.captures }
   | For_of loop ->
     let pattern = pattern loop.pattern in
     let iterable = expression loop.iterable in
+    let clauses = loop_clauses loop.clauses in
     let body = statement loop.body in
-    For_of { labels = loop.labels; binding = loop.binding; pattern; written = loop.written; names = loop.names; base = loop.base; iterable; body; captures = loop.captures; position = loop.position }
+    For_of { labels = loop.labels; binding = loop.binding; pattern; written = loop.written; names = loop.names; base = loop.base; iterable; clauses; body; captures = loop.captures; position = loop.position }
   | Block_statement inner -> Block_statement (block inner)
   | Return tree -> Return (expression tree)
   | Switch { discriminant; cases; scope; captures } ->
@@ -76,6 +79,9 @@ and function_shape : 'name. 'name js_function_shape -> 'name function_shape =
   let parameters = parameters given.parameters in
   { name = given.name; parameters; result = given.result; cost = Option.map claim given.cost; locals = given.locals; base = given.base; statements = Long_lists.map statement given.statements;
     captures = given.captures; position = given.position; number = given.number }
+
+and loop_clauses (given : js_loop_clauses) : loop_clauses =
+  { cost = Option.map claim given.cost; invariants = Long_lists.map (fun (each : js_invariant) : invariant -> { condition = expression each.condition; position = each.position }) given.invariants }
 
 and claim (given : js_claim) : claim =
   match given.over with

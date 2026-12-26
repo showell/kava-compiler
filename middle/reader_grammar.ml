@@ -65,9 +65,9 @@ and statement st =
   | Name "size" when on_line && Reader_syntax.is_size_start st -> size_generator st
   | Name "expect" -> Reader_expects.refuse_misplaced st
   | Name "type" when Type_aliases.alias_name_at (S.tokens st) (S.at st) <> None -> type_alias st
-  | Name (("requires" | "ensures" | "invariant") as word) when on_line && Reader_syntax.is_clause_start next_kind ->
+  | Name (("requires" | "ensures" | "invariant") as word) when on_line && Parser_basics.is_clause_start next_kind ->
     S.refuse st (Reader_syntax.misplaced_clause word)
-  | Name "cost" when Reader_claims.is_cost_start st -> S.refuse st (Reader_syntax.misplaced_clause "cost")
+  | Name "cost" when Parser_basics.is_cost_head (S.token st) (S.next_token st) -> S.refuse st (Reader_syntax.misplaced_clause "cost")
   | Name word when next_kind = Punct ":" && not (Reader_words.is_keyword word) ->
     S.advance st;
     S.advance st;
@@ -163,7 +163,7 @@ and type_alias st =
     S.refuse st (Shared_refusal.refusal_text (Alias_in_block name));
   let read = match Written_shapes.alias_body_at (S.tokens st) (Tokens.plus at 3) ~name with Ok read -> read | Error fault -> S.refuse_at st fault.at fault.why in
   let past = Tokens.next read.next in
-  S.delete_type st { first = at; past };
+  S.delete_vm_stretch st { first = at; past };
   S.set_place st past
 
 and binding st =
@@ -229,7 +229,7 @@ and term st stop =
   Reader_uses.record_site st;
   let current = S.token st in
   let next = S.next_token st in
-  let is_held : bool = S.is_next_on_line st && Reader_syntax.is_clause_start next.kind in
+  let is_held : bool = S.is_next_on_line st && Parser_basics.is_clause_start next.kind in
   match current.kind with
   | Punct "(" -> parenthesis st stop
   | Punct "[" -> array_literal st
@@ -405,7 +405,7 @@ and parameter_list st =
       let is_hold_word : bool = S.is_word st "own" || S.is_word st "lent" || S.is_word st "inout" in
       let held_kind = (S.next_token st).kind in
       let is_pattern : bool = match held_kind with Punct ("{" | "[" | "...") -> true | _ -> false in
-      let is_binding : bool = Reader_syntax.is_clause_start held_kind || is_pattern in
+      let is_binding : bool = Parser_basics.is_clause_start held_kind || is_pattern in
       let is_held : bool = is_hold_word && S.is_next_on_line st && is_binding in
       let hold : Kava_types.hold =
         if not is_held then Shared else if S.is_word st "own" then Owned else if S.is_word st "inout" then In_out else Lent
@@ -468,7 +468,7 @@ and cost_clause st ~is_loop ~is_in_tree : Reader_facts.claim =
   in
   if word = "O" then old_cost_port st;
   let named =
-    match Reader_claims.class_named word with
+    match Ast.claim_class_named word with
     | Some named -> named
     | None -> S.refuse_at st class_at (Reader_claims.classes_named ("`" ^ word ^ "` is no claim's class"))
   in
@@ -575,25 +575,24 @@ and loop_head st =
   end
 
 and loop_rest st keyword =
-  let rec read_clauses has_invariant =
-    let on_line = S.is_next_on_line st in
-    let next_kind = (S.next_token st).kind in
-    if S.is_word st "invariant" && on_line && Reader_syntax.is_clause_start next_kind then begin
+  let is_in_tree : bool = not (S.is_out_of_tree st) in
+  let rec read_clauses ~has_invariant ~has_cost =
+    if Parser_basics.is_invariant_head (S.token st) (S.next_token st) then begin
       let first = S.at st in
       ignore (clause st Sy.Clause_end ~is_drafted:true);
-      S.delete_stretch st { first; past = S.at st };
-      read_clauses true
+      (if is_in_tree then S.delete_vm_stretch else S.delete_stretch) st { first; past = S.at st };
+      read_clauses ~has_invariant:true ~has_cost
     end
-    else if Reader_claims.is_cost_start st then begin
+    else if Parser_basics.is_cost_head (S.token st) (S.next_token st) then begin
+      if has_cost then S.refuse st (Shared_refusal.refusal_text Loop_costs_one);
       let cost_word = S.at st in
-      ignore (cost_clause st ~is_loop:true ~is_in_tree:false);
-      S.record st (fun b -> { b with loop_claim_words = cost_word :: b.loop_claim_words });
+      ignore (cost_clause st ~is_loop:true ~is_in_tree);
       add_drafted st Loop_cost cost_word;
-      read_clauses has_invariant
+      read_clauses ~has_invariant ~has_cost:true
     end
     else has_invariant
   in
-  if read_clauses false && not (S.is_punct st "{") then S.refuse st "a loop with an invariant takes a block as its body";
+  if read_clauses ~has_invariant:false ~has_cost:false && not (S.is_punct st "{") then S.refuse st "a loop with an invariant takes a block as its body";
   let code = S.code st in
   let body_first = S.at st in
   statement st;

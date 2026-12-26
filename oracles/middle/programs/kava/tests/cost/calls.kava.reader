@@ -134,7 +134,6 @@ sites	3	{index=202, kind=Grown("s")}
 sites	4	{index=258, kind=Grown("count")}
 sites	5	{index=284, kind=Called("map")}
 cost_claims	0
-loop_claims	0
 sizes	4
 sizes	0	"vowels"
 sizes	1	"firstThree"

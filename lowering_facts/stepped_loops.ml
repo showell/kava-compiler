@@ -51,7 +51,7 @@ let of_loop (s : statement) : t option =
   match s with
   | For { test = Some (Binary { operator; left; right; _ } as test); update = Some (Stepped_by update); body; _ } ->
       made test operator left right update [ Expression test; Effect update; body ]
-  | While { test = Binary { operator; left; right; _ } as test; order = Test_first; body = Block_statement { statements; _ }; _ } -> (
+  | While { test = Binary { operator; left; right; _ } as test; order = Test_first _; body = Block_statement { statements; _ }; _ } -> (
       match List.rev statements with
       | Effect step :: _ -> made test operator left right step (Expression test :: statements)
       | [] | _ :: _ -> None)

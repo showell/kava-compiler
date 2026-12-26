@@ -121,7 +121,6 @@ loop_bodies	1	{line=18, first=110, past=119}
 loop_bodies	2	{line=23, first=157, past=187}
 sites	0
 cost_claims	0
-loop_claims	0
 sizes	0
 functions	3
 functions	0	{name="blend", first=14, past=81}

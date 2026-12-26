@@ -167,6 +167,18 @@ let is_pattern_assignment parser : bool = (is_punct parser "[" || is_punct parse
 
 let is_infix_word word : bool = match word with "in" | "of" | "instanceof" -> true | _ -> false
 
+let is_clause_start (kind : Lexer.token_kind) : bool =
+  match kind with
+  | Name word -> not (is_infix_word word)
+  | Number _ | Text _ | Template_whole _ | Template_head _ | Punct ("!" | "~") -> true
+  | _ -> false
+
+let is_invariant_head (word : Lexer.token) (next : Lexer.token) : bool =
+  word.kind = Name "invariant" && next.before = Lexer.Same_line && is_clause_start next.kind
+
+let is_cost_head (word : Lexer.token) (next : Lexer.token) : bool =
+  word.kind = Name "cost" && next.before = Lexer.Same_line && match next.kind with Name named -> not (is_infix_word named) | _ -> false
+
 let is_alias_start (parser : state) : bool =
   is_word parser "type"
   &&

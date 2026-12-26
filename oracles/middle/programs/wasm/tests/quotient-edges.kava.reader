@@ -36,7 +36,6 @@ bodies	1	{first=25, past=33}
 loop_bodies	0
 sites	0
 cost_claims	0
-loop_claims	0
 sizes	0
 functions	2
 functions	0	{name="truncated", first=8, past=16}

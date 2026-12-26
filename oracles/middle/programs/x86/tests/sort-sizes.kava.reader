@@ -142,7 +142,6 @@ sites	7	{index=285, kind=Called("map")}
 sites	8	{index=309, kind=Called("sort")}
 sites	9	{index=335, kind=Called("join")}
 cost_claims	0
-loop_claims	0
 sizes	0
 functions	1
 functions	0	{name="made", first=8, past=65}

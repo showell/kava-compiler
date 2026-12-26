@@ -184,7 +184,6 @@ sites	4	{index=150, kind=Called("pop")}
 sites	5	{index=525, kind=GrownBy("total")}
 sites	6	{index=567, kind=Called("push")}
 cost_claims	0
-loop_claims	0
 sizes	0
 functions	0
 bodies_typed	0

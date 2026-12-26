@@ -33,7 +33,6 @@ sites	0	{index=32, kind=Grown("s")}
 sites	1	{index=48, kind=Called("total")}
 cost_claims	1
 cost_claims	0	{name="", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=10, line=4, column=18}, body=Framed({open=187, close=256}), kind=Method, parameters=[{name=Named("xs"), shape=Untyped, hold=Shared, rest=false, index=6}], result_said=true, bound_to=""}
-loop_claims	0
 sizes	0
 functions	0
 bodies_typed	1

@@ -1824,7 +1824,7 @@ and statement (state : State.t) (code : Ast.statement) =
     let entry = loop_entered state (Typing_narrowing.assigned [ Expression loop.test; loop.body ]) in
     ignore (free state loop.test);
     let proof = Typing_narrowing.proves state loop.test in
-    if loop.order = Test_first then state.narrowed <- Typing_narrowing.refined state.narrowed proof.when_true else state.narrowed <- entry;
+    (match loop.order with Test_first _ -> state.narrowed <- Typing_narrowing.refined state.narrowed proof.when_true | Test_after -> state.narrowed <- entry);
     statement state loop.body;
     state.narrowed <- entry
   | For loop ->

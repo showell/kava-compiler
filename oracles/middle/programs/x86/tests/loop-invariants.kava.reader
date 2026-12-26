@@ -313,7 +313,6 @@ sites	11	{index=775, kind=GrownBy("s")}
 sites	12	{index=784, kind=GrownBy("i")}
 sites	13	{index=860, kind=GrownBy("s")}
 cost_claims	0
-loop_claims	0
 sizes	0
 functions	13
 functions	0	{name="sum", first=6, past=39}

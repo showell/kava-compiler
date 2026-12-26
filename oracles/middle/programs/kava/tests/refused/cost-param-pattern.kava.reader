@@ -41,7 +41,6 @@ sites	2
 sites	0	{index=59, kind=Called("repeat")}
 sites	1	{index=69, kind=Called("map")}
 cost_claims	0
-loop_claims	0
 sizes	1
 sizes	0	"main"
 functions	2

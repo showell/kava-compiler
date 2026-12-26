@@ -54,7 +54,6 @@ sites	4	{index=91, kind=Called("push")}
 sites	5	{index=105, kind=Called("map")}
 sites	6	{index=116, kind=Called("join")}
 cost_claims	0
-loop_claims	0
 sizes	0
 functions	1
 functions	0	{name="counter", first=5, past=32}

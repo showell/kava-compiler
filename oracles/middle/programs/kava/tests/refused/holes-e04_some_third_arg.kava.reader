@@ -26,7 +26,6 @@ loop_bodies	0
 sites	1
 sites	0	{index=23, kind=Called("some")}
 cost_claims	0
-loop_claims	0
 sizes	0
 functions	1
 functions	0	{name="g", first=7, past=46}

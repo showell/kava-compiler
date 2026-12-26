@@ -51,7 +51,6 @@ sites	4	{index=102, kind=Called("join")}
 sites	5	{index=115, kind=Called("join")}
 sites	6	{index=141, kind=Called("join")}
 cost_claims	0
-loop_claims	0
 sizes	0
 functions	0
 bodies_typed	0

@@ -22,7 +22,6 @@ sites	2
 sites	0	{index=15, kind=Called("char_at")}
 sites	1	{index=22, kind=Called("code_point_at")}
 cost_claims	0
-loop_claims	0
 sizes	0
 functions	0
 bodies_typed	0

@@ -224,7 +224,6 @@ sites	8	{index=555, kind=Called("push")}
 sites	9	{index=601, kind=Called("push")}
 sites	10	{index=661, kind=Grown("sum")}
 cost_claims	0
-loop_claims	0
 sizes	0
 functions	1
 functions	0	{name="pushed", first=8, past=16}

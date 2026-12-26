@@ -154,7 +154,6 @@ bodies	4	{first=243, past=269}
 loop_bodies	0
 sites	0
 cost_claims	0
-loop_claims	0
 sizes	0
 functions	5
 functions	0	{name="wide", first=24, past=50}

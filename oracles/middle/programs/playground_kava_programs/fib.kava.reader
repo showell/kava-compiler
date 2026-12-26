@@ -67,7 +67,6 @@ sites	3	{index=112, kind=Called("push")}
 sites	4	{index=141, kind=Called("slice")}
 sites	5	{index=150, kind=Called("join")}
 cost_claims	0
-loop_claims	0
 sizes	0
 functions	1
 functions	0	{name="fib", first=11, past=32}

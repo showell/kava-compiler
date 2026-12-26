@@ -35,7 +35,6 @@ sites	0	{index=30, kind=Called("call")}
 sites	1	{index=39, kind=Called("apply")}
 sites	2	{index=50, kind=Called("bind")}
 cost_claims	0
-loop_claims	0
 sizes	0
 functions	2
 functions	0	{name="u", first=16, past=22}

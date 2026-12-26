@@ -85,7 +85,6 @@ sites	1	{index=79, kind=Called("push")}
 sites	2	{index=134, kind=GrownBy("hits")}
 sites	3	{index=176, kind=Called("push")}
 cost_claims	0
-loop_claims	0
 sizes	2
 sizes	0	"chain_0"
 sizes	1	"chain_K"

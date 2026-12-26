@@ -103,7 +103,6 @@ loop_bodies	1	{line=21, first=166, past=278}
 sites	1
 sites	0	{index=256, kind=GrownBy("t")}
 cost_claims	0
-loop_claims	0
 sizes	0
 functions	1
 functions	0	{name="walk", first=10, past=142}

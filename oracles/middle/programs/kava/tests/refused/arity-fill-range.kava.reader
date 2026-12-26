@@ -19,7 +19,6 @@ sites	2
 sites	0	{index=17, kind=Called("fill")}
 sites	1	{index=31, kind=Called("join")}
 cost_claims	0
-loop_claims	0
 sizes	0
 functions	0
 bodies_typed	0

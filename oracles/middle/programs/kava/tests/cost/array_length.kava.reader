@@ -130,7 +130,6 @@ loop_bodies	2	{line=27, first=185, past=188}
 loop_bodies	3	{line=37, first=245, past=248}
 sites	0
 cost_claims	0
-loop_claims	0
 sizes	5
 sizes	0	"difference"
 sizes	1	"sum"

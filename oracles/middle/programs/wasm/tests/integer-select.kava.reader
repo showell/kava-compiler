@@ -271,7 +271,6 @@ sites	2	{index=396, kind=Called("push")}
 sites	3	{index=431, kind=GrownBy("out")}
 sites	4	{index=554, kind=GrownBy("total")}
 cost_claims	0
-loop_claims	0
 sizes	0
 functions	19
 functions	0	{name="carry", first=11, past=20}

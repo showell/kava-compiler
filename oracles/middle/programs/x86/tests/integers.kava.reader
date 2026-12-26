@@ -218,7 +218,6 @@ sites	4	{index=418, kind=GrownBy("j")}
 sites	5	{index=518, kind=GrownBy("n")}
 sites	6	{index=613, kind=GrownBy("y")}
 cost_claims	0
-loop_claims	0
 sizes	0
 functions	6
 functions	0	{name="counted", first=5, past=98}

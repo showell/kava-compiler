@@ -44,7 +44,6 @@ loop_bodies	0	{line=8, first=81, past=161}
 loop_bodies	1	{line=7, first=64, past=162}
 sites	0
 cost_claims	0
-loop_claims	0
 sizes	0
 functions	0
 bodies_typed	0

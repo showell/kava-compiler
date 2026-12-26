@@ -55,7 +55,6 @@ sites	1	{index=98, kind=Called("join")}
 sites	2	{index=105, kind=Called("join")}
 sites	3	{index=112, kind=Called("join")}
 cost_claims	0
-loop_claims	0
 sizes	0
 functions	2
 functions	0	{name="grown", first=12, past=53}

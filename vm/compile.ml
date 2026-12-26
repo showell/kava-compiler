@@ -1369,7 +1369,7 @@ let passed = (statement_compiled (inside) (body)) in
 let t = (Emitted_ops.len ((tested : compiled).ops)) in
 let b = (Emitted_ops.len ((passed : compiled).ops)) in
 let ops = (match order with
-| Ast.Test_first -> (begin
+| Ast.Test_first _ -> (begin
 let total = (U64.plus ((U64.plus ((U64.plus (t) (1))) (b))) (1)) in
 (Emitted_ops.append ((let evaluated_1 = (Emitted_ops.append ((tested : compiled).ops) (Do (Bytecode.Jump_if_false ((U64.plus (b) (1)))))) in
 let evaluated_2 = (resolved ((passed : compiled).ops) ~offset:((U64.plus (t) (1))) ~exit:(total) ~next:(Some (0)) ~target:(target)) in

@@ -23,7 +23,6 @@ bodies	1	{first=41, past=46}
 loop_bodies	0
 sites	0
 cost_claims	0
-loop_claims	0
 sizes	1
 sizes	0	"countDown"
 functions	1

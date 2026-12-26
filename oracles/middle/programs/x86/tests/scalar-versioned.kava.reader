@@ -59,7 +59,6 @@ sites	0	{index=72, kind=GrownBy("t")}
 sites	1	{index=79, kind=GrownBy("t")}
 sites	2	{index=95, kind=GrownBy("i")}
 cost_claims	0
-loop_claims	0
 sizes	0
 functions	1
 functions	0	{name="weighted", first=8, past=103}

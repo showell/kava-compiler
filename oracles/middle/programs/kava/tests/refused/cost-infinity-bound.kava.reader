@@ -72,7 +72,6 @@ sites	2
 sites	0	{index=33, kind=Grown("s")}
 sites	1	{index=118, kind=Grown("s")}
 cost_claims	0
-loop_claims	0
 sizes	2
 sizes	0	"total"
 sizes	1	"work"

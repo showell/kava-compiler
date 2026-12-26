@@ -97,7 +97,6 @@ sites	2	{index=99, kind=Called("push")}
 sites	3	{index=162, kind=GrownBy("below")}
 sites	4	{index=220, kind=GrownBy("on")}
 cost_claims	0
-loop_claims	0
 sizes	0
 functions	2
 functions	0	{name="count_below", first=16, past=47}

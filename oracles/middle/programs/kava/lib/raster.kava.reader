@@ -965,7 +965,6 @@ sites	19	{index=2703, kind=Called("push")}
 sites	20	{index=2722, kind=Called("push")}
 sites	21	{index=2800, kind=Called("push")}
 cost_claims	0
-loop_claims	0
 sizes	1
 sizes	0	"span_fill"
 functions	21

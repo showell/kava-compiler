@@ -182,7 +182,6 @@ sites	28	{index=412, kind=Called("map")}
 sites	29	{index=430, kind=Called("map")}
 sites	30	{index=438, kind=Called("filter")}
 cost_claims	0
-loop_claims	0
 sizes	0
 functions	1
 functions	0	{name="square", first=384, past=389}

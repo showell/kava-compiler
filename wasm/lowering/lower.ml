@@ -2474,7 +2474,7 @@ let rec statement ctx (s : statement) =
       statement ctx yes;
       (match no with Empty -> () | _ -> Code.else_ ctx.code label; statement ctx no);
       Code.end_ ctx.code label
-  | While { test; body; order = Test_first; labels } ->
+  | While { test; body; order = Test_first _; labels } ->
       loop ctx s ~labels ~test_first:(Some test) ~body ~update:None ~test_after:None
   | While { test; body; order = Test_after; labels } ->
       loop ctx s ~labels ~test_first:None ~body ~update:None ~test_after:(Some test)

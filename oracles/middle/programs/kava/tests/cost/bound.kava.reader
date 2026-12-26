@@ -312,7 +312,6 @@ sites	6	{index=387, kind=Grown("t")}
 sites	7	{index=391, kind=Called("concat")}
 sites	8	{index=465, kind=Grown("i")}
 cost_claims	0
-loop_claims	0
 sizes	9
 sizes	0	"shadowed"
 sizes	1	"declarators"

@@ -354,7 +354,6 @@ sites	17	{index=790, kind=Called("map")}
 sites	18	{index=850, kind=Called("map")}
 sites	19	{index=1008, kind=Called("join")}
 cost_claims	0
-loop_claims	0
 sizes	12
 sizes	0	"rest_of"
 sizes	1	"rows_by_name"

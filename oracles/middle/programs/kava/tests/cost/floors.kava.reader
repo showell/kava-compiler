@@ -332,7 +332,6 @@ sites	0	{index=130, kind=Called("push")}
 sites	1	{index=453, kind=Called("push")}
 sites	2	{index=656, kind=Grown("i")}
 cost_claims	0
-loop_claims	0
 sizes	8
 sizes	0	"remainder"
 sizes	1	"required"

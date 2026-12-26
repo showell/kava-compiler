@@ -77,7 +77,6 @@ sites	2
 sites	0	{index=84, kind=GrownBy("total")}
 sites	1	{index=99, kind=Called("push")}
 cost_claims	0
-loop_claims	0
 sizes	0
 functions	6
 functions	0	{name="scaled", first=45, past=52}

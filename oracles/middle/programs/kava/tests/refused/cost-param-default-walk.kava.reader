@@ -53,7 +53,6 @@ sites	0	{index=9, kind=Called("index_of")}
 sites	1	{index=31, kind=Called("repeat")}
 sites	2	{index=98, kind=Called("map")}
 cost_claims	0
-loop_claims	0
 sizes	2
 sizes	0	"h"
 sizes	1	"main"

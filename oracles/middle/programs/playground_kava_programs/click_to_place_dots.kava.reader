@@ -87,7 +87,6 @@ loop_bodies	1	{line=17, first=130, past=165}
 sites	1
 sites	0	{index=215, kind=Called("push")}
 cost_claims	0
-loop_claims	0
 sizes	0
 functions	1
 functions	0	{name="draw", first=41, past=203}

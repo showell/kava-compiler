@@ -48,7 +48,6 @@ loop_bodies	1	{line=3, first=28, past=40}
 sites	1
 sites	0	{index=85, kind=Called("map")}
 cost_claims	0
-loop_claims	0
 sizes	1
 sizes	0	"main"
 functions	2

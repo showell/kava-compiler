@@ -258,7 +258,6 @@ sites	17	{index=673, kind=Grown("out")}
 sites	18	{index=710, kind=Grown("out")}
 sites	19	{index=747, kind=Grown("out")}
 cost_claims	0
-loop_claims	0
 sizes	0
 functions	1
 functions	0	{name="day", first=6, past=754}

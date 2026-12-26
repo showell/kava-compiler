@@ -313,7 +313,6 @@ sites	0	{index=230, kind=Called("char_code_at")}
 sites	1	{index=551, kind=Called("push")}
 sites	2	{index=730, kind=GrownBy("x")}
 cost_claims	0
-loop_claims	0
 sizes	0
 functions	7
 functions	0	{name="fibonacci", first=8, past=56}

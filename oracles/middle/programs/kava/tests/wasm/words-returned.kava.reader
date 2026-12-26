@@ -110,7 +110,6 @@ sites	0	{index=102, kind=Called("push")}
 sites	1	{index=191, kind=Called("push")}
 sites	2	{index=297, kind=Called("push")}
 cost_claims	0
-loop_claims	0
 sizes	0
 functions	5
 functions	0	{name="mk", first=9, past=16}

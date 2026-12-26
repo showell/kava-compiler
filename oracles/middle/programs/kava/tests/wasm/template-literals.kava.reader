@@ -62,7 +62,6 @@ loop_bodies	1
 loop_bodies	0	{line=18, first=161, past=181}
 sites	0
 cost_claims	0
-loop_claims	0
 sizes	0
 functions	1
 functions	0	{name="label", first=130, past=137}

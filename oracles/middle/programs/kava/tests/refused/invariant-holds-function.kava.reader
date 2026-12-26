@@ -1,0 +1,37 @@
+kava-reader 1
+file	"invariant-holds-function.kava"
+strip_edits	1
+strip_edits	0	{start=46, end=79, text=""}
+uses	10
+uses	0	{name="xs", index=1, line=1, column=7, role=Bound, code=Ordinary}
+uses	1	{name="i", index=12, line=2, column=5, role=Bound, code=Ordinary}
+uses	2	{name="i", index=18, line=3, column=8, role=Read, code=Ordinary}
+uses	3	{name="xs", index=23, line=3, column=25, role=Read, code=Clausal}
+uses	4	{name="every", index=25, line=3, column=28, role=Field, code=Clausal}
+uses	5	{name="x", index=28, line=3, column=35, role=Bound, code=Clausal}
+uses	6	{name="x", index=31, line=3, column=41, role=Read, code=Clausal}
+uses	7	{name="i", index=37, line=4, column=5, role=Updated, code=Ordinary}
+uses	8	{name="print_line", index=40, line=6, column=1, role=Read, code=Ordinary}
+uses	9	{name="i", index=43, line=6, column=15, role=Read, code=Ordinary}
+constants	1
+constants	0	1
+ghost_names	0
+loops	1
+loops	0	{first=16, past=40}
+bodies	1
+bodies	0	{first=31, past=34}
+loop_bodies	1
+loop_bodies	0	{line=3, first=35, past=40}
+sites	0
+cost_claims	0
+sizes	0
+functions	0
+bodies_typed	1
+bodies_typed	0	{first=31, past=34, typed=false}
+drafted	1
+drafted	0	{what="`invariant`", index=22}
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	0
+typed_parameters	0

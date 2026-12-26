@@ -1,0 +1,48 @@
+kava-reader 1
+file	"unenforced-for-clauses.kava"
+strip_edits	4
+strip_edits	0	{start=12, end=17, text=""}
+strip_edits	1	{start=18, end=24, text=""}
+strip_edits	2	{start=69, end=86, text=""}
+strip_edits	3	{start=86, end=101, text=""}
+uses	16
+uses	0	{name="f", index=1, line=1, column=10, role=Bound, code=Ordinary}
+uses	1	{name="n", index=3, line=1, column=12, role=Bound, code=Ordinary}
+uses	2	{name="s", index=11, line=2, column=7, role=Bound, code=Ordinary}
+uses	3	{name="i", index=18, line=3, column=12, role=Bound, code=Ordinary}
+uses	4	{name="i", index=22, line=3, column=19, role=Read, code=Ordinary}
+uses	5	{name="n", index=24, line=3, column=23, role=Read, code=Ordinary}
+uses	6	{name="i", index=27, line=3, column=28, role=Updated, code=Ordinary}
+uses	7	{name="i", index=30, line=3, column=41, role=Read, code=Clausal}
+uses	8	{name="n", index=32, line=3, column=46, role=Read, code=Clausal}
+uses	9	{name="n", index=36, line=3, column=60, role=Read, code=Clausal}
+uses	10	{name="s", index=39, line=4, column=5, role=Assigned, code=Ordinary}
+uses	11	{name="s", index=41, line=4, column=9, role=Read, code=Ordinary}
+uses	12	{name="i", index=43, line=4, column=13, role=Read, code=Ordinary}
+uses	13	{name="print_line", index=46, line=6, column=3, role=Read, code=Ordinary}
+uses	14	{name="s", index=49, line=6, column=17, role=Read, code=Ordinary}
+uses	15	{name="f", index=54, line=8, column=1, role=Read, code=Ordinary}
+constants	0
+ghost_names	0
+loops	1
+loops	0	{first=15, past=46}
+bodies	1
+bodies	0	{first=10, past=53}
+loop_bodies	1
+loop_bodies	0	{line=3, first=38, past=46}
+sites	1
+sites	0	{index=41, kind=GrownBy("s")}
+cost_claims	0
+sizes	0
+functions	1
+functions	0	{name="f", first=10, past=53}
+bodies_typed	1
+bodies_typed	0	{first=10, past=53, typed=true}
+drafted	2
+drafted	0	{what="`invariant`", index=29}
+drafted	1	{what="a loop's `cost`", index=33}
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	0
+typed_parameters	0

@@ -278,7 +278,6 @@ sites	81	{index=837, kind=Called("split")}
 sites	82	{index=851, kind=Called("char_at")}
 sites	83	{index=858, kind=Called("char_code_at")}
 cost_claims	0
-loop_claims	0
 sizes	0
 functions	0
 bodies_typed	1

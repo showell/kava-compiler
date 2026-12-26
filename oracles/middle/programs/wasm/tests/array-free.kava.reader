@@ -425,7 +425,6 @@ sites	22	{index=926, kind=Called("push")}
 sites	23	{index=933, kind=GrownBy("t")}
 sites	24	{index=968, kind=Called("push")}
 cost_claims	0
-loop_claims	0
 sizes	0
 functions	11
 functions	0	{name="weighed", first=6, past=45}

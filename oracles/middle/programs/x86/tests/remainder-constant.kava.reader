@@ -156,7 +156,6 @@ sites	1	{index=188, kind=Called("join")}
 sites	2	{index=250, kind=Called("join")}
 sites	3	{index=508, kind=GrownBy("audits")}
 cost_claims	0
-loop_claims	0
 sizes	0
 functions	6
 functions	0	{name="byLiterals", first=95, past=131}

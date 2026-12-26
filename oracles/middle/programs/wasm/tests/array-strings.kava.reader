@@ -101,7 +101,6 @@ sites	2	{index=84, kind=Called("push")}
 sites	3	{index=108, kind=Called("push")}
 sites	4	{index=201, kind=GrownBy("n")}
 cost_claims	0
-loop_claims	0
 sizes	0
 functions	2
 functions	0	{name="joined", first=8, past=55}

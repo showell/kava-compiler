@@ -125,7 +125,6 @@ sites	3	{index=240, kind=GrownBy("steps")}
 sites	4	{index=252, kind=Called("push")}
 sites	5	{index=271, kind=Called("join")}
 cost_claims	0
-loop_claims	0
 sizes	0
 functions	2
 functions	0	{name="sum", first=6, past=27}

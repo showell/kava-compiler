@@ -275,7 +275,6 @@ sites	34	{index=767, kind=Called("pop")}
 sites	35	{index=795, kind=Called("find_index")}
 sites	36	{index=804, kind=Called("push")}
 cost_claims	0
-loop_claims	0
 sizes	0
 functions	0
 bodies_typed	18

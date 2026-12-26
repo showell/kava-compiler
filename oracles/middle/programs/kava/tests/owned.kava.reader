@@ -79,7 +79,6 @@ sites	2	{index=83, kind=GrownBy("s")}
 sites	3	{index=87, kind=Grown("s")}
 sites	4	{index=105, kind=Called("index_of")}
 cost_claims	0
-loop_claims	0
 sizes	0
 functions	4
 functions	0	{name="push3", first=7, past=14}

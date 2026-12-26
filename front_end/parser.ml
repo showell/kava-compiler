@@ -129,8 +129,9 @@ and statement_form parser : Ast.js_statement * state =
     | Name "if" -> if_statement parser
     | Name "while" ->
       let test, closed = parenthesized (next_state parser) in
-      let body, after = body_statement (state_inside closed Looping) in
-      (Ast.While { test = test; body = body; order = Test_first; labels = [] }, state_outside ~inner:after ~outer:parser)
+      let clauses, after_clauses = loop_clauses closed in
+      let body, after = body_statement (state_inside after_clauses Looping) in
+      (Ast.While { test = test; body = body; order = Test_first clauses; labels = [] }, state_outside ~inner:after ~outer:parser)
     | Name "do" ->
       let body, after_body = body_statement (state_inside (next_state parser) Looping) in
       if not (is_word after_body "while") then refuse_here after_body "expected `while` after a `do` loop's body";
@@ -596,25 +597,35 @@ and function_rest parser ~name ~position ~is_declared : Ast.js_function_definiti
   function_body after_parameters ~name ~parameters ~result ~cost ~position ~functions_before:parser.functions
 
 and claim_after parser : Ast.js_claim option * state =
-  let class_word : Ast.sized_class option option =
-    if not (is_word parser "cost") then None
-    else
-      match (next_token parser).kind with
-      | Name "constant" -> Some None
-      | Name "logarithmic" -> Some (Some Ast.Logarithmic)
-      | Name "linear" -> Some (Some Ast.Linear)
-      | Name "linearithmic" -> Some (Some Ast.Linearithmic)
-      | Name "quadratic" -> Some (Some Ast.Quadratic)
-      | Name "cubic" -> Some (Some Ast.Cubic)
-      | _ -> None
+  let class_word : Ast.claim_class option =
+    if not (is_word parser "cost") then None else match (next_token parser).kind with Name word -> Ast.claim_class_named word | _ -> None
   in
   let position = current_position parser in
   match class_word with
   | None -> (None, parser)
-  | Some None -> (Some { over = Constant; position }, next_state (next_state parser))
-  | Some (Some sized_class) ->
+  | Some Constant_class -> (Some { over = Constant; position }, next_state (next_state parser))
+  | Some (Sized sized_class) ->
     let size, closed = parenthesized (next_state (next_state parser)) in
     (Some { over = Over { sized_class; size }; position }, closed)
+
+and loop_clauses parser : Ast.js_loop_clauses * state =
+  let rec read (clauses : Ast.js_loop_clauses) state =
+    let current = current_token state and next = next_token state in
+    if Parser_basics.is_invariant_head current next then begin
+      let position = current_position state in
+      let condition, after = expression (next_state state) in
+      if after.functions > state.functions then refuse_here state "an invariant can't hold a function";
+      read { clauses with invariants = Long_lists.append clauses.invariants [ { condition; position } ] } after
+    end
+    else if Parser_basics.is_cost_head current next then begin
+      if clauses.cost <> None then or_fault (refusal_here state Shared_refusal.Loop_costs_one);
+      match claim_after state with
+      | Some claim, after -> read { clauses with cost = Some claim } after
+      | None, _ -> (clauses, state)
+    end
+    else (clauses, state)
+  in
+  read { cost = None; invariants = [] } parser
 
 and object_rest parser site : Ast.js_expression * state =
   let rec more state parts =
@@ -831,11 +842,12 @@ and loop_statement parser : Ast.js_statement * state =
         (Some (Ast.js_update_made value), after)
     in
     let closed = or_fault (expect_punct after_update ")") in
-    let body, after_body = body_statement (state_inside closed Looping) in
+    let clauses, after_clauses = loop_clauses closed in
+    let body, after_body = body_statement (state_inside after_clauses Looping) in
     let after = state_outside ~inner:after_body ~outer:closed in
     let names = or_fault (Scope_layout.scope_names [] ([ init ])) in
     let loop : Ast.js_for_loop =
-      { labels = []; names = names; base = Binding.unminted; init = init; test = test; update = update; body = body;
+      { labels = []; names = names; base = Binding.unminted; init = init; test = test; update = update; clauses; body = body;
         captures = capture_since after functions_before }
     in
     (Ast.For loop, after)
@@ -849,12 +861,13 @@ and iteration_rest parser binding : Ast.js_statement * state =
   let iterable, after_iterable = assignment (next_state after_pattern) in
   let closed = or_fault (expect_punct after_iterable ")") in
   let functions_before = closed.functions in
-  let body, after_body = body_statement (state_inside closed Looping) in
+  let clauses, after_clauses = loop_clauses closed in
+  let body, after_body = body_statement (state_inside after_clauses Looping) in
   let after = state_outside ~inner:after_body ~outer:closed in
   let capture = after_pattern.functions > parser.functions || capture_since after functions_before in
   let loop : Ast.js_for_of_loop =
     { labels = []; binding = binding; pattern = bound; written; names = names; base = Binding.unminted; iterable = iterable;
-      body = body; captures = capture; position = site }
+      clauses; body = body; captures = capture; position = site }
   in
   (Ast.For_of loop, after)
 

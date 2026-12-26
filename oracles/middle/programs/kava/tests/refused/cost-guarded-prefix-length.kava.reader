@@ -64,7 +64,6 @@ loop_bodies	0	{line=4, first=59, past=80}
 sites	1
 sites	0	{index=60, kind=Grown("s")}
 cost_claims	0
-loop_claims	0
 sizes	2
 sizes	0	"g"
 sizes	1	"f"

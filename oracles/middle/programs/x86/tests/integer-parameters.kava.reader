@@ -140,7 +140,6 @@ sites	0	{index=27, kind=GrownBy("total")}
 sites	1	{index=231, kind=GrownBy("all")}
 sites	2	{index=354, kind=GrownBy("picked")}
 cost_claims	0
-loop_claims	0
 sizes	0
 functions	9
 functions	0	{name="steps", first=6, past=38}

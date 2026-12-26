@@ -124,7 +124,6 @@ sites	2
 sites	0	{index=79, kind=Called("push")}
 sites	1	{index=159, kind=Grown("total")}
 cost_claims	0
-loop_claims	0
 sizes	0
 functions	2
 functions	0	{name="seeded_cells", first=24, past=92}

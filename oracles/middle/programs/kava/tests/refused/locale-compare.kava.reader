@@ -26,7 +26,6 @@ sites	0	{index=17, kind=Called("sort")}
 sites	1	{index=27, kind=Called("localeCompare")}
 sites	2	{index=38, kind=Called("join")}
 cost_claims	0
-loop_claims	0
 sizes	0
 functions	0
 bodies_typed	1

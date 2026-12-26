@@ -52,7 +52,6 @@ sites	2
 sites	0	{index=174, kind=Called("push")}
 sites	1	{index=270, kind=GrownBy("sum")}
 cost_claims	0
-loop_claims	0
 sizes	0
 functions	0
 bodies_typed	0

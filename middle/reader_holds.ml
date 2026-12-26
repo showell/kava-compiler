@@ -87,7 +87,7 @@ let owned_marked st =
 type held_word = Own | Lent | In_out | Unheld
 
 let held_word st =
-  if not (S.is_next_on_line st && Reader_syntax.is_clause_start (S.next_token st).kind) then Unheld
+  if not (S.is_next_on_line st && Parser_basics.is_clause_start (S.next_token st).kind) then Unheld
   else if S.is_word st "own" then Own
   else if S.is_word st "lent" then Lent
   else if S.is_word st "inout" then In_out

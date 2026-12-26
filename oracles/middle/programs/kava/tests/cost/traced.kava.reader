@@ -199,7 +199,6 @@ sites	4	{index=181, kind=Grown("s")}
 sites	5	{index=263, kind=Grown("s")}
 sites	6	{index=416, kind=Grown("t")}
 cost_claims	0
-loop_claims	0
 sizes	6
 sizes	0	"total"
 sizes	1	"wrapped"

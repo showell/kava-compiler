@@ -39,7 +39,6 @@ sites	0	{index=28, kind=Called("for_each")}
 sites	1	{index=61, kind=Called("map")}
 sites	2	{index=68, kind=Called("repeat")}
 cost_claims	0
-loop_claims	0
 sizes	1
 sizes	0	"main"
 functions	1
