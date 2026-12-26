@@ -2,7 +2,7 @@
 // (kava/tests/refused/contract-length-record.kava): the length of an array
 // literal, of a string and of a parameter typed as an array proves
 // `requires 0 <= k` at a call.
-function from(n: i64, k: i64): i64                 {
+function from(n: i64, k: i64): i64 requires 0 <= k {
   let count: i64 = 0;
   for (let j: i64 = k; j < n; ++j) ++count;
   return count;

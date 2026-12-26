@@ -172,8 +172,7 @@ bodies_typed	8	{first=304, past=335, typed=true}
 bodies_typed	9	{first=342, past=349, typed=false}
 drafted	0
 contracts	Proved
-contracted_functions	1
-contracted_functions	0	{site=281, name="down_plus", parameters=[{name="n", shape=Typed(i64, "i64")}, {name="k", shape=Typed(i64, "i64")}], clauses=[{word=Requires, text="0 <= k", at=294}]}
+contracted_functions	0
 typed_names	0
 signatures	0
 typed_parameters	0

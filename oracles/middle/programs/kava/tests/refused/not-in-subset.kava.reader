@@ -28,8 +28,7 @@ bodies_typed	1
 bodies_typed	0	{first=14, past=22, typed=true}
 drafted	0
 contracts	Proved
-contracted_functions	1
-contracted_functions	0	{site=0, name="f", parameters=[{name="x", shape=Typed(number, "number")}], clauses=[{word=Requires, text="x > 0", at=9}]}
+contracted_functions	0
 typed_names	0
 signatures	0
 typed_parameters	0

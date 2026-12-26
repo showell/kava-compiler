@@ -69,7 +69,7 @@ function joined(xs: i64[]): i64 cost linear(xs.length) {
                     
  
 
-function stepped(n: i32, step: i32): i32                              cost linear(n) {
+function stepped(n: i32, step: i32): i32 requires 0 <= n && step >= 1 cost linear(n) {
   let t: i32 = 0;
   for (let i: i32 = 0; i < n; i += step) ++t;
   return t;
@@ -79,7 +79,7 @@ function stepped(n: i32, step: i32): i32                              cost linea
                 
  
 
-function floored(n: i32, from: i32): i32                                 cost linear(n) {
+function floored(n: i32, from: i32): i32 requires 0 <= from && from <= n cost linear(n) {
   let t: i32 = 0;
   for (let i: i32 = from; i < n; ++i) ++t;
   return t;
@@ -89,7 +89,7 @@ function floored(n: i32, from: i32): i32                                 cost li
                 
  
 
-function scan(k: i32): i32                 cost linear(k) {
+function scan(k: i32): i32 requires 0 <= k cost linear(k) {
   let t: i32 = 0;
   for (let i: i32 = 0; i < k; ++i) ++t;
   return t;
@@ -100,13 +100,13 @@ function scan(k: i32): i32                 cost linear(k) {
  
 
 function helper(): i32 {
-  function rows(k: i32, n: i32): i32                           {
+  function rows(k: i32, n: i32): i32 requires 0 <= k && k <= n {
     return k + n;
   }
   return rows(1, 2);
 }
 
-function rows(k: i32, n: i32): i32                           cost linear(n) {
+function rows(k: i32, n: i32): i32 requires 0 <= k && k <= n cost linear(n) {
   return scan(k);
 }
 

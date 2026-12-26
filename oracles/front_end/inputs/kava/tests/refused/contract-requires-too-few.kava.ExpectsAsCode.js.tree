@@ -9,44 +9,55 @@ n	3	binding	Plain
 a	3	parameter_type	0	i64
 a	3	parameter_type	1	i64
 a	3	result	i64
+n	3	requires	Binary
+a	5	1	LessOrEqual
+n	5	2	Number
+a	6	1	0000000000000000
+a	6	2	Integer
+n	5	3	Name
+a	7	1	x
+a	7	2	Local	0	0
+a	7	3	1	47
+a	5	4	1	44
+a	3	requires_at	1	33
 a	3	names	x
 a	3	names	y
 n	3	statements	Return
-n	5	1	Binary
-a	6	1	Remainder
-n	6	2	Name
-a	7	1	x
-a	7	2	Local	0	0
-a	7	3	2	10
-n	6	3	Number
-a	8	1	4010000000000000
-a	8	2	Integer
-a	6	4	2	12
+n	8	1	Binary
+a	9	1	Remainder
+n	9	2	Name
+a	10	1	x
+a	10	2	Local	0	0
+a	10	3	2	10
+n	9	3	Number
+a	11	1	4010000000000000
+a	11	2	Integer
+a	9	4	2	12
 a	3	capture	CapturesNothing
 a	3	at	1	1
 a	2	2	Local	0	0
 n	1	statements	Expression
-n	9	1	Call
-n	10	1	Name
-a	11	1	print_line
-a	11	2	Global	12
-a	11	3	4	1
-n	10	2	Single
-n	12	1	Template
-a	13	1	
-a	13	1	
-n	13	2	Call
-n	14	1	Name
-a	15	1	q
-a	15	2	Local	0	0
-a	15	3	4	15
-n	14	2	Single
-n	16	1	Number
-a	17	1	4014000000000000
-a	17	2	Integer
-a	14	3	4	16
-a	13	3	4	13
-a	10	3	4	11
-n	1	scoping	Scoped
+n	12	1	Call
+n	13	1	Name
+a	14	1	print_line
+a	14	2	Global	12
+a	14	3	4	1
+n	13	2	Single
+n	15	1	Template
+a	16	1	
+a	16	1	
+n	16	2	Call
+n	17	1	Name
 a	18	1	q
+a	18	2	Local	0	0
+a	18	3	4	15
+n	17	2	Single
+n	19	1	Number
+a	20	1	4014000000000000
+a	20	2	Integer
+a	17	3	4	16
+a	16	3	4	13
+a	13	3	4	11
+n	1	scoping	Scoped
+a	21	1	q
 a	1	capture	Captures

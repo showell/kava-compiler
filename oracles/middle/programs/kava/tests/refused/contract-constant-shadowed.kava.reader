@@ -44,8 +44,7 @@ bodies_typed	0	{first=21, past=24, typed=true}
 bodies_typed	1	{first=37, past=53, typed=true}
 drafted	0
 contracts	Proved
-contracted_functions	1
-contracted_functions	0	{site=7, name="positive", parameters=[{name="n", shape=Typed(i64, "i64")}], clauses=[{word=Requires, text="0 < n", at=16}]}
+contracted_functions	0
 typed_names	0
 signatures	0
 typed_parameters	0

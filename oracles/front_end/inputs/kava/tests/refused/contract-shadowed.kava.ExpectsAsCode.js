@@ -2,11 +2,11 @@
 // ensures its result is at most 10: the call reaches the nested one, so
 // the top-level `ensures` says nothing of it, and `digit16`'s `requires`
 // goes unproved (kava/tests/contracts-shadowed.kava is the near miss).
-function small(): i32                                     {
+function small(): i32 ensures 0 <= result && result <= 10 {
   return 3;
 }
 
-function digit16(d: i32): i32                           {
+function digit16(d: i32): i32 requires 0 <= d && d < 16 {
   return d;
 }
 

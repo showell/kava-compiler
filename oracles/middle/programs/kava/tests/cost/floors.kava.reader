@@ -369,10 +369,7 @@ bodies_typed	14	{first=716, past=754, typed=true}
 bodies_typed	15	{first=761, past=766, typed=false}
 drafted	0
 contracts	Proved
-contracted_functions	3
-contracted_functions	0	{site=143, name="required", parameters=[{name="xs", shape=Typed(Items(i64), "i64[]")}, {name="k", shape=Typed(i64, "i64")}], clauses=[{word=Requires, text="0 <= k", at=158}]}
-contracted_functions	1	{site=466, name="fraction", parameters=[{name="n", shape=Typed(number, "number")}, {name="x", shape=Typed(number, "number")}, {name="w", shape=Typed(number, "number")}], clauses=[{word=Requires, text="0 <= x", at=483}]}
-contracted_functions	2	{site=697, name="down", parameters=[{name="n", shape=Typed(i64, "i64")}], clauses=[{word=Requires, text="0 <= n", at=706}]}
+contracted_functions	0
 typed_names	0
 signatures	0
 typed_parameters	0

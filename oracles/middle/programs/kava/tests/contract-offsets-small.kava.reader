@@ -62,10 +62,7 @@ bodies_typed	2	{first=74, past=77, typed=true}
 bodies_typed	3	{first=88, past=104, typed=true}
 drafted	0
 contracts	Proved
-contracted_functions	3
-contracted_functions	0	{site=0, name="less", parameters=[{name="w", shape=Typed(i64, "i64")}], clauses=[{word=Requires, text="w + 3 * 3 < w + 4 * 4", at=9}]}
-contracted_functions	1	{site=26, name="greater", parameters=[{name="w", shape=Typed(i64, "i64")}], clauses=[{word=Requires, text="w + 4 * 4 > w + 3 * 3", at=35}]}
-contracted_functions	2	{site=52, name="atMost", parameters=[{name="w", shape=Typed(i64, "i64")}], clauses=[{word=Requires, text="w + 4 * 4 <= w + 5 * 5", at=61}]}
+contracted_functions	0
 typed_names	0
 signatures	0
 typed_parameters	0

@@ -67,5215 +67,5532 @@ n	25	binding	Plain
 a	25	parameter_type	0	i64
 a	25	parameter_type	1	i64
 a	25	result	i64
+n	25	requires	Binary
+a	27	1	Less
+n	27	2	Number
+a	28	1	0000000000000000
+a	28	2	Integer
+n	27	3	Name
+a	29	1	b
+a	29	2	Local	0	1
+a	29	3	55	54
+a	27	4	55	52
+a	25	requires_at	55	41
 a	25	names	a
 a	25	names	b
 a	25	names	q
 n	25	statements	Declare
-a	27	1	Const
-n	27	2	Declarator
-n	28	pattern	Leaf
-n	29	1	ToName
-a	30	1	q
-a	30	2	Local	0	2
-a	30	3	56	8
-a	28	written	i64
-n	28	init	Initialized
-n	31	1	Call
-n	32	1	Name
-a	33	1	div_trunc
-a	33	2	Undeclared
-a	33	3	56	17
-n	32	2	Single
-n	34	1	Name
-a	35	1	a
-a	35	2	Local	0	0
-a	35	3	56	27
-n	32	2	Single
-n	36	1	Name
-a	37	1	b
-a	37	2	Local	0	1
-a	37	3	56	30
-a	32	3	56	26
-a	28	at	56	8
+a	30	1	Const
+n	30	2	Declarator
+n	31	pattern	Leaf
+n	32	1	ToName
+a	33	1	q
+a	33	2	Local	0	2
+a	33	3	56	8
+a	31	written	i64
+n	31	init	Initialized
+n	34	1	Call
+n	35	1	Name
+a	36	1	div_trunc
+a	36	2	Undeclared
+a	36	3	56	17
+n	35	2	Single
+n	37	1	Name
+a	38	1	a
+a	38	2	Local	0	0
+a	38	3	56	27
+n	35	2	Single
+n	39	1	Name
+a	40	1	b
+a	40	2	Local	0	1
+a	40	3	56	30
+a	35	3	56	26
+a	31	at	56	8
 n	25	statements	If
-n	38	1	Binary
-a	39	1	Greater
-n	39	2	Binary
-a	40	1	Multiply
-n	40	2	Name
-a	41	1	q
-a	41	2	Local	0	2
-a	41	3	57	6
-n	40	3	Name
-a	42	1	b
-a	42	2	Local	0	1
-a	42	3	57	10
-a	40	4	57	8
-n	39	3	Name
-a	43	1	a
-a	43	2	Local	0	0
-a	43	3	57	14
-a	39	4	57	12
-n	38	2	Return
-n	44	1	Binary
-a	45	1	Subtract
-n	45	2	Name
-a	46	1	q
-a	46	2	Local	0	2
-a	46	3	57	24
-n	45	3	Number
-a	47	1	3ff0000000000000
-a	47	2	Integer
-a	45	4	57	26
-n	38	3	Empty
+n	41	1	Binary
+a	42	1	Greater
+n	42	2	Binary
+a	43	1	Multiply
+n	43	2	Name
+a	44	1	q
+a	44	2	Local	0	2
+a	44	3	57	6
+n	43	3	Name
+a	45	1	b
+a	45	2	Local	0	1
+a	45	3	57	10
+a	43	4	57	8
+n	42	3	Name
+a	46	1	a
+a	46	2	Local	0	0
+a	46	3	57	14
+a	42	4	57	12
+n	41	2	Return
+n	47	1	Binary
+a	48	1	Subtract
+n	48	2	Name
+a	49	1	q
+a	49	2	Local	0	2
+a	49	3	57	24
+n	48	3	Number
+a	50	1	3ff0000000000000
+a	50	2	Integer
+a	48	4	57	26
+n	41	3	Empty
 n	25	statements	Return
-n	49	1	Name
-a	50	1	q
-a	50	2	Local	0	2
-a	50	3	58	9
+n	52	1	Name
+a	53	1	q
+a	53	2	Local	0	2
+a	53	3	58	9
 a	25	capture	CapturesNothing
 a	25	at	55	1
 a	24	2	Local	0	3
 n	1	statements	FunctionDeclaration
-n	51	1	FunctionDefinition
-a	52	name	ceil_div
-a	52	parameters	a
-a	52	parameters	b
-n	52	binding	Plain
-a	52	parameter_type	0	i64
-a	52	parameter_type	1	i64
-a	52	result	i64
-a	52	names	a
-a	52	names	b
-n	52	statements	Return
-n	54	1	Unary
-a	55	1	Negate
-n	55	2	Call
-n	56	1	Name
-a	57	1	floor_div
-a	57	2	Local	1	3
-a	57	3	62	10
-n	56	2	Single
-n	58	1	Unary
-a	59	1	Negate
-n	59	2	Name
-a	60	1	a
-a	60	2	Local	0	0
-a	60	3	62	21
-a	59	3	62	20
-n	56	2	Single
-n	61	1	Name
-a	62	1	b
-a	62	2	Local	0	1
-a	62	3	62	24
-a	56	3	62	19
-a	55	3	62	9
-a	52	capture	CapturesNothing
-a	52	at	61	1
-a	51	2	Local	0	4
+n	54	1	FunctionDefinition
+a	55	name	ceil_div
+a	55	parameters	a
+a	55	parameters	b
+n	55	binding	Plain
+a	55	parameter_type	0	i64
+a	55	parameter_type	1	i64
+a	55	result	i64
+n	55	requires	Binary
+a	57	1	Less
+n	57	2	Number
+a	58	1	0000000000000000
+a	58	2	Integer
+n	57	3	Name
+a	59	1	b
+a	59	2	Local	0	1
+a	59	3	61	53
+a	57	4	61	51
+a	55	requires_at	61	40
+a	55	names	a
+a	55	names	b
+n	55	statements	Return
+n	60	1	Unary
+a	61	1	Negate
+n	61	2	Call
+n	62	1	Name
+a	63	1	floor_div
+a	63	2	Local	1	3
+a	63	3	62	10
+n	62	2	Single
+n	64	1	Unary
+a	65	1	Negate
+n	65	2	Name
+a	66	1	a
+a	66	2	Local	0	0
+a	66	3	62	21
+a	65	3	62	20
+n	62	2	Single
+n	67	1	Name
+a	68	1	b
+a	68	2	Local	0	1
+a	68	3	62	24
+a	62	3	62	19
+a	61	3	62	9
+a	55	capture	CapturesNothing
+a	55	at	61	1
+a	54	2	Local	0	4
 n	1	statements	FunctionDeclaration
-n	63	1	FunctionDefinition
-a	64	name	to_sub
-a	64	parameters	v
-n	64	binding	Plain
-a	64	parameter_type	0	number
-a	64	result	Sub
-a	64	names	v
-a	64	names	s
-n	64	statements	Declare
-a	66	1	Const
-n	66	2	Declarator
-n	67	pattern	Leaf
-n	68	1	ToName
-a	69	1	s
-a	69	2	Local	0	1
-a	69	3	67	8
-a	67	written	number
-n	67	init	Initialized
-n	70	1	Call
-n	71	1	Name
-a	72	1	math_round
-a	72	2	Global	17
-a	72	3	67	20
-n	71	2	Single
-n	73	1	Binary
-a	74	1	Multiply
-n	74	2	Name
-a	75	1	v
-a	75	2	Local	0	0
-a	75	3	67	31
-n	74	3	Number
-a	76	1	4030000000000000
-a	76	2	Integer
-a	74	4	67	33
-a	71	3	67	30
-a	67	at	67	8
-n	64	statements	If
-n	77	1	Binary
-a	78	1	Greater
-n	78	2	Name
-a	79	1	s
-a	79	2	Local	0	1
-a	79	3	68	6
-n	78	3	Name
-a	80	1	RASTER_FAR
-a	80	2	Local	1	2
-a	80	3	68	10
-a	78	4	68	8
-n	77	2	Return
-n	81	1	Number
-a	82	1	4170000000000000
+n	69	1	FunctionDefinition
+a	70	name	to_sub
+a	70	parameters	v
+n	70	binding	Plain
+a	70	parameter_type	0	number
+a	70	result	Sub
+a	70	names	v
+a	70	names	s
+n	70	statements	Declare
+a	72	1	Const
+n	72	2	Declarator
+n	73	pattern	Leaf
+n	74	1	ToName
+a	75	1	s
+a	75	2	Local	0	1
+a	75	3	67	8
+a	73	written	number
+n	73	init	Initialized
+n	76	1	Call
+n	77	1	Name
+a	78	1	math_round
+a	78	2	Global	17
+a	78	3	67	20
+n	77	2	Single
+n	79	1	Binary
+a	80	1	Multiply
+n	80	2	Name
+a	81	1	v
+a	81	2	Local	0	0
+a	81	3	67	31
+n	80	3	Number
+a	82	1	4030000000000000
 a	82	2	Integer
-n	77	3	Empty
-n	64	statements	If
-n	84	1	Binary
-a	85	1	Less
-n	85	2	Name
-a	86	1	s
-a	86	2	Local	0	1
-a	86	3	69	6
-n	85	3	Unary
-a	87	1	Negate
-n	87	2	Name
-a	88	1	RASTER_FAR
-a	88	2	Local	1	2
-a	88	3	69	11
-a	87	3	69	10
-a	85	4	69	8
-n	84	2	Return
-n	89	1	Unary
-a	90	1	Negate
-n	90	2	Number
-a	91	1	4170000000000000
-a	91	2	Integer
-a	90	3	69	30
-n	84	3	Empty
-n	64	statements	Return
-n	93	1	Call
-n	94	1	Name
-a	95	1	to_i64
-a	95	2	Undeclared
-a	95	3	70	9
-n	94	2	Single
-n	96	1	Name
-a	97	1	s
-a	97	2	Local	0	1
-a	97	3	70	16
-a	94	3	70	15
-a	64	capture	CapturesNothing
-a	64	at	66	1
-a	63	2	Local	0	5
+a	80	4	67	33
+a	77	3	67	30
+a	73	at	67	8
+n	70	statements	If
+n	83	1	Binary
+a	84	1	Greater
+n	84	2	Name
+a	85	1	s
+a	85	2	Local	0	1
+a	85	3	68	6
+n	84	3	Name
+a	86	1	RASTER_FAR
+a	86	2	Local	1	2
+a	86	3	68	10
+a	84	4	68	8
+n	83	2	Return
+n	87	1	Number
+a	88	1	4170000000000000
+a	88	2	Integer
+n	83	3	Empty
+n	70	statements	If
+n	90	1	Binary
+a	91	1	Less
+n	91	2	Name
+a	92	1	s
+a	92	2	Local	0	1
+a	92	3	69	6
+n	91	3	Unary
+a	93	1	Negate
+n	93	2	Name
+a	94	1	RASTER_FAR
+a	94	2	Local	1	2
+a	94	3	69	11
+a	93	3	69	10
+a	91	4	69	8
+n	90	2	Return
+n	95	1	Unary
+a	96	1	Negate
+n	96	2	Number
+a	97	1	4170000000000000
+a	97	2	Integer
+a	96	3	69	30
+n	90	3	Empty
+n	70	statements	Return
+n	99	1	Call
+n	100	1	Name
+a	101	1	to_i64
+a	101	2	Undeclared
+a	101	3	70	9
+n	100	2	Single
+n	102	1	Name
+a	103	1	s
+a	103	2	Local	0	1
+a	103	3	70	16
+a	100	3	70	15
+a	70	capture	CapturesNothing
+a	70	at	66	1
+a	69	2	Local	0	5
 n	1	statements	FunctionDeclaration
-n	98	1	FunctionDefinition
-a	99	name	edge_setup
-a	99	parameters	pts
-n	99	binding	Plain
-a	99	parameter_type	0	number[]
-a	99	result	Sub[]
-a	99	names	pts
-a	99	names	subs
-a	99	names	made
-a	99	names	first_x
-a	99	names	first_y
-a	99	names	ax
-a	99	names	ay
-a	99	names	bx
-a	99	names	k
-n	99	statements	Declare
-a	101	1	Const
-n	101	2	Declarator
-n	102	pattern	Leaf
-n	103	1	ToName
-a	104	1	subs
-a	104	2	Local	0	1
-a	104	3	78	8
-a	102	written	Sub[]
-n	102	init	Initialized
-n	105	1	ArrayLit
-a	106	2	78	22
-a	102	at	78	8
-n	99	statements	ForOf
-n	107	1	ForOfLoop
-a	108	binding	Const
+n	104	1	FunctionDefinition
+a	105	name	edge_setup
+a	105	parameters	pts
+n	105	binding	Plain
+a	105	parameter_type	0	number[]
+a	105	result	Sub[]
+a	105	names	pts
+a	105	names	subs
+a	105	names	made
+a	105	names	first_x
+a	105	names	first_y
+a	105	names	ax
+a	105	names	ay
+a	105	names	bx
+a	105	names	k
+n	105	statements	Declare
+a	107	1	Const
+n	107	2	Declarator
 n	108	pattern	Leaf
 n	109	1	ToName
-a	110	1	v
-a	110	2	Local	0	0
-a	110	3	79	13
-a	108	names	v
-n	108	iterable	Name
-a	111	1	pts
-a	111	2	Local	0	0
-a	111	3	79	18
-n	108	body	Expression
-n	112	1	Call
-n	113	1	Member
-n	114	1	Name
-a	115	1	subs
-a	115	2	Local	1	1
-a	115	3	79	23
-a	114	2	push
-a	114	3	79	27
-n	113	2	Single
-n	116	1	Call
-n	117	1	Name
-a	118	1	to_sub
-a	118	2	Local	2	5
-a	118	3	79	33
-n	117	2	Single
-n	119	1	Name
-a	120	1	v
-a	120	2	Local	0	0
-a	120	3	79	40
-a	117	3	79	39
-a	113	3	79	32
-a	108	capture	CapturesNothing
-a	108	at	79	13
-n	99	statements	DeclareOwned
-a	121	1	Let
-n	121	2	Declarator
-n	122	pattern	Leaf
-n	123	1	ToName
-a	124	1	made
-a	124	2	Local	0	2
-a	124	3	80	10
-a	122	written	Sub[]
-n	122	init	Initialized
-n	125	1	ArrayLit
-a	126	2	80	24
-a	122	at	80	10
-n	99	statements	Declare
+a	110	1	subs
+a	110	2	Local	0	1
+a	110	3	78	8
+a	108	written	Sub[]
+n	108	init	Initialized
+n	111	1	ArrayLit
+a	112	2	78	22
+a	108	at	78	8
+n	105	statements	ForOf
+n	113	1	ForOfLoop
+a	114	binding	Const
+n	114	pattern	Leaf
+n	115	1	ToName
+a	116	1	v
+a	116	2	Local	0	0
+a	116	3	79	13
+a	114	names	v
+n	114	iterable	Name
+a	117	1	pts
+a	117	2	Local	0	0
+a	117	3	79	18
+n	114	body	Expression
+n	118	1	Call
+n	119	1	Member
+n	120	1	Name
+a	121	1	subs
+a	121	2	Local	1	1
+a	121	3	79	23
+a	120	2	push
+a	120	3	79	27
+n	119	2	Single
+n	122	1	Call
+n	123	1	Name
+a	124	1	to_sub
+a	124	2	Local	2	5
+a	124	3	79	33
+n	123	2	Single
+n	125	1	Name
+a	126	1	v
+a	126	2	Local	0	0
+a	126	3	79	40
+a	123	3	79	39
+a	119	3	79	32
+a	114	capture	CapturesNothing
+a	114	at	79	13
+n	105	statements	DeclareOwned
 a	127	1	Let
 n	127	2	Declarator
 n	128	pattern	Leaf
 n	129	1	ToName
-a	130	1	first_x
-a	130	2	Local	0	3
-a	130	3	81	6
-a	128	written	Sub
+a	130	1	made
+a	130	2	Local	0	2
+a	130	3	80	10
+a	128	written	Sub[]
 n	128	init	Initialized
-n	131	1	Number
-a	132	1	0000000000000000
-a	132	2	Integer
-a	128	at	81	6
-n	99	statements	Declare
+n	131	1	ArrayLit
+a	132	2	80	24
+a	128	at	80	10
+n	105	statements	Declare
 a	133	1	Let
 n	133	2	Declarator
 n	134	pattern	Leaf
 n	135	1	ToName
-a	136	1	first_y
-a	136	2	Local	0	4
-a	136	3	82	6
+a	136	1	first_x
+a	136	2	Local	0	3
+a	136	3	81	6
 a	134	written	Sub
 n	134	init	Initialized
 n	137	1	Number
 a	138	1	0000000000000000
 a	138	2	Integer
-a	134	at	82	6
-n	99	statements	Declare
+a	134	at	81	6
+n	105	statements	Declare
 a	139	1	Let
 n	139	2	Declarator
 n	140	pattern	Leaf
 n	141	1	ToName
-a	142	1	ax
-a	142	2	Local	0	5
-a	142	3	83	6
+a	142	1	first_y
+a	142	2	Local	0	4
+a	142	3	82	6
 a	140	written	Sub
 n	140	init	Initialized
 n	143	1	Number
 a	144	1	0000000000000000
 a	144	2	Integer
-a	140	at	83	6
-n	99	statements	Declare
+a	140	at	82	6
+n	105	statements	Declare
 a	145	1	Let
 n	145	2	Declarator
 n	146	pattern	Leaf
 n	147	1	ToName
-a	148	1	ay
-a	148	2	Local	0	6
-a	148	3	84	6
+a	148	1	ax
+a	148	2	Local	0	5
+a	148	3	83	6
 a	146	written	Sub
 n	146	init	Initialized
 n	149	1	Number
 a	150	1	0000000000000000
 a	150	2	Integer
-a	146	at	84	6
-n	99	statements	Declare
+a	146	at	83	6
+n	105	statements	Declare
 a	151	1	Let
 n	151	2	Declarator
 n	152	pattern	Leaf
 n	153	1	ToName
-a	154	1	bx
-a	154	2	Local	0	7
-a	154	3	85	6
+a	154	1	ay
+a	154	2	Local	0	6
+a	154	3	84	6
 a	152	written	Sub
 n	152	init	Initialized
 n	155	1	Number
 a	156	1	0000000000000000
 a	156	2	Integer
-a	152	at	85	6
-n	99	statements	Declare
+a	152	at	84	6
+n	105	statements	Declare
 a	157	1	Let
 n	157	2	Declarator
 n	158	pattern	Leaf
 n	159	1	ToName
-a	160	1	k
-a	160	2	Local	0	8
-a	160	3	86	6
-a	158	written	i64
+a	160	1	bx
+a	160	2	Local	0	7
+a	160	3	85	6
+a	158	written	Sub
 n	158	init	Initialized
 n	161	1	Number
 a	162	1	0000000000000000
 a	162	2	Integer
-a	158	at	86	6
-n	99	statements	ForOf
-n	163	1	ForOfLoop
-a	164	binding	Const
+a	158	at	85	6
+n	105	statements	Declare
+a	163	1	Let
+n	163	2	Declarator
 n	164	pattern	Leaf
 n	165	1	ToName
-a	166	1	s
-a	166	2	Local	0	0
-a	166	3	87	13
-a	164	names	s
-n	164	iterable	Name
-a	167	1	subs
-a	167	2	Local	0	1
-a	167	3	87	18
-n	164	body	BlockStatement
-n	168	1	Block
-n	169	statements	If
-n	170	1	Binary
-a	171	1	StrictEqual
-n	171	2	Binary
-a	172	1	Remainder
-n	172	2	Name
-a	173	1	k
-a	173	2	Local	1	8
-a	173	3	88	7
-n	172	3	Number
-a	174	1	4000000000000000
-a	174	2	Integer
-a	172	4	88	9
-n	171	3	Number
-a	175	1	0000000000000000
-a	175	2	Integer
-a	171	4	88	13
-n	170	2	BlockStatement
-n	176	1	Block
-n	177	statements	Expression
-n	178	1	Assign
-n	179	1	ToName
-a	180	1	bx
-a	180	2	Local	1	7
-a	180	3	89	4
-a	179	2	Set
-n	179	3	Name
-a	181	1	s
-a	181	2	Local	0	0
-a	181	3	89	9
-a	179	4	89	4
-n	177	scoping	Unscoped
-a	177	capture	CapturesNothing
-n	170	3	BlockStatement
-n	183	1	Block
-n	184	statements	If
-n	185	1	Binary
-a	186	1	StrictEqual
-n	186	2	Name
-a	187	1	k
-a	187	2	Local	1	8
-a	187	3	91	8
-n	186	3	Number
-a	188	1	3ff0000000000000
-a	188	2	Integer
-a	186	4	91	10
-n	185	2	BlockStatement
+a	166	1	k
+a	166	2	Local	0	8
+a	166	3	86	6
+a	164	written	i64
+n	164	init	Initialized
+n	167	1	Number
+a	168	1	0000000000000000
+a	168	2	Integer
+a	164	at	86	6
+n	105	statements	ForOf
+n	169	1	ForOfLoop
+a	170	binding	Const
+n	170	pattern	Leaf
+n	171	1	ToName
+a	172	1	s
+a	172	2	Local	0	0
+a	172	3	87	13
+a	170	names	s
+n	170	iterable	Name
+a	173	1	subs
+a	173	2	Local	0	1
+a	173	3	87	18
+n	170	body	BlockStatement
+n	174	1	Block
+n	175	statements	If
+n	176	1	Binary
+a	177	1	StrictEqual
+n	177	2	Binary
+a	178	1	Remainder
+n	178	2	Name
+a	179	1	k
+a	179	2	Local	1	8
+a	179	3	88	7
+n	178	3	Number
+a	180	1	4000000000000000
+a	180	2	Integer
+a	178	4	88	9
+n	177	3	Number
+a	181	1	0000000000000000
+a	181	2	Integer
+a	177	4	88	13
+n	176	2	BlockStatement
+n	182	1	Block
+n	183	statements	Expression
+n	184	1	Assign
+n	185	1	ToName
+a	186	1	bx
+a	186	2	Local	1	7
+a	186	3	89	4
+a	185	2	Set
+n	185	3	Name
+a	187	1	s
+a	187	2	Local	0	0
+a	187	3	89	9
+a	185	4	89	4
+n	183	scoping	Unscoped
+a	183	capture	CapturesNothing
+n	176	3	BlockStatement
 n	189	1	Block
+n	190	statements	If
+n	191	1	Binary
+a	192	1	StrictEqual
+n	192	2	Name
+a	193	1	k
+a	193	2	Local	1	8
+a	193	3	91	8
+n	192	3	Number
+a	194	1	3ff0000000000000
+a	194	2	Integer
+a	192	4	91	10
+n	191	2	BlockStatement
+n	195	1	Block
+n	196	statements	Expression
+n	197	1	Assign
+n	198	1	ToName
+a	199	1	first_x
+a	199	2	Local	1	3
+a	199	3	92	5
+a	198	2	Set
+n	198	3	Name
+a	200	1	bx
+a	200	2	Local	1	7
+a	200	3	92	15
+a	198	4	92	5
+n	196	statements	Expression
+n	201	1	Assign
+n	202	1	ToName
+a	203	1	first_y
+a	203	2	Local	1	4
+a	203	3	93	5
+a	202	2	Set
+n	202	3	Name
+a	204	1	s
+a	204	2	Local	0	0
+a	204	3	93	15
+a	202	4	93	5
+n	196	scoping	Unscoped
+a	196	capture	CapturesNothing
+n	191	3	BlockStatement
+n	206	1	Block
+n	207	statements	Expression
+n	208	1	Assign
+n	209	1	ToName
+a	210	1	made
+a	210	2	Local	1	2
+a	210	3	95	5
+a	209	2	Set
+n	209	3	Call
+n	211	1	Name
+a	212	1	edge_push
+a	212	2	Local	2	7
+a	212	3	95	12
+n	211	2	HandedArgument
+n	213	1	Name
+a	214	1	made
+a	214	2	Local	1	2
+a	214	3	95	26
+n	211	2	Single
+n	215	1	Name
+a	216	1	ax
+a	216	2	Local	1	5
+a	216	3	95	32
+n	211	2	Single
+n	217	1	Name
+a	218	1	ay
+a	218	2	Local	1	6
+a	218	3	95	36
+n	211	2	Single
+n	219	1	Name
+a	220	1	bx
+a	220	2	Local	1	7
+a	220	3	95	40
+n	211	2	Single
+n	221	1	Name
+a	222	1	s
+a	222	2	Local	0	0
+a	222	3	95	44
+a	211	3	95	21
+a	209	4	95	5
+n	207	scoping	Unscoped
+a	207	capture	CapturesNothing
 n	190	statements	Expression
-n	191	1	Assign
-n	192	1	ToName
-a	193	1	first_x
-a	193	2	Local	1	3
-a	193	3	92	5
-a	192	2	Set
-n	192	3	Name
-a	194	1	bx
-a	194	2	Local	1	7
-a	194	3	92	15
-a	192	4	92	5
+n	224	1	Assign
+n	225	1	ToName
+a	226	1	ax
+a	226	2	Local	1	5
+a	226	3	97	4
+a	225	2	Set
+n	225	3	Name
+a	227	1	bx
+a	227	2	Local	1	7
+a	227	3	97	9
+a	225	4	97	4
 n	190	statements	Expression
-n	195	1	Assign
-n	196	1	ToName
-a	197	1	first_y
-a	197	2	Local	1	4
-a	197	3	93	5
-a	196	2	Set
-n	196	3	Name
-a	198	1	s
-a	198	2	Local	0	0
-a	198	3	93	15
-a	196	4	93	5
+n	228	1	Assign
+n	229	1	ToName
+a	230	1	ay
+a	230	2	Local	1	6
+a	230	3	98	4
+a	229	2	Set
+n	229	3	Name
+a	231	1	s
+a	231	2	Local	0	0
+a	231	3	98	9
+a	229	4	98	4
 n	190	scoping	Unscoped
 a	190	capture	CapturesNothing
-n	185	3	BlockStatement
-n	200	1	Block
-n	201	statements	Expression
-n	202	1	Assign
-n	203	1	ToName
-a	204	1	made
-a	204	2	Local	1	2
-a	204	3	95	5
-a	203	2	Set
-n	203	3	Call
-n	205	1	Name
-a	206	1	edge_push
-a	206	2	Local	2	7
-a	206	3	95	12
-n	205	2	HandedArgument
-n	207	1	Name
-a	208	1	made
-a	208	2	Local	1	2
-a	208	3	95	26
-n	205	2	Single
-n	209	1	Name
-a	210	1	ax
-a	210	2	Local	1	5
-a	210	3	95	32
-n	205	2	Single
-n	211	1	Name
-a	212	1	ay
-a	212	2	Local	1	6
-a	212	3	95	36
-n	205	2	Single
-n	213	1	Name
-a	214	1	bx
-a	214	2	Local	1	7
-a	214	3	95	40
-n	205	2	Single
-n	215	1	Name
-a	216	1	s
-a	216	2	Local	0	0
-a	216	3	95	44
-a	205	3	95	21
-a	203	4	95	5
-n	201	scoping	Unscoped
-a	201	capture	CapturesNothing
-n	184	statements	Expression
-n	218	1	Assign
-n	219	1	ToName
-a	220	1	ax
-a	220	2	Local	1	5
-a	220	3	97	4
-a	219	2	Set
-n	219	3	Name
-a	221	1	bx
-a	221	2	Local	1	7
-a	221	3	97	9
-a	219	4	97	4
-n	184	statements	Expression
-n	222	1	Assign
-n	223	1	ToName
-a	224	1	ay
-a	224	2	Local	1	6
-a	224	3	98	4
-a	223	2	Set
-n	223	3	Name
-a	225	1	s
-a	225	2	Local	0	0
-a	225	3	98	9
-a	223	4	98	4
-n	184	scoping	Unscoped
-a	184	capture	CapturesNothing
-n	169	statements	Expression
-n	227	1	Update
-n	228	1	ToName
-a	229	1	k
-a	229	2	Local	1	8
-a	229	3	100	5
-a	228	2	Increment
-a	228	3	100	3
-n	169	scoping	Unscoped
-a	169	capture	CapturesNothing
-a	164	capture	CapturesNothing
-a	164	at	87	13
-n	99	statements	If
-n	231	1	Binary
-a	232	1	GreaterOrEqual
-n	232	2	Name
-a	233	1	k
-a	233	2	Local	0	8
-a	233	3	102	6
-n	232	3	Number
-a	234	1	4000000000000000
-a	234	2	Integer
-a	232	4	102	8
-n	231	2	Expression
-n	235	1	Assign
-n	236	1	ToName
-a	237	1	made
-a	237	2	Local	0	2
-a	237	3	102	14
-a	236	2	Set
-n	236	3	Call
-n	238	1	Name
-a	239	1	edge_push
-a	239	2	Local	1	7
-a	239	3	102	21
-n	238	2	HandedArgument
-n	240	1	Name
-a	241	1	made
-a	241	2	Local	0	2
-a	241	3	102	35
-n	238	2	Single
-n	242	1	Name
-a	243	1	ax
-a	243	2	Local	0	5
-a	243	3	102	41
-n	238	2	Single
+n	175	statements	Expression
+n	233	1	Update
+n	234	1	ToName
+a	235	1	k
+a	235	2	Local	1	8
+a	235	3	100	5
+a	234	2	Increment
+a	234	3	100	3
+n	175	scoping	Unscoped
+a	175	capture	CapturesNothing
+a	170	capture	CapturesNothing
+a	170	at	87	13
+n	105	statements	If
+n	237	1	Binary
+a	238	1	GreaterOrEqual
+n	238	2	Name
+a	239	1	k
+a	239	2	Local	0	8
+a	239	3	102	6
+n	238	3	Number
+a	240	1	4000000000000000
+a	240	2	Integer
+a	238	4	102	8
+n	237	2	Expression
+n	241	1	Assign
+n	242	1	ToName
+a	243	1	made
+a	243	2	Local	0	2
+a	243	3	102	14
+a	242	2	Set
+n	242	3	Call
 n	244	1	Name
-a	245	1	ay
-a	245	2	Local	0	6
-a	245	3	102	45
-n	238	2	Single
+a	245	1	edge_push
+a	245	2	Local	1	7
+a	245	3	102	21
+n	244	2	HandedArgument
 n	246	1	Name
-a	247	1	first_x
-a	247	2	Local	0	3
-a	247	3	102	49
-n	238	2	Single
+a	247	1	made
+a	247	2	Local	0	2
+a	247	3	102	35
+n	244	2	Single
 n	248	1	Name
-a	249	1	first_y
-a	249	2	Local	0	4
-a	249	3	102	58
-a	238	3	102	30
-a	236	4	102	14
-n	231	3	Empty
-n	99	statements	Return
-n	251	1	Name
-a	252	1	made
-a	252	2	Local	0	2
-a	252	3	103	9
-a	99	capture	CapturesNothing
-a	99	at	77	1
-a	98	2	Local	0	6
-n	1	statements	FunctionDeclaration
-n	253	1	FunctionDefinition
-a	254	name	edge_push
-a	254	parameters	edges
-a	254	parameters	ax
-a	254	parameters	ay
-a	254	parameters	bx
-a	254	parameters	by
-n	254	binding	Plain
-a	254	parameter_type	0	Sub[]
-a	254	parameter_type	1	Sub
-a	254	parameter_type	2	Sub
-a	254	parameter_type	3	Sub
-a	254	parameter_type	4	Sub
-a	254	parameter_hold	0	own
-a	254	result	own Sub[]
-a	254	names	edges
-a	254	names	ax
-a	254	names	ay
-a	254	names	bx
-a	254	names	by
-n	254	statements	If
-n	256	1	Binary
-a	257	1	StrictEqual
-n	257	2	Name
-a	258	1	ay
+a	249	1	ax
+a	249	2	Local	0	5
+a	249	3	102	41
+n	244	2	Single
+n	250	1	Name
+a	251	1	ay
+a	251	2	Local	0	6
+a	251	3	102	45
+n	244	2	Single
+n	252	1	Name
+a	253	1	first_x
+a	253	2	Local	0	3
+a	253	3	102	49
+n	244	2	Single
+n	254	1	Name
+a	255	1	first_y
+a	255	2	Local	0	4
+a	255	3	102	58
+a	244	3	102	30
+a	242	4	102	14
+n	237	3	Empty
+n	105	statements	Return
+n	257	1	Name
+a	258	1	made
 a	258	2	Local	0	2
-a	258	3	108	6
-n	257	3	Name
-a	259	1	by
-a	259	2	Local	0	4
-a	259	3	108	13
-a	257	4	108	9
-n	256	2	Return
-n	260	1	Name
-a	261	1	edges
-a	261	2	Local	0	0
-a	261	3	108	24
-n	256	3	Empty
-n	254	statements	If
-n	263	1	Binary
-a	264	1	Less
-n	264	2	Name
-a	265	1	ay
-a	265	2	Local	0	2
-a	265	3	109	6
-n	264	3	Name
-a	266	1	by
-a	266	2	Local	0	4
-a	266	3	109	11
-a	264	4	109	9
-n	263	2	BlockStatement
-n	267	1	Block
-n	268	statements	Expression
-n	269	1	Call
-n	270	1	Member
-n	271	1	Name
-a	272	1	edges
-a	272	2	Local	0	0
-a	272	3	110	3
-a	271	2	push
-a	271	3	110	8
-n	270	2	Single
-n	273	1	Name
-a	274	1	ax
-a	274	2	Local	0	1
-a	274	3	110	14
-a	270	3	110	13
-n	268	statements	Expression
+a	258	3	103	9
+a	105	capture	CapturesNothing
+a	105	at	77	1
+a	104	2	Local	0	6
+n	1	statements	FunctionDeclaration
+n	259	1	FunctionDefinition
+a	260	name	edge_push
+a	260	parameters	edges
+a	260	parameters	ax
+a	260	parameters	ay
+a	260	parameters	bx
+a	260	parameters	by
+n	260	binding	Plain
+a	260	parameter_type	0	Sub[]
+a	260	parameter_type	1	Sub
+a	260	parameter_type	2	Sub
+a	260	parameter_type	3	Sub
+a	260	parameter_type	4	Sub
+a	260	parameter_hold	0	own
+a	260	result	own Sub[]
+a	260	names	edges
+a	260	names	ax
+a	260	names	ay
+a	260	names	bx
+a	260	names	by
+n	260	statements	If
+n	262	1	Binary
+a	263	1	StrictEqual
+n	263	2	Name
+a	264	1	ay
+a	264	2	Local	0	2
+a	264	3	108	6
+n	263	3	Name
+a	265	1	by
+a	265	2	Local	0	4
+a	265	3	108	13
+a	263	4	108	9
+n	262	2	Return
+n	266	1	Name
+a	267	1	edges
+a	267	2	Local	0	0
+a	267	3	108	24
+n	262	3	Empty
+n	260	statements	If
+n	269	1	Binary
+a	270	1	Less
+n	270	2	Name
+a	271	1	ay
+a	271	2	Local	0	2
+a	271	3	109	6
+n	270	3	Name
+a	272	1	by
+a	272	2	Local	0	4
+a	272	3	109	11
+a	270	4	109	9
+n	269	2	BlockStatement
+n	273	1	Block
+n	274	statements	Expression
 n	275	1	Call
 n	276	1	Member
 n	277	1	Name
 a	278	1	edges
 a	278	2	Local	0	0
-a	278	3	111	3
+a	278	3	110	3
 a	277	2	push
-a	277	3	111	8
+a	277	3	110	8
 n	276	2	Single
 n	279	1	Name
-a	280	1	ay
-a	280	2	Local	0	2
-a	280	3	111	14
-a	276	3	111	13
-n	268	statements	Expression
+a	280	1	ax
+a	280	2	Local	0	1
+a	280	3	110	14
+a	276	3	110	13
+n	274	statements	Expression
 n	281	1	Call
 n	282	1	Member
 n	283	1	Name
 a	284	1	edges
 a	284	2	Local	0	0
-a	284	3	112	3
+a	284	3	111	3
 a	283	2	push
-a	283	3	112	8
+a	283	3	111	8
 n	282	2	Single
-n	285	1	Binary
-a	286	1	Subtract
-n	286	2	Name
-a	287	1	bx
-a	287	2	Local	0	3
-a	287	3	112	14
-n	286	3	Name
-a	288	1	ax
-a	288	2	Local	0	1
-a	288	3	112	19
-a	286	4	112	17
-a	282	3	112	13
-n	268	statements	Expression
-n	289	1	Call
-n	290	1	Member
-n	291	1	Name
-a	292	1	edges
-a	292	2	Local	0	0
-a	292	3	113	3
-a	291	2	push
-a	291	3	113	8
-n	290	2	Single
-n	293	1	Binary
-a	294	1	Subtract
-n	294	2	Name
-a	295	1	by
-a	295	2	Local	0	4
-a	295	3	113	14
-n	294	3	Name
-a	296	1	ay
-a	296	2	Local	0	2
-a	296	3	113	19
-a	294	4	113	17
-a	290	3	113	13
-n	268	statements	Expression
-n	297	1	Call
-n	298	1	Member
-n	299	1	Name
-a	300	1	edges
-a	300	2	Local	0	0
-a	300	3	114	3
-a	299	2	push
-a	299	3	114	8
-n	298	2	Single
-n	301	1	Number
-a	302	1	3ff0000000000000
-a	302	2	Integer
-a	298	3	114	13
-n	268	scoping	Unscoped
-a	268	capture	CapturesNothing
-n	263	3	BlockStatement
-n	304	1	Block
-n	305	statements	Expression
-n	306	1	Call
-n	307	1	Member
-n	308	1	Name
-a	309	1	edges
-a	309	2	Local	0	0
-a	309	3	116	3
-a	308	2	push
-a	308	3	116	8
-n	307	2	Single
-n	310	1	Name
-a	311	1	bx
-a	311	2	Local	0	3
-a	311	3	116	14
-a	307	3	116	13
-n	305	statements	Expression
+n	285	1	Name
+a	286	1	ay
+a	286	2	Local	0	2
+a	286	3	111	14
+a	282	3	111	13
+n	274	statements	Expression
+n	287	1	Call
+n	288	1	Member
+n	289	1	Name
+a	290	1	edges
+a	290	2	Local	0	0
+a	290	3	112	3
+a	289	2	push
+a	289	3	112	8
+n	288	2	Single
+n	291	1	Binary
+a	292	1	Subtract
+n	292	2	Name
+a	293	1	bx
+a	293	2	Local	0	3
+a	293	3	112	14
+n	292	3	Name
+a	294	1	ax
+a	294	2	Local	0	1
+a	294	3	112	19
+a	292	4	112	17
+a	288	3	112	13
+n	274	statements	Expression
+n	295	1	Call
+n	296	1	Member
+n	297	1	Name
+a	298	1	edges
+a	298	2	Local	0	0
+a	298	3	113	3
+a	297	2	push
+a	297	3	113	8
+n	296	2	Single
+n	299	1	Binary
+a	300	1	Subtract
+n	300	2	Name
+a	301	1	by
+a	301	2	Local	0	4
+a	301	3	113	14
+n	300	3	Name
+a	302	1	ay
+a	302	2	Local	0	2
+a	302	3	113	19
+a	300	4	113	17
+a	296	3	113	13
+n	274	statements	Expression
+n	303	1	Call
+n	304	1	Member
+n	305	1	Name
+a	306	1	edges
+a	306	2	Local	0	0
+a	306	3	114	3
+a	305	2	push
+a	305	3	114	8
+n	304	2	Single
+n	307	1	Number
+a	308	1	3ff0000000000000
+a	308	2	Integer
+a	304	3	114	13
+n	274	scoping	Unscoped
+a	274	capture	CapturesNothing
+n	269	3	BlockStatement
+n	310	1	Block
+n	311	statements	Expression
 n	312	1	Call
 n	313	1	Member
 n	314	1	Name
 a	315	1	edges
 a	315	2	Local	0	0
-a	315	3	117	3
+a	315	3	116	3
 a	314	2	push
-a	314	3	117	8
+a	314	3	116	8
 n	313	2	Single
 n	316	1	Name
-a	317	1	by
-a	317	2	Local	0	4
-a	317	3	117	14
-a	313	3	117	13
-n	305	statements	Expression
+a	317	1	bx
+a	317	2	Local	0	3
+a	317	3	116	14
+a	313	3	116	13
+n	311	statements	Expression
 n	318	1	Call
 n	319	1	Member
 n	320	1	Name
 a	321	1	edges
 a	321	2	Local	0	0
-a	321	3	118	3
+a	321	3	117	3
 a	320	2	push
-a	320	3	118	8
+a	320	3	117	8
 n	319	2	Single
-n	322	1	Binary
-a	323	1	Subtract
-n	323	2	Name
-a	324	1	ax
-a	324	2	Local	0	1
-a	324	3	118	14
-n	323	3	Name
-a	325	1	bx
-a	325	2	Local	0	3
-a	325	3	118	19
-a	323	4	118	17
-a	319	3	118	13
-n	305	statements	Expression
-n	326	1	Call
-n	327	1	Member
-n	328	1	Name
-a	329	1	edges
-a	329	2	Local	0	0
-a	329	3	119	3
-a	328	2	push
-a	328	3	119	8
-n	327	2	Single
-n	330	1	Binary
-a	331	1	Subtract
-n	331	2	Name
-a	332	1	ay
-a	332	2	Local	0	2
-a	332	3	119	14
-n	331	3	Name
-a	333	1	by
-a	333	2	Local	0	4
-a	333	3	119	19
-a	331	4	119	17
-a	327	3	119	13
-n	305	statements	Expression
-n	334	1	Call
-n	335	1	Member
-n	336	1	Name
-a	337	1	edges
-a	337	2	Local	0	0
-a	337	3	120	3
-a	336	2	push
-a	336	3	120	8
-n	335	2	Single
-n	338	1	Unary
-a	339	1	Negate
-n	339	2	Number
-a	340	1	3ff0000000000000
-a	340	2	Integer
-a	339	3	120	14
-a	335	3	120	13
-n	305	scoping	Unscoped
-a	305	capture	CapturesNothing
-n	254	statements	Return
+n	322	1	Name
+a	323	1	by
+a	323	2	Local	0	4
+a	323	3	117	14
+a	319	3	117	13
+n	311	statements	Expression
+n	324	1	Call
+n	325	1	Member
+n	326	1	Name
+a	327	1	edges
+a	327	2	Local	0	0
+a	327	3	118	3
+a	326	2	push
+a	326	3	118	8
+n	325	2	Single
+n	328	1	Binary
+a	329	1	Subtract
+n	329	2	Name
+a	330	1	ax
+a	330	2	Local	0	1
+a	330	3	118	14
+n	329	3	Name
+a	331	1	bx
+a	331	2	Local	0	3
+a	331	3	118	19
+a	329	4	118	17
+a	325	3	118	13
+n	311	statements	Expression
+n	332	1	Call
+n	333	1	Member
+n	334	1	Name
+a	335	1	edges
+a	335	2	Local	0	0
+a	335	3	119	3
+a	334	2	push
+a	334	3	119	8
+n	333	2	Single
+n	336	1	Binary
+a	337	1	Subtract
+n	337	2	Name
+a	338	1	ay
+a	338	2	Local	0	2
+a	338	3	119	14
+n	337	3	Name
+a	339	1	by
+a	339	2	Local	0	4
+a	339	3	119	19
+a	337	4	119	17
+a	333	3	119	13
+n	311	statements	Expression
+n	340	1	Call
+n	341	1	Member
 n	342	1	Name
 a	343	1	edges
 a	343	2	Local	0	0
-a	343	3	122	9
-a	254	capture	CapturesNothing
-a	254	at	107	1
-a	253	2	Local	0	7
-n	1	statements	FunctionDeclaration
-n	344	1	FunctionDefinition
-a	345	name	edge_column
-a	345	parameters	x0
-a	345	parameters	y0
-a	345	parameters	dx
-a	345	parameters	dy
-a	345	parameters	yc
-n	345	binding	Plain
-a	345	parameter_type	0	Sub
-a	345	parameter_type	1	Sub
-a	345	parameter_type	2	Sub
-a	345	parameter_type	3	Sub
-a	345	parameter_type	4	Sub
-a	345	result	Sub
-a	345	names	x0
-a	345	names	y0
-a	345	names	dx
-a	345	names	dy
-a	345	names	yc
-n	345	statements	Return
-n	347	1	Call
+a	343	3	120	3
+a	342	2	push
+a	342	3	120	8
+n	341	2	Single
+n	344	1	Unary
+a	345	1	Negate
+n	345	2	Number
+a	346	1	3ff0000000000000
+a	346	2	Integer
+a	345	3	120	14
+a	341	3	120	13
+n	311	scoping	Unscoped
+a	311	capture	CapturesNothing
+n	260	statements	Return
 n	348	1	Name
-a	349	1	ceil_div
-a	349	2	Local	1	4
-a	349	3	129	9
-n	348	2	Single
-n	350	1	Binary
-a	351	1	Add
-n	351	2	Binary
-a	352	1	Multiply
-n	352	2	Binary
-a	353	1	Subtract
-n	353	2	Name
-a	354	1	yc
-a	354	2	Local	0	4
-a	354	3	129	19
-n	353	3	Name
-a	355	1	y0
-a	355	2	Local	0	1
-a	355	3	129	24
-a	353	4	129	22
-n	352	3	Name
-a	356	1	dx
-a	356	2	Local	0	2
-a	356	3	129	30
-a	352	4	129	28
-n	351	3	Binary
-a	357	1	Multiply
-n	357	2	Binary
-a	358	1	Subtract
-n	358	2	Name
-a	359	1	x0
-a	359	2	Local	0	0
-a	359	3	129	36
-n	358	3	Name
-a	360	1	RASTER_HALF
-a	360	2	Local	1	1
-a	360	3	129	41
-a	358	4	129	39
-n	357	3	Name
-a	361	1	dy
-a	361	2	Local	0	3
-a	361	3	129	56
-a	357	4	129	54
-a	351	4	129	33
-n	348	2	Single
-n	362	1	Binary
-a	363	1	Multiply
-n	363	2	Name
-a	364	1	RASTER_SUB
-a	364	2	Local	1	0
-a	364	3	129	60
-n	363	3	Name
-a	365	1	dy
-a	365	2	Local	0	3
-a	365	3	129	73
-a	363	4	129	71
-a	348	3	129	17
-a	345	capture	CapturesNothing
-a	345	at	128	1
-a	344	2	Local	0	8
+a	349	1	edges
+a	349	2	Local	0	0
+a	349	3	122	9
+a	260	capture	CapturesNothing
+a	260	at	107	1
+a	259	2	Local	0	7
 n	1	statements	FunctionDeclaration
-n	366	1	FunctionDefinition
-a	367	name	row_crossings
-a	367	parameters	edges
-a	367	parameters	yc
-a	367	parameters	xs
-a	367	parameters	ws
-n	367	binding	Plain
-a	367	parameter_type	0	Sub[]
-a	367	parameter_type	1	Sub
-a	367	parameter_type	2	Sub[]
-a	367	parameter_type	3	i32[]
-a	367	parameter_hold	2	inout
-a	367	parameter_hold	3	inout
-a	367	result	i64
-a	367	names	edges
-a	367	names	yc
-a	367	names	xs
-a	367	names	ws
-a	367	names	m
-n	367	statements	Declare
-a	369	1	Let
-n	369	2	Declarator
-n	370	pattern	Leaf
-n	371	1	ToName
-a	372	1	m
-a	372	2	Local	0	4
-a	372	3	139	6
-a	370	written	i64
-n	370	init	Initialized
-n	373	1	Number
-a	374	1	0000000000000000
-a	374	2	Integer
-a	370	at	139	6
-n	367	statements	For
-n	375	1	ForLoop
-a	376	names	k
-n	376	init	Declare
-a	377	1	Let
-n	377	2	Declarator
-n	378	pattern	Leaf
-n	379	1	ToName
-a	380	1	k
-a	380	2	Local	0	0
-a	380	3	140	11
-a	378	written	i64
-n	378	init	Initialized
-n	381	1	Number
-a	382	1	0000000000000000
-a	382	2	Integer
-a	378	at	140	11
-n	376	test	Tested
-n	383	1	Binary
-a	384	1	Less
-n	384	2	Name
-a	385	1	k
-a	385	2	Local	0	0
-a	385	3	140	23
-n	384	3	Member
-n	386	1	Name
-a	387	1	edges
-a	387	2	Local	1	0
-a	387	3	140	27
-a	386	2	length
-a	386	3	140	32
-a	384	4	140	25
-n	376	update	Updated
-n	388	1	Assign
-n	389	1	ToName
-a	390	1	k
-a	390	2	Local	0	0
-a	390	3	140	41
-a	389	2	Combine	Add
-n	389	3	Number
-a	391	1	4014000000000000
+n	350	1	FunctionDefinition
+a	351	name	edge_column
+a	351	parameters	x0
+a	351	parameters	y0
+a	351	parameters	dx
+a	351	parameters	dy
+a	351	parameters	yc
+n	351	binding	Plain
+a	351	parameter_type	0	Sub
+a	351	parameter_type	1	Sub
+a	351	parameter_type	2	Sub
+a	351	parameter_type	3	Sub
+a	351	parameter_type	4	Sub
+a	351	result	Sub
+n	351	requires	Binary
+a	353	1	Less
+n	353	2	Number
+a	354	1	0000000000000000
+a	354	2	Integer
+n	353	3	Name
+a	355	1	dy
+a	355	2	Local	0	3
+a	355	3	128	85
+a	353	4	128	83
+a	351	requires_at	128	72
+a	351	names	x0
+a	351	names	y0
+a	351	names	dx
+a	351	names	dy
+a	351	names	yc
+n	351	statements	Return
+n	356	1	Call
+n	357	1	Name
+a	358	1	ceil_div
+a	358	2	Local	1	4
+a	358	3	129	9
+n	357	2	Single
+n	359	1	Binary
+a	360	1	Add
+n	360	2	Binary
+a	361	1	Multiply
+n	361	2	Binary
+a	362	1	Subtract
+n	362	2	Name
+a	363	1	yc
+a	363	2	Local	0	4
+a	363	3	129	19
+n	362	3	Name
+a	364	1	y0
+a	364	2	Local	0	1
+a	364	3	129	24
+a	362	4	129	22
+n	361	3	Name
+a	365	1	dx
+a	365	2	Local	0	2
+a	365	3	129	30
+a	361	4	129	28
+n	360	3	Binary
+a	366	1	Multiply
+n	366	2	Binary
+a	367	1	Subtract
+n	367	2	Name
+a	368	1	x0
+a	368	2	Local	0	0
+a	368	3	129	36
+n	367	3	Name
+a	369	1	RASTER_HALF
+a	369	2	Local	1	1
+a	369	3	129	41
+a	367	4	129	39
+n	366	3	Name
+a	370	1	dy
+a	370	2	Local	0	3
+a	370	3	129	56
+a	366	4	129	54
+a	360	4	129	33
+n	357	2	Single
+n	371	1	Binary
+a	372	1	Multiply
+n	372	2	Name
+a	373	1	RASTER_SUB
+a	373	2	Local	1	0
+a	373	3	129	60
+n	372	3	Name
+a	374	1	dy
+a	374	2	Local	0	3
+a	374	3	129	73
+a	372	4	129	71
+a	357	3	129	17
+a	351	capture	CapturesNothing
+a	351	at	128	1
+a	350	2	Local	0	8
+n	1	statements	FunctionDeclaration
+n	375	1	FunctionDefinition
+a	376	name	row_crossings
+a	376	parameters	edges
+a	376	parameters	yc
+a	376	parameters	xs
+a	376	parameters	ws
+n	376	binding	Plain
+a	376	parameter_type	0	Sub[]
+a	376	parameter_type	1	Sub
+a	376	parameter_type	2	Sub[]
+a	376	parameter_type	3	i32[]
+a	376	parameter_hold	2	inout
+a	376	parameter_hold	3	inout
+a	376	result	i64
+a	376	names	edges
+a	376	names	yc
+a	376	names	xs
+a	376	names	ws
+a	376	names	m
+n	376	statements	Declare
+a	378	1	Let
+n	378	2	Declarator
+n	379	pattern	Leaf
+n	380	1	ToName
+a	381	1	m
+a	381	2	Local	0	4
+a	381	3	139	6
+a	379	written	i64
+n	379	init	Initialized
+n	382	1	Number
+a	383	1	0000000000000000
+a	383	2	Integer
+a	379	at	139	6
+n	376	statements	For
+n	384	1	ForLoop
+a	385	names	k
+n	385	init	Declare
+a	386	1	Let
+n	386	2	Declarator
+n	387	pattern	Leaf
+n	388	1	ToName
+a	389	1	k
+a	389	2	Local	0	0
+a	389	3	140	11
+a	387	written	i64
+n	387	init	Initialized
+n	390	1	Number
+a	391	1	0000000000000000
 a	391	2	Integer
-a	389	4	140	41
-n	376	body	BlockStatement
-n	392	1	Block
-n	393	statements	Declare
-a	394	1	Const
-n	394	2	Declarator
-n	395	pattern	Leaf
-n	396	1	ToName
-a	397	1	y0
-a	397	2	Local	0	0
-a	397	3	141	9
-a	395	written	Sub
-n	395	init	Initialized
-n	398	1	Index
-n	399	1	Name
-a	400	1	edges
-a	400	2	Local	2	0
-a	400	3	141	19
-n	399	2	Binary
-a	401	1	Add
-n	401	2	Name
-a	402	1	k
-a	402	2	Local	1	0
-a	402	3	141	25
-n	401	3	Number
-a	403	1	3ff0000000000000
-a	403	2	Integer
-a	401	4	141	27
-a	399	3	141	24
-a	395	at	141	9
-n	393	statements	Declare
-a	404	1	Const
-n	404	2	Declarator
-n	405	pattern	Leaf
-n	406	1	ToName
-a	407	1	dy
-a	407	2	Local	0	1
-a	407	3	142	9
-a	405	written	Sub
-n	405	init	Initialized
-n	408	1	Index
-n	409	1	Name
-a	410	1	edges
-a	410	2	Local	2	0
-a	410	3	142	19
-n	409	2	Binary
-a	411	1	Add
-n	411	2	Name
-a	412	1	k
-a	412	2	Local	1	0
-a	412	3	142	25
-n	411	3	Number
-a	413	1	4008000000000000
-a	413	2	Integer
-a	411	4	142	27
-a	409	3	142	24
-a	405	at	142	9
-n	393	statements	If
-n	414	1	Logical
-a	415	1	And
-n	415	2	Binary
-a	416	1	GreaterOrEqual
-n	416	2	Name
-a	417	1	yc
-a	417	2	Local	2	1
-a	417	3	143	7
-n	416	3	Name
-a	418	1	y0
-a	418	2	Local	0	0
-a	418	3	143	13
-a	416	4	143	10
-n	415	3	Binary
-a	419	1	Less
-n	419	2	Binary
-a	420	1	Subtract
+a	387	at	140	11
+n	385	test	Tested
+n	392	1	Binary
+a	393	1	Less
+n	393	2	Name
+a	394	1	k
+a	394	2	Local	0	0
+a	394	3	140	23
+n	393	3	Member
+n	395	1	Name
+a	396	1	edges
+a	396	2	Local	1	0
+a	396	3	140	27
+a	395	2	length
+a	395	3	140	32
+a	393	4	140	25
+n	385	update	Updated
+n	397	1	Assign
+n	398	1	ToName
+a	399	1	k
+a	399	2	Local	0	0
+a	399	3	140	41
+a	398	2	Combine	Add
+n	398	3	Number
+a	400	1	4014000000000000
+a	400	2	Integer
+a	398	4	140	41
+n	385	body	BlockStatement
+n	401	1	Block
+n	402	statements	Declare
+a	403	1	Const
+n	403	2	Declarator
+n	404	pattern	Leaf
+n	405	1	ToName
+a	406	1	y0
+a	406	2	Local	0	0
+a	406	3	141	9
+a	404	written	Sub
+n	404	init	Initialized
+n	407	1	Index
+n	408	1	Name
+a	409	1	edges
+a	409	2	Local	2	0
+a	409	3	141	19
+n	408	2	Binary
+a	410	1	Add
+n	410	2	Name
+a	411	1	k
+a	411	2	Local	1	0
+a	411	3	141	25
+n	410	3	Number
+a	412	1	3ff0000000000000
+a	412	2	Integer
+a	410	4	141	27
+a	408	3	141	24
+a	404	at	141	9
+n	402	statements	Declare
+a	413	1	Const
+n	413	2	Declarator
+n	414	pattern	Leaf
+n	415	1	ToName
+a	416	1	dy
+a	416	2	Local	0	1
+a	416	3	142	9
+a	414	written	Sub
+n	414	init	Initialized
+n	417	1	Index
+n	418	1	Name
+a	419	1	edges
+a	419	2	Local	2	0
+a	419	3	142	19
+n	418	2	Binary
+a	420	1	Add
 n	420	2	Name
-a	421	1	yc
-a	421	2	Local	2	1
-a	421	3	143	19
-n	420	3	Name
-a	422	1	y0
-a	422	2	Local	0	0
-a	422	3	143	24
-a	420	4	143	22
-n	419	3	Name
-a	423	1	dy
-a	423	2	Local	0	1
-a	423	3	143	29
-a	419	4	143	27
-n	414	2	BlockStatement
-n	424	1	Block
-n	425	statements	Declare
-a	426	1	Const
-n	426	2	Declarator
-n	427	pattern	Leaf
-n	428	1	ToName
-a	429	1	x
-a	429	2	Local	0	0
-a	429	3	144	10
-a	427	written	Sub
-n	427	init	Initialized
-n	430	1	Call
-n	431	1	Name
-a	432	1	edge_column
-a	432	2	Local	4	8
-a	432	3	144	19
-n	431	2	Single
-n	433	1	Index
-n	434	1	Name
-a	435	1	edges
-a	435	2	Local	3	0
-a	435	3	144	31
-n	434	2	Name
-a	436	1	k
-a	436	2	Local	2	0
-a	436	3	144	37
-a	434	3	144	36
-n	431	2	Single
-n	437	1	Name
-a	438	1	y0
-a	438	2	Local	1	0
-a	438	3	144	41
-n	431	2	Single
-n	439	1	Index
+a	421	1	k
+a	421	2	Local	1	0
+a	421	3	142	25
+n	420	3	Number
+a	422	1	4008000000000000
+a	422	2	Integer
+a	420	4	142	27
+a	418	3	142	24
+a	414	at	142	9
+n	402	statements	If
+n	423	1	Logical
+a	424	1	And
+n	424	2	Binary
+a	425	1	GreaterOrEqual
+n	425	2	Name
+a	426	1	yc
+a	426	2	Local	2	1
+a	426	3	143	7
+n	425	3	Name
+a	427	1	y0
+a	427	2	Local	0	0
+a	427	3	143	13
+a	425	4	143	10
+n	424	3	Binary
+a	428	1	Less
+n	428	2	Binary
+a	429	1	Subtract
+n	429	2	Name
+a	430	1	yc
+a	430	2	Local	2	1
+a	430	3	143	19
+n	429	3	Name
+a	431	1	y0
+a	431	2	Local	0	0
+a	431	3	143	24
+a	429	4	143	22
+n	428	3	Name
+a	432	1	dy
+a	432	2	Local	0	1
+a	432	3	143	29
+a	428	4	143	27
+n	423	2	BlockStatement
+n	433	1	Block
+n	434	statements	Declare
+a	435	1	Const
+n	435	2	Declarator
+n	436	pattern	Leaf
+n	437	1	ToName
+a	438	1	x
+a	438	2	Local	0	0
+a	438	3	144	10
+a	436	written	Sub
+n	436	init	Initialized
+n	439	1	Call
 n	440	1	Name
-a	441	1	edges
-a	441	2	Local	3	0
-a	441	3	144	45
-n	440	2	Binary
-a	442	1	Add
-n	442	2	Name
-a	443	1	k
-a	443	2	Local	2	0
-a	443	3	144	51
-n	442	3	Number
-a	444	1	4000000000000000
-a	444	2	Integer
-a	442	4	144	53
-a	440	3	144	50
-n	431	2	Single
-n	445	1	Name
-a	446	1	dy
-a	446	2	Local	1	1
-a	446	3	144	59
-n	431	2	Single
-n	447	1	Name
-a	448	1	yc
-a	448	2	Local	3	1
-a	448	3	144	63
-a	431	3	144	30
-a	427	at	144	10
-n	425	statements	Declare
-a	449	1	Const
-n	449	2	Declarator
-n	450	pattern	Leaf
-n	451	1	ToName
-a	452	1	w
-a	452	2	Local	0	1
-a	452	3	145	10
-a	450	written	i32
-n	450	init	Initialized
-n	453	1	Call
+a	441	1	edge_column
+a	441	2	Local	4	8
+a	441	3	144	19
+n	440	2	Single
+n	442	1	Index
+n	443	1	Name
+a	444	1	edges
+a	444	2	Local	3	0
+a	444	3	144	31
+n	443	2	Name
+a	445	1	k
+a	445	2	Local	2	0
+a	445	3	144	37
+a	443	3	144	36
+n	440	2	Single
+n	446	1	Name
+a	447	1	y0
+a	447	2	Local	1	0
+a	447	3	144	41
+n	440	2	Single
+n	448	1	Index
+n	449	1	Name
+a	450	1	edges
+a	450	2	Local	3	0
+a	450	3	144	45
+n	449	2	Binary
+a	451	1	Add
+n	451	2	Name
+a	452	1	k
+a	452	2	Local	2	0
+a	452	3	144	51
+n	451	3	Number
+a	453	1	4000000000000000
+a	453	2	Integer
+a	451	4	144	53
+a	449	3	144	50
+n	440	2	Single
 n	454	1	Name
-a	455	1	to_i32
-a	455	2	Undeclared
-a	455	3	145	19
-n	454	2	Single
-n	456	1	Index
-n	457	1	Name
-a	458	1	edges
-a	458	2	Local	3	0
-a	458	3	145	26
-n	457	2	Binary
-a	459	1	Add
-n	459	2	Name
-a	460	1	k
-a	460	2	Local	2	0
-a	460	3	145	32
-n	459	3	Number
-a	461	1	4010000000000000
-a	461	2	Integer
-a	459	4	145	34
-a	457	3	145	31
-a	454	3	145	25
-a	450	at	145	10
-n	425	statements	Declare
-a	462	1	Let
-n	462	2	Declarator
-n	463	pattern	Leaf
-n	464	1	ToName
-a	465	1	at
-a	465	2	Local	0	2
-a	465	3	146	8
-a	463	written	i64
-n	463	init	Initialized
+a	455	1	dy
+a	455	2	Local	1	1
+a	455	3	144	59
+n	440	2	Single
+n	456	1	Name
+a	457	1	yc
+a	457	2	Local	3	1
+a	457	3	144	63
+a	440	3	144	30
+a	436	at	144	10
+n	434	statements	Declare
+a	458	1	Const
+n	458	2	Declarator
+n	459	pattern	Leaf
+n	460	1	ToName
+a	461	1	w
+a	461	2	Local	0	1
+a	461	3	145	10
+a	459	written	i32
+n	459	init	Initialized
+n	462	1	Call
+n	463	1	Name
+a	464	1	to_i32
+a	464	2	Undeclared
+a	464	3	145	19
+n	463	2	Single
+n	465	1	Index
 n	466	1	Name
-a	467	1	m
-a	467	2	Local	3	4
-a	467	3	146	18
-a	463	at	146	8
-n	425	statements	While
-n	468	1	WhileLoop
-n	469	test	Logical
-a	470	1	And
-n	470	2	Binary
-a	471	1	Greater
-n	471	2	Name
-a	472	1	at
-a	472	2	Local	0	2
-a	472	3	147	11
-n	471	3	Number
-a	473	1	0000000000000000
-a	473	2	Integer
-a	471	4	147	14
-n	470	3	Binary
-a	474	1	Greater
-n	474	2	Index
+a	467	1	edges
+a	467	2	Local	3	0
+a	467	3	145	26
+n	466	2	Binary
+a	468	1	Add
+n	468	2	Name
+a	469	1	k
+a	469	2	Local	2	0
+a	469	3	145	32
+n	468	3	Number
+a	470	1	4010000000000000
+a	470	2	Integer
+a	468	4	145	34
+a	466	3	145	31
+a	463	3	145	25
+a	459	at	145	10
+n	434	statements	Declare
+a	471	1	Let
+n	471	2	Declarator
+n	472	pattern	Leaf
+n	473	1	ToName
+a	474	1	at
+a	474	2	Local	0	2
+a	474	3	146	8
+a	472	written	i64
+n	472	init	Initialized
 n	475	1	Name
-a	476	1	xs
-a	476	2	Local	3	2
-a	476	3	147	21
-n	475	2	Binary
-a	477	1	Subtract
-n	477	2	Name
-a	478	1	at
-a	478	2	Local	0	2
-a	478	3	147	24
-n	477	3	Number
-a	479	1	3ff0000000000000
-a	479	2	Integer
-a	477	4	147	27
-a	475	3	147	23
-n	474	3	Name
-a	480	1	x
-a	480	2	Local	0	0
-a	480	3	147	34
-a	474	4	147	32
-n	469	body	BlockStatement
-n	481	1	Block
-n	482	statements	Expression
-n	483	1	Assign
-n	484	1	ToIndex
-n	485	1	Name
-a	486	1	xs
-a	486	2	Local	3	2
-a	486	3	148	5
-n	485	2	Name
+a	476	1	m
+a	476	2	Local	3	4
+a	476	3	146	18
+a	472	at	146	8
+n	434	statements	While
+n	477	1	WhileLoop
+n	478	test	Logical
+a	479	1	And
+n	479	2	Binary
+a	480	1	Greater
+n	480	2	Name
+a	481	1	at
+a	481	2	Local	0	2
+a	481	3	147	11
+n	480	3	Number
+a	482	1	0000000000000000
+a	482	2	Integer
+a	480	4	147	14
+n	479	3	Binary
+a	483	1	Greater
+n	483	2	Index
+n	484	1	Name
+a	485	1	xs
+a	485	2	Local	3	2
+a	485	3	147	21
+n	484	2	Binary
+a	486	1	Subtract
+n	486	2	Name
 a	487	1	at
 a	487	2	Local	0	2
-a	487	3	148	8
-a	484	2	Set
-n	484	3	Index
-n	488	1	Name
-a	489	1	xs
-a	489	2	Local	3	2
-a	489	3	148	14
-n	488	2	Binary
-a	490	1	Subtract
-n	490	2	Name
-a	491	1	at
-a	491	2	Local	0	2
-a	491	3	148	17
-n	490	3	Number
-a	492	1	3ff0000000000000
-a	492	2	Integer
-a	490	4	148	20
-a	488	3	148	16
-a	484	4	148	5
-n	482	statements	Expression
-n	493	1	Assign
-n	494	1	ToIndex
-n	495	1	Name
-a	496	1	ws
-a	496	2	Local	3	3
-a	496	3	149	5
-n	495	2	Name
-a	497	1	at
-a	497	2	Local	0	2
-a	497	3	149	8
-a	494	2	Set
-n	494	3	Index
-n	498	1	Name
-a	499	1	ws
-a	499	2	Local	3	3
-a	499	3	149	14
-n	498	2	Binary
-a	500	1	Subtract
-n	500	2	Name
-a	501	1	at
-a	501	2	Local	0	2
-a	501	3	149	17
-n	500	3	Number
-a	502	1	3ff0000000000000
-a	502	2	Integer
-a	500	4	149	20
-a	498	3	149	16
-a	494	4	149	5
-n	482	statements	Expression
-n	503	1	Update
-n	504	1	ToName
-a	505	1	at
-a	505	2	Local	0	2
-a	505	3	150	7
-a	504	2	Decrement
-a	504	3	150	5
-n	482	scoping	Unscoped
-a	482	capture	CapturesNothing
-a	469	order	TestFirst
-n	425	statements	Expression
-n	507	1	Assign
-n	508	1	ToIndex
-n	509	1	Name
-a	510	1	xs
-a	510	2	Local	3	2
-a	510	3	152	4
+a	487	3	147	24
+n	486	3	Number
+a	488	1	3ff0000000000000
+a	488	2	Integer
+a	486	4	147	27
+a	484	3	147	23
+n	483	3	Name
+a	489	1	x
+a	489	2	Local	0	0
+a	489	3	147	34
+a	483	4	147	32
+n	478	body	BlockStatement
+n	490	1	Block
+n	491	statements	Expression
+n	492	1	Assign
+n	493	1	ToIndex
+n	494	1	Name
+a	495	1	xs
+a	495	2	Local	3	2
+a	495	3	148	5
+n	494	2	Name
+a	496	1	at
+a	496	2	Local	0	2
+a	496	3	148	8
+a	493	2	Set
+n	493	3	Index
+n	497	1	Name
+a	498	1	xs
+a	498	2	Local	3	2
+a	498	3	148	14
+n	497	2	Binary
+a	499	1	Subtract
+n	499	2	Name
+a	500	1	at
+a	500	2	Local	0	2
+a	500	3	148	17
+n	499	3	Number
+a	501	1	3ff0000000000000
+a	501	2	Integer
+a	499	4	148	20
+a	497	3	148	16
+a	493	4	148	5
+n	491	statements	Expression
+n	502	1	Assign
+n	503	1	ToIndex
+n	504	1	Name
+a	505	1	ws
+a	505	2	Local	3	3
+a	505	3	149	5
+n	504	2	Name
+a	506	1	at
+a	506	2	Local	0	2
+a	506	3	149	8
+a	503	2	Set
+n	503	3	Index
+n	507	1	Name
+a	508	1	ws
+a	508	2	Local	3	3
+a	508	3	149	14
+n	507	2	Binary
+a	509	1	Subtract
 n	509	2	Name
-a	511	1	at
-a	511	2	Local	0	2
-a	511	3	152	7
-a	508	2	Set
-n	508	3	Name
-a	512	1	x
-a	512	2	Local	0	0
-a	512	3	152	13
-a	508	4	152	4
-n	425	statements	Expression
-n	513	1	Assign
-n	514	1	ToIndex
-n	515	1	Name
-a	516	1	ws
-a	516	2	Local	3	3
-a	516	3	153	4
-n	515	2	Name
-a	517	1	at
-a	517	2	Local	0	2
-a	517	3	153	7
-a	514	2	Set
-n	514	3	Name
-a	518	1	w
-a	518	2	Local	0	1
-a	518	3	153	13
-a	514	4	153	4
-n	425	statements	Expression
-n	519	1	Update
-n	520	1	ToName
-a	521	1	m
-a	521	2	Local	3	4
-a	521	3	154	6
-a	520	2	Increment
-a	520	3	154	4
-n	425	scoping	Scoped
-a	522	1	x
-a	522	1	w
-a	522	1	at
-a	425	capture	CapturesNothing
-n	414	3	Empty
-n	393	scoping	Scoped
-a	524	1	y0
-a	524	1	dy
-a	393	capture	CapturesNothing
+a	510	1	at
+a	510	2	Local	0	2
+a	510	3	149	17
+n	509	3	Number
+a	511	1	3ff0000000000000
+a	511	2	Integer
+a	509	4	149	20
+a	507	3	149	16
+a	503	4	149	5
+n	491	statements	Expression
+n	512	1	Update
+n	513	1	ToName
+a	514	1	at
+a	514	2	Local	0	2
+a	514	3	150	7
+a	513	2	Decrement
+a	513	3	150	5
+n	491	scoping	Unscoped
+a	491	capture	CapturesNothing
+a	478	order	TestFirst
+n	434	statements	Expression
+n	516	1	Assign
+n	517	1	ToIndex
+n	518	1	Name
+a	519	1	xs
+a	519	2	Local	3	2
+a	519	3	152	4
+n	518	2	Name
+a	520	1	at
+a	520	2	Local	0	2
+a	520	3	152	7
+a	517	2	Set
+n	517	3	Name
+a	521	1	x
+a	521	2	Local	0	0
+a	521	3	152	13
+a	517	4	152	4
+n	434	statements	Expression
+n	522	1	Assign
+n	523	1	ToIndex
+n	524	1	Name
+a	525	1	ws
+a	525	2	Local	3	3
+a	525	3	153	4
+n	524	2	Name
+a	526	1	at
+a	526	2	Local	0	2
+a	526	3	153	7
+a	523	2	Set
+n	523	3	Name
+a	527	1	w
+a	527	2	Local	0	1
+a	527	3	153	13
+a	523	4	153	4
+n	434	statements	Expression
+n	528	1	Update
+n	529	1	ToName
+a	530	1	m
+a	530	2	Local	3	4
+a	530	3	154	6
+a	529	2	Increment
+a	529	3	154	4
+n	434	scoping	Scoped
+a	531	1	x
+a	531	1	w
+a	531	1	at
+a	434	capture	CapturesNothing
+n	423	3	Empty
+n	402	scoping	Scoped
+a	533	1	y0
+a	533	1	dy
+a	402	capture	CapturesNothing
+a	385	capture	CapturesNothing
+n	376	statements	Return
+n	534	1	Name
+a	535	1	m
+a	535	2	Local	0	4
+a	535	3	157	9
 a	376	capture	CapturesNothing
-n	367	statements	Return
-n	525	1	Name
-a	526	1	m
-a	526	2	Local	0	4
-a	526	3	157	9
-a	367	capture	CapturesNothing
-a	367	at	138	1
-a	366	2	Local	0	9
+a	376	at	138	1
+a	375	2	Local	0	9
 n	1	statements	FunctionDeclaration
-n	527	1	FunctionDefinition
-a	528	name	pack
-a	528	parameters	r
-a	528	parameters	g
-a	528	parameters	b
-a	528	parameters	a
-n	528	binding	Plain
-a	528	parameter_type	0	Byte
-a	528	parameter_type	1	Byte
-a	528	parameter_type	2	Byte
-a	528	parameter_type	3	Byte
-a	528	result	Pixel
-a	528	names	r
-a	528	names	g
-a	528	names	b
-a	528	names	a
-n	528	statements	Return
-n	530	1	Binary
-a	531	1	BitOr
-n	531	2	Binary
-a	532	1	BitOr
-n	532	2	Binary
-a	533	1	BitOr
-n	533	2	Name
-a	534	1	r
-a	534	2	Local	0	0
-a	534	3	163	9
-n	533	3	Binary
-a	535	1	ShiftLeft
-n	535	2	Name
-a	536	1	g
-a	536	2	Local	0	1
-a	536	3	163	14
-n	535	3	Number
-a	537	1	4020000000000000
-a	537	2	Integer
-a	535	4	163	16
-a	533	4	163	11
-n	532	3	Binary
-a	538	1	ShiftLeft
-n	538	2	Name
-a	539	1	b
-a	539	2	Local	0	2
-a	539	3	163	25
-n	538	3	Number
-a	540	1	4030000000000000
-a	540	2	Integer
-a	538	4	163	27
-a	532	4	163	22
-n	531	3	Binary
-a	541	1	ShiftLeft
-n	541	2	Name
-a	542	1	a
-a	542	2	Local	0	3
-a	542	3	163	37
-n	541	3	Number
-a	543	1	4038000000000000
-a	543	2	Integer
-a	541	4	163	39
-a	531	4	163	34
-a	528	capture	CapturesNothing
-a	528	at	162	1
-a	527	2	Local	0	10
+n	536	1	FunctionDefinition
+a	537	name	pack
+a	537	parameters	r
+a	537	parameters	g
+a	537	parameters	b
+a	537	parameters	a
+n	537	binding	Plain
+a	537	parameter_type	0	Byte
+a	537	parameter_type	1	Byte
+a	537	parameter_type	2	Byte
+a	537	parameter_type	3	Byte
+a	537	result	Pixel
+a	537	names	r
+a	537	names	g
+a	537	names	b
+a	537	names	a
+n	537	statements	Return
+n	539	1	Binary
+a	540	1	BitOr
+n	540	2	Binary
+a	541	1	BitOr
+n	541	2	Binary
+a	542	1	BitOr
+n	542	2	Name
+a	543	1	r
+a	543	2	Local	0	0
+a	543	3	163	9
+n	542	3	Binary
+a	544	1	ShiftLeft
+n	544	2	Name
+a	545	1	g
+a	545	2	Local	0	1
+a	545	3	163	14
+n	544	3	Number
+a	546	1	4020000000000000
+a	546	2	Integer
+a	544	4	163	16
+a	542	4	163	11
+n	541	3	Binary
+a	547	1	ShiftLeft
+n	547	2	Name
+a	548	1	b
+a	548	2	Local	0	2
+a	548	3	163	25
+n	547	3	Number
+a	549	1	4030000000000000
+a	549	2	Integer
+a	547	4	163	27
+a	541	4	163	22
+n	540	3	Binary
+a	550	1	ShiftLeft
+n	550	2	Name
+a	551	1	a
+a	551	2	Local	0	3
+a	551	3	163	37
+n	550	3	Number
+a	552	1	4038000000000000
+a	552	2	Integer
+a	550	4	163	39
+a	540	4	163	34
+a	537	capture	CapturesNothing
+a	537	at	162	1
+a	536	2	Local	0	10
 n	1	statements	FunctionDeclaration
-n	544	1	FunctionDefinition
-a	545	name	add_clamped
-a	545	parameters	d
-a	545	parameters	s
-n	545	binding	Plain
-a	545	parameter_type	0	Byte
-a	545	parameter_type	1	Byte
-a	545	result	Byte
-a	545	names	d
-a	545	names	s
-a	545	names	v
-n	545	statements	Declare
-a	547	1	Const
-n	547	2	Declarator
-n	548	pattern	Leaf
-n	549	1	ToName
-a	550	1	v
-a	550	2	Local	0	2
-a	550	3	171	8
-a	548	written	Byte
-n	548	init	Initialized
-n	551	1	Binary
-a	552	1	Add
-n	552	2	Name
-a	553	1	d
-a	553	2	Local	0	0
-a	553	3	171	18
-n	552	3	Name
-a	554	1	s
-a	554	2	Local	0	1
-a	554	3	171	22
-a	552	4	171	20
-a	548	at	171	8
-n	545	statements	Return
-n	555	1	Conditional
-n	556	1	Binary
-a	557	1	Greater
-n	557	2	Name
-a	558	1	v
-a	558	2	Local	0	2
-a	558	3	172	9
-n	557	3	Number
-a	559	1	406fe00000000000
-a	559	2	Integer
-a	557	4	172	11
-n	556	2	Number
-a	560	1	406fe00000000000
+n	553	1	FunctionDefinition
+a	554	name	add_clamped
+a	554	parameters	d
+a	554	parameters	s
+n	554	binding	Plain
+a	554	parameter_type	0	Byte
+a	554	parameter_type	1	Byte
+a	554	result	Byte
+n	554	requires	Logical
+a	556	1	And
+n	556	2	Logical
+a	557	1	And
+n	557	2	Logical
+a	558	1	And
+n	558	2	Binary
+a	559	1	LessOrEqual
+n	559	2	Number
+a	560	1	0000000000000000
 a	560	2	Integer
-n	556	3	Name
-a	561	1	v
-a	561	2	Local	0	2
-a	561	3	172	25
-a	545	capture	CapturesNothing
-a	545	at	167	1
-a	544	2	Local	0	11
-n	1	statements	FunctionDeclaration
-n	562	1	FunctionDefinition
-a	563	name	byte_clamped
-a	563	parameters	v
-n	563	binding	Plain
-a	563	parameter_type	0	i32
-a	563	result	Byte
-a	563	names	v
-n	563	statements	If
-n	565	1	Binary
-a	566	1	Less
-n	566	2	Name
-a	567	1	v
-a	567	2	Local	0	0
-a	567	3	178	6
-n	566	3	Number
-a	568	1	0000000000000000
-a	568	2	Integer
-a	566	4	178	8
-n	565	2	Return
-n	569	1	Number
-a	570	1	0000000000000000
+n	559	3	Name
+a	561	1	d
+a	561	2	Local	0	0
+a	561	3	168	16
+a	559	4	168	13
+n	558	3	Binary
+a	562	1	LessOrEqual
+n	562	2	Name
+a	563	1	d
+a	563	2	Local	0	0
+a	563	3	168	21
+n	562	3	Number
+a	564	1	406fe00000000000
+a	564	2	Integer
+a	562	4	168	23
+n	557	3	Binary
+a	565	1	LessOrEqual
+n	565	2	Number
+a	566	1	0000000000000000
+a	566	2	Integer
+n	565	3	Name
+a	567	1	s
+a	567	2	Local	0	1
+a	567	3	168	38
+a	565	4	168	35
+n	556	3	Binary
+a	568	1	LessOrEqual
+n	568	2	Name
+a	569	1	s
+a	569	2	Local	0	1
+a	569	3	168	43
+n	568	3	Number
+a	570	1	406fe00000000000
 a	570	2	Integer
-n	565	3	Empty
-n	563	statements	If
-n	572	1	Binary
-a	573	1	Greater
-n	573	2	Name
-a	574	1	v
-a	574	2	Local	0	0
-a	574	3	179	6
-n	573	3	Number
-a	575	1	406fe00000000000
-a	575	2	Integer
-a	573	4	179	8
-n	572	2	Return
-n	576	1	Number
+a	568	4	168	45
+a	554	requires_at	168	2
+n	554	ensures	Logical
+a	571	1	And
+n	571	2	Binary
+a	572	1	LessOrEqual
+n	572	2	Number
+a	573	1	0000000000000000
+a	573	2	Integer
+n	572	3	Name
+a	574	1	result
+a	574	2	Undeclared
+a	574	3	169	15
+a	572	4	169	12
+n	571	3	Binary
+a	575	1	LessOrEqual
+n	575	2	Name
+a	576	1	result
+a	576	2	Undeclared
+a	576	3	169	25
+n	575	3	Number
 a	577	1	406fe00000000000
 a	577	2	Integer
-n	572	3	Empty
-n	563	statements	Return
-n	579	1	Name
-a	580	1	v
-a	580	2	Local	0	0
-a	580	3	180	9
-a	563	capture	CapturesNothing
-a	563	at	177	1
-a	562	2	Local	0	12
+a	575	4	169	32
+a	554	ensures_at	169	2
+a	554	names	d
+a	554	names	s
+a	554	names	v
+n	554	statements	Declare
+a	578	1	Const
+n	578	2	Declarator
+n	579	pattern	Leaf
+n	580	1	ToName
+a	581	1	v
+a	581	2	Local	0	2
+a	581	3	171	8
+a	579	written	Byte
+n	579	init	Initialized
+n	582	1	Binary
+a	583	1	Add
+n	583	2	Name
+a	584	1	d
+a	584	2	Local	0	0
+a	584	3	171	18
+n	583	3	Name
+a	585	1	s
+a	585	2	Local	0	1
+a	585	3	171	22
+a	583	4	171	20
+a	579	at	171	8
+n	554	statements	Return
+n	586	1	Conditional
+n	587	1	Binary
+a	588	1	Greater
+n	588	2	Name
+a	589	1	v
+a	589	2	Local	0	2
+a	589	3	172	9
+n	588	3	Number
+a	590	1	406fe00000000000
+a	590	2	Integer
+a	588	4	172	11
+n	587	2	Number
+a	591	1	406fe00000000000
+a	591	2	Integer
+n	587	3	Name
+a	592	1	v
+a	592	2	Local	0	2
+a	592	3	172	25
+a	554	capture	CapturesNothing
+a	554	at	167	1
+a	553	2	Local	0	11
 n	1	statements	FunctionDeclaration
-n	581	1	FunctionDefinition
-a	582	name	span_fill
-a	582	parameters	px
-a	582	parameters	w
-a	582	parameters	h
-a	582	parameters	y
-a	582	parameters	from
-a	582	parameters	to
-a	582	parameters	r
-a	582	parameters	g
-a	582	parameters	b
-a	582	parameters	alpha
-a	582	parameters	add
-n	582	binding	Plain
-a	582	parameter_type	0	Pixel[]
-a	582	parameter_type	1	i64
-a	582	parameter_type	2	i64
-a	582	parameter_type	3	i64
-a	582	parameter_type	4	Sub
-a	582	parameter_type	5	Sub
-a	582	parameter_type	6	Byte
-a	582	parameter_type	7	Byte
-a	582	parameter_type	8	Byte
-a	582	parameter_type	9	Byte
-a	582	parameter_type	10	i32
-a	582	parameter_hold	0	inout
-a	582	result	i64
-a	582	cost	linear
-n	582	cost_size	Binary
-a	584	1	Subtract
-n	584	2	Name
-a	585	1	to
-a	585	2	Local	0	5
-a	585	3	196	14
-n	584	3	Name
-a	586	1	from
-a	586	2	Local	0	4
-a	586	3	196	19
-a	584	4	196	17
-a	582	names	px
-a	582	names	w
-a	582	names	h
-a	582	names	y
-a	582	names	from
-a	582	names	to
-a	582	names	r
-a	582	names	g
-a	582	names	b
-a	582	names	alpha
-a	582	names	add
-a	582	names	keep
-a	582	names	sr
-a	582	names	sg
-a	582	names	sb
-a	582	names	sa
-a	582	names	ar
-a	582	names	ag
-a	582	names	ab
-a	582	names	row
-n	582	statements	Declare
-a	587	1	Const
-n	587	2	Declarator
-n	588	pattern	Leaf
-n	589	1	ToName
-a	590	1	keep
-a	590	2	Local	0	11
-a	590	3	198	8
-a	588	written	Byte
-n	588	init	Initialized
-n	591	1	Binary
-a	592	1	Subtract
-n	592	2	Number
-a	593	1	406fe00000000000
-a	593	2	Integer
-n	592	3	Name
-a	594	1	alpha
-a	594	2	Local	0	9
-a	594	3	198	27
-a	592	4	198	25
-a	588	at	198	8
-n	582	statements	Declare
-a	595	1	Const
-n	595	2	Declarator
-n	596	pattern	Leaf
-n	597	1	ToName
-a	598	1	sr
-a	598	2	Local	0	12
-a	598	3	199	8
-a	596	written	Byte
-n	596	init	Initialized
-n	599	1	Binary
-a	600	1	Add
-n	600	2	Binary
-a	601	1	Multiply
-n	601	2	Name
-a	602	1	r
-a	602	2	Local	0	6
-a	602	3	199	19
-n	601	3	Name
-a	603	1	alpha
-a	603	2	Local	0	9
-a	603	3	199	23
-a	601	4	199	21
+n	593	1	FunctionDefinition
+a	594	name	byte_clamped
+a	594	parameters	v
+n	594	binding	Plain
+a	594	parameter_type	0	i32
+a	594	result	Byte
+n	594	ensures	Logical
+a	596	1	And
+n	596	2	Binary
+a	597	1	LessOrEqual
+n	597	2	Number
+a	598	1	0000000000000000
+a	598	2	Integer
+n	597	3	Name
+a	599	1	result
+a	599	2	Undeclared
+a	599	3	177	50
+a	597	4	177	47
+n	596	3	Binary
+a	600	1	LessOrEqual
+n	600	2	Name
+a	601	1	result
+a	601	2	Undeclared
+a	601	3	177	60
 n	600	3	Number
-a	604	1	405fc00000000000
-a	604	2	Integer
-a	600	4	199	29
-a	596	at	199	8
-n	582	statements	Declare
-a	605	1	Const
-n	605	2	Declarator
-n	606	pattern	Leaf
-n	607	1	ToName
-a	608	1	sg
-a	608	2	Local	0	13
-a	608	3	200	8
-a	606	written	Byte
-n	606	init	Initialized
-n	609	1	Binary
-a	610	1	Add
-n	610	2	Binary
-a	611	1	Multiply
+a	602	1	406fe00000000000
+a	602	2	Integer
+a	600	4	177	67
+a	594	ensures_at	177	37
+a	594	names	v
+n	594	statements	If
+n	603	1	Binary
+a	604	1	Less
+n	604	2	Name
+a	605	1	v
+a	605	2	Local	0	0
+a	605	3	178	6
+n	604	3	Number
+a	606	1	0000000000000000
+a	606	2	Integer
+a	604	4	178	8
+n	603	2	Return
+n	607	1	Number
+a	608	1	0000000000000000
+a	608	2	Integer
+n	603	3	Empty
+n	594	statements	If
+n	610	1	Binary
+a	611	1	Greater
 n	611	2	Name
-a	612	1	g
-a	612	2	Local	0	7
-a	612	3	200	19
-n	611	3	Name
-a	613	1	alpha
-a	613	2	Local	0	9
-a	613	3	200	23
-a	611	4	200	21
-n	610	3	Number
-a	614	1	405fc00000000000
-a	614	2	Integer
-a	610	4	200	29
-a	606	at	200	8
-n	582	statements	Declare
-a	615	1	Const
-n	615	2	Declarator
-n	616	pattern	Leaf
-n	617	1	ToName
-a	618	1	sb
-a	618	2	Local	0	14
-a	618	3	201	8
-a	616	written	Byte
-n	616	init	Initialized
-n	619	1	Binary
-a	620	1	Add
-n	620	2	Binary
-a	621	1	Multiply
-n	621	2	Name
-a	622	1	b
-a	622	2	Local	0	8
-a	622	3	201	19
-n	621	3	Name
-a	623	1	alpha
-a	623	2	Local	0	9
-a	623	3	201	23
-a	621	4	201	21
-n	620	3	Number
-a	624	1	405fc00000000000
-a	624	2	Integer
-a	620	4	201	29
-a	616	at	201	8
-n	582	statements	Declare
-a	625	1	Const
-n	625	2	Declarator
-n	626	pattern	Leaf
-n	627	1	ToName
-a	628	1	sa
-a	628	2	Local	0	15
-a	628	3	202	8
-a	626	written	Byte
-n	626	init	Initialized
-n	629	1	Binary
-a	630	1	Add
-n	630	2	Binary
-a	631	1	Multiply
-n	631	2	Number
-a	632	1	406fe00000000000
-a	632	2	Integer
-n	631	3	Name
-a	633	1	alpha
-a	633	2	Local	0	9
-a	633	3	202	25
-a	631	4	202	23
-n	630	3	Number
-a	634	1	405fc00000000000
-a	634	2	Integer
-a	630	4	202	31
-a	626	at	202	8
-n	582	statements	Declare
-a	635	1	Const
-n	635	2	Declarator
-n	636	pattern	Leaf
-n	637	1	ToName
-a	638	1	ar
-a	638	2	Local	0	16
-a	638	3	203	8
-a	636	written	Byte
-n	636	init	Initialized
-n	639	1	Call
-n	640	1	Name
-a	641	1	div_trunc
-a	641	2	Undeclared
-a	641	3	203	19
-n	640	2	Single
-n	642	1	Name
-a	643	1	sr
-a	643	2	Local	0	12
-a	643	3	203	29
-n	640	2	Single
-n	644	1	Number
-a	645	1	406fe00000000000
-a	645	2	Integer
-a	640	3	203	28
-a	636	at	203	8
-n	582	statements	Declare
-a	646	1	Const
-n	646	2	Declarator
-n	647	pattern	Leaf
-n	648	1	ToName
-a	649	1	ag
-a	649	2	Local	0	17
-a	649	3	204	8
-a	647	written	Byte
-n	647	init	Initialized
-n	650	1	Call
-n	651	1	Name
-a	652	1	div_trunc
-a	652	2	Undeclared
-a	652	3	204	19
-n	651	2	Single
-n	653	1	Name
-a	654	1	sg
-a	654	2	Local	0	13
-a	654	3	204	29
-n	651	2	Single
-n	655	1	Number
+a	612	1	v
+a	612	2	Local	0	0
+a	612	3	179	6
+n	611	3	Number
+a	613	1	406fe00000000000
+a	613	2	Integer
+a	611	4	179	8
+n	610	2	Return
+n	614	1	Number
+a	615	1	406fe00000000000
+a	615	2	Integer
+n	610	3	Empty
+n	594	statements	Return
+n	617	1	Name
+a	618	1	v
+a	618	2	Local	0	0
+a	618	3	180	9
+a	594	capture	CapturesNothing
+a	594	at	177	1
+a	593	2	Local	0	12
+n	1	statements	FunctionDeclaration
+n	619	1	FunctionDefinition
+a	620	name	span_fill
+a	620	parameters	px
+a	620	parameters	w
+a	620	parameters	h
+a	620	parameters	y
+a	620	parameters	from
+a	620	parameters	to
+a	620	parameters	r
+a	620	parameters	g
+a	620	parameters	b
+a	620	parameters	alpha
+a	620	parameters	add
+n	620	binding	Plain
+a	620	parameter_type	0	Pixel[]
+a	620	parameter_type	1	i64
+a	620	parameter_type	2	i64
+a	620	parameter_type	3	i64
+a	620	parameter_type	4	Sub
+a	620	parameter_type	5	Sub
+a	620	parameter_type	6	Byte
+a	620	parameter_type	7	Byte
+a	620	parameter_type	8	Byte
+a	620	parameter_type	9	Byte
+a	620	parameter_type	10	i32
+a	620	parameter_hold	0	inout
+a	620	result	i64
+a	620	cost	linear
+n	620	cost_size	Binary
+a	622	1	Subtract
+n	622	2	Name
+a	623	1	to
+a	623	2	Local	0	5
+a	623	3	196	14
+n	622	3	Name
+a	624	1	from
+a	624	2	Local	0	4
+a	624	3	196	19
+a	622	4	196	17
+n	620	requires	Logical
+a	625	1	And
+n	625	2	Logical
+a	626	1	And
+n	626	2	Logical
+a	627	1	And
+n	627	2	Logical
+a	628	1	And
+n	628	2	Binary
+a	629	1	LessOrEqual
+n	629	2	Number
+a	630	1	0000000000000000
+a	630	2	Integer
+n	629	3	Name
+a	631	1	y
+a	631	2	Local	0	3
+a	631	3	193	16
+a	629	4	193	13
+n	628	3	Binary
+a	632	1	Less
+n	632	2	Name
+a	633	1	y
+a	633	2	Local	0	3
+a	633	3	193	21
+n	632	3	Name
+a	634	1	h
+a	634	2	Local	0	2
+a	634	3	193	25
+a	632	4	193	23
+n	627	3	Binary
+a	635	1	LessOrEqual
+n	635	2	Number
+a	636	1	0000000000000000
+a	636	2	Integer
+n	635	3	Name
+a	637	1	from
+a	637	2	Local	0	4
+a	637	3	193	35
+a	635	4	193	32
+n	626	3	Binary
+a	638	1	LessOrEqual
+n	638	2	Name
+a	639	1	from
+a	639	2	Local	0	4
+a	639	3	193	43
+n	638	3	Name
+a	640	1	to
+a	640	2	Local	0	5
+a	640	3	193	51
+a	638	4	193	48
+n	625	3	Binary
+a	641	1	LessOrEqual
+n	641	2	Name
+a	642	1	to
+a	642	2	Local	0	5
+a	642	3	193	57
+n	641	3	Name
+a	643	1	w
+a	643	2	Local	0	1
+a	643	3	193	63
+a	641	4	193	60
+a	620	requires_at	193	2
+n	620	requires	Logical
+a	644	1	And
+n	644	2	Logical
+a	645	1	And
+n	645	2	Logical
+a	646	1	And
+n	646	2	Logical
+a	647	1	And
+n	647	2	Logical
+a	648	1	And
+n	648	2	Logical
+a	649	1	And
+n	649	2	Logical
+a	650	1	And
+n	650	2	Binary
+a	651	1	LessOrEqual
+n	651	2	Number
+a	652	1	0000000000000000
+a	652	2	Integer
+n	651	3	Name
+a	653	1	r
+a	653	2	Local	0	6
+a	653	3	194	16
+a	651	4	194	13
+n	650	3	Binary
+a	654	1	LessOrEqual
+n	654	2	Name
+a	655	1	r
+a	655	2	Local	0	6
+a	655	3	194	21
+n	654	3	Number
 a	656	1	406fe00000000000
 a	656	2	Integer
-a	651	3	204	28
-a	647	at	204	8
-n	582	statements	Declare
-a	657	1	Const
-n	657	2	Declarator
-n	658	pattern	Leaf
-n	659	1	ToName
-a	660	1	ab
-a	660	2	Local	0	18
-a	660	3	205	8
-a	658	written	Byte
-n	658	init	Initialized
-n	661	1	Call
-n	662	1	Name
-a	663	1	div_trunc
-a	663	2	Undeclared
-a	663	3	205	19
-n	662	2	Single
-n	664	1	Name
-a	665	1	sb
-a	665	2	Local	0	14
-a	665	3	205	29
-n	662	2	Single
-n	666	1	Number
-a	667	1	406fe00000000000
-a	667	2	Integer
-a	662	3	205	28
-a	658	at	205	8
-n	582	statements	Declare
-a	668	1	Const
-n	668	2	Declarator
-n	669	pattern	Leaf
-n	670	1	ToName
-a	671	1	row
-a	671	2	Local	0	19
-a	671	3	206	8
-a	669	written	i64
-n	669	init	Initialized
-n	672	1	Binary
-a	673	1	Multiply
-n	673	2	Name
-a	674	1	y
-a	674	2	Local	0	3
-a	674	3	206	19
-n	673	3	Name
-a	675	1	w
-a	675	2	Local	0	1
-a	675	3	206	23
-a	673	4	206	21
-a	669	at	206	8
-n	582	statements	If
-n	676	1	Logical
-a	677	1	And
-n	677	2	Binary
-a	678	1	StrictNotEqual
-n	678	2	Name
-a	679	1	add
-a	679	2	Local	0	10
-a	679	3	207	6
-n	678	3	Number
-a	680	1	3ff0000000000000
-a	680	2	Integer
-a	678	4	207	10
-n	677	3	Binary
-a	681	1	StrictEqual
-n	681	2	Name
-a	682	1	alpha
-a	682	2	Local	0	9
-a	682	3	207	19
-n	681	3	Number
-a	683	1	406fe00000000000
-a	683	2	Integer
-a	681	4	207	25
-n	676	2	BlockStatement
-n	684	1	Block
-n	685	statements	Declare
+a	654	4	194	23
+n	649	3	Binary
+a	657	1	LessOrEqual
+n	657	2	Number
+a	658	1	0000000000000000
+a	658	2	Integer
+n	657	3	Name
+a	659	1	g
+a	659	2	Local	0	7
+a	659	3	194	38
+a	657	4	194	35
+n	648	3	Binary
+a	660	1	LessOrEqual
+n	660	2	Name
+a	661	1	g
+a	661	2	Local	0	7
+a	661	3	194	43
+n	660	3	Number
+a	662	1	406fe00000000000
+a	662	2	Integer
+a	660	4	194	45
+n	647	3	Binary
+a	663	1	LessOrEqual
+n	663	2	Number
+a	664	1	0000000000000000
+a	664	2	Integer
+n	663	3	Name
+a	665	1	b
+a	665	2	Local	0	8
+a	665	3	194	60
+a	663	4	194	57
+n	646	3	Binary
+a	666	1	LessOrEqual
+n	666	2	Name
+a	667	1	b
+a	667	2	Local	0	8
+a	667	3	194	65
+n	666	3	Number
+a	668	1	406fe00000000000
+a	668	2	Integer
+a	666	4	194	67
+n	645	3	Binary
+a	669	1	LessOrEqual
+n	669	2	Number
+a	670	1	0000000000000000
+a	670	2	Integer
+n	669	3	Name
+a	671	1	alpha
+a	671	2	Local	0	9
+a	671	3	194	82
+a	669	4	194	79
+n	644	3	Binary
+a	672	1	LessOrEqual
+n	672	2	Name
+a	673	1	alpha
+a	673	2	Local	0	9
+a	673	3	194	91
+n	672	3	Number
+a	674	1	406fe00000000000
+a	674	2	Integer
+a	672	4	194	97
+a	620	requires_at	194	2
+n	620	ensures	Binary
+a	675	1	LessOrEqual
+n	675	2	Number
+a	676	1	0000000000000000
+a	676	2	Integer
+n	675	3	Name
+a	677	1	result
+a	677	2	Undeclared
+a	677	3	195	15
+a	675	4	195	12
+a	620	ensures_at	195	2
+a	620	names	px
+a	620	names	w
+a	620	names	h
+a	620	names	y
+a	620	names	from
+a	620	names	to
+a	620	names	r
+a	620	names	g
+a	620	names	b
+a	620	names	alpha
+a	620	names	add
+a	620	names	keep
+a	620	names	sr
+a	620	names	sg
+a	620	names	sb
+a	620	names	sa
+a	620	names	ar
+a	620	names	ag
+a	620	names	ab
+a	620	names	row
+n	620	statements	Declare
+a	678	1	Const
+n	678	2	Declarator
+n	679	pattern	Leaf
+n	680	1	ToName
+a	681	1	keep
+a	681	2	Local	0	11
+a	681	3	198	8
+a	679	written	Byte
+n	679	init	Initialized
+n	682	1	Binary
+a	683	1	Subtract
+n	683	2	Number
+a	684	1	406fe00000000000
+a	684	2	Integer
+n	683	3	Name
+a	685	1	alpha
+a	685	2	Local	0	9
+a	685	3	198	27
+a	683	4	198	25
+a	679	at	198	8
+n	620	statements	Declare
 a	686	1	Const
 n	686	2	Declarator
 n	687	pattern	Leaf
 n	688	1	ToName
-a	689	1	solid
-a	689	2	Local	0	0
-a	689	3	208	9
-a	687	written	Pixel
+a	689	1	sr
+a	689	2	Local	0	12
+a	689	3	199	8
+a	687	written	Byte
 n	687	init	Initialized
-n	690	1	Call
-n	691	1	Name
-a	692	1	pack
-a	692	2	Local	2	10
-a	692	3	208	24
-n	691	2	Single
-n	693	1	Name
-a	694	1	r
-a	694	2	Local	1	6
-a	694	3	208	29
-n	691	2	Single
-n	695	1	Name
-a	696	1	g
-a	696	2	Local	1	7
-a	696	3	208	32
-n	691	2	Single
-n	697	1	Name
-a	698	1	b
-a	698	2	Local	1	8
-a	698	3	208	35
-n	691	2	Single
-n	699	1	Number
-a	700	1	406fe00000000000
-a	700	2	Integer
-a	691	3	208	28
-a	687	at	208	9
-n	685	statements	For
-n	701	1	ForLoop
-a	702	names	x
-n	702	init	Declare
-a	703	1	Let
-n	703	2	Declarator
-n	704	pattern	Leaf
-n	705	1	ToName
-a	706	1	x
-a	706	2	Local	0	0
-a	706	3	209	12
-a	704	written	i64
-n	704	init	Initialized
-n	707	1	Name
-a	708	1	from
-a	708	2	Local	2	4
-a	708	3	209	21
-a	704	at	209	12
-n	702	test	Tested
-n	709	1	Binary
-a	710	1	Less
-n	710	2	Name
-a	711	1	x
-a	711	2	Local	0	0
-a	711	3	209	27
-n	710	3	Name
-a	712	1	to
-a	712	2	Local	2	5
-a	712	3	209	31
-a	710	4	209	29
-n	702	update	Updated
-n	713	1	Update
-n	714	1	ToName
-a	715	1	x
-a	715	2	Local	0	0
-a	715	3	209	37
-a	714	2	Increment
-a	714	3	209	35
-n	702	body	Expression
-n	716	1	Assign
-n	717	1	ToIndex
-n	718	1	Name
-a	719	1	px
-a	719	2	Local	2	0
-a	719	3	209	40
-n	718	2	Binary
-a	720	1	Add
-n	720	2	Name
-a	721	1	row
-a	721	2	Local	2	19
-a	721	3	209	43
-n	720	3	Name
-a	722	1	x
-a	722	2	Local	0	0
-a	722	3	209	49
-a	720	4	209	47
-a	717	2	Set
-n	717	3	Name
-a	723	1	solid
-a	723	2	Local	1	0
-a	723	3	209	54
-a	717	4	209	40
-a	702	capture	CapturesNothing
-n	685	statements	Return
-n	724	1	Binary
-a	725	1	Subtract
-n	725	2	Name
-a	726	1	to
-a	726	2	Local	1	5
-a	726	3	210	10
-n	725	3	Name
-a	727	1	from
-a	727	2	Local	1	4
-a	727	3	210	15
-a	725	4	210	13
-n	685	scoping	Scoped
-a	728	1	solid
-a	685	capture	CapturesNothing
-n	676	3	Empty
-n	582	statements	For
-n	730	1	ForLoop
-a	731	names	x
-n	731	init	Declare
-a	732	1	Let
-n	732	2	Declarator
-n	733	pattern	Leaf
-n	734	1	ToName
-a	735	1	x
-a	735	2	Local	0	0
-a	735	3	212	11
-a	733	written	i64
-n	733	init	Initialized
-n	736	1	Name
-a	737	1	from
-a	737	2	Local	1	4
-a	737	3	212	20
-a	733	at	212	11
-n	731	test	Tested
-n	738	1	Binary
-a	739	1	Less
-n	739	2	Name
-a	740	1	x
-a	740	2	Local	0	0
-a	740	3	212	26
-n	739	3	Name
-a	741	1	to
-a	741	2	Local	1	5
-a	741	3	212	30
-a	739	4	212	28
-n	731	update	Updated
-n	742	1	Update
-n	743	1	ToName
-a	744	1	x
-a	744	2	Local	0	0
-a	744	3	212	36
-a	743	2	Increment
-a	743	3	212	34
-n	731	body	BlockStatement
-n	745	1	Block
-n	746	statements	Declare
-a	747	1	Const
-n	747	2	Declarator
-n	748	pattern	Leaf
-n	749	1	ToName
-a	750	1	d
-a	750	2	Local	0	0
-a	750	3	213	9
-a	748	written	Pixel
-n	748	init	Initialized
-n	751	1	Index
-n	752	1	Name
-a	753	1	px
-a	753	2	Local	2	0
-a	753	3	213	20
-n	752	2	Binary
-a	754	1	Add
-n	754	2	Name
-a	755	1	row
-a	755	2	Local	2	19
-a	755	3	213	23
-n	754	3	Name
-a	756	1	x
-a	756	2	Local	1	0
-a	756	3	213	29
-a	754	4	213	27
-a	752	3	213	22
-a	748	at	213	9
-n	746	statements	Declare
-a	757	1	Const
-n	757	2	Declarator
-n	758	pattern	Leaf
-n	759	1	ToName
-a	760	1	dr
-a	760	2	Local	0	1
-a	760	3	214	9
-a	758	written	Byte
-n	758	init	Initialized
-n	761	1	Binary
-a	762	1	BitAnd
-n	762	2	Name
-a	763	1	d
-a	763	2	Local	0	0
-a	763	3	214	20
-n	762	3	Number
-a	764	1	406fe00000000000
-a	764	2	Integer
-a	762	4	214	22
-a	758	at	214	9
-n	746	statements	Declare
-a	765	1	Const
-n	765	2	Declarator
-n	766	pattern	Leaf
-n	767	1	ToName
-a	768	1	dg
-a	768	2	Local	0	2
-a	768	3	215	9
-a	766	written	Byte
-n	766	init	Initialized
-n	769	1	Binary
-a	770	1	BitAnd
-n	770	2	Binary
-a	771	1	ShiftRight
-n	771	2	Name
-a	772	1	d
-a	772	2	Local	0	0
-a	772	3	215	21
-n	771	3	Number
-a	773	1	4020000000000000
-a	773	2	Integer
-a	771	4	215	23
-n	770	3	Number
+n	690	1	Binary
+a	691	1	Add
+n	691	2	Binary
+a	692	1	Multiply
+n	692	2	Name
+a	693	1	r
+a	693	2	Local	0	6
+a	693	3	199	19
+n	692	3	Name
+a	694	1	alpha
+a	694	2	Local	0	9
+a	694	3	199	23
+a	692	4	199	21
+n	691	3	Number
+a	695	1	405fc00000000000
+a	695	2	Integer
+a	691	4	199	29
+a	687	at	199	8
+n	620	statements	Declare
+a	696	1	Const
+n	696	2	Declarator
+n	697	pattern	Leaf
+n	698	1	ToName
+a	699	1	sg
+a	699	2	Local	0	13
+a	699	3	200	8
+a	697	written	Byte
+n	697	init	Initialized
+n	700	1	Binary
+a	701	1	Add
+n	701	2	Binary
+a	702	1	Multiply
+n	702	2	Name
+a	703	1	g
+a	703	2	Local	0	7
+a	703	3	200	19
+n	702	3	Name
+a	704	1	alpha
+a	704	2	Local	0	9
+a	704	3	200	23
+a	702	4	200	21
+n	701	3	Number
+a	705	1	405fc00000000000
+a	705	2	Integer
+a	701	4	200	29
+a	697	at	200	8
+n	620	statements	Declare
+a	706	1	Const
+n	706	2	Declarator
+n	707	pattern	Leaf
+n	708	1	ToName
+a	709	1	sb
+a	709	2	Local	0	14
+a	709	3	201	8
+a	707	written	Byte
+n	707	init	Initialized
+n	710	1	Binary
+a	711	1	Add
+n	711	2	Binary
+a	712	1	Multiply
+n	712	2	Name
+a	713	1	b
+a	713	2	Local	0	8
+a	713	3	201	19
+n	712	3	Name
+a	714	1	alpha
+a	714	2	Local	0	9
+a	714	3	201	23
+a	712	4	201	21
+n	711	3	Number
+a	715	1	405fc00000000000
+a	715	2	Integer
+a	711	4	201	29
+a	707	at	201	8
+n	620	statements	Declare
+a	716	1	Const
+n	716	2	Declarator
+n	717	pattern	Leaf
+n	718	1	ToName
+a	719	1	sa
+a	719	2	Local	0	15
+a	719	3	202	8
+a	717	written	Byte
+n	717	init	Initialized
+n	720	1	Binary
+a	721	1	Add
+n	721	2	Binary
+a	722	1	Multiply
+n	722	2	Number
+a	723	1	406fe00000000000
+a	723	2	Integer
+n	722	3	Name
+a	724	1	alpha
+a	724	2	Local	0	9
+a	724	3	202	25
+a	722	4	202	23
+n	721	3	Number
+a	725	1	405fc00000000000
+a	725	2	Integer
+a	721	4	202	31
+a	717	at	202	8
+n	620	statements	Declare
+a	726	1	Const
+n	726	2	Declarator
+n	727	pattern	Leaf
+n	728	1	ToName
+a	729	1	ar
+a	729	2	Local	0	16
+a	729	3	203	8
+a	727	written	Byte
+n	727	init	Initialized
+n	730	1	Call
+n	731	1	Name
+a	732	1	div_trunc
+a	732	2	Undeclared
+a	732	3	203	19
+n	731	2	Single
+n	733	1	Name
+a	734	1	sr
+a	734	2	Local	0	12
+a	734	3	203	29
+n	731	2	Single
+n	735	1	Number
+a	736	1	406fe00000000000
+a	736	2	Integer
+a	731	3	203	28
+a	727	at	203	8
+n	620	statements	Declare
+a	737	1	Const
+n	737	2	Declarator
+n	738	pattern	Leaf
+n	739	1	ToName
+a	740	1	ag
+a	740	2	Local	0	17
+a	740	3	204	8
+a	738	written	Byte
+n	738	init	Initialized
+n	741	1	Call
+n	742	1	Name
+a	743	1	div_trunc
+a	743	2	Undeclared
+a	743	3	204	19
+n	742	2	Single
+n	744	1	Name
+a	745	1	sg
+a	745	2	Local	0	13
+a	745	3	204	29
+n	742	2	Single
+n	746	1	Number
+a	747	1	406fe00000000000
+a	747	2	Integer
+a	742	3	204	28
+a	738	at	204	8
+n	620	statements	Declare
+a	748	1	Const
+n	748	2	Declarator
+n	749	pattern	Leaf
+n	750	1	ToName
+a	751	1	ab
+a	751	2	Local	0	18
+a	751	3	205	8
+a	749	written	Byte
+n	749	init	Initialized
+n	752	1	Call
+n	753	1	Name
+a	754	1	div_trunc
+a	754	2	Undeclared
+a	754	3	205	19
+n	753	2	Single
+n	755	1	Name
+a	756	1	sb
+a	756	2	Local	0	14
+a	756	3	205	29
+n	753	2	Single
+n	757	1	Number
+a	758	1	406fe00000000000
+a	758	2	Integer
+a	753	3	205	28
+a	749	at	205	8
+n	620	statements	Declare
+a	759	1	Const
+n	759	2	Declarator
+n	760	pattern	Leaf
+n	761	1	ToName
+a	762	1	row
+a	762	2	Local	0	19
+a	762	3	206	8
+a	760	written	i64
+n	760	init	Initialized
+n	763	1	Binary
+a	764	1	Multiply
+n	764	2	Name
+a	765	1	y
+a	765	2	Local	0	3
+a	765	3	206	19
+n	764	3	Name
+a	766	1	w
+a	766	2	Local	0	1
+a	766	3	206	23
+a	764	4	206	21
+a	760	at	206	8
+n	620	statements	If
+n	767	1	Logical
+a	768	1	And
+n	768	2	Binary
+a	769	1	StrictNotEqual
+n	769	2	Name
+a	770	1	add
+a	770	2	Local	0	10
+a	770	3	207	6
+n	769	3	Number
+a	771	1	3ff0000000000000
+a	771	2	Integer
+a	769	4	207	10
+n	768	3	Binary
+a	772	1	StrictEqual
+n	772	2	Name
+a	773	1	alpha
+a	773	2	Local	0	9
+a	773	3	207	19
+n	772	3	Number
 a	774	1	406fe00000000000
 a	774	2	Integer
-a	770	4	215	29
-a	766	at	215	9
-n	746	statements	Declare
-a	775	1	Const
-n	775	2	Declarator
-n	776	pattern	Leaf
-n	777	1	ToName
-a	778	1	db
-a	778	2	Local	0	3
-a	778	3	216	9
-a	776	written	Byte
-n	776	init	Initialized
-n	779	1	Binary
-a	780	1	BitAnd
-n	780	2	Binary
-a	781	1	ShiftRight
-n	781	2	Name
-a	782	1	d
-a	782	2	Local	0	0
-a	782	3	216	21
-n	781	3	Number
-a	783	1	4030000000000000
-a	783	2	Integer
-a	781	4	216	23
-n	780	3	Number
-a	784	1	406fe00000000000
-a	784	2	Integer
-a	780	4	216	30
-a	776	at	216	9
-n	746	statements	Declare
-a	785	1	Const
-n	785	2	Declarator
-n	786	pattern	Leaf
-n	787	1	ToName
-a	788	1	da
-a	788	2	Local	0	4
-a	788	3	217	9
-a	786	written	Byte
-n	786	init	Initialized
-n	789	1	Binary
-a	790	1	BitAnd
-n	790	2	Binary
-a	791	1	ShiftRight
-n	791	2	Name
-a	792	1	d
-a	792	2	Local	0	0
-a	792	3	217	21
-n	791	3	Number
-a	793	1	4038000000000000
-a	793	2	Integer
-a	791	4	217	23
-n	790	3	Number
-a	794	1	406fe00000000000
-a	794	2	Integer
-a	790	4	217	30
-a	786	at	217	9
-n	746	statements	If
-n	795	1	Binary
-a	796	1	StrictEqual
-n	796	2	Name
-a	797	1	add
-a	797	2	Local	2	10
-a	797	3	218	7
-n	796	3	Number
-a	798	1	3ff0000000000000
-a	798	2	Integer
-a	796	4	218	11
-n	795	2	BlockStatement
-n	799	1	Block
-n	800	statements	Expression
-n	801	1	Assign
-n	802	1	ToIndex
-n	803	1	Name
-a	804	1	px
-a	804	2	Local	2	0
-a	804	3	219	4
-n	803	2	Binary
-a	805	1	Add
-n	805	2	Name
-a	806	1	row
-a	806	2	Local	2	19
-a	806	3	219	7
-n	805	3	Name
-a	807	1	x
-a	807	2	Local	1	0
-a	807	3	219	13
-a	805	4	219	11
-a	802	2	Set
-n	802	3	Call
-n	808	1	Name
-a	809	1	pack
-a	809	2	Local	3	10
-a	809	3	219	18
-n	808	2	Single
-n	810	1	Call
-n	811	1	Name
-a	812	1	add_clamped
-a	812	2	Local	3	11
-a	812	3	219	23
-n	811	2	Single
-n	813	1	Name
-a	814	1	dr
-a	814	2	Local	0	1
-a	814	3	219	35
-n	811	2	Single
-n	815	1	Name
-a	816	1	ar
-a	816	2	Local	2	16
-a	816	3	219	39
-a	811	3	219	34
-n	808	2	Single
-n	817	1	Call
-n	818	1	Name
-a	819	1	add_clamped
-a	819	2	Local	3	11
-a	819	3	219	44
-n	818	2	Single
-n	820	1	Name
-a	821	1	dg
-a	821	2	Local	0	2
-a	821	3	219	56
-n	818	2	Single
-n	822	1	Name
-a	823	1	ag
-a	823	2	Local	2	17
-a	823	3	219	60
-a	818	3	219	55
-n	808	2	Single
-n	824	1	Call
-n	825	1	Name
-a	826	1	add_clamped
-a	826	2	Local	3	11
-a	826	3	219	65
-n	825	2	Single
+a	772	4	207	25
+n	767	2	BlockStatement
+n	775	1	Block
+n	776	statements	Declare
+a	777	1	Const
+n	777	2	Declarator
+n	778	pattern	Leaf
+n	779	1	ToName
+a	780	1	solid
+a	780	2	Local	0	0
+a	780	3	208	9
+a	778	written	Pixel
+n	778	init	Initialized
+n	781	1	Call
+n	782	1	Name
+a	783	1	pack
+a	783	2	Local	2	10
+a	783	3	208	24
+n	782	2	Single
+n	784	1	Name
+a	785	1	r
+a	785	2	Local	1	6
+a	785	3	208	29
+n	782	2	Single
+n	786	1	Name
+a	787	1	g
+a	787	2	Local	1	7
+a	787	3	208	32
+n	782	2	Single
+n	788	1	Name
+a	789	1	b
+a	789	2	Local	1	8
+a	789	3	208	35
+n	782	2	Single
+n	790	1	Number
+a	791	1	406fe00000000000
+a	791	2	Integer
+a	782	3	208	28
+a	778	at	208	9
+n	776	statements	For
+n	792	1	ForLoop
+a	793	names	x
+n	793	init	Declare
+a	794	1	Let
+n	794	2	Declarator
+n	795	pattern	Leaf
+n	796	1	ToName
+a	797	1	x
+a	797	2	Local	0	0
+a	797	3	209	12
+a	795	written	i64
+n	795	init	Initialized
+n	798	1	Name
+a	799	1	from
+a	799	2	Local	2	4
+a	799	3	209	21
+a	795	at	209	12
+n	793	test	Tested
+n	800	1	Binary
+a	801	1	Less
+n	801	2	Name
+a	802	1	x
+a	802	2	Local	0	0
+a	802	3	209	27
+n	801	3	Name
+a	803	1	to
+a	803	2	Local	2	5
+a	803	3	209	31
+a	801	4	209	29
+n	793	update	Updated
+n	804	1	Update
+n	805	1	ToName
+a	806	1	x
+a	806	2	Local	0	0
+a	806	3	209	37
+a	805	2	Increment
+a	805	3	209	35
+n	793	body	Expression
+n	807	1	Assign
+n	808	1	ToIndex
+n	809	1	Name
+a	810	1	px
+a	810	2	Local	2	0
+a	810	3	209	40
+n	809	2	Binary
+a	811	1	Add
+n	811	2	Name
+a	812	1	row
+a	812	2	Local	2	19
+a	812	3	209	43
+n	811	3	Name
+a	813	1	x
+a	813	2	Local	0	0
+a	813	3	209	49
+a	811	4	209	47
+a	808	2	Set
+n	808	3	Name
+a	814	1	solid
+a	814	2	Local	1	0
+a	814	3	209	54
+a	808	4	209	40
+a	793	capture	CapturesNothing
+n	776	statements	Return
+n	815	1	Binary
+a	816	1	Subtract
+n	816	2	Name
+a	817	1	to
+a	817	2	Local	1	5
+a	817	3	210	10
+n	816	3	Name
+a	818	1	from
+a	818	2	Local	1	4
+a	818	3	210	15
+a	816	4	210	13
+n	776	scoping	Scoped
+a	819	1	solid
+a	776	capture	CapturesNothing
+n	767	3	Empty
+n	620	statements	For
+n	821	1	ForLoop
+a	822	names	x
+n	822	init	Declare
+a	823	1	Let
+n	823	2	Declarator
+n	824	pattern	Leaf
+n	825	1	ToName
+a	826	1	x
+a	826	2	Local	0	0
+a	826	3	212	11
+a	824	written	i64
+n	824	init	Initialized
 n	827	1	Name
-a	828	1	db
-a	828	2	Local	0	3
-a	828	3	219	77
-n	825	2	Single
-n	829	1	Name
-a	830	1	ab
-a	830	2	Local	2	18
-a	830	3	219	81
-a	825	3	219	76
-n	808	2	Single
-n	831	1	Call
-n	832	1	Name
-a	833	1	add_clamped
-a	833	2	Local	3	11
-a	833	3	219	86
-n	832	2	Single
-n	834	1	Name
-a	835	1	da
-a	835	2	Local	0	4
-a	835	3	219	98
-n	832	2	Single
-n	836	1	Name
-a	837	1	alpha
-a	837	2	Local	2	9
-a	837	3	219	102
-a	832	3	219	97
-a	808	3	219	22
-a	802	4	219	4
-n	800	scoping	Unscoped
-a	800	capture	CapturesNothing
-n	795	3	BlockStatement
-n	839	1	Block
-n	840	statements	Expression
-n	841	1	Assign
-n	842	1	ToIndex
+a	828	1	from
+a	828	2	Local	1	4
+a	828	3	212	20
+a	824	at	212	11
+n	822	test	Tested
+n	829	1	Binary
+a	830	1	Less
+n	830	2	Name
+a	831	1	x
+a	831	2	Local	0	0
+a	831	3	212	26
+n	830	3	Name
+a	832	1	to
+a	832	2	Local	1	5
+a	832	3	212	30
+a	830	4	212	28
+n	822	update	Updated
+n	833	1	Update
+n	834	1	ToName
+a	835	1	x
+a	835	2	Local	0	0
+a	835	3	212	36
+a	834	2	Increment
+a	834	3	212	34
+n	822	body	BlockStatement
+n	836	1	Block
+n	837	statements	Declare
+a	838	1	Const
+n	838	2	Declarator
+n	839	pattern	Leaf
+n	840	1	ToName
+a	841	1	d
+a	841	2	Local	0	0
+a	841	3	213	9
+a	839	written	Pixel
+n	839	init	Initialized
+n	842	1	Index
 n	843	1	Name
 a	844	1	px
 a	844	2	Local	2	0
-a	844	3	221	4
+a	844	3	213	20
 n	843	2	Binary
 a	845	1	Add
 n	845	2	Name
 a	846	1	row
 a	846	2	Local	2	19
-a	846	3	221	7
+a	846	3	213	23
 n	845	3	Name
 a	847	1	x
 a	847	2	Local	1	0
-a	847	3	221	13
-a	845	4	221	11
-a	842	2	Set
-n	842	3	Call
-n	848	1	Name
-a	849	1	pack
-a	849	2	Local	3	10
-a	849	3	221	18
-n	848	2	Single
-n	850	1	Call
-n	851	1	Name
-a	852	1	div_trunc
-a	852	2	Undeclared
-a	852	3	221	23
-n	851	2	Single
-n	853	1	Binary
-a	854	1	Add
-n	854	2	Name
-a	855	1	sr
-a	855	2	Local	2	12
-a	855	3	221	33
-n	854	3	Binary
-a	856	1	Multiply
-n	856	2	Name
-a	857	1	dr
-a	857	2	Local	0	1
-a	857	3	221	38
-n	856	3	Name
-a	858	1	keep
-a	858	2	Local	2	11
-a	858	3	221	43
-a	856	4	221	41
-a	854	4	221	36
-n	851	2	Single
-n	859	1	Number
-a	860	1	406fe00000000000
-a	860	2	Integer
-a	851	3	221	32
-n	848	2	Single
-n	861	1	Call
-n	862	1	Name
-a	863	1	div_trunc
-a	863	2	Undeclared
-a	863	3	221	55
-n	862	2	Single
-n	864	1	Binary
-a	865	1	Add
-n	865	2	Name
-a	866	1	sg
-a	866	2	Local	2	13
-a	866	3	221	65
-n	865	3	Binary
-a	867	1	Multiply
-n	867	2	Name
-a	868	1	dg
-a	868	2	Local	0	2
-a	868	3	221	70
-n	867	3	Name
-a	869	1	keep
-a	869	2	Local	2	11
-a	869	3	221	75
-a	867	4	221	73
-a	865	4	221	68
-n	862	2	Single
-n	870	1	Number
-a	871	1	406fe00000000000
-a	871	2	Integer
-a	862	3	221	64
-n	848	2	Single
-n	872	1	Call
-n	873	1	Name
-a	874	1	div_trunc
-a	874	2	Undeclared
-a	874	3	221	87
-n	873	2	Single
-n	875	1	Binary
-a	876	1	Add
-n	876	2	Name
-a	877	1	sb
-a	877	2	Local	2	14
-a	877	3	221	97
-n	876	3	Binary
-a	878	1	Multiply
-n	878	2	Name
-a	879	1	db
-a	879	2	Local	0	3
-a	879	3	221	102
-n	878	3	Name
-a	880	1	keep
-a	880	2	Local	2	11
-a	880	3	221	107
-a	878	4	221	105
-a	876	4	221	100
-n	873	2	Single
-n	881	1	Number
-a	882	1	406fe00000000000
-a	882	2	Integer
-a	873	3	221	96
-n	848	2	Single
-n	883	1	Call
-n	884	1	Name
-a	885	1	div_trunc
-a	885	2	Undeclared
-a	885	3	221	119
-n	884	2	Single
+a	847	3	213	29
+a	845	4	213	27
+a	843	3	213	22
+a	839	at	213	9
+n	837	statements	Declare
+a	848	1	Const
+n	848	2	Declarator
+n	849	pattern	Leaf
+n	850	1	ToName
+a	851	1	dr
+a	851	2	Local	0	1
+a	851	3	214	9
+a	849	written	Byte
+n	849	init	Initialized
+n	852	1	Binary
+a	853	1	BitAnd
+n	853	2	Name
+a	854	1	d
+a	854	2	Local	0	0
+a	854	3	214	20
+n	853	3	Number
+a	855	1	406fe00000000000
+a	855	2	Integer
+a	853	4	214	22
+a	849	at	214	9
+n	837	statements	Declare
+a	856	1	Const
+n	856	2	Declarator
+n	857	pattern	Leaf
+n	858	1	ToName
+a	859	1	dg
+a	859	2	Local	0	2
+a	859	3	215	9
+a	857	written	Byte
+n	857	init	Initialized
+n	860	1	Binary
+a	861	1	BitAnd
+n	861	2	Binary
+a	862	1	ShiftRight
+n	862	2	Name
+a	863	1	d
+a	863	2	Local	0	0
+a	863	3	215	21
+n	862	3	Number
+a	864	1	4020000000000000
+a	864	2	Integer
+a	862	4	215	23
+n	861	3	Number
+a	865	1	406fe00000000000
+a	865	2	Integer
+a	861	4	215	29
+a	857	at	215	9
+n	837	statements	Declare
+a	866	1	Const
+n	866	2	Declarator
+n	867	pattern	Leaf
+n	868	1	ToName
+a	869	1	db
+a	869	2	Local	0	3
+a	869	3	216	9
+a	867	written	Byte
+n	867	init	Initialized
+n	870	1	Binary
+a	871	1	BitAnd
+n	871	2	Binary
+a	872	1	ShiftRight
+n	872	2	Name
+a	873	1	d
+a	873	2	Local	0	0
+a	873	3	216	21
+n	872	3	Number
+a	874	1	4030000000000000
+a	874	2	Integer
+a	872	4	216	23
+n	871	3	Number
+a	875	1	406fe00000000000
+a	875	2	Integer
+a	871	4	216	30
+a	867	at	216	9
+n	837	statements	Declare
+a	876	1	Const
+n	876	2	Declarator
+n	877	pattern	Leaf
+n	878	1	ToName
+a	879	1	da
+a	879	2	Local	0	4
+a	879	3	217	9
+a	877	written	Byte
+n	877	init	Initialized
+n	880	1	Binary
+a	881	1	BitAnd
+n	881	2	Binary
+a	882	1	ShiftRight
+n	882	2	Name
+a	883	1	d
+a	883	2	Local	0	0
+a	883	3	217	21
+n	882	3	Number
+a	884	1	4038000000000000
+a	884	2	Integer
+a	882	4	217	23
+n	881	3	Number
+a	885	1	406fe00000000000
+a	885	2	Integer
+a	881	4	217	30
+a	877	at	217	9
+n	837	statements	If
 n	886	1	Binary
-a	887	1	Add
+a	887	1	StrictEqual
 n	887	2	Name
-a	888	1	sa
-a	888	2	Local	2	15
-a	888	3	221	129
-n	887	3	Binary
-a	889	1	Multiply
-n	889	2	Name
-a	890	1	da
-a	890	2	Local	0	4
-a	890	3	221	134
-n	889	3	Name
-a	891	1	keep
-a	891	2	Local	2	11
-a	891	3	221	139
-a	889	4	221	137
-a	887	4	221	132
-n	884	2	Single
-n	892	1	Number
-a	893	1	406fe00000000000
-a	893	2	Integer
-a	884	3	221	128
-a	848	3	221	22
-a	842	4	221	4
-n	840	scoping	Unscoped
-a	840	capture	CapturesNothing
-n	746	scoping	Scoped
-a	895	1	d
-a	895	1	dr
-a	895	1	dg
-a	895	1	db
-a	895	1	da
-a	746	capture	CapturesNothing
-a	731	capture	CapturesNothing
-n	582	statements	Return
-n	896	1	Binary
-a	897	1	Subtract
-n	897	2	Name
-a	898	1	to
-a	898	2	Local	0	5
-a	898	3	224	9
-n	897	3	Name
-a	899	1	from
-a	899	2	Local	0	4
-a	899	3	224	14
-a	897	4	224	12
-a	582	capture	CapturesNothing
-a	582	at	192	1
-a	581	2	Local	0	13
-n	1	statements	FunctionDeclaration
-n	900	1	FunctionDefinition
-a	901	name	fill_polygon
-a	901	parameters	p
-a	901	parameters	w
-a	901	parameters	h
-a	901	parameters	px
-n	901	binding	Plain
-a	901	parameter_type	0	Poly
-a	901	parameter_type	1	i64
-a	901	parameter_type	2	i64
-a	901	parameter_type	3	Pixel[]
-a	901	parameter_hold	3	inout
-a	901	result	i64
-a	901	names	p
-a	901	names	w
-a	901	names	h
-a	901	names	px
-a	901	names	edges
-a	901	names	top
-a	901	names	bottom
-a	901	names	field
-a	901	names	et
-a	901	names	y0
-a	901	names	y1
-a	901	names	a
-a	901	names	alpha
-a	901	names	r
-a	901	names	g
-a	901	names	b
-a	901	names	filled
-a	901	names	xs
-a	901	names	ws
-n	901	statements	Declare
-a	903	1	Const
-n	903	2	Declarator
-n	904	pattern	Leaf
-n	905	1	ToName
-a	906	1	edges
-a	906	2	Local	0	4
-a	906	3	234	8
-a	904	written	Sub[]
-n	904	init	Initialized
-n	907	1	Call
-n	908	1	Name
-a	909	1	edge_setup
-a	909	2	Local	1	6
-a	909	3	234	23
-n	908	2	Single
-n	910	1	Member
+a	888	1	add
+a	888	2	Local	2	10
+a	888	3	218	7
+n	887	3	Number
+a	889	1	3ff0000000000000
+a	889	2	Integer
+a	887	4	218	11
+n	886	2	BlockStatement
+n	890	1	Block
+n	891	statements	Expression
+n	892	1	Assign
+n	893	1	ToIndex
+n	894	1	Name
+a	895	1	px
+a	895	2	Local	2	0
+a	895	3	219	4
+n	894	2	Binary
+a	896	1	Add
+n	896	2	Name
+a	897	1	row
+a	897	2	Local	2	19
+a	897	3	219	7
+n	896	3	Name
+a	898	1	x
+a	898	2	Local	1	0
+a	898	3	219	13
+a	896	4	219	11
+a	893	2	Set
+n	893	3	Call
+n	899	1	Name
+a	900	1	pack
+a	900	2	Local	3	10
+a	900	3	219	18
+n	899	2	Single
+n	901	1	Call
+n	902	1	Name
+a	903	1	add_clamped
+a	903	2	Local	3	11
+a	903	3	219	23
+n	902	2	Single
+n	904	1	Name
+a	905	1	dr
+a	905	2	Local	0	1
+a	905	3	219	35
+n	902	2	Single
+n	906	1	Name
+a	907	1	ar
+a	907	2	Local	2	16
+a	907	3	219	39
+a	902	3	219	34
+n	899	2	Single
+n	908	1	Call
+n	909	1	Name
+a	910	1	add_clamped
+a	910	2	Local	3	11
+a	910	3	219	44
+n	909	2	Single
 n	911	1	Name
-a	912	1	p
-a	912	2	Local	0	0
-a	912	3	234	34
-a	911	2	pts
-a	911	3	234	35
-a	908	3	234	33
-a	904	at	234	8
-n	901	statements	If
-n	913	1	Binary
-a	914	1	StrictEqual
-n	914	2	Member
-n	915	1	Name
-a	916	1	edges
-a	916	2	Local	0	4
-a	916	3	235	6
-a	915	2	length
-a	915	3	235	11
-n	914	3	Number
-a	917	1	0000000000000000
-a	917	2	Integer
-a	914	4	235	19
-n	913	2	Return
-n	918	1	Number
-a	919	1	0000000000000000
-a	919	2	Integer
-n	913	3	Empty
-n	901	statements	Declare
-a	921	1	Let
-n	921	2	Declarator
-n	922	pattern	Leaf
-n	923	1	ToName
-a	924	1	top
-a	924	2	Local	0	5
-a	924	3	236	6
-a	922	written	Sub
-n	922	init	Initialized
-n	925	1	Index
-n	926	1	Name
-a	927	1	edges
-a	927	2	Local	0	4
-a	927	3	236	17
-n	926	2	Number
-a	928	1	3ff0000000000000
-a	928	2	Integer
-a	926	3	236	22
-a	922	at	236	6
-n	901	statements	Declare
-a	929	1	Let
-n	929	2	Declarator
-n	930	pattern	Leaf
-n	931	1	ToName
-a	932	1	bottom
-a	932	2	Local	0	6
-a	932	3	237	6
-a	930	written	Sub
-n	930	init	Initialized
-n	933	1	Binary
-a	934	1	Add
-n	934	2	Name
-a	935	1	top
-a	935	2	Local	0	5
-a	935	3	237	20
-n	934	3	Index
-n	936	1	Name
-a	937	1	edges
-a	937	2	Local	0	4
-a	937	3	237	26
-n	936	2	Number
-a	938	1	4008000000000000
-a	938	2	Integer
-a	936	3	237	31
-a	934	4	237	24
-a	930	at	237	6
-n	901	statements	Declare
-a	939	1	Let
-n	939	2	Declarator
-n	940	pattern	Leaf
-n	941	1	ToName
-a	942	1	field
-a	942	2	Local	0	7
-a	942	3	238	6
-a	940	written	i64
-n	940	init	Initialized
-n	943	1	Number
-a	944	1	0000000000000000
-a	944	2	Integer
-a	940	at	238	6
-n	901	statements	Declare
-a	945	1	Let
-n	945	2	Declarator
-n	946	pattern	Leaf
-n	947	1	ToName
-a	948	1	et
-a	948	2	Local	0	8
-a	948	3	239	6
-a	946	written	Sub
-n	946	init	Initialized
-n	949	1	Number
-a	950	1	0000000000000000
-a	950	2	Integer
-a	946	at	239	6
-n	901	statements	ForOf
-n	951	1	ForOfLoop
-a	952	binding	Const
-n	952	pattern	Leaf
-n	953	1	ToName
-a	954	1	v
-a	954	2	Local	0	0
-a	954	3	240	13
-a	952	names	v
-n	952	iterable	Name
-a	955	1	edges
-a	955	2	Local	0	4
-a	955	3	240	18
-n	952	body	BlockStatement
-n	956	1	Block
-n	957	statements	If
-n	958	1	Binary
-a	959	1	StrictEqual
-n	959	2	Name
-a	960	1	field
-a	960	2	Local	1	7
-a	960	3	241	7
-n	959	3	Number
-a	961	1	3ff0000000000000
-a	961	2	Integer
-a	959	4	241	13
-n	958	2	Expression
-n	962	1	Assign
-n	963	1	ToName
-a	964	1	et
-a	964	2	Local	1	8
-a	964	3	241	20
-a	963	2	Set
-n	963	3	Name
-a	965	1	v
-a	965	2	Local	0	0
-a	965	3	241	25
-a	963	4	241	20
-n	958	3	Empty
-n	957	statements	If
-n	967	1	Binary
-a	968	1	StrictEqual
-n	968	2	Name
-a	969	1	field
-a	969	2	Local	1	7
-a	969	3	242	7
-n	968	3	Number
-a	970	1	4008000000000000
-a	970	2	Integer
-a	968	4	242	13
-n	967	2	BlockStatement
-n	971	1	Block
-n	972	statements	If
-n	973	1	Binary
-a	974	1	Less
-n	974	2	Name
-a	975	1	et
-a	975	2	Local	1	8
-a	975	3	243	8
-n	974	3	Name
-a	976	1	top
-a	976	2	Local	1	5
-a	976	3	243	13
-a	974	4	243	11
-n	973	2	Expression
-n	977	1	Assign
-n	978	1	ToName
-a	979	1	top
-a	979	2	Local	1	5
-a	979	3	243	18
-a	978	2	Set
-n	978	3	Name
-a	980	1	et
-a	980	2	Local	1	8
-a	980	3	243	24
-a	978	4	243	18
-n	973	3	Empty
-n	972	statements	If
-n	982	1	Binary
-a	983	1	Greater
-n	983	2	Binary
-a	984	1	Add
-n	984	2	Name
-a	985	1	et
-a	985	2	Local	1	8
-a	985	3	244	8
-n	984	3	Name
-a	986	1	v
-a	986	2	Local	0	0
-a	986	3	244	13
-a	984	4	244	11
-n	983	3	Name
-a	987	1	bottom
-a	987	2	Local	1	6
-a	987	3	244	17
-a	983	4	244	15
-n	982	2	Expression
-n	988	1	Assign
-n	989	1	ToName
-a	990	1	bottom
-a	990	2	Local	1	6
-a	990	3	244	25
-a	989	2	Set
-n	989	3	Binary
-a	991	1	Add
-n	991	2	Name
-a	992	1	et
-a	992	2	Local	1	8
-a	992	3	244	34
-n	991	3	Name
-a	993	1	v
-a	993	2	Local	0	0
-a	993	3	244	39
-a	991	4	244	37
-a	989	4	244	25
-n	982	3	Empty
-n	972	scoping	Unscoped
-a	972	capture	CapturesNothing
-n	967	3	Empty
-n	957	statements	Expression
-n	997	1	Assign
-n	998	1	ToName
-a	999	1	field
-a	999	2	Local	1	7
-a	999	3	246	3
-a	998	2	Set
-n	998	3	Conditional
-n	1000	1	Binary
-a	1001	1	StrictEqual
-n	1001	2	Name
-a	1002	1	field
-a	1002	2	Local	1	7
-a	1002	3	246	11
-n	1001	3	Number
-a	1003	1	4010000000000000
-a	1003	2	Integer
-a	1001	4	246	17
-n	1000	2	Number
-a	1004	1	0000000000000000
-a	1004	2	Integer
-n	1000	3	Binary
-a	1005	1	Add
-n	1005	2	Name
-a	1006	1	field
-a	1006	2	Local	1	7
-a	1006	3	246	29
+a	912	1	dg
+a	912	2	Local	0	2
+a	912	3	219	56
+n	909	2	Single
+n	913	1	Name
+a	914	1	ag
+a	914	2	Local	2	17
+a	914	3	219	60
+a	909	3	219	55
+n	899	2	Single
+n	915	1	Call
+n	916	1	Name
+a	917	1	add_clamped
+a	917	2	Local	3	11
+a	917	3	219	65
+n	916	2	Single
+n	918	1	Name
+a	919	1	db
+a	919	2	Local	0	3
+a	919	3	219	77
+n	916	2	Single
+n	920	1	Name
+a	921	1	ab
+a	921	2	Local	2	18
+a	921	3	219	81
+a	916	3	219	76
+n	899	2	Single
+n	922	1	Call
+n	923	1	Name
+a	924	1	add_clamped
+a	924	2	Local	3	11
+a	924	3	219	86
+n	923	2	Single
+n	925	1	Name
+a	926	1	da
+a	926	2	Local	0	4
+a	926	3	219	98
+n	923	2	Single
+n	927	1	Name
+a	928	1	alpha
+a	928	2	Local	2	9
+a	928	3	219	102
+a	923	3	219	97
+a	899	3	219	22
+a	893	4	219	4
+n	891	scoping	Unscoped
+a	891	capture	CapturesNothing
+n	886	3	BlockStatement
+n	930	1	Block
+n	931	statements	Expression
+n	932	1	Assign
+n	933	1	ToIndex
+n	934	1	Name
+a	935	1	px
+a	935	2	Local	2	0
+a	935	3	221	4
+n	934	2	Binary
+a	936	1	Add
+n	936	2	Name
+a	937	1	row
+a	937	2	Local	2	19
+a	937	3	221	7
+n	936	3	Name
+a	938	1	x
+a	938	2	Local	1	0
+a	938	3	221	13
+a	936	4	221	11
+a	933	2	Set
+n	933	3	Call
+n	939	1	Name
+a	940	1	pack
+a	940	2	Local	3	10
+a	940	3	221	18
+n	939	2	Single
+n	941	1	Call
+n	942	1	Name
+a	943	1	div_trunc
+a	943	2	Undeclared
+a	943	3	221	23
+n	942	2	Single
+n	944	1	Binary
+a	945	1	Add
+n	945	2	Name
+a	946	1	sr
+a	946	2	Local	2	12
+a	946	3	221	33
+n	945	3	Binary
+a	947	1	Multiply
+n	947	2	Name
+a	948	1	dr
+a	948	2	Local	0	1
+a	948	3	221	38
+n	947	3	Name
+a	949	1	keep
+a	949	2	Local	2	11
+a	949	3	221	43
+a	947	4	221	41
+a	945	4	221	36
+n	942	2	Single
+n	950	1	Number
+a	951	1	406fe00000000000
+a	951	2	Integer
+a	942	3	221	32
+n	939	2	Single
+n	952	1	Call
+n	953	1	Name
+a	954	1	div_trunc
+a	954	2	Undeclared
+a	954	3	221	55
+n	953	2	Single
+n	955	1	Binary
+a	956	1	Add
+n	956	2	Name
+a	957	1	sg
+a	957	2	Local	2	13
+a	957	3	221	65
+n	956	3	Binary
+a	958	1	Multiply
+n	958	2	Name
+a	959	1	dg
+a	959	2	Local	0	2
+a	959	3	221	70
+n	958	3	Name
+a	960	1	keep
+a	960	2	Local	2	11
+a	960	3	221	75
+a	958	4	221	73
+a	956	4	221	68
+n	953	2	Single
+n	961	1	Number
+a	962	1	406fe00000000000
+a	962	2	Integer
+a	953	3	221	64
+n	939	2	Single
+n	963	1	Call
+n	964	1	Name
+a	965	1	div_trunc
+a	965	2	Undeclared
+a	965	3	221	87
+n	964	2	Single
+n	966	1	Binary
+a	967	1	Add
+n	967	2	Name
+a	968	1	sb
+a	968	2	Local	2	14
+a	968	3	221	97
+n	967	3	Binary
+a	969	1	Multiply
+n	969	2	Name
+a	970	1	db
+a	970	2	Local	0	3
+a	970	3	221	102
+n	969	3	Name
+a	971	1	keep
+a	971	2	Local	2	11
+a	971	3	221	107
+a	969	4	221	105
+a	967	4	221	100
+n	964	2	Single
+n	972	1	Number
+a	973	1	406fe00000000000
+a	973	2	Integer
+a	964	3	221	96
+n	939	2	Single
+n	974	1	Call
+n	975	1	Name
+a	976	1	div_trunc
+a	976	2	Undeclared
+a	976	3	221	119
+n	975	2	Single
+n	977	1	Binary
+a	978	1	Add
+n	978	2	Name
+a	979	1	sa
+a	979	2	Local	2	15
+a	979	3	221	129
+n	978	3	Binary
+a	980	1	Multiply
+n	980	2	Name
+a	981	1	da
+a	981	2	Local	0	4
+a	981	3	221	134
+n	980	3	Name
+a	982	1	keep
+a	982	2	Local	2	11
+a	982	3	221	139
+a	980	4	221	137
+a	978	4	221	132
+n	975	2	Single
+n	983	1	Number
+a	984	1	406fe00000000000
+a	984	2	Integer
+a	975	3	221	128
+a	939	3	221	22
+a	933	4	221	4
+n	931	scoping	Unscoped
+a	931	capture	CapturesNothing
+n	837	scoping	Scoped
+a	986	1	d
+a	986	1	dr
+a	986	1	dg
+a	986	1	db
+a	986	1	da
+a	837	capture	CapturesNothing
+a	822	capture	CapturesNothing
+n	620	statements	Return
+n	987	1	Binary
+a	988	1	Subtract
+n	988	2	Name
+a	989	1	to
+a	989	2	Local	0	5
+a	989	3	224	9
+n	988	3	Name
+a	990	1	from
+a	990	2	Local	0	4
+a	990	3	224	14
+a	988	4	224	12
+a	620	capture	CapturesNothing
+a	620	at	192	1
+a	619	2	Local	0	13
+n	1	statements	FunctionDeclaration
+n	991	1	FunctionDefinition
+a	992	name	fill_polygon
+a	992	parameters	p
+a	992	parameters	w
+a	992	parameters	h
+a	992	parameters	px
+n	992	binding	Plain
+a	992	parameter_type	0	Poly
+a	992	parameter_type	1	i64
+a	992	parameter_type	2	i64
+a	992	parameter_type	3	Pixel[]
+a	992	parameter_hold	3	inout
+a	992	result	i64
+a	992	names	p
+a	992	names	w
+a	992	names	h
+a	992	names	px
+a	992	names	edges
+a	992	names	top
+a	992	names	bottom
+a	992	names	field
+a	992	names	et
+a	992	names	y0
+a	992	names	y1
+a	992	names	a
+a	992	names	alpha
+a	992	names	r
+a	992	names	g
+a	992	names	b
+a	992	names	filled
+a	992	names	xs
+a	992	names	ws
+n	992	statements	Declare
+a	994	1	Const
+n	994	2	Declarator
+n	995	pattern	Leaf
+n	996	1	ToName
+a	997	1	edges
+a	997	2	Local	0	4
+a	997	3	234	8
+a	995	written	Sub[]
+n	995	init	Initialized
+n	998	1	Call
+n	999	1	Name
+a	1000	1	edge_setup
+a	1000	2	Local	1	6
+a	1000	3	234	23
+n	999	2	Single
+n	1001	1	Member
+n	1002	1	Name
+a	1003	1	p
+a	1003	2	Local	0	0
+a	1003	3	234	34
+a	1002	2	pts
+a	1002	3	234	35
+a	999	3	234	33
+a	995	at	234	8
+n	992	statements	If
+n	1004	1	Binary
+a	1005	1	StrictEqual
+n	1005	2	Member
+n	1006	1	Name
+a	1007	1	edges
+a	1007	2	Local	0	4
+a	1007	3	235	6
+a	1006	2	length
+a	1006	3	235	11
 n	1005	3	Number
-a	1007	1	3ff0000000000000
-a	1007	2	Integer
-a	1005	4	246	35
-a	998	4	246	3
-n	957	scoping	Unscoped
-a	957	capture	CapturesNothing
-a	952	capture	CapturesNothing
-a	952	at	240	13
-n	901	statements	Declare
-a	1009	1	Let
-n	1009	2	Declarator
-n	1010	pattern	Leaf
-n	1011	1	ToName
-a	1012	1	y0
-a	1012	2	Local	0	9
-a	1012	3	249	6
-a	1010	written	i64
-n	1010	init	Initialized
-n	1013	1	Call
-n	1014	1	Name
-a	1015	1	ceil_div
-a	1015	2	Local	1	4
-a	1015	3	249	16
-n	1014	2	Single
-n	1016	1	Binary
-a	1017	1	Subtract
-n	1017	2	Name
-a	1018	1	top
-a	1018	2	Local	0	5
-a	1018	3	249	25
-n	1017	3	Name
-a	1019	1	RASTER_HALF
-a	1019	2	Local	1	1
-a	1019	3	249	31
-a	1017	4	249	29
-n	1014	2	Single
-n	1020	1	Name
-a	1021	1	RASTER_SUB
-a	1021	2	Local	1	0
-a	1021	3	249	44
-a	1014	3	249	24
-a	1010	at	249	6
-n	901	statements	Declare
-a	1022	1	Let
-n	1022	2	Declarator
-n	1023	pattern	Leaf
-n	1024	1	ToName
-a	1025	1	y1
-a	1025	2	Local	0	10
-a	1025	3	250	6
-a	1023	written	i64
-n	1023	init	Initialized
-n	1026	1	Call
+a	1008	1	0000000000000000
+a	1008	2	Integer
+a	1005	4	235	19
+n	1004	2	Return
+n	1009	1	Number
+a	1010	1	0000000000000000
+a	1010	2	Integer
+n	1004	3	Empty
+n	992	statements	Declare
+a	1012	1	Let
+n	1012	2	Declarator
+n	1013	pattern	Leaf
+n	1014	1	ToName
+a	1015	1	top
+a	1015	2	Local	0	5
+a	1015	3	236	6
+a	1013	written	Sub
+n	1013	init	Initialized
+n	1016	1	Index
+n	1017	1	Name
+a	1018	1	edges
+a	1018	2	Local	0	4
+a	1018	3	236	17
+n	1017	2	Number
+a	1019	1	3ff0000000000000
+a	1019	2	Integer
+a	1017	3	236	22
+a	1013	at	236	6
+n	992	statements	Declare
+a	1020	1	Let
+n	1020	2	Declarator
+n	1021	pattern	Leaf
+n	1022	1	ToName
+a	1023	1	bottom
+a	1023	2	Local	0	6
+a	1023	3	237	6
+a	1021	written	Sub
+n	1021	init	Initialized
+n	1024	1	Binary
+a	1025	1	Add
+n	1025	2	Name
+a	1026	1	top
+a	1026	2	Local	0	5
+a	1026	3	237	20
+n	1025	3	Index
 n	1027	1	Name
-a	1028	1	ceil_div
-a	1028	2	Local	1	4
-a	1028	3	250	16
-n	1027	2	Single
-n	1029	1	Binary
-a	1030	1	Subtract
-n	1030	2	Name
-a	1031	1	bottom
-a	1031	2	Local	0	6
-a	1031	3	250	25
-n	1030	3	Name
-a	1032	1	RASTER_HALF
-a	1032	2	Local	1	1
-a	1032	3	250	34
-a	1030	4	250	32
-n	1027	2	Single
-n	1033	1	Name
-a	1034	1	RASTER_SUB
-a	1034	2	Local	1	0
-a	1034	3	250	47
-a	1027	3	250	24
-a	1023	at	250	6
-n	901	statements	If
-n	1035	1	Binary
-a	1036	1	Less
-n	1036	2	Name
-a	1037	1	y0
-a	1037	2	Local	0	9
-a	1037	3	251	6
-n	1036	3	Number
-a	1038	1	0000000000000000
-a	1038	2	Integer
-a	1036	4	251	9
-n	1035	2	Expression
-n	1039	1	Assign
-n	1040	1	ToName
-a	1041	1	y0
-a	1041	2	Local	0	9
-a	1041	3	251	14
-a	1040	2	Set
-n	1040	3	Number
-a	1042	1	0000000000000000
-a	1042	2	Integer
-a	1040	4	251	14
-n	1035	3	Empty
-n	901	statements	If
-n	1044	1	Binary
-a	1045	1	Greater
-n	1045	2	Name
-a	1046	1	y1
-a	1046	2	Local	0	10
-a	1046	3	252	6
-n	1045	3	Name
-a	1047	1	h
-a	1047	2	Local	0	2
-a	1047	3	252	11
-a	1045	4	252	9
-n	1044	2	Expression
-n	1048	1	Assign
-n	1049	1	ToName
-a	1050	1	y1
-a	1050	2	Local	0	10
-a	1050	3	252	14
-a	1049	2	Set
-n	1049	3	Name
-a	1051	1	h
-a	1051	2	Local	0	2
-a	1051	3	252	19
-a	1049	4	252	14
-n	1044	3	Empty
-n	901	statements	Declare
-a	1053	1	Const
-n	1053	2	Declarator
-n	1054	pattern	Leaf
-n	1055	1	ToName
-a	1056	1	a
-a	1056	2	Local	0	11
-a	1056	3	253	8
-a	1054	written	number
-n	1054	init	Initialized
-n	1057	1	Call
-n	1058	1	Name
-a	1059	1	math_round
-a	1059	2	Global	17
-a	1059	3	253	20
-n	1058	2	Single
-n	1060	1	Binary
-a	1061	1	Multiply
-n	1061	2	Member
-n	1062	1	Name
-a	1063	1	p
-a	1063	2	Local	0	0
-a	1063	3	253	31
-a	1062	2	a
-a	1062	3	253	32
-n	1061	3	Number
-a	1064	1	406fe00000000000
-a	1064	2	Integer
-a	1061	4	253	35
-a	1058	3	253	30
-a	1054	at	253	8
-n	901	statements	If
-n	1065	1	Binary
-a	1066	1	LessOrEqual
-n	1066	2	Name
-a	1067	1	a
-a	1067	2	Local	0	11
-a	1067	3	254	6
-n	1066	3	Number
-a	1068	1	0000000000000000
-a	1068	2	Integer
-a	1066	4	254	8
-n	1065	2	Return
-n	1069	1	Number
-a	1070	1	0000000000000000
-a	1070	2	Integer
-n	1065	3	Empty
-n	901	statements	Declare
-a	1072	1	Const
-n	1072	2	Declarator
-n	1073	pattern	Leaf
-n	1074	1	ToName
-a	1075	1	alpha
-a	1075	2	Local	0	12
-a	1075	3	255	8
-a	1073	written	Byte
-n	1073	init	Initialized
-n	1076	1	Call
-n	1077	1	Name
-a	1078	1	byte_clamped
-a	1078	2	Local	1	12
-a	1078	3	255	22
-n	1077	2	Single
-n	1079	1	Conditional
-n	1080	1	Binary
-a	1081	1	Greater
-n	1081	2	Name
-a	1082	1	a
-a	1082	2	Local	0	11
-a	1082	3	255	35
-n	1081	3	Number
-a	1083	1	406fe00000000000
-a	1083	2	Integer
-a	1081	4	255	37
-n	1080	2	Number
-a	1084	1	406fe00000000000
-a	1084	2	Integer
-n	1080	3	Call
-n	1085	1	Name
-a	1086	1	to_i32
-a	1086	2	Undeclared
-a	1086	3	255	51
-n	1085	2	Single
-n	1087	1	Name
-a	1088	1	a
-a	1088	2	Local	0	11
-a	1088	3	255	58
-a	1085	3	255	57
-a	1077	3	255	34
-a	1073	at	255	8
-n	901	statements	Declare
-a	1089	1	Const
-n	1089	2	Declarator
-n	1090	pattern	Leaf
-n	1091	1	ToName
-a	1092	1	r
-a	1092	2	Local	0	13
-a	1092	3	256	8
-a	1090	written	Byte
-n	1090	init	Initialized
-n	1093	1	Call
-n	1094	1	Name
-a	1095	1	byte_clamped
-a	1095	2	Local	1	12
-a	1095	3	256	18
-n	1094	2	Single
-n	1096	1	Call
-n	1097	1	Name
-a	1098	1	to_i32
-a	1098	2	Undeclared
-a	1098	3	256	31
-n	1097	2	Single
-n	1099	1	Member
-n	1100	1	Name
-a	1101	1	p
-a	1101	2	Local	0	0
-a	1101	3	256	38
-a	1100	2	r
-a	1100	3	256	39
-a	1097	3	256	37
-a	1094	3	256	30
-a	1090	at	256	8
-n	901	statements	Declare
-a	1102	1	Const
-n	1102	2	Declarator
-n	1103	pattern	Leaf
-n	1104	1	ToName
-a	1105	1	g
-a	1105	2	Local	0	14
-a	1105	3	257	8
-a	1103	written	Byte
-n	1103	init	Initialized
-n	1106	1	Call
-n	1107	1	Name
-a	1108	1	byte_clamped
-a	1108	2	Local	1	12
-a	1108	3	257	18
-n	1107	2	Single
-n	1109	1	Call
-n	1110	1	Name
-a	1111	1	to_i32
-a	1111	2	Undeclared
-a	1111	3	257	31
-n	1110	2	Single
-n	1112	1	Member
-n	1113	1	Name
-a	1114	1	p
-a	1114	2	Local	0	0
-a	1114	3	257	38
-a	1113	2	g
-a	1113	3	257	39
-a	1110	3	257	37
-a	1107	3	257	30
-a	1103	at	257	8
-n	901	statements	Declare
-a	1115	1	Const
-n	1115	2	Declarator
-n	1116	pattern	Leaf
-n	1117	1	ToName
-a	1118	1	b
-a	1118	2	Local	0	15
-a	1118	3	258	8
-a	1116	written	Byte
-n	1116	init	Initialized
-n	1119	1	Call
-n	1120	1	Name
-a	1121	1	byte_clamped
-a	1121	2	Local	1	12
-a	1121	3	258	18
-n	1120	2	Single
-n	1122	1	Call
-n	1123	1	Name
-a	1124	1	to_i32
-a	1124	2	Undeclared
-a	1124	3	258	31
-n	1123	2	Single
-n	1125	1	Member
-n	1126	1	Name
-a	1127	1	p
-a	1127	2	Local	0	0
-a	1127	3	258	38
-a	1126	2	b
-a	1126	3	258	39
-a	1123	3	258	37
-a	1120	3	258	30
-a	1116	at	258	8
-n	901	statements	Declare
-a	1128	1	Let
-n	1128	2	Declarator
-n	1129	pattern	Leaf
-n	1130	1	ToName
-a	1131	1	filled
-a	1131	2	Local	0	16
-a	1131	3	259	6
-a	1129	written	i64
-n	1129	init	Initialized
-n	1132	1	Number
+a	1028	1	edges
+a	1028	2	Local	0	4
+a	1028	3	237	26
+n	1027	2	Number
+a	1029	1	4008000000000000
+a	1029	2	Integer
+a	1027	3	237	31
+a	1025	4	237	24
+a	1021	at	237	6
+n	992	statements	Declare
+a	1030	1	Let
+n	1030	2	Declarator
+n	1031	pattern	Leaf
+n	1032	1	ToName
+a	1033	1	field
+a	1033	2	Local	0	7
+a	1033	3	238	6
+a	1031	written	i64
+n	1031	init	Initialized
+n	1034	1	Number
+a	1035	1	0000000000000000
+a	1035	2	Integer
+a	1031	at	238	6
+n	992	statements	Declare
+a	1036	1	Let
+n	1036	2	Declarator
+n	1037	pattern	Leaf
+n	1038	1	ToName
+a	1039	1	et
+a	1039	2	Local	0	8
+a	1039	3	239	6
+a	1037	written	Sub
+n	1037	init	Initialized
+n	1040	1	Number
+a	1041	1	0000000000000000
+a	1041	2	Integer
+a	1037	at	239	6
+n	992	statements	ForOf
+n	1042	1	ForOfLoop
+a	1043	binding	Const
+n	1043	pattern	Leaf
+n	1044	1	ToName
+a	1045	1	v
+a	1045	2	Local	0	0
+a	1045	3	240	13
+a	1043	names	v
+n	1043	iterable	Name
+a	1046	1	edges
+a	1046	2	Local	0	4
+a	1046	3	240	18
+n	1043	body	BlockStatement
+n	1047	1	Block
+n	1048	statements	If
+n	1049	1	Binary
+a	1050	1	StrictEqual
+n	1050	2	Name
+a	1051	1	field
+a	1051	2	Local	1	7
+a	1051	3	241	7
+n	1050	3	Number
+a	1052	1	3ff0000000000000
+a	1052	2	Integer
+a	1050	4	241	13
+n	1049	2	Expression
+n	1053	1	Assign
+n	1054	1	ToName
+a	1055	1	et
+a	1055	2	Local	1	8
+a	1055	3	241	20
+a	1054	2	Set
+n	1054	3	Name
+a	1056	1	v
+a	1056	2	Local	0	0
+a	1056	3	241	25
+a	1054	4	241	20
+n	1049	3	Empty
+n	1048	statements	If
+n	1058	1	Binary
+a	1059	1	StrictEqual
+n	1059	2	Name
+a	1060	1	field
+a	1060	2	Local	1	7
+a	1060	3	242	7
+n	1059	3	Number
+a	1061	1	4008000000000000
+a	1061	2	Integer
+a	1059	4	242	13
+n	1058	2	BlockStatement
+n	1062	1	Block
+n	1063	statements	If
+n	1064	1	Binary
+a	1065	1	Less
+n	1065	2	Name
+a	1066	1	et
+a	1066	2	Local	1	8
+a	1066	3	243	8
+n	1065	3	Name
+a	1067	1	top
+a	1067	2	Local	1	5
+a	1067	3	243	13
+a	1065	4	243	11
+n	1064	2	Expression
+n	1068	1	Assign
+n	1069	1	ToName
+a	1070	1	top
+a	1070	2	Local	1	5
+a	1070	3	243	18
+a	1069	2	Set
+n	1069	3	Name
+a	1071	1	et
+a	1071	2	Local	1	8
+a	1071	3	243	24
+a	1069	4	243	18
+n	1064	3	Empty
+n	1063	statements	If
+n	1073	1	Binary
+a	1074	1	Greater
+n	1074	2	Binary
+a	1075	1	Add
+n	1075	2	Name
+a	1076	1	et
+a	1076	2	Local	1	8
+a	1076	3	244	8
+n	1075	3	Name
+a	1077	1	v
+a	1077	2	Local	0	0
+a	1077	3	244	13
+a	1075	4	244	11
+n	1074	3	Name
+a	1078	1	bottom
+a	1078	2	Local	1	6
+a	1078	3	244	17
+a	1074	4	244	15
+n	1073	2	Expression
+n	1079	1	Assign
+n	1080	1	ToName
+a	1081	1	bottom
+a	1081	2	Local	1	6
+a	1081	3	244	25
+a	1080	2	Set
+n	1080	3	Binary
+a	1082	1	Add
+n	1082	2	Name
+a	1083	1	et
+a	1083	2	Local	1	8
+a	1083	3	244	34
+n	1082	3	Name
+a	1084	1	v
+a	1084	2	Local	0	0
+a	1084	3	244	39
+a	1082	4	244	37
+a	1080	4	244	25
+n	1073	3	Empty
+n	1063	scoping	Unscoped
+a	1063	capture	CapturesNothing
+n	1058	3	Empty
+n	1048	statements	Expression
+n	1088	1	Assign
+n	1089	1	ToName
+a	1090	1	field
+a	1090	2	Local	1	7
+a	1090	3	246	3
+a	1089	2	Set
+n	1089	3	Conditional
+n	1091	1	Binary
+a	1092	1	StrictEqual
+n	1092	2	Name
+a	1093	1	field
+a	1093	2	Local	1	7
+a	1093	3	246	11
+n	1092	3	Number
+a	1094	1	4010000000000000
+a	1094	2	Integer
+a	1092	4	246	17
+n	1091	2	Number
+a	1095	1	0000000000000000
+a	1095	2	Integer
+n	1091	3	Binary
+a	1096	1	Add
+n	1096	2	Name
+a	1097	1	field
+a	1097	2	Local	1	7
+a	1097	3	246	29
+n	1096	3	Number
+a	1098	1	3ff0000000000000
+a	1098	2	Integer
+a	1096	4	246	35
+a	1089	4	246	3
+n	1048	scoping	Unscoped
+a	1048	capture	CapturesNothing
+a	1043	capture	CapturesNothing
+a	1043	at	240	13
+n	992	statements	Declare
+a	1100	1	Let
+n	1100	2	Declarator
+n	1101	pattern	Leaf
+n	1102	1	ToName
+a	1103	1	y0
+a	1103	2	Local	0	9
+a	1103	3	249	6
+a	1101	written	i64
+n	1101	init	Initialized
+n	1104	1	Call
+n	1105	1	Name
+a	1106	1	ceil_div
+a	1106	2	Local	1	4
+a	1106	3	249	16
+n	1105	2	Single
+n	1107	1	Binary
+a	1108	1	Subtract
+n	1108	2	Name
+a	1109	1	top
+a	1109	2	Local	0	5
+a	1109	3	249	25
+n	1108	3	Name
+a	1110	1	RASTER_HALF
+a	1110	2	Local	1	1
+a	1110	3	249	31
+a	1108	4	249	29
+n	1105	2	Single
+n	1111	1	Name
+a	1112	1	RASTER_SUB
+a	1112	2	Local	1	0
+a	1112	3	249	44
+a	1105	3	249	24
+a	1101	at	249	6
+n	992	statements	Declare
+a	1113	1	Let
+n	1113	2	Declarator
+n	1114	pattern	Leaf
+n	1115	1	ToName
+a	1116	1	y1
+a	1116	2	Local	0	10
+a	1116	3	250	6
+a	1114	written	i64
+n	1114	init	Initialized
+n	1117	1	Call
+n	1118	1	Name
+a	1119	1	ceil_div
+a	1119	2	Local	1	4
+a	1119	3	250	16
+n	1118	2	Single
+n	1120	1	Binary
+a	1121	1	Subtract
+n	1121	2	Name
+a	1122	1	bottom
+a	1122	2	Local	0	6
+a	1122	3	250	25
+n	1121	3	Name
+a	1123	1	RASTER_HALF
+a	1123	2	Local	1	1
+a	1123	3	250	34
+a	1121	4	250	32
+n	1118	2	Single
+n	1124	1	Name
+a	1125	1	RASTER_SUB
+a	1125	2	Local	1	0
+a	1125	3	250	47
+a	1118	3	250	24
+a	1114	at	250	6
+n	992	statements	If
+n	1126	1	Binary
+a	1127	1	Less
+n	1127	2	Name
+a	1128	1	y0
+a	1128	2	Local	0	9
+a	1128	3	251	6
+n	1127	3	Number
+a	1129	1	0000000000000000
+a	1129	2	Integer
+a	1127	4	251	9
+n	1126	2	Expression
+n	1130	1	Assign
+n	1131	1	ToName
+a	1132	1	y0
+a	1132	2	Local	0	9
+a	1132	3	251	14
+a	1131	2	Set
+n	1131	3	Number
 a	1133	1	0000000000000000
 a	1133	2	Integer
-a	1129	at	259	6
-n	901	statements	DeclareOwned
-a	1134	1	Let
-n	1134	2	Declarator
-n	1135	pattern	Leaf
-n	1136	1	ToName
-a	1137	1	xs
-a	1137	2	Local	0	17
-a	1137	3	260	10
-a	1135	written	Sub[]
-n	1135	init	Initialized
-n	1138	1	ArrayLit
-a	1139	2	260	22
-a	1135	at	260	10
-n	901	statements	DeclareOwned
-a	1140	1	Let
-n	1140	2	Declarator
-n	1141	pattern	Leaf
-n	1142	1	ToName
-a	1143	1	ws
-a	1143	2	Local	0	18
-a	1143	3	261	10
-a	1141	written	i32[]
-n	1141	init	Initialized
-n	1144	1	ArrayLit
-a	1145	2	261	22
-a	1141	at	261	10
-n	901	statements	For
-n	1146	1	ForLoop
-a	1147	names	y
-n	1147	init	Declare
-a	1148	1	Let
-n	1148	2	Declarator
-n	1149	pattern	Leaf
-n	1150	1	ToName
-a	1151	1	y
-a	1151	2	Local	0	0
-a	1151	3	262	11
-a	1149	written	i64
-n	1149	init	Initialized
-n	1152	1	Name
-a	1153	1	y0
-a	1153	2	Local	1	9
-a	1153	3	262	20
-a	1149	at	262	11
-n	1147	test	Tested
-n	1154	1	Binary
-a	1155	1	Less
-n	1155	2	Name
-a	1156	1	y
-a	1156	2	Local	0	0
-a	1156	3	262	24
-n	1155	3	Name
-a	1157	1	y1
-a	1157	2	Local	1	10
-a	1157	3	262	28
-a	1155	4	262	26
-n	1147	update	Updated
-n	1158	1	Update
-n	1159	1	ToName
-a	1160	1	y
-a	1160	2	Local	0	0
-a	1160	3	262	34
-a	1159	2	Increment
-a	1159	3	262	32
-n	1147	body	BlockStatement
-n	1161	1	Block
-n	1162	statements	Declare
+a	1131	4	251	14
+n	1126	3	Empty
+n	992	statements	If
+n	1135	1	Binary
+a	1136	1	Greater
+n	1136	2	Name
+a	1137	1	y1
+a	1137	2	Local	0	10
+a	1137	3	252	6
+n	1136	3	Name
+a	1138	1	h
+a	1138	2	Local	0	2
+a	1138	3	252	11
+a	1136	4	252	9
+n	1135	2	Expression
+n	1139	1	Assign
+n	1140	1	ToName
+a	1141	1	y1
+a	1141	2	Local	0	10
+a	1141	3	252	14
+a	1140	2	Set
+n	1140	3	Name
+a	1142	1	h
+a	1142	2	Local	0	2
+a	1142	3	252	19
+a	1140	4	252	14
+n	1135	3	Empty
+n	992	statements	Declare
+a	1144	1	Const
+n	1144	2	Declarator
+n	1145	pattern	Leaf
+n	1146	1	ToName
+a	1147	1	a
+a	1147	2	Local	0	11
+a	1147	3	253	8
+a	1145	written	number
+n	1145	init	Initialized
+n	1148	1	Call
+n	1149	1	Name
+a	1150	1	math_round
+a	1150	2	Global	17
+a	1150	3	253	20
+n	1149	2	Single
+n	1151	1	Binary
+a	1152	1	Multiply
+n	1152	2	Member
+n	1153	1	Name
+a	1154	1	p
+a	1154	2	Local	0	0
+a	1154	3	253	31
+a	1153	2	a
+a	1153	3	253	32
+n	1152	3	Number
+a	1155	1	406fe00000000000
+a	1155	2	Integer
+a	1152	4	253	35
+a	1149	3	253	30
+a	1145	at	253	8
+n	992	statements	If
+n	1156	1	Binary
+a	1157	1	LessOrEqual
+n	1157	2	Name
+a	1158	1	a
+a	1158	2	Local	0	11
+a	1158	3	254	6
+n	1157	3	Number
+a	1159	1	0000000000000000
+a	1159	2	Integer
+a	1157	4	254	8
+n	1156	2	Return
+n	1160	1	Number
+a	1161	1	0000000000000000
+a	1161	2	Integer
+n	1156	3	Empty
+n	992	statements	Declare
 a	1163	1	Const
 n	1163	2	Declarator
 n	1164	pattern	Leaf
 n	1165	1	ToName
-a	1166	1	m
-a	1166	2	Local	0	0
-a	1166	3	263	9
-a	1164	written	i64
+a	1166	1	alpha
+a	1166	2	Local	0	12
+a	1166	3	255	8
+a	1164	written	Byte
 n	1164	init	Initialized
 n	1167	1	Call
 n	1168	1	Name
-a	1169	1	row_crossings
-a	1169	2	Local	3	9
-a	1169	3	263	18
+a	1169	1	byte_clamped
+a	1169	2	Local	1	12
+a	1169	3	255	22
 n	1168	2	Single
-n	1170	1	Name
-a	1171	1	edges
-a	1171	2	Local	2	4
-a	1171	3	263	32
-n	1168	2	Single
-n	1172	1	Binary
-a	1173	1	Add
-n	1173	2	Binary
-a	1174	1	Multiply
-n	1174	2	Name
-a	1175	1	y
-a	1175	2	Local	1	0
-a	1175	3	263	39
-n	1174	3	Name
-a	1176	1	RASTER_SUB
-a	1176	2	Local	3	0
-a	1176	3	263	43
-a	1174	4	263	41
-n	1173	3	Name
-a	1177	1	RASTER_HALF
-a	1177	2	Local	3	1
-a	1177	3	263	56
-a	1173	4	263	54
-n	1168	2	InoutArgument
+n	1170	1	Conditional
+n	1171	1	Binary
+a	1172	1	Greater
+n	1172	2	Name
+a	1173	1	a
+a	1173	2	Local	0	11
+a	1173	3	255	35
+n	1172	3	Number
+a	1174	1	406fe00000000000
+a	1174	2	Integer
+a	1172	4	255	37
+n	1171	2	Number
+a	1175	1	406fe00000000000
+a	1175	2	Integer
+n	1171	3	Call
+n	1176	1	Name
+a	1177	1	to_i32
+a	1177	2	Undeclared
+a	1177	3	255	51
+n	1176	2	Single
 n	1178	1	Name
-a	1179	1	xs
-a	1179	2	Local	2	17
-a	1179	3	263	75
-n	1168	2	InoutArgument
-n	1180	1	Name
-a	1181	1	ws
-a	1181	2	Local	2	18
-a	1181	3	263	85
-a	1168	3	263	31
-a	1164	at	263	9
-n	1162	statements	Declare
-a	1182	1	Let
-n	1182	2	Declarator
-n	1183	pattern	Leaf
-n	1184	1	ToName
-a	1185	1	winding
-a	1185	2	Local	0	1
-a	1185	3	264	7
-a	1183	written	i32
-n	1183	init	Initialized
-n	1186	1	Number
-a	1187	1	0000000000000000
-a	1187	2	Integer
-a	1183	at	264	7
-n	1162	statements	Declare
-a	1188	1	Let
-n	1188	2	Declarator
-n	1189	pattern	Leaf
-n	1190	1	ToName
-a	1191	1	from
-a	1191	2	Local	0	2
-a	1191	3	265	7
-a	1189	written	Sub
-n	1189	init	Initialized
-n	1192	1	Number
-a	1193	1	0000000000000000
-a	1193	2	Integer
-a	1189	at	265	7
-n	1162	statements	For
-n	1194	1	ForLoop
-a	1195	names	c
-n	1195	init	Declare
-a	1196	1	Let
-n	1196	2	Declarator
-n	1197	pattern	Leaf
-n	1198	1	ToName
-a	1199	1	c
-a	1199	2	Local	0	0
-a	1199	3	266	12
-a	1197	written	i64
-n	1197	init	Initialized
-n	1200	1	Number
-a	1201	1	0000000000000000
-a	1201	2	Integer
-a	1197	at	266	12
-n	1195	test	Tested
-n	1202	1	Binary
-a	1203	1	Less
-n	1203	2	Name
-a	1204	1	c
-a	1204	2	Local	0	0
-a	1204	3	266	24
-n	1203	3	Name
-a	1205	1	m
-a	1205	2	Local	1	0
-a	1205	3	266	28
-a	1203	4	266	26
-n	1195	update	Updated
-n	1206	1	Update
-n	1207	1	ToName
-a	1208	1	c
-a	1208	2	Local	0	0
-a	1208	3	266	33
-a	1207	2	Increment
-a	1207	3	266	31
-n	1195	body	BlockStatement
-n	1209	1	Block
-n	1210	statements	Declare
-a	1211	1	Const
-n	1211	2	Declarator
-n	1212	pattern	Leaf
-n	1213	1	ToName
-a	1214	1	x
-a	1214	2	Local	0	0
-a	1214	3	267	10
-a	1212	written	Sub
-n	1212	init	Initialized
-n	1215	1	Index
-n	1216	1	Name
-a	1217	1	xs
-a	1217	2	Local	4	17
-a	1217	3	267	19
-n	1216	2	Name
-a	1218	1	c
-a	1218	2	Local	1	0
-a	1218	3	267	22
-a	1216	3	267	21
-a	1212	at	267	10
-n	1210	statements	If
-n	1219	1	Logical
-a	1220	1	And
-n	1220	2	Binary
-a	1221	1	Greater
-n	1221	2	Name
-a	1222	1	c
-a	1222	2	Local	1	0
-a	1222	3	268	8
-n	1221	3	Number
-a	1223	1	0000000000000000
-a	1223	2	Integer
-a	1221	4	268	10
-n	1220	3	Binary
-a	1224	1	StrictNotEqual
-n	1224	2	Name
-a	1225	1	winding
-a	1225	2	Local	2	1
-a	1225	3	268	17
-n	1224	3	Number
-a	1226	1	0000000000000000
-a	1226	2	Integer
-a	1224	4	268	25
-n	1219	2	BlockStatement
-n	1227	1	Block
-n	1228	statements	Declare
-a	1229	1	Let
-n	1229	2	Declarator
-n	1230	pattern	Leaf
-n	1231	1	ToName
-a	1232	1	x0
-a	1232	2	Local	0	0
-a	1232	3	270	9
-a	1230	written	Sub
-n	1230	init	Initialized
-n	1233	1	Name
-a	1234	1	from
-a	1234	2	Local	3	2
-a	1234	3	270	19
-a	1230	at	270	9
-n	1228	statements	If
-n	1235	1	Binary
-a	1236	1	Less
-n	1236	2	Name
-a	1237	1	x0
-a	1237	2	Local	0	0
-a	1237	3	271	9
-n	1236	3	Number
-a	1238	1	0000000000000000
-a	1238	2	Integer
-a	1236	4	271	12
-n	1235	2	Expression
-n	1239	1	Assign
-n	1240	1	ToName
-a	1241	1	x0
-a	1241	2	Local	0	0
-a	1241	3	271	17
-a	1240	2	Set
-n	1240	3	Number
-a	1242	1	0000000000000000
-a	1242	2	Integer
-a	1240	4	271	17
-n	1235	3	Empty
-n	1228	statements	Declare
-a	1244	1	Let
-n	1244	2	Declarator
-n	1245	pattern	Leaf
-n	1246	1	ToName
-a	1247	1	x1
-a	1247	2	Local	0	1
-a	1247	3	272	9
-a	1245	written	Sub
-n	1245	init	Initialized
-n	1248	1	Name
-a	1249	1	x
-a	1249	2	Local	1	0
-a	1249	3	272	19
-a	1245	at	272	9
-n	1228	statements	If
-n	1250	1	Binary
-a	1251	1	Greater
-n	1251	2	Name
-a	1252	1	x1
-a	1252	2	Local	0	1
-a	1252	3	273	9
-n	1251	3	Name
-a	1253	1	w
-a	1253	2	Local	5	1
-a	1253	3	273	14
-a	1251	4	273	12
-n	1250	2	Expression
-n	1254	1	Assign
-n	1255	1	ToName
-a	1256	1	x1
-a	1256	2	Local	0	1
-a	1256	3	273	17
-a	1255	2	Set
-n	1255	3	Name
-a	1257	1	w
-a	1257	2	Local	5	1
-a	1257	3	273	22
-a	1255	4	273	17
-n	1250	3	Empty
-n	1228	statements	If
-n	1259	1	Binary
-a	1260	1	Less
-n	1260	2	Name
-a	1261	1	x0
-a	1261	2	Local	0	0
-a	1261	3	274	9
-n	1260	3	Name
-a	1262	1	x1
-a	1262	2	Local	0	1
-a	1262	3	274	14
-a	1260	4	274	12
-n	1259	2	Expression
-n	1263	1	Assign
-n	1264	1	ToName
-a	1265	1	filled
-a	1265	2	Local	5	16
-a	1265	3	274	18
-a	1264	2	Combine	Add
-n	1264	3	Call
-n	1266	1	Name
-a	1267	1	span_fill
-a	1267	2	Local	6	13
-a	1267	3	274	28
-n	1266	2	InoutArgument
-n	1268	1	Name
-a	1269	1	px
-a	1269	2	Local	5	3
-a	1269	3	274	44
-n	1266	2	Single
-n	1270	1	Name
-a	1271	1	w
-a	1271	2	Local	5	1
-a	1271	3	274	48
-n	1266	2	Single
-n	1272	1	Name
-a	1273	1	h
-a	1273	2	Local	5	2
-a	1273	3	274	51
-n	1266	2	Single
-n	1274	1	Name
-a	1275	1	y
-a	1275	2	Local	4	0
-a	1275	3	274	54
-n	1266	2	Single
-n	1276	1	Name
-a	1277	1	x0
-a	1277	2	Local	0	0
-a	1277	3	274	57
-n	1266	2	Single
-n	1278	1	Name
-a	1279	1	x1
-a	1279	2	Local	0	1
-a	1279	3	274	61
-n	1266	2	Single
-n	1280	1	Name
-a	1281	1	r
-a	1281	2	Local	5	13
-a	1281	3	274	65
-n	1266	2	Single
-n	1282	1	Name
-a	1283	1	g
-a	1283	2	Local	5	14
-a	1283	3	274	68
-n	1266	2	Single
-n	1284	1	Name
-a	1285	1	b
-a	1285	2	Local	5	15
-a	1285	3	274	71
-n	1266	2	Single
-n	1286	1	Name
-a	1287	1	alpha
-a	1287	2	Local	5	12
-a	1287	3	274	74
-n	1266	2	Single
-n	1288	1	Member
-n	1289	1	Name
-a	1290	1	p
-a	1290	2	Local	5	0
-a	1290	3	274	81
-a	1289	2	add
-a	1289	3	274	82
-a	1266	3	274	37
-a	1264	4	274	18
-n	1259	3	Empty
-n	1228	scoping	Scoped
-a	1292	1	x0
-a	1292	1	x1
-a	1228	capture	CapturesNothing
-n	1219	3	Empty
-n	1210	statements	Expression
-n	1294	1	Assign
-n	1295	1	ToName
-a	1296	1	winding
-a	1296	2	Local	2	1
-a	1296	3	276	4
-a	1295	2	Combine	Add
-n	1295	3	Index
-n	1297	1	Name
-a	1298	1	ws
-a	1298	2	Local	4	18
-a	1298	3	276	15
-n	1297	2	Name
+a	1179	1	a
+a	1179	2	Local	0	11
+a	1179	3	255	58
+a	1176	3	255	57
+a	1168	3	255	34
+a	1164	at	255	8
+n	992	statements	Declare
+a	1180	1	Const
+n	1180	2	Declarator
+n	1181	pattern	Leaf
+n	1182	1	ToName
+a	1183	1	r
+a	1183	2	Local	0	13
+a	1183	3	256	8
+a	1181	written	Byte
+n	1181	init	Initialized
+n	1184	1	Call
+n	1185	1	Name
+a	1186	1	byte_clamped
+a	1186	2	Local	1	12
+a	1186	3	256	18
+n	1185	2	Single
+n	1187	1	Call
+n	1188	1	Name
+a	1189	1	to_i32
+a	1189	2	Undeclared
+a	1189	3	256	31
+n	1188	2	Single
+n	1190	1	Member
+n	1191	1	Name
+a	1192	1	p
+a	1192	2	Local	0	0
+a	1192	3	256	38
+a	1191	2	r
+a	1191	3	256	39
+a	1188	3	256	37
+a	1185	3	256	30
+a	1181	at	256	8
+n	992	statements	Declare
+a	1193	1	Const
+n	1193	2	Declarator
+n	1194	pattern	Leaf
+n	1195	1	ToName
+a	1196	1	g
+a	1196	2	Local	0	14
+a	1196	3	257	8
+a	1194	written	Byte
+n	1194	init	Initialized
+n	1197	1	Call
+n	1198	1	Name
+a	1199	1	byte_clamped
+a	1199	2	Local	1	12
+a	1199	3	257	18
+n	1198	2	Single
+n	1200	1	Call
+n	1201	1	Name
+a	1202	1	to_i32
+a	1202	2	Undeclared
+a	1202	3	257	31
+n	1201	2	Single
+n	1203	1	Member
+n	1204	1	Name
+a	1205	1	p
+a	1205	2	Local	0	0
+a	1205	3	257	38
+a	1204	2	g
+a	1204	3	257	39
+a	1201	3	257	37
+a	1198	3	257	30
+a	1194	at	257	8
+n	992	statements	Declare
+a	1206	1	Const
+n	1206	2	Declarator
+n	1207	pattern	Leaf
+n	1208	1	ToName
+a	1209	1	b
+a	1209	2	Local	0	15
+a	1209	3	258	8
+a	1207	written	Byte
+n	1207	init	Initialized
+n	1210	1	Call
+n	1211	1	Name
+a	1212	1	byte_clamped
+a	1212	2	Local	1	12
+a	1212	3	258	18
+n	1211	2	Single
+n	1213	1	Call
+n	1214	1	Name
+a	1215	1	to_i32
+a	1215	2	Undeclared
+a	1215	3	258	31
+n	1214	2	Single
+n	1216	1	Member
+n	1217	1	Name
+a	1218	1	p
+a	1218	2	Local	0	0
+a	1218	3	258	38
+a	1217	2	b
+a	1217	3	258	39
+a	1214	3	258	37
+a	1211	3	258	30
+a	1207	at	258	8
+n	992	statements	Declare
+a	1219	1	Let
+n	1219	2	Declarator
+n	1220	pattern	Leaf
+n	1221	1	ToName
+a	1222	1	filled
+a	1222	2	Local	0	16
+a	1222	3	259	6
+a	1220	written	i64
+n	1220	init	Initialized
+n	1223	1	Number
+a	1224	1	0000000000000000
+a	1224	2	Integer
+a	1220	at	259	6
+n	992	statements	DeclareOwned
+a	1225	1	Let
+n	1225	2	Declarator
+n	1226	pattern	Leaf
+n	1227	1	ToName
+a	1228	1	xs
+a	1228	2	Local	0	17
+a	1228	3	260	10
+a	1226	written	Sub[]
+n	1226	init	Initialized
+n	1229	1	ArrayLit
+a	1230	2	260	22
+a	1226	at	260	10
+n	992	statements	DeclareOwned
+a	1231	1	Let
+n	1231	2	Declarator
+n	1232	pattern	Leaf
+n	1233	1	ToName
+a	1234	1	ws
+a	1234	2	Local	0	18
+a	1234	3	261	10
+a	1232	written	i32[]
+n	1232	init	Initialized
+n	1235	1	ArrayLit
+a	1236	2	261	22
+a	1232	at	261	10
+n	992	statements	For
+n	1237	1	ForLoop
+a	1238	names	y
+n	1238	init	Declare
+a	1239	1	Let
+n	1239	2	Declarator
+n	1240	pattern	Leaf
+n	1241	1	ToName
+a	1242	1	y
+a	1242	2	Local	0	0
+a	1242	3	262	11
+a	1240	written	i64
+n	1240	init	Initialized
+n	1243	1	Name
+a	1244	1	y0
+a	1244	2	Local	1	9
+a	1244	3	262	20
+a	1240	at	262	11
+n	1238	test	Tested
+n	1245	1	Binary
+a	1246	1	Less
+n	1246	2	Name
+a	1247	1	y
+a	1247	2	Local	0	0
+a	1247	3	262	24
+n	1246	3	Name
+a	1248	1	y1
+a	1248	2	Local	1	10
+a	1248	3	262	28
+a	1246	4	262	26
+n	1238	update	Updated
+n	1249	1	Update
+n	1250	1	ToName
+a	1251	1	y
+a	1251	2	Local	0	0
+a	1251	3	262	34
+a	1250	2	Increment
+a	1250	3	262	32
+n	1238	body	BlockStatement
+n	1252	1	Block
+n	1253	statements	Declare
+a	1254	1	Const
+n	1254	2	Declarator
+n	1255	pattern	Leaf
+n	1256	1	ToName
+a	1257	1	m
+a	1257	2	Local	0	0
+a	1257	3	263	9
+a	1255	written	i64
+n	1255	init	Initialized
+n	1258	1	Call
+n	1259	1	Name
+a	1260	1	row_crossings
+a	1260	2	Local	3	9
+a	1260	3	263	18
+n	1259	2	Single
+n	1261	1	Name
+a	1262	1	edges
+a	1262	2	Local	2	4
+a	1262	3	263	32
+n	1259	2	Single
+n	1263	1	Binary
+a	1264	1	Add
+n	1264	2	Binary
+a	1265	1	Multiply
+n	1265	2	Name
+a	1266	1	y
+a	1266	2	Local	1	0
+a	1266	3	263	39
+n	1265	3	Name
+a	1267	1	RASTER_SUB
+a	1267	2	Local	3	0
+a	1267	3	263	43
+a	1265	4	263	41
+n	1264	3	Name
+a	1268	1	RASTER_HALF
+a	1268	2	Local	3	1
+a	1268	3	263	56
+a	1264	4	263	54
+n	1259	2	InoutArgument
+n	1269	1	Name
+a	1270	1	xs
+a	1270	2	Local	2	17
+a	1270	3	263	75
+n	1259	2	InoutArgument
+n	1271	1	Name
+a	1272	1	ws
+a	1272	2	Local	2	18
+a	1272	3	263	85
+a	1259	3	263	31
+a	1255	at	263	9
+n	1253	statements	Declare
+a	1273	1	Let
+n	1273	2	Declarator
+n	1274	pattern	Leaf
+n	1275	1	ToName
+a	1276	1	winding
+a	1276	2	Local	0	1
+a	1276	3	264	7
+a	1274	written	i32
+n	1274	init	Initialized
+n	1277	1	Number
+a	1278	1	0000000000000000
+a	1278	2	Integer
+a	1274	at	264	7
+n	1253	statements	Declare
+a	1279	1	Let
+n	1279	2	Declarator
+n	1280	pattern	Leaf
+n	1281	1	ToName
+a	1282	1	from
+a	1282	2	Local	0	2
+a	1282	3	265	7
+a	1280	written	Sub
+n	1280	init	Initialized
+n	1283	1	Number
+a	1284	1	0000000000000000
+a	1284	2	Integer
+a	1280	at	265	7
+n	1253	statements	For
+n	1285	1	ForLoop
+a	1286	names	c
+n	1286	init	Declare
+a	1287	1	Let
+n	1287	2	Declarator
+n	1288	pattern	Leaf
+n	1289	1	ToName
+a	1290	1	c
+a	1290	2	Local	0	0
+a	1290	3	266	12
+a	1288	written	i64
+n	1288	init	Initialized
+n	1291	1	Number
+a	1292	1	0000000000000000
+a	1292	2	Integer
+a	1288	at	266	12
+n	1286	test	Tested
+n	1293	1	Binary
+a	1294	1	Less
+n	1294	2	Name
+a	1295	1	c
+a	1295	2	Local	0	0
+a	1295	3	266	24
+n	1294	3	Name
+a	1296	1	m
+a	1296	2	Local	1	0
+a	1296	3	266	28
+a	1294	4	266	26
+n	1286	update	Updated
+n	1297	1	Update
+n	1298	1	ToName
 a	1299	1	c
-a	1299	2	Local	1	0
-a	1299	3	276	18
-a	1297	3	276	17
-a	1295	4	276	4
-n	1210	statements	Expression
-n	1300	1	Assign
-n	1301	1	ToName
-a	1302	1	from
-a	1302	2	Local	2	2
-a	1302	3	277	4
-a	1301	2	Set
-n	1301	3	Name
-a	1303	1	x
-a	1303	2	Local	0	0
-a	1303	3	277	11
-a	1301	4	277	4
-n	1210	scoping	Scoped
-a	1304	1	x
-a	1210	capture	CapturesNothing
-a	1195	capture	CapturesNothing
-n	1162	scoping	Scoped
-a	1305	1	m
-a	1305	1	winding
-a	1305	1	from
-a	1162	capture	CapturesNothing
-a	1147	capture	CapturesNothing
-n	901	statements	Return
-n	1306	1	Name
-a	1307	1	filled
-a	1307	2	Local	0	16
-a	1307	3	280	9
-a	901	capture	CapturesNothing
-a	901	at	233	1
-a	900	2	Local	0	14
-n	1	statements	FunctionDeclaration
-n	1308	1	FunctionDefinition
-a	1309	name	raster
-a	1309	parameters	polys
-a	1309	parameters	w
-a	1309	parameters	h
-a	1309	parameters	px
-n	1309	binding	Plain
-a	1309	parameter_type	0	Poly[]
-a	1309	parameter_type	1	i64
-a	1309	parameter_type	2	i64
-a	1309	parameter_type	3	Pixel[]
-a	1309	parameter_hold	3	inout
-a	1309	result	i64
-a	1309	names	polys
-a	1309	names	w
-a	1309	names	h
-a	1309	names	px
-a	1309	names	filled
-n	1309	statements	Declare
-a	1311	1	Let
-n	1311	2	Declarator
-n	1312	pattern	Leaf
-n	1313	1	ToName
-a	1314	1	filled
-a	1314	2	Local	0	4
-a	1314	3	286	6
-a	1312	written	i64
-n	1312	init	Initialized
-n	1315	1	Number
-a	1316	1	0000000000000000
-a	1316	2	Integer
-a	1312	at	286	6
-n	1309	statements	ForOf
-n	1317	1	ForOfLoop
-a	1318	binding	Const
-n	1318	pattern	Leaf
-n	1319	1	ToName
-a	1320	1	p
-a	1320	2	Local	0	0
-a	1320	3	287	13
-a	1318	names	p
-n	1318	iterable	Name
-a	1321	1	polys
-a	1321	2	Local	0	0
-a	1321	3	287	18
-n	1318	body	Expression
-n	1322	1	Assign
-n	1323	1	ToName
-a	1324	1	filled
-a	1324	2	Local	1	4
-a	1324	3	287	25
-a	1323	2	Combine	Add
-n	1323	3	Call
-n	1325	1	Name
-a	1326	1	fill_polygon
-a	1326	2	Local	2	14
-a	1326	3	287	35
-n	1325	2	Single
-n	1327	1	Name
-a	1328	1	p
+a	1299	2	Local	0	0
+a	1299	3	266	33
+a	1298	2	Increment
+a	1298	3	266	31
+n	1286	body	BlockStatement
+n	1300	1	Block
+n	1301	statements	Declare
+a	1302	1	Const
+n	1302	2	Declarator
+n	1303	pattern	Leaf
+n	1304	1	ToName
+a	1305	1	x
+a	1305	2	Local	0	0
+a	1305	3	267	10
+a	1303	written	Sub
+n	1303	init	Initialized
+n	1306	1	Index
+n	1307	1	Name
+a	1308	1	xs
+a	1308	2	Local	4	17
+a	1308	3	267	19
+n	1307	2	Name
+a	1309	1	c
+a	1309	2	Local	1	0
+a	1309	3	267	22
+a	1307	3	267	21
+a	1303	at	267	10
+n	1301	statements	If
+n	1310	1	Logical
+a	1311	1	And
+n	1311	2	Binary
+a	1312	1	Greater
+n	1312	2	Name
+a	1313	1	c
+a	1313	2	Local	1	0
+a	1313	3	268	8
+n	1312	3	Number
+a	1314	1	0000000000000000
+a	1314	2	Integer
+a	1312	4	268	10
+n	1311	3	Binary
+a	1315	1	StrictNotEqual
+n	1315	2	Name
+a	1316	1	winding
+a	1316	2	Local	2	1
+a	1316	3	268	17
+n	1315	3	Number
+a	1317	1	0000000000000000
+a	1317	2	Integer
+a	1315	4	268	25
+n	1310	2	BlockStatement
+n	1318	1	Block
+n	1319	statements	Declare
+a	1320	1	Let
+n	1320	2	Declarator
+n	1321	pattern	Leaf
+n	1322	1	ToName
+a	1323	1	x0
+a	1323	2	Local	0	0
+a	1323	3	270	9
+a	1321	written	Sub
+n	1321	init	Initialized
+n	1324	1	Name
+a	1325	1	from
+a	1325	2	Local	3	2
+a	1325	3	270	19
+a	1321	at	270	9
+n	1319	statements	If
+n	1326	1	Binary
+a	1327	1	Less
+n	1327	2	Name
+a	1328	1	x0
 a	1328	2	Local	0	0
-a	1328	3	287	48
-n	1325	2	Single
-n	1329	1	Name
-a	1330	1	w
-a	1330	2	Local	1	1
-a	1330	3	287	51
-n	1325	2	Single
-n	1331	1	Name
-a	1332	1	h
-a	1332	2	Local	1	2
-a	1332	3	287	54
-n	1325	2	InoutArgument
-n	1333	1	Name
-a	1334	1	px
-a	1334	2	Local	1	3
-a	1334	3	287	63
-a	1325	3	287	47
-a	1323	4	287	25
-a	1318	capture	CapturesNothing
-a	1318	at	287	13
-n	1309	statements	Return
-n	1335	1	Name
-a	1336	1	filled
-a	1336	2	Local	0	4
-a	1336	3	288	9
-a	1309	capture	CapturesNothing
-a	1309	at	285	1
-a	1308	2	Local	0	15
-n	1	statements	FunctionDeclaration
-n	1337	1	FunctionDefinition
-a	1338	name	raster_black
-a	1338	parameters	w
-a	1338	parameters	h
-n	1338	binding	Plain
-a	1338	parameter_type	0	i64
-a	1338	parameter_type	1	i64
-a	1338	result	own Pixel[]
-a	1338	names	w
-a	1338	names	h
-a	1338	names	px
-a	1338	names	black
-n	1338	statements	DeclareOwned
-a	1340	1	Let
-n	1340	2	Declarator
-n	1341	pattern	Leaf
-n	1342	1	ToName
-a	1343	1	px
-a	1343	2	Local	0	2
-a	1343	3	293	10
-a	1341	written	Pixel[]
-n	1341	init	Initialized
-n	1344	1	ArrayLit
-a	1345	2	293	24
-a	1341	at	293	10
-n	1338	statements	Declare
-a	1346	1	Const
-n	1346	2	Declarator
-n	1347	pattern	Leaf
-n	1348	1	ToName
-a	1349	1	black
-a	1349	2	Local	0	3
-a	1349	3	294	8
-a	1347	written	Pixel
-n	1347	init	Initialized
-n	1350	1	Call
-n	1351	1	Name
-a	1352	1	pack
-a	1352	2	Local	1	10
-a	1352	3	294	23
-n	1351	2	Single
-n	1353	1	Number
-a	1354	1	0000000000000000
-a	1354	2	Integer
-n	1351	2	Single
-n	1355	1	Number
-a	1356	1	0000000000000000
-a	1356	2	Integer
-n	1351	2	Single
-n	1357	1	Number
-a	1358	1	0000000000000000
-a	1358	2	Integer
-n	1351	2	Single
-n	1359	1	Number
-a	1360	1	406fe00000000000
-a	1360	2	Integer
-a	1351	3	294	27
-a	1347	at	294	8
-n	1338	statements	For
-n	1361	1	ForLoop
-a	1362	names	i
-n	1362	init	Declare
-a	1363	1	Let
-n	1363	2	Declarator
-n	1364	pattern	Leaf
-n	1365	1	ToName
-a	1366	1	i
-a	1366	2	Local	0	0
-a	1366	3	295	11
-a	1364	written	i64
-n	1364	init	Initialized
-n	1367	1	Number
-a	1368	1	0000000000000000
-a	1368	2	Integer
-a	1364	at	295	11
-n	1362	test	Tested
-n	1369	1	Binary
-a	1370	1	Less
-n	1370	2	Name
-a	1371	1	i
-a	1371	2	Local	0	0
-a	1371	3	295	23
-n	1370	3	Binary
-a	1372	1	Multiply
-n	1372	2	Name
-a	1373	1	w
-a	1373	2	Local	1	0
-a	1373	3	295	27
-n	1372	3	Name
-a	1374	1	h
-a	1374	2	Local	1	1
-a	1374	3	295	31
-a	1372	4	295	29
-a	1370	4	295	25
-n	1362	update	Updated
-n	1375	1	Update
-n	1376	1	ToName
-a	1377	1	i
-a	1377	2	Local	0	0
-a	1377	3	295	36
-a	1376	2	Increment
-a	1376	3	295	34
-n	1362	body	Expression
-n	1378	1	Call
+a	1328	3	271	9
+n	1327	3	Number
+a	1329	1	0000000000000000
+a	1329	2	Integer
+a	1327	4	271	12
+n	1326	2	Expression
+n	1330	1	Assign
+n	1331	1	ToName
+a	1332	1	x0
+a	1332	2	Local	0	0
+a	1332	3	271	17
+a	1331	2	Set
+n	1331	3	Number
+a	1333	1	0000000000000000
+a	1333	2	Integer
+a	1331	4	271	17
+n	1326	3	Empty
+n	1319	statements	Declare
+a	1335	1	Let
+n	1335	2	Declarator
+n	1336	pattern	Leaf
+n	1337	1	ToName
+a	1338	1	x1
+a	1338	2	Local	0	1
+a	1338	3	272	9
+a	1336	written	Sub
+n	1336	init	Initialized
+n	1339	1	Name
+a	1340	1	x
+a	1340	2	Local	1	0
+a	1340	3	272	19
+a	1336	at	272	9
+n	1319	statements	If
+n	1341	1	Binary
+a	1342	1	Greater
+n	1342	2	Name
+a	1343	1	x1
+a	1343	2	Local	0	1
+a	1343	3	273	9
+n	1342	3	Name
+a	1344	1	w
+a	1344	2	Local	5	1
+a	1344	3	273	14
+a	1342	4	273	12
+n	1341	2	Expression
+n	1345	1	Assign
+n	1346	1	ToName
+a	1347	1	x1
+a	1347	2	Local	0	1
+a	1347	3	273	17
+a	1346	2	Set
+n	1346	3	Name
+a	1348	1	w
+a	1348	2	Local	5	1
+a	1348	3	273	22
+a	1346	4	273	17
+n	1341	3	Empty
+n	1319	statements	If
+n	1350	1	Binary
+a	1351	1	Less
+n	1351	2	Name
+a	1352	1	x0
+a	1352	2	Local	0	0
+a	1352	3	274	9
+n	1351	3	Name
+a	1353	1	x1
+a	1353	2	Local	0	1
+a	1353	3	274	14
+a	1351	4	274	12
+n	1350	2	Expression
+n	1354	1	Assign
+n	1355	1	ToName
+a	1356	1	filled
+a	1356	2	Local	5	16
+a	1356	3	274	18
+a	1355	2	Combine	Add
+n	1355	3	Call
+n	1357	1	Name
+a	1358	1	span_fill
+a	1358	2	Local	6	13
+a	1358	3	274	28
+n	1357	2	InoutArgument
+n	1359	1	Name
+a	1360	1	px
+a	1360	2	Local	5	3
+a	1360	3	274	44
+n	1357	2	Single
+n	1361	1	Name
+a	1362	1	w
+a	1362	2	Local	5	1
+a	1362	3	274	48
+n	1357	2	Single
+n	1363	1	Name
+a	1364	1	h
+a	1364	2	Local	5	2
+a	1364	3	274	51
+n	1357	2	Single
+n	1365	1	Name
+a	1366	1	y
+a	1366	2	Local	4	0
+a	1366	3	274	54
+n	1357	2	Single
+n	1367	1	Name
+a	1368	1	x0
+a	1368	2	Local	0	0
+a	1368	3	274	57
+n	1357	2	Single
+n	1369	1	Name
+a	1370	1	x1
+a	1370	2	Local	0	1
+a	1370	3	274	61
+n	1357	2	Single
+n	1371	1	Name
+a	1372	1	r
+a	1372	2	Local	5	13
+a	1372	3	274	65
+n	1357	2	Single
+n	1373	1	Name
+a	1374	1	g
+a	1374	2	Local	5	14
+a	1374	3	274	68
+n	1357	2	Single
+n	1375	1	Name
+a	1376	1	b
+a	1376	2	Local	5	15
+a	1376	3	274	71
+n	1357	2	Single
+n	1377	1	Name
+a	1378	1	alpha
+a	1378	2	Local	5	12
+a	1378	3	274	74
+n	1357	2	Single
 n	1379	1	Member
 n	1380	1	Name
-a	1381	1	px
-a	1381	2	Local	1	2
-a	1381	3	295	39
-a	1380	2	push
-a	1380	3	295	41
-n	1379	2	Single
-n	1382	1	Name
-a	1383	1	black
-a	1383	2	Local	1	3
-a	1383	3	295	47
-a	1379	3	295	46
-a	1362	capture	CapturesNothing
-n	1338	statements	Return
-n	1384	1	Name
-a	1385	1	px
-a	1385	2	Local	0	2
-a	1385	3	296	9
-a	1338	capture	CapturesNothing
-a	1338	at	292	1
-a	1337	2	Local	0	16
+a	1381	1	p
+a	1381	2	Local	5	0
+a	1381	3	274	81
+a	1380	2	add
+a	1380	3	274	82
+a	1357	3	274	37
+a	1355	4	274	18
+n	1350	3	Empty
+n	1319	scoping	Scoped
+a	1383	1	x0
+a	1383	1	x1
+a	1319	capture	CapturesNothing
+n	1310	3	Empty
+n	1301	statements	Expression
+n	1385	1	Assign
+n	1386	1	ToName
+a	1387	1	winding
+a	1387	2	Local	2	1
+a	1387	3	276	4
+a	1386	2	Combine	Add
+n	1386	3	Index
+n	1388	1	Name
+a	1389	1	ws
+a	1389	2	Local	4	18
+a	1389	3	276	15
+n	1388	2	Name
+a	1390	1	c
+a	1390	2	Local	1	0
+a	1390	3	276	18
+a	1388	3	276	17
+a	1386	4	276	4
+n	1301	statements	Expression
+n	1391	1	Assign
+n	1392	1	ToName
+a	1393	1	from
+a	1393	2	Local	2	2
+a	1393	3	277	4
+a	1392	2	Set
+n	1392	3	Name
+a	1394	1	x
+a	1394	2	Local	0	0
+a	1394	3	277	11
+a	1392	4	277	4
+n	1301	scoping	Scoped
+a	1395	1	x
+a	1301	capture	CapturesNothing
+a	1286	capture	CapturesNothing
+n	1253	scoping	Scoped
+a	1396	1	m
+a	1396	1	winding
+a	1396	1	from
+a	1253	capture	CapturesNothing
+a	1238	capture	CapturesNothing
+n	992	statements	Return
+n	1397	1	Name
+a	1398	1	filled
+a	1398	2	Local	0	16
+a	1398	3	280	9
+a	992	capture	CapturesNothing
+a	992	at	233	1
+a	991	2	Local	0	14
 n	1	statements	FunctionDeclaration
-n	1386	1	FunctionDefinition
-a	1387	name	fnv_step
-a	1387	parameters	h
-a	1387	parameters	d
-n	1387	binding	Plain
-a	1387	parameter_type	0	i64
-a	1387	parameter_type	1	Byte
-a	1387	result	i64
-a	1387	names	h
-a	1387	names	d
-a	1387	names	low
-a	1387	names	x
-n	1387	statements	Declare
-a	1389	1	Const
-n	1389	2	Declarator
-n	1390	pattern	Leaf
-n	1391	1	ToName
-a	1392	1	low
-a	1392	2	Local	0	2
-a	1392	3	303	8
-a	1390	written	i32
-n	1390	init	Initialized
-n	1393	1	Call
-n	1394	1	Name
-a	1395	1	to_i32
-a	1395	2	Undeclared
-a	1395	3	303	19
-n	1394	2	Single
-n	1396	1	Binary
-a	1397	1	Remainder
-n	1397	2	Name
-a	1398	1	h
-a	1398	2	Local	0	0
-a	1398	3	303	26
-n	1397	3	Number
-a	1399	1	4070000000000000
-a	1399	2	Integer
-a	1397	4	303	28
-a	1394	3	303	25
-a	1390	at	303	8
-n	1387	statements	Declare
-a	1400	1	Const
-n	1400	2	Declarator
-n	1401	pattern	Leaf
-n	1402	1	ToName
-a	1403	1	x
-a	1403	2	Local	0	3
-a	1403	3	304	8
-a	1401	written	i64
-n	1401	init	Initialized
-n	1404	1	Binary
-a	1405	1	Add
-n	1405	2	Binary
-a	1406	1	Subtract
-n	1406	2	Name
-a	1407	1	h
-a	1407	2	Local	0	0
-a	1407	3	304	17
-n	1406	3	Call
-n	1408	1	Name
-a	1409	1	to_i64
-a	1409	2	Undeclared
-a	1409	3	304	21
-n	1408	2	Single
-n	1410	1	Name
-a	1411	1	low
-a	1411	2	Local	0	2
-a	1411	3	304	28
-a	1408	3	304	27
-a	1406	4	304	19
-n	1405	3	Call
-n	1412	1	Name
-a	1413	1	to_i64
-a	1413	2	Undeclared
-a	1413	3	304	35
-n	1412	2	Single
-n	1414	1	Binary
-a	1415	1	BitExclusiveOr
-n	1415	2	Name
-a	1416	1	low
-a	1416	2	Local	0	2
-a	1416	3	304	42
-n	1415	3	Name
-a	1417	1	d
-a	1417	2	Local	0	1
-a	1417	3	304	48
-a	1415	4	304	46
-a	1412	3	304	41
-a	1405	4	304	33
-a	1401	at	304	8
-n	1387	statements	Return
-n	1418	1	Binary
-a	1419	1	Remainder
-n	1419	2	Binary
-a	1420	1	Add
-n	1420	2	Binary
-a	1421	1	Multiply
-n	1421	2	Binary
-a	1422	1	Remainder
-n	1422	2	Name
-a	1423	1	x
-a	1423	2	Local	0	3
-a	1423	3	305	11
-n	1422	3	Number
-a	1424	1	4070000000000000
-a	1424	2	Integer
-a	1422	4	305	13
-n	1421	3	Number
-a	1425	1	4170000000000000
-a	1425	2	Integer
-a	1421	4	305	20
-n	1420	3	Binary
-a	1426	1	Multiply
-n	1426	2	Name
-a	1427	1	x
-a	1427	2	Local	0	3
-a	1427	3	305	33
-n	1426	3	Number
-a	1428	1	4079300000000000
-a	1428	2	Integer
-a	1426	4	305	35
-a	1420	4	305	31
-n	1419	3	Number
-a	1429	1	41f0000000000000
-a	1429	2	Integer
-a	1419	4	305	42
-a	1387	capture	CapturesNothing
-a	1387	at	302	1
-a	1386	2	Local	0	17
+n	1399	1	FunctionDefinition
+a	1400	name	raster
+a	1400	parameters	polys
+a	1400	parameters	w
+a	1400	parameters	h
+a	1400	parameters	px
+n	1400	binding	Plain
+a	1400	parameter_type	0	Poly[]
+a	1400	parameter_type	1	i64
+a	1400	parameter_type	2	i64
+a	1400	parameter_type	3	Pixel[]
+a	1400	parameter_hold	3	inout
+a	1400	result	i64
+a	1400	names	polys
+a	1400	names	w
+a	1400	names	h
+a	1400	names	px
+a	1400	names	filled
+n	1400	statements	Declare
+a	1402	1	Let
+n	1402	2	Declarator
+n	1403	pattern	Leaf
+n	1404	1	ToName
+a	1405	1	filled
+a	1405	2	Local	0	4
+a	1405	3	286	6
+a	1403	written	i64
+n	1403	init	Initialized
+n	1406	1	Number
+a	1407	1	0000000000000000
+a	1407	2	Integer
+a	1403	at	286	6
+n	1400	statements	ForOf
+n	1408	1	ForOfLoop
+a	1409	binding	Const
+n	1409	pattern	Leaf
+n	1410	1	ToName
+a	1411	1	p
+a	1411	2	Local	0	0
+a	1411	3	287	13
+a	1409	names	p
+n	1409	iterable	Name
+a	1412	1	polys
+a	1412	2	Local	0	0
+a	1412	3	287	18
+n	1409	body	Expression
+n	1413	1	Assign
+n	1414	1	ToName
+a	1415	1	filled
+a	1415	2	Local	1	4
+a	1415	3	287	25
+a	1414	2	Combine	Add
+n	1414	3	Call
+n	1416	1	Name
+a	1417	1	fill_polygon
+a	1417	2	Local	2	14
+a	1417	3	287	35
+n	1416	2	Single
+n	1418	1	Name
+a	1419	1	p
+a	1419	2	Local	0	0
+a	1419	3	287	48
+n	1416	2	Single
+n	1420	1	Name
+a	1421	1	w
+a	1421	2	Local	1	1
+a	1421	3	287	51
+n	1416	2	Single
+n	1422	1	Name
+a	1423	1	h
+a	1423	2	Local	1	2
+a	1423	3	287	54
+n	1416	2	InoutArgument
+n	1424	1	Name
+a	1425	1	px
+a	1425	2	Local	1	3
+a	1425	3	287	63
+a	1416	3	287	47
+a	1414	4	287	25
+a	1409	capture	CapturesNothing
+a	1409	at	287	13
+n	1400	statements	Return
+n	1426	1	Name
+a	1427	1	filled
+a	1427	2	Local	0	4
+a	1427	3	288	9
+a	1400	capture	CapturesNothing
+a	1400	at	285	1
+a	1399	2	Local	0	15
 n	1	statements	FunctionDeclaration
-n	1430	1	FunctionDefinition
-a	1431	name	fnv1a
-a	1431	parameters	px
-n	1431	binding	Plain
-a	1431	parameter_type	0	Pixel[]
-a	1431	result	i64
-a	1431	names	px
-a	1431	names	h
-n	1431	statements	Declare
-a	1433	1	Let
-n	1433	2	Declarator
-n	1434	pattern	Leaf
-n	1435	1	ToName
-a	1436	1	h
-a	1436	2	Local	0	1
-a	1436	3	310	6
-a	1434	written	i64
-n	1434	init	Initialized
-n	1437	1	Number
-a	1438	1	41e02393b8a00000
-a	1438	2	Integer
-a	1434	at	310	6
-n	1431	statements	ForOf
-n	1439	1	ForOfLoop
-a	1440	binding	Const
-n	1440	pattern	Leaf
-n	1441	1	ToName
-a	1442	1	d
-a	1442	2	Local	0	0
-a	1442	3	311	13
-a	1440	names	d
-n	1440	iterable	Name
-a	1443	1	px
-a	1443	2	Local	0	0
-a	1443	3	311	18
-n	1440	body	BlockStatement
-n	1444	1	Block
-n	1445	statements	Expression
-n	1446	1	Assign
-n	1447	1	ToName
-a	1448	1	h
-a	1448	2	Local	1	1
-a	1448	3	312	3
-a	1447	2	Set
-n	1447	3	Call
-n	1449	1	Name
-a	1450	1	fnv_step
-a	1450	2	Local	2	17
-a	1450	3	312	7
-n	1449	2	Single
-n	1451	1	Name
-a	1452	1	h
-a	1452	2	Local	1	1
-a	1452	3	312	16
-n	1449	2	Single
-n	1453	1	Binary
-a	1454	1	BitAnd
-n	1454	2	Name
-a	1455	1	d
-a	1455	2	Local	0	0
-a	1455	3	312	19
-n	1454	3	Number
-a	1456	1	406fe00000000000
-a	1456	2	Integer
-a	1454	4	312	21
-a	1449	3	312	15
-a	1447	4	312	3
-n	1445	statements	Expression
-n	1457	1	Assign
-n	1458	1	ToName
-a	1459	1	h
-a	1459	2	Local	1	1
-a	1459	3	313	3
-a	1458	2	Set
-n	1458	3	Call
-n	1460	1	Name
-a	1461	1	fnv_step
-a	1461	2	Local	2	17
-a	1461	3	313	7
-n	1460	2	Single
-n	1462	1	Name
-a	1463	1	h
-a	1463	2	Local	1	1
-a	1463	3	313	16
-n	1460	2	Single
-n	1464	1	Binary
-a	1465	1	BitAnd
-n	1465	2	Binary
-a	1466	1	ShiftRight
-n	1466	2	Name
-a	1467	1	d
-a	1467	2	Local	0	0
-a	1467	3	313	20
-n	1466	3	Number
-a	1468	1	4020000000000000
-a	1468	2	Integer
-a	1466	4	313	22
-n	1465	3	Number
-a	1469	1	406fe00000000000
-a	1469	2	Integer
-a	1465	4	313	28
-a	1460	3	313	15
-a	1458	4	313	3
-n	1445	statements	Expression
-n	1470	1	Assign
-n	1471	1	ToName
-a	1472	1	h
-a	1472	2	Local	1	1
-a	1472	3	314	3
-a	1471	2	Set
-n	1471	3	Call
+n	1428	1	FunctionDefinition
+a	1429	name	raster_black
+a	1429	parameters	w
+a	1429	parameters	h
+n	1429	binding	Plain
+a	1429	parameter_type	0	i64
+a	1429	parameter_type	1	i64
+a	1429	result	own Pixel[]
+a	1429	names	w
+a	1429	names	h
+a	1429	names	px
+a	1429	names	black
+n	1429	statements	DeclareOwned
+a	1431	1	Let
+n	1431	2	Declarator
+n	1432	pattern	Leaf
+n	1433	1	ToName
+a	1434	1	px
+a	1434	2	Local	0	2
+a	1434	3	293	10
+a	1432	written	Pixel[]
+n	1432	init	Initialized
+n	1435	1	ArrayLit
+a	1436	2	293	24
+a	1432	at	293	10
+n	1429	statements	Declare
+a	1437	1	Const
+n	1437	2	Declarator
+n	1438	pattern	Leaf
+n	1439	1	ToName
+a	1440	1	black
+a	1440	2	Local	0	3
+a	1440	3	294	8
+a	1438	written	Pixel
+n	1438	init	Initialized
+n	1441	1	Call
+n	1442	1	Name
+a	1443	1	pack
+a	1443	2	Local	1	10
+a	1443	3	294	23
+n	1442	2	Single
+n	1444	1	Number
+a	1445	1	0000000000000000
+a	1445	2	Integer
+n	1442	2	Single
+n	1446	1	Number
+a	1447	1	0000000000000000
+a	1447	2	Integer
+n	1442	2	Single
+n	1448	1	Number
+a	1449	1	0000000000000000
+a	1449	2	Integer
+n	1442	2	Single
+n	1450	1	Number
+a	1451	1	406fe00000000000
+a	1451	2	Integer
+a	1442	3	294	27
+a	1438	at	294	8
+n	1429	statements	For
+n	1452	1	ForLoop
+a	1453	names	i
+n	1453	init	Declare
+a	1454	1	Let
+n	1454	2	Declarator
+n	1455	pattern	Leaf
+n	1456	1	ToName
+a	1457	1	i
+a	1457	2	Local	0	0
+a	1457	3	295	11
+a	1455	written	i64
+n	1455	init	Initialized
+n	1458	1	Number
+a	1459	1	0000000000000000
+a	1459	2	Integer
+a	1455	at	295	11
+n	1453	test	Tested
+n	1460	1	Binary
+a	1461	1	Less
+n	1461	2	Name
+a	1462	1	i
+a	1462	2	Local	0	0
+a	1462	3	295	23
+n	1461	3	Binary
+a	1463	1	Multiply
+n	1463	2	Name
+a	1464	1	w
+a	1464	2	Local	1	0
+a	1464	3	295	27
+n	1463	3	Name
+a	1465	1	h
+a	1465	2	Local	1	1
+a	1465	3	295	31
+a	1463	4	295	29
+a	1461	4	295	25
+n	1453	update	Updated
+n	1466	1	Update
+n	1467	1	ToName
+a	1468	1	i
+a	1468	2	Local	0	0
+a	1468	3	295	36
+a	1467	2	Increment
+a	1467	3	295	34
+n	1453	body	Expression
+n	1469	1	Call
+n	1470	1	Member
+n	1471	1	Name
+a	1472	1	px
+a	1472	2	Local	1	2
+a	1472	3	295	39
+a	1471	2	push
+a	1471	3	295	41
+n	1470	2	Single
 n	1473	1	Name
-a	1474	1	fnv_step
-a	1474	2	Local	2	17
-a	1474	3	314	7
-n	1473	2	Single
+a	1474	1	black
+a	1474	2	Local	1	3
+a	1474	3	295	47
+a	1470	3	295	46
+a	1453	capture	CapturesNothing
+n	1429	statements	Return
 n	1475	1	Name
-a	1476	1	h
-a	1476	2	Local	1	1
-a	1476	3	314	16
-n	1473	2	Single
-n	1477	1	Binary
-a	1478	1	BitAnd
-n	1478	2	Binary
-a	1479	1	ShiftRight
-n	1479	2	Name
-a	1480	1	d
-a	1480	2	Local	0	0
-a	1480	3	314	20
-n	1479	3	Number
-a	1481	1	4030000000000000
-a	1481	2	Integer
-a	1479	4	314	22
-n	1478	3	Number
-a	1482	1	406fe00000000000
+a	1476	1	px
+a	1476	2	Local	0	2
+a	1476	3	296	9
+a	1429	capture	CapturesNothing
+a	1429	at	292	1
+a	1428	2	Local	0	16
+n	1	statements	FunctionDeclaration
+n	1477	1	FunctionDefinition
+a	1478	name	fnv_step
+a	1478	parameters	h
+a	1478	parameters	d
+n	1478	binding	Plain
+a	1478	parameter_type	0	i64
+a	1478	parameter_type	1	Byte
+a	1478	result	i64
+n	1478	requires	Logical
+a	1480	1	And
+n	1480	2	Binary
+a	1481	1	LessOrEqual
+n	1481	2	Number
+a	1482	1	0000000000000000
 a	1482	2	Integer
-a	1478	4	314	29
-a	1473	3	314	15
-a	1471	4	314	3
-n	1445	statements	Expression
-n	1483	1	Assign
-n	1484	1	ToName
-a	1485	1	h
-a	1485	2	Local	1	1
-a	1485	3	315	3
-a	1484	2	Set
-n	1484	3	Call
-n	1486	1	Name
-a	1487	1	fnv_step
-a	1487	2	Local	2	17
-a	1487	3	315	7
-n	1486	2	Single
-n	1488	1	Name
-a	1489	1	h
-a	1489	2	Local	1	1
-a	1489	3	315	16
-n	1486	2	Single
-n	1490	1	Binary
-a	1491	1	BitAnd
-n	1491	2	Binary
-a	1492	1	ShiftRight
-n	1492	2	Name
-a	1493	1	d
-a	1493	2	Local	0	0
-a	1493	3	315	20
-n	1492	3	Number
-a	1494	1	4038000000000000
-a	1494	2	Integer
-a	1492	4	315	22
-n	1491	3	Number
-a	1495	1	406fe00000000000
-a	1495	2	Integer
-a	1491	4	315	29
-a	1486	3	315	15
-a	1484	4	315	3
-n	1445	scoping	Unscoped
-a	1445	capture	CapturesNothing
-a	1440	capture	CapturesNothing
-a	1440	at	311	13
-n	1431	statements	Return
-n	1497	1	Name
-a	1498	1	h
-a	1498	2	Local	0	1
-a	1498	3	317	9
-a	1431	capture	CapturesNothing
-a	1431	at	309	1
-a	1430	2	Local	0	18
-n	1	statements	FunctionDeclaration
-n	1499	1	FunctionDefinition
-a	1500	name	hex_digit
-a	1500	parameters	d
-n	1500	binding	Plain
-a	1500	parameter_type	0	i64
-a	1500	result	string
-a	1500	names	d
-n	1500	statements	If
+n	1481	3	Name
+a	1483	1	d
+a	1483	2	Local	0	1
+a	1483	3	302	55
+a	1481	4	302	52
+n	1480	3	Binary
+a	1484	1	LessOrEqual
+n	1484	2	Name
+a	1485	1	d
+a	1485	2	Local	0	1
+a	1485	3	302	60
+n	1484	3	Number
+a	1486	1	406fe00000000000
+a	1486	2	Integer
+a	1484	4	302	62
+a	1478	requires_at	302	41
+a	1478	names	h
+a	1478	names	d
+a	1478	names	low
+a	1478	names	x
+n	1478	statements	Declare
+a	1487	1	Const
+n	1487	2	Declarator
+n	1488	pattern	Leaf
+n	1489	1	ToName
+a	1490	1	low
+a	1490	2	Local	0	2
+a	1490	3	303	8
+a	1488	written	i32
+n	1488	init	Initialized
+n	1491	1	Call
+n	1492	1	Name
+a	1493	1	to_i32
+a	1493	2	Undeclared
+a	1493	3	303	19
+n	1492	2	Single
+n	1494	1	Binary
+a	1495	1	Remainder
+n	1495	2	Name
+a	1496	1	h
+a	1496	2	Local	0	0
+a	1496	3	303	26
+n	1495	3	Number
+a	1497	1	4070000000000000
+a	1497	2	Integer
+a	1495	4	303	28
+a	1492	3	303	25
+a	1488	at	303	8
+n	1478	statements	Declare
+a	1498	1	Const
+n	1498	2	Declarator
+n	1499	pattern	Leaf
+n	1500	1	ToName
+a	1501	1	x
+a	1501	2	Local	0	3
+a	1501	3	304	8
+a	1499	written	i64
+n	1499	init	Initialized
 n	1502	1	Binary
-a	1503	1	Less
-n	1503	2	Name
-a	1504	1	d
-a	1504	2	Local	0	0
-a	1504	3	322	6
-n	1503	3	Number
-a	1505	1	4024000000000000
-a	1505	2	Integer
-a	1503	4	322	8
-n	1502	2	Return
-n	1506	1	Binary
-a	1507	1	Add
-n	1507	2	Text
-a	1508	1	
-n	1507	3	Name
-a	1509	1	d
-a	1509	2	Local	0	0
-a	1509	3	322	26
-a	1507	4	322	24
-n	1502	3	Empty
-n	1500	statements	If
-n	1511	1	Binary
-a	1512	1	StrictEqual
-n	1512	2	Name
-a	1513	1	d
-a	1513	2	Local	0	0
-a	1513	3	323	6
-n	1512	3	Number
-a	1514	1	4024000000000000
-a	1514	2	Integer
-a	1512	4	323	8
-n	1511	2	Return
-n	1515	1	Text
-a	1516	1	a
-n	1511	3	Empty
-n	1500	statements	If
-n	1518	1	Binary
-a	1519	1	StrictEqual
-n	1519	2	Name
-a	1520	1	d
-a	1520	2	Local	0	0
-a	1520	3	324	6
+a	1503	1	Add
+n	1503	2	Binary
+a	1504	1	Subtract
+n	1504	2	Name
+a	1505	1	h
+a	1505	2	Local	0	0
+a	1505	3	304	17
+n	1504	3	Call
+n	1506	1	Name
+a	1507	1	to_i64
+a	1507	2	Undeclared
+a	1507	3	304	21
+n	1506	2	Single
+n	1508	1	Name
+a	1509	1	low
+a	1509	2	Local	0	2
+a	1509	3	304	28
+a	1506	3	304	27
+a	1504	4	304	19
+n	1503	3	Call
+n	1510	1	Name
+a	1511	1	to_i64
+a	1511	2	Undeclared
+a	1511	3	304	35
+n	1510	2	Single
+n	1512	1	Binary
+a	1513	1	BitExclusiveOr
+n	1513	2	Name
+a	1514	1	low
+a	1514	2	Local	0	2
+a	1514	3	304	42
+n	1513	3	Name
+a	1515	1	d
+a	1515	2	Local	0	1
+a	1515	3	304	48
+a	1513	4	304	46
+a	1510	3	304	41
+a	1503	4	304	33
+a	1499	at	304	8
+n	1478	statements	Return
+n	1516	1	Binary
+a	1517	1	Remainder
+n	1517	2	Binary
+a	1518	1	Add
+n	1518	2	Binary
+a	1519	1	Multiply
+n	1519	2	Binary
+a	1520	1	Remainder
+n	1520	2	Name
+a	1521	1	x
+a	1521	2	Local	0	3
+a	1521	3	305	11
+n	1520	3	Number
+a	1522	1	4070000000000000
+a	1522	2	Integer
+a	1520	4	305	13
 n	1519	3	Number
-a	1521	1	4026000000000000
-a	1521	2	Integer
-a	1519	4	324	8
-n	1518	2	Return
-n	1522	1	Text
-a	1523	1	b
-n	1518	3	Empty
-n	1500	statements	If
-n	1525	1	Binary
-a	1526	1	StrictEqual
-n	1526	2	Name
-a	1527	1	d
-a	1527	2	Local	0	0
-a	1527	3	325	6
-n	1526	3	Number
-a	1528	1	4028000000000000
-a	1528	2	Integer
-a	1526	4	325	8
-n	1525	2	Return
-n	1529	1	Text
-a	1530	1	c
-n	1525	3	Empty
-n	1500	statements	If
-n	1532	1	Binary
-a	1533	1	StrictEqual
-n	1533	2	Name
-a	1534	1	d
-a	1534	2	Local	0	0
-a	1534	3	326	6
-n	1533	3	Number
-a	1535	1	402a000000000000
-a	1535	2	Integer
-a	1533	4	326	8
-n	1532	2	Return
-n	1536	1	Text
-a	1537	1	d
-n	1532	3	Empty
-n	1500	statements	If
-n	1539	1	Binary
-a	1540	1	StrictEqual
-n	1540	2	Name
-a	1541	1	d
+a	1523	1	4170000000000000
+a	1523	2	Integer
+a	1519	4	305	20
+n	1518	3	Binary
+a	1524	1	Multiply
+n	1524	2	Name
+a	1525	1	x
+a	1525	2	Local	0	3
+a	1525	3	305	33
+n	1524	3	Number
+a	1526	1	4079300000000000
+a	1526	2	Integer
+a	1524	4	305	35
+a	1518	4	305	31
+n	1517	3	Number
+a	1527	1	41f0000000000000
+a	1527	2	Integer
+a	1517	4	305	42
+a	1478	capture	CapturesNothing
+a	1478	at	302	1
+a	1477	2	Local	0	17
+n	1	statements	FunctionDeclaration
+n	1528	1	FunctionDefinition
+a	1529	name	fnv1a
+a	1529	parameters	px
+n	1529	binding	Plain
+a	1529	parameter_type	0	Pixel[]
+a	1529	result	i64
+a	1529	names	px
+a	1529	names	h
+n	1529	statements	Declare
+a	1531	1	Let
+n	1531	2	Declarator
+n	1532	pattern	Leaf
+n	1533	1	ToName
+a	1534	1	h
+a	1534	2	Local	0	1
+a	1534	3	310	6
+a	1532	written	i64
+n	1532	init	Initialized
+n	1535	1	Number
+a	1536	1	41e02393b8a00000
+a	1536	2	Integer
+a	1532	at	310	6
+n	1529	statements	ForOf
+n	1537	1	ForOfLoop
+a	1538	binding	Const
+n	1538	pattern	Leaf
+n	1539	1	ToName
+a	1540	1	d
+a	1540	2	Local	0	0
+a	1540	3	311	13
+a	1538	names	d
+n	1538	iterable	Name
+a	1541	1	px
 a	1541	2	Local	0	0
-a	1541	3	327	6
-n	1540	3	Number
-a	1542	1	402c000000000000
-a	1542	2	Integer
-a	1540	4	327	8
-n	1539	2	Return
-n	1543	1	Text
-a	1544	1	e
-n	1539	3	Empty
-n	1500	statements	Return
-n	1546	1	Text
-a	1547	1	f
-a	1500	capture	CapturesNothing
-a	1500	at	321	1
-a	1499	2	Local	0	19
-n	1	statements	FunctionDeclaration
-n	1548	1	FunctionDefinition
-a	1549	name	hex8
-a	1549	parameters	h
-n	1549	binding	Plain
-a	1549	parameter_type	0	i64
-a	1549	result	string
-a	1549	names	h
-a	1549	names	s
-a	1549	names	v
-n	1549	statements	Declare
-a	1551	1	Let
-n	1551	2	Declarator
-n	1552	pattern	Leaf
-n	1553	1	ToName
-a	1554	1	s
-a	1554	2	Local	0	1
-a	1554	3	332	6
-a	1552	written	string
-n	1552	init	Initialized
-n	1555	1	Text
-a	1556	1	
-a	1552	at	332	6
-n	1549	statements	Declare
-a	1557	1	Let
-n	1557	2	Declarator
-n	1558	pattern	Leaf
-n	1559	1	ToName
-a	1560	1	v
-a	1560	2	Local	0	2
-a	1560	3	333	6
-a	1558	written	i64
-n	1558	init	Initialized
-n	1561	1	Name
-a	1562	1	h
-a	1562	2	Local	0	0
-a	1562	3	333	15
-a	1558	at	333	6
-n	1549	statements	For
-n	1563	1	ForLoop
-a	1564	names	k
-n	1564	init	Declare
-a	1565	1	Let
-n	1565	2	Declarator
-n	1566	pattern	Leaf
-n	1567	1	ToName
-a	1568	1	k
-a	1568	2	Local	0	0
-a	1568	3	334	11
-a	1566	written	i32
-n	1566	init	Initialized
-n	1569	1	Number
-a	1570	1	0000000000000000
-a	1570	2	Integer
-a	1566	at	334	11
-n	1564	test	Tested
-n	1571	1	Binary
-a	1572	1	Less
-n	1572	2	Name
-a	1573	1	k
-a	1573	2	Local	0	0
-a	1573	3	334	23
-n	1572	3	Number
-a	1574	1	4020000000000000
-a	1574	2	Integer
-a	1572	4	334	25
-n	1564	update	Updated
-n	1575	1	Update
-n	1576	1	ToName
-a	1577	1	k
-a	1577	2	Local	0	0
-a	1577	3	334	32
-a	1576	2	Increment
-a	1576	3	334	30
-n	1564	body	BlockStatement
-n	1578	1	Block
-n	1579	statements	Expression
-n	1580	1	Assign
-n	1581	1	ToName
-a	1582	1	s
-a	1582	2	Local	1	1
-a	1582	3	335	3
-a	1581	2	Set
-n	1581	3	Binary
-a	1583	1	Add
-n	1583	2	Call
+a	1541	3	311	18
+n	1538	body	BlockStatement
+n	1542	1	Block
+n	1543	statements	Expression
+n	1544	1	Assign
+n	1545	1	ToName
+a	1546	1	h
+a	1546	2	Local	1	1
+a	1546	3	312	3
+a	1545	2	Set
+n	1545	3	Call
+n	1547	1	Name
+a	1548	1	fnv_step
+a	1548	2	Local	2	17
+a	1548	3	312	7
+n	1547	2	Single
+n	1549	1	Name
+a	1550	1	h
+a	1550	2	Local	1	1
+a	1550	3	312	16
+n	1547	2	Single
+n	1551	1	Binary
+a	1552	1	BitAnd
+n	1552	2	Name
+a	1553	1	d
+a	1553	2	Local	0	0
+a	1553	3	312	19
+n	1552	3	Number
+a	1554	1	406fe00000000000
+a	1554	2	Integer
+a	1552	4	312	21
+a	1547	3	312	15
+a	1545	4	312	3
+n	1543	statements	Expression
+n	1555	1	Assign
+n	1556	1	ToName
+a	1557	1	h
+a	1557	2	Local	1	1
+a	1557	3	313	3
+a	1556	2	Set
+n	1556	3	Call
+n	1558	1	Name
+a	1559	1	fnv_step
+a	1559	2	Local	2	17
+a	1559	3	313	7
+n	1558	2	Single
+n	1560	1	Name
+a	1561	1	h
+a	1561	2	Local	1	1
+a	1561	3	313	16
+n	1558	2	Single
+n	1562	1	Binary
+a	1563	1	BitAnd
+n	1563	2	Binary
+a	1564	1	ShiftRight
+n	1564	2	Name
+a	1565	1	d
+a	1565	2	Local	0	0
+a	1565	3	313	20
+n	1564	3	Number
+a	1566	1	4020000000000000
+a	1566	2	Integer
+a	1564	4	313	22
+n	1563	3	Number
+a	1567	1	406fe00000000000
+a	1567	2	Integer
+a	1563	4	313	28
+a	1558	3	313	15
+a	1556	4	313	3
+n	1543	statements	Expression
+n	1568	1	Assign
+n	1569	1	ToName
+a	1570	1	h
+a	1570	2	Local	1	1
+a	1570	3	314	3
+a	1569	2	Set
+n	1569	3	Call
+n	1571	1	Name
+a	1572	1	fnv_step
+a	1572	2	Local	2	17
+a	1572	3	314	7
+n	1571	2	Single
+n	1573	1	Name
+a	1574	1	h
+a	1574	2	Local	1	1
+a	1574	3	314	16
+n	1571	2	Single
+n	1575	1	Binary
+a	1576	1	BitAnd
+n	1576	2	Binary
+a	1577	1	ShiftRight
+n	1577	2	Name
+a	1578	1	d
+a	1578	2	Local	0	0
+a	1578	3	314	20
+n	1577	3	Number
+a	1579	1	4030000000000000
+a	1579	2	Integer
+a	1577	4	314	22
+n	1576	3	Number
+a	1580	1	406fe00000000000
+a	1580	2	Integer
+a	1576	4	314	29
+a	1571	3	314	15
+a	1569	4	314	3
+n	1543	statements	Expression
+n	1581	1	Assign
+n	1582	1	ToName
+a	1583	1	h
+a	1583	2	Local	1	1
+a	1583	3	315	3
+a	1582	2	Set
+n	1582	3	Call
 n	1584	1	Name
-a	1585	1	hex_digit
-a	1585	2	Local	2	19
-a	1585	3	335	7
+a	1585	1	fnv_step
+a	1585	2	Local	2	17
+a	1585	3	315	7
 n	1584	2	Single
-n	1586	1	Binary
-a	1587	1	Remainder
-n	1587	2	Name
-a	1588	1	v
-a	1588	2	Local	1	2
-a	1588	3	335	17
-n	1587	3	Number
-a	1589	1	4030000000000000
-a	1589	2	Integer
-a	1587	4	335	19
-a	1584	3	335	16
-n	1583	3	Name
-a	1590	1	s
-a	1590	2	Local	1	1
-a	1590	3	335	27
-a	1583	4	335	25
-a	1581	4	335	3
-n	1579	statements	Expression
-n	1591	1	Assign
-n	1592	1	ToName
-a	1593	1	v
-a	1593	2	Local	1	2
-a	1593	3	336	3
-a	1592	2	Set
-n	1592	3	Call
-n	1594	1	Name
-a	1595	1	div_trunc
-a	1595	2	Undeclared
-a	1595	3	336	7
-n	1594	2	Single
-n	1596	1	Name
-a	1597	1	v
-a	1597	2	Local	1	2
-a	1597	3	336	17
-n	1594	2	Single
-n	1598	1	Number
-a	1599	1	4030000000000000
-a	1599	2	Integer
-a	1594	3	336	16
-a	1592	4	336	3
-n	1579	scoping	Unscoped
-a	1579	capture	CapturesNothing
-a	1564	capture	CapturesNothing
-n	1549	statements	Return
-n	1601	1	Name
-a	1602	1	s
-a	1602	2	Local	0	1
-a	1602	3	338	9
-a	1549	capture	CapturesNothing
-a	1549	at	331	1
-a	1548	2	Local	0	20
+n	1586	1	Name
+a	1587	1	h
+a	1587	2	Local	1	1
+a	1587	3	315	16
+n	1584	2	Single
+n	1588	1	Binary
+a	1589	1	BitAnd
+n	1589	2	Binary
+a	1590	1	ShiftRight
+n	1590	2	Name
+a	1591	1	d
+a	1591	2	Local	0	0
+a	1591	3	315	20
+n	1590	3	Number
+a	1592	1	4038000000000000
+a	1592	2	Integer
+a	1590	4	315	22
+n	1589	3	Number
+a	1593	1	406fe00000000000
+a	1593	2	Integer
+a	1589	4	315	29
+a	1584	3	315	15
+a	1582	4	315	3
+n	1543	scoping	Unscoped
+a	1543	capture	CapturesNothing
+a	1538	capture	CapturesNothing
+a	1538	at	311	13
+n	1529	statements	Return
+n	1595	1	Name
+a	1596	1	h
+a	1596	2	Local	0	1
+a	1596	3	317	9
+a	1529	capture	CapturesNothing
+a	1529	at	309	1
+a	1528	2	Local	0	18
 n	1	statements	FunctionDeclaration
-n	1603	1	FunctionDefinition
-a	1604	name	unit_poly
-a	1604	parameters	pts
-a	1604	parameters	r
-a	1604	parameters	g
-a	1604	parameters	b
-a	1604	parameters	a
-a	1604	parameters	add
-n	1604	binding	Plain
-a	1604	parameter_type	0	number[]
-a	1604	parameter_type	1	number
-a	1604	parameter_type	2	number
-a	1604	parameter_type	3	number
-a	1604	parameter_type	4	number
-a	1604	parameter_type	5	i32
-a	1604	result	Poly
-a	1604	names	pts
-a	1604	names	r
-a	1604	names	g
-a	1604	names	b
-a	1604	names	a
-a	1604	names	add
-n	1604	statements	Return
-n	1606	1	ObjectLit
-n	1607	1	Field
-n	1608	1	Property
-a	1609	key	pts
-n	1609	value	Name
-a	1610	1	pts
-a	1610	2	Local	0	0
-a	1610	3	342	16
-n	1607	1	Field
-n	1611	1	Property
-a	1612	key	r
-n	1612	value	Name
-a	1613	1	r
-a	1613	2	Local	0	1
-a	1613	3	342	24
-n	1607	1	Field
-n	1614	1	Property
-a	1615	key	g
-n	1615	value	Name
-a	1616	1	g
-a	1616	2	Local	0	2
-a	1616	3	342	30
-n	1607	1	Field
-n	1617	1	Property
-a	1618	key	b
-n	1618	value	Name
-a	1619	1	b
-a	1619	2	Local	0	3
-a	1619	3	342	36
-n	1607	1	Field
-n	1620	1	Property
-a	1621	key	a
-n	1621	value	Name
-a	1622	1	a
-a	1622	2	Local	0	4
-a	1622	3	342	42
-n	1607	1	Field
-n	1623	1	Property
-a	1624	key	add
-n	1624	value	Name
-a	1625	1	add
-a	1625	2	Local	0	5
-a	1625	3	342	50
-n	1607	1	Field
-n	1626	1	Property
-a	1627	key	layer
-n	1627	value	Number
-a	1628	1	4000000000000000
-a	1628	2	Integer
-n	1607	1	Field
-n	1629	1	Property
-a	1630	key	depth
-n	1630	value	Number
-a	1631	1	0000000000000000
-a	1631	2	Integer
-a	1604	capture	CapturesNothing
-a	1604	at	341	1
-a	1603	2	Local	0	21
+n	1597	1	FunctionDefinition
+a	1598	name	hex_digit
+a	1598	parameters	d
+n	1598	binding	Plain
+a	1598	parameter_type	0	i64
+a	1598	result	string
+a	1598	names	d
+n	1598	statements	If
+n	1600	1	Binary
+a	1601	1	Less
+n	1601	2	Name
+a	1602	1	d
+a	1602	2	Local	0	0
+a	1602	3	322	6
+n	1601	3	Number
+a	1603	1	4024000000000000
+a	1603	2	Integer
+a	1601	4	322	8
+n	1600	2	Return
+n	1604	1	Binary
+a	1605	1	Add
+n	1605	2	Text
+a	1606	1	
+n	1605	3	Name
+a	1607	1	d
+a	1607	2	Local	0	0
+a	1607	3	322	26
+a	1605	4	322	24
+n	1600	3	Empty
+n	1598	statements	If
+n	1609	1	Binary
+a	1610	1	StrictEqual
+n	1610	2	Name
+a	1611	1	d
+a	1611	2	Local	0	0
+a	1611	3	323	6
+n	1610	3	Number
+a	1612	1	4024000000000000
+a	1612	2	Integer
+a	1610	4	323	8
+n	1609	2	Return
+n	1613	1	Text
+a	1614	1	a
+n	1609	3	Empty
+n	1598	statements	If
+n	1616	1	Binary
+a	1617	1	StrictEqual
+n	1617	2	Name
+a	1618	1	d
+a	1618	2	Local	0	0
+a	1618	3	324	6
+n	1617	3	Number
+a	1619	1	4026000000000000
+a	1619	2	Integer
+a	1617	4	324	8
+n	1616	2	Return
+n	1620	1	Text
+a	1621	1	b
+n	1616	3	Empty
+n	1598	statements	If
+n	1623	1	Binary
+a	1624	1	StrictEqual
+n	1624	2	Name
+a	1625	1	d
+a	1625	2	Local	0	0
+a	1625	3	325	6
+n	1624	3	Number
+a	1626	1	4028000000000000
+a	1626	2	Integer
+a	1624	4	325	8
+n	1623	2	Return
+n	1627	1	Text
+a	1628	1	c
+n	1623	3	Empty
+n	1598	statements	If
+n	1630	1	Binary
+a	1631	1	StrictEqual
+n	1631	2	Name
+a	1632	1	d
+a	1632	2	Local	0	0
+a	1632	3	326	6
+n	1631	3	Number
+a	1633	1	402a000000000000
+a	1633	2	Integer
+a	1631	4	326	8
+n	1630	2	Return
+n	1634	1	Text
+a	1635	1	d
+n	1630	3	Empty
+n	1598	statements	If
+n	1637	1	Binary
+a	1638	1	StrictEqual
+n	1638	2	Name
+a	1639	1	d
+a	1639	2	Local	0	0
+a	1639	3	327	6
+n	1638	3	Number
+a	1640	1	402c000000000000
+a	1640	2	Integer
+a	1638	4	327	8
+n	1637	2	Return
+n	1641	1	Text
+a	1642	1	e
+n	1637	3	Empty
+n	1598	statements	Return
+n	1644	1	Text
+a	1645	1	f
+a	1598	capture	CapturesNothing
+a	1598	at	321	1
+a	1597	2	Local	0	19
 n	1	statements	FunctionDeclaration
-n	1632	1	FunctionDefinition
-a	1633	name	hashed
-a	1633	parameters	name
-a	1633	parameters	polys
-a	1633	parameters	w
-a	1633	parameters	h
-n	1633	binding	Plain
-a	1633	parameter_type	0	string
-a	1633	parameter_type	1	Poly[]
-a	1633	parameter_type	2	i64
-a	1633	parameter_type	3	i64
-a	1633	result	string
-a	1633	names	name
-a	1633	names	polys
-a	1633	names	w
-a	1633	names	h
-a	1633	names	px
-n	1633	statements	DeclareOwned
-a	1635	1	Let
-n	1635	2	Declarator
-n	1636	pattern	Leaf
-n	1637	1	ToName
-a	1638	1	px
-a	1638	2	Local	0	4
-a	1638	3	346	10
-a	1636	written	Pixel[]
-n	1636	init	Initialized
-n	1639	1	Call
-n	1640	1	Name
-a	1641	1	raster_black
-a	1641	2	Local	1	16
-a	1641	3	346	24
-n	1640	2	Single
-n	1642	1	Name
-a	1643	1	w
-a	1643	2	Local	0	2
-a	1643	3	346	37
-n	1640	2	Single
-n	1644	1	Name
-a	1645	1	h
-a	1645	2	Local	0	3
-a	1645	3	346	40
-a	1640	3	346	36
-a	1636	at	346	10
-n	1633	statements	Expression
-n	1646	1	Call
-n	1647	1	Name
-a	1648	1	raster
-a	1648	2	Local	1	15
-a	1648	3	347	2
-n	1647	2	Single
-n	1649	1	Name
-a	1650	1	polys
-a	1650	2	Local	0	1
-a	1650	3	347	9
-n	1647	2	Single
-n	1651	1	Name
-a	1652	1	w
-a	1652	2	Local	0	2
-a	1652	3	347	16
-n	1647	2	Single
-n	1653	1	Name
-a	1654	1	h
-a	1654	2	Local	0	3
-a	1654	3	347	19
-n	1647	2	InoutArgument
-n	1655	1	Name
-a	1656	1	px
-a	1656	2	Local	0	4
-a	1656	3	347	28
-a	1647	3	347	8
-n	1633	statements	Return
-n	1657	1	Binary
-a	1658	1	Add
-n	1658	2	Binary
-a	1659	1	Add
-n	1659	2	Name
-a	1660	1	name
+n	1646	1	FunctionDefinition
+a	1647	name	hex8
+a	1647	parameters	h
+n	1647	binding	Plain
+a	1647	parameter_type	0	i64
+a	1647	result	string
+a	1647	names	h
+a	1647	names	s
+a	1647	names	v
+n	1647	statements	Declare
+a	1649	1	Let
+n	1649	2	Declarator
+n	1650	pattern	Leaf
+n	1651	1	ToName
+a	1652	1	s
+a	1652	2	Local	0	1
+a	1652	3	332	6
+a	1650	written	string
+n	1650	init	Initialized
+n	1653	1	Text
+a	1654	1	
+a	1650	at	332	6
+n	1647	statements	Declare
+a	1655	1	Let
+n	1655	2	Declarator
+n	1656	pattern	Leaf
+n	1657	1	ToName
+a	1658	1	v
+a	1658	2	Local	0	2
+a	1658	3	333	6
+a	1656	written	i64
+n	1656	init	Initialized
+n	1659	1	Name
+a	1660	1	h
 a	1660	2	Local	0	0
-a	1660	3	348	9
-n	1659	3	Text
-a	1661	1	 fnv1a 
-a	1659	4	348	14
-n	1658	3	Call
-n	1662	1	Name
-a	1663	1	hex8
-a	1663	2	Local	1	20
-a	1663	3	348	28
-n	1662	2	Single
-n	1664	1	Call
-n	1665	1	Name
-a	1666	1	fnv1a
-a	1666	2	Local	1	18
-a	1666	3	348	33
-n	1665	2	LentArgument
-n	1667	1	Name
-a	1668	1	px
-a	1668	2	Local	0	4
-a	1668	3	348	44
-a	1667	2	348	44
-a	1665	3	348	38
-a	1662	3	348	32
-a	1658	4	348	26
-a	1633	capture	CapturesNothing
-a	1633	at	345	1
-a	1632	2	Local	0	22
-n	1	statements	FunctionDeclaration
-n	1669	1	FunctionDefinition
-a	1670	name	hand_cases
-n	1670	binding	Plain
-a	1670	result	string[]
-a	1670	names	out
-a	1670	names	four
-n	1670	statements	Declare
-a	1672	1	Const
-n	1672	2	Declarator
-n	1673	pattern	Leaf
+a	1660	3	333	15
+a	1656	at	333	6
+n	1647	statements	For
+n	1661	1	ForLoop
+a	1662	names	k
+n	1662	init	Declare
+a	1663	1	Let
+n	1663	2	Declarator
+n	1664	pattern	Leaf
+n	1665	1	ToName
+a	1666	1	k
+a	1666	2	Local	0	0
+a	1666	3	334	11
+a	1664	written	i32
+n	1664	init	Initialized
+n	1667	1	Number
+a	1668	1	0000000000000000
+a	1668	2	Integer
+a	1664	at	334	11
+n	1662	test	Tested
+n	1669	1	Binary
+a	1670	1	Less
+n	1670	2	Name
+a	1671	1	k
+a	1671	2	Local	0	0
+a	1671	3	334	23
+n	1670	3	Number
+a	1672	1	4020000000000000
+a	1672	2	Integer
+a	1670	4	334	25
+n	1662	update	Updated
+n	1673	1	Update
 n	1674	1	ToName
-a	1675	1	out
+a	1675	1	k
 a	1675	2	Local	0	0
-a	1675	3	353	8
-a	1673	written	string[]
-n	1673	init	Initialized
-n	1676	1	ArrayLit
-a	1677	2	353	24
-a	1673	at	353	8
-n	1670	statements	Expression
-n	1678	1	Call
-n	1679	1	Member
-n	1680	1	Name
-a	1681	1	out
-a	1681	2	Local	0	0
-a	1681	3	354	2
-a	1680	2	push
-a	1680	3	354	5
-n	1679	2	Single
-n	1682	1	Call
-n	1683	1	Name
-a	1684	1	hashed
-a	1684	2	Local	1	22
-a	1684	3	354	11
-n	1683	2	Single
-n	1685	1	Text
-a	1686	1	triangle
-n	1683	2	Single
-n	1687	1	ArrayLit
-n	1688	1	Single
-n	1689	1	Call
-n	1690	1	Name
-a	1691	1	unit_poly
-a	1691	2	Local	1	21
-a	1691	3	354	31
-n	1690	2	Single
-n	1692	1	ArrayLit
-n	1693	1	Single
-n	1694	1	Number
-a	1695	1	0000000000000000
-a	1695	2	Integer
-n	1693	1	Single
+a	1675	3	334	32
+a	1674	2	Increment
+a	1674	3	334	30
+n	1662	body	BlockStatement
+n	1676	1	Block
+n	1677	statements	Expression
+n	1678	1	Assign
+n	1679	1	ToName
+a	1680	1	s
+a	1680	2	Local	1	1
+a	1680	3	335	3
+a	1679	2	Set
+n	1679	3	Binary
+a	1681	1	Add
+n	1681	2	Call
+n	1682	1	Name
+a	1683	1	hex_digit
+a	1683	2	Local	2	19
+a	1683	3	335	7
+n	1682	2	Single
+n	1684	1	Binary
+a	1685	1	Remainder
+n	1685	2	Name
+a	1686	1	v
+a	1686	2	Local	1	2
+a	1686	3	335	17
+n	1685	3	Number
+a	1687	1	4030000000000000
+a	1687	2	Integer
+a	1685	4	335	19
+a	1682	3	335	16
+n	1681	3	Name
+a	1688	1	s
+a	1688	2	Local	1	1
+a	1688	3	335	27
+a	1681	4	335	25
+a	1679	4	335	3
+n	1677	statements	Expression
+n	1689	1	Assign
+n	1690	1	ToName
+a	1691	1	v
+a	1691	2	Local	1	2
+a	1691	3	336	3
+a	1690	2	Set
+n	1690	3	Call
+n	1692	1	Name
+a	1693	1	div_trunc
+a	1693	2	Undeclared
+a	1693	3	336	7
+n	1692	2	Single
+n	1694	1	Name
+a	1695	1	v
+a	1695	2	Local	1	2
+a	1695	3	336	17
+n	1692	2	Single
 n	1696	1	Number
-a	1697	1	0000000000000000
+a	1697	1	4030000000000000
 a	1697	2	Integer
-n	1693	1	Single
-n	1698	1	Number
-a	1699	1	4020000000000000
-a	1699	2	Integer
-n	1693	1	Single
-n	1700	1	Number
-a	1701	1	0000000000000000
-a	1701	2	Integer
-n	1693	1	Single
-n	1702	1	Number
-a	1703	1	0000000000000000
-a	1703	2	Integer
-n	1693	1	Single
-n	1704	1	Number
-a	1705	1	4020000000000000
-a	1705	2	Integer
-a	1693	2	354	41
-n	1690	2	Single
-n	1706	1	Number
-a	1707	1	406fe00000000000
-a	1707	2	Integer
-n	1690	2	Single
-n	1708	1	Number
-a	1709	1	406fe00000000000
-a	1709	2	Integer
-n	1690	2	Single
-n	1710	1	Number
-a	1711	1	406fe00000000000
-a	1711	2	Integer
-n	1690	2	Single
-n	1712	1	Number
-a	1713	1	3ff0000000000000
-a	1713	2	Integer
-n	1690	2	Single
-n	1714	1	Number
-a	1715	1	0000000000000000
-a	1715	2	Integer
-a	1690	3	354	40
-a	1688	2	354	30
-n	1683	2	Single
-n	1716	1	Number
-a	1717	1	4030000000000000
-a	1717	2	Integer
-n	1683	2	Single
-n	1718	1	Number
-a	1719	1	4030000000000000
-a	1719	2	Integer
-a	1683	3	354	17
-a	1679	3	354	10
-n	1670	statements	Expression
-n	1720	1	Call
-n	1721	1	Member
-n	1722	1	Name
-a	1723	1	out
-a	1723	2	Local	0	0
-a	1723	3	355	2
-a	1722	2	push
-a	1722	3	355	5
-n	1721	2	Single
-n	1724	1	Call
-n	1725	1	Name
-a	1726	1	hashed
-a	1726	2	Local	1	22
-a	1726	3	355	11
-n	1725	2	Single
-n	1727	1	Text
-a	1728	1	shared edge
-n	1725	2	Single
-n	1729	1	ArrayLit
-n	1730	1	Single
-n	1731	1	Call
-n	1732	1	Name
-a	1733	1	unit_poly
-a	1733	2	Local	1	21
-a	1733	3	355	34
-n	1732	2	Single
-n	1734	1	ArrayLit
-n	1735	1	Single
-n	1736	1	Number
-a	1737	1	0000000000000000
-a	1737	2	Integer
-n	1735	1	Single
-n	1738	1	Number
-a	1739	1	0000000000000000
-a	1739	2	Integer
-n	1735	1	Single
-n	1740	1	Number
-a	1741	1	4020000000000000
-a	1741	2	Integer
-n	1735	1	Single
-n	1742	1	Number
-a	1743	1	0000000000000000
-a	1743	2	Integer
-n	1735	1	Single
-n	1744	1	Number
-a	1745	1	0000000000000000
-a	1745	2	Integer
-n	1735	1	Single
-n	1746	1	Number
-a	1747	1	4020000000000000
-a	1747	2	Integer
-a	1735	2	355	44
-n	1732	2	Single
-n	1748	1	Number
-a	1749	1	4059000000000000
-a	1749	2	Integer
-n	1732	2	Single
-n	1750	1	Number
-a	1751	1	4059000000000000
-a	1751	2	Integer
-n	1732	2	Single
-n	1752	1	Number
-a	1753	1	4059000000000000
-a	1753	2	Integer
-n	1732	2	Single
-n	1754	1	Number
-a	1755	1	3ff0000000000000
-a	1755	2	Integer
-n	1732	2	Single
-n	1756	1	Number
-a	1757	1	3ff0000000000000
-a	1757	2	Integer
-a	1732	3	355	43
-n	1730	1	Single
-n	1758	1	Call
-n	1759	1	Name
-a	1760	1	unit_poly
-a	1760	2	Local	1	21
-a	1760	3	355	86
-n	1759	2	Single
-n	1761	1	ArrayLit
-n	1762	1	Single
-n	1763	1	Number
-a	1764	1	4020000000000000
-a	1764	2	Integer
-n	1762	1	Single
-n	1765	1	Number
-a	1766	1	0000000000000000
-a	1766	2	Integer
-n	1762	1	Single
-n	1767	1	Number
-a	1768	1	4020000000000000
-a	1768	2	Integer
-n	1762	1	Single
-n	1769	1	Number
-a	1770	1	4020000000000000
-a	1770	2	Integer
-n	1762	1	Single
-n	1771	1	Number
-a	1772	1	0000000000000000
-a	1772	2	Integer
-n	1762	1	Single
-n	1773	1	Number
-a	1774	1	4020000000000000
-a	1774	2	Integer
-a	1762	2	355	96
-n	1759	2	Single
-n	1775	1	Number
-a	1776	1	4059000000000000
-a	1776	2	Integer
-n	1759	2	Single
-n	1777	1	Number
-a	1778	1	4059000000000000
-a	1778	2	Integer
-n	1759	2	Single
-n	1779	1	Number
-a	1780	1	4059000000000000
-a	1780	2	Integer
-n	1759	2	Single
-n	1781	1	Number
-a	1782	1	3ff0000000000000
-a	1782	2	Integer
-n	1759	2	Single
-n	1783	1	Number
-a	1784	1	3ff0000000000000
-a	1784	2	Integer
-a	1759	3	355	95
-a	1730	2	355	33
-n	1725	2	Single
-n	1785	1	Number
-a	1786	1	4030000000000000
-a	1786	2	Integer
-n	1725	2	Single
-n	1787	1	Number
-a	1788	1	4030000000000000
-a	1788	2	Integer
-a	1725	3	355	17
-a	1721	3	355	10
-n	1670	statements	Declare
-a	1789	1	Const
-n	1789	2	Declarator
-n	1790	pattern	Leaf
-n	1791	1	ToName
-a	1792	1	four
-a	1792	2	Local	0	1
-a	1792	3	356	8
-a	1790	written	Poly[]
-n	1790	init	Initialized
-n	1793	1	ArrayLit
-a	1794	2	356	23
-a	1790	at	356	8
-n	1670	statements	For
-n	1795	1	ForLoop
-a	1796	names	k
-n	1796	init	Declare
-a	1797	1	Let
-n	1797	2	Declarator
-n	1798	pattern	Leaf
-n	1799	1	ToName
-a	1800	1	k
-a	1800	2	Local	0	0
-a	1800	3	357	11
-a	1798	written	i32
-n	1798	init	Initialized
-n	1801	1	Number
-a	1802	1	0000000000000000
-a	1802	2	Integer
-a	1798	at	357	11
-n	1796	test	Tested
-n	1803	1	Binary
-a	1804	1	Less
-n	1804	2	Name
-a	1805	1	k
-a	1805	2	Local	0	0
-a	1805	3	357	23
-n	1804	3	Number
-a	1806	1	4010000000000000
-a	1806	2	Integer
-a	1804	4	357	25
-n	1796	update	Updated
-n	1807	1	Update
-n	1808	1	ToName
-a	1809	1	k
-a	1809	2	Local	0	0
-a	1809	3	357	32
-a	1808	2	Increment
-a	1808	3	357	30
-n	1796	body	BlockStatement
-n	1810	1	Block
-n	1811	statements	Expression
-n	1812	1	Call
-n	1813	1	Member
-n	1814	1	Name
-a	1815	1	four
-a	1815	2	Local	2	1
-a	1815	3	358	3
-a	1814	2	push
-a	1814	3	358	7
-n	1813	2	Single
-n	1816	1	Call
-n	1817	1	Name
-a	1818	1	unit_poly
-a	1818	2	Local	3	21
-a	1818	3	358	13
-n	1817	2	Single
-n	1819	1	ArrayLit
-n	1820	1	Single
-n	1821	1	Number
-a	1822	1	0000000000000000
-a	1822	2	Integer
-n	1820	1	Single
-n	1823	1	Number
-a	1824	1	0000000000000000
-a	1824	2	Integer
-n	1820	1	Single
-n	1825	1	Number
-a	1826	1	4010000000000000
-a	1826	2	Integer
-n	1820	1	Single
-n	1827	1	Number
-a	1828	1	0000000000000000
-a	1828	2	Integer
-n	1820	1	Single
-n	1829	1	Number
-a	1830	1	4010000000000000
-a	1830	2	Integer
-n	1820	1	Single
-n	1831	1	Number
-a	1832	1	4010000000000000
-a	1832	2	Integer
-n	1820	1	Single
-n	1833	1	Number
-a	1834	1	0000000000000000
-a	1834	2	Integer
-n	1820	1	Single
-n	1835	1	Number
-a	1836	1	4010000000000000
-a	1836	2	Integer
-a	1820	2	358	23
-n	1817	2	Single
-n	1837	1	Number
-a	1838	1	4069000000000000
-a	1838	2	Integer
-n	1817	2	Single
-n	1839	1	Number
-a	1840	1	4059000000000000
-a	1840	2	Integer
-n	1817	2	Single
-n	1841	1	Number
-a	1842	1	4049000000000000
-a	1842	2	Integer
-n	1817	2	Single
-n	1843	1	Number
-a	1844	1	3fe0000000000000
-a	1844	2	Decimal
-n	1817	2	Single
-n	1845	1	Number
-a	1846	1	3ff0000000000000
-a	1846	2	Integer
-a	1817	3	358	22
-a	1813	3	358	12
-n	1811	statements	Declare
-a	1847	1	Const
-n	1847	2	Declarator
-n	1848	pattern	Leaf
-n	1849	1	ToName
-a	1850	1	n
-a	1850	2	Local	0	0
-a	1850	3	359	9
-a	1848	written	string
-n	1848	init	Initialized
-n	1851	1	Conditional
-n	1852	1	Binary
-a	1853	1	StrictEqual
-n	1853	2	Name
-a	1854	1	k
-a	1854	2	Local	1	0
-a	1854	3	359	21
-n	1853	3	Number
-a	1855	1	0000000000000000
+a	1692	3	336	16
+a	1690	4	336	3
+n	1677	scoping	Unscoped
+a	1677	capture	CapturesNothing
+a	1662	capture	CapturesNothing
+n	1647	statements	Return
+n	1699	1	Name
+a	1700	1	s
+a	1700	2	Local	0	1
+a	1700	3	338	9
+a	1647	capture	CapturesNothing
+a	1647	at	331	1
+a	1646	2	Local	0	20
+n	1	statements	FunctionDeclaration
+n	1701	1	FunctionDefinition
+a	1702	name	unit_poly
+a	1702	parameters	pts
+a	1702	parameters	r
+a	1702	parameters	g
+a	1702	parameters	b
+a	1702	parameters	a
+a	1702	parameters	add
+n	1702	binding	Plain
+a	1702	parameter_type	0	number[]
+a	1702	parameter_type	1	number
+a	1702	parameter_type	2	number
+a	1702	parameter_type	3	number
+a	1702	parameter_type	4	number
+a	1702	parameter_type	5	i32
+a	1702	result	Poly
+a	1702	names	pts
+a	1702	names	r
+a	1702	names	g
+a	1702	names	b
+a	1702	names	a
+a	1702	names	add
+n	1702	statements	Return
+n	1704	1	ObjectLit
+n	1705	1	Field
+n	1706	1	Property
+a	1707	key	pts
+n	1707	value	Name
+a	1708	1	pts
+a	1708	2	Local	0	0
+a	1708	3	342	16
+n	1705	1	Field
+n	1709	1	Property
+a	1710	key	r
+n	1710	value	Name
+a	1711	1	r
+a	1711	2	Local	0	1
+a	1711	3	342	24
+n	1705	1	Field
+n	1712	1	Property
+a	1713	key	g
+n	1713	value	Name
+a	1714	1	g
+a	1714	2	Local	0	2
+a	1714	3	342	30
+n	1705	1	Field
+n	1715	1	Property
+a	1716	key	b
+n	1716	value	Name
+a	1717	1	b
+a	1717	2	Local	0	3
+a	1717	3	342	36
+n	1705	1	Field
+n	1718	1	Property
+a	1719	key	a
+n	1719	value	Name
+a	1720	1	a
+a	1720	2	Local	0	4
+a	1720	3	342	42
+n	1705	1	Field
+n	1721	1	Property
+a	1722	key	add
+n	1722	value	Name
+a	1723	1	add
+a	1723	2	Local	0	5
+a	1723	3	342	50
+n	1705	1	Field
+n	1724	1	Property
+a	1725	key	layer
+n	1725	value	Number
+a	1726	1	4000000000000000
+a	1726	2	Integer
+n	1705	1	Field
+n	1727	1	Property
+a	1728	key	depth
+n	1728	value	Number
+a	1729	1	0000000000000000
+a	1729	2	Integer
+a	1702	capture	CapturesNothing
+a	1702	at	341	1
+a	1701	2	Local	0	21
+n	1	statements	FunctionDeclaration
+n	1730	1	FunctionDefinition
+a	1731	name	hashed
+a	1731	parameters	name
+a	1731	parameters	polys
+a	1731	parameters	w
+a	1731	parameters	h
+n	1731	binding	Plain
+a	1731	parameter_type	0	string
+a	1731	parameter_type	1	Poly[]
+a	1731	parameter_type	2	i64
+a	1731	parameter_type	3	i64
+a	1731	result	string
+a	1731	names	name
+a	1731	names	polys
+a	1731	names	w
+a	1731	names	h
+a	1731	names	px
+n	1731	statements	DeclareOwned
+a	1733	1	Let
+n	1733	2	Declarator
+n	1734	pattern	Leaf
+n	1735	1	ToName
+a	1736	1	px
+a	1736	2	Local	0	4
+a	1736	3	346	10
+a	1734	written	Pixel[]
+n	1734	init	Initialized
+n	1737	1	Call
+n	1738	1	Name
+a	1739	1	raster_black
+a	1739	2	Local	1	16
+a	1739	3	346	24
+n	1738	2	Single
+n	1740	1	Name
+a	1741	1	w
+a	1741	2	Local	0	2
+a	1741	3	346	37
+n	1738	2	Single
+n	1742	1	Name
+a	1743	1	h
+a	1743	2	Local	0	3
+a	1743	3	346	40
+a	1738	3	346	36
+a	1734	at	346	10
+n	1731	statements	Expression
+n	1744	1	Call
+n	1745	1	Name
+a	1746	1	raster
+a	1746	2	Local	1	15
+a	1746	3	347	2
+n	1745	2	Single
+n	1747	1	Name
+a	1748	1	polys
+a	1748	2	Local	0	1
+a	1748	3	347	9
+n	1745	2	Single
+n	1749	1	Name
+a	1750	1	w
+a	1750	2	Local	0	2
+a	1750	3	347	16
+n	1745	2	Single
+n	1751	1	Name
+a	1752	1	h
+a	1752	2	Local	0	3
+a	1752	3	347	19
+n	1745	2	InoutArgument
+n	1753	1	Name
+a	1754	1	px
+a	1754	2	Local	0	4
+a	1754	3	347	28
+a	1745	3	347	8
+n	1731	statements	Return
+n	1755	1	Binary
+a	1756	1	Add
+n	1756	2	Binary
+a	1757	1	Add
+n	1757	2	Name
+a	1758	1	name
+a	1758	2	Local	0	0
+a	1758	3	348	9
+n	1757	3	Text
+a	1759	1	 fnv1a 
+a	1757	4	348	14
+n	1756	3	Call
+n	1760	1	Name
+a	1761	1	hex8
+a	1761	2	Local	1	20
+a	1761	3	348	28
+n	1760	2	Single
+n	1762	1	Call
+n	1763	1	Name
+a	1764	1	fnv1a
+a	1764	2	Local	1	18
+a	1764	3	348	33
+n	1763	2	LentArgument
+n	1765	1	Name
+a	1766	1	px
+a	1766	2	Local	0	4
+a	1766	3	348	44
+a	1765	2	348	44
+a	1763	3	348	38
+a	1760	3	348	32
+a	1756	4	348	26
+a	1731	capture	CapturesNothing
+a	1731	at	345	1
+a	1730	2	Local	0	22
+n	1	statements	FunctionDeclaration
+n	1767	1	FunctionDefinition
+a	1768	name	hand_cases
+n	1768	binding	Plain
+a	1768	result	string[]
+a	1768	names	out
+a	1768	names	four
+n	1768	statements	Declare
+a	1770	1	Const
+n	1770	2	Declarator
+n	1771	pattern	Leaf
+n	1772	1	ToName
+a	1773	1	out
+a	1773	2	Local	0	0
+a	1773	3	353	8
+a	1771	written	string[]
+n	1771	init	Initialized
+n	1774	1	ArrayLit
+a	1775	2	353	24
+a	1771	at	353	8
+n	1768	statements	Expression
+n	1776	1	Call
+n	1777	1	Member
+n	1778	1	Name
+a	1779	1	out
+a	1779	2	Local	0	0
+a	1779	3	354	2
+a	1778	2	push
+a	1778	3	354	5
+n	1777	2	Single
+n	1780	1	Call
+n	1781	1	Name
+a	1782	1	hashed
+a	1782	2	Local	1	22
+a	1782	3	354	11
+n	1781	2	Single
+n	1783	1	Text
+a	1784	1	triangle
+n	1781	2	Single
+n	1785	1	ArrayLit
+n	1786	1	Single
+n	1787	1	Call
+n	1788	1	Name
+a	1789	1	unit_poly
+a	1789	2	Local	1	21
+a	1789	3	354	31
+n	1788	2	Single
+n	1790	1	ArrayLit
+n	1791	1	Single
+n	1792	1	Number
+a	1793	1	0000000000000000
+a	1793	2	Integer
+n	1791	1	Single
+n	1794	1	Number
+a	1795	1	0000000000000000
+a	1795	2	Integer
+n	1791	1	Single
+n	1796	1	Number
+a	1797	1	4020000000000000
+a	1797	2	Integer
+n	1791	1	Single
+n	1798	1	Number
+a	1799	1	0000000000000000
+a	1799	2	Integer
+n	1791	1	Single
+n	1800	1	Number
+a	1801	1	0000000000000000
+a	1801	2	Integer
+n	1791	1	Single
+n	1802	1	Number
+a	1803	1	4020000000000000
+a	1803	2	Integer
+a	1791	2	354	41
+n	1788	2	Single
+n	1804	1	Number
+a	1805	1	406fe00000000000
+a	1805	2	Integer
+n	1788	2	Single
+n	1806	1	Number
+a	1807	1	406fe00000000000
+a	1807	2	Integer
+n	1788	2	Single
+n	1808	1	Number
+a	1809	1	406fe00000000000
+a	1809	2	Integer
+n	1788	2	Single
+n	1810	1	Number
+a	1811	1	3ff0000000000000
+a	1811	2	Integer
+n	1788	2	Single
+n	1812	1	Number
+a	1813	1	0000000000000000
+a	1813	2	Integer
+a	1788	3	354	40
+a	1786	2	354	30
+n	1781	2	Single
+n	1814	1	Number
+a	1815	1	4030000000000000
+a	1815	2	Integer
+n	1781	2	Single
+n	1816	1	Number
+a	1817	1	4030000000000000
+a	1817	2	Integer
+a	1781	3	354	17
+a	1777	3	354	10
+n	1768	statements	Expression
+n	1818	1	Call
+n	1819	1	Member
+n	1820	1	Name
+a	1821	1	out
+a	1821	2	Local	0	0
+a	1821	3	355	2
+a	1820	2	push
+a	1820	3	355	5
+n	1819	2	Single
+n	1822	1	Call
+n	1823	1	Name
+a	1824	1	hashed
+a	1824	2	Local	1	22
+a	1824	3	355	11
+n	1823	2	Single
+n	1825	1	Text
+a	1826	1	shared edge
+n	1823	2	Single
+n	1827	1	ArrayLit
+n	1828	1	Single
+n	1829	1	Call
+n	1830	1	Name
+a	1831	1	unit_poly
+a	1831	2	Local	1	21
+a	1831	3	355	34
+n	1830	2	Single
+n	1832	1	ArrayLit
+n	1833	1	Single
+n	1834	1	Number
+a	1835	1	0000000000000000
+a	1835	2	Integer
+n	1833	1	Single
+n	1836	1	Number
+a	1837	1	0000000000000000
+a	1837	2	Integer
+n	1833	1	Single
+n	1838	1	Number
+a	1839	1	4020000000000000
+a	1839	2	Integer
+n	1833	1	Single
+n	1840	1	Number
+a	1841	1	0000000000000000
+a	1841	2	Integer
+n	1833	1	Single
+n	1842	1	Number
+a	1843	1	0000000000000000
+a	1843	2	Integer
+n	1833	1	Single
+n	1844	1	Number
+a	1845	1	4020000000000000
+a	1845	2	Integer
+a	1833	2	355	44
+n	1830	2	Single
+n	1846	1	Number
+a	1847	1	4059000000000000
+a	1847	2	Integer
+n	1830	2	Single
+n	1848	1	Number
+a	1849	1	4059000000000000
+a	1849	2	Integer
+n	1830	2	Single
+n	1850	1	Number
+a	1851	1	4059000000000000
+a	1851	2	Integer
+n	1830	2	Single
+n	1852	1	Number
+a	1853	1	3ff0000000000000
+a	1853	2	Integer
+n	1830	2	Single
+n	1854	1	Number
+a	1855	1	3ff0000000000000
 a	1855	2	Integer
-a	1853	4	359	23
-n	1852	2	Text
-a	1856	1	once
-n	1852	3	Conditional
-n	1857	1	Binary
-a	1858	1	StrictEqual
-n	1858	2	Name
-a	1859	1	k
-a	1859	2	Local	1	0
-a	1859	3	359	40
-n	1858	3	Number
-a	1860	1	3ff0000000000000
-a	1860	2	Integer
-a	1858	4	359	42
-n	1857	2	Text
-a	1861	1	twice
-n	1857	3	Conditional
-n	1862	1	Binary
-a	1863	1	StrictEqual
-n	1863	2	Name
-a	1864	1	k
-a	1864	2	Local	1	0
-a	1864	3	359	60
-n	1863	3	Number
-a	1865	1	4000000000000000
-a	1865	2	Integer
-a	1863	4	359	62
-n	1862	2	Text
-a	1866	1	three times
-n	1862	3	Text
-a	1867	1	four times
-a	1848	at	359	9
-n	1811	statements	Expression
-n	1868	1	Call
-n	1869	1	Member
-n	1870	1	Name
-a	1871	1	out
-a	1871	2	Local	2	0
-a	1871	3	360	3
-a	1870	2	push
-a	1870	3	360	6
-n	1869	2	Single
-n	1872	1	Call
-n	1873	1	Name
-a	1874	1	hashed
-a	1874	2	Local	3	22
-a	1874	3	360	12
-n	1873	2	Single
-n	1875	1	Binary
-a	1876	1	Add
-n	1876	2	Text
-a	1877	1	additive 
-n	1876	3	Name
-a	1878	1	n
-a	1878	2	Local	0	0
-a	1878	3	360	33
-a	1876	4	360	31
-n	1873	2	Single
-n	1879	1	Name
-a	1880	1	four
-a	1880	2	Local	2	1
-a	1880	3	360	36
-n	1873	2	Single
+a	1830	3	355	43
+n	1828	1	Single
+n	1856	1	Call
+n	1857	1	Name
+a	1858	1	unit_poly
+a	1858	2	Local	1	21
+a	1858	3	355	86
+n	1857	2	Single
+n	1859	1	ArrayLit
+n	1860	1	Single
+n	1861	1	Number
+a	1862	1	4020000000000000
+a	1862	2	Integer
+n	1860	1	Single
+n	1863	1	Number
+a	1864	1	0000000000000000
+a	1864	2	Integer
+n	1860	1	Single
+n	1865	1	Number
+a	1866	1	4020000000000000
+a	1866	2	Integer
+n	1860	1	Single
+n	1867	1	Number
+a	1868	1	4020000000000000
+a	1868	2	Integer
+n	1860	1	Single
+n	1869	1	Number
+a	1870	1	0000000000000000
+a	1870	2	Integer
+n	1860	1	Single
+n	1871	1	Number
+a	1872	1	4020000000000000
+a	1872	2	Integer
+a	1860	2	355	96
+n	1857	2	Single
+n	1873	1	Number
+a	1874	1	4059000000000000
+a	1874	2	Integer
+n	1857	2	Single
+n	1875	1	Number
+a	1876	1	4059000000000000
+a	1876	2	Integer
+n	1857	2	Single
+n	1877	1	Number
+a	1878	1	4059000000000000
+a	1878	2	Integer
+n	1857	2	Single
+n	1879	1	Number
+a	1880	1	3ff0000000000000
+a	1880	2	Integer
+n	1857	2	Single
 n	1881	1	Number
-a	1882	1	4010000000000000
+a	1882	1	3ff0000000000000
 a	1882	2	Integer
-n	1873	2	Single
+a	1857	3	355	95
+a	1828	2	355	33
+n	1823	2	Single
 n	1883	1	Number
-a	1884	1	4010000000000000
+a	1884	1	4030000000000000
 a	1884	2	Integer
-a	1873	3	360	18
-a	1869	3	360	11
-n	1811	scoping	Scoped
-a	1885	1	n
-a	1811	capture	CapturesNothing
-a	1796	capture	CapturesNothing
-n	1670	statements	Expression
-n	1886	1	Call
-n	1887	1	Member
-n	1888	1	Name
-a	1889	1	out
-a	1889	2	Local	0	0
-a	1889	3	362	2
-a	1888	2	push
-a	1888	3	362	5
-n	1887	2	Single
-n	1890	1	Call
-n	1891	1	Name
-a	1892	1	hashed
-a	1892	2	Local	1	22
-a	1892	3	362	11
-n	1891	2	Single
-n	1893	1	Text
-a	1894	1	red over blue
-n	1891	2	Single
-n	1895	1	ArrayLit
-n	1896	1	Single
-n	1897	1	Call
-n	1898	1	Name
-a	1899	1	unit_poly
-a	1899	2	Local	1	21
-a	1899	3	362	36
-n	1898	2	Single
-n	1900	1	ArrayLit
-n	1901	1	Single
-n	1902	1	Number
-a	1903	1	0000000000000000
-a	1903	2	Integer
-n	1901	1	Single
-n	1904	1	Number
-a	1905	1	0000000000000000
-a	1905	2	Integer
-n	1901	1	Single
-n	1906	1	Number
-a	1907	1	4010000000000000
-a	1907	2	Integer
-n	1901	1	Single
-n	1908	1	Number
-a	1909	1	0000000000000000
-a	1909	2	Integer
-n	1901	1	Single
-n	1910	1	Number
-a	1911	1	4010000000000000
-a	1911	2	Integer
-n	1901	1	Single
-n	1912	1	Number
-a	1913	1	4010000000000000
-a	1913	2	Integer
-n	1901	1	Single
-n	1914	1	Number
-a	1915	1	0000000000000000
-a	1915	2	Integer
-n	1901	1	Single
-n	1916	1	Number
-a	1917	1	4010000000000000
-a	1917	2	Integer
-a	1901	2	362	46
-n	1898	2	Single
-n	1918	1	Number
-a	1919	1	0000000000000000
-a	1919	2	Integer
-n	1898	2	Single
-n	1920	1	Number
-a	1921	1	0000000000000000
-a	1921	2	Integer
-n	1898	2	Single
-n	1922	1	Number
-a	1923	1	406fe00000000000
-a	1923	2	Integer
-n	1898	2	Single
-n	1924	1	Number
-a	1925	1	3ff0000000000000
-a	1925	2	Integer
-n	1898	2	Single
-n	1926	1	Number
-a	1927	1	0000000000000000
-a	1927	2	Integer
-a	1898	3	362	45
-n	1896	1	Single
-n	1928	1	Call
-n	1929	1	Name
-a	1930	1	unit_poly
-a	1930	2	Local	1	21
-a	1930	3	362	90
-n	1929	2	Single
-n	1931	1	ArrayLit
-n	1932	1	Single
+n	1823	2	Single
+n	1885	1	Number
+a	1886	1	4030000000000000
+a	1886	2	Integer
+a	1823	3	355	17
+a	1819	3	355	10
+n	1768	statements	Declare
+a	1887	1	Const
+n	1887	2	Declarator
+n	1888	pattern	Leaf
+n	1889	1	ToName
+a	1890	1	four
+a	1890	2	Local	0	1
+a	1890	3	356	8
+a	1888	written	Poly[]
+n	1888	init	Initialized
+n	1891	1	ArrayLit
+a	1892	2	356	23
+a	1888	at	356	8
+n	1768	statements	For
+n	1893	1	ForLoop
+a	1894	names	k
+n	1894	init	Declare
+a	1895	1	Let
+n	1895	2	Declarator
+n	1896	pattern	Leaf
+n	1897	1	ToName
+a	1898	1	k
+a	1898	2	Local	0	0
+a	1898	3	357	11
+a	1896	written	i32
+n	1896	init	Initialized
+n	1899	1	Number
+a	1900	1	0000000000000000
+a	1900	2	Integer
+a	1896	at	357	11
+n	1894	test	Tested
+n	1901	1	Binary
+a	1902	1	Less
+n	1902	2	Name
+a	1903	1	k
+a	1903	2	Local	0	0
+a	1903	3	357	23
+n	1902	3	Number
+a	1904	1	4010000000000000
+a	1904	2	Integer
+a	1902	4	357	25
+n	1894	update	Updated
+n	1905	1	Update
+n	1906	1	ToName
+a	1907	1	k
+a	1907	2	Local	0	0
+a	1907	3	357	32
+a	1906	2	Increment
+a	1906	3	357	30
+n	1894	body	BlockStatement
+n	1908	1	Block
+n	1909	statements	Expression
+n	1910	1	Call
+n	1911	1	Member
+n	1912	1	Name
+a	1913	1	four
+a	1913	2	Local	2	1
+a	1913	3	358	3
+a	1912	2	push
+a	1912	3	358	7
+n	1911	2	Single
+n	1914	1	Call
+n	1915	1	Name
+a	1916	1	unit_poly
+a	1916	2	Local	3	21
+a	1916	3	358	13
+n	1915	2	Single
+n	1917	1	ArrayLit
+n	1918	1	Single
+n	1919	1	Number
+a	1920	1	0000000000000000
+a	1920	2	Integer
+n	1918	1	Single
+n	1921	1	Number
+a	1922	1	0000000000000000
+a	1922	2	Integer
+n	1918	1	Single
+n	1923	1	Number
+a	1924	1	4010000000000000
+a	1924	2	Integer
+n	1918	1	Single
+n	1925	1	Number
+a	1926	1	0000000000000000
+a	1926	2	Integer
+n	1918	1	Single
+n	1927	1	Number
+a	1928	1	4010000000000000
+a	1928	2	Integer
+n	1918	1	Single
+n	1929	1	Number
+a	1930	1	4010000000000000
+a	1930	2	Integer
+n	1918	1	Single
+n	1931	1	Number
+a	1932	1	0000000000000000
+a	1932	2	Integer
+n	1918	1	Single
 n	1933	1	Number
-a	1934	1	0000000000000000
+a	1934	1	4010000000000000
 a	1934	2	Integer
-n	1932	1	Single
+a	1918	2	358	23
+n	1915	2	Single
 n	1935	1	Number
-a	1936	1	0000000000000000
+a	1936	1	4069000000000000
 a	1936	2	Integer
-n	1932	1	Single
+n	1915	2	Single
 n	1937	1	Number
-a	1938	1	4010000000000000
+a	1938	1	4059000000000000
 a	1938	2	Integer
-n	1932	1	Single
+n	1915	2	Single
 n	1939	1	Number
-a	1940	1	0000000000000000
+a	1940	1	4049000000000000
 a	1940	2	Integer
-n	1932	1	Single
+n	1915	2	Single
 n	1941	1	Number
-a	1942	1	4010000000000000
-a	1942	2	Integer
-n	1932	1	Single
+a	1942	1	3fe0000000000000
+a	1942	2	Decimal
+n	1915	2	Single
 n	1943	1	Number
-a	1944	1	4010000000000000
+a	1944	1	3ff0000000000000
 a	1944	2	Integer
-n	1932	1	Single
-n	1945	1	Number
-a	1946	1	0000000000000000
-a	1946	2	Integer
-n	1932	1	Single
-n	1947	1	Number
-a	1948	1	4010000000000000
-a	1948	2	Integer
-a	1932	2	362	100
-n	1929	2	Single
-n	1949	1	Number
-a	1950	1	406fe00000000000
-a	1950	2	Integer
-n	1929	2	Single
-n	1951	1	Number
-a	1952	1	0000000000000000
-a	1952	2	Integer
-n	1929	2	Single
-n	1953	1	Number
-a	1954	1	0000000000000000
-a	1954	2	Integer
-n	1929	2	Single
-n	1955	1	Number
-a	1956	1	3fe0000000000000
-a	1956	2	Decimal
-n	1929	2	Single
-n	1957	1	Number
-a	1958	1	0000000000000000
+a	1915	3	358	22
+a	1911	3	358	12
+n	1909	statements	Declare
+a	1945	1	Const
+n	1945	2	Declarator
+n	1946	pattern	Leaf
+n	1947	1	ToName
+a	1948	1	n
+a	1948	2	Local	0	0
+a	1948	3	359	9
+a	1946	written	string
+n	1946	init	Initialized
+n	1949	1	Conditional
+n	1950	1	Binary
+a	1951	1	StrictEqual
+n	1951	2	Name
+a	1952	1	k
+a	1952	2	Local	1	0
+a	1952	3	359	21
+n	1951	3	Number
+a	1953	1	0000000000000000
+a	1953	2	Integer
+a	1951	4	359	23
+n	1950	2	Text
+a	1954	1	once
+n	1950	3	Conditional
+n	1955	1	Binary
+a	1956	1	StrictEqual
+n	1956	2	Name
+a	1957	1	k
+a	1957	2	Local	1	0
+a	1957	3	359	40
+n	1956	3	Number
+a	1958	1	3ff0000000000000
 a	1958	2	Integer
-a	1929	3	362	99
-a	1896	2	362	35
-n	1891	2	Single
-n	1959	1	Number
-a	1960	1	4010000000000000
-a	1960	2	Integer
-n	1891	2	Single
-n	1961	1	Number
-a	1962	1	4010000000000000
-a	1962	2	Integer
-a	1891	3	362	17
-a	1887	3	362	10
-n	1670	statements	Expression
-n	1963	1	Call
-n	1964	1	Member
-n	1965	1	Name
-a	1966	1	out
-a	1966	2	Local	0	0
-a	1966	3	363	2
-a	1965	2	push
-a	1965	3	363	5
-n	1964	2	Single
-n	1967	1	Call
+a	1956	4	359	42
+n	1955	2	Text
+a	1959	1	twice
+n	1955	3	Conditional
+n	1960	1	Binary
+a	1961	1	StrictEqual
+n	1961	2	Name
+a	1962	1	k
+a	1962	2	Local	1	0
+a	1962	3	359	60
+n	1961	3	Number
+a	1963	1	4000000000000000
+a	1963	2	Integer
+a	1961	4	359	62
+n	1960	2	Text
+a	1964	1	three times
+n	1960	3	Text
+a	1965	1	four times
+a	1946	at	359	9
+n	1909	statements	Expression
+n	1966	1	Call
+n	1967	1	Member
 n	1968	1	Name
-a	1969	1	hashed
-a	1969	2	Local	1	22
-a	1969	3	363	11
-n	1968	2	Single
-n	1970	1	Text
-a	1971	1	clipped
-n	1968	2	Single
-n	1972	1	ArrayLit
-n	1973	1	Single
-n	1974	1	Call
-n	1975	1	Name
-a	1976	1	unit_poly
-a	1976	2	Local	1	21
-a	1976	3	363	30
-n	1975	2	Single
-n	1977	1	ArrayLit
-n	1978	1	Single
-n	1979	1	Unary
-a	1980	1	Negate
-n	1980	2	Number
-a	1981	1	4024000000000000
-a	1981	2	Integer
-a	1980	3	363	41
-n	1978	1	Single
-n	1982	1	Number
-a	1983	1	3ff0000000000000
-a	1983	2	Integer
-n	1978	1	Single
-n	1984	1	Number
-a	1985	1	4008000000000000
-a	1985	2	Integer
-n	1978	1	Single
-n	1986	1	Number
-a	1987	1	3ff0000000000000
-a	1987	2	Integer
-n	1978	1	Single
-n	1988	1	Number
-a	1989	1	4008000000000000
-a	1989	2	Integer
-n	1978	1	Single
-n	1990	1	Number
-a	1991	1	4000000000000000
-a	1991	2	Integer
-n	1978	1	Single
-n	1992	1	Unary
-a	1993	1	Negate
-n	1993	2	Number
-a	1994	1	4024000000000000
-a	1994	2	Integer
-a	1993	3	363	61
-n	1978	1	Single
-n	1995	1	Number
-a	1996	1	4000000000000000
-a	1996	2	Integer
-a	1978	2	363	40
-n	1975	2	Single
-n	1997	1	Number
-a	1998	1	406fe00000000000
-a	1998	2	Integer
-n	1975	2	Single
-n	1999	1	Number
-a	2000	1	0000000000000000
-a	2000	2	Integer
-n	1975	2	Single
-n	2001	1	Number
-a	2002	1	0000000000000000
-a	2002	2	Integer
-n	1975	2	Single
-n	2003	1	Number
-a	2004	1	3ff0000000000000
-a	2004	2	Integer
-n	1975	2	Single
-n	2005	1	Number
-a	2006	1	0000000000000000
-a	2006	2	Integer
-a	1975	3	363	39
-a	1973	2	363	29
-n	1968	2	Single
-n	2007	1	Number
-a	2008	1	4010000000000000
-a	2008	2	Integer
-n	1968	2	Single
-n	2009	1	Number
-a	2010	1	4010000000000000
-a	2010	2	Integer
-a	1968	3	363	17
-a	1964	3	363	10
-n	1670	statements	Return
-n	2011	1	Name
-a	2012	1	out
-a	2012	2	Local	0	0
-a	2012	3	364	9
-a	1670	capture	CapturesNothing
-a	1670	at	352	1
-a	1669	2	Local	0	23
+a	1969	1	out
+a	1969	2	Local	2	0
+a	1969	3	360	3
+a	1968	2	push
+a	1968	3	360	6
+n	1967	2	Single
+n	1970	1	Call
+n	1971	1	Name
+a	1972	1	hashed
+a	1972	2	Local	3	22
+a	1972	3	360	12
+n	1971	2	Single
+n	1973	1	Binary
+a	1974	1	Add
+n	1974	2	Text
+a	1975	1	additive 
+n	1974	3	Name
+a	1976	1	n
+a	1976	2	Local	0	0
+a	1976	3	360	33
+a	1974	4	360	31
+n	1971	2	Single
+n	1977	1	Name
+a	1978	1	four
+a	1978	2	Local	2	1
+a	1978	3	360	36
+n	1971	2	Single
+n	1979	1	Number
+a	1980	1	4010000000000000
+a	1980	2	Integer
+n	1971	2	Single
+n	1981	1	Number
+a	1982	1	4010000000000000
+a	1982	2	Integer
+a	1971	3	360	18
+a	1967	3	360	11
+n	1909	scoping	Scoped
+a	1983	1	n
+a	1909	capture	CapturesNothing
+a	1894	capture	CapturesNothing
+n	1768	statements	Expression
+n	1984	1	Call
+n	1985	1	Member
+n	1986	1	Name
+a	1987	1	out
+a	1987	2	Local	0	0
+a	1987	3	362	2
+a	1986	2	push
+a	1986	3	362	5
+n	1985	2	Single
+n	1988	1	Call
+n	1989	1	Name
+a	1990	1	hashed
+a	1990	2	Local	1	22
+a	1990	3	362	11
+n	1989	2	Single
+n	1991	1	Text
+a	1992	1	red over blue
+n	1989	2	Single
+n	1993	1	ArrayLit
+n	1994	1	Single
+n	1995	1	Call
+n	1996	1	Name
+a	1997	1	unit_poly
+a	1997	2	Local	1	21
+a	1997	3	362	36
+n	1996	2	Single
+n	1998	1	ArrayLit
+n	1999	1	Single
+n	2000	1	Number
+a	2001	1	0000000000000000
+a	2001	2	Integer
+n	1999	1	Single
+n	2002	1	Number
+a	2003	1	0000000000000000
+a	2003	2	Integer
+n	1999	1	Single
+n	2004	1	Number
+a	2005	1	4010000000000000
+a	2005	2	Integer
+n	1999	1	Single
+n	2006	1	Number
+a	2007	1	0000000000000000
+a	2007	2	Integer
+n	1999	1	Single
+n	2008	1	Number
+a	2009	1	4010000000000000
+a	2009	2	Integer
+n	1999	1	Single
+n	2010	1	Number
+a	2011	1	4010000000000000
+a	2011	2	Integer
+n	1999	1	Single
+n	2012	1	Number
+a	2013	1	0000000000000000
+a	2013	2	Integer
+n	1999	1	Single
+n	2014	1	Number
+a	2015	1	4010000000000000
+a	2015	2	Integer
+a	1999	2	362	46
+n	1996	2	Single
+n	2016	1	Number
+a	2017	1	0000000000000000
+a	2017	2	Integer
+n	1996	2	Single
+n	2018	1	Number
+a	2019	1	0000000000000000
+a	2019	2	Integer
+n	1996	2	Single
+n	2020	1	Number
+a	2021	1	406fe00000000000
+a	2021	2	Integer
+n	1996	2	Single
+n	2022	1	Number
+a	2023	1	3ff0000000000000
+a	2023	2	Integer
+n	1996	2	Single
+n	2024	1	Number
+a	2025	1	0000000000000000
+a	2025	2	Integer
+a	1996	3	362	45
+n	1994	1	Single
+n	2026	1	Call
+n	2027	1	Name
+a	2028	1	unit_poly
+a	2028	2	Local	1	21
+a	2028	3	362	90
+n	2027	2	Single
+n	2029	1	ArrayLit
+n	2030	1	Single
+n	2031	1	Number
+a	2032	1	0000000000000000
+a	2032	2	Integer
+n	2030	1	Single
+n	2033	1	Number
+a	2034	1	0000000000000000
+a	2034	2	Integer
+n	2030	1	Single
+n	2035	1	Number
+a	2036	1	4010000000000000
+a	2036	2	Integer
+n	2030	1	Single
+n	2037	1	Number
+a	2038	1	0000000000000000
+a	2038	2	Integer
+n	2030	1	Single
+n	2039	1	Number
+a	2040	1	4010000000000000
+a	2040	2	Integer
+n	2030	1	Single
+n	2041	1	Number
+a	2042	1	4010000000000000
+a	2042	2	Integer
+n	2030	1	Single
+n	2043	1	Number
+a	2044	1	0000000000000000
+a	2044	2	Integer
+n	2030	1	Single
+n	2045	1	Number
+a	2046	1	4010000000000000
+a	2046	2	Integer
+a	2030	2	362	100
+n	2027	2	Single
+n	2047	1	Number
+a	2048	1	406fe00000000000
+a	2048	2	Integer
+n	2027	2	Single
+n	2049	1	Number
+a	2050	1	0000000000000000
+a	2050	2	Integer
+n	2027	2	Single
+n	2051	1	Number
+a	2052	1	0000000000000000
+a	2052	2	Integer
+n	2027	2	Single
+n	2053	1	Number
+a	2054	1	3fe0000000000000
+a	2054	2	Decimal
+n	2027	2	Single
+n	2055	1	Number
+a	2056	1	0000000000000000
+a	2056	2	Integer
+a	2027	3	362	99
+a	1994	2	362	35
+n	1989	2	Single
+n	2057	1	Number
+a	2058	1	4010000000000000
+a	2058	2	Integer
+n	1989	2	Single
+n	2059	1	Number
+a	2060	1	4010000000000000
+a	2060	2	Integer
+a	1989	3	362	17
+a	1985	3	362	10
+n	1768	statements	Expression
+n	2061	1	Call
+n	2062	1	Member
+n	2063	1	Name
+a	2064	1	out
+a	2064	2	Local	0	0
+a	2064	3	363	2
+a	2063	2	push
+a	2063	3	363	5
+n	2062	2	Single
+n	2065	1	Call
+n	2066	1	Name
+a	2067	1	hashed
+a	2067	2	Local	1	22
+a	2067	3	363	11
+n	2066	2	Single
+n	2068	1	Text
+a	2069	1	clipped
+n	2066	2	Single
+n	2070	1	ArrayLit
+n	2071	1	Single
+n	2072	1	Call
+n	2073	1	Name
+a	2074	1	unit_poly
+a	2074	2	Local	1	21
+a	2074	3	363	30
+n	2073	2	Single
+n	2075	1	ArrayLit
+n	2076	1	Single
+n	2077	1	Unary
+a	2078	1	Negate
+n	2078	2	Number
+a	2079	1	4024000000000000
+a	2079	2	Integer
+a	2078	3	363	41
+n	2076	1	Single
+n	2080	1	Number
+a	2081	1	3ff0000000000000
+a	2081	2	Integer
+n	2076	1	Single
+n	2082	1	Number
+a	2083	1	4008000000000000
+a	2083	2	Integer
+n	2076	1	Single
+n	2084	1	Number
+a	2085	1	3ff0000000000000
+a	2085	2	Integer
+n	2076	1	Single
+n	2086	1	Number
+a	2087	1	4008000000000000
+a	2087	2	Integer
+n	2076	1	Single
+n	2088	1	Number
+a	2089	1	4000000000000000
+a	2089	2	Integer
+n	2076	1	Single
+n	2090	1	Unary
+a	2091	1	Negate
+n	2091	2	Number
+a	2092	1	4024000000000000
+a	2092	2	Integer
+a	2091	3	363	61
+n	2076	1	Single
+n	2093	1	Number
+a	2094	1	4000000000000000
+a	2094	2	Integer
+a	2076	2	363	40
+n	2073	2	Single
+n	2095	1	Number
+a	2096	1	406fe00000000000
+a	2096	2	Integer
+n	2073	2	Single
+n	2097	1	Number
+a	2098	1	0000000000000000
+a	2098	2	Integer
+n	2073	2	Single
+n	2099	1	Number
+a	2100	1	0000000000000000
+a	2100	2	Integer
+n	2073	2	Single
+n	2101	1	Number
+a	2102	1	3ff0000000000000
+a	2102	2	Integer
+n	2073	2	Single
+n	2103	1	Number
+a	2104	1	0000000000000000
+a	2104	2	Integer
+a	2073	3	363	39
+a	2071	2	363	29
+n	2066	2	Single
+n	2105	1	Number
+a	2106	1	4010000000000000
+a	2106	2	Integer
+n	2066	2	Single
+n	2107	1	Number
+a	2108	1	4010000000000000
+a	2108	2	Integer
+a	2066	3	363	17
+a	2062	3	363	10
+n	1768	statements	Return
+n	2109	1	Name
+a	2110	1	out
+a	2110	2	Local	0	0
+a	2110	3	364	9
+a	1768	capture	CapturesNothing
+a	1768	at	352	1
+a	1767	2	Local	0	23
 n	1	scoping	Scoped
-a	2013	1	RASTER_SUB
-a	2013	1	RASTER_HALF
-a	2013	1	RASTER_FAR
-a	2013	1	floor_div
-a	2013	1	ceil_div
-a	2013	1	to_sub
-a	2013	1	edge_setup
-a	2013	1	edge_push
-a	2013	1	edge_column
-a	2013	1	row_crossings
-a	2013	1	pack
-a	2013	1	add_clamped
-a	2013	1	byte_clamped
-a	2013	1	span_fill
-a	2013	1	fill_polygon
-a	2013	1	raster
-a	2013	1	raster_black
-a	2013	1	fnv_step
-a	2013	1	fnv1a
-a	2013	1	hex_digit
-a	2013	1	hex8
-a	2013	1	unit_poly
-a	2013	1	hashed
-a	2013	1	hand_cases
+a	2111	1	RASTER_SUB
+a	2111	1	RASTER_HALF
+a	2111	1	RASTER_FAR
+a	2111	1	floor_div
+a	2111	1	ceil_div
+a	2111	1	to_sub
+a	2111	1	edge_setup
+a	2111	1	edge_push
+a	2111	1	edge_column
+a	2111	1	row_crossings
+a	2111	1	pack
+a	2111	1	add_clamped
+a	2111	1	byte_clamped
+a	2111	1	span_fill
+a	2111	1	fill_polygon
+a	2111	1	raster
+a	2111	1	raster_black
+a	2111	1	fnv_step
+a	2111	1	fnv1a
+a	2111	1	hex_digit
+a	2111	1	hex8
+a	2111	1	unit_poly
+a	2111	1	hashed
+a	2111	1	hand_cases
 a	1	capture	Captures

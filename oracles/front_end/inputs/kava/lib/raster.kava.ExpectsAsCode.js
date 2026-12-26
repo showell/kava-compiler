@@ -52,13 +52,13 @@ const RASTER_HALF: Sub = 8;
 const RASTER_FAR: number = 16777216; // 2^20 pixels, in subpixels
 
 // a div b, rounded down, for b > 0.
-function floor_div(a: i64, b: i64): i64                {
+function floor_div(a: i64, b: i64): i64 requires 0 < b {
 	const q: i64 = div_trunc(a, b);
 	if (q * b > a) return q - 1;
 	return q;
 }
 
-function ceil_div(a: i64, b: i64): i64                {
+function ceil_div(a: i64, b: i64): i64 requires 0 < b {
 	return -floor_div(-a, b);
 }
 
@@ -125,7 +125,7 @@ function edge_push(own edges: Sub[], ax: Sub, ay: Sub, bx: Sub, by: Sub): own Su
 // The first pixel column whose center is at or right of where the edge
 // crosses the height `yc` (subpixels): the least x with
 // x * 16 + 8 >= x0 + (yc - y0) * dx / dy.
-function edge_column(x0: Sub, y0: Sub, dx: Sub, dy: Sub, yc: Sub): Sub                 {
+function edge_column(x0: Sub, y0: Sub, dx: Sub, dy: Sub, yc: Sub): Sub requires 0 < dy {
 	return ceil_div((yc - y0) * dx + (x0 - RASTER_HALF) * dy, RASTER_SUB * dy);
 }
 
@@ -165,8 +165,8 @@ function pack(r: Byte, g: Byte, b: Byte, a: Byte): Pixel {
 
 // d + s, at most 255.
 function add_clamped(d: Byte, s: Byte): Byte
-                                                  
-                                     
+	requires 0 <= d && d <= 255 && 0 <= s && s <= 255
+	ensures 0 <= result && result <= 255
 {
 	const v: Byte = d + s;
 	return v > 255 ? 255 : v;
@@ -174,7 +174,7 @@ function add_clamped(d: Byte, s: Byte): Byte
 
 // v held to 0..255: a polygon's colour and alpha pass through it once, in
 // `fill_polygon`, so every byte the blend computes is proved in range.
-function byte_clamped(v: i32): Byte                                      {
+function byte_clamped(v: i32): Byte ensures 0 <= result && result <= 255 {
 	if (v < 0) return 0;
 	if (v > 255) return 255;
 	return v;
@@ -190,9 +190,9 @@ function byte_clamped(v: i32): Byte                                      {
 // (s * 255 + 127) div 255, which is s, whatever d was: the span is one
 // pixel written, none read.
 function span_fill(inout px: Pixel[], w: i64, h: i64, y: i64, from: Sub, to: Sub, r: Byte, g: Byte, b: Byte, alpha: Byte, add: i32): i64
-                                                               
-                                                                                                      
-                    
+	requires 0 <= y && y < h && 0 <= from && from <= to && to <= w
+	requires 0 <= r && r <= 255 && 0 <= g && g <= 255 && 0 <= b && b <= 255 && 0 <= alpha && alpha <= 255
+	ensures 0 <= result
 	cost linear(to - from)
 {
 	const keep: Byte = 255 - alpha;
@@ -299,7 +299,7 @@ function raster_black(w: i64, h: i64): own Pixel[] {
 // FNV-1a's step, 32 bits, as raster_check.mjs computes it: xor the byte in,
 // then multiply by 16777619 mod 2^32. The xor touches the low byte alone,
 // and the product is split as 2^24 + 403 so no step passes 2^53.
-function fnv_step(h: i64, d: Byte): i64                             {
+function fnv_step(h: i64, d: Byte): i64 requires 0 <= d && d <= 255 {
 	const low: i32 = to_i32(h % 256);
 	const x: i64 = h - to_i64(low) + to_i64(low ^ d);
 	return ((x % 256) * 16777216 + x * 403) % 4294967296;

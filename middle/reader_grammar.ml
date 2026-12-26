@@ -382,7 +382,7 @@ and contract_head st ~site ~name ~parameters ~is_in_tree =
   Reader_annotations.check_result_said st ~site ~name ~parameters ~result;
   Reader_annotations.add_signature st ~site ~parameters ~result;
   let claims, proved = function_clauses st ~is_in_tree in
-  F.add_contracted st ~site ~name parameters proved;
+  if not is_in_tree then F.add_contracted st ~site ~name parameters proved;
   { result; claims }
 
 and arrow_rest st ~parameters ~stop ~site =
@@ -436,7 +436,7 @@ and function_clauses st ~is_in_tree =
   let rec each claims proved_newest_first =
     if not (Reader_syntax.is_clause_word (S.token st).kind) then (claims, List.rev proved_newest_first)
     else if S.is_word st "cost" then begin
-      if claims <> [] then S.refuse st "a function takes one `cost` clause";
+      if claims <> [] then S.refuse st (Shared_refusal.refusal_text Function_costs_one);
       let claim = cost_clause st ~is_loop:false ~is_in_tree in
       each [ claim ] proved_newest_first
     end
@@ -444,7 +444,7 @@ and function_clauses st ~is_in_tree =
       let word : Reader_facts.clause_word = if S.is_word st "ensures" then Ensures else Requires in
       let keyword = S.at st in
       let text = clause st Sy.Clause_end ~is_drafted:false in
-      S.delete_stretch st { first = keyword; past = S.at st };
+      (if is_in_tree then S.delete_vm_stretch else S.delete_stretch) st { first = keyword; past = S.at st };
       each claims ({ Reader_facts.word; text; word_index = keyword } :: proved_newest_first)
     end
   in

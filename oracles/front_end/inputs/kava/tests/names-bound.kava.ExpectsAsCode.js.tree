@@ -202,76 +202,123 @@ a	85	parameters	n
 n	85	binding	Plain
 a	85	parameter_type	0	i32
 a	85	result	i32
+n	85	requires	Logical
+a	87	1	And
+n	87	2	Binary
+a	88	1	LessOrEqual
+n	88	2	Number
+a	89	1	0000000000000000
+a	89	2	Integer
+n	88	3	Name
+a	90	1	n
+a	90	2	Local	0	0
+a	90	3	28	39
+a	88	4	28	36
+n	87	3	Binary
+a	91	1	LessOrEqual
+n	91	2	Name
+a	92	1	n
+a	92	2	Local	0	0
+a	92	3	28	44
+n	91	3	Number
+a	93	1	4024000000000000
+a	93	2	Integer
+a	91	4	28	46
+a	85	requires_at	28	25
+n	85	ensures	Logical
+a	94	1	And
+n	94	2	Binary
+a	95	1	LessOrEqual
+n	95	2	Number
+a	96	1	0000000000000000
+a	96	2	Integer
+n	95	3	Name
+a	97	1	result
+a	97	2	Undeclared
+a	97	3	28	65
+a	95	4	28	62
+n	94	3	Binary
+a	98	1	LessOrEqual
+n	98	2	Name
+a	99	1	result
+a	99	2	Undeclared
+a	99	3	28	75
+n	98	3	Name
+a	100	1	n
+a	100	2	Local	0	0
+a	100	3	28	85
+a	98	4	28	82
+a	85	ensures_at	28	52
 a	85	names	n
 n	85	statements	BlockStatement
-n	87	1	Block
-n	88	statements	Declare
-a	89	1	Const
-n	89	2	Declarator
-n	90	pattern	Leaf
-n	91	1	ToName
-a	92	1	m
-a	92	2	Local	0	0
-a	92	3	30	11
-a	90	written	i32
-n	90	init	Initialized
-n	93	1	Number
-a	94	1	408f400000000000
-a	94	2	Integer
-a	90	at	30	11
-n	88	statements	Expression
-n	95	1	Call
-n	96	1	Name
-a	97	1	print_line
-a	97	2	Global	12
-a	97	3	31	5
-n	96	2	Single
-n	98	1	Template
-a	99	1	
-a	99	1	
-n	99	2	Name
-a	100	1	m
-a	100	2	Local	0	0
-a	100	3	31	19
-a	99	3	31	17
-a	96	3	31	15
-n	88	scoping	Scoped
-a	101	1	m
-a	88	capture	CapturesNothing
+n	101	1	Block
+n	102	statements	Declare
+a	103	1	Const
+n	103	2	Declarator
+n	104	pattern	Leaf
+n	105	1	ToName
+a	106	1	m
+a	106	2	Local	0	0
+a	106	3	30	11
+a	104	written	i32
+n	104	init	Initialized
+n	107	1	Number
+a	108	1	408f400000000000
+a	108	2	Integer
+a	104	at	30	11
+n	102	statements	Expression
+n	109	1	Call
+n	110	1	Name
+a	111	1	print_line
+a	111	2	Global	12
+a	111	3	31	5
+n	110	2	Single
+n	112	1	Template
+a	113	1	
+a	113	1	
+n	113	2	Name
+a	114	1	m
+a	114	2	Local	0	0
+a	114	3	31	19
+a	113	3	31	17
+a	110	3	31	15
+n	102	scoping	Scoped
+a	115	1	m
+a	102	capture	CapturesNothing
 n	85	statements	Return
-n	102	1	Name
-a	103	1	n
-a	103	2	Local	0	0
-a	103	3	33	10
+n	116	1	Name
+a	117	1	n
+a	117	2	Local	0	0
+a	117	3	33	10
 a	85	capture	CapturesNothing
 a	85	at	28	1
 a	84	2	Local	0	4
 n	1	statements	Expression
-n	104	1	Call
-n	105	1	Name
-a	106	1	print_line
-a	106	2	Global	12
-a	106	3	35	1
-n	105	2	Single
-n	107	1	Template
-a	108	1	
-a	108	1	
-n	108	2	Call
-n	109	1	Name
-a	110	1	g
-a	110	2	Local	0	4
-a	110	3	35	15
-n	109	2	Single
-n	111	1	Number
-a	112	1	4010000000000000
-a	112	2	Integer
-a	109	3	35	16
-a	108	3	35	13
-a	105	3	35	11
+n	118	1	Call
+n	119	1	Name
+a	120	1	print_line
+a	120	2	Global	12
+a	120	3	35	1
+n	119	2	Single
+n	121	1	Template
+a	122	1	
+a	122	1	
+n	122	2	Call
+n	123	1	Name
+a	124	1	g
+a	124	2	Local	0	4
+a	124	3	35	15
+n	123	2	Single
+n	125	1	Number
+a	126	1	4010000000000000
+a	126	2	Integer
+a	123	3	35	16
+a	122	3	35	13
+a	119	3	35	11
 n	1	scoping	Scoped
-a	113	1	keep
-a	113	1	x
-a	113	1	f
-a	113	1	K
-a	113	1	g
+a	127	1	keep
+a	127	1	x
+a	127	1	f
+a	127	1	K
+a	127	1	g
 a	1	capture	Captures

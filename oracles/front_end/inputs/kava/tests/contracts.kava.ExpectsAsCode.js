@@ -2,7 +2,7 @@
 // every call, an `ensures` at every `return`, over integer intervals and the
 // differences of pairs of variables. Strip and checked modes print the same,
 // and neither writes a check of them: the proof is the enforcement.
-function clamp(x: i32, lo: i32, hi: i32): i32                                                        {
+function clamp(x: i32, lo: i32, hi: i32): i32 requires lo <= hi ensures lo <= result && result <= hi {
   if (x < lo) return lo;
   if (x > hi) return hi;
   return x;
@@ -11,8 +11,8 @@ function clamp(x: i32, lo: i32, hi: i32): i32                                   
 // A span of a row, `0 <= from <= to <= width`, as the rasterizer's fill
 // will take it.
 function fill(from: i32, to: i32, width: i32): i32
-                                                 
-                     
+  requires 0 <= from && from <= to && to <= width
+  ensures 0 <= result
 {
   let count: i32 = 0;
   for (let x: i32 = from; x < to; ++x) ++count;
@@ -20,7 +20,7 @@ function fill(from: i32, to: i32, width: i32): i32
 }
 
 // Each end clipped to the row: the `if`s prove the span's order and bounds.
-function span(a: i32, b: i32, width: i32): i32                                        {
+function span(a: i32, b: i32, width: i32): i32 requires 0 < width ensures 0 <= result {
   let from: i32 = a;
   if (from < 0) from = 0;
   let to: i32 = b;
@@ -30,26 +30,26 @@ function span(a: i32, b: i32, width: i32): i32                                  
 }
 
 // `from = to - 1` relates the two: an interval alone can't prove the order.
-function before(to: i32, width: i32): i32                                                     {
+function before(to: i32, width: i32): i32 requires 0 <= to && to <= width ensures 0 <= result {
   let from: i32 = to - 1;
   if (from < 0) from = 0;
   return fill(from, to, width);
 }
 
 // `math_min` and `math_max` relate their value to each argument.
-function clipped(a: i32, b: i32, width: i32): i32                                         {
+function clipped(a: i32, b: i32, width: i32): i32 requires 0 <= width ensures 0 <= result {
   const from: i32 = math_max(0, math_min(a, b));
   const to: i32 = math_min(width, math_max(a, b));
   if (from <= to) return fill(from, to, width);
   return 0;
 }
 
-function next(n: i32): i32                                                {
+function next(n: i32): i32 requires n < 100 ensures result === old(n) + 1 {
   return n + 1;
 }
 
 // A loop's counter keeps its lower bound, and its test its upper one.
-function total(n: i32): i32                             {
+function total(n: i32): i32 requires 0 <= n && n <= 100 {
   let sum: i32 = 0;
   for (let i: i32 = 0; i < n; ++i) sum += next(i);
   return sum;
@@ -57,10 +57,10 @@ function total(n: i32): i32                             {
 
 // A value the loop only moves toward zero (`divTrunc` or `%` by a literal
 // at least 1) keeps the 0 it starts at or above.
-function digit16(d: i32): i32                           {
+function digit16(d: i32): i32 requires 0 <= d && d < 16 {
   return d;
 }
-function digit_sum(n: i32): i32                 {
+function digit_sum(n: i32): i32 requires 0 <= n {
   let v: i32 = n;
   let sum: i32 = 0;
   while (v > 0) {

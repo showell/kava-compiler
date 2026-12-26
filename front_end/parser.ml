@@ -187,11 +187,11 @@ and parenthesized parser : Ast.js_expression * state =
   let test, after = expression opened in
   (test, or_fault (expect_punct after ")"))
 
-and function_body parser ~name ~parameters ~result ~cost ~position ~functions_before : Ast.js_function_definition * state =
+and function_body parser ~name ~parameters ~result ~cost ~contract ~position ~functions_before : Ast.js_function_definition * state =
   let body, after = block { parser with enclosing = [] } in
   let locals = or_fault (Scope_layout.scope_names (Ast.parameter_names parameters) body.statements) in
   let definition : Ast.js_function_definition =
-    { name = name; parameters = parameters; result; cost; locals; base = Binding.unminted;
+    { name = name; parameters = parameters; result; cost; contract; locals; base = Binding.unminted;
       statements = body.statements; captures = capture_since after functions_before;
       position = position; number = after.next_number }
   in
@@ -326,12 +326,12 @@ and arrow parser : Ast.js_expression * state =
   let result, after_result = result_after after_parameters in
   let onward = or_fault (expect_punct after_result "=>") in
   if is_punct onward "{" then
-    let definition, after = function_body onward ~name:None ~parameters ~result ~cost:None ~position:site ~functions_before in
+    let definition, after = function_body onward ~name:None ~parameters ~result ~cost:None ~contract:[] ~position:site ~functions_before in
     (Ast.Function definition, after)
   else
     let value, after = assignment onward in
     let definition : Ast.js_function_definition =
-      { name = None; parameters = parameters; result; cost = None; locals = Ast.parameter_names parameters; base = Binding.unminted;
+      { name = None; parameters = parameters; result; cost = None; contract = []; locals = Ast.parameter_names parameters; base = Binding.unminted;
         statements = [ Ast.Return value ]; captures = capture_since after functions_before;
         position = site; number = after.next_number }
     in
@@ -575,7 +575,7 @@ and function_expression parser site : Ast.js_expression * state =
       { pattern = Leaf (To_name (name, Unresolved, desugared_site)); written = None; init = Some (Plain_value (Function definition)); position = site }
     in
     let wrapper : Ast.js_function_definition =
-      { name = None; parameters = { each = []; rest = None }; result = Ast.Unsaid; cost = None; locals = [ name ]; base = Binding.unminted;
+      { name = None; parameters = { each = []; rest = None }; result = Ast.Unsaid; cost = None; contract = []; locals = [ name ]; base = Binding.unminted;
         statements = [ Ast.Declare (Self_name, [ self ]); Ast.Return (Ast.Name (name, Unresolved, desugared_site)) ];
         captures = true; position = desugared_site; number = after.next_number }
     in
@@ -593,8 +593,30 @@ and function_name parser : string option * state =
 and function_rest parser ~name ~position ~is_declared : Ast.js_function_definition * state =
   let parameters, after_list = parameter_list parser in
   let result, after_result = result_after after_list in
-  let cost, after_parameters = if is_declared then claim_after after_result else (None, after_result) in
-  function_body after_parameters ~name ~parameters ~result ~cost ~position ~functions_before:parser.functions
+  let cost, contract, after_parameters = if is_declared then function_clauses after_result else (None, [], after_result) in
+  function_body after_parameters ~name ~parameters ~result ~cost ~contract ~position ~functions_before:parser.functions
+
+and function_clauses parser : Ast.js_claim option * Ast.js_contract_clause list * state =
+  let rec read cost (newest_first : Ast.js_contract_clause list) state =
+    let word : Ast.contract_word option = if is_word state "requires" then Some Requires else if is_word state "ensures" then Some Ensures else None in
+    match word with
+    | Some word ->
+      let position = current_position state in
+      let condition, after = clause_condition (next_state state) in
+      read cost ({ word; condition; position } :: newest_first) after
+    | None when is_word state "cost" -> (
+      if cost <> None then or_fault (refusal_here state Shared_refusal.Function_costs_one);
+      match claim_after state with
+      | Some claim, after -> read (Some claim) newest_first after
+      | None, _ -> (cost, List.rev newest_first, state))
+    | None -> (cost, List.rev newest_first, state)
+  in
+  read None [] parser
+
+and clause_condition parser : Ast.js_expression * state =
+  let condition, after = expression parser in
+  if after.functions > parser.functions then refuse_here parser "a clause can't hold a function";
+  (condition, after)
 
 and claim_after parser : Ast.js_claim option * state =
   let class_word : Ast.claim_class option =
@@ -613,8 +635,7 @@ and loop_clauses parser : Ast.js_loop_clauses * state =
     let current = current_token state and next = next_token state in
     if Parser_basics.is_invariant_head current next then begin
       let position = current_position state in
-      let condition, after = expression (next_state state) in
-      if after.functions > state.functions then refuse_here state "an invariant can't hold a function";
+      let condition, after = clause_condition (next_state state) in
       read { clauses with invariants = Long_lists.append clauses.invariants [ { condition; position } ] } after
     end
     else if Parser_basics.is_cost_head current next then begin
@@ -665,7 +686,7 @@ and property parser : Ast.js_property * state =
   else if is_punct after_key "(" then
     let parameters, after_list = parameter_list after_key in
     let result, after_parameters = result_after after_list in
-    let definition, after = function_body after_parameters ~name:(Some key) ~parameters ~result ~cost:None ~position:site ~functions_before:after_key.functions in
+    let definition, after = function_body after_parameters ~name:(Some key) ~parameters ~result ~cost:None ~contract:[] ~position:site ~functions_before:after_key.functions in
     ({ key = key; value = Ast.Function definition }, after)
   else
     match current.kind with

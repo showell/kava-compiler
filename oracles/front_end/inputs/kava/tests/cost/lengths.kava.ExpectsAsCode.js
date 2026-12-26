@@ -44,7 +44,7 @@ function down_to_length(n: i64, xs: i64[]): i64 cost linear(n) {
                         
  
 
-function down_plus(n: i64, k: i64): i64                 cost linear(n) {
+function down_plus(n: i64, k: i64): i64 requires 0 <= k cost linear(n) {
   let count: i64 = 0;
   for (let i: i64 = n; i > k + 1; --i) ++count;
   return count;

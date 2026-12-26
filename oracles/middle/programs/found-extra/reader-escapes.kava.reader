@@ -31,8 +31,7 @@ bodies_typed	1
 bodies_typed	0	{first=18, past=21, typed=true}
 drafted	0
 contracts	Proved
-contracted_functions	1
-contracted_functions	0	{site=0, name="label", parameters=[{name="s", shape=Typed(string, "string")}], clauses=[{word=Requires, text="s !== \"\té\x01\x7F\" && s !== `a\nb\r\nc`", at=9}]}
+contracted_functions	0
 typed_names	0
 signatures	0
 typed_parameters	0

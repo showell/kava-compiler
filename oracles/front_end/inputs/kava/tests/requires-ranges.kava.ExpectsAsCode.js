@@ -6,7 +6,7 @@
 // beside it (x86/remarks.shale).
 //
 // `0 <= x`: the `% 4` is an `and`. With no `requires` it stays signed.
-function quarter(x: i64): i64                 {
+function quarter(x: i64): i64 requires 0 <= x {
   return x % 4;
 }
 function quarterUnproved(x: i64): i64 {
@@ -14,22 +14,22 @@ function quarterUnproved(x: i64): i64 {
 }
 // Both bounds on both sides, with `&&`: a 32-bit `div`. With the dividend
 // bounded above alone it stays signed.
-function narrow(x: i64, y: i64): i64                                                  {
+function narrow(x: i64, y: i64): i64 requires 0 <= x && x < 1000 && 0 < y && y < 1000 {
   return x % y;
 }
-function narrowHalf(x: i64, y: i64): i64                                        {
+function narrowHalf(x: i64, y: i64): i64 requires x < 1000 && 0 < y && y < 1000 {
   return x % y;
 }
 // The near misses: an `||`, whose sides joined give the type's range; two
 // parameters compared, which bounds neither past its type; and a parameter
 // the body writes, which takes what the write gives from there on.
-function either(x: i64): i64                           {
+function either(x: i64): i64 requires 0 <= x || x < -5 {
   return x % 4;
 }
-function below(x: i64, y: i64): i64                {
+function below(x: i64, y: i64): i64 requires x < y {
   return x % 4;
 }
-function rewritten(x: i64): i64                 {
+function rewritten(x: i64): i64 requires 0 <= x {
   x = x - 10;
   return x % 4;
 }
@@ -38,12 +38,12 @@ function rewritten(x: i64): i64                 {
 // argument is a call's result, which kava's `ensures` proves at least 0
 // and the walk knows only as its type's range, so the inlined `% 4` stays
 // signed, while the leaf's own code, seeded, is an `and`.
-function atLeastZero(a: i64): i64                     {
+function atLeastZero(a: i64): i64 ensures result >= 0 {
   let b: i64 = a;
   while (b < 0) b = b + 4;
   return b;
 }
-function leaf(x: i64): i64                 {
+function leaf(x: i64): i64 requires 0 <= x {
   return x % 4;
 }
 function leaves(n: i64): i64 {

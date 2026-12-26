@@ -177,15 +177,7 @@ bodies_typed	8	{first=230, past=235, typed=true}
 bodies_typed	9	{first=246, past=286, typed=true}
 drafted	0
 contracts	Proved
-contracted_functions	8
-contracted_functions	0	{site=0, name="quarter", parameters=[{name="x", shape=Typed(i64, "i64")}], clauses=[{word=Requires, text="0 <= x", at=9}]}
-contracted_functions	1	{site=36, name="narrow", parameters=[{name="x", shape=Typed(i64, "i64")}, {name="y", shape=Typed(i64, "i64")}], clauses=[{word=Requires, text="0 <= x && x < 1000 && 0 < y && y < 1000", at=49}]}
-contracted_functions	2	{site=72, name="narrowHalf", parameters=[{name="x", shape=Typed(i64, "i64")}, {name="y", shape=Typed(i64, "i64")}], clauses=[{word=Requires, text="x < 1000 && 0 < y && y < 1000", at=85}]}
-contracted_functions	3	{site=104, name="either", parameters=[{name="x", shape=Typed(i64, "i64")}], clauses=[{word=Requires, text="0 <= x || x < -5", at=113}]}
-contracted_functions	4	{site=129, name="below", parameters=[{name="x", shape=Typed(i64, "i64")}, {name="y", shape=Typed(i64, "i64")}], clauses=[{word=Requires, text="x < y", at=142}]}
-contracted_functions	5	{site=153, name="rewritten", parameters=[{name="x", shape=Typed(i64, "i64")}], clauses=[{word=Requires, text="0 <= x", at=162}]}
-contracted_functions	6	{site=179, name="atLeastZero", parameters=[{name="a", shape=Typed(i64, "i64")}], clauses=[{word=Ensures, text="result >= 0", at=188}]}
-contracted_functions	7	{site=216, name="leaf", parameters=[{name="x", shape=Typed(i64, "i64")}], clauses=[{word=Requires, text="0 <= x", at=225}]}
+contracted_functions	0
 typed_names	0
 signatures	0
 typed_parameters	0

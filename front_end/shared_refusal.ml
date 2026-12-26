@@ -1,4 +1,4 @@
-type t = Accessors | Generators | Computed_names | Private_names | Colon_expected | New | Exceptions | Hold_on_pattern of string | Owned_declares_name | Owned_declares_one | Assigned_handover | Handed_argument_name | Inout_argument_name | Alias_in_block of string | Alias_unended of string | Classes | Loop_costs_one
+type t = Accessors | Generators | Computed_names | Private_names | Colon_expected | New | Exceptions | Hold_on_pattern of string | Owned_declares_name | Owned_declares_one | Assigned_handover | Handed_argument_name | Inout_argument_name | Alias_in_block of string | Alias_unended of string | Classes | Loop_costs_one | Function_costs_one
 
 let refusal_text (refusal : t) =
   match refusal with
@@ -19,3 +19,4 @@ let refusal_text (refusal : t) =
   | Alias_unended name -> "expected `;` to end the alias `" ^ name ^ "`: write `type " ^ name ^ " = <type>;`"
   | Classes -> "unsupported: classes: Kava has no classes: use a record type and functions that take it"
   | Loop_costs_one -> "a loop takes one `cost` clause"
+  | Function_costs_one -> "a function takes one `cost` clause"

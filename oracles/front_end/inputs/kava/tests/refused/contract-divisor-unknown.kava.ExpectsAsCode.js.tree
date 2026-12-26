@@ -7,80 +7,114 @@ a	3	parameters	q
 n	3	binding	Plain
 a	3	parameter_type	0	i64
 a	3	result	i64
-a	3	names	q
-n	3	statements	Return
-n	5	1	Name
+n	3	requires	Binary
+a	5	1	LessOrEqual
+n	5	2	Name
 a	6	1	q
 a	6	2	Local	0	0
-a	6	3	2	10
+a	6	3	1	38
+n	5	3	Number
+a	7	1	4059000000000000
+a	7	2	Integer
+a	5	4	1	40
+a	3	requires_at	1	29
+a	3	names	q
+n	3	statements	Return
+n	8	1	Name
+a	9	1	q
+a	9	2	Local	0	0
+a	9	3	2	10
 a	3	capture	CapturesNothing
 a	3	at	1	1
 a	2	2	Local	0	0
 n	1	statements	FunctionDeclaration
-n	7	1	FunctionDefinition
-a	8	name	share
-a	8	parameters	a
-a	8	parameters	b
-n	8	binding	Plain
-a	8	parameter_type	0	i64
-a	8	parameter_type	1	i64
-a	8	result	i64
-a	8	names	a
-a	8	names	b
-n	8	statements	Return
-n	10	1	Call
-n	11	1	Name
-a	12	1	small
-a	12	2	Local	1	0
-a	12	3	5	10
-n	11	2	Single
-n	13	1	Call
-n	14	1	Name
-a	15	1	div_trunc
-a	15	2	Undeclared
-a	15	3	5	16
-n	14	2	Single
-n	16	1	Name
-a	17	1	a
-a	17	2	Local	0	0
-a	17	3	5	26
-n	14	2	Single
-n	18	1	Name
-a	19	1	b
-a	19	2	Local	0	1
-a	19	3	5	29
-a	14	3	5	25
-a	11	3	5	15
-a	8	capture	CapturesNothing
-a	8	at	4	1
-a	7	2	Local	0	1
-n	1	statements	Expression
+n	10	1	FunctionDefinition
+a	11	name	share
+a	11	parameters	a
+a	11	parameters	b
+n	11	binding	Plain
+a	11	parameter_type	0	i64
+a	11	parameter_type	1	i64
+a	11	result	i64
+n	11	requires	Logical
+a	13	1	And
+n	13	2	Binary
+a	14	1	LessOrEqual
+n	14	2	Number
+a	15	1	0000000000000000
+a	15	2	Integer
+n	14	3	Name
+a	16	1	a
+a	16	2	Local	0	0
+a	16	3	4	51
+a	14	4	4	48
+n	13	3	Binary
+a	17	1	LessOrEqual
+n	17	2	Name
+a	18	1	a
+a	18	2	Local	0	0
+a	18	3	4	56
+n	17	3	Number
+a	19	1	4059000000000000
+a	19	2	Integer
+a	17	4	4	58
+a	11	requires_at	4	37
+a	11	names	a
+a	11	names	b
+n	11	statements	Return
 n	20	1	Call
 n	21	1	Name
-a	22	1	print_line
-a	22	2	Global	12
-a	22	3	7	1
+a	22	1	small
+a	22	2	Local	1	0
+a	22	3	5	10
 n	21	2	Single
-n	23	1	Template
-a	24	1	
-a	24	1	
-n	24	2	Call
-n	25	1	Name
-a	26	1	share
-a	26	2	Local	0	1
-a	26	3	7	15
-n	25	2	Single
-n	27	1	Number
-a	28	1	4049000000000000
-a	28	2	Integer
-n	25	2	Single
-n	29	1	Number
-a	30	1	4000000000000000
-a	30	2	Integer
-a	25	3	7	20
-a	24	3	7	13
-a	21	3	7	11
+n	23	1	Call
+n	24	1	Name
+a	25	1	div_trunc
+a	25	2	Undeclared
+a	25	3	5	16
+n	24	2	Single
+n	26	1	Name
+a	27	1	a
+a	27	2	Local	0	0
+a	27	3	5	26
+n	24	2	Single
+n	28	1	Name
+a	29	1	b
+a	29	2	Local	0	1
+a	29	3	5	29
+a	24	3	5	25
+a	21	3	5	15
+a	11	capture	CapturesNothing
+a	11	at	4	1
+a	10	2	Local	0	1
+n	1	statements	Expression
+n	30	1	Call
+n	31	1	Name
+a	32	1	print_line
+a	32	2	Global	12
+a	32	3	7	1
+n	31	2	Single
+n	33	1	Template
+a	34	1	
+a	34	1	
+n	34	2	Call
+n	35	1	Name
+a	36	1	share
+a	36	2	Local	0	1
+a	36	3	7	15
+n	35	2	Single
+n	37	1	Number
+a	38	1	4049000000000000
+a	38	2	Integer
+n	35	2	Single
+n	39	1	Number
+a	40	1	4000000000000000
+a	40	2	Integer
+a	35	3	7	20
+a	34	3	7	13
+a	31	3	7	11
 n	1	scoping	Scoped
-a	31	1	small
-a	31	1	share
+a	41	1	small
+a	41	1	share
 a	1	capture	Captures

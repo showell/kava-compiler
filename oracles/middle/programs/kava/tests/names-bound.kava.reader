@@ -75,8 +75,7 @@ bodies_typed	2	{first=87, past=88, typed=true}
 bodies_typed	3	{first=141, past=160, typed=true}
 drafted	0
 contracts	Proved
-contracted_functions	1
-contracted_functions	0	{site=115, name="g", parameters=[{name="n", shape=Typed(i32, "i32")}], clauses=[{word=Requires, text="0 <= n && n <= 10", at=124}, {word=Ensures, text="0 <= result && result <= n", at=132}]}
+contracted_functions	0
 typed_names	0
 signatures	0
 typed_parameters	0

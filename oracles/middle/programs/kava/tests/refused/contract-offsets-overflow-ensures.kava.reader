@@ -27,8 +27,7 @@ bodies_typed	1
 bodies_typed	0	{first=22, past=25, typed=true}
 drafted	0
 contracts	Proved
-contracted_functions	1
-contracted_functions	0	{site=0, name="h", parameters=[{name="w", shape=Typed(i64, "i64")}], clauses=[{word=Ensures, text="result + 3000000000 * 3000000000 <= result - 3000000000 * 3000000000", at=9}]}
+contracted_functions	0
 typed_names	0
 signatures	0
 typed_parameters	0

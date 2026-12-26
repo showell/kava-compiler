@@ -29,8 +29,7 @@ bodies_typed	1
 bodies_typed	0	{first=18, past=23, typed=true}
 drafted	0
 contracts	Proved
-contracted_functions	1
-contracted_functions	0	{site=0, name="gap", parameters=[{name="a", shape=Typed(i32, "i32")}, {name="b", shape=Typed(i32, "i32")}], clauses=[{word=Ensures, text="0 <= result", at=13}]}
+contracted_functions	0
 typed_names	0
 signatures	0
 typed_parameters	0

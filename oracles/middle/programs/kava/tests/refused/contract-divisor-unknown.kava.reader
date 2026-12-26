@@ -42,9 +42,7 @@ bodies_typed	0	{first=14, past=17, typed=true}
 bodies_typed	1	{first=40, past=51, typed=true}
 drafted	0
 contracts	Proved
-contracted_functions	2
-contracted_functions	0	{site=0, name="small", parameters=[{name="q", shape=Typed(i64, "i64")}], clauses=[{word=Requires, text="q <= 100", at=9}]}
-contracted_functions	1	{site=18, name="share", parameters=[{name="a", shape=Typed(i64, "i64")}, {name="b", shape=Typed(i64, "i64")}], clauses=[{word=Requires, text="0 <= a && a <= 100", at=31}]}
+contracted_functions	0
 typed_names	0
 signatures	0
 typed_parameters	0

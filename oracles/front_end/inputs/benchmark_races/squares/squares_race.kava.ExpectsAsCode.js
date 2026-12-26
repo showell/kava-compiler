@@ -7,7 +7,7 @@
 // Park-Miller generator's next draw (seed * 48271 mod 2^31 - 1), mod 100, is
 // under `density`. The array starts empty and grows. The seed is at least 0,
 // as Roc's `U64` seed is, so every draw is too.
-function seeded_cells(size: i64, density: i64, seed: i64): boolean[]                    {
+function seeded_cells(size: i64, density: i64, seed: i64): boolean[] requires 0 <= seed {
   const cells: boolean[] = [];
   let draw: i64 = seed;
   const cell_count: i64 = size * size;
@@ -23,7 +23,7 @@ expect count_squares(seeded_cells(5, 100, 1), 5) === 30;
 
 // The race's line: the squares in `maps` seeded maps, the k-th from the
 // seed `seed + k`.
-function race_line(maps: i64, size: i64, density: i64, seed: i64): string                    {
+function race_line(maps: i64, size: i64, density: i64, seed: i64): string requires 0 <= seed {
   let total: i64 = 0;
   for (let k: i64 = 0; k < maps; ++k) total += count_squares(seeded_cells(size, density, seed + k), size);
   return maps + " maps of " + size + " by " + size + " at " + density + "% trees: " + total + " squares";

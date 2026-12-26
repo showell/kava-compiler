@@ -48,9 +48,7 @@ bodies_typed	1	{first=36, past=42, typed=true}
 bodies_typed	2	{first=65, past=68, typed=true}
 drafted	0
 contracts	Proved
-contracted_functions	2
-contracted_functions	0	{site=0, name="h", parameters=[{name="w", shape=Typed(i64, "i64")}], clauses=[{word=Requires, text="w - 3000 * 3000 <= w + 3000 * 3000", at=9}]}
-contracted_functions	1	{site=43, name="g", parameters=[{name="w", shape=Typed(i64, "i64")}], clauses=[{word=Ensures, text="result - 3000 * 3000 <= result + 3000 * 3000", at=52}]}
+contracted_functions	0
 typed_names	0
 signatures	0
 typed_parameters	0

@@ -52,7 +52,7 @@ function counted(xs: i64[]): i64 cost linear(xs.length) {
                     
  
 
-function span(from: i32, to: i32): i32                                  cost linear(to - from) {
+function span(from: i32, to: i32): i32 requires 0 <= from && from <= to cost linear(to - from) {
   let t: i32 = 0;
   for (let i: i32 = from; i < to; ++i) ++t;
   return t;
@@ -62,7 +62,7 @@ function span(from: i32, to: i32): i32                                  cost lin
                 
  
 
-function sliced(xs: i32[], from: i32, to: i32): i32                                  cost linear(to - from) {
+function sliced(xs: i32[], from: i32, to: i32): i32 requires 0 <= from && from <= to cost linear(to - from) {
   const ys: i32[] = xs.slice(from, to);
   return to_i32(ys.length);
 }

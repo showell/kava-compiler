@@ -1,4 +1,4 @@
-function from_start(n: i32, from: i32): i32                    cost linear(n) {
+function from_start(n: i32, from: i32): i32 requires from <= n cost linear(n) {
   let t: i32 = 0;
   for (let i: i32 = from; i < n; ++i) ++t;
   return t;

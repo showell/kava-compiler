@@ -1,7 +1,7 @@
 // The near misses of refused/contract-default-*.kava: a pattern's default
 // is a literal, and a value a function would have defaulted is passed at
 // the call, where its `requires` is proved.
-function q(x: i64): i64                 {
+function q(x: i64): i64 requires 0 <= x {
   return x % 4;
 }
 function h(a) {
@@ -22,7 +22,7 @@ print_untyped(g);
 for (const [f = 7] of [[]]) {
   print_untyped(f);
 }
-function m(n: i64, g: i64): i64                 {
+function m(n: i64, g: i64): i64 requires 0 <= n {
   return g + q(n);
 }
 print_line(`${m(6, q(6))}`);

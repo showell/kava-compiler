@@ -77,7 +77,8 @@ and declarator (given : js_declarator) : declarator =
 and function_shape : 'name. 'name js_function_shape -> 'name function_shape =
  fun given ->
   let parameters = parameters given.parameters in
-  { name = given.name; parameters; result = given.result; cost = Option.map claim given.cost; locals = given.locals; base = given.base; statements = Long_lists.map statement given.statements;
+  { name = given.name; parameters; result = given.result; cost = Option.map claim given.cost;
+    contract = Long_lists.map (fun (each : js_contract_clause) : contract_clause -> { word = each.word; condition = expression each.condition; position = each.position }) given.contract; locals = given.locals; base = given.base; statements = Long_lists.map statement given.statements;
     captures = given.captures; position = given.position; number = given.number }
 
 and loop_clauses (given : js_loop_clauses) : loop_clauses =

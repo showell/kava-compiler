@@ -313,6 +313,7 @@ oracles/middle/programs/kava/tests/refused/contract-difference-unrelated.kava	re
 oracles/middle/programs/kava/tests/refused/contract-divisor-unknown.kava	reads
 oracles/middle/programs/kava/tests/refused/contract-ensures-shadowed.kava	reads
 oracles/middle/programs/kava/tests/refused/contract-ensures-unproved.kava	reads
+oracles/middle/programs/kava/tests/refused/contract-holds-function.kava	refused alike
 oracles/middle/programs/kava/tests/refused/contract-length-alias.kava	reads
 oracles/middle/programs/kava/tests/refused/contract-length-holder.kava	reads
 oracles/middle/programs/kava/tests/refused/contract-length-record.kava	reads

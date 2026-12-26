@@ -23,106 +23,130 @@ a	7	1	from
 a	7	2	Local	0	0
 a	7	3	1	101
 a	5	4	1	99
+n	3	requires	Logical
+a	8	1	And
+n	8	2	Binary
+a	9	1	LessOrEqual
+n	9	2	Number
+a	10	1	0000000000000000
+a	10	2	Integer
+n	9	3	Name
+a	11	1	from
+a	11	2	Local	0	0
+a	11	3	1	65
+a	9	4	1	62
+n	8	3	Binary
+a	12	1	LessOrEqual
+n	12	2	Name
+a	13	1	from
+a	13	2	Local	0	0
+a	13	3	1	73
+n	12	3	Name
+a	14	1	to
+a	14	2	Local	0	1
+a	14	3	1	81
+a	12	4	1	78
+a	3	requires_at	1	51
 a	3	names	from
 a	3	names	to
 a	3	names	ys
 a	3	names	t
 n	3	statements	Declare
-a	8	1	Let
-n	8	2	Declarator
-n	9	pattern	Leaf
-n	10	1	ToName
-a	11	1	t
-a	11	2	Local	0	3
-a	11	3	2	7
-a	9	written	i32
-n	9	init	Initialized
-n	12	1	Number
-a	13	1	0000000000000000
-a	13	2	Integer
-a	9	at	2	7
+a	15	1	Let
+n	15	2	Declarator
+n	16	pattern	Leaf
+n	17	1	ToName
+a	18	1	t
+a	18	2	Local	0	3
+a	18	3	2	7
+a	16	written	i32
+n	16	init	Initialized
+n	19	1	Number
+a	20	1	0000000000000000
+a	20	2	Integer
+a	16	at	2	7
 n	3	statements	BlockStatement
-n	14	1	Block
-n	15	statements	Declare
-a	16	1	Const
-n	16	2	Declarator
-n	17	pattern	Leaf
-n	18	1	ToName
-a	19	1	to
-a	19	2	Local	0	0
-a	19	3	4	11
-n	17	init	Initialized
-n	20	1	Member
-n	21	1	Name
-a	22	1	ys
-a	22	2	Local	1	2
-a	22	3	4	16
-a	21	2	length
-a	21	3	4	18
-a	17	at	4	11
-n	15	statements	Declare
+n	21	1	Block
+n	22	statements	Declare
 a	23	1	Const
 n	23	2	Declarator
 n	24	pattern	Leaf
 n	25	1	ToName
-a	26	1	zs
-a	26	2	Local	0	1
-a	26	3	5	11
+a	26	1	to
+a	26	2	Local	0	0
+a	26	3	4	11
 n	24	init	Initialized
-n	27	1	Call
-n	28	1	Member
-n	29	1	Name
-a	30	1	ys
-a	30	2	Local	1	2
-a	30	3	5	16
-a	29	2	slice
-a	29	3	5	18
-n	28	2	Single
-n	31	1	Name
-a	32	1	from
-a	32	2	Local	1	0
-a	32	3	5	25
-n	28	2	Single
-n	33	1	Name
-a	34	1	to
-a	34	2	Local	0	0
-a	34	3	5	31
-a	28	3	5	24
-a	24	at	5	11
-n	15	statements	Expression
-n	35	1	Assign
-n	36	1	ToName
-a	37	1	t
-a	37	2	Local	1	3
-a	37	3	6	5
-a	36	2	Set
-n	36	3	Call
+n	27	1	Member
+n	28	1	Name
+a	29	1	ys
+a	29	2	Local	1	2
+a	29	3	4	16
+a	28	2	length
+a	28	3	4	18
+a	24	at	4	11
+n	22	statements	Declare
+a	30	1	Const
+n	30	2	Declarator
+n	31	pattern	Leaf
+n	32	1	ToName
+a	33	1	zs
+a	33	2	Local	0	1
+a	33	3	5	11
+n	31	init	Initialized
+n	34	1	Call
+n	35	1	Member
+n	36	1	Name
+a	37	1	ys
+a	37	2	Local	1	2
+a	37	3	5	16
+a	36	2	slice
+a	36	3	5	18
+n	35	2	Single
 n	38	1	Name
-a	39	1	to_i32
-a	39	2	Undeclared
-a	39	3	6	9
-n	38	2	Single
-n	40	1	Member
-n	41	1	Name
-a	42	1	zs
-a	42	2	Local	0	1
-a	42	3	6	16
-a	41	2	length
-a	41	3	6	18
-a	38	3	6	15
-a	36	4	6	5
-n	15	scoping	Scoped
-a	43	1	to
-a	43	1	zs
-a	15	capture	CapturesNothing
+a	39	1	from
+a	39	2	Local	1	0
+a	39	3	5	25
+n	35	2	Single
+n	40	1	Name
+a	41	1	to
+a	41	2	Local	0	0
+a	41	3	5	31
+a	35	3	5	24
+a	31	at	5	11
+n	22	statements	Expression
+n	42	1	Assign
+n	43	1	ToName
+a	44	1	t
+a	44	2	Local	1	3
+a	44	3	6	5
+a	43	2	Set
+n	43	3	Call
+n	45	1	Name
+a	46	1	to_i32
+a	46	2	Undeclared
+a	46	3	6	9
+n	45	2	Single
+n	47	1	Member
+n	48	1	Name
+a	49	1	zs
+a	49	2	Local	0	1
+a	49	3	6	16
+a	48	2	length
+a	48	3	6	18
+a	45	3	6	15
+a	43	4	6	5
+n	22	scoping	Scoped
+a	50	1	to
+a	50	1	zs
+a	22	capture	CapturesNothing
 n	3	statements	Return
-n	44	1	Name
-a	45	1	t
-a	45	2	Local	0	3
-a	45	3	8	10
+n	51	1	Name
+a	52	1	t
+a	52	2	Local	0	3
+a	52	3	8	10
 a	3	capture	CapturesNothing
 a	3	at	1	1
 a	2	2	Local	0	0
 n	1	scoping	Scoped
-a	46	1	main
+a	53	1	main
 a	1	capture	Captures

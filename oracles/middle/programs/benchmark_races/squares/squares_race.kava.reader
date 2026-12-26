@@ -133,9 +133,7 @@ bodies_typed	0	{first=24, past=92, typed=true}
 bodies_typed	1	{first=136, past=198, typed=true}
 drafted	0
 contracts	Proved
-contracted_functions	2
-contracted_functions	0	{site=0, name="seeded_cells", parameters=[{name="size", shape=Typed(i64, "i64")}, {name="density", shape=Typed(i64, "i64")}, {name="seed", shape=Typed(i64, "i64")}], clauses=[{word=Requires, text="0 <= seed", at=19}]}
-contracted_functions	1	{site=110, name="race_line", parameters=[{name="maps", shape=Typed(i64, "i64")}, {name="size", shape=Typed(i64, "i64")}, {name="density", shape=Typed(i64, "i64")}, {name="seed", shape=Typed(i64, "i64")}], clauses=[{word=Requires, text="0 <= seed", at=131}]}
+contracted_functions	0
 typed_names	0
 signatures	0
 typed_parameters	0

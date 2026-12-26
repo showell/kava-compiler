@@ -661,7 +661,7 @@ let () =
   guarded "an arrow reading `o.x` keeps o allocated; a literal inside an arrow is never replaced" (fun () ->
       let read, facts, e = analysed "const o: { x: i32 } = { x: 1 };\nprint_line(`${o.x}`);\n" in
       let arrow position statements : Ast.expression =
-        Function { name = None; parameters = { each = []; rest = None }; result = Unsaid; cost = None; locals = []; base = Binding.unminted; statements;
+        Function { name = None; parameters = { each = []; rest = None }; result = Unsaid; cost = None; contract = []; locals = []; base = Binding.unminted; statements;
                    captures = true; position; number = 0 }
       in
       let decided statements =

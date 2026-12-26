@@ -255,16 +255,7 @@ bodies_typed	7	{first=431, past=434, typed=true}
 bodies_typed	8	{first=449, past=492, typed=true}
 drafted	0
 contracts	Proved
-contracted_functions	9
-contracted_functions	0	{site=0, name="clamp", parameters=[{name="x", shape=Typed(i32, "i32")}, {name="lo", shape=Typed(i32, "i32")}, {name="hi", shape=Typed(i32, "i32")}], clauses=[{word=Requires, text="lo <= hi", at=17}, {word=Ensures, text="lo <= result && result <= hi", at=21}]}
-contracted_functions	1	{site=52, name="fill", parameters=[{name="from", shape=Typed(i32, "i32")}, {name="to", shape=Typed(i32, "i32")}, {name="width", shape=Typed(i32, "i32")}], clauses=[{word=Requires, text="0 <= from && from <= to && to <= width", at=69}, {word=Ensures, text="0 <= result", at=81}]}
-contracted_functions	2	{site=116, name="span", parameters=[{name="a", shape=Typed(i32, "i32")}, {name="b", shape=Typed(i32, "i32")}, {name="width", shape=Typed(i32, "i32")}], clauses=[{word=Requires, text="0 < width", at=133}, {word=Ensures, text="0 <= result", at=137}]}
-contracted_functions	3	{site=196, name="before", parameters=[{name="to", shape=Typed(i32, "i32")}, {name="width", shape=Typed(i32, "i32")}], clauses=[{word=Requires, text="0 <= to && to <= width", at=209}, {word=Ensures, text="0 <= result", at=217}]}
-contracted_functions	4	{site=252, name="clipped", parameters=[{name="a", shape=Typed(i32, "i32")}, {name="b", shape=Typed(i32, "i32")}, {name="width", shape=Typed(i32, "i32")}], clauses=[{word=Requires, text="0 <= width", at=269}, {word=Ensures, text="0 <= result", at=273}]}
-contracted_functions	5	{site=332, name="next", parameters=[{name="n", shape=Typed(i32, "i32")}], clauses=[{word=Requires, text="n < 100", at=341}, {word=Ensures, text="result === old(n) + 1", at=345}]}
-contracted_functions	6	{site=361, name="total", parameters=[{name="n", shape=Typed(i32, "i32")}], clauses=[{word=Requires, text="0 <= n && n <= 100", at=370}]}
-contracted_functions	7	{site=413, name="digit16", parameters=[{name="d", shape=Typed(i32, "i32")}], clauses=[{word=Requires, text="0 <= d && d < 16", at=422}]}
-contracted_functions	8	{site=435, name="digit_sum", parameters=[{name="n", shape=Typed(i32, "i32")}], clauses=[{word=Requires, text="0 <= n", at=444}]}
+contracted_functions	0
 typed_names	0
 signatures	0
 typed_parameters	0

@@ -181,6 +181,7 @@ and function_definition : 'name. scopes -> 'name Ast.js_function_shape -> 'name 
             definition.parameters.rest;
       };
     cost = Option.map (claim inner) definition.cost;
+    contract = Long_lists.map (fun (each : Ast.js_contract_clause) : Ast.js_contract_clause -> { each with condition = expression inner each.condition }) definition.contract;
     statements = Long_lists.map (statement inner) definition.statements;
   }
 

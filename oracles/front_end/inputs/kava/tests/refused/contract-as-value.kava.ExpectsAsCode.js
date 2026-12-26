@@ -1,4 +1,4 @@
-function half(x)                 {
+function half(x) requires x >= 0 {
   return x;
 }
 const f = half;

@@ -47,7 +47,7 @@ function counted(xs: i64[]): i64 cost linear(xs.length) {
                     
  
 
-function scan(k: i32): i32                 cost linear(k) {
+function scan(k: i32): i32 requires 0 <= k cost linear(k) {
   let t: i32 = 0;
   for (let i: i32 = 0; i < k; ++i) ++t;
   return t;
@@ -57,7 +57,7 @@ function scan(k: i32): i32                 cost linear(k) {
              
  
 
-function rows(k: i32, n: i32): i32                           cost quadratic(n) {
+function rows(k: i32, n: i32): i32 requires 0 <= k && k <= n cost quadratic(n) {
   function twice(j: i32): i32 {
     return j + j;
   }

@@ -2,7 +2,7 @@
 // kava once subtracted the two ends (-1) and proved it. An offset at I64's
 // end leaves the difference unbounded, so it is not proved. The near miss,
 // small offsets, is kava/tests/contract-offsets-small.kava, accepted.
-function h(w: i64): i64                                                                    {
+function h(w: i64): i64 requires w + 4000000000 * 4000000000 < w + 4000000000 * 4000000000 {
   return w;
 }
 function caller(v: i64): i64 {

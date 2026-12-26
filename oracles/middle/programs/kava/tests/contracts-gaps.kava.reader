@@ -114,11 +114,7 @@ bodies_typed	4	{first=154, past=157, typed=true}
 bodies_typed	5	{first=170, past=208, typed=true}
 drafted	0
 contracts	Proved
-contracted_functions	4
-contracted_functions	0	{site=16, name="gap", parameters=[{name="a", shape=Typed(i32, "i32")}, {name="b", shape=Typed(i32, "i32")}], clauses=[{word=Requires, text="a <= b", at=29}, {word=Ensures, text="0 <= result", at=33}]}
-contracted_functions	1	{site=44, name="first_clipped", parameters=[{name="xs", shape=Typed(Items(i64), "i64[]")}], clauses=[{word=Ensures, text="0 <= result", at=55}]}
-contracted_functions	2	{site=95, name="positive", parameters=[{name="n", shape=Typed(i64, "i64")}], clauses=[{word=Requires, text="0 < n && n <= TWICE", at=104}]}
-contracted_functions	3	{site=136, name="byte", parameters=[{name="b", shape=Typed(i32, "i32")}], clauses=[{word=Requires, text="0 <= b && b <= 255", at=145}]}
+contracted_functions	0
 typed_names	0
 signatures	0
 typed_parameters	0

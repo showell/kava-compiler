@@ -19,7 +19,7 @@ and 'w source_argument = Single of 'w source_expression | Spread of 'w source_ex
 
 and 'w source_element = Single of 'w source_expression | Spread of 'w source_expression * Source_position.t
 
-and ('w, 'name) source_function_shape = { name : 'name; parameters : 'w source_parameters; result : result_type; cost : 'w source_claim option; locals : string list; base : Binding.t; statements : 'w source_statement list; captures : bool; position : Source_position.t; number : function_number }
+and ('w, 'name) source_function_shape = { name : 'name; parameters : 'w source_parameters; result : result_type; cost : 'w source_claim option; contract : 'w source_contract_clause list; locals : string list; base : Binding.t; statements : 'w source_statement list; captures : bool; position : Source_position.t; number : function_number }
 
 and 'w source_function_definition = ('w, string option) source_function_shape
 
@@ -89,6 +89,10 @@ and 'w source_loop_clauses = { cost : 'w source_claim option; invariants : 'w so
 
 and 'w source_invariant = { condition : 'w source_expression; position : Source_position.t }
 
+and contract_word = Requires | Ensures
+
+and 'w source_contract_clause = { word : contract_word; condition : 'w source_expression; position : Source_position.t }
+
 and 'w source_object_part = Field of 'w source_property | Object_spread of 'w source_expression * Source_position.t
 
 and 'w source_property = { key : string; value : 'w source_expression }
@@ -139,6 +143,7 @@ type value = kava source_value
 type claim = kava source_claim
 type loop_clauses = kava source_loop_clauses
 type invariant = kava source_invariant
+type contract_clause = kava source_contract_clause
 type test_placement = kava source_test_placement
 type owned_declaration = kava source_owned_declaration
 type for_loop = kava source_for_loop
@@ -177,6 +182,7 @@ type js_value = js source_value
 type js_claim = js source_claim
 type js_loop_clauses = js source_loop_clauses
 type js_invariant = js source_invariant
+type js_contract_clause = js source_contract_clause
 type js_test_placement = js source_test_placement
 type js_owned_declaration = js source_owned_declaration
 type js_for_loop = js source_for_loop
@@ -237,12 +243,17 @@ let claim_class_named (word : string) : claim_class option =
   | "cubic" -> Some (Sized Cubic)
   | _ -> None
 
-let cost_size (cost : 'w source_claim option) : 'w source_expression list = match cost with Some { over = Over { size; _ }; _ } -> [ size ] | Some { over = Constant; _ } | None -> []
+let in_source_order (placed : (int * 'a) list) : 'a list = Long_lists.map snd (List.stable_sort (fun (a, _) (b, _) -> compare a b) placed)
+
+let sized_at (cost : 'w source_claim option) : (int * 'w source_expression) list = match cost with Some { over = Over { size; _ }; position } -> [ (position.offset, size) ] | Some { over = Constant; _ } | None -> []
+
+let head_expressions (shape : ('w, 'name) source_function_shape) : 'w source_expression list =
+  in_source_order (Long_lists.append (sized_at shape.cost) (Long_lists.map (fun (each : 'w source_contract_clause) -> (each.position.offset, each.condition)) shape.contract))
+
+let contract_word_spelling (word : contract_word) : string = match word with Requires -> "requires" | Ensures -> "ensures"
 
 let loop_clause_expressions (clauses : 'w source_loop_clauses) : 'w source_expression list =
-  let sizes = match clauses.cost with Some { over = Over { size; _ }; position } -> [ (position.offset, size) ] | Some { over = Constant; _ } | None -> [] in
-  let conditions = Long_lists.map (fun (each : 'w source_invariant) -> (each.position.offset, each.condition)) clauses.invariants in
-  Long_lists.map snd (List.stable_sort (fun (a, _) (b, _) -> compare a b) (Long_lists.append sizes conditions))
+  in_source_order (Long_lists.append (sized_at clauses.cost) (Long_lists.map (fun (each : 'w source_invariant) -> (each.position.offset, each.condition)) clauses.invariants))
 
 let test_first_clauses (order : 'w source_test_placement) : 'w source_expression list = match order with Test_first clauses -> loop_clause_expressions clauses | Test_after -> []
 

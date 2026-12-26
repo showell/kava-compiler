@@ -20,7 +20,7 @@ function remainder(cells: boolean[], width: i64): i64 cost quadratic(cells.lengt
                         
  
 
-function required(xs: i64[], k: i64): i64                 cost linear(xs.length) {
+function required(xs: i64[], k: i64): i64 requires 0 <= k cost linear(xs.length) {
   let count: i64 = 0;
   for (let j: i64 = k + 1; j < xs.length; ++j) ++count;
   return count;
@@ -61,7 +61,7 @@ function divisor(cells: boolean[], width: i64): i64 cost quadratic(cells.length 
                         
  
 
-function fraction(n: number, x: number, w: number): number                 cost linear(n) {
+function fraction(n: number, x: number, w: number): number requires 0 <= x cost linear(n) {
   let count: number = 0;
   const start: number = x % w;
   for (let j: number = start; j < n; ++j) ++count;
@@ -96,7 +96,7 @@ function stepped(n: i64): i64 cost quadratic(n) {
              
  
 
-function down(n: i64): i64                 cost linear(n) {
+function down(n: i64): i64 requires 0 <= n cost linear(n) {
   let count: i64 = 0;
   const low: i64 = n % 3;
   for (let i: i64 = n; i > low; --i) ++count;

@@ -7,78 +7,89 @@ a	3	parameters	x
 n	3	binding	Plain
 a	3	parameter_type	0	i64
 a	3	result	i64
-a	3	names	x
-n	3	statements	Return
-n	5	1	Binary
-a	6	1	Remainder
-n	6	2	Name
+n	3	requires	Binary
+a	5	1	LessOrEqual
+n	5	2	Number
+a	6	1	0000000000000000
+a	6	2	Integer
+n	5	3	Name
 a	7	1	x
 a	7	2	Local	0	0
-a	7	3	2	10
-n	6	3	Number
-a	8	1	4010000000000000
-a	8	2	Integer
-a	6	4	2	12
+a	7	3	1	39
+a	5	4	1	36
+a	3	requires_at	1	25
+a	3	names	x
+n	3	statements	Return
+n	8	1	Binary
+a	9	1	Remainder
+n	9	2	Name
+a	10	1	x
+a	10	2	Local	0	0
+a	10	3	2	10
+n	9	3	Number
+a	11	1	4010000000000000
+a	11	2	Integer
+a	9	4	2	12
 a	3	capture	CapturesNothing
 a	3	at	1	1
 a	2	2	Local	0	0
 n	1	statements	Declare
-a	9	1	Let
-n	9	2	Declarator
-n	10	pattern	Leaf
-n	11	1	ToName
-a	12	1	a
-a	12	2	Local	0	1
-a	12	3	4	5
-n	10	init	Initialized
-n	13	1	Number
-a	14	1	0000000000000000
-a	14	2	Integer
-a	10	at	4	5
+a	12	1	Let
+n	12	2	Declarator
+n	13	pattern	Leaf
+n	14	1	ToName
+a	15	1	a
+a	15	2	Local	0	1
+a	15	3	4	5
+n	13	init	Initialized
+n	16	1	Number
+a	17	1	0000000000000000
+a	17	2	Integer
+a	13	at	4	5
 n	1	statements	Expression
-n	15	1	Destructure
-n	16	1	ArrayPattern
-n	17	1	Item
-n	18	1	Leaf
-n	19	1	ToName
-a	20	1	a
-a	20	2	Local	0	1
-a	20	3	5	2
-n	18	2	Defaulted
-n	21	1	Call
-n	22	1	Name
-a	23	1	q
-a	23	2	Local	0	0
-a	23	3	5	6
-n	22	2	Single
-n	24	1	Unary
-a	25	1	Negate
-n	25	2	Number
-a	26	1	401c000000000000
-a	26	2	Integer
-a	25	3	5	8
-a	22	3	5	7
-n	17	2	NoRest
-n	16	2	ArrayLit
-a	28	2	5	15
-a	16	3	5	1
+n	18	1	Destructure
+n	19	1	ArrayPattern
+n	20	1	Item
+n	21	1	Leaf
+n	22	1	ToName
+a	23	1	a
+a	23	2	Local	0	1
+a	23	3	5	2
+n	21	2	Defaulted
+n	24	1	Call
+n	25	1	Name
+a	26	1	q
+a	26	2	Local	0	0
+a	26	3	5	6
+n	25	2	Single
+n	27	1	Unary
+a	28	1	Negate
+n	28	2	Number
+a	29	1	401c000000000000
+a	29	2	Integer
+a	28	3	5	8
+a	25	3	5	7
+n	20	2	NoRest
+n	19	2	ArrayLit
+a	31	2	5	15
+a	19	3	5	1
 n	1	statements	Expression
-n	29	1	Call
-n	30	1	Name
-a	31	1	print_line
-a	31	2	Global	12
-a	31	3	6	1
-n	30	2	Single
-n	32	1	Template
-a	33	1	
-a	33	1	
-n	33	2	Name
-a	34	1	a
-a	34	2	Local	0	1
-a	34	3	6	15
-a	33	3	6	13
-a	30	3	6	11
+n	32	1	Call
+n	33	1	Name
+a	34	1	print_line
+a	34	2	Global	12
+a	34	3	6	1
+n	33	2	Single
+n	35	1	Template
+a	36	1	
+a	36	1	
+n	36	2	Name
+a	37	1	a
+a	37	2	Local	0	1
+a	37	3	6	15
+a	36	3	6	13
+a	33	3	6	11
 n	1	scoping	Scoped
-a	35	1	q
-a	35	1	a
+a	38	1	q
+a	38	1	a
 a	1	capture	Captures

@@ -1,12 +1,12 @@
 // The near misses of kava/tests/refused/contract-offsets-saturated-*.kava:
 // the same clauses' shapes, true, with offsets I64 holds, each proved.
-function less(w: i64): i64                                {
+function less(w: i64): i64 requires w + 3 * 3 < w + 4 * 4 {
   return w;
 }
-function greater(w: i64): i64                                {
+function greater(w: i64): i64 requires w + 4 * 4 > w + 3 * 3 {
   return w;
 }
-function atMost(w: i64): i64                                 {
+function atMost(w: i64): i64 requires w + 4 * 4 <= w + 5 * 5 {
   return w;
 }
 function caller(v: i64): i64 {

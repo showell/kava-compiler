@@ -44,9 +44,7 @@ bodies_typed	0	{first=18, past=21, typed=true}
 bodies_typed	1	{first=48, past=58, typed=true}
 drafted	0
 contracts	Proved
-contracted_functions	2
-contracted_functions	0	{site=0, name="digit16", parameters=[{name="d", shape=Typed(i32, "i32")}], clauses=[{word=Requires, text="0 <= d && d < 16", at=9}]}
-contracted_functions	1	{site=22, name="f", parameters=[{name="x", shape=Typed(i32, "i32")}], clauses=[{word=Requires, text="0 <= x && x <= 10", at=31}, {word=Ensures, text="0 <= result && result <= x", at=39}]}
+contracted_functions	0
 typed_names	0
 signatures	0
 typed_parameters	0

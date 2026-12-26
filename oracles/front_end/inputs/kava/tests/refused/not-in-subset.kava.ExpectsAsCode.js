@@ -1,4 +1,4 @@
-function f(x: number): number                {
+function f(x: number): number requires x > 0 {
   var y = x;
   return y;
 }

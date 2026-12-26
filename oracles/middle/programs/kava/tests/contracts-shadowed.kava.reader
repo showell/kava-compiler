@@ -79,11 +79,7 @@ bodies_typed	5	{first=115, past=118, typed=true}
 bodies_typed	6	{first=100, past=127, typed=true}
 drafted	0
 contracts	Proved
-contracted_functions	4
-contracted_functions	0	{site=0, name="byte", parameters=[{name="b", shape=Typed(i32, "i32")}], clauses=[{word=Requires, text="0 <= b && b <= 255", at=9}]}
-contracted_functions	1	{site=22, name="small", parameters=[], clauses=[{word=Ensures, text="0 <= result && result <= 10", at=28}]}
-contracted_functions	2	{site=41, name="digit16", parameters=[{name="d", shape=Typed(i32, "i32")}], clauses=[{word=Requires, text="0 <= d && d < 16", at=50}]}
-contracted_functions	3	{site=100, name="small", parameters=[], clauses=[{word=Ensures, text="0 <= result && result <= 15", at=106}]}
+contracted_functions	0
 typed_names	0
 signatures	0
 typed_parameters	0

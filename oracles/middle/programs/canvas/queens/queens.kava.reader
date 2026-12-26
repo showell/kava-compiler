@@ -3510,9 +3510,7 @@ bodies_typed	57	{first=10349, past=10379, typed=true}
 bodies_typed	58	{first=10390, past=10582, typed=true}
 drafted	0
 contracts	Proved
-contracted_functions	2
-contracted_functions	0	{site=1146, name="is_safe", parameters=[{name="cols", shape=Typed(Items(i32), "i32[]")}, {name="row", shape=Typed(i32, "i32")}, {name="col", shape=Typed(i32, "i32")}], clauses=[{word=Requires, text="0 <= row", at=1165}]}
-contracted_functions	1	{site=1227, name="first_safe", parameters=[{name="cols", shape=Typed(Items(i32), "i32[]")}, {name="row", shape=Typed(i32, "i32")}, {name="from", shape=Typed(i32, "i32")}, {name="n", shape=Typed(i32, "i32")}], clauses=[{word=Requires, text="0 <= row && row <= n && 0 <= from", at=1250}]}
+contracted_functions	0
 typed_names	0
 signatures	0
 typed_parameters	0

@@ -1014,14 +1014,7 @@ bodies_typed	20	{first=2439, past=2480, typed=true}
 bodies_typed	21	{first=2490, past=2850, typed=true}
 drafted	0
 contracts	Proved
-contracted_functions	7
-contracted_functions	0	{site=75, name="floor_div", parameters=[{name="a", shape=Typed(i64, "i64")}, {name="b", shape=Typed(i64, "i64")}], clauses=[{word=Requires, text="0 < b", at=88}]}
-contracted_functions	1	{site=122, name="ceil_div", parameters=[{name="a", shape=Typed(i64, "i64")}, {name="b", shape=Typed(i64, "i64")}], clauses=[{word=Requires, text="0 < b", at=135}]}
-contracted_functions	2	{site=527, name="edge_column", parameters=[{name="x0", shape=Typed(i64, "Sub")}, {name="y0", shape=Typed(i64, "Sub")}, {name="dx", shape=Typed(i64, "Sub")}, {name="dy", shape=Typed(i64, "Sub")}, {name="yc", shape=Typed(i64, "Sub")}], clauses=[{word=Requires, text="0 < dy", at=552}]}
-contracted_functions	3	{site=835, name="add_clamped", parameters=[{name="d", shape=Typed(i32, "Byte")}, {name="s", shape=Typed(i32, "Byte")}], clauses=[{word=Requires, text="0 <= d && d <= 255 && 0 <= s && s <= 255", at=848}, {word=Ensures, text="0 <= result && result <= 255", at=864}]}
-contracted_functions	4	{site=892, name="byte_clamped", parameters=[{name="v", shape=Typed(i32, "i32")}], clauses=[{word=Ensures, text="0 <= result && result <= 255", at=901}]}
-contracted_functions	5	{site=932, name="span_fill", parameters=[{name="px", shape=Typed(Items(i32), "Pixel[]")}, {name="w", shape=Typed(i64, "i64")}, {name="h", shape=Typed(i64, "i64")}, {name="y", shape=Typed(i64, "i64")}, {name="from", shape=Typed(i64, "Sub")}, {name="to", shape=Typed(i64, "Sub")}, {name="r", shape=Typed(i32, "Byte")}, {name="g", shape=Typed(i32, "Byte")}, {name="b", shape=Typed(i32, "Byte")}, {name="alpha", shape=Typed(i32, "Byte")}, {name="add", shape=Typed(i32, "i32")}], clauses=[{word=Requires, text="0 <= y && y < h && 0 <= from && from <= to && to <= w", at=984}, {word=Requires, text="0 <= r && r <= 255 && 0 <= g && g <= 255 && 0 <= b && b <= 255 && 0 <= alpha && alpha <= 255", at=1004}, {word=Ensures, text="0 <= result", at=1036}]}
-contracted_functions	6	{site=2052, name="fnv_step", parameters=[{name="h", shape=Typed(i64, "i64")}, {name="d", shape=Typed(i32, "Byte")}], clauses=[{word=Requires, text="0 <= d && d <= 255", at=2065}]}
+contracted_functions	0
 typed_names	0
 signatures	0
 typed_parameters	0

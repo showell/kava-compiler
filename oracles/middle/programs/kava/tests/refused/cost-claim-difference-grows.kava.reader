@@ -54,8 +54,7 @@ bodies_typed	0	{first=35, past=73, typed=true}
 bodies_typed	1	{first=80, past=90, typed=false}
 drafted	0
 contracts	Proved
-contracted_functions	1
-contracted_functions	0	{site=0, name="main", parameters=[{name="xs", shape=Typed(Items(i32), "i32[]")}, {name="from", shape=Typed(i32, "i32")}], clauses=[{word=Requires, text="0 <= from && from <= xs.length", at=15}]}
+contracted_functions	0
 typed_names	0
 signatures	0
 typed_parameters	0

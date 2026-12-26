@@ -690,10 +690,10 @@ let () =
   same "near miss: a changing method called outside the `expect` is the program's own"
     (ownership_outcome "const q = [1];\nq.push?.(2);\nexpect q[\"at\"](0) === 1;\nprint_line(`${q.length}`);\n") "moves [] appends [] takes []";
   same "the blanked text keeps every byte's place"
-    (match Kava_reader.read ~file:"t.kava" "function f(a: i32): i32 requires a > 0 {\n  return a;\n}\nprint_line(`${f(1)}`);\n" with
+    (match Kava_reader.read ~file:"t.kava" "const h = (a: i32): i32 requires a > 0 => a;\nprint_line(`${h(1)}`);\n" with
      | Ok reader -> Ownership.blanked_text reader
      | Error _ -> "no read")
-    "function f(a: i32): i32                {\n  return a;\n}\nprint_line(`${f(1)}`);\n"
+    "const h = (a: i32): i32                => a;\nprint_line(`${h(1)}`);\n"
 let () =
   same "a spread of an owned container of arrays is refused"
     (ownership_outcome "own const xs = [[1]];\nconst ys = [...xs];\nprint_line(`${ys.length}`);\n")

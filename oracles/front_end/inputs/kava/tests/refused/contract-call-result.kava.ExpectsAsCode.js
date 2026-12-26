@@ -1,4 +1,4 @@
-function index(n: i32): i32                 {
+function index(n: i32): i32 requires n >= 0 {
   return n;
 }
 function source(): i32 {

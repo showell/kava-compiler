@@ -9,49 +9,60 @@ n	3	binding	Plain
 a	3	parameter_type	0	i32
 a	3	parameter_type	1	i32
 a	3	result	i32
+n	3	ensures	Binary
+a	5	1	LessOrEqual
+n	5	2	Number
+a	6	1	0000000000000000
+a	6	2	Integer
+n	5	3	Name
+a	7	1	result
+a	7	2	Undeclared
+a	7	3	1	48
+a	5	4	1	45
+a	3	ensures_at	1	35
 a	3	names	a
 a	3	names	b
 n	3	statements	Return
-n	5	1	Binary
-a	6	1	Subtract
-n	6	2	Name
-a	7	1	b
-a	7	2	Local	0	1
-a	7	3	2	10
-n	6	3	Name
-a	8	1	a
-a	8	2	Local	0	0
-a	8	3	2	14
-a	6	4	2	12
+n	8	1	Binary
+a	9	1	Subtract
+n	9	2	Name
+a	10	1	b
+a	10	2	Local	0	1
+a	10	3	2	10
+n	9	3	Name
+a	11	1	a
+a	11	2	Local	0	0
+a	11	3	2	14
+a	9	4	2	12
 a	3	capture	CapturesNothing
 a	3	at	1	1
 a	2	2	Local	0	0
 n	1	statements	Expression
-n	9	1	Call
-n	10	1	Name
-a	11	1	print_line
-a	11	2	Global	12
-a	11	3	4	1
-n	10	2	Single
-n	12	1	Template
-a	13	1	
-a	13	1	
-n	13	2	Call
-n	14	1	Name
-a	15	1	gap
-a	15	2	Local	0	0
-a	15	3	4	15
-n	14	2	Single
-n	16	1	Number
-a	17	1	4008000000000000
-a	17	2	Integer
-n	14	2	Single
-n	18	1	Number
-a	19	1	401c000000000000
-a	19	2	Integer
-a	14	3	4	18
-a	13	3	4	13
-a	10	3	4	11
+n	12	1	Call
+n	13	1	Name
+a	14	1	print_line
+a	14	2	Global	12
+a	14	3	4	1
+n	13	2	Single
+n	15	1	Template
+a	16	1	
+a	16	1	
+n	16	2	Call
+n	17	1	Name
+a	18	1	gap
+a	18	2	Local	0	0
+a	18	3	4	15
+n	17	2	Single
+n	19	1	Number
+a	20	1	4008000000000000
+a	20	2	Integer
+n	17	2	Single
+n	21	1	Number
+a	22	1	401c000000000000
+a	22	2	Integer
+a	17	3	4	18
+a	16	3	4	13
+a	13	3	4	11
 n	1	scoping	Scoped
-a	20	1	gap
+a	23	1	gap
 a	1	capture	Captures

@@ -1,2 +1,2 @@
 kava-proved 1
-refused	tree	3	15	the program without its additions is not in the JavaScript subset: an invariant can't hold a function
+refused	tree	3	25	the program without its additions is not in the JavaScript subset: a clause can't hold a function

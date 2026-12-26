@@ -24,8 +24,7 @@ bodies_typed	1
 bodies_typed	0	{first=10, past=19, typed=false}
 drafted	0
 contracts	Proved
-contracted_functions	1
-contracted_functions	0	{site=0, name="settle", parameters=[{name="x", shape=Untyped}], clauses=[{word=Ensures, text="result >= 0", at=5}]}
+contracted_functions	0
 typed_names	0
 signatures	0
 typed_parameters	0

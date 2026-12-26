@@ -96,7 +96,7 @@ and function_shape : 'name. visitor -> 'name Ast.js_function_shape -> step =
         | Plain -> []
         | Patterned { items; rest } -> Long_lists.append (Long_lists.map (defaulted v) items) (optional_step (pattern v) rest)
       in
-      Long_lists.append parameters (Long_lists.append (Long_lists.map (expression v) (Ast.cost_size f.cost)) (Long_lists.append (Long_lists.map (statement v) f.statements) [ Work (fun () -> v.on_function f.number; []) ])))
+      Long_lists.append parameters (Long_lists.append (Long_lists.map (expression v) (Ast.head_expressions f)) (Long_lists.append (Long_lists.map (statement v) f.statements) [ Work (fun () -> v.on_function f.number; []) ])))
 
 and statement v (s : Ast.js_statement) =
   Work
@@ -594,8 +594,8 @@ let check_operand_extents (tokens : Lexer.token array) index_starting (tree : As
   let function_walks : 'name. 'name Ast.js_function_shape -> body_is_operand:bool -> extent_work list =
    fun f ~body_is_operand ->
     let parameters = match Ast.parameter_binding f.parameters with Plain -> [] | Patterned { items; rest } -> Long_lists.append (Long_lists.concat_map defaulted_work items) (rest_work rest) in
-    let sizes = Long_lists.concat_map root (Ast.cost_size f.cost) in
-    if body_is_operand then Long_lists.append parameters sizes else Long_lists.append parameters (Long_lists.append sizes (Long_lists.map (fun s -> Walk_statement s) f.statements))
+    let heads = Long_lists.concat_map root (Ast.head_expressions f) in
+    if body_is_operand then Long_lists.append parameters heads else Long_lists.append parameters (Long_lists.append heads (Long_lists.map (fun s -> Walk_statement s) f.statements))
   in
   let statement_work (s : Ast.js_statement) : extent_work list =
     match s with
@@ -840,7 +840,9 @@ let check_bindings (resolved : Resolve.js_resolved_program) =
           | Plain -> []
           | Patterned { items; rest } -> Long_lists.append (Long_lists.map (defaulted inner) items) (optional_step (pattern inner) rest)
         in
-        Long_lists.append parameters (Long_lists.map (statement inner) f.statements))
+        Long_lists.append parameters (Long_lists.append (Long_lists.map (expression inner) (Ast.head_expressions f)) (Long_lists.map (statement inner) f.statements)))
+  and loop_clauses ~outer ~inner (clauses : Ast.js_loop_clauses) =
+    Long_lists.append (Long_lists.map (fun (_, size) -> expression outer size) (Ast.sized_at clauses.cost)) (Long_lists.map (fun (each : Ast.js_invariant) -> expression inner each.condition) clauses.invariants)
   and statement stack (s : Ast.js_statement) =
     Work
       (fun () ->
@@ -852,14 +854,17 @@ let check_bindings (resolved : Resolve.js_resolved_program) =
         | Declare (_, declarators) -> Long_lists.concat_map (fun (d : Ast.js_declarator) -> pattern stack d.pattern :: optional_step each (Option.map Ast.value_expression d.init)) declarators
         | Function_declaration { definition; slot = s } -> slot stack definition.name s; [ function_shape stack definition ]
         | If (test, yes, no) -> [ each test; statement stack yes; statement stack no ]
-        | While loop -> [ each loop.test; statement stack loop.body ]
+        | While loop ->
+          let clauses = match loop.order with Test_first clauses -> loop_clauses ~outer:stack ~inner:stack clauses | Test_after -> [] in
+          each loop.test :: Long_lists.append clauses [ statement stack loop.body ]
         | For loop ->
           let inner = open_scope stack loop.names loop.base "a for loop" in
           Long_lists.append (statement inner loop.init :: optional_step (expression inner) loop.test)
-            (Long_lists.append (optional_step (expression inner) (Option.map Ast.js_update_expression loop.update)) [ statement inner loop.body ])
+            (Long_lists.append (optional_step (expression inner) (Option.map Ast.js_update_expression loop.update))
+               (Long_lists.append (loop_clauses ~outer:stack ~inner loop.clauses) [ statement inner loop.body ]))
         | For_of loop ->
           let inner = open_scope stack loop.names loop.base "a for-of loop" in
-          [ pattern inner loop.pattern; each loop.iterable; statement inner loop.body ]
+          pattern inner loop.pattern :: each loop.iterable :: Long_lists.append (loop_clauses ~outer:stack ~inner loop.clauses) [ statement inner loop.body ]
         | Block_statement b -> [ block stack b ]
         | Switch switched ->
           let discriminant = each switched.discriminant in

@@ -1,4 +1,4 @@
-function scan(k: i32): i32                 cost linear(k) {
+function scan(k: i32): i32 requires 0 <= k cost linear(k) {
   let t: i32 = 0;
   for (let i: i32 = 0; i < k; ++i) ++t;
   return t;
@@ -7,12 +7,12 @@ function scan(k: i32): i32                 cost linear(k) {
              
  
 function helper(): i32 {
-  function rows(k: i32, n: i32): i32                           {
+  function rows(k: i32, n: i32): i32 requires 0 <= k && k <= n {
     return k + n;
   }
   return rows(1, 2);
 }
-function rows(k: i32, n: i32): i32                 cost linear(n) {
+function rows(k: i32, n: i32): i32 requires 0 <= k cost linear(n) {
   let t: i32 = 0;
   for (let j: i32 = 0; j < n; ++j) ++t;
   return t + scan(k);

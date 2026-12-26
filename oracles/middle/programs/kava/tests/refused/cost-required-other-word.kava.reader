@@ -80,9 +80,7 @@ bodies_typed	2	{first=92, past=125, typed=true}
 bodies_typed	3	{first=132, past=141, typed=false}
 drafted	0
 contracts	Proved
-contracted_functions	2
-contracted_functions	0	{site=0, name="scan", parameters=[{name="k", shape=Typed(i32, "i32")}], clauses=[{word=Requires, text="0 <= k", at=9}]}
-contracted_functions	1	{site=61, name="rows", parameters=[{name="k", shape=Typed(i32, "i32")}, {name="m", shape=Typed(i32, "i32")}, {name="n", shape=Typed(i32, "i32")}], clauses=[{word=Requires, text="0 <= k && m <= n", at=78}]}
+contracted_functions	0
 typed_names	0
 signatures	0
 typed_parameters	0

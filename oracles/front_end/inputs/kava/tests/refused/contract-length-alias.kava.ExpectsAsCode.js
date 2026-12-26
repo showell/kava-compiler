@@ -1,4 +1,4 @@
-function positive(n: i32): i32                 {
+function positive(n: i32): i32 requires n >= 1 {
   return n;
 }
 function main(xs: i32[]): void {

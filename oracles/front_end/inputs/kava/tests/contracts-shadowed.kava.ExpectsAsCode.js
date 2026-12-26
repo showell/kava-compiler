@@ -1,15 +1,15 @@
 // Contracts found by binding, not by name: a nested function that shares
 // a top-level function's name has its own contract, or none.
 // kava/tests/refused/contract-shadowed.kava is the near miss.
-function byte(b: i32): i32                             {
+function byte(b: i32): i32 requires 0 <= b && b <= 255 {
   return b;
 }
 
-function small(): i32                                     {
+function small(): i32 ensures 0 <= result && result <= 10 {
   return 3;
 }
 
-function digit16(d: i32): i32                           {
+function digit16(d: i32): i32 requires 0 <= d && d < 16 {
   return d;
 }
 
@@ -23,7 +23,7 @@ function wide(): i32 {
 
 // The nested `small` ensures its own bound, which proves `digit16`'s.
 function inner(): i32 {
-  function small(): i32                                     {
+  function small(): i32 ensures 0 <= result && result <= 15 {
     return 15;
   }
   return digit16(small());

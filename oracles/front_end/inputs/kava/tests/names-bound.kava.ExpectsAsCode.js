@@ -25,7 +25,7 @@ const K: number = 5;
 print_line(`${f()}`);
 
 // A body that declares a name the `ensures` doesn't read.
-function g(n: i32): i32                                                               {
+function g(n: i32): i32 requires 0 <= n && n <= 10 ensures 0 <= result && result <= n {
   {
     const m: i32 = 1000;
     print_line(`${m}`);

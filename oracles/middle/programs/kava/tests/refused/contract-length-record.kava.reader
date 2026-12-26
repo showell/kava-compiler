@@ -38,8 +38,7 @@ bodies_typed	1
 bodies_typed	0	{first=12, past=37, typed=false}
 drafted	0
 contracts	Proved
-contracted_functions	1
-contracted_functions	0	{site=0, name="spin", parameters=[{name="n", shape=Untyped}, {name="k", shape=Untyped}], clauses=[{word=Requires, text="0 <= k", at=7}]}
+contracted_functions	0
 typed_names	0
 signatures	0
 typed_parameters	0

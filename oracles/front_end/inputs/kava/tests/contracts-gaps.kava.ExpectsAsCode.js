@@ -5,12 +5,12 @@ const STEP: i64 = 16;
 const TWICE: i64 = STEP * 2;
 
 // `requires a <= b` bounds `b - a` from below.
-function gap(a: i32, b: i32): i32                                     {
+function gap(a: i32, b: i32): i32 requires a <= b ensures 0 <= result {
   return b - a;
 }
 
 // An array's item has no bound, but `x0`'s type does, and the `if` narrows it.
-function first_clipped(xs: i64[]): i64                     {
+function first_clipped(xs: i64[]): i64 ensures 0 <= result {
   if (xs.length === 0) return 0;
   let x0: i64 = xs[0];
   if (x0 < 0) x0 = 0;
@@ -18,7 +18,7 @@ function first_clipped(xs: i64[]): i64                     {
 }
 
 // A clause may name a top-level constant: each call reads it as its value.
-function positive(n: i64): i64                              {
+function positive(n: i64): i64 requires 0 < n && n <= TWICE {
   return n;
 }
 
@@ -27,7 +27,7 @@ function steps(): i64 {
   return positive(STEP) + positive(TWICE);
 }
 
-function byte(b: i32): i32                             {
+function byte(b: i32): i32 requires 0 <= b && b <= 255 {
   return b;
 }
 

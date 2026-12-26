@@ -1,4 +1,4 @@
-function digit(n: i32): i32                 {
+function digit(n: i32): i32 requires n < 10 {
   return n;
 }
 function digits(k: i32): i32 {

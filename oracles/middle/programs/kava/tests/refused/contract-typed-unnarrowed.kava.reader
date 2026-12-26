@@ -32,8 +32,7 @@ bodies_typed	1
 bodies_typed	0	{first=16, past=40, typed=true}
 drafted	0
 contracts	Proved
-contracted_functions	1
-contracted_functions	0	{site=0, name="first", parameters=[{name="xs", shape=Typed(Items(i64), "i64[]")}], clauses=[{word=Ensures, text="0 <= result", at=11}]}
+contracted_functions	0
 typed_names	0
 signatures	0
 typed_parameters	0

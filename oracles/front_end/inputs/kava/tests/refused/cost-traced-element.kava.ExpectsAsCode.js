@@ -1,4 +1,4 @@
-function scan(k: i32): i32                 cost linear(k) {
+function scan(k: i32): i32 requires 0 <= k cost linear(k) {
   let t: i32 = 0;
   for (let i: i32 = 0; i < k; ++i) ++t;
   return t;

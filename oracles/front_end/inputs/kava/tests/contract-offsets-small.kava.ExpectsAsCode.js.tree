@@ -7,123 +7,231 @@ a	3	parameters	w
 n	3	binding	Plain
 a	3	parameter_type	0	i64
 a	3	result	i64
+n	3	requires	Binary
+a	5	1	Less
+n	5	2	Binary
+a	6	1	Add
+n	6	2	Name
+a	7	1	w
+a	7	2	Local	0	0
+a	7	3	3	37
+n	6	3	Binary
+a	8	1	Multiply
+n	8	2	Number
+a	9	1	4008000000000000
+a	9	2	Integer
+n	8	3	Number
+a	10	1	4008000000000000
+a	10	2	Integer
+a	8	4	3	43
+a	6	4	3	39
+n	5	3	Binary
+a	11	1	Add
+n	11	2	Name
+a	12	1	w
+a	12	2	Local	0	0
+a	12	3	3	49
+n	11	3	Binary
+a	13	1	Multiply
+n	13	2	Number
+a	14	1	4010000000000000
+a	14	2	Integer
+n	13	3	Number
+a	15	1	4010000000000000
+a	15	2	Integer
+a	13	4	3	55
+a	11	4	3	51
+a	5	4	3	47
+a	3	requires_at	3	28
 a	3	names	w
 n	3	statements	Return
-n	5	1	Name
-a	6	1	w
-a	6	2	Local	0	0
-a	6	3	4	10
+n	16	1	Name
+a	17	1	w
+a	17	2	Local	0	0
+a	17	3	4	10
 a	3	capture	CapturesNothing
 a	3	at	3	1
 a	2	2	Local	0	0
 n	1	statements	FunctionDeclaration
-n	7	1	FunctionDefinition
-a	8	name	greater
-a	8	parameters	w
-n	8	binding	Plain
-a	8	parameter_type	0	i64
-a	8	result	i64
-a	8	names	w
-n	8	statements	Return
-n	10	1	Name
-a	11	1	w
-a	11	2	Local	0	0
-a	11	3	7	10
-a	8	capture	CapturesNothing
-a	8	at	6	1
-a	7	2	Local	0	1
-n	1	statements	FunctionDeclaration
-n	12	1	FunctionDefinition
-a	13	name	atMost
-a	13	parameters	w
-n	13	binding	Plain
-a	13	parameter_type	0	i64
-a	13	result	i64
-a	13	names	w
-n	13	statements	Return
-n	15	1	Name
-a	16	1	w
-a	16	2	Local	0	0
-a	16	3	10	10
-a	13	capture	CapturesNothing
-a	13	at	9	1
-a	12	2	Local	0	2
-n	1	statements	FunctionDeclaration
-n	17	1	FunctionDefinition
-a	18	name	caller
-a	18	parameters	v
-n	18	binding	Plain
-a	18	parameter_type	0	i64
-a	18	result	i64
-a	18	names	v
-n	18	statements	Return
-n	20	1	Binary
-a	21	1	Add
+n	18	1	FunctionDefinition
+a	19	name	greater
+a	19	parameters	w
+n	19	binding	Plain
+a	19	parameter_type	0	i64
+a	19	result	i64
+n	19	requires	Binary
+a	21	1	Greater
 n	21	2	Binary
 a	22	1	Add
-n	22	2	Call
-n	23	1	Name
-a	24	1	less
-a	24	2	Local	1	0
-a	24	3	13	10
-n	23	2	Single
-n	25	1	Name
-a	26	1	v
-a	26	2	Local	0	0
-a	26	3	13	15
-a	23	3	13	14
-n	22	3	Call
-n	27	1	Name
-a	28	1	greater
-a	28	2	Local	1	1
-a	28	3	13	20
-n	27	2	Single
-n	29	1	Name
-a	30	1	v
-a	30	2	Local	0	0
-a	30	3	13	28
-a	27	3	13	27
-a	22	4	13	18
-n	21	3	Call
-n	31	1	Name
-a	32	1	atMost
-a	32	2	Local	1	2
-a	32	3	13	33
-n	31	2	Single
-n	33	1	Name
-a	34	1	v
-a	34	2	Local	0	0
-a	34	3	13	40
-a	31	3	13	39
-a	21	4	13	31
-a	18	capture	CapturesNothing
-a	18	at	12	1
-a	17	2	Local	0	3
+n	22	2	Name
+a	23	1	w
+a	23	2	Local	0	0
+a	23	3	6	40
+n	22	3	Binary
+a	24	1	Multiply
+n	24	2	Number
+a	25	1	4010000000000000
+a	25	2	Integer
+n	24	3	Number
+a	26	1	4010000000000000
+a	26	2	Integer
+a	24	4	6	46
+a	22	4	6	42
+n	21	3	Binary
+a	27	1	Add
+n	27	2	Name
+a	28	1	w
+a	28	2	Local	0	0
+a	28	3	6	52
+n	27	3	Binary
+a	29	1	Multiply
+n	29	2	Number
+a	30	1	4008000000000000
+a	30	2	Integer
+n	29	3	Number
+a	31	1	4008000000000000
+a	31	2	Integer
+a	29	4	6	58
+a	27	4	6	54
+a	21	4	6	50
+a	19	requires_at	6	31
+a	19	names	w
+n	19	statements	Return
+n	32	1	Name
+a	33	1	w
+a	33	2	Local	0	0
+a	33	3	7	10
+a	19	capture	CapturesNothing
+a	19	at	6	1
+a	18	2	Local	0	1
+n	1	statements	FunctionDeclaration
+n	34	1	FunctionDefinition
+a	35	name	atMost
+a	35	parameters	w
+n	35	binding	Plain
+a	35	parameter_type	0	i64
+a	35	result	i64
+n	35	requires	Binary
+a	37	1	LessOrEqual
+n	37	2	Binary
+a	38	1	Add
+n	38	2	Name
+a	39	1	w
+a	39	2	Local	0	0
+a	39	3	9	39
+n	38	3	Binary
+a	40	1	Multiply
+n	40	2	Number
+a	41	1	4010000000000000
+a	41	2	Integer
+n	40	3	Number
+a	42	1	4010000000000000
+a	42	2	Integer
+a	40	4	9	45
+a	38	4	9	41
+n	37	3	Binary
+a	43	1	Add
+n	43	2	Name
+a	44	1	w
+a	44	2	Local	0	0
+a	44	3	9	52
+n	43	3	Binary
+a	45	1	Multiply
+n	45	2	Number
+a	46	1	4014000000000000
+a	46	2	Integer
+n	45	3	Number
+a	47	1	4014000000000000
+a	47	2	Integer
+a	45	4	9	58
+a	43	4	9	54
+a	37	4	9	49
+a	35	requires_at	9	30
+a	35	names	w
+n	35	statements	Return
+n	48	1	Name
+a	49	1	w
+a	49	2	Local	0	0
+a	49	3	10	10
+a	35	capture	CapturesNothing
+a	35	at	9	1
+a	34	2	Local	0	2
+n	1	statements	FunctionDeclaration
+n	50	1	FunctionDefinition
+a	51	name	caller
+a	51	parameters	v
+n	51	binding	Plain
+a	51	parameter_type	0	i64
+a	51	result	i64
+a	51	names	v
+n	51	statements	Return
+n	53	1	Binary
+a	54	1	Add
+n	54	2	Binary
+a	55	1	Add
+n	55	2	Call
+n	56	1	Name
+a	57	1	less
+a	57	2	Local	1	0
+a	57	3	13	10
+n	56	2	Single
+n	58	1	Name
+a	59	1	v
+a	59	2	Local	0	0
+a	59	3	13	15
+a	56	3	13	14
+n	55	3	Call
+n	60	1	Name
+a	61	1	greater
+a	61	2	Local	1	1
+a	61	3	13	20
+n	60	2	Single
+n	62	1	Name
+a	63	1	v
+a	63	2	Local	0	0
+a	63	3	13	28
+a	60	3	13	27
+a	55	4	13	18
+n	54	3	Call
+n	64	1	Name
+a	65	1	atMost
+a	65	2	Local	1	2
+a	65	3	13	33
+n	64	2	Single
+n	66	1	Name
+a	67	1	v
+a	67	2	Local	0	0
+a	67	3	13	40
+a	64	3	13	39
+a	54	4	13	31
+a	51	capture	CapturesNothing
+a	51	at	12	1
+a	50	2	Local	0	3
 n	1	statements	Expression
-n	35	1	Call
-n	36	1	Name
-a	37	1	print_line
-a	37	2	Global	12
-a	37	3	15	1
-n	36	2	Single
-n	38	1	Template
-a	39	1	
-a	39	1	
-n	39	2	Call
-n	40	1	Name
-a	41	1	caller
-a	41	2	Local	0	3
-a	41	3	15	15
-n	40	2	Single
-n	42	1	Number
-a	43	1	3ff0000000000000
-a	43	2	Integer
-a	40	3	15	21
-a	39	3	15	13
-a	36	3	15	11
+n	68	1	Call
+n	69	1	Name
+a	70	1	print_line
+a	70	2	Global	12
+a	70	3	15	1
+n	69	2	Single
+n	71	1	Template
+a	72	1	
+a	72	1	
+n	72	2	Call
+n	73	1	Name
+a	74	1	caller
+a	74	2	Local	0	3
+a	74	3	15	15
+n	73	2	Single
+n	75	1	Number
+a	76	1	3ff0000000000000
+a	76	2	Integer
+a	73	3	15	21
+a	72	3	15	13
+a	69	3	15	11
 n	1	scoping	Scoped
-a	44	1	less
-a	44	1	greater
-a	44	1	atMost
-a	44	1	caller
+a	77	1	less
+a	77	1	greater
+a	77	1	atMost
+a	77	1	caller
 a	1	capture	Captures
