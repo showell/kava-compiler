@@ -7,7 +7,4 @@ function main(grid: i64[][]): i64 cost quadratic(grid.length) {
   }
   return t;
 }
-              
-                                      
- 
 print_line(`${main([[1, 2], [3]])}`);

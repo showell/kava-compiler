@@ -1,13 +1,12 @@
 kava-reader 1
 file	"cost-nested-holder-push.kava"
-strip_edits	6
+strip_edits	5
 strip_edits	0	{start=18, end=27, text=""}
 strip_edits	1	{start=28, end=33, text=""}
 strip_edits	2	{start=33, end=61, text=""}
 strip_edits	3	{start=71, end=76, text=""}
 strip_edits	4	{start=121, end=130, text=""}
-strip_edits	5	{start=223, end=278, text=""}
-uses	23
+uses	19
 uses	0	{name="main", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="grid", index=3, line=1, column=15, role=Bound, code=Ordinary}
 uses	2	{name="grid", index=16, line=1, column=50, role=Read, code=Clausal}
@@ -25,12 +24,8 @@ uses	13	{name="c", index=65, line=7, column=16, role=Bound, code=Ordinary}
 uses	14	{name="r", index=67, line=7, column=21, role=Read, code=Ordinary}
 uses	15	{name="t", index=70, line=7, column=26, role=Updated, code=Ordinary}
 uses	16	{name="t", index=74, line=9, column=10, role=Read, code=Ordinary}
-uses	17	{name="n", index=80, line=11, column=11, role=Bound, code=Ordinary}
-uses	18	{name="range", index=85, line=12, column=11, role=Read, code=Ordinary}
-uses	19	{name="n", index=87, line=12, column=17, role=Read, code=Ordinary}
-uses	20	{name="map", index=90, line=12, column=20, role=Field, code=Ordinary}
-uses	21	{name="print_line", index=104, line=14, column=1, role=Read, code=Ordinary}
-uses	22	{name="main", index=107, line=14, column=15, role=Read, code=Ordinary}
+uses	17	{name="print_line", index=77, line=11, column=1, role=Read, code=Ordinary}
+uses	18	{name="main", index=80, line=11, column=15, role=Read, code=Ordinary}
 constants	4
 constants	0	31
 constants	1	37
@@ -40,26 +35,19 @@ loops	3
 loops	0	{first=62, past=72}
 loops	1	{first=55, past=72}
 loops	2	{first=28, past=73}
-bodies	3
+bodies	1
 bodies	0	{first=21, past=76}
-bodies	1	{first=95, past=100}
-bodies	2	{first=83, past=103}
 loop_bodies	3
 loop_bodies	0	{line=7, first=69, past=72}
 loop_bodies	1	{line=6, first=62, past=72}
 loop_bodies	2	{line=3, first=35, past=73}
-sites	2
+sites	1
 sites	0	{index=50, kind=Called("push")}
-sites	1	{index=90, kind=Called("map")}
 cost_claims	0
-sizes	1
-sizes	0	"main"
 functions	1
 functions	0	{name="main", first=21, past=76}
-bodies_typed	3
+bodies_typed	1
 bodies_typed	0	{first=21, past=76, typed=true}
-bodies_typed	1	{first=95, past=100, typed=false}
-bodies_typed	2	{first=83, past=103, typed=false}
 drafted	0
 contracts	Proved
 contracted_functions	0

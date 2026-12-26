@@ -5,8 +5,4 @@ function total(s: string): i64 cost linear(s) {
   return t;
 }
 
-               
-                         
- 
-
 print_line(`${total("ab")}`);

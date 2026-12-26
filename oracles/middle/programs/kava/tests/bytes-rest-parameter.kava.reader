@@ -36,7 +36,6 @@ sites	0	{index=15, kind=Called("push")}
 sites	1	{index=22, kind=Called("push")}
 sites	2	{index=31, kind=Called("join")}
 cost_claims	0
-sizes	0
 functions	2
 functions	0	{name="first", first=13, past=43}
 functions	1	{name="main", first=51, past=82}

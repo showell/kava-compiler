@@ -6,7 +6,4 @@ function keyed(objs: { j: i64 }[]): i64 cost linear(objs.length) {
   return t;
 }
 
-               
-                                          
- 
 print_line(`${keyed([{ j: 1 }])}`);

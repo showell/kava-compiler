@@ -6,7 +6,3 @@ function main(xs: i32[], from: i32): i32 requires 0 <= from && from <= xs.length
   }
   return t;
 }
-
-              
-                       
- 

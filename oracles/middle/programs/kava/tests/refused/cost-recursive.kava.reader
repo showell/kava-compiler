@@ -1,34 +1,27 @@
 kava-reader 1
 file	"cost-recursive.kava"
-strip_edits	4
+strip_edits	3
 strip_edits	0	{start=20, end=25, text=""}
 strip_edits	1	{start=26, end=31, text=""}
 strip_edits	2	{start=31, end=46, text=""}
-strip_edits	3	{start=108, end=143, text=""}
-uses	8
+uses	6
 uses	0	{name="countDown", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="n", index=3, line=1, column=20, role=Bound, code=Ordinary}
 uses	2	{name="n", index=12, line=1, column=45, role=Read, code=Clausal}
 uses	3	{name="n", index=17, line=2, column=7, role=Read, code=Ordinary}
 uses	4	{name="countDown", index=27, line=3, column=14, role=Read, code=Ordinary}
 uses	5	{name="n", index=29, line=3, column=24, role=Read, code=Ordinary}
-uses	6	{name="n", index=38, line=6, column=16, role=Bound, code=Ordinary}
-uses	7	{name="n", index=43, line=7, column=11, role=Read, code=Ordinary}
 constants	0
 loops	0
-bodies	2
+bodies	1
 bodies	0	{first=15, past=34}
-bodies	1	{first=41, past=46}
 loop_bodies	0
 sites	0
 cost_claims	0
-sizes	1
-sizes	0	"countDown"
 functions	1
 functions	0	{name="countDown", first=15, past=34}
-bodies_typed	2
+bodies_typed	1
 bodies_typed	0	{first=15, past=34, typed=true}
-bodies_typed	1	{first=41, past=46, typed=false}
 drafted	0
 contracts	Proved
 contracted_functions	0

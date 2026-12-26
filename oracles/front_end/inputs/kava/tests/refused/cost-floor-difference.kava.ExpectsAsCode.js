@@ -8,11 +8,4 @@ function pairs(cells: boolean[], width: i64): i64 cost quadratic(cells.length + 
   return count;
 }
 
-               
-                      
-                   
-                                                       
-                        
- 
-
 print_line(`${pairs([true, true, true, true, true, true], 3)}`);

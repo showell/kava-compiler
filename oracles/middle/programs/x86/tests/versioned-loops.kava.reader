@@ -242,7 +242,6 @@ sites	8	{index=729, kind=GrownBy("r")}
 sites	9	{index=784, kind=Called("push")}
 sites	10	{index=844, kind=GrownBy("i")}
 cost_claims	0
-sizes	0
 functions	6
 functions	0	{name="sum_from", first=6, past=69}
 functions	1	{name="counters", first=382, past=456}

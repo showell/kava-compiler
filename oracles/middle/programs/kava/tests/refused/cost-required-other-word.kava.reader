@@ -1,23 +1,21 @@
 kava-reader 1
 file	"cost-required-other-word.kava"
-strip_edits	16
+strip_edits	14
 strip_edits	0	{start=15, end=20, text=""}
 strip_edits	1	{start=21, end=26, text=""}
 strip_edits	2	{start=26, end=42, text=""}
 strip_edits	3	{start=42, end=57, text=""}
 strip_edits	4	{start=67, end=72, text=""}
 strip_edits	5	{start=90, end=95, text=""}
-strip_edits	6	{start=133, end=163, text=""}
-strip_edits	7	{start=180, end=185, text=""}
-strip_edits	8	{start=188, end=193, text=""}
-strip_edits	9	{start=196, end=201, text=""}
-strip_edits	10	{start=202, end=207, text=""}
-strip_edits	11	{start=207, end=233, text=""}
-strip_edits	12	{start=233, end=251, text=""}
-strip_edits	13	{start=261, end=266, text=""}
-strip_edits	14	{start=284, end=289, text=""}
-strip_edits	15	{start=336, end=372, text=""}
-uses	33
+strip_edits	6	{start=148, end=153, text=""}
+strip_edits	7	{start=156, end=161, text=""}
+strip_edits	8	{start=164, end=169, text=""}
+strip_edits	9	{start=170, end=175, text=""}
+strip_edits	10	{start=175, end=201, text=""}
+strip_edits	11	{start=201, end=219, text=""}
+strip_edits	12	{start=229, end=234, text=""}
+strip_edits	13	{start=252, end=257, text=""}
+uses	28
 uses	0	{name="scan", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="k", index=3, line=1, column=15, role=Bound, code=Ordinary}
 uses	2	{name="k", index=12, line=1, column=42, role=Read, code=Clausal}
@@ -29,54 +27,42 @@ uses	7	{name="k", index=37, line=3, column=28, role=Read, code=Ordinary}
 uses	8	{name="i", index=40, line=3, column=33, role=Updated, code=Ordinary}
 uses	9	{name="t", index=43, line=3, column=38, role=Updated, code=Ordinary}
 uses	10	{name="t", index=46, line=4, column=10, role=Read, code=Ordinary}
-uses	11	{name="n", index=52, line=7, column=11, role=Bound, code=Ordinary}
-uses	12	{name="n", index=57, line=8, column=11, role=Read, code=Ordinary}
-uses	13	{name="rows", index=62, line=11, column=10, role=Bound, code=Ordinary}
-uses	14	{name="k", index=64, line=11, column=15, role=Bound, code=Ordinary}
-uses	15	{name="m", index=68, line=11, column=23, role=Bound, code=Ordinary}
-uses	16	{name="n", index=72, line=11, column=31, role=Bound, code=Ordinary}
-uses	17	{name="k", index=81, line=11, column=58, role=Read, code=Clausal}
-uses	18	{name="m", index=83, line=11, column=63, role=Read, code=Clausal}
-uses	19	{name="n", index=85, line=11, column=68, role=Read, code=Clausal}
-uses	20	{name="n", index=89, line=11, column=85, role=Read, code=Clausal}
-uses	21	{name="t", index=93, line=12, column=7, role=Bound, code=Ordinary}
-uses	22	{name="j", index=102, line=13, column=12, role=Bound, code=Ordinary}
-uses	23	{name="j", index=108, line=13, column=24, role=Read, code=Ordinary}
-uses	24	{name="n", index=110, line=13, column=28, role=Read, code=Ordinary}
-uses	25	{name="j", index=113, line=13, column=33, role=Updated, code=Ordinary}
-uses	26	{name="t", index=115, line=13, column=36, role=Updated, code=Ordinary}
-uses	27	{name="scan", index=117, line=13, column=41, role=Read, code=Ordinary}
-uses	28	{name="k", index=119, line=13, column=46, role=Read, code=Ordinary}
-uses	29	{name="t", index=123, line=14, column=10, role=Read, code=Ordinary}
-uses	30	{name="n", index=129, line=17, column=11, role=Bound, code=Ordinary}
-uses	31	{name="n", index=134, line=18, column=11, role=Read, code=Ordinary}
-uses	32	{name="n", index=138, line=18, column=17, role=Read, code=Ordinary}
+uses	11	{name="rows", index=50, line=7, column=10, role=Bound, code=Ordinary}
+uses	12	{name="k", index=52, line=7, column=15, role=Bound, code=Ordinary}
+uses	13	{name="m", index=56, line=7, column=23, role=Bound, code=Ordinary}
+uses	14	{name="n", index=60, line=7, column=31, role=Bound, code=Ordinary}
+uses	15	{name="k", index=69, line=7, column=58, role=Read, code=Clausal}
+uses	16	{name="m", index=71, line=7, column=63, role=Read, code=Clausal}
+uses	17	{name="n", index=73, line=7, column=68, role=Read, code=Clausal}
+uses	18	{name="n", index=77, line=7, column=85, role=Read, code=Clausal}
+uses	19	{name="t", index=81, line=8, column=7, role=Bound, code=Ordinary}
+uses	20	{name="j", index=90, line=9, column=12, role=Bound, code=Ordinary}
+uses	21	{name="j", index=96, line=9, column=24, role=Read, code=Ordinary}
+uses	22	{name="n", index=98, line=9, column=28, role=Read, code=Ordinary}
+uses	23	{name="j", index=101, line=9, column=33, role=Updated, code=Ordinary}
+uses	24	{name="t", index=103, line=9, column=36, role=Updated, code=Ordinary}
+uses	25	{name="scan", index=105, line=9, column=41, role=Read, code=Ordinary}
+uses	26	{name="k", index=107, line=9, column=46, role=Read, code=Ordinary}
+uses	27	{name="t", index=111, line=10, column=10, role=Read, code=Ordinary}
 constants	0
 loops	2
 loops	0	{first=26, past=45}
-loops	1	{first=99, past=122}
-bodies	4
+loops	1	{first=87, past=110}
+bodies	2
 bodies	0	{first=19, past=48}
-bodies	1	{first=55, past=60}
-bodies	2	{first=92, past=125}
-bodies	3	{first=132, past=141}
+bodies	1	{first=80, past=113}
 loop_bodies	2
 loop_bodies	0	{line=3, first=42, past=45}
-loop_bodies	1	{line=13, first=115, past=122}
+loop_bodies	1	{line=9, first=103, past=110}
 sites	1
-sites	0	{index=115, kind=Grown("t")}
+sites	0	{index=103, kind=Grown("t")}
 cost_claims	0
-sizes	2
-sizes	0	"scan"
-sizes	1	"rows"
 functions	2
 functions	0	{name="scan", first=19, past=48}
-functions	1	{name="rows", first=92, past=125}
-bodies_typed	4
+functions	1	{name="rows", first=80, past=113}
+bodies_typed	2
 bodies_typed	0	{first=19, past=48, typed=true}
-bodies_typed	1	{first=55, past=60, typed=false}
-bodies_typed	2	{first=92, past=125, typed=true}
-bodies_typed	3	{first=132, past=141, typed=false}
+bodies_typed	1	{first=80, past=113, typed=true}
 drafted	0
 contracts	Proved
 contracted_functions	0

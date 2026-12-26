@@ -1,6 +1,6 @@
 kava-reader 1
 file	"halving_cliff.kava"
-strip_edits	8
+strip_edits	7
 strip_edits	0	{start=208, end=218, text=""}
 strip_edits	1	{start=221, end=229, text=""}
 strip_edits	2	{start=230, end=235, text=""}
@@ -8,8 +8,7 @@ strip_edits	3	{start=235, end=263, text=""}
 strip_edits	4	{start=274, end=279, text=""}
 strip_edits	5	{start=293, end=298, text=""}
 strip_edits	6	{start=353, end=358, text=""}
-strip_edits	7	{start=460, end=569, text=""}
-uses	37
+uses	26
 uses	0	{name="first_at_least", index=1, line=4, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=4, column=25, role=Bound, code=Ordinary}
 uses	2	{name="x", index=9, line=4, column=39, role=Bound, code=Ordinary}
@@ -34,42 +33,23 @@ uses	20	{name="lo", index=74, line=9, column=26, role=Read, code=Ordinary}
 uses	21	{name="hi", index=79, line=10, column=10, role=Assigned, code=Ordinary}
 uses	22	{name="mid", index=81, line=10, column=15, role=Read, code=Ordinary}
 uses	23	{name="lo", index=87, line=12, column=10, role=Read, code=Ordinary}
-uses	24	{name="n", index=93, line=15, column=21, role=Bound, code=Ordinary}
-uses	25	{name="xs", index=97, line=16, column=9, role=Bound, code=Ordinary}
-uses	26	{name="i", index=105, line=17, column=12, role=Bound, code=Ordinary}
-uses	27	{name="i", index=109, line=17, column=19, role=Read, code=Ordinary}
-uses	28	{name="n", index=111, line=17, column=23, role=Read, code=Ordinary}
-uses	29	{name="i", index=114, line=17, column=28, role=Updated, code=Ordinary}
-uses	30	{name="xs", index=116, line=17, column=31, role=Read, code=Ordinary}
-uses	31	{name="push", index=118, line=17, column=34, role=Field, code=Ordinary}
-uses	32	{name="i", index=120, line=17, column=39, role=Read, code=Ordinary}
-uses	33	{name="xs", index=125, line=18, column=11, role=Read, code=Ordinary}
-uses	34	{name="n", index=127, line=18, column=15, role=Read, code=Ordinary}
-uses	35	{name="print_line", index=133, line=21, column=1, role=Read, code=Ordinary}
-uses	36	{name="first_at_least", index=136, line=21, column=15, role=Read, code=Ordinary}
-constants	2
+uses	24	{name="print_line", index=90, line=15, column=1, role=Read, code=Ordinary}
+uses	25	{name="first_at_least", index=93, line=15, column=15, role=Read, code=Ordinary}
+constants	1
 constants	0	50
-constants	1	97
-loops	2
+loops	1
 loops	0	{first=42, past=86}
-loops	1	{first=102, past=123}
-bodies	2
+bodies	1
 bodies	0	{first=23, past=89}
-bodies	1	{first=96, past=132}
-loop_bodies	2
+loop_bodies	1
 loop_bodies	0	{line=7, first=48, past=86}
-loop_bodies	1	{line=17, first=116, past=123}
-sites	2
+sites	1
 sites	0	{index=74, kind=GrownBy("lo")}
-sites	1	{index=118, kind=Called("push")}
 cost_claims	0
-sizes	1
-sizes	0	"first_at_least"
 functions	1
 functions	0	{name="first_at_least", first=23, past=89}
-bodies_typed	2
+bodies_typed	1
 bodies_typed	0	{first=23, past=89, typed=true}
-bodies_typed	1	{first=96, past=132, typed=false}
 drafted	0
 contracts	Proved
 contracted_functions	0

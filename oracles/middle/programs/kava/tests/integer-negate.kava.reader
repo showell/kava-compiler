@@ -144,7 +144,6 @@ loop_bodies	0	{line=37, first=185, past=190}
 sites	1
 sites	0	{index=185, kind=Grown("s")}
 cost_claims	0
-sizes	0
 functions	10
 functions	0	{name="inc", first=10, past=15}
 functions	1	{name="inc32", first=26, past=31}

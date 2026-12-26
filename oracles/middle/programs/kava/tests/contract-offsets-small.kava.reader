@@ -48,7 +48,6 @@ bodies	3	{first=88, past=104}
 loop_bodies	0
 sites	0
 cost_claims	0
-sizes	0
 functions	4
 functions	0	{name="less", first=22, past=25}
 functions	1	{name="greater", first=48, past=51}

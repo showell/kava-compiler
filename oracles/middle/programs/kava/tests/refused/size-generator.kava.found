@@ -1,0 +1,2 @@
+kava-found 1
+refused	reader	9	1	unsupported: size generators: kava has none: take the `size` generator out; a `cost` claim needs none

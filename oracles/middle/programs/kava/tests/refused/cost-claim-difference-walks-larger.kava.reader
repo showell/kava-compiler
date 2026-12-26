@@ -1,6 +1,6 @@
 kava-reader 1
 file	"cost-claim-difference-walks-larger.kava"
-strip_edits	8
+strip_edits	7
 strip_edits	0	{start=15, end=20, text=""}
 strip_edits	1	{start=24, end=29, text=""}
 strip_edits	2	{start=30, end=35, text=""}
@@ -8,8 +8,7 @@ strip_edits	3	{start=35, end=68, text=""}
 strip_edits	4	{start=68, end=91, text=""}
 strip_edits	5	{start=101, end=106, text=""}
 strip_edits	6	{start=124, end=129, text=""}
-strip_edits	7	{start=167, end=197, text=""}
-uses	20
+uses	17
 uses	0	{name="f", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="from", index=3, line=1, column=12, role=Bound, code=Ordinary}
 uses	2	{name="to", index=7, line=1, column=23, role=Bound, code=Ordinary}
@@ -25,28 +24,21 @@ uses	11	{name="to", index=47, line=3, column=28, role=Read, code=Ordinary}
 uses	12	{name="i", index=50, line=3, column=34, role=Updated, code=Ordinary}
 uses	13	{name="t", index=53, line=3, column=39, role=Updated, code=Ordinary}
 uses	14	{name="t", index=56, line=4, column=10, role=Read, code=Ordinary}
-uses	15	{name="n", index=62, line=6, column=8, role=Bound, code=Ordinary}
-uses	16	{name="n", index=67, line=7, column=11, role=Read, code=Ordinary}
-uses	17	{name="n", index=69, line=7, column=14, role=Read, code=Ordinary}
-uses	18	{name="print_line", index=73, line=9, column=1, role=Read, code=Ordinary}
-uses	19	{name="f", index=76, line=9, column=15, role=Read, code=Ordinary}
+uses	15	{name="print_line", index=59, line=6, column=1, role=Read, code=Ordinary}
+uses	16	{name="f", index=62, line=6, column=15, role=Read, code=Ordinary}
 constants	0
 loops	1
 loops	0	{first=36, past=55}
-bodies	2
+bodies	1
 bodies	0	{first=29, past=58}
-bodies	1	{first=65, past=72}
 loop_bodies	1
 loop_bodies	0	{line=3, first=52, past=55}
 sites	0
 cost_claims	0
-sizes	1
-sizes	0	"f"
 functions	1
 functions	0	{name="f", first=29, past=58}
-bodies_typed	2
+bodies_typed	1
 bodies_typed	0	{first=29, past=58, typed=true}
-bodies_typed	1	{first=65, past=72, typed=false}
 drafted	0
 contracts	Proved
 contracted_functions	0

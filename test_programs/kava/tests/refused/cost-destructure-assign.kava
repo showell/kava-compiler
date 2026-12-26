@@ -3,9 +3,6 @@ function total(vs: i64[]): i64 cost linear(vs.length) {
   for (const v of vs) s += v;
   return s;
 }
-size total(n) {
-  return [range(n)];
-}
 function work(xs: i64[], ys: string[]): i64 cost linear(xs.length) {
   let m;
   [m] = ys;
@@ -14,7 +11,4 @@ function work(xs: i64[], ys: string[]): i64 cost linear(xs.length) {
   return s + xs.length;
 }
 
-size work(n) {
-  return [range(n), range(n).map(() => "ab")];
-}
 print_line(`${work([1, 2], ["ab", "c"])}`);

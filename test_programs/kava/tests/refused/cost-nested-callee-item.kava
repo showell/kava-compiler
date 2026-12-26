@@ -8,7 +8,4 @@ function walk(g: i64[][]): i64 {
 function main(grid: i64[][]): i64 cost quadratic(grid.length) {
   return walk(grid);
 }
-size main(n) {
-  return [range(n).map(() => [1, 2])];
-}
 print_line(`${main([[1, 2], [3]])}`);

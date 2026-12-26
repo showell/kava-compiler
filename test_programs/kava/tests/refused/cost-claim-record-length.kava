@@ -6,8 +6,4 @@ function total(r: { length: i64 }): i64 cost linear(r.length) {
   return s;
 }
 
-size total(n) {
-  return [{ length: n }];
-}
-
 print_line(`${total({ length: 3 })}`);

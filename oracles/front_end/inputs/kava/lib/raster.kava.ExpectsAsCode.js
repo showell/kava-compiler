@@ -224,11 +224,6 @@ function span_fill(inout px: Pixel[], w: i64, h: i64, y: i64, from: Sub, to: Sub
 	return to - from;
 }
 
-// A row of n pixels, the whole row a translucent span: the blend that reads.
-                   
-                                                                  
- 
-
 // One polygon, every row it covers, and the count of pixels it blended.
 function fill_polygon(p: Poly, w: i64, h: i64, inout px: Pixel[]): i64 {
 	const edges: Sub[] = edge_setup(p.pts);

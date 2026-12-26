@@ -28,7 +28,6 @@ loop_bodies	0
 sites	1
 sites	0	{index=22, kind=Called("push")}
 cost_claims	0
-sizes	0
 functions	1
 functions	0	{name="push", first=20, past=30}
 bodies_typed	1

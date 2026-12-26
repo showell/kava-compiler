@@ -67,7 +67,6 @@ bodies	1	{first=42, past=63}
 loop_bodies	0
 sites	0
 cost_claims	0
-sizes	0
 functions	2
 functions	0	{name="clamp", first=18, past=31}
 functions	1	{name="rounded", first=42, past=63}

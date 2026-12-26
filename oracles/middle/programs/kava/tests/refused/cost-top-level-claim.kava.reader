@@ -1,9 +1,8 @@
 kava-reader 1
 file	"cost-top-level-claim.kava"
-strip_edits	2
+strip_edits	1
 strip_edits	0	{start=33, end=55, text=""}
-strip_edits	1	{start=130, end=156, text=""}
-uses	15
+uses	14
 uses	0	{name="G", index=1, line=1, column=7, role=Bound, code=Ordinary}
 uses	1	{name="f", index=12, line=2, column=10, role=Bound, code=Ordinary}
 uses	2	{name="G", index=18, line=2, column=26, role=Read, code=Clausal}
@@ -16,28 +15,23 @@ uses	8	{name="length", index=39, line=4, column=25, role=Field, code=Ordinary}
 uses	9	{name="i", index=42, line=4, column=35, role=Updated, code=Ordinary}
 uses	10	{name="s", index=44, line=4, column=38, role=Updated, code=Ordinary}
 uses	11	{name="s", index=49, line=5, column=10, role=Read, code=Ordinary}
-uses	12	{name="n", index=55, line=7, column=8, role=Bound, code=Ordinary}
-uses	13	{name="print_line", index=63, line=10, column=1, role=Read, code=Ordinary}
-uses	14	{name="f", index=66, line=10, column=15, role=Read, code=Ordinary}
+uses	12	{name="print_line", index=52, line=7, column=1, role=Read, code=Ordinary}
+uses	13	{name="f", index=55, line=7, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	1
 loops	1
 loops	0	{first=28, past=48}
-bodies	2
+bodies	1
 bodies	0	{first=23, past=51}
-bodies	1	{first=58, past=62}
 loop_bodies	1
 loop_bodies	0	{line=4, first=44, past=48}
 sites	1
 sites	0	{index=44, kind=Grown("s")}
 cost_claims	0
-sizes	1
-sizes	0	"f"
 functions	1
 functions	0	{name="f", first=23, past=51}
-bodies_typed	2
+bodies_typed	1
 bodies_typed	0	{first=23, past=51, typed=false}
-bodies_typed	1	{first=58, past=62, typed=false}
 drafted	0
 contracts	Proved
 contracted_functions	0

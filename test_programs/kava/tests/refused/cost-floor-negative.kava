@@ -4,8 +4,4 @@ function scan(n: i64): i64 cost linear(n) {
   return count;
 }
 
-size scan(n) {
-  return [n];
-}
-
 print_line(`${scan(3)}`);

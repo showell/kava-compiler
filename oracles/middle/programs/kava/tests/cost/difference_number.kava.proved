@@ -11,6 +11,6 @@ expressions	4
 expression	0	5	26	Binary	boolean
 expression	1	5	31	Step	i64
 expression	2	5	36	Binary	i64
-expression	3	11	16	Call	i64
+expression	3	8	16	Call	i64
 signatures	1
 signature	0	3	1	"f"	Proved(i64)	[("n", Proved(i64)), ("k", Proved(i64))]

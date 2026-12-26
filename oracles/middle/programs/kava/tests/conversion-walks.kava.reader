@@ -130,7 +130,6 @@ sites	1	{index=77, kind=GrownBy("total")}
 sites	2	{index=153, kind=GrownBy("total")}
 sites	3	{index=196, kind=GrownBy("total")}
 cost_claims	0
-sizes	0
 functions	6
 functions	0	{name="quartered", first=16, past=48}
 functions	1	{name="widened", first=61, past=89}

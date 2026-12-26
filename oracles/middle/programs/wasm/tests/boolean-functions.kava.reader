@@ -65,7 +65,6 @@ loop_bodies	1
 loop_bodies	0	{line=21, first=95, past=112}
 sites	0
 cost_claims	0
-sizes	0
 functions	5
 functions	0	{name="is_even", first=6, past=13}
 functions	1	{name="choose", first=24, past=34}

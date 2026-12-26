@@ -5,7 +5,4 @@ function spans(xs: i32[]): i32 cost quadratic(xs.length) {
   }
   return t;
 }
-               
-                                 
- 
 print_line(`${spans([1, 2])}`);

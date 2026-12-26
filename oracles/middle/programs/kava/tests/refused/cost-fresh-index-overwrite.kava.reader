@@ -1,6 +1,6 @@
 kava-reader 1
 file	"cost-fresh-index-overwrite.kava"
-strip_edits	9
+strip_edits	8
 strip_edits	0	{start=13, end=20, text=""}
 strip_edits	1	{start=21, end=26, text=""}
 strip_edits	2	{start=26, end=49, text=""}
@@ -9,8 +9,7 @@ strip_edits	4	{start=214, end=219, text=""}
 strip_edits	5	{start=270, end=275, text=""}
 strip_edits	6	{start=309, end=314, text=""}
 strip_edits	7	{start=372, end=377, text=""}
-strip_edits	8	{start=428, end=462, text=""}
-uses	36
+uses	33
 uses	0	{name="f", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=1, column=12, role=Bound, code=Ordinary}
 uses	2	{name="xs", index=14, line=1, column=40, role=Read, code=Clausal}
@@ -42,11 +41,8 @@ uses	27	{name="out", index=114, line=10, column=19, role=Read, code=Ordinary}
 uses	28	{name="t", index=116, line=10, column=24, role=Updated, code=Ordinary}
 uses	29	{name="v", index=118, line=10, column=29, role=Read, code=Ordinary}
 uses	30	{name="t", index=121, line=11, column=10, role=Read, code=Ordinary}
-uses	31	{name="n", index=127, line=13, column=8, role=Bound, code=Ordinary}
-uses	32	{name="range", index=132, line=14, column=11, role=Read, code=Ordinary}
-uses	33	{name="n", index=134, line=14, column=17, role=Read, code=Ordinary}
-uses	34	{name="print_line", index=139, line=16, column=1, role=Read, code=Ordinary}
-uses	35	{name="f", index=142, line=16, column=15, role=Read, code=Ordinary}
+uses	31	{name="print_line", index=124, line=13, column=1, role=Read, code=Ordinary}
+uses	32	{name="f", index=127, line=13, column=15, role=Read, code=Ordinary}
 constants	2
 constants	0	20
 constants	1	112
@@ -55,9 +51,8 @@ loops	0	{first=29, past=54}
 loops	1	{first=71, past=101}
 loops	2	{first=54, past=102}
 loops	3	{first=109, past=120}
-bodies	2
+bodies	1
 bodies	0	{first=19, past=123}
-bodies	1	{first=130, past=138}
 loop_bodies	4
 loop_bodies	0	{line=5, first=47, past=54}
 loop_bodies	1	{line=7, first=89, past=101}
@@ -67,13 +62,10 @@ sites	2
 sites	0	{index=49, kind=Called("push")}
 sites	1	{index=116, kind=Grown("t")}
 cost_claims	0
-sizes	1
-sizes	0	"f"
 functions	1
 functions	0	{name="f", first=19, past=123}
-bodies_typed	2
+bodies_typed	1
 bodies_typed	0	{first=19, past=123, typed=true}
-bodies_typed	1	{first=130, past=138, typed=false}
 drafted	0
 contracts	Proved
 contracted_functions	0

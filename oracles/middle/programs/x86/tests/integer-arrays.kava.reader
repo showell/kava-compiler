@@ -149,7 +149,6 @@ sites	3	{index=235, kind=Grown("bits")}
 sites	4	{index=241, kind=GrownBy("all")}
 sites	5	{index=408, kind=GrownBy("sum")}
 cost_claims	0
-sizes	0
 functions	7
 functions	0	{name="ops", first=8, past=38}
 functions	1	{name="squares", first=45, past=83}

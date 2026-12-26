@@ -6,17 +6,10 @@ function total(g: i64[][]): i64 cost linear(g.length) {
   return t;
 }
 
-               
-                                  
- 
-
 function heads(grid: i64[][]): i64 cost linear(grid.length) {
   let t: i64 = 0;
   for (const [a = total(grid)] of grid) ++t;
   return t;
 }
 
-               
-                                  
- 
 print_line(`${heads([[], []])}`);

@@ -6,7 +6,7 @@ binding	0	1	16	Items(string)
 binding	1	2	7	i64
 expressions	3
 expression	0	4	24	Step	i64
-expression	1	11	20	Call	i64
-expression	2	11	21	ArrayLit	Items(string)
+expression	1	8	20	Call	i64
+expression	2	8	21	ArrayLit	Items(string)
 signatures	1
 signature	0	1	1	"spans"	Proved(i64)	[("ps", Proved(Items(string)))]

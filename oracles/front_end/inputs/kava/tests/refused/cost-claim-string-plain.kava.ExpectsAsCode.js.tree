@@ -93,7 +93,7 @@ n	34	1	Call
 n	35	1	Name
 a	36	1	print_line
 a	36	2	Global	12
-a	36	3	12	1
+a	36	3	8	1
 n	35	2	Single
 n	37	1	Template
 a	38	1	
@@ -102,13 +102,13 @@ n	38	2	Call
 n	39	1	Name
 a	40	1	total
 a	40	2	Local	0	0
-a	40	3	12	15
+a	40	3	8	15
 n	39	2	Single
 n	41	1	Text
 a	42	1	ab
-a	39	3	12	20
-a	38	3	12	13
-a	35	3	12	11
+a	39	3	8	20
+a	38	3	8	13
+a	35	3	8	11
 n	1	scoping	Scoped
 a	43	1	total
 a	1	capture	Captures

@@ -37,7 +37,6 @@ sites	2
 sites	0	{index=62, kind=Called("char_code_at")}
 sites	1	{index=77, kind=Called("char_code_at")}
 cost_claims	0
-sizes	0
 functions	0
 bodies_typed	0
 drafted	0

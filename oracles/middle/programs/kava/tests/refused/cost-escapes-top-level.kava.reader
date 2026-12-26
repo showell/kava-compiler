@@ -1,6 +1,6 @@
 kava-reader 1
 file	"cost-escapes-top-level.kava"
-strip_edits	10
+strip_edits	9
 strip_edits	0	{start=5, end=12, text=""}
 strip_edits	1	{start=35, end=42, text=""}
 strip_edits	2	{start=43, end=49, text=""}
@@ -10,8 +10,7 @@ strip_edits	5	{start=124, end=129, text=""}
 strip_edits	6	{start=129, end=152, text=""}
 strip_edits	7	{start=199, end=204, text=""}
 strip_edits	8	{start=222, end=227, text=""}
-strip_edits	9	{start=323, end=357, text=""}
-uses	35
+uses	32
 uses	0	{name="G", index=1, line=1, column=5, role=Bound, code=Ordinary}
 uses	1	{name="stash", index=11, line=2, column=10, role=Bound, code=Ordinary}
 uses	2	{name="a", index=13, line=2, column=16, role=Bound, code=Ordinary}
@@ -42,37 +41,30 @@ uses	26	{name="n0", index=109, line=14, column=21, role=Read, code=Ordinary}
 uses	27	{name="n0", index=111, line=14, column=26, role=Read, code=Ordinary}
 uses	28	{name="growG", index=113, line=14, column=30, role=Read, code=Ordinary}
 uses	29	{name="s", index=119, line=16, column=10, role=Read, code=Ordinary}
-uses	30	{name="n", index=125, line=18, column=8, role=Bound, code=Ordinary}
-uses	31	{name="range", index=130, line=19, column=11, role=Read, code=Ordinary}
-uses	32	{name="n", index=132, line=19, column=17, role=Read, code=Ordinary}
-uses	33	{name="print_line", index=137, line=21, column=1, role=Read, code=Ordinary}
-uses	34	{name="f", index=140, line=21, column=15, role=Read, code=Ordinary}
+uses	30	{name="print_line", index=122, line=18, column=1, role=Read, code=Ordinary}
+uses	31	{name="f", index=125, line=18, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	62
 loops	1
 loops	0	{first=80, past=118}
-bodies	4
+bodies	3
 bodies	0	{first=22, past=26}
 bodies	1	{first=34, past=41}
 bodies	2	{first=61, past=121}
-bodies	3	{first=128, past=136}
 loop_bodies	1
 loop_bodies	0	{line=12, first=98, past=118}
 sites	2
 sites	0	{index=36, kind=Called("push")}
 sites	1	{index=99, kind=Grown("s")}
 cost_claims	0
-sizes	1
-sizes	0	"f"
 functions	3
 functions	0	{name="stash", first=22, past=26}
 functions	1	{name="growG", first=34, past=41}
 functions	2	{name="f", first=61, past=121}
-bodies_typed	4
+bodies_typed	3
 bodies_typed	0	{first=22, past=26, typed=true}
 bodies_typed	1	{first=34, past=41, typed=true}
 bodies_typed	2	{first=61, past=121, typed=true}
-bodies_typed	3	{first=128, past=136, typed=false}
 drafted	0
 contracts	Proved
 contracted_functions	0

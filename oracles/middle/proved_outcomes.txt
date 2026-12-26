@@ -155,8 +155,6 @@ oracles/middle/programs/kava/tests/edge-guard-later-declaration.kava	reads
 oracles/middle/programs/kava/tests/edge-guard-plain.kava	reads
 oracles/middle/programs/kava/tests/edge-guard-shadow-local.kava	reads
 oracles/middle/programs/kava/tests/edge-guard-shadow-parameter.kava	reads
-oracles/middle/programs/kava/tests/edge-guard-size-shadow.kava	reads
-oracles/middle/programs/kava/tests/edge-guard-size.kava	reads
 oracles/middle/programs/kava/tests/edge-guard-twice-in-scope.kava	reads
 oracles/middle/programs/kava/tests/expect-program/main.kava	refused alike
 oracles/middle/programs/kava/tests/expect-program/shapes.kava	reads
@@ -367,7 +365,6 @@ oracles/middle/programs/kava/tests/refused/cost-claim-record-length.kava	refused
 oracles/middle/programs/kava/tests/refused/cost-claim-string-plain.kava	refused alike
 oracles/middle/programs/kava/tests/refused/cost-claim-times-zero.kava	refused alike
 oracles/middle/programs/kava/tests/refused/cost-claim-undeclared-root.kava	refused alike
-oracles/middle/programs/kava/tests/refused/cost-claim-unmeasured-first.kava	refused alike
 oracles/middle/programs/kava/tests/refused/cost-claim-untyped-default.kava	refused alike
 oracles/middle/programs/kava/tests/refused/cost-claim-untyped-result.kava	refused alike
 oracles/middle/programs/kava/tests/refused/cost-claim-untyped.kava	refused alike
@@ -804,6 +801,7 @@ oracles/middle/programs/kava/tests/refused/rest-parameter-scalar.kava	refused al
 oracles/middle/programs/kava/tests/refused/result-named.kava	refused alike
 oracles/middle/programs/kava/tests/refused/search-aliased.kava	refused alike
 oracles/middle/programs/kava/tests/refused/search-passed.kava	refused alike
+oracles/middle/programs/kava/tests/refused/size-generator.kava	refused alike
 oracles/middle/programs/kava/tests/refused/sort-not-typed-array.kava	refused alike
 oracles/middle/programs/kava/tests/refused/sort-records-named.kava	refused alike
 oracles/middle/programs/kava/tests/refused/spent-after-if.kava	refused alike
@@ -887,7 +885,6 @@ oracles/middle/programs/kava/tests/refused/type-untyped-parameter.kava	refused a
 oracles/middle/programs/kava/tests/refused/type-void-return.kava	refused alike
 oracles/middle/programs/kava/tests/refused/type-void-unsaid.kava	refused alike
 oracles/middle/programs/kava/tests/refused/type-wrap-i64.kava	refused alike
-oracles/middle/programs/kava/tests/refused/unenforced-cost-no-size.kava	refused alike
 oracles/middle/programs/kava/tests/refused/unenforced-for-clauses.kava	refused alike
 oracles/middle/programs/kava/tests/refused/unenforced-loop-cost-cubic.kava	refused alike
 oracles/middle/programs/kava/tests/refused/unenforced-loop-cost.kava	refused alike

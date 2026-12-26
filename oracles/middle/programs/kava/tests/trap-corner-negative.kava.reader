@@ -63,7 +63,6 @@ bodies	0	{first=28, past=90}
 loop_bodies	0
 sites	0
 cost_claims	0
-sizes	0
 functions	1
 functions	0	{name="below", first=28, past=90}
 bodies_typed	1

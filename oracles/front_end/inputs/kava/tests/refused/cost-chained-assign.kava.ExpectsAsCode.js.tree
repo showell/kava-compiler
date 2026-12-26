@@ -80,9 +80,9 @@ n	25	cost_size	Member
 n	27	1	Name
 a	28	1	xs
 a	28	2	Local	0	0
-a	28	3	9	54
+a	28	3	6	54
 a	27	2	length
-a	27	3	9	56
+a	27	3	6	56
 a	25	names	xs
 a	25	names	ys
 a	25	names	zs
@@ -95,12 +95,12 @@ n	30	pattern	Leaf
 n	31	1	ToName
 a	32	1	zs
 a	32	2	Local	0	2
-a	32	3	10	7
+a	32	3	7	7
 a	30	written	i64[]
 n	30	init	Initialized
 n	33	1	ArrayLit
-a	34	2	10	19
-a	30	at	10	7
+a	34	2	7	19
+a	30	at	7	7
 n	25	statements	Declare
 a	35	1	Let
 n	35	2	Declarator
@@ -108,36 +108,36 @@ n	36	pattern	Leaf
 n	37	1	ToName
 a	38	1	a
 a	38	2	Local	0	3
-a	38	3	11	7
+a	38	3	8	7
 a	36	written	i64[]
 n	36	init	Initialized
 n	39	1	ArrayLit
-a	40	2	11	18
-a	36	at	11	7
+a	40	2	8	18
+a	36	at	8	7
 n	25	statements	Expression
 n	41	1	Assign
 n	42	1	ToName
 a	43	1	zs
 a	43	2	Local	0	2
-a	43	3	12	3
+a	43	3	9	3
 a	42	2	Set
 n	42	3	Name
 a	44	1	ys
 a	44	2	Local	0	1
-a	44	3	12	8
-a	42	4	12	3
+a	44	3	9	8
+a	42	4	9	3
 n	25	statements	Expression
 n	45	1	Assign
 n	46	1	ToName
 a	47	1	a
 a	47	2	Local	0	3
-a	47	3	12	12
+a	47	3	9	12
 a	46	2	Set
 n	46	3	Name
 a	48	1	zs
 a	48	2	Local	0	2
-a	48	3	12	16
-a	46	4	12	12
+a	48	3	9	16
+a	46	4	9	12
 n	25	statements	Declare
 a	49	1	Let
 n	49	2	Declarator
@@ -145,13 +145,13 @@ n	50	pattern	Leaf
 n	51	1	ToName
 a	52	1	s
 a	52	2	Local	0	4
-a	52	3	13	7
+a	52	3	10	7
 a	50	written	i64
 n	50	init	Initialized
 n	53	1	Number
 a	54	1	0000000000000000
 a	54	2	Integer
-a	50	at	13	7
+a	50	at	10	7
 n	25	statements	ForOf
 n	55	1	ForOfLoop
 a	56	binding	Const
@@ -159,26 +159,26 @@ n	56	pattern	Leaf
 n	57	1	ToName
 a	58	1	z
 a	58	2	Local	0	0
-a	58	3	14	14
+a	58	3	11	14
 a	56	names	z
 n	56	iterable	Name
 a	59	1	a
 a	59	2	Local	0	3
-a	59	3	14	19
+a	59	3	11	19
 n	56	body	Expression
 n	60	1	Assign
 n	61	1	ToName
 a	62	1	s
 a	62	2	Local	1	4
-a	62	3	14	22
+a	62	3	11	22
 a	61	2	Combine	Add
 n	61	3	Name
 a	63	1	z
 a	63	2	Local	0	0
-a	63	3	14	27
-a	61	4	14	22
+a	63	3	11	27
+a	61	4	11	22
 a	56	capture	CapturesNothing
-a	56	at	14	14
+a	56	at	11	14
 n	25	statements	Return
 n	64	1	Binary
 a	65	1	Add
@@ -187,32 +187,32 @@ a	66	1	Add
 n	66	2	Name
 a	67	1	s
 a	67	2	Local	0	4
-a	67	3	15	10
+a	67	3	12	10
 n	66	3	Member
 n	68	1	Name
 a	69	1	xs
 a	69	2	Local	0	0
-a	69	3	15	14
+a	69	3	12	14
 a	68	2	length
-a	68	3	15	16
-a	66	4	15	12
+a	68	3	12	16
+a	66	4	12	12
 n	65	3	Member
 n	70	1	Name
 a	71	1	zs
 a	71	2	Local	0	2
-a	71	3	15	26
+a	71	3	12	26
 a	70	2	length
-a	70	3	15	28
-a	65	4	15	24
+a	70	3	12	28
+a	65	4	12	24
 a	25	capture	CapturesNothing
-a	25	at	9	1
+a	25	at	6	1
 a	24	2	Local	0	1
 n	1	statements	Expression
 n	72	1	Call
 n	73	1	Name
 a	74	1	print_line
 a	74	2	Global	12
-a	74	3	21	1
+a	74	3	15	1
 n	73	2	Single
 n	75	1	Template
 a	76	1	
@@ -221,7 +221,7 @@ n	76	2	Call
 n	77	1	Name
 a	78	1	work
 a	78	2	Local	0	1
-a	78	3	21	15
+a	78	3	15	15
 n	77	2	Single
 n	79	1	ArrayLit
 n	80	1	Single
@@ -232,7 +232,7 @@ n	80	1	Single
 n	83	1	Number
 a	84	1	4000000000000000
 a	84	2	Integer
-a	80	2	21	20
+a	80	2	15	20
 n	77	2	Single
 n	85	1	ArrayLit
 n	86	1	Single
@@ -243,10 +243,10 @@ n	86	1	Single
 n	89	1	Number
 a	90	1	4010000000000000
 a	90	2	Integer
-a	86	2	21	28
-a	77	3	21	19
-a	76	3	21	13
-a	73	3	21	11
+a	86	2	15	28
+a	77	3	15	19
+a	76	3	15	13
+a	73	3	15	11
 n	1	scoping	Scoped
 a	91	1	total
 a	91	1	work

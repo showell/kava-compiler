@@ -55,7 +55,6 @@ sites	2
 sites	0	{index=62, kind=GrownBy("line")}
 sites	1	{index=165, kind=GrownBy("quotients")}
 cost_claims	0
-sizes	0
 functions	0
 bodies_typed	0
 drafted	0

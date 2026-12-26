@@ -1,17 +1,15 @@
 kava-reader 1
 file	"cost_chain.kava"
-strip_edits	10
-strip_edits	0	{start=682, end=689, text=""}
-strip_edits	1	{start=690, end=695, text=""}
-strip_edits	2	{start=695, end=718, text=""}
-strip_edits	3	{start=731, end=736, text=""}
-strip_edits	4	{start=820, end=917, text=""}
-strip_edits	5	{start=949, end=956, text=""}
-strip_edits	6	{start=957, end=962, text=""}
-strip_edits	7	{start=962, end=985, text=""}
-strip_edits	8	{start=998, end=1003, text=""}
-strip_edits	9	{start=1101, end=1198, text=""}
-uses	46
+strip_edits	8
+strip_edits	0	{start=648, end=655, text=""}
+strip_edits	1	{start=656, end=661, text=""}
+strip_edits	2	{start=661, end=684, text=""}
+strip_edits	3	{start=697, end=702, text=""}
+strip_edits	4	{start=816, end=823, text=""}
+strip_edits	5	{start=824, end=829, text=""}
+strip_edits	6	{start=829, end=852, text=""}
+strip_edits	7	{start=865, end=870, text=""}
+uses	26
 uses	0	{name="chain_0", index=1, line=14, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=14, column=18, role=Bound, code=Ordinary}
 uses	2	{name="xs", index=14, line=14, column=46, role=Read, code=Clausal}
@@ -23,78 +21,43 @@ uses	7	{name="x", index=36, line=17, column=9, role=Read, code=Ordinary}
 uses	8	{name="hits", index=40, line=17, column=16, role=Assigned, code=Ordinary}
 uses	9	{name="hits", index=42, line=17, column=23, role=Read, code=Ordinary}
 uses	10	{name="hits", index=48, line=19, column=10, role=Read, code=Ordinary}
-uses	11	{name="n", index=54, line=22, column=14, role=Bound, code=Ordinary}
-uses	12	{name="xs", index=58, line=23, column=9, role=Bound, code=Ordinary}
-uses	13	{name="i", index=66, line=24, column=12, role=Bound, code=Ordinary}
-uses	14	{name="i", index=70, line=24, column=19, role=Read, code=Ordinary}
-uses	15	{name="n", index=72, line=24, column=23, role=Read, code=Ordinary}
-uses	16	{name="i", index=75, line=24, column=28, role=Updated, code=Ordinary}
-uses	17	{name="xs", index=77, line=24, column=31, role=Read, code=Ordinary}
-uses	18	{name="push", index=79, line=24, column=34, role=Field, code=Ordinary}
-uses	19	{name="i", index=81, line=24, column=39, role=Read, code=Ordinary}
-uses	20	{name="xs", index=88, line=25, column=11, role=Read, code=Ordinary}
-uses	21	{name="chain_K", index=93, line=29, column=10, role=Bound, code=Ordinary}
-uses	22	{name="xs", index=95, line=29, column=18, role=Bound, code=Ordinary}
-uses	23	{name="xs", index=106, line=29, column=46, role=Read, code=Clausal}
-uses	24	{name="length", index=108, line=29, column=49, role=Field, code=Clausal}
-uses	25	{name="hits", index=112, line=30, column=7, role=Bound, code=Ordinary}
-uses	26	{name="x", index=121, line=31, column=14, role=Bound, code=Ordinary}
-uses	27	{name="xs", index=123, line=31, column=19, role=Read, code=Ordinary}
-uses	28	{name="x", index=128, line=32, column=9, role=Read, code=Ordinary}
-uses	29	{name="hits", index=132, line=32, column=16, role=Assigned, code=Ordinary}
-uses	30	{name="hits", index=134, line=32, column=23, role=Read, code=Ordinary}
-uses	31	{name="hits", index=140, line=34, column=10, role=Read, code=Ordinary}
-uses	32	{name="chain_J", index=142, line=34, column=17, role=Read, code=Ordinary}
-uses	33	{name="xs", index=144, line=34, column=25, role=Read, code=Ordinary}
-uses	34	{name="n", index=151, line=37, column=14, role=Bound, code=Ordinary}
-uses	35	{name="xs", index=155, line=38, column=9, role=Bound, code=Ordinary}
-uses	36	{name="i", index=163, line=39, column=12, role=Bound, code=Ordinary}
-uses	37	{name="i", index=167, line=39, column=19, role=Read, code=Ordinary}
-uses	38	{name="n", index=169, line=39, column=23, role=Read, code=Ordinary}
-uses	39	{name="i", index=172, line=39, column=28, role=Updated, code=Ordinary}
-uses	40	{name="xs", index=174, line=39, column=31, role=Read, code=Ordinary}
-uses	41	{name="push", index=176, line=39, column=34, role=Field, code=Ordinary}
-uses	42	{name="i", index=178, line=39, column=39, role=Read, code=Ordinary}
-uses	43	{name="xs", index=185, line=40, column=11, role=Read, code=Ordinary}
-uses	44	{name="print_line", index=189, line=44, column=1, role=Read, code=Ordinary}
-uses	45	{name="chain_N", index=192, line=44, column=15, role=Read, code=Ordinary}
-constants	4
+uses	11	{name="chain_K", index=52, line=23, column=10, role=Bound, code=Ordinary}
+uses	12	{name="xs", index=54, line=23, column=18, role=Bound, code=Ordinary}
+uses	13	{name="xs", index=65, line=23, column=46, role=Read, code=Clausal}
+uses	14	{name="length", index=67, line=23, column=49, role=Field, code=Clausal}
+uses	15	{name="hits", index=71, line=24, column=7, role=Bound, code=Ordinary}
+uses	16	{name="x", index=80, line=25, column=14, role=Bound, code=Ordinary}
+uses	17	{name="xs", index=82, line=25, column=19, role=Read, code=Ordinary}
+uses	18	{name="x", index=87, line=26, column=9, role=Read, code=Ordinary}
+uses	19	{name="hits", index=91, line=26, column=16, role=Assigned, code=Ordinary}
+uses	20	{name="hits", index=93, line=26, column=23, role=Read, code=Ordinary}
+uses	21	{name="hits", index=99, line=28, column=10, role=Read, code=Ordinary}
+uses	22	{name="chain_J", index=101, line=28, column=17, role=Read, code=Ordinary}
+uses	23	{name="xs", index=103, line=28, column=25, role=Read, code=Ordinary}
+uses	24	{name="print_line", index=107, line=32, column=1, role=Read, code=Ordinary}
+uses	25	{name="chain_N", index=110, line=32, column=15, role=Read, code=Ordinary}
+constants	2
 constants	0	29
-constants	1	58
-constants	2	121
-constants	3	155
-loops	4
+constants	1	80
+loops	2
 loops	0	{first=26, past=47}
-loops	1	{first=63, past=86}
-loops	2	{first=118, past=139}
-loops	3	{first=160, past=183}
-bodies	4
+loops	1	{first=77, past=98}
+bodies	2
 bodies	0	{first=19, past=50}
-bodies	1	{first=57, past=91}
-bodies	2	{first=111, past=147}
-bodies	3	{first=154, past=188}
-loop_bodies	4
+bodies	1	{first=70, past=106}
+loop_bodies	2
 loop_bodies	0	{line=16, first=33, past=47}
-loop_bodies	1	{line=24, first=77, past=86}
-loop_bodies	2	{line=31, first=125, past=139}
-loop_bodies	3	{line=39, first=174, past=183}
-sites	4
+loop_bodies	1	{line=25, first=84, past=98}
+sites	2
 sites	0	{index=42, kind=GrownBy("hits")}
-sites	1	{index=79, kind=Called("push")}
-sites	2	{index=134, kind=GrownBy("hits")}
-sites	3	{index=176, kind=Called("push")}
+sites	1	{index=93, kind=GrownBy("hits")}
 cost_claims	0
-sizes	2
-sizes	0	"chain_0"
-sizes	1	"chain_K"
 functions	2
 functions	0	{name="chain_0", first=19, past=50}
-functions	1	{name="chain_K", first=111, past=147}
-bodies_typed	4
+functions	1	{name="chain_K", first=70, past=106}
+bodies_typed	2
 bodies_typed	0	{first=19, past=50, typed=true}
-bodies_typed	1	{first=57, past=91, typed=false}
-bodies_typed	2	{first=111, past=147, typed=true}
-bodies_typed	3	{first=154, past=188, typed=false}
+bodies_typed	1	{first=70, past=106, typed=true}
 drafted	0
 contracts	Proved
 contracted_functions	0

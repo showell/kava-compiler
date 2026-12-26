@@ -24,7 +24,6 @@ loop_bodies	0	{line=3, first=26, past=34}
 sites	1
 sites	0	{index=29, kind=GrownBy("i")}
 cost_claims	0
-sizes	0
 functions	1
 functions	0	{name="f", first=10, past=34}
 bodies_typed	1

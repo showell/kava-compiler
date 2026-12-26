@@ -145,7 +145,6 @@ sites	0	{index=317, kind=GrownBy("count")}
 sites	1	{index=340, kind=GrownBy("wrong")}
 sites	2	{index=346, kind=GrownBy("total")}
 cost_claims	0
-sizes	0
 functions	3
 functions	0	{name="step", first=79, past=139}
 functions	1	{name="f", first=156, past=212}

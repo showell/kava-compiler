@@ -106,7 +106,7 @@ a	36	cost	quadratic
 n	36	cost_size	Name
 a	38	1	n
 a	38	2	Local	0	1
-a	38	3	11	77
+a	38	3	7	77
 n	36	requires	Logical
 a	39	1	And
 n	39	2	Binary
@@ -117,20 +117,20 @@ a	41	2	Integer
 n	40	3	Name
 a	42	1	k
 a	42	2	Local	0	0
-a	42	3	11	50
-a	40	4	11	47
+a	42	3	7	50
+a	40	4	7	47
 n	39	3	Binary
 a	43	1	LessOrEqual
 n	43	2	Name
 a	44	1	k
 a	44	2	Local	0	0
-a	44	3	11	55
+a	44	3	7	55
 n	43	3	Name
 a	45	1	n
 a	45	2	Local	0	1
-a	45	3	11	60
-a	43	4	11	57
-a	36	requires_at	11	36
+a	45	3	7	60
+a	43	4	7	57
+a	36	requires_at	7	36
 a	36	names	k
 a	36	names	n
 a	36	names	t
@@ -139,20 +139,20 @@ n	46	1	Assign
 n	47	1	ToName
 a	48	1	k
 a	48	2	Local	0	0
-a	48	3	12	3
+a	48	3	8	3
 a	47	2	Set
 n	47	3	Binary
 a	49	1	Add
 n	49	2	Name
 a	50	1	k
 a	50	2	Local	0	0
-a	50	3	12	7
+a	50	3	8	7
 n	49	3	Name
 a	51	1	n
 a	51	2	Local	0	1
-a	51	3	12	11
-a	49	4	12	9
-a	47	4	12	3
+a	51	3	8	11
+a	49	4	8	9
+a	47	4	8	3
 n	36	statements	Declare
 a	52	1	Let
 n	52	2	Declarator
@@ -160,13 +160,13 @@ n	53	pattern	Leaf
 n	54	1	ToName
 a	55	1	t
 a	55	2	Local	0	2
-a	55	3	13	7
+a	55	3	9	7
 a	53	written	i32
 n	53	init	Initialized
 n	56	1	Number
 a	57	1	0000000000000000
 a	57	2	Integer
-a	53	at	13	7
+a	53	at	9	7
 n	36	statements	For
 n	58	1	ForLoop
 a	59	names	j
@@ -177,60 +177,60 @@ n	61	pattern	Leaf
 n	62	1	ToName
 a	63	1	j
 a	63	2	Local	0	0
-a	63	3	14	12
+a	63	3	10	12
 a	61	written	i32
 n	61	init	Initialized
 n	64	1	Number
 a	65	1	0000000000000000
 a	65	2	Integer
-a	61	at	14	12
+a	61	at	10	12
 n	59	test	Tested
 n	66	1	Binary
 a	67	1	Less
 n	67	2	Name
 a	68	1	j
 a	68	2	Local	0	0
-a	68	3	14	24
+a	68	3	10	24
 n	67	3	Name
 a	69	1	n
 a	69	2	Local	1	1
-a	69	3	14	28
-a	67	4	14	26
+a	69	3	10	28
+a	67	4	10	26
 n	59	update	Updated
 n	70	1	Update
 n	71	1	ToName
 a	72	1	j
 a	72	2	Local	0	0
-a	72	3	14	33
+a	72	3	10	33
 a	71	2	Increment
-a	71	3	14	31
+a	71	3	10	31
 n	59	body	Expression
 n	73	1	Assign
 n	74	1	ToName
 a	75	1	t
 a	75	2	Local	1	2
-a	75	3	14	36
+a	75	3	10	36
 a	74	2	Combine	Add
 n	74	3	Call
 n	76	1	Name
 a	77	1	scan
 a	77	2	Local	2	0
-a	77	3	14	41
+a	77	3	10	41
 n	76	2	Single
 n	78	1	Name
 a	79	1	k
 a	79	2	Local	1	0
-a	79	3	14	46
-a	76	3	14	45
-a	74	4	14	36
+a	79	3	10	46
+a	76	3	10	45
+a	74	4	10	36
 a	59	capture	CapturesNothing
 n	36	statements	Return
 n	80	1	Name
 a	81	1	t
 a	81	2	Local	0	2
-a	81	3	15	10
+a	81	3	11	10
 a	36	capture	CapturesNothing
-a	36	at	11	1
+a	36	at	7	1
 a	35	2	Local	0	1
 n	1	scoping	Scoped
 a	82	1	scan

@@ -430,7 +430,6 @@ bodies	15	{first=1020, past=1087}
 loop_bodies	0
 sites	0
 cost_claims	0
-sizes	0
 functions	16
 functions	0	{name="vec3", first=56, past=71}
 functions	1	{name="vec3_add", first=86, past=119}

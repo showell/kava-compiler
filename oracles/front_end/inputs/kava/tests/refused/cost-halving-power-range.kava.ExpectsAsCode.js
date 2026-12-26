@@ -7,7 +7,3 @@ function main(xs: i64[]): i64 cost logarithmic(xs.length) {
   }
   return lo;
 }
-
-              
-                    
- 

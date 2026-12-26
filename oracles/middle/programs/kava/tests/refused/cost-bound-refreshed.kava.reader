@@ -1,13 +1,12 @@
 kava-reader 1
 file	"cost-bound-refreshed.kava"
-strip_edits	6
+strip_edits	5
 strip_edits	0	{start=13, end=20, text=""}
 strip_edits	1	{start=21, end=26, text=""}
 strip_edits	2	{start=26, end=49, text=""}
 strip_edits	3	{start=104, end=109, text=""}
 strip_edits	4	{start=127, end=132, text=""}
-strip_edits	5	{start=258, end=292, text=""}
-uses	31
+uses	28
 uses	0	{name="f", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=1, column=12, role=Bound, code=Ordinary}
 uses	2	{name="xs", index=14, line=1, column=40, role=Read, code=Clausal}
@@ -34,31 +33,24 @@ uses	22	{name="m", index=79, line=9, column=7, role=Assigned, code=Ordinary}
 uses	23	{name="xs", index=81, line=9, column=11, role=Read, code=Ordinary}
 uses	24	{name="length", index=83, line=9, column=14, role=Field, code=Ordinary}
 uses	25	{name="s", index=88, line=12, column=10, role=Read, code=Ordinary}
-uses	26	{name="n", index=94, line=14, column=8, role=Bound, code=Ordinary}
-uses	27	{name="range", index=99, line=15, column=11, role=Read, code=Ordinary}
-uses	28	{name="n", index=101, line=15, column=17, role=Read, code=Ordinary}
-uses	29	{name="print_line", index=106, line=17, column=1, role=Read, code=Ordinary}
-uses	30	{name="f", index=109, line=17, column=15, role=Read, code=Ordinary}
+uses	26	{name="print_line", index=91, line=14, column=1, role=Read, code=Ordinary}
+uses	27	{name="f", index=94, line=14, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	20
 loops	1
 loops	0	{first=40, past=87}
-bodies	2
+bodies	1
 bodies	0	{first=19, past=90}
-bodies	1	{first=97, past=105}
 loop_bodies	1
 loop_bodies	0	{line=5, first=56, past=87}
 sites	2
 sites	0	{index=57, kind=Grown("s")}
 sites	1	{index=74, kind=Called("push")}
 cost_claims	0
-sizes	1
-sizes	0	"f"
 functions	1
 functions	0	{name="f", first=19, past=90}
-bodies_typed	2
+bodies_typed	1
 bodies_typed	0	{first=19, past=90, typed=true}
-bodies_typed	1	{first=97, past=105, typed=false}
 drafted	0
 contracts	Proved
 contracted_functions	0

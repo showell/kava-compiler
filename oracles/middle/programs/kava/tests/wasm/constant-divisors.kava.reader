@@ -128,7 +128,6 @@ sites	2
 sites	0	{index=306, kind=Called("push")}
 sites	1	{index=325, kind=Called("join")}
 cost_claims	0
-sizes	0
 functions	4
 functions	0	{name="rests", first=10, past=39}
 functions	1	{name="quotients", first=50, past=94}

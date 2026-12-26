@@ -1,13 +1,12 @@
 kava-reader 1
 file	"cost-rest-nested-helper.kava"
-strip_edits	6
+strip_edits	5
 strip_edits	0	{start=111, end=121, text=""}
 strip_edits	1	{start=122, end=127, text=""}
 strip_edits	2	{start=193, end=203, text=""}
 strip_edits	3	{start=204, end=209, text=""}
 strip_edits	4	{start=209, end=235, text=""}
-strip_edits	5	{start=275, end=341, text=""}
-uses	22
+uses	16
 uses	0	{name="h", index=1, line=3, column=10, role=Bound, code=Ordinary}
 uses	1	{name="g", index=3, line=3, column=12, role=Bound, code=Ordinary}
 uses	2	{name="r", index=16, line=4, column=14, role=Bound, code=Ordinary}
@@ -22,37 +21,23 @@ uses	10	{name="h", index=48, line=9, column=10, role=Read, code=Ordinary}
 uses	11	{name="words", index=50, line=9, column=12, role=Read, code=Ordinary}
 uses	12	{name="words", index=53, line=9, column=21, role=Read, code=Ordinary}
 uses	13	{name="length", index=55, line=9, column=27, role=Field, code=Ordinary}
-uses	14	{name="n", index=61, line=12, column=11, role=Bound, code=Ordinary}
-uses	15	{name="range", index=66, line=13, column=11, role=Read, code=Ordinary}
-uses	16	{name="map", index=71, line=13, column=20, role=Field, code=Ordinary}
-uses	17	{name="repeat", index=78, line=13, column=34, role=Field, code=Ordinary}
-uses	18	{name="n", index=80, line=13, column=41, role=Read, code=Ordinary}
-uses	19	{name="n", index=82, line=13, column=45, role=Read, code=Ordinary}
-uses	20	{name="print_line", index=88, line=15, column=1, role=Read, code=Ordinary}
-uses	21	{name="main", index=91, line=15, column=15, role=Read, code=Ordinary}
+uses	14	{name="print_line", index=58, line=12, column=1, role=Read, code=Ordinary}
+uses	15	{name="main", index=61, line=12, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	16
 loops	0
-bodies	4
+bodies	2
 bodies	0	{first=12, past=27}
 bodies	1	{first=47, past=57}
-bodies	2	{first=76, past=84}
-bodies	3	{first=64, past=87}
 loop_bodies	0
-sites	2
-sites	0	{index=71, kind=Called("map")}
-sites	1	{index=78, kind=Called("repeat")}
+sites	0
 cost_claims	0
-sizes	1
-sizes	0	"main"
 functions	2
 functions	0	{name="h", first=12, past=27}
 functions	1	{name="main", first=47, past=57}
-bodies_typed	4
+bodies_typed	2
 bodies_typed	0	{first=12, past=27, typed=true}
 bodies_typed	1	{first=47, past=57, typed=true}
-bodies_typed	2	{first=76, past=84, typed=false}
-bodies_typed	3	{first=64, past=87, typed=false}
 drafted	0
 contracts	Proved
 contracted_functions	0

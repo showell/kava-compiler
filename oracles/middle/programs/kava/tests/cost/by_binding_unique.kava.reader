@@ -1,6 +1,6 @@
 kava-reader 1
 file	"by_binding_unique.kava"
-strip_edits	12
+strip_edits	11
 strip_edits	0	{start=145, end=150, text=""}
 strip_edits	1	{start=151, end=156, text=""}
 strip_edits	2	{start=188, end=193, text=""}
@@ -12,8 +12,7 @@ strip_edits	7	{start=292, end=297, text=""}
 strip_edits	8	{start=297, end=320, text=""}
 strip_edits	9	{start=330, end=335, text=""}
 strip_edits	10	{start=353, end=358, text=""}
-strip_edits	11	{start=440, end=477, text=""}
-uses	30
+uses	27
 uses	0	{name="helper", index=1, line=3, column=10, role=Bound, code=Ordinary}
 uses	1	{name="n", index=3, line=3, column=17, role=Bound, code=Ordinary}
 uses	2	{name="h", index=11, line=4, column=10, role=Read, code=Ordinary}
@@ -39,38 +38,31 @@ uses	21	{name="xs", index=96, line=17, column=12, role=Read, code=Ordinary}
 uses	22	{name="length", index=98, line=17, column=15, role=Field, code=Ordinary}
 uses	23	{name="helper", index=101, line=17, column=25, role=Read, code=Ordinary}
 uses	24	{name="s", index=108, line=19, column=10, role=Read, code=Ordinary}
-uses	25	{name="n", index=114, line=22, column=11, role=Bound, code=Ordinary}
-uses	26	{name="range", index=119, line=23, column=11, role=Read, code=Ordinary}
-uses	27	{name="n", index=121, line=23, column=17, role=Read, code=Ordinary}
-uses	28	{name="print_line", index=126, line=25, column=1, role=Read, code=Ordinary}
-uses	29	{name="main", index=129, line=25, column=15, role=Read, code=Ordinary}
+uses	25	{name="print_line", index=111, line=22, column=1, role=Read, code=Ordinary}
+uses	26	{name="main", index=114, line=22, column=15, role=Read, code=Ordinary}
 constants	0
 loops	1
 loops	0	{first=73, past=107}
-bodies	5
+bodies	4
 bodies	0	{first=26, past=29}
 bodies	1	{first=10, past=30}
 bodies	2	{first=41, past=46}
 bodies	3	{first=66, past=110}
-bodies	4	{first=117, past=125}
 loop_bodies	1
 loop_bodies	0	{line=16, first=91, past=107}
 sites	1
 sites	0	{index=92, kind=Grown("s")}
 cost_claims	0
-sizes	1
-sizes	0	"main"
 functions	4
 functions	0	{name="h", first=26, past=29}
 functions	1	{name="helper", first=10, past=30}
 functions	2	{name="g", first=41, past=46}
 functions	3	{name="main", first=66, past=110}
-bodies_typed	5
+bodies_typed	4
 bodies_typed	0	{first=26, past=29, typed=true}
 bodies_typed	1	{first=10, past=30, typed=true}
 bodies_typed	2	{first=41, past=46, typed=true}
 bodies_typed	3	{first=66, past=110, typed=true}
-bodies_typed	4	{first=117, past=125, typed=false}
 drafted	0
 contracts	Proved
 contracted_functions	0

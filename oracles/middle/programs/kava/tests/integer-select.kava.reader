@@ -327,7 +327,6 @@ sites	2	{index=586, kind=Called("push")}
 sites	3	{index=1051, kind=Called("join")}
 sites	4	{index=1085, kind=Called("join")}
 cost_claims	0
-sizes	0
 functions	18
 functions	0	{name="carry", first=24, past=33}
 functions	1	{name="notCarry", first=44, past=53}

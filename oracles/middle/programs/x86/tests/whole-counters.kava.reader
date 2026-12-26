@@ -82,7 +82,6 @@ sites	4	{index=89, kind=GrownBy("total")}
 sites	5	{index=135, kind=Called("push")}
 sites	6	{index=145, kind=GrownBy("i")}
 cost_claims	0
-sizes	0
 functions	3
 functions	0	{name="sums", first=6, past=108}
 functions	1	{name="halves", first=115, past=153}

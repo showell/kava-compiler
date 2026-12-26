@@ -12,8 +12,8 @@ expression	0	10	25	Call	string
 expression	1	15	5	Binary	i64
 expression	2	17	12	Binary	i64
 expression	3	17	20	Member	i32
-expression	4	24	19	Call	i64
-expression	5	24	20	ArrayLit	Items(i64)
+expression	4	20	19	Call	i64
+expression	5	20	20	ArrayLit	Items(i64)
 signatures	2
 signature	0	5	1	"bump"	Unknown	[("x", Unknown)]
 signature	1	9	1	"main"	Proved(i64)	[("xs", Proved(Items(i64)))]

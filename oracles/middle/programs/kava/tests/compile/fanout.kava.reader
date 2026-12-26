@@ -1,14 +1,13 @@
 kava-reader 1
 file	"fanout.kava"
-strip_edits	7
+strip_edits	6
 strip_edits	0	{start=1220, end=1225, text=""}
 strip_edits	1	{start=1226, end=1231, text=""}
 strip_edits	2	{start=1231, end=1246, text=""}
 strip_edits	3	{start=1260, end=1265, text=""}
 strip_edits	4	{start=1280, end=1287, text=""}
 strip_edits	5	{start=1355, end=1360, text=""}
-strip_edits	6	{start=1415, end=1445, text=""}
-uses	21
+uses	19
 uses	0	{name="spin", index=1, line=22, column=10, role=Bound, code=Ordinary}
 uses	1	{name="n", index=3, line=22, column=15, role=Bound, code=Ordinary}
 uses	2	{name="n", index=12, line=22, column=40, role=Read, code=Clausal}
@@ -26,27 +25,21 @@ uses	13	{name="n", index=54, line=29, column=37, role=Read, code=Ordinary}
 uses	14	{name="i", index=57, line=29, column=42, role=Updated, code=Ordinary}
 uses	15	{name="count", index=60, line=29, column=47, role=Updated, code=Ordinary}
 uses	16	{name="count", index=63, line=30, column=10, role=Read, code=Ordinary}
-uses	17	{name="n", index=69, line=33, column=11, role=Bound, code=Ordinary}
-uses	18	{name="n", index=74, line=34, column=11, role=Read, code=Ordinary}
-uses	19	{name="print_line", index=78, line=37, column=1, role=Read, code=Ordinary}
-uses	20	{name="spin", index=81, line=37, column=15, role=Read, code=Ordinary}
+uses	17	{name="print_line", index=66, line=33, column=1, role=Read, code=Ordinary}
+uses	18	{name="spin", index=69, line=33, column=15, role=Read, code=Ordinary}
 constants	0
 loops	1
 loops	0	{first=41, past=62}
-bodies	2
+bodies	1
 bodies	0	{first=15, past=65}
-bodies	1	{first=72, past=77}
 loop_bodies	1
 loop_bodies	0	{line=29, first=59, past=62}
 sites	0
 cost_claims	0
-sizes	1
-sizes	0	"spin"
 functions	1
 functions	0	{name="spin", first=15, past=65}
-bodies_typed	2
+bodies_typed	1
 bodies_typed	0	{first=15, past=65, typed=true}
-bodies_typed	1	{first=72, past=77, typed=false}
 drafted	0
 contracts	Proved
 contracted_functions	0

@@ -1,6 +1,6 @@
 kava-reader 1
 file	"cost-floor-unbounded.kava"
-strip_edits	8
+strip_edits	7
 strip_edits	0	{start=21, end=26, text=""}
 strip_edits	1	{start=32, end=37, text=""}
 strip_edits	2	{start=38, end=43, text=""}
@@ -8,8 +8,7 @@ strip_edits	3	{start=43, end=62, text=""}
 strip_edits	4	{start=62, end=77, text=""}
 strip_edits	5	{start=87, end=92, text=""}
 strip_edits	6	{start=110, end=115, text=""}
-strip_edits	7	{start=156, end=195, text=""}
-uses	18
+uses	16
 uses	0	{name="from_start", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="n", index=3, line=1, column=21, role=Bound, code=Ordinary}
 uses	2	{name="from", index=7, line=1, column=29, role=Bound, code=Ordinary}
@@ -24,27 +23,21 @@ uses	10	{name="n", index=41, line=3, column=31, role=Read, code=Ordinary}
 uses	11	{name="i", index=44, line=3, column=36, role=Updated, code=Ordinary}
 uses	12	{name="t", index=47, line=3, column=41, role=Updated, code=Ordinary}
 uses	13	{name="t", index=50, line=4, column=10, role=Read, code=Ordinary}
-uses	14	{name="n", index=56, line=7, column=17, role=Bound, code=Ordinary}
-uses	15	{name="n", index=61, line=8, column=11, role=Read, code=Ordinary}
-uses	16	{name="print_line", index=67, line=11, column=1, role=Read, code=Ordinary}
-uses	17	{name="from_start", index=70, line=11, column=15, role=Read, code=Ordinary}
+uses	14	{name="print_line", index=53, line=7, column=1, role=Read, code=Ordinary}
+uses	15	{name="from_start", index=56, line=7, column=15, role=Read, code=Ordinary}
 constants	0
 loops	1
 loops	0	{first=30, past=49}
-bodies	2
+bodies	1
 bodies	0	{first=23, past=52}
-bodies	1	{first=59, past=66}
 loop_bodies	1
 loop_bodies	0	{line=3, first=46, past=49}
 sites	0
 cost_claims	0
-sizes	1
-sizes	0	"from_start"
 functions	1
 functions	0	{name="from_start", first=23, past=52}
-bodies_typed	2
+bodies_typed	1
 bodies_typed	0	{first=23, past=52, typed=true}
-bodies_typed	1	{first=59, past=66, typed=false}
 drafted	0
 contracts	Proved
 contracted_functions	0

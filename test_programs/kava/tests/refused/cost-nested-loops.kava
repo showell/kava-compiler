@@ -7,7 +7,3 @@ function pairs(xs: i64[]): i64 cost linear(xs.length) {
   }
   return count;
 }
-
-size pairs(n) {
-  return [range(n)];
-}

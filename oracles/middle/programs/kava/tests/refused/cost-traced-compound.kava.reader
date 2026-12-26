@@ -1,6 +1,6 @@
 kava-reader 1
 file	"cost-traced-compound.kava"
-strip_edits	8
+strip_edits	7
 strip_edits	0	{start=16, end=23, text=""}
 strip_edits	1	{start=27, end=34, text=""}
 strip_edits	2	{start=35, end=40, text=""}
@@ -8,8 +8,7 @@ strip_edits	3	{start=40, end=63, text=""}
 strip_edits	4	{start=73, end=78, text=""}
 strip_edits	5	{start=109, end=114, text=""}
 strip_edits	6	{start=140, end=145, text=""}
-strip_edits	7	{start=183, end=230, text=""}
-uses	23
+uses	18
 uses	0	{name="work", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=1, column=15, role=Bound, code=Ordinary}
 uses	2	{name="ys", index=9, line=1, column=26, role=Bound, code=Ordinary}
@@ -28,29 +27,20 @@ uses	14	{name="m", index=58, line=5, column=28, role=Read, code=Ordinary}
 uses	15	{name="i", index=61, line=5, column=33, role=Updated, code=Ordinary}
 uses	16	{name="c", index=64, line=5, column=38, role=Updated, code=Ordinary}
 uses	17	{name="c", index=67, line=6, column=10, role=Read, code=Ordinary}
-uses	18	{name="n", index=73, line=9, column=11, role=Bound, code=Ordinary}
-uses	19	{name="range", index=78, line=10, column=11, role=Read, code=Ordinary}
-uses	20	{name="n", index=80, line=10, column=17, role=Read, code=Ordinary}
-uses	21	{name="range", index=83, line=10, column=21, role=Read, code=Ordinary}
-uses	22	{name="n", index=85, line=10, column=27, role=Read, code=Ordinary}
 constants	0
 loops	1
 loops	0	{first=47, past=66}
-bodies	2
+bodies	1
 bodies	0	{first=25, past=69}
-bodies	1	{first=76, past=89}
 loop_bodies	1
 loop_bodies	0	{line=5, first=63, past=66}
 sites	1
 sites	0	{index=34, kind=Grown("m")}
 cost_claims	0
-sizes	1
-sizes	0	"work"
 functions	1
 functions	0	{name="work", first=25, past=69}
-bodies_typed	2
+bodies_typed	1
 bodies_typed	0	{first=25, past=69, typed=true}
-bodies_typed	1	{first=76, past=89, typed=false}
 drafted	0
 contracts	Proved
 contracted_functions	0

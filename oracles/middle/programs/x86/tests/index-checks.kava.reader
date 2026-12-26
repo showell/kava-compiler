@@ -70,7 +70,6 @@ sites	0	{index=59, kind=GrownBy("i")}
 sites	1	{index=98, kind=GrownBy("i")}
 sites	2	{index=111, kind=GrownBy("total")}
 cost_claims	0
-sizes	0
 functions	3
 functions	0	{name="bump", first=6, past=64}
 functions	1	{name="moved", first=71, past=130}

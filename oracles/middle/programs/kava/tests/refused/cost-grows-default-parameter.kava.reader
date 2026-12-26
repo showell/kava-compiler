@@ -1,13 +1,12 @@
 kava-reader 1
 file	"cost-grows-default-parameter.kava"
-strip_edits	6
+strip_edits	5
 strip_edits	0	{start=55, end=62, text=""}
 strip_edits	1	{start=63, end=68, text=""}
 strip_edits	2	{start=68, end=91, text=""}
 strip_edits	3	{start=125, end=130, text=""}
 strip_edits	4	{start=148, end=153, text=""}
-strip_edits	5	{start=249, end=283, text=""}
-uses	31
+uses	28
 uses	0	{name="grow", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="v", index=3, line=1, column=15, role=Bound, code=Ordinary}
 uses	2	{name="w", index=5, line=1, column=18, role=Bound, code=Ordinary}
@@ -34,33 +33,26 @@ uses	22	{name="n0", index=80, line=9, column=26, role=Read, code=Ordinary}
 uses	23	{name="grow", index=82, line=9, column=30, role=Read, code=Ordinary}
 uses	24	{name="i", index=84, line=9, column=35, role=Read, code=Ordinary}
 uses	25	{name="s", index=89, line=11, column=10, role=Read, code=Ordinary}
-uses	26	{name="n", index=95, line=13, column=8, role=Bound, code=Ordinary}
-uses	27	{name="range", index=100, line=14, column=11, role=Read, code=Ordinary}
-uses	28	{name="n", index=102, line=14, column=17, role=Read, code=Ordinary}
-uses	29	{name="print_line", index=107, line=16, column=1, role=Read, code=Ordinary}
-uses	30	{name="f", index=110, line=16, column=15, role=Read, code=Ordinary}
+uses	26	{name="print_line", index=92, line=13, column=1, role=Read, code=Ordinary}
+uses	27	{name="f", index=95, line=13, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	36
 loops	1
 loops	0	{first=49, past=88}
-bodies	3
+bodies	2
 bodies	0	{first=12, past=15}
 bodies	1	{first=35, past=91}
-bodies	2	{first=98, past=106}
 loop_bodies	1
 loop_bodies	0	{line=7, first=67, past=88}
 sites	1
 sites	0	{index=68, kind=Grown("s")}
 cost_claims	0
-sizes	1
-sizes	0	"f"
 functions	2
 functions	0	{name="grow", first=12, past=15}
 functions	1	{name="f", first=35, past=91}
-bodies_typed	3
+bodies_typed	2
 bodies_typed	0	{first=12, past=15, typed=false}
 bodies_typed	1	{first=35, past=91, typed=true}
-bodies_typed	2	{first=98, past=106, typed=false}
 drafted	0
 contracts	Proved
 contracted_functions	0

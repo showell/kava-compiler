@@ -8,8 +8,8 @@ binding	2	2	7	i64
 binding	3	4	14	i64
 expressions	4
 expression	0	4	23	Binary	i64
-expression	1	10	16	Call	i64
-expression	2	10	17	ArrayLit	Items(i64)
-expression	3	10	22	ArrayLit	Items(i64)
+expression	1	7	16	Call	i64
+expression	2	7	17	ArrayLit	Items(i64)
+expression	3	7	22	ArrayLit	Items(i64)
 signatures	1
 signature	0	1	1	"f"	Proved(i64)	[("xs", Proved(Items(i64))), ("ys", Proved(Items(i64)))]

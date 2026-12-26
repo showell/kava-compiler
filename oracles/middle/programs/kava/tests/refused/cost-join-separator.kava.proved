@@ -6,7 +6,7 @@ binding	1	1	26	string
 expressions	4
 expression	0	2	17	Call	string
 expression	1	2	20	Member	i32
-expression	2	8	19	Call	i64
-expression	3	8	20	ArrayLit	Items(i64)
+expression	2	5	19	Call	i64
+expression	3	5	20	ArrayLit	Items(i64)
 signatures	1
 signature	0	1	1	"main"	Proved(i64)	[("xs", Proved(Items(i64))), ("s", Proved(string))]

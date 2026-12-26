@@ -788,7 +788,6 @@ sites	26	{index=4355, kind=Grown("pen")}
 sites	27	{index=4416, kind=Called("push")}
 sites	28	{index=4422, kind=Called("char_code_at")}
 cost_claims	0
-sizes	0
 functions	13
 functions	0	{name="font_area2", first=150, past=243}
 functions	1	{name="font_points", first=266, past=305}

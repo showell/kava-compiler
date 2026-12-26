@@ -3,23 +3,23 @@ traps	5
 trap	0	11	24	Indexed	-
 trap	1	16	39	Stepped(Increment)	i64
 trap	2	17	29	Stepped(Increment)	i64
-trap	3	30	23	Compound("+=")	i64
-trap	4	40	27	Compound("+=")	i64
+trap	3	24	23	Compound("+=")	i64
+trap	4	30	27	Compound("+=")	i64
 bindings	14
 binding	0	10	21	Items(i64)
 binding	1	10	32	i64
 binding	2	14	22	Items(i64)
 binding	3	15	7	i64
 binding	4	16	12	i64
-binding	5	28	14	Items(i64)
-binding	6	29	7	i64
-binding	7	30	14	i64
-binding	8	38	16	Items(Items(i64))
-binding	9	39	7	i64
-binding	10	40	14	Items(i64)
-binding	11	48	17	Items(string)
-binding	12	49	7	string
-binding	13	50	14	string
+binding	5	22	14	Items(i64)
+binding	6	23	7	i64
+binding	7	24	14	i64
+binding	8	28	16	Items(Items(i64))
+binding	9	29	7	i64
+binding	10	30	14	Items(i64)
+binding	11	34	17	Items(string)
+binding	12	35	7	string
+binding	13	36	14	string
 expressions	21
 expression	0	11	21	Call	i64
 expression	1	11	24	Index	i64
@@ -30,21 +30,21 @@ expression	5	16	39	Step	i64
 expression	6	17	9	Unary	boolean
 expression	7	17	20	Call	boolean
 expression	8	17	29	Step	i64
-expression	9	30	23	Binary	i64
-expression	10	40	27	Binary	i64
-expression	11	40	35	Call	i64
-expression	12	50	26	Binary	string
-expression	13	58	26	Call	i64
-expression	14	58	27	ArrayLit	Items(i64)
-expression	15	58	49	Call	i64
-expression	16	58	50	ArrayLit	Items(Items(i64))
-expression	17	58	51	ArrayLit	Items(i64)
-expression	18	58	59	ArrayLit	Items(i64)
-expression	19	58	74	Call	string
-expression	20	58	75	ArrayLit	Items(string)
+expression	9	24	23	Binary	i64
+expression	10	30	27	Binary	i64
+expression	11	30	35	Call	i64
+expression	12	36	26	Binary	string
+expression	13	40	26	Call	i64
+expression	14	40	27	ArrayLit	Items(i64)
+expression	15	40	49	Call	i64
+expression	16	40	50	ArrayLit	Items(Items(i64))
+expression	17	40	51	ArrayLit	Items(i64)
+expression	18	40	59	ArrayLit	Items(i64)
+expression	19	40	74	Call	string
+expression	20	40	75	ArrayLit	Items(string)
 signatures	5
 signature	0	10	1	"seenBefore"	Proved(boolean)	[("xs", Proved(Items(i64))), ("i", Proved(i64))]
 signature	1	14	1	"uniqueCount"	Proved(i64)	[("xs", Proved(Items(i64)))]
-signature	2	28	1	"sum"	Proved(i64)	[("xs", Proved(Items(i64)))]
-signature	3	38	1	"total"	Proved(i64)	[("rows", Proved(Items(Items(i64))))]
-signature	4	48	1	"joined"	Proved(string)	[("words", Proved(Items(string)))]
+signature	2	22	1	"sum"	Proved(i64)	[("xs", Proved(Items(i64)))]
+signature	3	28	1	"total"	Proved(i64)	[("rows", Proved(Items(Items(i64))))]
+signature	4	34	1	"joined"	Proved(string)	[("words", Proved(Items(string)))]

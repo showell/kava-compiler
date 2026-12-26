@@ -1,6 +1,6 @@
 kava-reader 1
 file	"cost-claim-difference-unrequired.kava"
-strip_edits	8
+strip_edits	7
 strip_edits	0	{start=15, end=20, text=""}
 strip_edits	1	{start=24, end=29, text=""}
 strip_edits	2	{start=30, end=35, text=""}
@@ -8,8 +8,7 @@ strip_edits	3	{start=35, end=54, text=""}
 strip_edits	4	{start=54, end=77, text=""}
 strip_edits	5	{start=87, end=92, text=""}
 strip_edits	6	{start=110, end=115, text=""}
-strip_edits	7	{start=156, end=186, text=""}
-uses	18
+uses	16
 uses	0	{name="f", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="from", index=3, line=1, column=12, role=Bound, code=Ordinary}
 uses	2	{name="to", index=7, line=1, column=23, role=Bound, code=Ordinary}
@@ -24,27 +23,21 @@ uses	10	{name="to", index=43, line=3, column=31, role=Read, code=Ordinary}
 uses	11	{name="i", index=46, line=3, column=37, role=Updated, code=Ordinary}
 uses	12	{name="t", index=49, line=3, column=42, role=Updated, code=Ordinary}
 uses	13	{name="t", index=52, line=4, column=10, role=Read, code=Ordinary}
-uses	14	{name="n", index=58, line=6, column=8, role=Bound, code=Ordinary}
-uses	15	{name="n", index=65, line=7, column=14, role=Read, code=Ordinary}
-uses	16	{name="print_line", index=69, line=9, column=1, role=Read, code=Ordinary}
-uses	17	{name="f", index=72, line=9, column=15, role=Read, code=Ordinary}
+uses	14	{name="print_line", index=55, line=6, column=1, role=Read, code=Ordinary}
+uses	15	{name="f", index=58, line=6, column=15, role=Read, code=Ordinary}
 constants	0
 loops	1
 loops	0	{first=32, past=51}
-bodies	2
+bodies	1
 bodies	0	{first=25, past=54}
-bodies	1	{first=61, past=68}
 loop_bodies	1
 loop_bodies	0	{line=3, first=48, past=51}
 sites	0
 cost_claims	0
-sizes	1
-sizes	0	"f"
 functions	1
 functions	0	{name="f", first=25, past=54}
-bodies_typed	2
+bodies_typed	1
 bodies_typed	0	{first=25, past=54, typed=true}
-bodies_typed	1	{first=61, past=68, typed=false}
 drafted	0
 contracts	Proved
 contracted_functions	0

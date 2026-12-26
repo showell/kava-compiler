@@ -40,7 +40,6 @@ loop_bodies	0	{line=8, first=26, past=32}
 sites	1
 sites	0	{index=28, kind=GrownBy("sum")}
 cost_claims	0
-sizes	0
 functions	2
 functions	0	{name="total", first=12, past=35}
 functions	1	{name="main", first=43, past=87}

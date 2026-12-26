@@ -57,7 +57,6 @@ sites	2
 sites	0	{index=68, kind=Grown("total")}
 sites	1	{index=152, kind=Grown("kept")}
 cost_claims	0
-sizes	0
 functions	0
 bodies_typed	0
 drafted	0

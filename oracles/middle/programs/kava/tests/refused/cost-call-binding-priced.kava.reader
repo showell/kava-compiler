@@ -1,13 +1,12 @@
 kava-reader 1
 file	"cost-call-binding-priced.kava"
-strip_edits	6
+strip_edits	5
 strip_edits	0	{start=160, end=167, text=""}
 strip_edits	1	{start=168, end=173, text=""}
 strip_edits	2	{start=173, end=196, text=""}
 strip_edits	3	{start=206, end=211, text=""}
 strip_edits	4	{start=229, end=234, text=""}
-strip_edits	5	{start=317, end=354, text=""}
-uses	37
+uses	34
 uses	0	{name="g", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="a", index=3, line=1, column=12, role=Bound, code=Ordinary}
 uses	2	{name="work", index=11, line=2, column=10, role=Bound, code=Ordinary}
@@ -40,21 +39,17 @@ uses	28	{name="xs", index=107, line=7, column=17, role=Read, code=Ordinary}
 uses	29	{name="length", index=109, line=7, column=20, role=Field, code=Ordinary}
 uses	30	{name="s", index=112, line=7, column=29, role=Updated, code=Ordinary}
 uses	31	{name="s", index=118, line=9, column=10, role=Read, code=Ordinary}
-uses	32	{name="n", index=124, line=12, column=11, role=Bound, code=Ordinary}
-uses	33	{name="range", index=129, line=13, column=11, role=Read, code=Ordinary}
-uses	34	{name="n", index=131, line=13, column=17, role=Read, code=Ordinary}
-uses	35	{name="print_line", index=136, line=15, column=1, role=Read, code=Ordinary}
-uses	36	{name="main", index=139, line=15, column=15, role=Read, code=Ordinary}
+uses	32	{name="print_line", index=121, line=12, column=1, role=Read, code=Ordinary}
+uses	33	{name="main", index=124, line=12, column=15, role=Read, code=Ordinary}
 constants	0
 loops	2
 loops	0	{first=21, past=39}
 loops	1	{first=84, past=117}
-bodies	5
+bodies	4
 bodies	0	{first=6, past=9}
 bodies	1	{first=16, past=42}
 bodies	2	{first=51, past=57}
 bodies	3	{first=77, past=120}
-bodies	4	{first=127, past=135}
 loop_bodies	2
 loop_bodies	0	{line=2, first=35, past=39}
 loop_bodies	1	{line=6, first=102, past=117}
@@ -62,19 +57,16 @@ sites	2
 sites	0	{index=35, kind=Grown("t")}
 sites	1	{index=112, kind=Grown("s")}
 cost_claims	0
-sizes	1
-sizes	0	"main"
 functions	4
 functions	0	{name="g", first=6, past=9}
 functions	1	{name="work", first=16, past=42}
 functions	2	{name="apply", first=51, past=57}
 functions	3	{name="main", first=77, past=120}
-bodies_typed	5
+bodies_typed	4
 bodies_typed	0	{first=6, past=9, typed=false}
 bodies_typed	1	{first=16, past=42, typed=false}
 bodies_typed	2	{first=51, past=57, typed=false}
 bodies_typed	3	{first=77, past=120, typed=true}
-bodies_typed	4	{first=127, past=135, typed=false}
 drafted	0
 contracts	Proved
 contracted_functions	0

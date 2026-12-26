@@ -77,7 +77,6 @@ bodies	4	{first=162, past=196}
 loop_bodies	0
 sites	0
 cost_claims	0
-sizes	0
 functions	5
 functions	0	{name="clamp01", first=31, past=44}
 functions	1	{name="smoothstep", first=55, past=78}

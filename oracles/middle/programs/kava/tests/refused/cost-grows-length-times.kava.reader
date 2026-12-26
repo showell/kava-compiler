@@ -1,14 +1,13 @@
 kava-reader 1
 file	"cost-grows-length-times.kava"
-strip_edits	7
+strip_edits	6
 strip_edits	0	{start=13, end=20, text=""}
 strip_edits	1	{start=24, end=41, text=""}
 strip_edits	2	{start=42, end=47, text=""}
 strip_edits	3	{start=47, end=70, text=""}
 strip_edits	4	{start=104, end=109, text=""}
 strip_edits	5	{start=127, end=132, text=""}
-strip_edits	6	{start=235, end=284, text=""}
-uses	27
+uses	24
 uses	0	{name="f", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=1, column=12, role=Bound, code=Ordinary}
 uses	2	{name="rs", index=9, line=1, column=23, role=Bound, code=Ordinary}
@@ -31,30 +30,23 @@ uses	18	{name="n0", index=72, line=6, column=26, role=Read, code=Ordinary}
 uses	19	{name="rs", index=74, line=6, column=30, role=Read, code=Ordinary}
 uses	20	{name="length", index=76, line=6, column=33, role=FieldWritten, code=Ordinary}
 uses	21	{name="s", index=82, line=8, column=10, role=Read, code=Ordinary}
-uses	22	{name="n", index=88, line=10, column=8, role=Bound, code=Ordinary}
-uses	23	{name="range", index=93, line=11, column=11, role=Read, code=Ordinary}
-uses	24	{name="n", index=95, line=11, column=17, role=Read, code=Ordinary}
-uses	25	{name="print_line", index=106, line=13, column=1, role=Read, code=Ordinary}
-uses	26	{name="f", index=109, line=13, column=15, role=Read, code=Ordinary}
+uses	22	{name="print_line", index=85, line=10, column=1, role=Read, code=Ordinary}
+uses	23	{name="f", index=88, line=10, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	28
 loops	1
 loops	0	{first=41, past=81}
-bodies	2
+bodies	1
 bodies	0	{first=27, past=84}
-bodies	1	{first=91, past=105}
 loop_bodies	1
 loop_bodies	0	{line=4, first=59, past=81}
 sites	1
 sites	0	{index=60, kind=Grown("s")}
 cost_claims	0
-sizes	1
-sizes	0	"f"
 functions	1
 functions	0	{name="f", first=27, past=84}
-bodies_typed	2
+bodies_typed	1
 bodies_typed	0	{first=27, past=84, typed=true}
-bodies_typed	1	{first=91, past=105, typed=false}
 drafted	0
 contracts	Proved
 contracted_functions	0

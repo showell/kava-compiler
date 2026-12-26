@@ -1,30 +1,30 @@
 kava-proved 1
 traps	5
 trap	0	3	23	Compound("+=")	i64
-trap	1	11	31	Stepped(Increment)	i64
-trap	2	11	36	Stepped(Increment)	i64
-trap	3	19	25	Compound("+=")	i64
-trap	4	20	12	Overflow	i64
+trap	1	8	31	Stepped(Increment)	i64
+trap	2	8	36	Stepped(Increment)	i64
+trap	3	13	25	Compound("+=")	i64
+trap	4	14	12	Overflow	i64
 bindings	10
 binding	0	1	16	Items(i64)
 binding	1	2	7	i64
 binding	2	3	14	i64
-binding	3	9	15	i64
-binding	4	10	7	i64
-binding	5	11	12	i64
-binding	6	17	15	Items(i64)
-binding	7	17	26	Items(i64)
-binding	8	18	7	i64
-binding	9	19	14	i64
+binding	3	6	15	i64
+binding	4	7	7	i64
+binding	5	8	12	i64
+binding	6	11	15	Items(i64)
+binding	7	11	26	Items(i64)
+binding	8	12	7	i64
+binding	9	13	14	i64
 expressions	7
 expression	0	3	23	Binary	i64
-expression	1	11	26	Binary	boolean
-expression	2	11	31	Step	i64
-expression	3	11	36	Step	i64
-expression	4	19	25	Binary	i64
-expression	5	20	12	Binary	i64
-expression	6	20	16	Member	i64
+expression	1	8	26	Binary	boolean
+expression	2	8	31	Step	i64
+expression	3	8	36	Step	i64
+expression	4	13	25	Binary	i64
+expression	5	14	12	Binary	i64
+expression	6	14	16	Member	i64
 signatures	3
 signature	0	1	1	"total"	Proved(i64)	[("vs", Proved(Items(i64)))]
-signature	1	9	1	"scan"	Proved(i64)	[("k", Proved(i64))]
-signature	2	17	1	"work"	Proved(i64)	[("xs", Proved(Items(i64))), ("ys", Proved(Items(i64)))]
+signature	1	6	1	"scan"	Proved(i64)	[("k", Proved(i64))]
+signature	2	11	1	"work"	Proved(i64)	[("xs", Proved(Items(i64))), ("ys", Proved(Items(i64)))]

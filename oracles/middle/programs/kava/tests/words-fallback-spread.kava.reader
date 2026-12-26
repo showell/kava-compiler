@@ -32,7 +32,6 @@ sites	2
 sites	0	{index=29, kind=Spread}
 sites	1	{index=37, kind=Called("push")}
 cost_claims	0
-sizes	0
 functions	1
 functions	0	{name="main", first=7, past=75}
 bodies_typed	1

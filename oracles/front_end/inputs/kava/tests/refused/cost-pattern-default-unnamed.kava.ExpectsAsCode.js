@@ -7,7 +7,4 @@ function heads(grid: i64[][]): i64 cost linear(grid.length) {
   return t;
 }
 
-               
-                                  
- 
 print_line(`${heads([[], []])}`);

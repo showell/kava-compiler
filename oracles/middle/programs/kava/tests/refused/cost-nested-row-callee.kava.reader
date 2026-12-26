@@ -1,17 +1,15 @@
 kava-reader 1
 file	"cost-nested-row-callee.kava"
-strip_edits	10
+strip_edits	8
 strip_edits	0	{start=17, end=24, text=""}
 strip_edits	1	{start=25, end=30, text=""}
 strip_edits	2	{start=30, end=53, text=""}
 strip_edits	3	{start=63, end=68, text=""}
-strip_edits	4	{start=118, end=169, text=""}
-strip_edits	5	{start=189, end=198, text=""}
-strip_edits	6	{start=199, end=204, text=""}
-strip_edits	7	{start=204, end=232, text=""}
-strip_edits	8	{start=242, end=247, text=""}
-strip_edits	9	{start=310, end=366, text=""}
-uses	31
+strip_edits	4	{start=137, end=146, text=""}
+strip_edits	5	{start=147, end=152, text=""}
+strip_edits	6	{start=152, end=180, text=""}
+strip_edits	7	{start=190, end=195, text=""}
+uses	23
 uses	0	{name="total", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="vs", index=3, line=1, column=16, role=Bound, code=Ordinary}
 uses	2	{name="vs", index=14, line=1, column=44, role=Read, code=Clausal}
@@ -22,62 +20,41 @@ uses	6	{name="vs", index=31, line=3, column=19, role=Read, code=Ordinary}
 uses	7	{name="s", index=33, line=3, column=23, role=Updated, code=Ordinary}
 uses	8	{name="v", index=35, line=3, column=28, role=Read, code=Ordinary}
 uses	9	{name="s", index=38, line=4, column=10, role=Read, code=Ordinary}
-uses	10	{name="n", index=44, line=6, column=12, role=Bound, code=Ordinary}
-uses	11	{name="range", index=49, line=7, column=11, role=Read, code=Ordinary}
-uses	12	{name="n", index=51, line=7, column=17, role=Read, code=Ordinary}
-uses	13	{name="map", index=54, line=7, column=20, role=Field, code=Ordinary}
-uses	14	{name="cells", index=65, line=9, column=10, role=Bound, code=Ordinary}
-uses	15	{name="grid", index=67, line=9, column=16, role=Bound, code=Ordinary}
-uses	16	{name="grid", index=80, line=9, column=51, role=Read, code=Clausal}
-uses	17	{name="length", index=82, line=9, column=56, role=Field, code=Clausal}
-uses	18	{name="t", index=86, line=10, column=7, role=Bound, code=Ordinary}
-uses	19	{name="row", index=95, line=11, column=14, role=Bound, code=Ordinary}
-uses	20	{name="grid", index=97, line=11, column=21, role=Read, code=Ordinary}
-uses	21	{name="t", index=99, line=11, column=27, role=Updated, code=Ordinary}
-uses	22	{name="total", index=101, line=11, column=32, role=Read, code=Ordinary}
-uses	23	{name="row", index=103, line=11, column=38, role=Read, code=Ordinary}
-uses	24	{name="t", index=107, line=12, column=10, role=Read, code=Ordinary}
-uses	25	{name="n", index=113, line=14, column=12, role=Bound, code=Ordinary}
-uses	26	{name="range", index=118, line=15, column=11, role=Read, code=Ordinary}
-uses	27	{name="n", index=120, line=15, column=17, role=Read, code=Ordinary}
-uses	28	{name="map", index=123, line=15, column=20, role=Field, code=Ordinary}
-uses	29	{name="print_line", index=137, line=17, column=1, role=Read, code=Ordinary}
-uses	30	{name="cells", index=140, line=17, column=15, role=Read, code=Ordinary}
+uses	10	{name="cells", index=42, line=6, column=10, role=Bound, code=Ordinary}
+uses	11	{name="grid", index=44, line=6, column=16, role=Bound, code=Ordinary}
+uses	12	{name="grid", index=57, line=6, column=51, role=Read, code=Clausal}
+uses	13	{name="length", index=59, line=6, column=56, role=Field, code=Clausal}
+uses	14	{name="t", index=63, line=7, column=7, role=Bound, code=Ordinary}
+uses	15	{name="row", index=72, line=8, column=14, role=Bound, code=Ordinary}
+uses	16	{name="grid", index=74, line=8, column=21, role=Read, code=Ordinary}
+uses	17	{name="t", index=76, line=8, column=27, role=Updated, code=Ordinary}
+uses	18	{name="total", index=78, line=8, column=32, role=Read, code=Ordinary}
+uses	19	{name="row", index=80, line=8, column=38, role=Read, code=Ordinary}
+uses	20	{name="t", index=84, line=9, column=10, role=Read, code=Ordinary}
+uses	21	{name="print_line", index=87, line=11, column=1, role=Read, code=Ordinary}
+uses	22	{name="cells", index=90, line=11, column=15, role=Read, code=Ordinary}
 constants	2
 constants	0	29
-constants	1	95
+constants	1	72
 loops	2
 loops	0	{first=26, past=37}
-loops	1	{first=92, past=106}
-bodies	6
+loops	1	{first=69, past=83}
+bodies	2
 bodies	0	{first=19, past=40}
-bodies	1	{first=59, past=60}
-bodies	2	{first=47, past=63}
-bodies	3	{first=85, past=109}
-bodies	4	{first=128, past=133}
-bodies	5	{first=116, past=136}
+bodies	1	{first=62, past=86}
 loop_bodies	2
 loop_bodies	0	{line=3, first=33, past=37}
-loop_bodies	1	{line=11, first=99, past=106}
-sites	4
+loop_bodies	1	{line=8, first=76, past=83}
+sites	2
 sites	0	{index=33, kind=Grown("s")}
-sites	1	{index=54, kind=Called("map")}
-sites	2	{index=99, kind=Grown("t")}
-sites	3	{index=123, kind=Called("map")}
+sites	1	{index=76, kind=Grown("t")}
 cost_claims	0
-sizes	2
-sizes	0	"total"
-sizes	1	"cells"
 functions	2
 functions	0	{name="total", first=19, past=40}
-functions	1	{name="cells", first=85, past=109}
-bodies_typed	6
+functions	1	{name="cells", first=62, past=86}
+bodies_typed	2
 bodies_typed	0	{first=19, past=40, typed=true}
-bodies_typed	1	{first=59, past=60, typed=false}
-bodies_typed	2	{first=47, past=63, typed=false}
-bodies_typed	3	{first=85, past=109, typed=true}
-bodies_typed	4	{first=128, past=133, typed=false}
-bodies_typed	5	{first=116, past=136, typed=false}
+bodies_typed	1	{first=62, past=86, typed=true}
 drafted	0
 contracts	Proved
 contracted_functions	0

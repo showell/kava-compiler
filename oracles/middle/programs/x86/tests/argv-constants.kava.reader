@@ -39,7 +39,6 @@ bodies	0	{first=62, past=67}
 loop_bodies	0
 sites	0
 cost_claims	0
-sizes	0
 functions	1
 functions	0	{name="plusBase", first=62, past=67}
 bodies_typed	1

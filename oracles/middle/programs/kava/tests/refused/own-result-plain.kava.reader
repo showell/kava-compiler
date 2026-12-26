@@ -26,7 +26,6 @@ bodies	1	{first=41, past=60}
 loop_bodies	0
 sites	0
 cost_claims	0
-sizes	0
 functions	2
 functions	0	{name="made", first=22, past=33}
 functions	1	{name="main", first=41, past=60}

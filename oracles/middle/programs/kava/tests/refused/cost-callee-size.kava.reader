@@ -1,6 +1,6 @@
 kava-reader 1
 file	"cost-callee-size.kava"
-strip_edits	10
+strip_edits	8
 strip_edits	0	{start=17, end=24, text=""}
 strip_edits	1	{start=25, end=30, text=""}
 strip_edits	2	{start=30, end=53, text=""}
@@ -9,9 +9,7 @@ strip_edits	4	{start=135, end=142, text=""}
 strip_edits	5	{start=146, end=153, text=""}
 strip_edits	6	{start=154, end=159, text=""}
 strip_edits	7	{start=159, end=182, text=""}
-strip_edits	8	{start=220, end=258, text=""}
-strip_edits	9	{start=260, end=307, text=""}
-uses	27
+uses	19
 uses	0	{name="total", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="vs", index=3, line=1, column=16, role=Bound, code=Ordinary}
 uses	2	{name="vs", index=14, line=1, column=44, role=Read, code=Clausal}
@@ -31,39 +29,24 @@ uses	15	{name="total", index=67, line=8, column=10, role=Read, code=Ordinary}
 uses	16	{name="ys", index=69, line=8, column=16, role=Read, code=Ordinary}
 uses	17	{name="xs", index=72, line=8, column=22, role=Read, code=Ordinary}
 uses	18	{name="length", index=74, line=8, column=25, role=Field, code=Ordinary}
-uses	19	{name="n", index=80, line=11, column=12, role=Bound, code=Ordinary}
-uses	20	{name="range", index=85, line=12, column=11, role=Read, code=Ordinary}
-uses	21	{name="n", index=87, line=12, column=17, role=Read, code=Ordinary}
-uses	22	{name="n", index=95, line=15, column=11, role=Bound, code=Ordinary}
-uses	23	{name="range", index=100, line=16, column=11, role=Read, code=Ordinary}
-uses	24	{name="n", index=102, line=16, column=17, role=Read, code=Ordinary}
-uses	25	{name="range", index=105, line=16, column=21, role=Read, code=Ordinary}
-uses	26	{name="n", index=107, line=16, column=27, role=Read, code=Ordinary}
 constants	1
 constants	0	29
 loops	1
 loops	0	{first=26, past=37}
-bodies	4
+bodies	2
 bodies	0	{first=19, past=40}
 bodies	1	{first=66, past=76}
-bodies	2	{first=83, past=91}
-bodies	3	{first=98, past=111}
 loop_bodies	1
 loop_bodies	0	{line=3, first=33, past=37}
 sites	1
 sites	0	{index=33, kind=Grown("s")}
 cost_claims	0
-sizes	2
-sizes	0	"total"
-sizes	1	"work"
 functions	2
 functions	0	{name="total", first=19, past=40}
 functions	1	{name="work", first=66, past=76}
-bodies_typed	4
+bodies_typed	2
 bodies_typed	0	{first=19, past=40, typed=true}
 bodies_typed	1	{first=66, past=76, typed=true}
-bodies_typed	2	{first=83, past=91, typed=false}
-bodies_typed	3	{first=98, past=111, typed=false}
 drafted	0
 contracts	Proved
 contracted_functions	0

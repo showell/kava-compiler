@@ -9,11 +9,4 @@ function ranked(xs: i64[]): i64 cost linearithmic(xs.length) {
   return total;
 }
 
-// n numbers, a stride through 0..n-1, so the sort has work to do.
-                
-                
-                                                      
-              
- 
-
 print_line(`${ranked([3, 1, 2])}`);

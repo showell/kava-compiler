@@ -310,7 +310,6 @@ sites	61	{index=928, kind=Called("split")}
 sites	62	{index=942, kind=Called("split")}
 sites	63	{index=947, kind=Called("map")}
 cost_claims	0
-sizes	0
 functions	0
 bodies_typed	19
 bodies_typed	0	{first=36, past=39, typed=false}

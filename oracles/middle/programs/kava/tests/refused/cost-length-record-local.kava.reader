@@ -1,6 +1,6 @@
 kava-reader 1
 file	"cost-length-record-local.kava"
-strip_edits	8
+strip_edits	7
 strip_edits	0	{start=152, end=157, text=""}
 strip_edits	1	{start=160, end=177, text=""}
 strip_edits	2	{start=178, end=183, text=""}
@@ -8,8 +8,7 @@ strip_edits	3	{start=183, end=198, text=""}
 strip_edits	4	{start=212, end=217, text=""}
 strip_edits	5	{start=236, end=241, text=""}
 strip_edits	6	{start=270, end=275, text=""}
-strip_edits	7	{start=325, end=378, text=""}
-uses	21
+uses	17
 uses	0	{name="spin", index=1, line=3, column=10, role=Bound, code=Ordinary}
 uses	1	{name="n", index=3, line=3, column=15, role=Bound, code=Ordinary}
 uses	2	{name="o", index=7, line=3, column=23, role=Bound, code=Ordinary}
@@ -25,30 +24,22 @@ uses	11	{name="n", index=52, line=6, column=32, role=Read, code=Ordinary}
 uses	12	{name="j", index=55, line=6, column=37, role=Updated, code=Ordinary}
 uses	13	{name="count", index=58, line=6, column=42, role=Updated, code=Ordinary}
 uses	14	{name="count", index=61, line=7, column=10, role=Read, code=Ordinary}
-uses	15	{name="n", index=67, line=10, column=11, role=Bound, code=Ordinary}
-uses	16	{name="n", index=72, line=11, column=11, role=Read, code=Ordinary}
-uses	17	{name="n", index=79, line=11, column=28, role=Read, code=Ordinary}
-uses	18	{name="n", index=81, line=11, column=32, role=Read, code=Ordinary}
-uses	19	{name="print_line", index=86, line=14, column=1, role=Read, code=Ordinary}
-uses	20	{name="spin", index=89, line=14, column=15, role=Read, code=Ordinary}
+uses	15	{name="print_line", index=64, line=10, column=1, role=Read, code=Ordinary}
+uses	16	{name="spin", index=67, line=10, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	31
 loops	1
 loops	0	{first=41, past=60}
-bodies	2
+bodies	1
 bodies	0	{first=23, past=63}
-bodies	1	{first=70, past=85}
 loop_bodies	1
 loop_bodies	0	{line=6, first=57, past=60}
 sites	0
 cost_claims	0
-sizes	1
-sizes	0	"spin"
 functions	1
 functions	0	{name="spin", first=23, past=63}
-bodies_typed	2
+bodies_typed	1
 bodies_typed	0	{first=23, past=63, typed=true}
-bodies_typed	1	{first=70, past=85, typed=false}
 drafted	0
 contracts	Proved
 contracted_functions	0

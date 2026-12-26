@@ -107,7 +107,7 @@ n	46	1	Call
 n	47	1	Name
 a	48	1	print_line
 a	48	2	Global	12
-a	48	3	16	1
+a	48	3	13	1
 n	47	2	Single
 n	49	1	Template
 a	50	1	
@@ -116,7 +116,7 @@ n	50	2	Call
 n	51	1	Name
 a	52	1	heads
 a	52	2	Local	0	0
-a	52	3	16	15
+a	52	3	13	15
 n	51	2	Single
 n	53	1	ArrayLit
 n	54	1	Single
@@ -125,10 +125,10 @@ a	56	1
 n	54	1	Single
 n	57	1	Text
 a	58	1	
-a	54	2	16	21
-a	51	3	16	20
-a	50	3	16	13
-a	47	3	16	11
+a	54	2	13	21
+a	51	3	13	20
+a	50	3	13	13
+a	47	3	13	11
 n	1	scoping	Scoped
 a	59	1	heads
 a	1	capture	Captures

@@ -1,9 +1,8 @@
 kava-reader 1
 file	"cost-rest-constant.kava"
-strip_edits	2
+strip_edits	1
 strip_edits	0	{start=17, end=31, text=""}
-strip_edits	1	{start=86, end=123, text=""}
-uses	12
+uses	9
 uses	0	{name="main", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=1, column=15, role=Bound, code=Ordinary}
 uses	2	{name="a", index=10, line=2, column=10, role=Bound, code=Ordinary}
@@ -11,28 +10,21 @@ uses	3	{name="rest", index=13, line=2, column=16, role=Bound, code=Ordinary}
 uses	4	{name="xs", index=16, line=2, column=24, role=Read, code=Ordinary}
 uses	5	{name="rest", index=19, line=3, column=10, role=Read, code=Ordinary}
 uses	6	{name="length", index=21, line=3, column=15, role=Field, code=Ordinary}
-uses	7	{name="n", index=27, line=6, column=11, role=Bound, code=Ordinary}
-uses	8	{name="range", index=32, line=7, column=11, role=Read, code=Ordinary}
-uses	9	{name="n", index=34, line=7, column=17, role=Read, code=Ordinary}
-uses	10	{name="print_line", index=39, line=9, column=1, role=Read, code=Ordinary}
-uses	11	{name="main", index=42, line=9, column=15, role=Read, code=Ordinary}
+uses	7	{name="print_line", index=24, line=6, column=1, role=Read, code=Ordinary}
+uses	8	{name="main", index=27, line=6, column=15, role=Read, code=Ordinary}
 constants	2
 constants	0	10
 constants	1	13
 loops	0
-bodies	2
+bodies	1
 bodies	0	{first=8, past=23}
-bodies	1	{first=30, past=38}
 loop_bodies	0
 sites	0
 cost_claims	0
-sizes	1
-sizes	0	"main"
 functions	1
 functions	0	{name="main", first=8, past=23}
-bodies_typed	2
+bodies_typed	1
 bodies_typed	0	{first=8, past=23, typed=false}
-bodies_typed	1	{first=30, past=38, typed=false}
 drafted	0
 contracts	Proved
 contracted_functions	0

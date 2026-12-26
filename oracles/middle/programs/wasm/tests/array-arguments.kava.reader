@@ -100,7 +100,6 @@ sites	2
 sites	0	{index=20, kind=GrownBy("t")}
 sites	1	{index=94, kind=Called("push")}
 cost_claims	0
-sizes	0
 functions	5
 functions	0	{name="sum", first=6, past=27}
 functions	1	{name="has", first=36, past=69}

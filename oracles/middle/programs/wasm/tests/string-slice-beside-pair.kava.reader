@@ -79,7 +79,6 @@ sites	14	{index=172, kind=Called("slice")}
 sites	15	{index=183, kind=Called("slice")}
 sites	16	{index=198, kind=Called("slice")}
 cost_claims	0
-sizes	0
 functions	0
 bodies_typed	0
 drafted	0

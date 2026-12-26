@@ -96,7 +96,6 @@ sites	0	{index=158, kind=Grown("s")}
 sites	1	{index=219, kind=Grown("s")}
 sites	2	{index=275, kind=Called("join")}
 cost_claims	0
-sizes	0
 functions	7
 functions	0	{name="doubled", first=13, past=28}
 functions	1	{name="counted", first=61, past=69}

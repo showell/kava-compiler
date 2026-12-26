@@ -1,12 +1,11 @@
 kava-reader 1
 file	"cost-callback.kava"
-strip_edits	5
+strip_edits	4
 strip_edits	0	{start=18, end=25, text=""}
 strip_edits	1	{start=29, end=36, text=""}
 strip_edits	2	{start=37, end=44, text=""}
 strip_edits	3	{start=44, end=67, text=""}
-strip_edits	4	{start=116, end=165, text=""}
-uses	16
+uses	11
 uses	0	{name="common", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=1, column=17, role=Bound, code=Ordinary}
 uses	2	{name="ys", index=9, line=1, column=28, role=Bound, code=Ordinary}
@@ -18,30 +17,21 @@ uses	7	{name="x", index=33, line=2, column=21, role=Bound, code=Ordinary}
 uses	8	{name="ys", index=36, line=2, column=27, role=Read, code=Ordinary}
 uses	9	{name="includes", index=38, line=2, column=30, role=Field, code=Ordinary}
 uses	10	{name="x", index=40, line=2, column=39, role=Read, code=Ordinary}
-uses	11	{name="n", index=48, line=5, column=13, role=Bound, code=Ordinary}
-uses	12	{name="range", index=53, line=6, column=11, role=Read, code=Ordinary}
-uses	13	{name="n", index=55, line=6, column=17, role=Read, code=Ordinary}
-uses	14	{name="range", index=58, line=6, column=21, role=Read, code=Ordinary}
-uses	15	{name="n", index=60, line=6, column=27, role=Read, code=Ordinary}
 constants	0
 loops	0
-bodies	3
+bodies	2
 bodies	0	{first=36, past=42}
 bodies	1	{first=27, past=44}
-bodies	2	{first=51, past=64}
 loop_bodies	0
 sites	2
 sites	0	{index=30, kind=Called("filter")}
 sites	1	{index=38, kind=Called("includes")}
 cost_claims	0
-sizes	1
-sizes	0	"common"
 functions	1
 functions	0	{name="common", first=27, past=44}
-bodies_typed	3
+bodies_typed	2
 bodies_typed	0	{first=36, past=42, typed=false}
 bodies_typed	1	{first=27, past=44, typed=true}
-bodies_typed	2	{first=51, past=64, typed=false}
 drafted	0
 contracts	Proved
 contracted_functions	0

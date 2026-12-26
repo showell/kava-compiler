@@ -4,8 +4,4 @@ function total(b: boolean): i64 cost linear(b) {
   return t;
 }
 
-size total(n) {
-  return [true];
-}
-
 print_line(`${total(true)}`);

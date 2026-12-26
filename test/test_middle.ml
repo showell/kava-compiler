@@ -440,15 +440,13 @@ let () =
     (drafted "let n = 1;\nwhile (n > 0) invariant n >= 0 { --n; }\nlet [a]: number[] = [1];" = [ ("`invariant`", 11); ("a type (`: number[]`)", 24) ])
 
 let () =
-  let text = "function f(xs) { return 1; }\nsize f(n: i32): i32[] { return [n]; }\n" in
-  let facts = facts_of text in
-  same "the generator is cut whole" (applied text (Reader_facts.vm_spans facts)) "function f(xs) { return 1; }\n\n";
-  check "its typed parameter's cut is dropped for the whole" (List.length facts.strip_cuts = 1);
-  check "it sizes `f`" (facts.sized_functions = [ "f" ]);
-  same "a second generator for one function"
-    (reader_refusal "size f(n) { return [n]; }\nsize f(n) { return [n]; }")
-    "2:1 a second `size` generator for `f`";
-  same "a generator inside a function" (reader_refusal "function g() {\n  size f(n) { return [n]; }\n}") "2:3 a `size` generator stands at the top level"
+  let refused = "unsupported: size generators: kava has none: take the `size` generator out; a `cost` claim needs none" in
+  same "Steve 12-26, asked whether size generators leave kava, \"B\": one is refused by name" (reader_refusal "function f(xs) { return 1; }\nsize f(n) { return [n]; }\n") ("2:1 " ^ refused);
+  same "and inside a function" (reader_refusal "function g() {\n  size f(n) { return [n]; }\n}") ("2:3 " ^ refused);
+  same "near miss: a function named `size` reads" (reader_refusal "function size(n) { return n; }\nprint_line(`${size(2)}`);\n") "<read>";
+  same "near miss: a name `size` reads" (reader_refusal "const size = 2;\nprint_line(`${size}`);\n") "<read>";
+  same "near miss: a call of `size` reads" (reader_refusal "function size(n) { return n; }\nsize(2);\nconst o = { size: (n) => n };\no.size(2);\n") "<read>";
+  same "near miss: `size` and its name on two lines read as two statements" (reader_refusal "const size = 1;\nconst f = (n) => n;\nsize\nf(2);\n") "<read>"
 
 let () =
   same "the reader refuses a class, with the parser's text, before it reads a member" (reader_refusal "class C {\n m() {\n return /}/;\n }\n}\n") "1:1 unsupported: classes: Kava has no classes: use a record type and functions that take it";
@@ -861,17 +859,18 @@ let () =
   same "near miss: an i64 index is taken" (fault_text (Coercions.check_operands (Argument Index) [ operand (Shaped (Whole I64)) "n" ])) "<held>"
 
 let () =
-  let total claim = "function total(n: i64): i64 cost linear(" ^ claim ^ ") {\n  return n;\n}\nsize total(n) {\n  return [n];\n}\nprint_line(`${total(2)}`);\n" in
+  let total claim = "function total(n: i64): i64 cost linear(" ^ claim ^ ") {\n  return n;\n}\nprint_line(`${total(2)}`);\n" in
   same "a claim measuring a number's length is refused" (found_of_outcome (total "n.length"))
     "claims 1:29 cost: the claim measures `n.length`, but `n` is i64, a number, which has no length: claim the number itself, `n`";
   same "near miss: claiming the number itself" (found_of_outcome (total "n")) "found";
   same "a claim naming no parameter is refused" (found_of_outcome (total "m"))
     "claims 1:29 cost: the claim's size names `m`, which is no parameter of `total`: a claim's size comes from its function's typed parameters alone: pass `m` as a typed parameter, `m: i64`, and claim it there";
   same "a difference's smaller side must be a number"
-    (found_of_outcome "function total(n: i64, k: i64[]): i64 cost linear(n - k) {\n  return n;\n}\nsize total(n) {\n  return [n, [n]];\n}\nprint_line(`${total(2, [1])}`);\n")
+    (found_of_outcome "function total(n: i64, k: i64[]): i64 cost linear(n - k) {\n  return n;\n}\nprint_line(`${total(2, [1])}`);\n")
     "claims 1:39 cost: the claim subtracts `k`, but `k` is i64[]: a difference's smaller side is a number its `requires` bounds: take it as a number parameter, `k: i64`";
-  same "a claim with no `size` generator is refused" (found_of_outcome "function total(n: i64): i64 cost linear(n) {\n  return n;\n}\nprint_line(`${total(2)}`);\n")
-    "claims 1:29 a `cost` claim on `total`, which has no `size` generator, isn't enforced yet, so a program can't use it";
+  same "a claim on a function with no name and no binding is refused"
+    (found_of_outcome "print_line(`${(function (n: i64): i64 cost linear(n) {\n  return n;\n})(2)}`);\n")
+    "claims 1:39 a `cost` claim on a function with no name isn't enforced yet, so a program can't use it";
   let loop = "for (const x of [1]) cost constant {\n}\n" in
   same "an unbuilt addition drafted before the claim is refused first, at the claims step" (found_of_outcome (loop ^ total "n.length"))
     "claims 1:22 a loop's `cost` isn't enforced yet, so a program can't use it";
@@ -1181,9 +1180,9 @@ let () =
     (found_of_outcome "print_line(`${globalThis}`);\nconst xs = [1];\nxs.push = 1;\n") ("builtins 1:15 " ^ global)
 
 let () =
-  same "near miss: a claim on a declared function, not an arrow" (found_of_outcome "function f(n: i64): i64 cost linear(n) {\n  return n;\n}\nsize f(n) {\n  return [n];\n}\nprint_line(`${f(1)}`);\n") "found";
+  same "near miss: a claim on a declared function, not an arrow" (found_of_outcome "function f(n: i64): i64 cost linear(n) {\n  return n;\n}\nprint_line(`${f(1)}`);\n") "found";
   same "near miss: a difference's smaller side a number"
-    (found_of_outcome "function total(n: i64, k: i64): i64 cost linear(n - k) {\n  return n;\n}\nsize total(n) {\n  return [n, 0];\n}\nprint_line(`${total(2, 1)}`);\n") "found";
+    (found_of_outcome "function total(n: i64, k: i64): i64 cost linear(n - k) {\n  return n;\n}\nprint_line(`${total(2, 1)}`);\n") "found";
   let given ?(spread = false) count : Coercions.call_given = { argument_count = count; has_spread = spread; receiver = Unspelled } in
   same "near miss: `math_max` given two plain arguments" (fault_text (Coercions.arity_fault (Of_global "math_max") (given 2))) "<held>";
   same "near miss: an array's `pop` given none" (fault_text (Coercions.arity_fault (Of_array "pop") (given 0))) "<held>";
@@ -1198,8 +1197,8 @@ let () =
 let () =
   let claimed n =
     let names = List.init n (fun i -> Printf.sprintf "p%d" i) in
-    Printf.sprintf "function f(%s): i64 cost linear(%s) {\n  return 0;\n}\nsize f(%s) {\n  return [%s];\n}\nprint_line(`${1}`);\n"
-      (String.concat ", " (List.map (fun name -> name ^ ": i64") names)) (String.concat " + " names) (String.concat ", " names) (String.concat ", " names)
+    Printf.sprintf "function f(%s): i64 cost linear(%s) {\n  return 0;\n}\nprint_line(`${1}`);\n"
+      (String.concat ", " (List.map (fun name -> name ^ ": i64") names)) (String.concat " + " names)
   in
   check "a claim over 30 parameters is measured" (found_of_outcome (claimed 30) = "found");
   ()

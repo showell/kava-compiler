@@ -167,7 +167,6 @@ sites	22	{index=251, kind=Spread}
 sites	23	{index=264, kind=Spread}
 sites	24	{index=296, kind=Spread}
 cost_claims	0
-sizes	0
 functions	2
 functions	0	{name="sum", first=58, past=77}
 functions	1	{name="pick", first=446, past=463}

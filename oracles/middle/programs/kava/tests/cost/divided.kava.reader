@@ -1,19 +1,17 @@
 kava-reader 1
 file	"divided.kava"
-strip_edits	12
+strip_edits	10
 strip_edits	0	{start=304, end=311, text=""}
 strip_edits	1	{start=312, end=317, text=""}
 strip_edits	2	{start=317, end=340, text=""}
 strip_edits	3	{start=390, end=395, text=""}
 strip_edits	4	{start=413, end=418, text=""}
-strip_edits	5	{start=466, end=505, text=""}
-strip_edits	6	{start=525, end=532, text=""}
-strip_edits	7	{start=533, end=538, text=""}
-strip_edits	8	{start=538, end=561, text=""}
-strip_edits	9	{start=612, end=617, text=""}
-strip_edits	10	{start=635, end=640, text=""}
-strip_edits	11	{start=689, end=728, text=""}
-uses	43
+strip_edits	5	{start=484, end=491, text=""}
+strip_edits	6	{start=492, end=497, text=""}
+strip_edits	7	{start=497, end=520, text=""}
+strip_edits	8	{start=571, end=576, text=""}
+strip_edits	9	{start=594, end=599, text=""}
+uses	37
 uses	0	{name="halved", index=1, line=5, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=5, column=17, role=Bound, code=Ordinary}
 uses	2	{name="xs", index=14, line=5, column=45, role=Read, code=Clausal}
@@ -31,61 +29,48 @@ uses	13	{name="s", index=54, line=8, column=39, role=Updated, code=Ordinary}
 uses	14	{name="xs", index=56, line=8, column=44, role=Read, code=Ordinary}
 uses	15	{name="i", index=58, line=8, column=47, role=Read, code=Ordinary}
 uses	16	{name="s", index=62, line=9, column=10, role=Read, code=Ordinary}
-uses	17	{name="n", index=68, line=12, column=13, role=Bound, code=Ordinary}
-uses	18	{name="range", index=73, line=13, column=11, role=Read, code=Ordinary}
-uses	19	{name="n", index=75, line=13, column=17, role=Read, code=Ordinary}
-uses	20	{name="thirds", index=81, line=16, column=10, role=Bound, code=Ordinary}
-uses	21	{name="xs", index=83, line=16, column=17, role=Bound, code=Ordinary}
-uses	22	{name="xs", index=94, line=16, column=45, role=Read, code=Clausal}
-uses	23	{name="length", index=96, line=16, column=48, role=Field, code=Clausal}
-uses	24	{name="third", index=100, line=17, column=9, role=Bound, code=Ordinary}
-uses	25	{name="div_floor", index=102, line=17, column=17, role=Read, code=Ordinary}
-uses	26	{name="xs", index=104, line=17, column=27, role=Read, code=Ordinary}
-uses	27	{name="length", index=106, line=17, column=30, role=Field, code=Ordinary}
-uses	28	{name="s", index=112, line=18, column=7, role=Bound, code=Ordinary}
-uses	29	{name="i", index=121, line=19, column=12, role=Bound, code=Ordinary}
-uses	30	{name="i", index=127, line=19, column=24, role=Read, code=Ordinary}
-uses	31	{name="third", index=129, line=19, column=28, role=Read, code=Ordinary}
-uses	32	{name="i", index=132, line=19, column=37, role=Updated, code=Ordinary}
-uses	33	{name="s", index=134, line=19, column=40, role=Updated, code=Ordinary}
-uses	34	{name="xs", index=136, line=19, column=45, role=Read, code=Ordinary}
-uses	35	{name="i", index=138, line=19, column=48, role=Read, code=Ordinary}
-uses	36	{name="s", index=142, line=20, column=10, role=Read, code=Ordinary}
-uses	37	{name="n", index=148, line=23, column=13, role=Bound, code=Ordinary}
-uses	38	{name="range", index=153, line=24, column=11, role=Read, code=Ordinary}
-uses	39	{name="n", index=155, line=24, column=17, role=Read, code=Ordinary}
-uses	40	{name="print_line", index=160, line=27, column=1, role=Read, code=Ordinary}
-uses	41	{name="halved", index=163, line=27, column=15, role=Read, code=Ordinary}
-uses	42	{name="thirds", index=174, line=27, column=36, role=Read, code=Ordinary}
+uses	17	{name="thirds", index=66, line=12, column=10, role=Bound, code=Ordinary}
+uses	18	{name="xs", index=68, line=12, column=17, role=Bound, code=Ordinary}
+uses	19	{name="xs", index=79, line=12, column=45, role=Read, code=Clausal}
+uses	20	{name="length", index=81, line=12, column=48, role=Field, code=Clausal}
+uses	21	{name="third", index=85, line=13, column=9, role=Bound, code=Ordinary}
+uses	22	{name="div_floor", index=87, line=13, column=17, role=Read, code=Ordinary}
+uses	23	{name="xs", index=89, line=13, column=27, role=Read, code=Ordinary}
+uses	24	{name="length", index=91, line=13, column=30, role=Field, code=Ordinary}
+uses	25	{name="s", index=97, line=14, column=7, role=Bound, code=Ordinary}
+uses	26	{name="i", index=106, line=15, column=12, role=Bound, code=Ordinary}
+uses	27	{name="i", index=112, line=15, column=24, role=Read, code=Ordinary}
+uses	28	{name="third", index=114, line=15, column=28, role=Read, code=Ordinary}
+uses	29	{name="i", index=117, line=15, column=37, role=Updated, code=Ordinary}
+uses	30	{name="s", index=119, line=15, column=40, role=Updated, code=Ordinary}
+uses	31	{name="xs", index=121, line=15, column=45, role=Read, code=Ordinary}
+uses	32	{name="i", index=123, line=15, column=48, role=Read, code=Ordinary}
+uses	33	{name="s", index=127, line=16, column=10, role=Read, code=Ordinary}
+uses	34	{name="print_line", index=130, line=19, column=1, role=Read, code=Ordinary}
+uses	35	{name="halved", index=133, line=19, column=15, role=Read, code=Ordinary}
+uses	36	{name="thirds", index=144, line=19, column=36, role=Read, code=Ordinary}
 constants	2
 constants	0	20
-constants	1	100
+constants	1	85
 loops	2
 loops	0	{first=38, past=61}
-loops	1	{first=118, past=141}
-bodies	4
+loops	1	{first=103, past=126}
+bodies	2
 bodies	0	{first=19, past=64}
-bodies	1	{first=71, past=79}
-bodies	2	{first=99, past=144}
-bodies	3	{first=151, past=159}
+bodies	1	{first=84, past=129}
 loop_bodies	2
 loop_bodies	0	{line=8, first=54, past=61}
-loop_bodies	1	{line=19, first=134, past=141}
+loop_bodies	1	{line=15, first=119, past=126}
 sites	2
 sites	0	{index=54, kind=Grown("s")}
-sites	1	{index=134, kind=Grown("s")}
+sites	1	{index=119, kind=Grown("s")}
 cost_claims	0
-sizes	2
-sizes	0	"halved"
-sizes	1	"thirds"
 functions	2
 functions	0	{name="halved", first=19, past=64}
-functions	1	{name="thirds", first=99, past=144}
-bodies_typed	4
+functions	1	{name="thirds", first=84, past=129}
+bodies_typed	2
 bodies_typed	0	{first=19, past=64, typed=true}
-bodies_typed	1	{first=71, past=79, typed=false}
-bodies_typed	2	{first=99, past=144, typed=true}
-bodies_typed	3	{first=151, past=159, typed=false}
+bodies_typed	1	{first=84, past=129, typed=true}
 drafted	0
 contracts	Proved
 contracted_functions	0

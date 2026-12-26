@@ -13,22 +13,11 @@ function remainder(cells: boolean[], width: i64): i64 cost quadratic(cells.lengt
   return count;
 }
 
-                   
-                      
-                   
-                                                       
-                        
- 
-
 function required(xs: i64[], k: i64): i64 requires 0 <= k cost linear(xs.length) {
   let count: i64 = 0;
   for (let j: i64 = k + 1; j < xs.length; ++j) ++count;
   return count;
 }
-
-                  
-                       
- 
 
 function held(xs: i64[]): i64 cost quadratic(xs.length) {
   let count: i64 = 0;
@@ -40,10 +29,6 @@ function held(xs: i64[]): i64 cost quadratic(xs.length) {
   return count;
 }
 
-              
-                    
- 
-
 function divisor(cells: boolean[], width: i64): i64 cost quadratic(cells.length + width) {
   let count: i64 = 0;
   const cell_count: i64 = cells.length;
@@ -54,23 +39,12 @@ function divisor(cells: boolean[], width: i64): i64 cost quadratic(cells.length 
   return count;
 }
 
-                 
-                      
-                   
-                                                       
-                        
- 
-
 function fraction(n: number, x: number, w: number): number requires 0 <= x cost linear(n) {
   let count: number = 0;
   const start: number = x % w;
   for (let j: number = start; j < n; ++j) ++count;
   return count;
 }
-
-                  
-                     
- 
 
 function chained(n: i64): i64 cost linear(n) {
   let count: i64 = 0;
@@ -80,10 +54,6 @@ function chained(n: i64): i64 cost linear(n) {
   return count;
 }
 
-                 
-             
- 
-
 function stepped(n: i64): i64 cost quadratic(n) {
   let count: i64 = 0;
   for (let i: i64 = 0; i < n; i += 2) {
@@ -92,20 +62,12 @@ function stepped(n: i64): i64 cost quadratic(n) {
   return count;
 }
 
-                 
-             
- 
-
 function down(n: i64): i64 requires 0 <= n cost linear(n) {
   let count: i64 = 0;
   const low: i64 = n % 3;
   for (let i: i64 = n; i > low; --i) ++count;
   return count;
 }
-
-              
-             
- 
 
 print_line(`${remainder([true, true, true, true, true, true], 3)} ${required([1, 2, 3], 0)} ${held([1, 2, 3])}`);
 print_line(`${divisor([true, true, true, true, true, true], 3)} ${fraction(4, 3, 2.5)} ${chained(4)} ${stepped(4)} ${down(5)}`);

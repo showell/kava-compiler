@@ -32,7 +32,6 @@ bodies	2	{first=50, past=71}
 loop_bodies	0
 sites	0
 cost_claims	0
-sizes	0
 functions	0
 bodies_typed	3
 bodies_typed	0	{first=15, past=19, typed=false}

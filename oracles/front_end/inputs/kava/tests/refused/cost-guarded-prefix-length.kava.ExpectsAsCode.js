@@ -7,13 +7,7 @@ function g(a: i64[], b: { length: i64 }): i64 cost linear(a.length) {
   }
   return s;
 }
-           
-                                   
- 
 function f(xs: i64[]): i64 cost linear(xs.length) {
   return g(xs, { length: 0 });
 }
-           
-                    
- 
 print_line(`${f([1, 2, 3])}`);

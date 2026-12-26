@@ -113,7 +113,6 @@ sites	4	{index=273, kind=Called("push")}
 sites	5	{index=283, kind=Called("push")}
 sites	6	{index=292, kind=Called("join")}
 cost_claims	0
-sizes	0
 functions	3
 functions	0	{name="g", first=13, past=16}
 functions	1	{name="describe", first=158, past=196}

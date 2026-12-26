@@ -27,7 +27,6 @@ bodies	2	{first=40, past=57}
 loop_bodies	0
 sites	0
 cost_claims	0
-sizes	0
 functions	3
 functions	0	{name="count", first=7, past=12}
 functions	1	{name="sorted", first=18, past=34}

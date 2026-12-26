@@ -160,7 +160,6 @@ sites	4	{index=209, kind=Called("join")}
 sites	5	{index=360, kind=GrownBy("found")}
 sites	6	{index=494, kind=Spread}
 cost_claims	0
-sizes	0
 functions	1
 functions	0	{name="total", first=423, past=470}
 bodies_typed	1

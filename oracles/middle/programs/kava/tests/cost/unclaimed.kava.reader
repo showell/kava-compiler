@@ -1,6 +1,6 @@
 kava-reader 1
 file	"unclaimed.kava"
-strip_edits	8
+strip_edits	7
 strip_edits	0	{start=280, end=287, text=""}
 strip_edits	1	{start=288, end=293, text=""}
 strip_edits	2	{start=303, end=308, text=""}
@@ -8,8 +8,7 @@ strip_edits	3	{start=371, end=378, text=""}
 strip_edits	4	{start=382, end=389, text=""}
 strip_edits	5	{start=390, end=395, text=""}
 strip_edits	6	{start=395, end=418, text=""}
-strip_edits	7	{start=455, end=528, text=""}
-uses	25
+uses	18
 uses	0	{name="walk", index=1, line=5, column=10, role=Bound, code=Ordinary}
 uses	1	{name="g", index=3, line=5, column=15, role=Bound, code=Ordinary}
 uses	2	{name="t", index=13, line=6, column=7, role=Bound, code=Ordinary}
@@ -26,42 +25,25 @@ uses	12	{name="walk", index=59, line=12, column=10, role=Read, code=Ordinary}
 uses	13	{name="xs", index=61, line=12, column=15, role=Read, code=Ordinary}
 uses	14	{name="ys", index=64, line=12, column=21, role=Read, code=Ordinary}
 uses	15	{name="length", index=66, line=12, column=24, role=Field, code=Ordinary}
-uses	16	{name="n", index=72, line=15, column=11, role=Bound, code=Ordinary}
-uses	17	{name="range", index=77, line=16, column=11, role=Read, code=Ordinary}
-uses	18	{name="n", index=79, line=16, column=17, role=Read, code=Ordinary}
-uses	19	{name="map", index=82, line=16, column=20, role=Field, code=Ordinary}
-uses	20	{name="range", index=90, line=16, column=34, role=Read, code=Ordinary}
-uses	21	{name="n", index=92, line=16, column=40, role=Read, code=Ordinary}
-uses	22	{name="map", index=95, line=16, column=43, role=Field, code=Ordinary}
-uses	23	{name="print_line", index=105, line=19, column=1, role=Read, code=Ordinary}
-uses	24	{name="main", index=108, line=19, column=15, role=Read, code=Ordinary}
+uses	16	{name="print_line", index=69, line=15, column=1, role=Read, code=Ordinary}
+uses	17	{name="main", index=72, line=15, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	22
 loops	1
 loops	0	{first=19, past=29}
-bodies	5
+bodies	2
 bodies	0	{first=12, past=32}
 bodies	1	{first=58, past=68}
-bodies	2	{first=87, past=88}
-bodies	3	{first=100, past=101}
-bodies	4	{first=75, past=104}
 loop_bodies	1
 loop_bodies	0	{line=7, first=26, past=29}
-sites	2
-sites	0	{index=82, kind=Called("map")}
-sites	1	{index=95, kind=Called("map")}
+sites	0
 cost_claims	0
-sizes	1
-sizes	0	"main"
 functions	2
 functions	0	{name="walk", first=12, past=32}
 functions	1	{name="main", first=58, past=68}
-bodies_typed	5
+bodies_typed	2
 bodies_typed	0	{first=12, past=32, typed=true}
 bodies_typed	1	{first=58, past=68, typed=true}
-bodies_typed	2	{first=87, past=88, typed=false}
-bodies_typed	3	{first=100, past=101, typed=false}
-bodies_typed	4	{first=75, past=104, typed=false}
 drafted	0
 contracts	Proved
 contracted_functions	0

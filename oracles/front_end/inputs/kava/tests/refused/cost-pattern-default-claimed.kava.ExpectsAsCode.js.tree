@@ -103,9 +103,9 @@ n	36	cost_size	Member
 n	38	1	Name
 a	39	1	grid
 a	39	2	Local	0	0
-a	39	3	13	48
+a	39	3	9	48
 a	38	2	length
-a	38	3	13	52
+a	38	3	9	52
 a	36	names	grid
 a	36	names	t
 n	36	statements	Declare
@@ -115,13 +115,13 @@ n	41	pattern	Leaf
 n	42	1	ToName
 a	43	1	t
 a	43	2	Local	0	1
-a	43	3	14	7
+a	43	3	10	7
 a	41	written	i64
 n	41	init	Initialized
 n	44	1	Number
 a	45	1	0000000000000000
 a	45	2	Integer
-a	41	at	14	7
+a	41	at	10	7
 n	36	statements	ForOf
 n	46	1	ForOfLoop
 a	47	binding	Const
@@ -131,49 +131,49 @@ n	49	1	Leaf
 n	50	1	ToName
 a	51	1	a
 a	51	2	Local	0	0
-a	51	3	15	15
+a	51	3	11	15
 n	49	2	Defaulted
 n	52	1	Call
 n	53	1	Name
 a	54	1	total
 a	54	2	Local	2	0
-a	54	3	15	19
+a	54	3	11	19
 n	53	2	Single
 n	55	1	Name
 a	56	1	grid
 a	56	2	Local	1	0
-a	56	3	15	25
-a	53	3	15	24
+a	56	3	11	25
+a	53	3	11	24
 n	48	2	NoRest
 a	47	names	a
 n	47	iterable	Name
 a	58	1	grid
 a	58	2	Local	0	0
-a	58	3	15	35
+a	58	3	11	35
 n	47	body	Expression
 n	59	1	Update
 n	60	1	ToName
 a	61	1	t
 a	61	2	Local	1	1
-a	61	3	15	43
+a	61	3	11	43
 a	60	2	Increment
-a	60	3	15	41
+a	60	3	11	41
 a	47	capture	CapturesNothing
-a	47	at	15	14
+a	47	at	11	14
 n	36	statements	Return
 n	62	1	Name
 a	63	1	t
 a	63	2	Local	0	1
-a	63	3	16	10
+a	63	3	12	10
 a	36	capture	CapturesNothing
-a	36	at	13	1
+a	36	at	9	1
 a	35	2	Local	0	1
 n	1	statements	Expression
 n	64	1	Call
 n	65	1	Name
 a	66	1	print_line
 a	66	2	Global	12
-a	66	3	22	1
+a	66	3	15	1
 n	65	2	Single
 n	67	1	Template
 a	68	1	
@@ -182,19 +182,19 @@ n	68	2	Call
 n	69	1	Name
 a	70	1	heads
 a	70	2	Local	0	1
-a	70	3	22	15
+a	70	3	15	15
 n	69	2	Single
 n	71	1	ArrayLit
 n	72	1	Single
 n	73	1	ArrayLit
-a	74	2	22	22
+a	74	2	15	22
 n	72	1	Single
 n	75	1	ArrayLit
-a	76	2	22	26
-a	72	2	22	21
-a	69	3	22	20
-a	68	3	22	13
-a	65	3	22	11
+a	76	2	15	26
+a	72	2	15	21
+a	69	3	15	20
+a	68	3	15	13
+a	65	3	15	11
 n	1	scoping	Scoped
 a	77	1	total
 a	77	1	heads

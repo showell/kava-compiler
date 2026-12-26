@@ -1,12 +1,11 @@
 kava-reader 1
 file	"cost-join-separator.kava"
-strip_edits	5
+strip_edits	4
 strip_edits	0	{start=16, end=23, text=""}
 strip_edits	1	{start=26, end=34, text=""}
 strip_edits	2	{start=35, end=40, text=""}
 strip_edits	3	{start=40, end=63, text=""}
-strip_edits	4	{start=97, end=150, text=""}
-uses	16
+uses	11
 uses	0	{name="main", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=1, column=15, role=Bound, code=Ordinary}
 uses	2	{name="s", index=9, line=1, column=26, role=Bound, code=Ordinary}
@@ -16,30 +15,20 @@ uses	5	{name="xs", index=24, line=2, column=10, role=Read, code=Ordinary}
 uses	6	{name="join", index=26, line=2, column=13, role=Field, code=Ordinary}
 uses	7	{name="s", index=28, line=2, column=18, role=Read, code=Ordinary}
 uses	8	{name="length", index=31, line=2, column=21, role=Field, code=Ordinary}
-uses	9	{name="n", index=37, line=5, column=11, role=Bound, code=Ordinary}
-uses	10	{name="range", index=42, line=6, column=11, role=Read, code=Ordinary}
-uses	11	{name="n", index=44, line=6, column=17, role=Read, code=Ordinary}
-uses	12	{name="repeat", index=49, line=6, column=26, role=Field, code=Ordinary}
-uses	13	{name="n", index=51, line=6, column=33, role=Read, code=Ordinary}
-uses	14	{name="print_line", index=56, line=8, column=1, role=Read, code=Ordinary}
-uses	15	{name="main", index=59, line=8, column=15, role=Read, code=Ordinary}
+uses	9	{name="print_line", index=34, line=5, column=1, role=Read, code=Ordinary}
+uses	10	{name="main", index=37, line=5, column=15, role=Read, code=Ordinary}
 constants	0
 loops	0
-bodies	2
+bodies	1
 bodies	0	{first=23, past=33}
-bodies	1	{first=40, past=55}
 loop_bodies	0
-sites	2
+sites	1
 sites	0	{index=26, kind=Called("join")}
-sites	1	{index=49, kind=Called("repeat")}
 cost_claims	0
-sizes	1
-sizes	0	"main"
 functions	1
 functions	0	{name="main", first=23, past=33}
-bodies_typed	2
+bodies_typed	1
 bodies_typed	0	{first=23, past=33, typed=true}
-bodies_typed	1	{first=40, past=55, typed=false}
 drafted	0
 contracts	Proved
 contracted_functions	0

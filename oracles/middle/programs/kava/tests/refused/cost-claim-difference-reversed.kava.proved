@@ -11,6 +11,6 @@ expressions	4
 expression	0	3	29	Binary	boolean
 expression	1	3	35	Step	i32
 expression	2	3	40	Step	i32
-expression	3	9	16	Call	i32
+expression	3	6	16	Call	i32
 signatures	1
 signature	0	1	1	"f"	Proved(i32)	[("from", Proved(i32)), ("to", Proved(i32))]

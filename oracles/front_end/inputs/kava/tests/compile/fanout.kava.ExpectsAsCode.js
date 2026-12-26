@@ -30,8 +30,4 @@ function spin(n: i64): i64 cost linear(n) {
   return count;
 }
 
-              
-             
- 
-
 print_line(`${spin(3)}`);

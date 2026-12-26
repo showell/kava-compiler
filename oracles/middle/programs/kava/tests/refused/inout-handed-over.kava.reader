@@ -15,7 +15,6 @@ bodies	0	{first=7, past=10}
 loop_bodies	0
 sites	0
 cost_claims	0
-sizes	0
 functions	1
 functions	0	{name="grab", first=7, past=10}
 bodies_typed	1

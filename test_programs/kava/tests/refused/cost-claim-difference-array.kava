@@ -5,7 +5,4 @@ function f(xs: i64[], k: i64[]): i64 cost linear(xs.length - k) requires k.lengt
   for (let i: i64 = k.length; i < xs.length; ++i) s += 1;
   return s;
 }
-size f(n) {
-  return [range(n), []];
-}
 print_line(`${f([1, 2, 3], [1])}`);

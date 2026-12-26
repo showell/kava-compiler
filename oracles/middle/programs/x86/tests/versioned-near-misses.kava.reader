@@ -122,7 +122,6 @@ sites	4	{index=229, kind=GrownBy("total")}
 sites	5	{index=282, kind=Called("push")}
 sites	6	{index=290, kind=Called("join")}
 cost_claims	0
-sizes	0
 functions	5
 functions	0	{name="shrinking", first=6, past=41}
 functions	1	{name="closures", first=62, past=124}

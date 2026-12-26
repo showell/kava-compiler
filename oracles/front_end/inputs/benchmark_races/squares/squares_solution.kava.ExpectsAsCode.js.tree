@@ -394,7 +394,7 @@ n	147	2	Call
 n	148	1	Name
 a	149	1	count_squares
 a	149	2	Local	0	0
-a	149	3	51	8
+a	149	3	39	8
 n	148	2	Single
 n	150	1	ArrayLit
 n	151	1	Single
@@ -415,17 +415,17 @@ a	161	1	True
 n	151	1	Single
 n	162	1	Boolean
 a	163	1	True
-a	151	2	51	22
+a	151	2	39	22
 n	148	2	Single
 n	164	1	Number
 a	165	1	4008000000000000
 a	165	2	Integer
-a	148	3	51	21
+a	148	3	39	21
 n	147	3	Number
 a	166	1	4000000000000000
 a	166	2	Integer
-a	147	4	51	63
-a	146	at	51	1
+a	147	4	39	63
+a	146	at	39	1
 n	1	statements	Expect
 n	167	1	Binary
 a	168	1	StrictEqual
@@ -433,7 +433,7 @@ n	168	2	Call
 n	169	1	Name
 a	170	1	count_squares
 a	170	2	Local	0	0
-a	170	3	54	8
+a	170	3	42	8
 n	169	2	Single
 n	171	1	ArrayLit
 n	172	1	Single
@@ -463,17 +463,17 @@ a	188	1	True
 n	172	1	Single
 n	189	1	Boolean
 a	190	1	True
-a	172	2	54	22
+a	172	2	42	22
 n	169	2	Single
 n	191	1	Number
 a	192	1	4008000000000000
 a	192	2	Integer
-a	169	3	54	21
+a	169	3	42	21
 n	168	3	Number
 a	193	1	4014000000000000
 a	193	2	Integer
-a	168	4	54	81
-a	167	at	54	1
+a	168	4	42	81
+a	167	at	42	1
 n	1	scoping	Scoped
 a	194	1	count_squares
 a	1	capture	Captures

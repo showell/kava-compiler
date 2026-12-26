@@ -1,12 +1,11 @@
 kava-reader 1
 file	"cliff.kava"
-strip_edits	5
+strip_edits	4
 strip_edits	0	{start=217, end=227, text=""}
 strip_edits	1	{start=228, end=238, text=""}
 strip_edits	2	{start=238, end=261, text=""}
 strip_edits	3	{start=275, end=285, text=""}
-strip_edits	4	{start=436, end=550, text=""}
-uses	28
+uses	17
 uses	0	{name="dedupe", index=1, line=4, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=4, column=17, role=Bound, code=Ordinary}
 uses	2	{name="xs", index=16, line=4, column=53, role=Read, code=Clausal}
@@ -21,46 +20,27 @@ uses	10	{name="out", index=49, line=7, column=27, role=Read, code=Ordinary}
 uses	11	{name="push", index=51, line=7, column=31, role=Field, code=Ordinary}
 uses	12	{name="x", index=53, line=7, column=36, role=Read, code=Ordinary}
 uses	13	{name="out", index=58, line=9, column=10, role=Read, code=Ordinary}
-uses	14	{name="n", index=64, line=13, column=13, role=Bound, code=Ordinary}
-uses	15	{name="xs", index=68, line=14, column=9, role=Bound, code=Ordinary}
-uses	16	{name="i", index=76, line=15, column=12, role=Bound, code=Ordinary}
-uses	17	{name="i", index=80, line=15, column=19, role=Read, code=Ordinary}
-uses	18	{name="n", index=82, line=15, column=23, role=Read, code=Ordinary}
-uses	19	{name="i", index=85, line=15, column=28, role=Updated, code=Ordinary}
-uses	20	{name="xs", index=87, line=15, column=31, role=Read, code=Ordinary}
-uses	21	{name="push", index=89, line=15, column=34, role=Field, code=Ordinary}
-uses	22	{name="math_floor", index=93, line=15, column=45, role=Read, code=Ordinary}
-uses	23	{name="i", index=95, line=15, column=56, role=Read, code=Ordinary}
-uses	24	{name="xs", index=103, line=16, column=11, role=Read, code=Ordinary}
-uses	25	{name="print_line", index=107, line=19, column=1, role=Read, code=Ordinary}
-uses	26	{name="dedupe", index=109, line=19, column=12, role=Read, code=Ordinary}
-uses	27	{name="join", index=122, line=19, column=52, role=Field, code=Ordinary}
-constants	3
+uses	14	{name="print_line", index=61, line=12, column=1, role=Read, code=Ordinary}
+uses	15	{name="dedupe", index=63, line=12, column=12, role=Read, code=Ordinary}
+uses	16	{name="join", index=76, line=12, column=52, role=Field, code=Ordinary}
+constants	2
 constants	0	22
 constants	1	34
-constants	2	68
-loops	2
+loops	1
 loops	0	{first=31, past=57}
-loops	1	{first=73, past=101}
-bodies	2
+bodies	1
 bodies	0	{first=21, past=60}
-bodies	1	{first=67, past=106}
-loop_bodies	2
+loop_bodies	1
 loop_bodies	0	{line=6, first=38, past=57}
-loop_bodies	1	{line=15, first=87, past=101}
-sites	4
+sites	3
 sites	0	{index=44, kind=Called("includes")}
 sites	1	{index=51, kind=Called("push")}
-sites	2	{index=89, kind=Called("push")}
-sites	3	{index=122, kind=Called("join")}
+sites	2	{index=76, kind=Called("join")}
 cost_claims	0
-sizes	1
-sizes	0	"dedupe"
 functions	1
 functions	0	{name="dedupe", first=21, past=60}
-bodies_typed	2
+bodies_typed	1
 bodies_typed	0	{first=21, past=60, typed=true}
-bodies_typed	1	{first=67, past=106, typed=false}
 drafted	0
 contracts	Proved
 contracted_functions	0

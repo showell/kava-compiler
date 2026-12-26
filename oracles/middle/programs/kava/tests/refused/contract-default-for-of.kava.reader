@@ -23,7 +23,6 @@ loop_bodies	1
 loop_bodies	0	{line=4, first=38, past=47}
 sites	0
 cost_claims	0
-sizes	0
 functions	1
 functions	0	{name="q", first=14, past=19}
 bodies_typed	1

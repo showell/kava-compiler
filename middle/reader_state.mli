@@ -9,7 +9,6 @@ type building = {
   loop_bodies : Reader_facts.loop_body list;
   sites : Reader_facts.charged_site list;
   cost_claims : Reader_facts.costed list;
-  sized_functions : string list;
   declared_functions : Reader_facts.declared_function list;
   bodies_typed : Reader_facts.typed_body list;
   owned_results : int list;
@@ -59,8 +58,6 @@ val one_line : t -> Reader_facts.stretch -> string
 val code : t -> Reader_facts.code
 
 val with_code : t -> Reader_facts.code -> (unit -> 'a) -> 'a
-
-val cut_from_tree : t -> (unit -> 'a) -> 'a
 
 val is_out_of_tree : t -> bool
 

@@ -1,13 +1,12 @@
 kava-reader 1
 file	"cost-call-binding-capture.kava"
-strip_edits	6
+strip_edits	5
 strip_edits	0	{start=77, end=84, text=""}
 strip_edits	1	{start=85, end=90, text=""}
 strip_edits	2	{start=90, end=113, text=""}
 strip_edits	3	{start=147, end=152, text=""}
 strip_edits	4	{start=170, end=175, text=""}
-strip_edits	5	{start=320, end=357, text=""}
-uses	33
+uses	30
 uses	0	{name="g", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="apply", index=10, line=2, column=10, role=Bound, code=Ordinary}
 uses	2	{name="g", index=12, line=2, column=16, role=Bound, code=Ordinary}
@@ -36,40 +35,33 @@ uses	24	{name="s", index=94, line=10, column=10, role=Read, code=Ordinary}
 uses	25	{name="grow", index=97, line=11, column=12, role=Bound, code=Ordinary}
 uses	26	{name="xs", index=101, line=11, column=21, role=Read, code=Ordinary}
 uses	27	{name="push", index=103, line=11, column=24, role=Field, code=Ordinary}
-uses	28	{name="n", index=116, line=14, column=11, role=Bound, code=Ordinary}
-uses	29	{name="range", index=121, line=15, column=11, role=Read, code=Ordinary}
-uses	30	{name="n", index=123, line=15, column=17, role=Read, code=Ordinary}
-uses	31	{name="print_line", index=128, line=17, column=1, role=Read, code=Ordinary}
-uses	32	{name="main", index=131, line=17, column=15, role=Read, code=Ordinary}
+uses	28	{name="print_line", index=113, line=14, column=1, role=Read, code=Ordinary}
+uses	29	{name="main", index=116, line=14, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	41
 loops	1
 loops	0	{first=54, past=93}
-bodies	5
+bodies	4
 bodies	0	{first=5, past=8}
 bodies	1	{first=15, past=20}
 bodies	2	{first=101, past=111}
 bodies	3	{first=40, past=112}
-bodies	4	{first=119, past=127}
 loop_bodies	1
 loop_bodies	0	{line=6, first=72, past=93}
 sites	2
 sites	0	{index=73, kind=Grown("s")}
 sites	1	{index=103, kind=Called("push")}
 cost_claims	0
-sizes	1
-sizes	0	"main"
 functions	4
 functions	0	{name="g", first=5, past=8}
 functions	1	{name="apply", first=15, past=20}
 functions	2	{name="grow", first=101, past=111}
 functions	3	{name="main", first=40, past=112}
-bodies_typed	5
+bodies_typed	4
 bodies_typed	0	{first=5, past=8, typed=false}
 bodies_typed	1	{first=15, past=20, typed=false}
 bodies_typed	2	{first=101, past=111, typed=false}
 bodies_typed	3	{first=40, past=112, typed=true}
-bodies_typed	4	{first=119, past=127, typed=false}
 drafted	0
 contracts	Proved
 contracted_functions	0

@@ -8,9 +8,3 @@ function last_at_most(xs: number[], x: number): i32 cost logarithmic(xs.length) 
   }
   return lo;
 }
-
-                      
-                
-                                         
-                       
- 

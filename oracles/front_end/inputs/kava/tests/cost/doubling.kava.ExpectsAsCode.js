@@ -9,10 +9,4 @@ function passes(xs: number[]): number cost linearithmic(xs.length) {
   return total;
 }
 
-                
-                
-                                         
-              
- 
-
 print_line(`${passes([1, 2, 3, 4, 5])}`);

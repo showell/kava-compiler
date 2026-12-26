@@ -1,6 +1,6 @@
 kava-reader 1
 file	"cost-claim-difference-item-shadowed.kava"
-strip_edits	8
+strip_edits	7
 strip_edits	0	{start=18, end=23, text=""}
 strip_edits	1	{start=27, end=32, text=""}
 strip_edits	2	{start=36, end=43, text=""}
@@ -8,8 +8,7 @@ strip_edits	3	{start=44, end=49, text=""}
 strip_edits	4	{start=49, end=82, text=""}
 strip_edits	5	{start=82, end=105, text=""}
 strip_edits	6	{start=115, end=120, text=""}
-strip_edits	7	{start=220, end=263, text=""}
-uses	23
+uses	20
 uses	0	{name="main", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="from", index=3, line=1, column=15, role=Bound, code=Ordinary}
 uses	2	{name="to", index=7, line=1, column=26, role=Bound, code=Ordinary}
@@ -30,29 +29,22 @@ uses	16	{name="to", index=63, line=4, column=28, role=Read, code=Ordinary}
 uses	17	{name="i", index=66, line=4, column=34, role=Updated, code=Ordinary}
 uses	18	{name="t", index=69, line=4, column=39, role=Updated, code=Ordinary}
 uses	19	{name="t", index=73, line=6, column=10, role=Read, code=Ordinary}
-uses	20	{name="n", index=79, line=9, column=11, role=Bound, code=Ordinary}
-uses	21	{name="range", index=88, line=10, column=17, role=Read, code=Ordinary}
-uses	22	{name="n", index=90, line=10, column=23, role=Read, code=Ordinary}
 constants	1
 constants	0	45
 loops	2
 loops	0	{first=54, past=71}
 loops	1	{first=42, past=72}
-bodies	2
+bodies	1
 bodies	0	{first=35, past=75}
-bodies	1	{first=82, past=94}
 loop_bodies	2
 loop_bodies	0	{line=4, first=68, past=71}
 loop_bodies	1	{line=3, first=53, past=72}
 sites	0
 cost_claims	0
-sizes	1
-sizes	0	"main"
 functions	1
 functions	0	{name="main", first=35, past=75}
-bodies_typed	2
+bodies_typed	1
 bodies_typed	0	{first=35, past=75, typed=true}
-bodies_typed	1	{first=82, past=94, typed=false}
 drafted	0
 contracts	Proved
 contracted_functions	0

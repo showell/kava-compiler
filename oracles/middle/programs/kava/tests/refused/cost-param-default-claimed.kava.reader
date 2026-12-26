@@ -1,40 +1,28 @@
 kava-reader 1
 file	"cost-param-default-claimed.kava"
-strip_edits	2
+strip_edits	1
 strip_edits	0	{start=155, end=169, text=""}
-strip_edits	1	{start=194, end=244, text=""}
-uses	12
+uses	8
 uses	0	{name="main", index=1, line=3, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=3, column=15, role=Bound, code=Ordinary}
 uses	2	{name="c", index=5, line=3, column=19, role=Bound, code=Ordinary}
 uses	3	{name="xs", index=9, line=3, column=27, role=Read, code=Ordinary}
 uses	4	{name="c", index=16, line=4, column=10, role=Read, code=Ordinary}
 uses	5	{name="length", index=18, line=4, column=12, role=Field, code=Ordinary}
-uses	6	{name="n", index=24, line=7, column=11, role=Bound, code=Ordinary}
-uses	7	{name="range", index=29, line=8, column=11, role=Read, code=Ordinary}
-uses	8	{name="n", index=31, line=8, column=17, role=Read, code=Ordinary}
-uses	9	{name="map", index=34, line=8, column=20, role=Field, code=Ordinary}
-uses	10	{name="print_line", index=44, line=10, column=1, role=Read, code=Ordinary}
-uses	11	{name="main", index=47, line=10, column=15, role=Read, code=Ordinary}
+uses	6	{name="print_line", index=21, line=7, column=1, role=Read, code=Ordinary}
+uses	7	{name="main", index=24, line=7, column=15, role=Read, code=Ordinary}
 constants	0
 loops	0
-bodies	3
+bodies	1
 bodies	0	{first=15, past=20}
-bodies	1	{first=39, past=40}
-bodies	2	{first=27, past=43}
 loop_bodies	0
-sites	2
+sites	1
 sites	0	{index=8, kind=Spread}
-sites	1	{index=34, kind=Called("map")}
 cost_claims	0
-sizes	1
-sizes	0	"main"
 functions	1
 functions	0	{name="main", first=15, past=20}
-bodies_typed	3
+bodies_typed	1
 bodies_typed	0	{first=15, past=20, typed=false}
-bodies_typed	1	{first=39, past=40, typed=false}
-bodies_typed	2	{first=27, past=43, typed=false}
 drafted	0
 contracts	Proved
 contracted_functions	0

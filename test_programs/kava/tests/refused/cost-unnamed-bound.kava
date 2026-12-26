@@ -3,7 +3,3 @@ function count(xs: i64[], ys: i64[]): i64 cost linear(xs.length) {
   for (let i: i64 = 0; i < ys.length; ++i) ++n;
   return n;
 }
-
-size count(n) {
-  return [range(n), range(n)];
-}

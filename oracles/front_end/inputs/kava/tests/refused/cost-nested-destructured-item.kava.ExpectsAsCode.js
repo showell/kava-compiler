@@ -5,7 +5,4 @@ function spans(ps: string[]): i64 cost quadratic(ps.length) {
   }
   return t;
 }
-               
-                                    
- 
 print_line(`${spans(["ab"])}`);

@@ -7,7 +7,3 @@ function deepest(xs: i64[]): i64 cost linear(xs.length) {
   most = depth(xs.length);
   return most;
 }
-
-                 
-                    
- 

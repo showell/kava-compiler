@@ -50,7 +50,6 @@ loop_bodies	1
 loop_bodies	0	{line=13, first=69, past=98}
 sites	0
 cost_claims	0
-sizes	0
 functions	3
 functions	0	{name="inner", first=10, past=15}
 functions	1	{name="mid", first=26, past=31}

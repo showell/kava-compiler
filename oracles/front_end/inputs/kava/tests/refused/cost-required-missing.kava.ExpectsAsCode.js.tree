@@ -106,7 +106,7 @@ a	36	cost	quadratic
 n	36	cost_size	Name
 a	38	1	n
 a	38	2	Local	0	1
-a	38	3	11	67
+a	38	3	7	67
 n	36	requires	Binary
 a	39	1	LessOrEqual
 n	39	2	Number
@@ -115,9 +115,9 @@ a	40	2	Integer
 n	39	3	Name
 a	41	1	k
 a	41	2	Local	0	0
-a	41	3	11	50
-a	39	4	11	47
-a	36	requires_at	11	36
+a	41	3	7	50
+a	39	4	7	47
+a	36	requires_at	7	36
 a	36	names	k
 a	36	names	n
 a	36	names	t
@@ -128,13 +128,13 @@ n	43	pattern	Leaf
 n	44	1	ToName
 a	45	1	t
 a	45	2	Local	0	2
-a	45	3	12	7
+a	45	3	8	7
 a	43	written	i32
 n	43	init	Initialized
 n	46	1	Number
 a	47	1	0000000000000000
 a	47	2	Integer
-a	43	at	12	7
+a	43	at	8	7
 n	36	statements	For
 n	48	1	ForLoop
 a	49	names	j
@@ -145,60 +145,60 @@ n	51	pattern	Leaf
 n	52	1	ToName
 a	53	1	j
 a	53	2	Local	0	0
-a	53	3	13	12
+a	53	3	9	12
 a	51	written	i32
 n	51	init	Initialized
 n	54	1	Number
 a	55	1	0000000000000000
 a	55	2	Integer
-a	51	at	13	12
+a	51	at	9	12
 n	49	test	Tested
 n	56	1	Binary
 a	57	1	Less
 n	57	2	Name
 a	58	1	j
 a	58	2	Local	0	0
-a	58	3	13	24
+a	58	3	9	24
 n	57	3	Name
 a	59	1	n
 a	59	2	Local	1	1
-a	59	3	13	28
-a	57	4	13	26
+a	59	3	9	28
+a	57	4	9	26
 n	49	update	Updated
 n	60	1	Update
 n	61	1	ToName
 a	62	1	j
 a	62	2	Local	0	0
-a	62	3	13	33
+a	62	3	9	33
 a	61	2	Increment
-a	61	3	13	31
+a	61	3	9	31
 n	49	body	Expression
 n	63	1	Assign
 n	64	1	ToName
 a	65	1	t
 a	65	2	Local	1	2
-a	65	3	13	36
+a	65	3	9	36
 a	64	2	Combine	Add
 n	64	3	Call
 n	66	1	Name
 a	67	1	scan
 a	67	2	Local	2	0
-a	67	3	13	41
+a	67	3	9	41
 n	66	2	Single
 n	68	1	Name
 a	69	1	k
 a	69	2	Local	1	0
-a	69	3	13	46
-a	66	3	13	45
-a	64	4	13	36
+a	69	3	9	46
+a	66	3	9	45
+a	64	4	9	36
 a	49	capture	CapturesNothing
 n	36	statements	Return
 n	70	1	Name
 a	71	1	t
 a	71	2	Local	0	2
-a	71	3	14	10
+a	71	3	10	10
 a	36	capture	CapturesNothing
-a	36	at	11	1
+a	36	at	7	1
 a	35	2	Local	0	1
 n	1	scoping	Scoped
 a	72	1	scan

@@ -203,7 +203,6 @@ loop_bodies	5	{line=57, first=522, past=538}
 sites	1
 sites	0	{index=290, kind=Grown("twice")}
 cost_claims	0
-sizes	0
 functions	7
 functions	0	{name="bounded", first=20, past=66}
 functions	1	{name="between", first=81, past=126}

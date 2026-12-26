@@ -4,7 +4,4 @@ function f(xs: i64[], ys: i64[]): i64 cost linear(math_min(xs.length, ys.length)
   for (const y of ys) s += y;
   return s;
 }
-size f(n) {
-  return [range(n), range(n)];
-}
 print_line(`${f([1], [2])}`);

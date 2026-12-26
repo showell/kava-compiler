@@ -5,8 +5,4 @@ function tail(xs: i64[], k: i64, width: i64): i64 cost linear(xs.length) {
   return count;
 }
 
-size tail(n) {
-  return [range(n), 0, 3];
-}
-
 print_line(`${tail([1, 2, 3], 0, 3)}`);

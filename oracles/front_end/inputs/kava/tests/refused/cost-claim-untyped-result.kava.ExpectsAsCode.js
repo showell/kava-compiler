@@ -6,8 +6,4 @@ function total(xs) cost linear(xs.length) {
   return s;
 }
 
-               
-                    
- 
-
 print_line(`${total([1, 2])}`);

@@ -122,7 +122,7 @@ n	41	1	Call
 n	42	1	Name
 a	43	1	print_line
 a	43	2	Global	12
-a	43	3	9	1
+a	43	3	6	1
 n	42	2	Single
 n	44	1	Template
 a	45	1	
@@ -131,7 +131,7 @@ n	45	2	Call
 n	46	1	Name
 a	47	1	f
 a	47	2	Local	0	0
-a	47	3	9	15
+a	47	3	6	15
 n	46	2	Single
 n	48	1	Number
 a	49	1	4010000000000000
@@ -140,9 +140,9 @@ n	46	2	Single
 n	50	1	Number
 a	51	1	3ff0000000000000
 a	51	2	Integer
-a	46	3	9	16
-a	45	3	9	13
-a	42	3	9	11
+a	46	3	6	16
+a	45	3	6	13
+a	42	3	6	11
 n	1	scoping	Scoped
 a	52	1	f
 a	1	capture	Captures

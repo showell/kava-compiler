@@ -15,18 +15,10 @@ function shadowed(xs: i64[]): i64 cost linear(xs.length) {
   return s + inner();
 }
 
-size shadowed(n) {
-  return [range(n)];
-}
-
 function declarators(xs: i64[]): i64 cost linear(xs.length) {
   let a: i64 = 0, zs = xs;
   for (const z of zs) a += z;
   return a;
-}
-
-size declarators(n) {
-  return [range(n)];
 }
 
 function countdown(xs: i64[]): i64 cost linear(xs.length) {
@@ -34,10 +26,6 @@ function countdown(xs: i64[]): i64 cost linear(xs.length) {
   for (let i: i64 = xs.length; i > 0; --i) s += i;
   for (let j: i64 = 0; xs.length > j; ++j) s += j;
   return s;
-}
-
-size countdown(n) {
-  return [range(n)];
 }
 
 function chained(xs: i64[]): i64 cost linear(xs.length) {
@@ -52,10 +40,6 @@ function chained(xs: i64[]): i64 cost linear(xs.length) {
   return s;
 }
 
-size chained(n) {
-  return [range(n)];
-}
-
 function joined(xs: i64[]): i64 cost linear(xs.length) {
   let t: i64 = 0;
   for (let k: i64 = 0; k < 3; ++k) {
@@ -65,18 +49,10 @@ function joined(xs: i64[]): i64 cost linear(xs.length) {
   return t;
 }
 
-size joined(n) {
-  return [range(n)];
-}
-
 function stepped(n: i32, step: i32): i32 requires 0 <= n && step >= 1 cost linear(n) {
   let t: i32 = 0;
   for (let i: i32 = 0; i < n; i += step) ++t;
   return t;
-}
-
-size stepped(n) {
-  return [n, 1];
 }
 
 function floored(n: i32, from: i32): i32 requires 0 <= from && from <= n cost linear(n) {
@@ -85,18 +61,10 @@ function floored(n: i32, from: i32): i32 requires 0 <= from && from <= n cost li
   return t;
 }
 
-size floored(n) {
-  return [n, 0];
-}
-
 function scan(k: i32): i32 requires 0 <= k cost linear(k) {
   let t: i32 = 0;
   for (let i: i32 = 0; i < k; ++i) ++t;
   return t;
-}
-
-size scan(n) {
-  return [n];
 }
 
 function helper(): i32 {
@@ -108,10 +76,6 @@ function helper(): i32 {
 
 function rows(k: i32, n: i32): i32 requires 0 <= k && k <= n cost linear(n) {
   return scan(k);
-}
-
-size rows(n) {
-  return [n, n];
 }
 
 print_line(`${shadowed([1, 2])} ${declarators([3, 4])} ${countdown([5, 6])} ${chained([7])} ${joined([8, 9])}`);

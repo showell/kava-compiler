@@ -83,7 +83,6 @@ loop_bodies	0	{line=16, first=76, past=82}
 sites	1
 sites	0	{index=77, kind=Grown("seen")}
 cost_claims	0
-sizes	0
 functions	2
 functions	0	{name="scale", first=14, past=19}
 functions	1	{name="next", first=30, past=35}

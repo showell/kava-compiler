@@ -5,27 +5,27 @@ trap	1	10	25	Remainder	i64
 trap	2	11	32	Overflow	i64
 trap	3	11	52	Stepped(Increment)	i64
 trap	4	11	61	Stepped(Increment)	i64
-trap	5	25	23	Overflow	i64
-trap	6	25	43	Stepped(Increment)	i64
-trap	7	25	48	Stepped(Increment)	i64
-trap	8	36	31	Stepped(Increment)	i64
-trap	9	38	36	Stepped(Increment)	i64
-trap	10	38	41	Stepped(Increment)	i64
-trap	11	50	40	Stepped(Increment)	i64
-trap	12	51	30	Overflow	i64
-trap	13	51	25	Remainder	i64
-trap	14	52	32	Overflow	i64
-trap	15	52	52	Stepped(Increment)	i64
-trap	16	52	61	Stepped(Increment)	i64
-trap	17	78	20	Overflow	i64
-trap	18	79	31	Stepped(Increment)	i64
-trap	19	79	36	Stepped(Increment)	i64
-trap	20	89	31	Compound("+=")	i64
-trap	21	90	33	Stepped(Increment)	i64
-trap	22	90	38	Stepped(Increment)	i64
-trap	23	101	22	Remainder	i64
-trap	24	102	33	Stepped(Decrement)	i64
-trap	25	102	38	Stepped(Increment)	i64
+trap	5	18	23	Overflow	i64
+trap	6	18	43	Stepped(Increment)	i64
+trap	7	18	48	Stepped(Increment)	i64
+trap	8	25	31	Stepped(Increment)	i64
+trap	9	27	36	Stepped(Increment)	i64
+trap	10	27	41	Stepped(Increment)	i64
+trap	11	35	40	Stepped(Increment)	i64
+trap	12	36	30	Overflow	i64
+trap	13	36	25	Remainder	i64
+trap	14	37	32	Overflow	i64
+trap	15	37	52	Stepped(Increment)	i64
+trap	16	37	61	Stepped(Increment)	i64
+trap	17	52	20	Overflow	i64
+trap	18	53	31	Stepped(Increment)	i64
+trap	19	53	36	Stepped(Increment)	i64
+trap	20	59	31	Compound("+=")	i64
+trap	21	60	33	Stepped(Increment)	i64
+trap	22	60	38	Stepped(Increment)	i64
+trap	23	67	22	Remainder	i64
+trap	24	68	33	Stepped(Decrement)	i64
+trap	25	68	38	Stepped(Increment)	i64
 bindings	43
 binding	0	6	20	Items(boolean)
 binding	1	6	38	i64
@@ -34,42 +34,42 @@ binding	3	8	9	i64
 binding	4	9	12	i64
 binding	5	10	11	i64
 binding	6	11	14	i64
-binding	7	23	19	Items(i64)
-binding	8	23	30	i64
-binding	9	24	7	i64
-binding	10	25	12	i64
-binding	11	33	15	Items(i64)
-binding	12	34	7	i64
-binding	13	35	9	i64
-binding	14	36	12	i64
-binding	15	37	11	i64
-binding	16	38	14	i64
-binding	17	47	18	Items(boolean)
-binding	18	47	36	i64
-binding	19	48	7	i64
-binding	20	49	9	i64
-binding	21	50	12	i64
-binding	22	51	11	i64
-binding	23	52	14	i64
-binding	24	64	19	number
-binding	25	64	30	number
-binding	26	64	41	number
-binding	27	65	7	number
-binding	28	66	9	number
-binding	29	67	12	number
-binding	30	75	18	i64
-binding	31	76	7	i64
-binding	32	77	9	i64
-binding	33	78	9	i64
-binding	34	79	12	i64
-binding	35	87	18	i64
-binding	36	88	7	i64
-binding	37	89	12	i64
-binding	38	90	14	i64
-binding	39	99	15	i64
-binding	40	100	7	i64
-binding	41	101	9	i64
-binding	42	102	12	i64
+binding	7	16	19	Items(i64)
+binding	8	16	30	i64
+binding	9	17	7	i64
+binding	10	18	12	i64
+binding	11	22	15	Items(i64)
+binding	12	23	7	i64
+binding	13	24	9	i64
+binding	14	25	12	i64
+binding	15	26	11	i64
+binding	16	27	14	i64
+binding	17	32	18	Items(boolean)
+binding	18	32	36	i64
+binding	19	33	7	i64
+binding	20	34	9	i64
+binding	21	35	12	i64
+binding	22	36	11	i64
+binding	23	37	14	i64
+binding	24	42	19	number
+binding	25	42	30	number
+binding	26	42	41	number
+binding	27	43	7	number
+binding	28	44	9	number
+binding	29	45	12	number
+binding	30	49	18	i64
+binding	31	50	7	i64
+binding	32	51	9	i64
+binding	33	52	9	i64
+binding	34	53	12	i64
+binding	35	57	18	i64
+binding	36	58	7	i64
+binding	37	59	12	i64
+binding	38	60	14	i64
+binding	39	65	15	i64
+binding	40	66	7	i64
+binding	41	67	9	i64
+binding	42	68	12	i64
 expressions	57
 expression	0	8	32	Member	i64
 expression	1	9	26	Binary	boolean
@@ -79,61 +79,61 @@ expression	4	11	32	Binary	i64
 expression	5	11	43	Binary	boolean
 expression	6	11	52	Step	i64
 expression	7	11	61	Step	i64
-expression	8	25	23	Binary	i64
-expression	9	25	30	Binary	boolean
-expression	10	25	34	Member	i64
-expression	11	25	43	Step	i64
-expression	12	25	48	Step	i64
-expression	13	35	20	Member	i64
-expression	14	36	26	Binary	boolean
-expression	15	36	31	Step	i64
-expression	16	38	31	Binary	boolean
-expression	17	38	36	Step	i64
-expression	18	38	41	Step	i64
-expression	19	49	32	Member	i64
-expression	20	50	26	Binary	boolean
-expression	21	50	40	Step	i64
-expression	22	51	25	Binary	i64
-expression	23	51	30	Binary	i64
-expression	24	52	32	Binary	i64
-expression	25	52	43	Binary	boolean
-expression	26	52	52	Step	i64
-expression	27	52	61	Step	i64
-expression	28	66	27	Binary	number
-expression	29	67	33	Binary	boolean
-expression	30	67	38	Step	number
-expression	31	67	43	Step	number
-expression	32	78	20	Binary	i64
-expression	33	79	26	Binary	boolean
-expression	34	79	31	Step	i64
-expression	35	79	36	Step	i64
-expression	36	89	26	Binary	boolean
-expression	37	89	31	Binary	i64
-expression	38	90	28	Binary	boolean
-expression	39	90	33	Step	i64
-expression	40	90	38	Step	i64
-expression	41	101	22	Binary	i64
-expression	42	102	26	Binary	boolean
-expression	43	102	33	Step	i64
-expression	44	102	38	Step	i64
-expression	45	110	24	Call	i64
-expression	46	110	25	ArrayLit	Items(boolean)
-expression	47	110	77	Call	i64
-expression	48	110	78	ArrayLit	Items(i64)
-expression	49	110	99	Call	i64
-expression	50	110	100	ArrayLit	Items(i64)
-expression	51	111	22	Call	i64
-expression	52	111	23	ArrayLit	Items(boolean)
-expression	53	111	75	Call	number
-expression	54	111	97	Call	i64
-expression	55	111	111	Call	i64
-expression	56	111	122	Call	i64
+expression	8	18	23	Binary	i64
+expression	9	18	30	Binary	boolean
+expression	10	18	34	Member	i64
+expression	11	18	43	Step	i64
+expression	12	18	48	Step	i64
+expression	13	24	20	Member	i64
+expression	14	25	26	Binary	boolean
+expression	15	25	31	Step	i64
+expression	16	27	31	Binary	boolean
+expression	17	27	36	Step	i64
+expression	18	27	41	Step	i64
+expression	19	34	32	Member	i64
+expression	20	35	26	Binary	boolean
+expression	21	35	40	Step	i64
+expression	22	36	25	Binary	i64
+expression	23	36	30	Binary	i64
+expression	24	37	32	Binary	i64
+expression	25	37	43	Binary	boolean
+expression	26	37	52	Step	i64
+expression	27	37	61	Step	i64
+expression	28	44	27	Binary	number
+expression	29	45	33	Binary	boolean
+expression	30	45	38	Step	number
+expression	31	45	43	Step	number
+expression	32	52	20	Binary	i64
+expression	33	53	26	Binary	boolean
+expression	34	53	31	Step	i64
+expression	35	53	36	Step	i64
+expression	36	59	26	Binary	boolean
+expression	37	59	31	Binary	i64
+expression	38	60	28	Binary	boolean
+expression	39	60	33	Step	i64
+expression	40	60	38	Step	i64
+expression	41	67	22	Binary	i64
+expression	42	68	26	Binary	boolean
+expression	43	68	33	Step	i64
+expression	44	68	38	Step	i64
+expression	45	72	24	Call	i64
+expression	46	72	25	ArrayLit	Items(boolean)
+expression	47	72	77	Call	i64
+expression	48	72	78	ArrayLit	Items(i64)
+expression	49	72	99	Call	i64
+expression	50	72	100	ArrayLit	Items(i64)
+expression	51	73	22	Call	i64
+expression	52	73	23	ArrayLit	Items(boolean)
+expression	53	73	75	Call	number
+expression	54	73	97	Call	i64
+expression	55	73	111	Call	i64
+expression	56	73	122	Call	i64
 signatures	8
 signature	0	6	1	"remainder"	Proved(i64)	[("cells", Proved(Items(boolean))), ("width", Proved(i64))]
-signature	1	23	1	"required"	Proved(i64)	[("xs", Proved(Items(i64))), ("k", Proved(i64))]
-signature	2	33	1	"held"	Proved(i64)	[("xs", Proved(Items(i64)))]
-signature	3	47	1	"divisor"	Proved(i64)	[("cells", Proved(Items(boolean))), ("width", Proved(i64))]
-signature	4	64	1	"fraction"	Proved(number)	[("n", Proved(number)), ("x", Proved(number)), ("w", Proved(number))]
-signature	5	75	1	"chained"	Proved(i64)	[("n", Proved(i64))]
-signature	6	87	1	"stepped"	Proved(i64)	[("n", Proved(i64))]
-signature	7	99	1	"down"	Proved(i64)	[("n", Proved(i64))]
+signature	1	16	1	"required"	Proved(i64)	[("xs", Proved(Items(i64))), ("k", Proved(i64))]
+signature	2	22	1	"held"	Proved(i64)	[("xs", Proved(Items(i64)))]
+signature	3	32	1	"divisor"	Proved(i64)	[("cells", Proved(Items(boolean))), ("width", Proved(i64))]
+signature	4	42	1	"fraction"	Proved(number)	[("n", Proved(number)), ("x", Proved(number)), ("w", Proved(number))]
+signature	5	49	1	"chained"	Proved(i64)	[("n", Proved(i64))]
+signature	6	57	1	"stepped"	Proved(i64)	[("n", Proved(i64))]
+signature	7	65	1	"down"	Proved(i64)	[("n", Proved(i64))]

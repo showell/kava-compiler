@@ -6,7 +6,4 @@ function f(xs: i64[]): i64 cost quadratic(xs.length) {
   for (const a of xs) ys = ys.concat(zs);
   return ys.length;
 }
-size f(n) {
-  return [range(n)];
-}
 print_line(`${f([1, 2, 3])}`);

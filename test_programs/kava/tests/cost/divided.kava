@@ -9,19 +9,11 @@ function halved(xs: i64[]): i64 cost linear(xs.length) {
   return s;
 }
 
-size halved(n) {
-  return [range(n)];
-}
-
 function thirds(xs: i64[]): i64 cost linear(xs.length) {
   const third = div_floor(xs.length, 3);
   let s: i64 = 0;
   for (let i: i64 = 0; i < third; ++i) s += xs[i];
   return s;
-}
-
-size thirds(n) {
-  return [range(n)];
 }
 
 print_line(`${halved([4, 5, 6])} ${thirds([7, 8, 9])}`);

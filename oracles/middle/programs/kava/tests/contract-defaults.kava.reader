@@ -75,7 +75,6 @@ loop_bodies	0	{line=22, first=143, past=150}
 sites	1
 sites	0	{index=203, kind=Called("join")}
 cost_claims	0
-sizes	0
 functions	4
 functions	0	{name="q", first=14, past=19}
 functions	1	{name="h", first=26, past=29}

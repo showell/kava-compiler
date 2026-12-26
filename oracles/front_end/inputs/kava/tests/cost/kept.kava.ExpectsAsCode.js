@@ -14,10 +14,6 @@ function counted(xs: i64[]): i64 cost linear(xs.length) {
   return s;
 }
 
-                 
-                    
- 
-
 function first(vs: i64[]): i64 {
   return vs[0];
 }
@@ -30,10 +26,6 @@ function copied(xs: i64[]): i64 cost linear(xs.length) {
   return out.length + t;
 }
 
-                
-                    
- 
-
 function tallied(xs: i64[]): i64 cost linear(xs.length) {
   let n: i64 = 0;
   for (const x of xs) n = n + 1;
@@ -41,9 +33,5 @@ function tallied(xs: i64[]): i64 cost linear(xs.length) {
   for (let i: i64 = 0; i < n; ++i) s += 1;
   return s;
 }
-
-                 
-                    
- 
 
 print_line(`${counted([1, 2, 3])} ${copied([4, 5])} ${tallied([6, 7, 8])}`);

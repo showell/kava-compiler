@@ -114,7 +114,7 @@ n	47	1	Call
 n	48	1	Name
 a	49	1	print_line
 a	49	2	Global	12
-a	49	3	10	1
+a	49	3	7	1
 n	48	2	Single
 n	50	1	Template
 a	51	1	
@@ -123,10 +123,10 @@ n	51	2	Call
 n	52	1	Name
 a	53	1	f
 a	53	2	Local	0	1
-a	53	3	10	15
-a	52	3	10	16
-a	51	3	10	13
-a	48	3	10	11
+a	53	3	7	15
+a	52	3	7	16
+a	51	3	7	13
+a	48	3	7	11
 n	1	scoping	Scoped
 a	54	1	G
 a	54	1	f

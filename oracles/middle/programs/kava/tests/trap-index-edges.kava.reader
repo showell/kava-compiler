@@ -75,7 +75,6 @@ loop_bodies	1	{line=20, first=162, past=174}
 sites	1
 sites	0	{index=66, kind=Called("push")}
 cost_claims	0
-sizes	0
 functions	3
 functions	0	{name="edges", first=16, past=102}
 functions	1	{name="last", first=115, past=122}

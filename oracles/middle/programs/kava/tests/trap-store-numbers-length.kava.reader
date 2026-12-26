@@ -65,7 +65,6 @@ sites	0	{index=75, kind=GrownBy("i")}
 sites	1	{index=124, kind=Called("join")}
 sites	2	{index=140, kind=Called("join")}
 cost_claims	0
-sizes	0
 functions	3
 functions	0	{name="put", first=20, past=32}
 functions	1	{name="doubled", first=45, past=80}

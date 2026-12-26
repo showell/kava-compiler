@@ -11,7 +11,4 @@ function main(xs: i64[]): i64 cost linear(xs.length) {
   function grow() { xs.push(0); return 0; }
 }
 
-              
-                    
- 
 print_line(`${main([1, 2, 3])}`);

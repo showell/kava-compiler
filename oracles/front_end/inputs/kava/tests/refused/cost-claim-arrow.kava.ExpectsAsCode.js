@@ -5,8 +5,4 @@ const total = (xs): i64                        => {
   return s;
 };
 
-               
-                    
- 
-
 print_line(`${total([1, 2])}`);

@@ -1,6 +1,6 @@
 kava-reader 1
 file	"cost-counter-callback.kava"
-strip_edits	8
+strip_edits	7
 strip_edits	0	{start=13, end=20, text=""}
 strip_edits	1	{start=24, end=31, text=""}
 strip_edits	2	{start=32, end=37, text=""}
@@ -8,8 +8,7 @@ strip_edits	3	{start=37, end=60, text=""}
 strip_edits	4	{start=70, end=75, text=""}
 strip_edits	5	{start=120, end=125, text=""}
 strip_edits	6	{start=143, end=148, text=""}
-strip_edits	7	{start=200, end=244, text=""}
-uses	26
+uses	21
 uses	0	{name="f", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=1, column=12, role=Bound, code=Ordinary}
 uses	2	{name="ys", index=9, line=1, column=23, role=Bound, code=Ordinary}
@@ -29,34 +28,25 @@ uses	15	{name="s", index=70, line=5, column=36, role=Updated, code=Ordinary}
 uses	16	{name="s", index=75, line=6, column=10, role=Read, code=Ordinary}
 uses	17	{name="xs", index=77, line=6, column=14, role=Read, code=Ordinary}
 uses	18	{name="length", index=79, line=6, column=17, role=Field, code=Ordinary}
-uses	19	{name="n", index=85, line=8, column=8, role=Bound, code=Ordinary}
-uses	20	{name="range", index=90, line=9, column=11, role=Read, code=Ordinary}
-uses	21	{name="n", index=92, line=9, column=17, role=Read, code=Ordinary}
-uses	22	{name="range", index=95, line=9, column=21, role=Read, code=Ordinary}
-uses	23	{name="n", index=97, line=9, column=27, role=Read, code=Ordinary}
-uses	24	{name="print_line", index=102, line=11, column=1, role=Read, code=Ordinary}
-uses	25	{name="f", index=105, line=11, column=15, role=Read, code=Ordinary}
+uses	19	{name="print_line", index=82, line=8, column=1, role=Read, code=Ordinary}
+uses	20	{name="f", index=85, line=8, column=15, role=Read, code=Ordinary}
 constants	0
 loops	1
 loops	0	{first=54, past=74}
-bodies	3
+bodies	2
 bodies	0	{first=41, past=44}
 bodies	1	{first=25, past=81}
-bodies	2	{first=88, past=101}
 loop_bodies	1
 loop_bodies	0	{line=5, first=70, past=74}
 sites	2
 sites	0	{index=34, kind=Called("for_each")}
 sites	1	{index=70, kind=Grown("s")}
 cost_claims	0
-sizes	1
-sizes	0	"f"
 functions	1
 functions	0	{name="f", first=25, past=81}
-bodies_typed	3
+bodies_typed	2
 bodies_typed	0	{first=41, past=44, typed=false}
 bodies_typed	1	{first=25, past=81, typed=true}
-bodies_typed	2	{first=88, past=101, typed=false}
 drafted	0
 contracts	Proved
 contracted_functions	0

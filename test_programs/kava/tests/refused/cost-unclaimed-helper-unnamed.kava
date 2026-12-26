@@ -6,7 +6,4 @@ function h(g: i64[]): i64 {
 function main(xs: i64[], ys: i64[]): i64 cost linear(xs.length) {
   return h(ys);
 }
-size main(n) {
-  return [range(n).map(() => 1), range(n).map(() => 1)];
-}
 print_line(`${main([1], [2])}`);

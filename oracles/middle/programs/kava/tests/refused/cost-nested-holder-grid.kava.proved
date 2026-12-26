@@ -12,9 +12,9 @@ expressions	7
 expression	0	3	23	ArrayLit	Items(Items(i64))
 expression	1	4	34	Call	i64
 expression	2	6	24	Step	i64
-expression	3	13	19	Call	i64
-expression	4	13	20	ArrayLit	Items(Items(i64))
-expression	5	13	21	ArrayLit	Items(i64)
-expression	6	13	29	ArrayLit	Items(i64)
+expression	3	10	19	Call	i64
+expression	4	10	20	ArrayLit	Items(Items(i64))
+expression	5	10	21	ArrayLit	Items(i64)
+expression	6	10	29	ArrayLit	Items(i64)
 signatures	1
 signature	0	1	1	"main"	Proved(i64)	[("grid", Proved(Items(Items(i64))))]

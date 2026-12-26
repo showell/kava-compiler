@@ -124,24 +124,6 @@ function first_safe(cols: i32[], row: i32, from: i32, n: i32): i32 requires 0 <=
 	return -1;
 }
 
-// is_safe's worst case: n queens below, none attacking the column, so it
-// looks at every one. (The column, n, is off the board, and each queen far
-// to its left: no diagonal reaches it.)
-                 
-                 
-                                               
-                     
- 
-
-// first_safe's worst case: a row with every column attacked, each by the
-// queen in its own column below, so every column is looked at, each past
-// the queens before its attacker.
-                    
-                 
-                                          
-                        
- 
-
 // A copy of an array, its first `count` items, and the texts of a list
 // joined: queens.js's `slice`, `pop` and `join`, written out for wasm,
 // whose arrays have `push` alone (wasm/roc/Arrays.roc).
@@ -444,20 +426,6 @@ function event_numbered(events: Timed[], k: i32): Timed cost linear(events.lengt
 	return timed_of(beat_event("none", []), 0, 1, 1, false, false, [0, 0, 0]);
 }
 
-// The walk's worst case: n events, and the last asked for.
-                        
-                   
-                              
-               
-                                                                  
-                                                           
-                                             
-                                                                
-     
-  
-                        
- 
-
 function plan(): Plan {
 	return PLAN;
 }
@@ -474,13 +442,6 @@ function start_at(starts: number[], looped: number): i32 cost logarithmic(starts
 	}
 	return lo;
 }
-
-// n events a second apart, and a time past the last.
-                  
-                   
-                                            
-                          
- 
 
 function event_at(t: number): At {
 	const P: Plan = plan();

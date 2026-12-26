@@ -231,7 +231,6 @@ sites	2
 sites	0	{index=402, kind=Grown("sum")}
 sites	1	{index=470, kind=Grown("sum")}
 cost_claims	0
-sizes	0
 functions	9
 functions	0	{name="clamp", first=30, past=51}
 functions	1	{name="fill", first=86, past=115}

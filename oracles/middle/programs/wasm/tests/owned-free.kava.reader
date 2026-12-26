@@ -580,7 +580,6 @@ sites	31	{index=1465, kind=GrownBy("check")}
 sites	32	{index=1484, kind=GrownBy("total")}
 sites	33	{index=1501, kind=GrownBy("check")}
 cost_claims	0
-sizes	0
 functions	16
 functions	0	{name="weighed", first=12, past=51}
 functions	1	{name="churn", first=58, past=176}

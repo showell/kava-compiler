@@ -27,7 +27,6 @@ bodies	1	{first=37, past=42}
 loop_bodies	0
 sites	0
 cost_claims	0
-sizes	0
 functions	2
 functions	0	{name="first", first=5, past=18}
 functions	1	{name="plusBase", first=37, past=42}

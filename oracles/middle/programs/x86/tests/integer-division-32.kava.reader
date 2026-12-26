@@ -146,7 +146,6 @@ loop_bodies	11	{line=51, first=276, past=308}
 sites	1
 sites	0	{index=287, kind=GrownBy("sum")}
 cost_claims	0
-sizes	0
 functions	7
 functions	0	{name="near_top", first=6, past=49}
 functions	1	{name="past_top", first=56, past=99}

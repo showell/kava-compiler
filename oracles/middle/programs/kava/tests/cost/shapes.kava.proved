@@ -1,119 +1,119 @@
 kava-proved 1
 traps	11
 trap	0	11	19	Overflow	i64
-trap	1	36	21	Overflow	i64
-trap	2	45	13	Indexed	-
-trap	3	48	27	Compound("+=")	i64
-trap	4	80	12	Overflow	i64
-trap	5	85	39	Stepped(Increment)	i64
-trap	6	85	44	Compound("+=")	i64
-trap	7	103	31	Compound("+=")	i64
-trap	8	114	58	Indexed	-
-trap	9	114	29	Compound("+=")	i64
-trap	10	126	33	Compound("+=")	i64
+trap	1	28	21	Overflow	i64
+trap	2	33	13	Indexed	-
+trap	3	36	27	Compound("+=")	i64
+trap	4	56	12	Overflow	i64
+trap	5	61	39	Stepped(Increment)	i64
+trap	6	61	44	Compound("+=")	i64
+trap	7	71	31	Compound("+=")	i64
+trap	8	78	58	Indexed	-
+trap	9	78	29	Compound("+=")	i64
+trap	10	86	33	Compound("+=")	i64
 bindings	27
 binding	0	9	18	Items(i64)
 binding	1	10	13	Items(i64)
-binding	2	18	23	Items(i64)
-binding	3	30	17	Items(i64)
-binding	4	31	13	Items(i64)
-binding	5	35	17	Items(i64)
-binding	6	43	23	Items(Items(i64))
-binding	7	44	18	Items(i64)
-binding	8	47	7	i64
-binding	9	48	14	Items(i64)
-binding	10	56	23	Items(i64)
-binding	11	58	9	Items(i64)
-binding	12	79	17	Items(i64)
-binding	13	79	27	i64
-binding	14	83	17	Items(i64)
-binding	15	84	7	i64
-binding	16	85	12	i64
-binding	17	101	26	Items(Items(i64))
-binding	18	102	7	i64
-binding	19	103	15	i64
-binding	20	111	25	Items(Items(i64))
-binding	21	112	9	i64
-binding	22	113	7	i64
-binding	23	114	14	Items(i64)
-binding	24	124	26	Items(Items(i64))
-binding	25	125	7	i64
-binding	26	136	23	Items(i64)
+binding	2	14	23	Items(i64)
+binding	3	22	17	Items(i64)
+binding	4	23	13	Items(i64)
+binding	5	27	17	Items(i64)
+binding	6	31	23	Items(Items(i64))
+binding	7	32	18	Items(i64)
+binding	8	35	7	i64
+binding	9	36	14	Items(i64)
+binding	10	40	23	Items(i64)
+binding	11	42	9	Items(i64)
+binding	12	55	17	Items(i64)
+binding	13	55	27	i64
+binding	14	59	17	Items(i64)
+binding	15	60	7	i64
+binding	16	61	12	i64
+binding	17	69	26	Items(Items(i64))
+binding	18	70	7	i64
+binding	19	71	15	i64
+binding	20	75	25	Items(Items(i64))
+binding	21	76	9	i64
+binding	22	77	7	i64
+binding	23	78	14	Items(i64)
+binding	24	84	26	Items(Items(i64))
+binding	25	85	7	i64
+binding	26	92	23	Items(i64)
 expressions	58
 expression	0	10	13	Rest	Items(i64)
 expression	1	11	11	Member	i64
 expression	2	11	19	Binary	i64
 expression	3	11	23	Member	i64
-expression	4	23	12	Member	i64
-expression	5	31	13	Rest	Items(i64)
-expression	6	32	11	Member	i64
-expression	7	36	16	Call	i64
-expression	8	36	21	Binary	i64
-expression	9	36	25	Member	i64
-expression	10	45	13	Index	i64
-expression	11	48	27	Binary	i64
-expression	12	48	37	Call	i64
-expression	13	58	20	ArrayLit	Items(i64)
-expression	14	59	11	Member	i64
-expression	15	80	12	Binary	i64
-expression	16	80	15	Member	i64
-expression	17	85	26	Binary	boolean
-expression	18	85	30	Member	i64
-expression	19	85	39	Step	i64
-expression	20	85	44	Binary	i64
-expression	21	85	55	Call	i64
-expression	22	85	62	Member	i64
-expression	23	103	31	Binary	i64
-expression	24	114	29	Binary	i64
-expression	25	114	39	Member	i64
-expression	26	114	47	Binary	boolean
-expression	27	114	58	Index	i64
-expression	28	126	33	Binary	i64
-expression	29	138	12	Member	i64
-expression	30	146	18	Call	i64
-expression	31	146	19	ArrayLit	Items(Items(i64))
-expression	32	146	20	ArrayLit	Items(i64)
-expression	33	146	24	ArrayLit	Items(i64)
-expression	34	147	15	Call	i64
-expression	35	147	16	ArrayLit	Items(i64)
-expression	36	148	18	Call	i64
-expression	37	148	19	ArrayLit	Items(Items(i64))
-expression	38	148	20	ArrayLit	Items(i64)
-expression	39	148	24	ArrayLit	Items(i64)
-expression	40	149	17	Call	i64
-expression	41	149	18	ArrayLit	Items(Items(i64))
-expression	42	149	19	ArrayLit	Items(i64)
-expression	43	149	23	ArrayLit	Items(i64)
-expression	44	150	10	Call	i64
-expression	45	150	11	ArrayLit	Items(i64)
-expression	46	151	15	Call	i64
-expression	47	151	16	ArrayLit	Items(i64)
-expression	48	152	9	Call	i64
-expression	49	152	10	ArrayLit	Items(i64)
-expression	50	153	15	Call	i64
-expression	51	153	16	ArrayLit	Items(Items(i64))
-expression	52	153	17	ArrayLit	Items(i64)
-expression	53	153	25	ArrayLit	Items(i64)
-expression	54	154	15	Call	i64
-expression	55	154	16	ArrayLit	Items(i64)
-expression	56	156	9	Call	i64
-expression	57	156	10	ArrayLit	Items(i64)
+expression	4	19	12	Member	i64
+expression	5	23	13	Rest	Items(i64)
+expression	6	24	11	Member	i64
+expression	7	28	16	Call	i64
+expression	8	28	21	Binary	i64
+expression	9	28	25	Member	i64
+expression	10	33	13	Index	i64
+expression	11	36	27	Binary	i64
+expression	12	36	37	Call	i64
+expression	13	42	20	ArrayLit	Items(i64)
+expression	14	43	11	Member	i64
+expression	15	56	12	Binary	i64
+expression	16	56	15	Member	i64
+expression	17	61	26	Binary	boolean
+expression	18	61	30	Member	i64
+expression	19	61	39	Step	i64
+expression	20	61	44	Binary	i64
+expression	21	61	55	Call	i64
+expression	22	61	62	Member	i64
+expression	23	71	31	Binary	i64
+expression	24	78	29	Binary	i64
+expression	25	78	39	Member	i64
+expression	26	78	47	Binary	boolean
+expression	27	78	58	Index	i64
+expression	28	86	33	Binary	i64
+expression	29	94	12	Member	i64
+expression	30	98	18	Call	i64
+expression	31	98	19	ArrayLit	Items(Items(i64))
+expression	32	98	20	ArrayLit	Items(i64)
+expression	33	98	24	ArrayLit	Items(i64)
+expression	34	99	15	Call	i64
+expression	35	99	16	ArrayLit	Items(i64)
+expression	36	100	18	Call	i64
+expression	37	100	19	ArrayLit	Items(Items(i64))
+expression	38	100	20	ArrayLit	Items(i64)
+expression	39	100	24	ArrayLit	Items(i64)
+expression	40	101	17	Call	i64
+expression	41	101	18	ArrayLit	Items(Items(i64))
+expression	42	101	19	ArrayLit	Items(i64)
+expression	43	101	23	ArrayLit	Items(i64)
+expression	44	102	10	Call	i64
+expression	45	102	11	ArrayLit	Items(i64)
+expression	46	103	15	Call	i64
+expression	47	103	16	ArrayLit	Items(i64)
+expression	48	104	9	Call	i64
+expression	49	104	10	ArrayLit	Items(i64)
+expression	50	105	15	Call	i64
+expression	51	105	16	ArrayLit	Items(Items(i64))
+expression	52	105	17	ArrayLit	Items(i64)
+expression	53	105	25	ArrayLit	Items(i64)
+expression	54	106	15	Call	i64
+expression	55	106	16	ArrayLit	Items(i64)
+expression	56	108	9	Call	i64
+expression	57	108	10	ArrayLit	Items(i64)
 signatures	18
 signature	0	9	1	"rest_of"	Proved(i64)	[("xs", Proved(Items(i64)))]
-signature	1	18	1	"rows_by_name"	Proved(i64)	[("xs", Proved(Items(i64)))]
-signature	2	20	15	""	Unknown	[("r", Unknown)]
-signature	3	30	1	"copied"	Proved(i64)	[("g", Proved(Items(i64)))]
-signature	4	35	1	"copies"	Proved(i64)	[("xs", Proved(Items(i64)))]
-signature	5	43	1	"nested_first"	Proved(i64)	[("grid", Proved(Items(Items(i64))))]
-signature	6	44	3	"first"	Proved(i64)	[("r", Proved(Items(i64)))]
-signature	7	56	1	"object_named"	Proved(i64)	[("xs", Proved(Items(i64)))]
-signature	8	66	1	"head"	Unknown	[("xs", Unknown)]
-signature	9	71	1	"first_item"	Unknown	[("xs", Unknown)]
-signature	10	79	1	"passed"	Proved(i64)	[("a", Proved(Items(i64))), ("c", Proved(i64))]
-signature	11	83	1	"passes"	Proved(i64)	[("xs", Proved(Items(i64)))]
-signature	12	93	1	"given"	Unknown	[("xs", Unknown), ("c", Unknown)]
-signature	13	101	1	"literal_default"	Proved(i64)	[("grid", Proved(Items(Items(i64))))]
-signature	14	111	1	"tested_default"	Proved(i64)	[("grid", Proved(Items(Items(i64))))]
-signature	15	124	1	"unnamed_default"	Proved(i64)	[("grid", Proved(Items(Items(i64))))]
-signature	16	136	1	"unnamed_rest"	Proved(i64)	[("xs", Proved(Items(i64)))]
-signature	17	159	1	"print_untyped"	Unknown	[("values", Unknown)]
+signature	1	14	1	"rows_by_name"	Proved(i64)	[("xs", Proved(Items(i64)))]
+signature	2	16	15	""	Unknown	[("r", Unknown)]
+signature	3	22	1	"copied"	Proved(i64)	[("g", Proved(Items(i64)))]
+signature	4	27	1	"copies"	Proved(i64)	[("xs", Proved(Items(i64)))]
+signature	5	31	1	"nested_first"	Proved(i64)	[("grid", Proved(Items(Items(i64))))]
+signature	6	32	3	"first"	Proved(i64)	[("r", Proved(Items(i64)))]
+signature	7	40	1	"object_named"	Proved(i64)	[("xs", Proved(Items(i64)))]
+signature	8	46	1	"head"	Unknown	[("xs", Unknown)]
+signature	9	51	1	"first_item"	Unknown	[("xs", Unknown)]
+signature	10	55	1	"passed"	Proved(i64)	[("a", Proved(Items(i64))), ("c", Proved(i64))]
+signature	11	59	1	"passes"	Proved(i64)	[("xs", Proved(Items(i64)))]
+signature	12	65	1	"given"	Unknown	[("xs", Unknown), ("c", Unknown)]
+signature	13	69	1	"literal_default"	Proved(i64)	[("grid", Proved(Items(Items(i64))))]
+signature	14	75	1	"tested_default"	Proved(i64)	[("grid", Proved(Items(Items(i64))))]
+signature	15	84	1	"unnamed_default"	Proved(i64)	[("grid", Proved(Items(Items(i64))))]
+signature	16	92	1	"unnamed_rest"	Proved(i64)	[("xs", Proved(Items(i64)))]
+signature	17	111	1	"print_untyped"	Unknown	[("values", Unknown)]

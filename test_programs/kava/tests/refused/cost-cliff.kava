@@ -5,7 +5,3 @@ function dedupe(xs: string[]): string[] cost linear(xs.length) {
   }
   return out;
 }
-
-size dedupe(n) {
-  return [range(n).map((i) => "w" + i)];
-}

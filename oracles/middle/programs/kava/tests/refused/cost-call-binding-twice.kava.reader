@@ -1,6 +1,6 @@
 kava-reader 1
 file	"cost-call-binding-twice.kava"
-strip_edits	14
+strip_edits	13
 strip_edits	0	{start=153, end=158, text=""}
 strip_edits	1	{start=159, end=164, text=""}
 strip_edits	2	{start=196, end=201, text=""}
@@ -14,8 +14,7 @@ strip_edits	9	{start=357, end=362, text=""}
 strip_edits	10	{start=362, end=385, text=""}
 strip_edits	11	{start=395, end=400, text=""}
 strip_edits	12	{start=418, end=423, text=""}
-strip_edits	13	{start=505, end=542, text=""}
-uses	36
+uses	33
 uses	0	{name="helper", index=1, line=3, column=10, role=Bound, code=Ordinary}
 uses	1	{name="n", index=3, line=3, column=17, role=Bound, code=Ordinary}
 uses	2	{name="g", index=11, line=4, column=10, role=Read, code=Ordinary}
@@ -47,21 +46,17 @@ uses	27	{name="xs", index=121, line=19, column=12, role=Read, code=Ordinary}
 uses	28	{name="length", index=123, line=19, column=15, role=Field, code=Ordinary}
 uses	29	{name="helper", index=126, line=19, column=25, role=Read, code=Ordinary}
 uses	30	{name="s", index=133, line=21, column=10, role=Read, code=Ordinary}
-uses	31	{name="n", index=139, line=24, column=11, role=Bound, code=Ordinary}
-uses	32	{name="range", index=144, line=25, column=11, role=Read, code=Ordinary}
-uses	33	{name="n", index=146, line=25, column=17, role=Read, code=Ordinary}
-uses	34	{name="print_line", index=151, line=27, column=1, role=Read, code=Ordinary}
-uses	35	{name="main", index=154, line=27, column=15, role=Read, code=Ordinary}
+uses	31	{name="print_line", index=136, line=24, column=1, role=Read, code=Ordinary}
+uses	32	{name="main", index=139, line=24, column=15, role=Read, code=Ordinary}
 constants	0
 loops	2
 loops	0	{first=48, past=68}
 loops	1	{first=98, past=132}
-bodies	5
+bodies	4
 bodies	0	{first=26, past=29}
 bodies	1	{first=10, past=30}
 bodies	2	{first=41, past=71}
 bodies	3	{first=91, past=135}
-bodies	4	{first=142, past=150}
 loop_bodies	2
 loop_bodies	0	{line=12, first=64, past=68}
 loop_bodies	1	{line=18, first=116, past=132}
@@ -69,19 +64,16 @@ sites	2
 sites	0	{index=64, kind=Grown("t")}
 sites	1	{index=117, kind=Grown("s")}
 cost_claims	0
-sizes	1
-sizes	0	"main"
 functions	4
 functions	0	{name="g", first=26, past=29}
 functions	1	{name="helper", first=10, past=30}
 functions	2	{name="g", first=41, past=71}
 functions	3	{name="main", first=91, past=135}
-bodies_typed	5
+bodies_typed	4
 bodies_typed	0	{first=26, past=29, typed=true}
 bodies_typed	1	{first=10, past=30, typed=true}
 bodies_typed	2	{first=41, past=71, typed=true}
 bodies_typed	3	{first=91, past=135, typed=true}
-bodies_typed	4	{first=142, past=150, typed=false}
 drafted	0
 contracts	Proved
 contracted_functions	0

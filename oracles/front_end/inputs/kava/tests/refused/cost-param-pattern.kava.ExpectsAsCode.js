@@ -8,7 +8,4 @@ function main(xs: string, ys: i64[]): i64 cost linear(ys.length) {
   h(xs); return ys.length;
 }
 
-              
-                                                
- 
 print_line(`${main("ab", [3])}`);

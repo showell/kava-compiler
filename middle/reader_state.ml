@@ -7,7 +7,6 @@ type building = {
   loop_bodies : Reader_facts.loop_body list;
   sites : Reader_facts.charged_site list;
   cost_claims : Reader_facts.costed list;
-  sized_functions : string list;
   declared_functions : Reader_facts.declared_function list;
   bodies_typed : Reader_facts.typed_body list;
   owned_results : int list;
@@ -23,7 +22,7 @@ let nothing_built =
   {
     strip_cuts = []; uses = []; constants = [];
     loops = []; bodies = []; loop_bodies = []; sites = []; cost_claims = [];
-    sized_functions = []; declared_functions = []; bodies_typed = [];
+    declared_functions = []; bodies_typed = [];
     owned_results = []; drafted = []; contracted_functions = []; typed_names = []; signatures = []; typed_parameters = [];
     expect_keywords = [];
   }
@@ -36,14 +35,13 @@ type t = {
   mutable at : Tokens.index;
   mutable code : Reader_facts.code;
   mutable function_depth : int;
-  mutable is_cut_from_tree : bool;
   mutable building : building;
 }
 
 exception Refused of Refusal.t
 
 let create ~file ~text tokens aliases =
-  { file; text; tokens; aliases; at = Tokens.first; code = Ordinary; function_depth = 0; is_cut_from_tree = false; building = nothing_built }
+  { file; text; tokens; aliases; at = Tokens.first; code = Ordinary; function_depth = 0; building = nothing_built }
 
 let file st = st.file
 let text st = st.text
@@ -94,12 +92,7 @@ let with_code st code read =
   st.code <- code;
   Fun.protect ~finally:(fun () -> st.code <- before) read
 
-let cut_from_tree st read =
-  let before = st.is_cut_from_tree in
-  st.is_cut_from_tree <- true;
-  Fun.protect ~finally:(fun () -> st.is_cut_from_tree <- before) read
-
-let is_out_of_tree st : bool = st.is_cut_from_tree || st.code <> Ordinary
+let is_out_of_tree st : bool = st.code <> Ordinary
 
 let building st = st.building
 let record st change = st.building <- change st.building
@@ -146,12 +139,11 @@ let close_frame st =
   st.function_depth <- st.function_depth - 1
 
 let speculating st read =
-  let at = st.at and code = st.code and function_depth = st.function_depth and is_cut_from_tree = st.is_cut_from_tree and building = st.building in
+  let at = st.at and code = st.code and function_depth = st.function_depth and building = st.building in
   let outcome = match read () with value -> Ok value | exception Refused refusal -> Error refusal in
   st.at <- at;
   st.code <- code;
   st.function_depth <- function_depth;
-  st.is_cut_from_tree <- is_cut_from_tree;
   st.building <- building;
   outcome
 
@@ -161,7 +153,7 @@ let facts st : Reader_facts.t =
     file = st.file; tokens = st.tokens; text = st.text; aliases = st.aliases; strip_cuts = List.rev b.strip_cuts;
     uses = List.rev b.uses; constants = List.rev b.constants;    loops = List.rev b.loops; bodies = List.rev b.bodies; loop_bodies = List.rev b.loop_bodies;
     sites = List.rev b.sites; cost_claims = List.rev b.cost_claims;
-    sized_functions = List.rev b.sized_functions; declared_functions = List.rev b.declared_functions;
+    declared_functions = List.rev b.declared_functions;
     bodies_typed = List.rev b.bodies_typed;
     owned_results = List.rev b.owned_results; drafted = List.rev b.drafted;
     contracted_functions = List.rev b.contracted_functions; typed_names = List.rev b.typed_names; signatures = List.rev b.signatures;

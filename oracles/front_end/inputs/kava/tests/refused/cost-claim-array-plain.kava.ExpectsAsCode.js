@@ -6,8 +6,4 @@ function total(xs: i64[]): i64 cost linear(xs) {
   return s;
 }
 
-               
-                    
- 
-
 print_line(`${total([1, 2])}`);

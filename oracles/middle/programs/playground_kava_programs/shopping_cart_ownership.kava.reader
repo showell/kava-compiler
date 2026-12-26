@@ -73,7 +73,6 @@ sites	2
 sites	0	{index=19, kind=Called("push")}
 sites	1	{index=95, kind=Grown("receipt")}
 cost_claims	0
-sizes	0
 functions	3
 functions	0	{name="add", first=17, past=24}
 functions	1	{name="count", first=42, past=68}

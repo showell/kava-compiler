@@ -9,19 +9,11 @@ function total(vs: i64[]): i64 cost linear(vs.length) {
   return s;
 }
 
-               
-                    
- 
-
 function wrapped(xs: i64[]): i64 cost linear(xs.length) {
   let s: i64 = 0;
   for (const x of (xs)) s += x;
   return s + (xs).index_of(3) + total((xs));
 }
-
-                 
-                    
- 
 
 function reassigned(xs: i64[]): i64 cost linear(xs.length) {
   let zs = xs;
@@ -31,10 +23,6 @@ function reassigned(xs: i64[]): i64 cost linear(xs.length) {
   return s;
 }
 
-                    
-                    
- 
-
 function counted(xs: i64[]): i64 cost linear(xs.length) {
   let n: i64 = 0;
   for (const x of xs) ++n;
@@ -43,19 +31,11 @@ function counted(xs: i64[]): i64 cost linear(xs.length) {
   return s;
 }
 
-                 
-                    
- 
-
 function scan(k: i32): i32 requires 0 <= k cost linear(k) {
   let t: i32 = 0;
   for (let i: i32 = 0; i < k; ++i) ++t;
   return t;
 }
-
-              
-             
- 
 
 function rows(k: i32, n: i32): i32 requires 0 <= k && k <= n cost quadratic(n) {
   function twice(j: i32): i32 {
@@ -65,9 +45,5 @@ function rows(k: i32, n: i32): i32 requires 0 <= k && k <= n cost quadratic(n) {
   for (let j: i32 = 0; j < n; ++j) t += scan(k);
   return twice(t);
 }
-
-              
-                
- 
 
 print_line(`${wrapped([1, 2, 3])} ${reassigned([4, 5])} ${counted([6, 7])} ${scan(3)} ${rows(2, 4)}`);

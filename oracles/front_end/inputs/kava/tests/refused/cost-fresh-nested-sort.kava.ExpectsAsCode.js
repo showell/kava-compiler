@@ -6,7 +6,4 @@ function f(xs: i64[]): i64 cost quadratic(xs.length) {
   ys.sort((p, q) => p - q);
   return ys[0];
 }
-           
-                    
- 
 print_line(`${f([1, 2, 3])}`);

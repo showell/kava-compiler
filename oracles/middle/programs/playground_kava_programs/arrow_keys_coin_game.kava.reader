@@ -90,7 +90,6 @@ sites	2
 sites	0	{index=109, kind=Grown("px")}
 sites	1	{index=131, kind=Grown("py")}
 cost_claims	0
-sizes	0
 functions	2
 functions	0	{name="random", first=36, past=51}
 functions	1	{name="frame", first=91, past=278}

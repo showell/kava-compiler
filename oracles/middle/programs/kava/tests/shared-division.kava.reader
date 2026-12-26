@@ -86,7 +86,6 @@ loop_bodies	0
 sites	1
 sites	0	{index=78, kind=GrownBy("x")}
 cost_claims	0
-sizes	0
 functions	3
 functions	0	{name="split", first=14, past=42}
 functions	1	{name="rewritten", first=57, past=98}

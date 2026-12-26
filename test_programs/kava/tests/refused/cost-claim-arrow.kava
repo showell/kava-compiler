@@ -5,8 +5,4 @@ const total = (xs): i64 cost linear(xs.length) => {
   return s;
 };
 
-size total(n) {
-  return [range(n)];
-}
-
 print_line(`${total([1, 2])}`);

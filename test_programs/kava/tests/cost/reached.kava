@@ -19,10 +19,6 @@ function f(xs: i64[]): i64 cost linear(xs.length) {
   }
 }
 
-size f(n) {
-  return [range(n)];
-}
-
 function peek(p: i64[]): i64 {
   return p.length;
 }
@@ -32,10 +28,6 @@ function g(a: i64[], b: i64[]): i64 cost linear(a.length) {
   let s: i64 = 0;
   for (let i: i64 = 0; i < a.length; ++i) s += c.length + peek(b);
   return s;
-}
-
-size g(n) {
-  return [range(n), [1]];
 }
 
 function note(p: i64, rest: i64[]): i64 {
@@ -52,10 +44,6 @@ function h(xs: i64[]): i64 cost linear(xs.length) {
     s += holder[0] + note(0, [1]) + copy.length;
   }
   return s;
-}
-
-size h(n) {
-  return [range(n)];
 }
 
 print_line(`${f([1, 2])} ${g([3, 4], [5])} ${h([6, 7])}`);

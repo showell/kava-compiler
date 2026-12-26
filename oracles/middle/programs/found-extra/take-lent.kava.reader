@@ -21,7 +21,6 @@ loop_bodies	0
 sites	1
 sites	0	{index=10, kind=Called("take")}
 cost_claims	0
-sizes	0
 functions	1
 functions	0	{name="first", first=7, past=15}
 bodies_typed	1

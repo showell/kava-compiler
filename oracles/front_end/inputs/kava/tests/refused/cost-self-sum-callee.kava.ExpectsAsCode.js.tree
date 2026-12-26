@@ -97,9 +97,9 @@ n	34	cost_size	Member
 n	36	1	Name
 a	37	1	xs
 a	37	2	Local	0	0
-a	37	3	9	40
+a	37	3	6	40
 a	36	2	length
-a	36	3	9	42
+a	36	3	6	42
 a	34	names	xs
 a	34	names	n
 n	34	statements	Declare
@@ -109,17 +109,17 @@ n	39	pattern	Leaf
 n	40	1	ToName
 a	41	1	n
 a	41	2	Local	0	1
-a	41	3	10	7
+a	41	3	7	7
 a	39	written	i64
 n	39	init	Initialized
 n	42	1	Member
 n	43	1	Name
 a	44	1	xs
 a	44	2	Local	0	0
-a	44	3	10	16
+a	44	3	7	16
 a	43	2	length
-a	43	3	10	18
-a	39	at	10	7
+a	43	3	7	18
+a	39	at	7	7
 n	34	statements	ForOf
 n	45	1	ForOfLoop
 a	46	binding	Const
@@ -127,18 +127,18 @@ n	46	pattern	Leaf
 n	47	1	ToName
 a	48	1	x
 a	48	2	Local	0	0
-a	48	3	11	14
+a	48	3	8	14
 a	46	names	x
 n	46	iterable	Name
 a	49	1	xs
 a	49	2	Local	0	0
-a	49	3	11	19
+a	49	3	8	19
 n	46	body	Expression
 n	50	1	Assign
 n	51	1	ToName
 a	52	1	n
 a	52	2	Local	1	1
-a	52	3	11	23
+a	52	3	8	23
 a	51	2	Set
 n	51	3	Binary
 a	53	1	Add
@@ -146,38 +146,38 @@ n	53	2	Member
 n	54	1	Name
 a	55	1	xs
 a	55	2	Local	1	0
-a	55	3	11	27
+a	55	3	8	27
 a	54	2	length
-a	54	3	11	29
+a	54	3	8	29
 n	53	3	Name
 a	56	1	n
 a	56	2	Local	1	1
-a	56	3	11	39
-a	53	4	11	37
-a	51	4	11	23
+a	56	3	8	39
+a	53	4	8	37
+a	51	4	8	23
 a	46	capture	CapturesNothing
-a	46	at	11	14
+a	46	at	8	14
 n	34	statements	Return
 n	57	1	Call
 n	58	1	Name
 a	59	1	scan
 a	59	2	Local	1	0
-a	59	3	12	10
+a	59	3	9	10
 n	58	2	Single
 n	60	1	Name
 a	61	1	n
 a	61	2	Local	0	1
-a	61	3	12	15
-a	58	3	12	14
+a	61	3	9	15
+a	58	3	9	14
 a	34	capture	CapturesNothing
-a	34	at	9	1
+a	34	at	6	1
 a	33	2	Local	0	1
 n	1	statements	Expression
 n	62	1	Call
 n	63	1	Name
 a	64	1	print_line
 a	64	2	Global	12
-a	64	3	17	1
+a	64	3	11	1
 n	63	2	Single
 n	65	1	Template
 a	66	1	
@@ -186,7 +186,7 @@ n	66	2	Call
 n	67	1	Name
 a	68	1	f
 a	68	2	Local	0	1
-a	68	3	17	15
+a	68	3	11	15
 n	67	2	Single
 n	69	1	ArrayLit
 n	70	1	Single
@@ -201,10 +201,10 @@ n	70	1	Single
 n	75	1	Number
 a	76	1	4008000000000000
 a	76	2	Integer
-a	70	2	17	17
-a	67	3	17	16
-a	66	3	17	13
-a	63	3	17	11
+a	70	2	11	17
+a	67	3	11	16
+a	66	3	11	13
+a	63	3	11	11
 n	1	scoping	Scoped
 a	77	1	scan
 a	77	1	f

@@ -105,7 +105,6 @@ bodies	2	{first=346, past=355}
 loop_bodies	0
 sites	0
 cost_claims	0
-sizes	0
 functions	3
 functions	0	{name="all", first=14, past=33}
 functions	1	{name="least", first=322, past=331}

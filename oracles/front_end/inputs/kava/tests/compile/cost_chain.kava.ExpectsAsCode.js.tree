@@ -100,9 +100,9 @@ n	35	cost_size	Member
 n	37	1	Name
 a	38	1	xs
 a	38	2	Local	0	0
-a	38	3	29	46
+a	38	3	23	46
 a	37	2	length
-a	37	3	29	48
+a	37	3	23	48
 a	35	names	xs
 a	35	names	hits
 n	35	statements	Declare
@@ -112,13 +112,13 @@ n	40	pattern	Leaf
 n	41	1	ToName
 a	42	1	hits
 a	42	2	Local	0	1
-a	42	3	30	7
+a	42	3	24	7
 a	40	written	i32
 n	40	init	Initialized
 n	43	1	Number
 a	44	1	0000000000000000
 a	44	2	Integer
-a	40	at	30	7
+a	40	at	24	7
 n	35	statements	ForOf
 n	45	1	ForOfLoop
 a	46	binding	Const
@@ -126,12 +126,12 @@ n	46	pattern	Leaf
 n	47	1	ToName
 a	48	1	x
 a	48	2	Local	0	0
-a	48	3	31	14
+a	48	3	25	14
 a	46	names	x
 n	46	iterable	Name
 a	49	1	xs
 a	49	2	Local	0	0
-a	49	3	31	19
+a	49	3	25	19
 n	46	body	BlockStatement
 n	50	1	Block
 n	51	statements	If
@@ -140,62 +140,62 @@ a	53	1	Greater
 n	53	2	Name
 a	54	1	x
 a	54	2	Local	0	0
-a	54	3	32	9
+a	54	3	26	9
 n	53	3	Number
 a	55	1	4008000000000000
 a	55	2	Integer
-a	53	4	32	11
+a	53	4	26	11
 n	52	2	Expression
 n	56	1	Assign
 n	57	1	ToName
 a	58	1	hits
 a	58	2	Local	1	1
-a	58	3	32	16
+a	58	3	26	16
 a	57	2	Set
 n	57	3	Binary
 a	59	1	Add
 n	59	2	Name
 a	60	1	hits
 a	60	2	Local	1	1
-a	60	3	32	23
+a	60	3	26	23
 n	59	3	Number
 a	61	1	3ff0000000000000
 a	61	2	Integer
-a	59	4	32	28
-a	57	4	32	16
+a	59	4	26	28
+a	57	4	26	16
 n	52	3	Empty
 n	51	scoping	Unscoped
 a	51	capture	CapturesNothing
 a	46	capture	CapturesNothing
-a	46	at	31	14
+a	46	at	25	14
 n	35	statements	Return
 n	64	1	Binary
 a	65	1	Add
 n	65	2	Name
 a	66	1	hits
 a	66	2	Local	0	1
-a	66	3	34	10
+a	66	3	28	10
 n	65	3	Call
 n	67	1	Name
 a	68	1	chain_J
 a	68	2	Undeclared
-a	68	3	34	17
+a	68	3	28	17
 n	67	2	Single
 n	69	1	Name
 a	70	1	xs
 a	70	2	Local	0	0
-a	70	3	34	25
-a	67	3	34	24
-a	65	4	34	15
+a	70	3	28	25
+a	67	3	28	24
+a	65	4	28	15
 a	35	capture	CapturesNothing
-a	35	at	29	1
+a	35	at	23	1
 a	34	2	Local	0	1
 n	1	statements	Expression
 n	71	1	Call
 n	72	1	Name
 a	73	1	print_line
 a	73	2	Global	12
-a	73	3	44	1
+a	73	3	32	1
 n	72	2	Single
 n	74	1	Template
 a	75	1	
@@ -204,7 +204,7 @@ n	75	2	Call
 n	76	1	Name
 a	77	1	chain_N
 a	77	2	Undeclared
-a	77	3	44	15
+a	77	3	32	15
 n	76	2	Single
 n	78	1	ArrayLit
 n	79	1	Single
@@ -219,10 +219,10 @@ n	79	1	Single
 n	84	1	Number
 a	85	1	4022000000000000
 a	85	2	Integer
-a	79	2	44	23
-a	76	3	44	22
-a	75	3	44	13
-a	72	3	44	11
+a	79	2	32	23
+a	76	3	32	22
+a	75	3	32	13
+a	72	3	32	11
 n	1	scoping	Scoped
 a	86	1	chain_0
 a	86	1	chain_K

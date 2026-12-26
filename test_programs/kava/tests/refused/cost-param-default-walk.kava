@@ -4,17 +4,10 @@ function h(a, k = a.index_of("x")) cost constant {
   return k;
 }
 
-size h(n) {
-  return ["w".repeat(n)];
-}
-
 function main(xs: string[]): i64 cost linear(xs.length) {
   let t: i64 = 0;
   for (const s of xs) { h(s); ++t; }
   return t;
 }
 
-size main(n) {
-  return [range(n).map(() => "w")];
-}
 print_line(`${main(["a", "b"])}`);

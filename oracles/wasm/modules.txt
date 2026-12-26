@@ -1,10 +1,10 @@
 oracles/wasm/programs/benchmark_kava_programs/fibonacci_bignum.kava	24958 bytes, md5 48e4eeb285f41aea42e11d74a453a25f
 oracles/wasm/programs/benchmark_kava_programs/nibble_machine.kava	23682 bytes, md5 bbf65751e934693a9823533fde5a4f80
 oracles/wasm/programs/benchmark_kava_programs/rocco.kava	34841 bytes, md5 e7e90c121aa1d1c11486f948dc0beb3f
-oracles/wasm/programs/benchmark_kava_programs/squares_race.kava	24384 bytes, md5 09a8d710bb7eeac24ba3afd05699a949
-oracles/wasm/programs/canvas/campfire_digest.kava	173937 bytes, md5 f7613d2154a77a63a2fc26b863d1678d
-oracles/wasm/programs/canvas/corner_digest.kava	303451 bytes, md5 ceea64a432a0ddb1a9d5ffc06b44b482
-oracles/wasm/programs/canvas/queens_digest.kava	80196 bytes, md5 55a8f91be97ec084b04d551c61c45101
+oracles/wasm/programs/benchmark_kava_programs/squares_race.kava	24374 bytes, md5 d40d2163b59ace65b0d578228f0f60ea
+oracles/wasm/programs/canvas/campfire_digest.kava	173937 bytes, md5 960717eeef52541b2dd802d258727cfc
+oracles/wasm/programs/canvas/corner_digest.kava	303451 bytes, md5 9db9465cd9b46b6315f56c8a2901d341
+oracles/wasm/programs/canvas/queens_digest.kava	80188 bytes, md5 411b3ae1381b24fc79796f615ec3ee81
 oracles/wasm/programs/kava/tests/wasm/array-arguments.kava	20300 bytes, md5 3f96590c7fc9962d567c4b9d933a9749
 oracles/wasm/programs/kava/tests/wasm/array-booleans.kava	20149 bytes, md5 73b53a6cfc40e868398427924d976bb9
 oracles/wasm/programs/kava/tests/wasm/array-bytes.kava	22816 bytes, md5 7da8febd0a38ccc69f1ccf5111ca0e88
@@ -168,7 +168,7 @@ oracles/wasm/programs/wasm/tests/owned-result-bound.kava	19006 bytes, md5 31cd2f
 oracles/wasm/programs/wasm/tests/owned-walk-exits.kava	20523 bytes, md5 931acecd827f37e2cc5854d7b8fde96b
 oracles/wasm/programs/wasm/tests/owned-walk-inlined-break.kava	18783 bytes, md5 5d1ad0ced734928ab31caa1347ad3370
 oracles/wasm/programs/wasm/tests/owned-walked-reassigned.kava	18911 bytes, md5 cf5a7da9c46248996ab183317f87ed3f
-oracles/wasm/programs/wasm/tests/pose_tree.kava	24477 bytes, md5 93e430ecbf9acc840a131bae3d2b3011
+oracles/wasm/programs/wasm/tests/pose_tree.kava	24477 bytes, md5 9a3260503f7987400bd90b71427a0ddc
 oracles/wasm/programs/wasm/tests/print-i64-edges.kava	17368 bytes, md5 c36e86251ae7dbd503bfa4afd6348255
 oracles/wasm/programs/wasm/tests/print-order.kava	17286 bytes, md5 57fab3a476cc589a2e4eeefda0da51a3
 oracles/wasm/programs/wasm/tests/push-held.kava	23173 bytes, md5 d8d2bee134822731692e44533b586572

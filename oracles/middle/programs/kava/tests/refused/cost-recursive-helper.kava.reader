@@ -1,14 +1,13 @@
 kava-reader 1
 file	"cost-recursive-helper.kava"
-strip_edits	7
+strip_edits	6
 strip_edits	0	{start=16, end=21, text=""}
 strip_edits	1	{start=22, end=27, text=""}
 strip_edits	2	{start=93, end=100, text=""}
 strip_edits	3	{start=101, end=106, text=""}
 strip_edits	4	{start=106, end=129, text=""}
 strip_edits	5	{start=142, end=147, text=""}
-strip_edits	6	{start=198, end=238, text=""}
-uses	18
+uses	15
 uses	0	{name="depth", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="n", index=3, line=1, column=16, role=Bound, code=Ordinary}
 uses	2	{name="n", index=11, line=2, column=10, role=Read, code=Ordinary}
@@ -24,27 +23,20 @@ uses	11	{name="depth", index=55, line=7, column=10, role=Read, code=Ordinary}
 uses	12	{name="xs", index=57, line=7, column=16, role=Read, code=Ordinary}
 uses	13	{name="length", index=59, line=7, column=19, role=Field, code=Ordinary}
 uses	14	{name="most", index=63, line=8, column=10, role=Read, code=Ordinary}
-uses	15	{name="n", index=69, line=11, column=14, role=Bound, code=Ordinary}
-uses	16	{name="range", index=74, line=12, column=11, role=Read, code=Ordinary}
-uses	17	{name="n", index=76, line=12, column=17, role=Read, code=Ordinary}
 constants	0
 loops	0
-bodies	3
+bodies	2
 bodies	0	{first=10, past=26}
 bodies	1	{first=46, past=65}
-bodies	2	{first=72, past=80}
 loop_bodies	0
 sites	0
 cost_claims	0
-sizes	1
-sizes	0	"deepest"
 functions	2
 functions	0	{name="depth", first=10, past=26}
 functions	1	{name="deepest", first=46, past=65}
-bodies_typed	3
+bodies_typed	2
 bodies_typed	0	{first=10, past=26, typed=true}
 bodies_typed	1	{first=46, past=65, typed=true}
-bodies_typed	2	{first=72, past=80, typed=false}
 drafted	0
 contracts	Proved
 contracted_functions	0

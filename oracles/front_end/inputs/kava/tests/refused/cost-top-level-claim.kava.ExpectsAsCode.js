@@ -4,7 +4,4 @@ function f() cost linear(G.length) {
   for (let i = 0; i < G.length; ++i) s += 1;
   return s;
 }
-           
-            
- 
 print_line(`${f()}`);

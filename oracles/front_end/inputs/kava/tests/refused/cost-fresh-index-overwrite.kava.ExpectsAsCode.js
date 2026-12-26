@@ -10,7 +10,4 @@ function f(xs: i64[]): i64 cost linear(xs.length) {
   for (const v of out) t += v;
   return t;
 }
-           
-                    
- 
 print_line(`${f([1, 2, 3])}`);

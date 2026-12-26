@@ -4,8 +4,4 @@ function from_start(n: i32, from: i32): i32 requires from <= n cost linear(n) {
   return t;
 }
 
-size from_start(n) {
-  return [n, 0];
-}
-
 print_line(`${from_start(3, 1)}`);

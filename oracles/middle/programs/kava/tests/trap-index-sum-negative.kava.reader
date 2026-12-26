@@ -28,7 +28,6 @@ bodies	0	{first=20, past=42}
 loop_bodies	0
 sites	0
 cost_claims	0
-sizes	0
 functions	1
 functions	0	{name="at", first=20, past=42}
 bodies_typed	1

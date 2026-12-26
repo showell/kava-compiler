@@ -30,7 +30,6 @@ loop_bodies	0	{line=11, first=69, past=88}
 sites	1
 sites	0	{index=70, kind=Grown("total")}
 cost_claims	0
-sizes	0
 functions	0
 bodies_typed	0
 drafted	0

@@ -14,10 +14,6 @@ function copied(xs: i64[]): i64 cost linear(xs.length) {
   return s;
 }
 
-size copied(n) {
-  return [range(n)];
-}
-
 function chosen(xs: i64[], ys: i64[]): i64 cost linear(xs.length + ys.length) {
   const zs = xs.length > ys.length ? xs : ys;
   let s: i64 = 0;
@@ -25,19 +21,11 @@ function chosen(xs: i64[], ys: i64[]): i64 cost linear(xs.length + ys.length) {
   return s;
 }
 
-size chosen(n) {
-  return [range(n / 2), range(n / 2)];
-}
-
 function halved(xs: i64[]): i64 cost linear(xs.length) {
   const half = div_trunc(xs.length, 2);
   let s: i64 = 0;
   for (let i: i64 = 0; i < half; ++i) s += xs[i];
   return s;
-}
-
-size halved(n) {
-  return [range(n)];
 }
 
 function counted(xs: i64[]): i64 cost linear(xs.length) {
@@ -48,18 +36,10 @@ function counted(xs: i64[]): i64 cost linear(xs.length) {
   return s;
 }
 
-size counted(n) {
-  return [range(n)];
-}
-
 function span(from: i32, to: i32): i32 requires 0 <= from && from <= to cost linear(to - from) {
   let t: i32 = 0;
   for (let i: i32 = from; i < to; ++i) ++t;
   return t;
-}
-
-size span(n) {
-  return [0, n];
 }
 
 function sliced(xs: i32[], from: i32, to: i32): i32 requires 0 <= from && from <= to cost linear(to - from) {
@@ -67,19 +47,11 @@ function sliced(xs: i32[], from: i32, to: i32): i32 requires 0 <= from && from <
   return to_i32(ys.length);
 }
 
-size sliced(n) {
-  return [range(n), 0, n];
-}
-
 function boxed(xs: i64[]): i64 cost linear(xs.length) {
   const box: i64[] = [xs.length];
   let s: i64 = 0;
   for (const b of box) s += b;
   return s;
-}
-
-size boxed(n) {
-  return [range(n)];
 }
 
 function listed(xs: i64[]): i64 cost linear(xs.length) {
@@ -90,10 +62,6 @@ function listed(xs: i64[]): i64 cost linear(xs.length) {
   return s;
 }
 
-size listed(n) {
-  return [range(n)];
-}
-
 function searched(xs: i64[]): i64 cost logarithmic(xs.length) {
   let lo: i64 = 0;
   let hi: i64 = xs.length;
@@ -102,10 +70,6 @@ function searched(xs: i64[]): i64 cost logarithmic(xs.length) {
     if (mid > 0) lo = mid; else hi = mid - 1;
   }
   return lo;
-}
-
-size searched(n) {
-  return [range(n)];
 }
 
 print_line(`${searched([1, 2])} ${listed([1, 2])} ${boxed([1, 2])} ${copied([1, 2])} ${chosen([1], [2, 3])} ${halved([4, 5, 6])} ${counted([7, 8])} ${span(1, 4)} ${sliced([1, 2, 3], 1, 2)}`);

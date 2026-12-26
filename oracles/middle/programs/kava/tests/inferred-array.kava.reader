@@ -62,7 +62,6 @@ sites	2
 sites	0	{index=101, kind=Called("join")}
 sites	1	{index=147, kind=Called("join")}
 cost_claims	0
-sizes	0
 functions	4
 functions	0	{name="counted", first=10, past=52}
 functions	1	{name="sized", first=67, past=91}

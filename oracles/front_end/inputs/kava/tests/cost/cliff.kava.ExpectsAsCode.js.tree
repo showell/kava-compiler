@@ -96,7 +96,7 @@ n	37	1	Call
 n	38	1	Name
 a	39	1	print_line
 a	39	2	Global	12
-a	39	3	19	1
+a	39	3	12	1
 n	38	2	Single
 n	40	1	Call
 n	41	1	Member
@@ -104,7 +104,7 @@ n	42	1	Call
 n	43	1	Name
 a	44	1	dedupe
 a	44	2	Local	0	0
-a	44	3	19	12
+a	44	3	12	12
 n	43	2	Single
 n	45	1	ArrayLit
 n	46	1	Single
@@ -119,15 +119,15 @@ a	52	1	kava
 n	46	1	Single
 n	53	1	Text
 a	54	1	roc
-a	46	2	19	19
-a	43	3	19	18
+a	46	2	12	19
+a	43	3	12	18
 a	42	2	join
-a	42	3	19	51
+a	42	3	12	51
 n	41	2	Single
 n	55	1	Text
 a	56	1	,
-a	41	3	19	56
-a	38	3	19	11
+a	41	3	12	56
+a	38	3	12	11
 n	1	scoping	Scoped
 a	57	1	dedupe
 a	1	capture	Captures

@@ -254,7 +254,7 @@ n	93	1	Call
 n	94	1	Name
 a	95	1	print_line
 a	95	2	Global	12
-a	95	3	31	1
+a	95	3	27	1
 n	94	2	Single
 n	96	1	Template
 a	97	1	
@@ -263,7 +263,7 @@ n	97	2	Call
 n	98	1	Name
 a	99	1	measured
 a	99	2	Local	0	2
-a	99	3	31	15
+a	99	3	27	15
 n	98	2	Single
 n	100	1	ArrayLit
 n	101	1	Single
@@ -278,10 +278,10 @@ n	101	1	Single
 n	106	1	Number
 a	107	1	4008000000000000
 a	107	2	Integer
-a	101	2	31	24
-a	98	3	31	23
-a	97	3	31	13
-a	94	3	31	11
+a	101	2	27	24
+a	98	3	27	23
+a	97	3	27	13
+a	94	3	27	11
 n	1	scoping	Scoped
 a	108	1	g
 a	108	1	apply

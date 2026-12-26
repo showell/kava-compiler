@@ -718,22 +718,6 @@ function merge_pass(layers: i32[], depths: number[], order: i64[], spare: i64[],
 	}
 }
 
-// A pass at the first width over n polygons' keys, every layer the same
-// and the depths falling, so each merge takes from both runs.
-size merge_pass(n) {
-	const layers = [];
-	const depths = [];
-	const order = [];
-	const spare = [];
-	for (let i = 0; i < n; ++i) {
-		layers.push(2);
-		depths.push((i * 7919) % n);
-		order.push(i);
-		spare.push(0);
-	}
-	return [layers, depths, order, spare, 1, n];
-}
-
 // The JS scenes sort by a bottom-up merge sort, which is stable, so the
 // order is the stable order of `painted_ahead`. A merge reads `from[i]`, an
 // item read of an array of records, which is refused; so the merge sort is
@@ -774,13 +758,6 @@ function painter_sort(polys: Polygon[]): Polygon[] cost linearithmic(polys.lengt
 	return out;
 }
 
-// n polygons in two layers, their depths a stride through 0..n-1, so the
-// sort has work to do.
-size painter_sort(n) {
-	const polys = [];
-	for (let i = 0; i < n; ++i) polys.push({ pts: [], r: 0, g: 0, b: 0, a: 1, add: 0, layer: i % 2, depth: (i * 7919) % n });
-	return [polys];
-}
 // kava/lib/sky.kava: the sky behind a scene, in bands from above the
 // screen's top to the horizon. It reads names each scene declares after it
 // (a function may read a name declared later): `sky_colour_at`, the

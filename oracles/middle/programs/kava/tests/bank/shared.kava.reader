@@ -294,7 +294,6 @@ sites	1	{index=576, kind=GrownBy("step")}
 sites	2	{index=646, kind=Called("push")}
 sites	3	{index=663, kind=GrownBy("i")}
 cost_claims	0
-sizes	0
 functions	10
 functions	0	{name="fresh_account", first=109, past=132}
 functions	1	{name="deposit", first=147, past=159}

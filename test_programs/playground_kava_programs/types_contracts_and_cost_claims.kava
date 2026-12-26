@@ -35,13 +35,6 @@ function report(words: string[], width: i64): void {
   }
 }
 
-// The words `rows` is measured on, n of them, for the cost check.
-size rows(n) {
-  const words = [];
-  for (let i = 0; i < n; ++i) words.push("w" + i);
-  return [words, 3];
-}
-
 const words: string[] = [
   "the", "cat", "saw", "the", "dog", "and", "the", "dog", "saw", "the", "cat",
 ];

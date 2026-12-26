@@ -8,9 +8,9 @@ binding	2	3	14	Items(i32)
 binding	3	4	16	i32
 expressions	5
 expression	0	4	26	Binary	i32
-expression	1	11	20	Call	i32
-expression	2	11	21	ArrayLit	Items(Items(i32))
-expression	3	11	22	ArrayLit	Items(i32)
-expression	4	11	30	ArrayLit	Items(i32)
+expression	1	8	20	Call	i32
+expression	2	8	21	ArrayLit	Items(Items(i32))
+expression	3	8	22	ArrayLit	Items(i32)
+expression	4	8	30	ArrayLit	Items(i32)
 signatures	1
 signature	0	1	1	"cells"	Proved(i32)	[("grid", Proved(Items(Items(i32))))]

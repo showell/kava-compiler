@@ -25,8 +25,8 @@ expression	6	7	48	Step	i64
 expression	7	7	57	Step	i64
 expression	8	8	5	Binary	i64
 expression	9	8	19	Call	i64
-expression	10	20	20	Call	i64
-expression	11	20	21	ArrayLit	Items(boolean)
+expression	10	13	20	Call	i64
+expression	11	13	21	ArrayLit	Items(boolean)
 signatures	2
 signature	0	1	1	"pairs"	Proved(i64)	[("cells", Proved(Items(boolean))), ("width", Proved(i64))]
 signature	1	6	19	"lower"	Proved(i64)	[]

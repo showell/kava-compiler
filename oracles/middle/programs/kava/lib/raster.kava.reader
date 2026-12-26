@@ -1,6 +1,6 @@
 kava-reader 1
 file	"raster.kava"
-strip_edits	176
+strip_edits	175
 strip_edits	0	{start=2889, end=2904, text=""}
 strip_edits	1	{start=2905, end=2921, text=""}
 strip_edits	2	{start=2922, end=2939, text=""}
@@ -102,82 +102,81 @@ strip_edits	97	{start=8490, end=8496, text=""}
 strip_edits	98	{start=8518, end=8524, text=""}
 strip_edits	99	{start=8553, end=8559, text=""}
 strip_edits	100	{start=8589, end=8595, text=""}
-strip_edits	101	{start=9013, end=9101, text=""}
-strip_edits	102	{start=9199, end=9205, text=""}
-strip_edits	103	{start=9208, end=9213, text=""}
-strip_edits	104	{start=9216, end=9221, text=""}
-strip_edits	105	{start=9231, end=9240, text=""}
-strip_edits	106	{start=9241, end=9246, text=""}
-strip_edits	107	{start=9261, end=9268, text=""}
-strip_edits	108	{start=9333, end=9338, text=""}
-strip_edits	109	{start=9362, end=9367, text=""}
-strip_edits	110	{start=9396, end=9401, text=""}
-strip_edits	111	{start=9414, end=9419, text=""}
-strip_edits	112	{start=9681, end=9686, text=""}
-strip_edits	113	{start=9737, end=9742, text=""}
-strip_edits	114	{start=9839, end=9847, text=""}
-strip_edits	115	{start=9908, end=9914, text=""}
-strip_edits	116	{start=9966, end=9972, text=""}
-strip_edits	117	{start=10010, end=10016, text=""}
-strip_edits	118	{start=10054, end=10060, text=""}
-strip_edits	119	{start=10101, end=10106, text=""}
-strip_edits	120	{start=10123, end=10130, text=""}
-strip_edits	121	{start=10148, end=10155, text=""}
-strip_edits	122	{start=10173, end=10178, text=""}
-strip_edits	123	{start=10209, end=10214, text=""}
-strip_edits	124	{start=10302, end=10307, text=""}
-strip_edits	125	{start=10323, end=10328, text=""}
-strip_edits	126	{start=10346, end=10351, text=""}
-strip_edits	127	{start=10381, end=10386, text=""}
-strip_edits	128	{start=10500, end=10505, text=""}
-strip_edits	129	{start=10548, end=10553, text=""}
-strip_edits	130	{start=10856, end=10864, text=""}
-strip_edits	131	{start=10867, end=10872, text=""}
-strip_edits	132	{start=10875, end=10880, text=""}
-strip_edits	133	{start=10890, end=10899, text=""}
-strip_edits	134	{start=10900, end=10905, text=""}
-strip_edits	135	{start=10919, end=10924, text=""}
-strip_edits	136	{start=11081, end=11086, text=""}
-strip_edits	137	{start=11089, end=11094, text=""}
-strip_edits	138	{start=11095, end=11108, text=""}
-strip_edits	139	{start=11122, end=11131, text=""}
-strip_edits	140	{start=11150, end=11157, text=""}
-strip_edits	141	{start=11191, end=11196, text=""}
-strip_edits	142	{start=11486, end=11491, text=""}
-strip_edits	143	{start=11494, end=11500, text=""}
-strip_edits	144	{start=11501, end=11506, text=""}
-strip_edits	145	{start=11506, end=11534, text=""}
-strip_edits	146	{start=11547, end=11552, text=""}
-strip_edits	147	{start=11580, end=11585, text=""}
-strip_edits	148	{start=11761, end=11770, text=""}
-strip_edits	149	{start=11771, end=11776, text=""}
-strip_edits	150	{start=11785, end=11790, text=""}
-strip_edits	151	{start=12070, end=12075, text=""}
-strip_edits	152	{start=12076, end=12084, text=""}
-strip_edits	153	{start=12281, end=12286, text=""}
-strip_edits	154	{start=12287, end=12295, text=""}
-strip_edits	155	{start=12304, end=12312, text=""}
-strip_edits	156	{start=12325, end=12330, text=""}
-strip_edits	157	{start=12347, end=12352, text=""}
-strip_edits	158	{start=12464, end=12474, text=""}
-strip_edits	159	{start=12477, end=12485, text=""}
-strip_edits	160	{start=12488, end=12496, text=""}
-strip_edits	161	{start=12499, end=12507, text=""}
-strip_edits	162	{start=12510, end=12518, text=""}
-strip_edits	163	{start=12523, end=12528, text=""}
-strip_edits	164	{start=12529, end=12535, text=""}
-strip_edits	165	{start=12637, end=12645, text=""}
-strip_edits	166	{start=12652, end=12660, text=""}
-strip_edits	167	{start=12663, end=12668, text=""}
-strip_edits	168	{start=12671, end=12676, text=""}
-strip_edits	169	{start=12677, end=12685, text=""}
-strip_edits	170	{start=12699, end=12708, text=""}
-strip_edits	171	{start=12911, end=12921, text=""}
-strip_edits	172	{start=12934, end=12944, text=""}
-strip_edits	173	{start=13203, end=13211, text=""}
-strip_edits	174	{start=13229, end=13234, text=""}
-strip_edits	175	{start=13335, end=13343, text=""}
-uses	663
+strip_edits	101	{start=9031, end=9037, text=""}
+strip_edits	102	{start=9040, end=9045, text=""}
+strip_edits	103	{start=9048, end=9053, text=""}
+strip_edits	104	{start=9063, end=9072, text=""}
+strip_edits	105	{start=9073, end=9078, text=""}
+strip_edits	106	{start=9093, end=9100, text=""}
+strip_edits	107	{start=9165, end=9170, text=""}
+strip_edits	108	{start=9194, end=9199, text=""}
+strip_edits	109	{start=9228, end=9233, text=""}
+strip_edits	110	{start=9246, end=9251, text=""}
+strip_edits	111	{start=9513, end=9518, text=""}
+strip_edits	112	{start=9569, end=9574, text=""}
+strip_edits	113	{start=9671, end=9679, text=""}
+strip_edits	114	{start=9740, end=9746, text=""}
+strip_edits	115	{start=9798, end=9804, text=""}
+strip_edits	116	{start=9842, end=9848, text=""}
+strip_edits	117	{start=9886, end=9892, text=""}
+strip_edits	118	{start=9933, end=9938, text=""}
+strip_edits	119	{start=9955, end=9962, text=""}
+strip_edits	120	{start=9980, end=9987, text=""}
+strip_edits	121	{start=10005, end=10010, text=""}
+strip_edits	122	{start=10041, end=10046, text=""}
+strip_edits	123	{start=10134, end=10139, text=""}
+strip_edits	124	{start=10155, end=10160, text=""}
+strip_edits	125	{start=10178, end=10183, text=""}
+strip_edits	126	{start=10213, end=10218, text=""}
+strip_edits	127	{start=10332, end=10337, text=""}
+strip_edits	128	{start=10380, end=10385, text=""}
+strip_edits	129	{start=10688, end=10696, text=""}
+strip_edits	130	{start=10699, end=10704, text=""}
+strip_edits	131	{start=10707, end=10712, text=""}
+strip_edits	132	{start=10722, end=10731, text=""}
+strip_edits	133	{start=10732, end=10737, text=""}
+strip_edits	134	{start=10751, end=10756, text=""}
+strip_edits	135	{start=10913, end=10918, text=""}
+strip_edits	136	{start=10921, end=10926, text=""}
+strip_edits	137	{start=10927, end=10940, text=""}
+strip_edits	138	{start=10954, end=10963, text=""}
+strip_edits	139	{start=10982, end=10989, text=""}
+strip_edits	140	{start=11023, end=11028, text=""}
+strip_edits	141	{start=11318, end=11323, text=""}
+strip_edits	142	{start=11326, end=11332, text=""}
+strip_edits	143	{start=11333, end=11338, text=""}
+strip_edits	144	{start=11338, end=11366, text=""}
+strip_edits	145	{start=11379, end=11384, text=""}
+strip_edits	146	{start=11412, end=11417, text=""}
+strip_edits	147	{start=11593, end=11602, text=""}
+strip_edits	148	{start=11603, end=11608, text=""}
+strip_edits	149	{start=11617, end=11622, text=""}
+strip_edits	150	{start=11902, end=11907, text=""}
+strip_edits	151	{start=11908, end=11916, text=""}
+strip_edits	152	{start=12113, end=12118, text=""}
+strip_edits	153	{start=12119, end=12127, text=""}
+strip_edits	154	{start=12136, end=12144, text=""}
+strip_edits	155	{start=12157, end=12162, text=""}
+strip_edits	156	{start=12179, end=12184, text=""}
+strip_edits	157	{start=12296, end=12306, text=""}
+strip_edits	158	{start=12309, end=12317, text=""}
+strip_edits	159	{start=12320, end=12328, text=""}
+strip_edits	160	{start=12331, end=12339, text=""}
+strip_edits	161	{start=12342, end=12350, text=""}
+strip_edits	162	{start=12355, end=12360, text=""}
+strip_edits	163	{start=12361, end=12367, text=""}
+strip_edits	164	{start=12469, end=12477, text=""}
+strip_edits	165	{start=12484, end=12492, text=""}
+strip_edits	166	{start=12495, end=12500, text=""}
+strip_edits	167	{start=12503, end=12508, text=""}
+strip_edits	168	{start=12509, end=12517, text=""}
+strip_edits	169	{start=12531, end=12540, text=""}
+strip_edits	170	{start=12743, end=12753, text=""}
+strip_edits	171	{start=12766, end=12776, text=""}
+strip_edits	172	{start=13035, end=13043, text=""}
+strip_edits	173	{start=13061, end=13066, text=""}
+strip_edits	174	{start=13167, end=13175, text=""}
+uses	658
 uses	0	{name="RASTER_SUB", index=55, line=50, column=7, role=Bound, code=Ordinary}
 uses	1	{name="RASTER_HALF", index=62, line=51, column=7, role=Bound, code=Ordinary}
 uses	2	{name="RASTER_FAR", index=69, line=52, column=7, role=Bound, code=Ordinary}
@@ -537,310 +536,305 @@ uses	355	{name="da", index=1375, line=221, column=134, role=Read, code=Ordinary}
 uses	356	{name="keep", index=1377, line=221, column=139, role=Read, code=Ordinary}
 uses	357	{name="to", index=1386, line=224, column=9, role=Read, code=Ordinary}
 uses	358	{name="from", index=1388, line=224, column=14, role=Read, code=Ordinary}
-uses	359	{name="n", index=1394, line=228, column=16, role=Bound, code=Ordinary}
-uses	360	{name="raster_black", index=1399, line=229, column=10, role=Read, code=Ordinary}
-uses	361	{name="n", index=1401, line=229, column=23, role=Read, code=Ordinary}
-uses	362	{name="n", index=1406, line=229, column=30, role=Read, code=Ordinary}
-uses	363	{name="n", index=1414, line=229, column=42, role=Read, code=Ordinary}
-uses	364	{name="fill_polygon", index=1429, line=233, column=10, role=Bound, code=Ordinary}
-uses	365	{name="p", index=1431, line=233, column=23, role=Bound, code=Ordinary}
-uses	366	{name="w", index=1435, line=233, column=32, role=Bound, code=Ordinary}
-uses	367	{name="h", index=1439, line=233, column=40, role=Bound, code=Ordinary}
-uses	368	{name="px", index=1444, line=233, column=54, role=Bound, code=Ordinary}
-uses	369	{name="edges", index=1454, line=234, column=8, role=Bound, code=Ordinary}
-uses	370	{name="edge_setup", index=1460, line=234, column=23, role=Read, code=Ordinary}
-uses	371	{name="p", index=1462, line=234, column=34, role=Read, code=Ordinary}
-uses	372	{name="pts", index=1464, line=234, column=36, role=Field, code=Ordinary}
-uses	373	{name="edges", index=1469, line=235, column=6, role=Read, code=Ordinary}
-uses	374	{name="length", index=1471, line=235, column=12, role=Field, code=Ordinary}
-uses	375	{name="top", index=1479, line=236, column=6, role=Bound, code=Ordinary}
-uses	376	{name="edges", index=1483, line=236, column=17, role=Read, code=Ordinary}
-uses	377	{name="bottom", index=1489, line=237, column=6, role=Bound, code=Ordinary}
-uses	378	{name="top", index=1493, line=237, column=20, role=Read, code=Ordinary}
-uses	379	{name="edges", index=1495, line=237, column=26, role=Read, code=Ordinary}
-uses	380	{name="field", index=1501, line=238, column=6, role=Bound, code=Ordinary}
-uses	381	{name="et", index=1508, line=239, column=6, role=Bound, code=Ordinary}
-uses	382	{name="v", index=1517, line=240, column=13, role=Bound, code=Ordinary}
-uses	383	{name="edges", index=1519, line=240, column=18, role=Read, code=Ordinary}
-uses	384	{name="field", index=1524, line=241, column=7, role=Read, code=Ordinary}
-uses	385	{name="et", index=1528, line=241, column=20, role=Assigned, code=Ordinary}
-uses	386	{name="v", index=1530, line=241, column=25, role=Read, code=Ordinary}
-uses	387	{name="field", index=1534, line=242, column=7, role=Read, code=Ordinary}
-uses	388	{name="et", index=1541, line=243, column=8, role=Read, code=Ordinary}
-uses	389	{name="top", index=1543, line=243, column=13, role=Read, code=Ordinary}
-uses	390	{name="top", index=1545, line=243, column=18, role=Assigned, code=Ordinary}
-uses	391	{name="et", index=1547, line=243, column=24, role=Read, code=Ordinary}
-uses	392	{name="et", index=1551, line=244, column=8, role=Read, code=Ordinary}
-uses	393	{name="v", index=1553, line=244, column=13, role=Read, code=Ordinary}
-uses	394	{name="bottom", index=1555, line=244, column=17, role=Read, code=Ordinary}
-uses	395	{name="bottom", index=1557, line=244, column=25, role=Assigned, code=Ordinary}
-uses	396	{name="et", index=1559, line=244, column=34, role=Read, code=Ordinary}
-uses	397	{name="v", index=1561, line=244, column=39, role=Read, code=Ordinary}
-uses	398	{name="field", index=1564, line=246, column=3, role=Assigned, code=Ordinary}
-uses	399	{name="field", index=1566, line=246, column=11, role=Read, code=Ordinary}
-uses	400	{name="field", index=1572, line=246, column=29, role=Read, code=Ordinary}
-uses	401	{name="y0", index=1578, line=249, column=6, role=Bound, code=Ordinary}
-uses	402	{name="ceil_div", index=1582, line=249, column=16, role=Read, code=Ordinary}
-uses	403	{name="top", index=1584, line=249, column=25, role=Read, code=Ordinary}
-uses	404	{name="RASTER_HALF", index=1586, line=249, column=31, role=Read, code=Ordinary}
-uses	405	{name="RASTER_SUB", index=1588, line=249, column=44, role=Read, code=Ordinary}
-uses	406	{name="y1", index=1592, line=250, column=6, role=Bound, code=Ordinary}
-uses	407	{name="ceil_div", index=1596, line=250, column=16, role=Read, code=Ordinary}
-uses	408	{name="bottom", index=1598, line=250, column=25, role=Read, code=Ordinary}
-uses	409	{name="RASTER_HALF", index=1600, line=250, column=34, role=Read, code=Ordinary}
-uses	410	{name="RASTER_SUB", index=1602, line=250, column=47, role=Read, code=Ordinary}
-uses	411	{name="y0", index=1607, line=251, column=6, role=Read, code=Ordinary}
-uses	412	{name="y0", index=1611, line=251, column=14, role=Assigned, code=Ordinary}
-uses	413	{name="y1", index=1617, line=252, column=6, role=Read, code=Ordinary}
-uses	414	{name="h", index=1619, line=252, column=11, role=Read, code=Ordinary}
-uses	415	{name="y1", index=1621, line=252, column=14, role=Assigned, code=Ordinary}
-uses	416	{name="h", index=1623, line=252, column=19, role=Read, code=Ordinary}
-uses	417	{name="a", index=1626, line=253, column=8, role=Bound, code=Ordinary}
-uses	418	{name="math_round", index=1630, line=253, column=20, role=Read, code=Ordinary}
-uses	419	{name="p", index=1632, line=253, column=31, role=Read, code=Ordinary}
-uses	420	{name="a", index=1634, line=253, column=33, role=Field, code=Ordinary}
-uses	421	{name="a", index=1641, line=254, column=6, role=Read, code=Ordinary}
-uses	422	{name="alpha", index=1649, line=255, column=8, role=Bound, code=Ordinary}
-uses	423	{name="byte_clamped", index=1653, line=255, column=22, role=Read, code=Ordinary}
-uses	424	{name="a", index=1655, line=255, column=35, role=Read, code=Ordinary}
-uses	425	{name="to_i32", index=1661, line=255, column=51, role=Read, code=Ordinary}
-uses	426	{name="a", index=1663, line=255, column=58, role=Read, code=Ordinary}
-uses	427	{name="r", index=1668, line=256, column=8, role=Bound, code=Ordinary}
-uses	428	{name="byte_clamped", index=1672, line=256, column=18, role=Read, code=Ordinary}
-uses	429	{name="to_i32", index=1674, line=256, column=31, role=Read, code=Ordinary}
-uses	430	{name="p", index=1676, line=256, column=38, role=Read, code=Ordinary}
-uses	431	{name="r", index=1678, line=256, column=40, role=Field, code=Ordinary}
-uses	432	{name="g", index=1683, line=257, column=8, role=Bound, code=Ordinary}
-uses	433	{name="byte_clamped", index=1687, line=257, column=18, role=Read, code=Ordinary}
-uses	434	{name="to_i32", index=1689, line=257, column=31, role=Read, code=Ordinary}
-uses	435	{name="p", index=1691, line=257, column=38, role=Read, code=Ordinary}
-uses	436	{name="g", index=1693, line=257, column=40, role=Field, code=Ordinary}
-uses	437	{name="b", index=1698, line=258, column=8, role=Bound, code=Ordinary}
-uses	438	{name="byte_clamped", index=1702, line=258, column=18, role=Read, code=Ordinary}
-uses	439	{name="to_i32", index=1704, line=258, column=31, role=Read, code=Ordinary}
-uses	440	{name="p", index=1706, line=258, column=38, role=Read, code=Ordinary}
-uses	441	{name="b", index=1708, line=258, column=40, role=Field, code=Ordinary}
-uses	442	{name="filled", index=1713, line=259, column=6, role=Bound, code=Ordinary}
-uses	443	{name="xs", index=1721, line=260, column=10, role=Bound, code=Ordinary}
-uses	444	{name="ws", index=1732, line=261, column=10, role=Bound, code=Ordinary}
-uses	445	{name="y", index=1744, line=262, column=11, role=Bound, code=Ordinary}
-uses	446	{name="y0", index=1748, line=262, column=20, role=Read, code=Ordinary}
-uses	447	{name="y", index=1750, line=262, column=24, role=Read, code=Ordinary}
-uses	448	{name="y1", index=1752, line=262, column=28, role=Read, code=Ordinary}
-uses	449	{name="y", index=1755, line=262, column=34, role=Updated, code=Ordinary}
-uses	450	{name="m", index=1759, line=263, column=9, role=Bound, code=Ordinary}
-uses	451	{name="row_crossings", index=1763, line=263, column=18, role=Read, code=Ordinary}
-uses	452	{name="edges", index=1765, line=263, column=32, role=Read, code=Ordinary}
-uses	453	{name="y", index=1767, line=263, column=39, role=Read, code=Ordinary}
-uses	454	{name="RASTER_SUB", index=1769, line=263, column=43, role=Read, code=Ordinary}
-uses	455	{name="RASTER_HALF", index=1771, line=263, column=56, role=Read, code=Ordinary}
-uses	456	{name="xs", index=1774, line=263, column=75, role=Read, code=Ordinary}
-uses	457	{name="ws", index=1777, line=263, column=85, role=Read, code=Ordinary}
-uses	458	{name="winding", index=1781, line=264, column=7, role=Bound, code=Ordinary}
-uses	459	{name="from", index=1788, line=265, column=7, role=Bound, code=Ordinary}
-uses	460	{name="c", index=1797, line=266, column=12, role=Bound, code=Ordinary}
-uses	461	{name="c", index=1803, line=266, column=24, role=Read, code=Ordinary}
-uses	462	{name="m", index=1805, line=266, column=28, role=Read, code=Ordinary}
-uses	463	{name="c", index=1808, line=266, column=33, role=Updated, code=Ordinary}
-uses	464	{name="x", index=1812, line=267, column=10, role=Bound, code=Ordinary}
-uses	465	{name="xs", index=1816, line=267, column=19, role=Read, code=Ordinary}
-uses	466	{name="c", index=1818, line=267, column=22, role=Read, code=Ordinary}
-uses	467	{name="c", index=1823, line=268, column=8, role=Read, code=Ordinary}
-uses	468	{name="winding", index=1827, line=268, column=17, role=Read, code=Ordinary}
-uses	469	{name="x0", index=1833, line=270, column=9, role=Bound, code=Ordinary}
-uses	470	{name="from", index=1837, line=270, column=19, role=Read, code=Ordinary}
-uses	471	{name="x0", index=1841, line=271, column=9, role=Read, code=Ordinary}
-uses	472	{name="x0", index=1845, line=271, column=17, role=Assigned, code=Ordinary}
-uses	473	{name="x1", index=1850, line=272, column=9, role=Bound, code=Ordinary}
-uses	474	{name="x", index=1854, line=272, column=19, role=Read, code=Ordinary}
-uses	475	{name="x1", index=1858, line=273, column=9, role=Read, code=Ordinary}
-uses	476	{name="w", index=1860, line=273, column=14, role=Read, code=Ordinary}
-uses	477	{name="x1", index=1862, line=273, column=17, role=Assigned, code=Ordinary}
-uses	478	{name="w", index=1864, line=273, column=22, role=Read, code=Ordinary}
-uses	479	{name="x0", index=1868, line=274, column=9, role=Read, code=Ordinary}
-uses	480	{name="x1", index=1870, line=274, column=14, role=Read, code=Ordinary}
-uses	481	{name="filled", index=1872, line=274, column=18, role=Updated, code=Ordinary}
-uses	482	{name="span_fill", index=1874, line=274, column=28, role=Read, code=Ordinary}
-uses	483	{name="px", index=1877, line=274, column=44, role=Read, code=Ordinary}
-uses	484	{name="w", index=1879, line=274, column=48, role=Read, code=Ordinary}
-uses	485	{name="h", index=1881, line=274, column=51, role=Read, code=Ordinary}
-uses	486	{name="y", index=1883, line=274, column=54, role=Read, code=Ordinary}
-uses	487	{name="x0", index=1885, line=274, column=57, role=Read, code=Ordinary}
-uses	488	{name="x1", index=1887, line=274, column=61, role=Read, code=Ordinary}
-uses	489	{name="r", index=1889, line=274, column=65, role=Read, code=Ordinary}
-uses	490	{name="g", index=1891, line=274, column=68, role=Read, code=Ordinary}
-uses	491	{name="b", index=1893, line=274, column=71, role=Read, code=Ordinary}
-uses	492	{name="alpha", index=1895, line=274, column=74, role=Read, code=Ordinary}
-uses	493	{name="p", index=1897, line=274, column=81, role=Read, code=Ordinary}
-uses	494	{name="add", index=1899, line=274, column=83, role=Field, code=Ordinary}
-uses	495	{name="winding", index=1903, line=276, column=4, role=Updated, code=Ordinary}
-uses	496	{name="ws", index=1905, line=276, column=15, role=Read, code=Ordinary}
-uses	497	{name="c", index=1907, line=276, column=18, role=Read, code=Ordinary}
-uses	498	{name="from", index=1910, line=277, column=4, role=Assigned, code=Ordinary}
-uses	499	{name="x", index=1912, line=277, column=11, role=Read, code=Ordinary}
-uses	500	{name="filled", index=1917, line=280, column=9, role=Read, code=Ordinary}
-uses	501	{name="raster", index=1921, line=285, column=10, role=Bound, code=Ordinary}
-uses	502	{name="polys", index=1923, line=285, column=17, role=Bound, code=Ordinary}
-uses	503	{name="w", index=1929, line=285, column=32, role=Bound, code=Ordinary}
-uses	504	{name="h", index=1933, line=285, column=40, role=Bound, code=Ordinary}
-uses	505	{name="px", index=1938, line=285, column=54, role=Bound, code=Ordinary}
-uses	506	{name="filled", index=1948, line=286, column=6, role=Bound, code=Ordinary}
-uses	507	{name="p", index=1957, line=287, column=13, role=Bound, code=Ordinary}
-uses	508	{name="polys", index=1959, line=287, column=18, role=Read, code=Ordinary}
-uses	509	{name="filled", index=1961, line=287, column=25, role=Updated, code=Ordinary}
-uses	510	{name="fill_polygon", index=1963, line=287, column=35, role=Read, code=Ordinary}
-uses	511	{name="p", index=1965, line=287, column=48, role=Read, code=Ordinary}
-uses	512	{name="w", index=1967, line=287, column=51, role=Read, code=Ordinary}
-uses	513	{name="h", index=1969, line=287, column=54, role=Read, code=Ordinary}
-uses	514	{name="px", index=1972, line=287, column=63, role=Read, code=Ordinary}
-uses	515	{name="filled", index=1976, line=288, column=9, role=Read, code=Ordinary}
-uses	516	{name="raster_black", index=1980, line=292, column=10, role=Bound, code=Ordinary}
-uses	517	{name="w", index=1982, line=292, column=23, role=Bound, code=Ordinary}
-uses	518	{name="h", index=1986, line=292, column=31, role=Bound, code=Ordinary}
-uses	519	{name="px", index=1998, line=293, column=10, role=Bound, code=Ordinary}
-uses	520	{name="black", index=2008, line=294, column=8, role=Bound, code=Ordinary}
-uses	521	{name="pack", index=2012, line=294, column=23, role=Read, code=Ordinary}
-uses	522	{name="i", index=2026, line=295, column=11, role=Bound, code=Ordinary}
-uses	523	{name="i", index=2032, line=295, column=23, role=Read, code=Ordinary}
-uses	524	{name="w", index=2034, line=295, column=27, role=Read, code=Ordinary}
-uses	525	{name="h", index=2036, line=295, column=31, role=Read, code=Ordinary}
-uses	526	{name="i", index=2039, line=295, column=36, role=Updated, code=Ordinary}
-uses	527	{name="px", index=2041, line=295, column=39, role=Read, code=Ordinary}
-uses	528	{name="push", index=2043, line=295, column=42, role=Field, code=Ordinary}
-uses	529	{name="black", index=2045, line=295, column=47, role=Read, code=Ordinary}
-uses	530	{name="px", index=2049, line=296, column=9, role=Read, code=Ordinary}
-uses	531	{name="fnv_step", index=2053, line=302, column=10, role=Bound, code=Ordinary}
-uses	532	{name="h", index=2055, line=302, column=19, role=Bound, code=Ordinary}
-uses	533	{name="d", index=2059, line=302, column=27, role=Bound, code=Ordinary}
-uses	534	{name="d", index=2068, line=302, column=55, role=Read, code=Clausal}
-uses	535	{name="d", index=2070, line=302, column=60, role=Read, code=Clausal}
-uses	536	{name="low", index=2075, line=303, column=8, role=Bound, code=Ordinary}
-uses	537	{name="to_i32", index=2079, line=303, column=19, role=Read, code=Ordinary}
-uses	538	{name="h", index=2081, line=303, column=26, role=Read, code=Ordinary}
-uses	539	{name="x", index=2087, line=304, column=8, role=Bound, code=Ordinary}
-uses	540	{name="h", index=2091, line=304, column=17, role=Read, code=Ordinary}
-uses	541	{name="to_i64", index=2093, line=304, column=21, role=Read, code=Ordinary}
-uses	542	{name="low", index=2095, line=304, column=28, role=Read, code=Ordinary}
-uses	543	{name="to_i64", index=2098, line=304, column=35, role=Read, code=Ordinary}
-uses	544	{name="low", index=2100, line=304, column=42, role=Read, code=Ordinary}
-uses	545	{name="d", index=2102, line=304, column=48, role=Read, code=Ordinary}
-uses	546	{name="x", index=2108, line=305, column=11, role=Read, code=Ordinary}
-uses	547	{name="x", index=2115, line=305, column=33, role=Read, code=Ordinary}
-uses	548	{name="fnv1a", index=2124, line=309, column=10, role=Bound, code=Ordinary}
-uses	549	{name="px", index=2126, line=309, column=16, role=Bound, code=Ordinary}
-uses	550	{name="h", index=2136, line=310, column=6, role=Bound, code=Ordinary}
-uses	551	{name="d", index=2145, line=311, column=13, role=Bound, code=Ordinary}
-uses	552	{name="px", index=2147, line=311, column=18, role=Read, code=Ordinary}
-uses	553	{name="h", index=2150, line=312, column=3, role=Assigned, code=Ordinary}
-uses	554	{name="fnv_step", index=2152, line=312, column=7, role=Read, code=Ordinary}
-uses	555	{name="h", index=2154, line=312, column=16, role=Read, code=Ordinary}
-uses	556	{name="d", index=2156, line=312, column=19, role=Read, code=Ordinary}
-uses	557	{name="h", index=2161, line=313, column=3, role=Assigned, code=Ordinary}
-uses	558	{name="fnv_step", index=2163, line=313, column=7, role=Read, code=Ordinary}
-uses	559	{name="h", index=2165, line=313, column=16, role=Read, code=Ordinary}
-uses	560	{name="d", index=2168, line=313, column=20, role=Read, code=Ordinary}
-uses	561	{name="h", index=2176, line=314, column=3, role=Assigned, code=Ordinary}
-uses	562	{name="fnv_step", index=2178, line=314, column=7, role=Read, code=Ordinary}
-uses	563	{name="h", index=2180, line=314, column=16, role=Read, code=Ordinary}
-uses	564	{name="d", index=2183, line=314, column=20, role=Read, code=Ordinary}
-uses	565	{name="h", index=2191, line=315, column=3, role=Assigned, code=Ordinary}
-uses	566	{name="fnv_step", index=2193, line=315, column=7, role=Read, code=Ordinary}
-uses	567	{name="h", index=2195, line=315, column=16, role=Read, code=Ordinary}
-uses	568	{name="d", index=2198, line=315, column=20, role=Read, code=Ordinary}
-uses	569	{name="h", index=2208, line=317, column=9, role=Read, code=Ordinary}
-uses	570	{name="hex_digit", index=2212, line=321, column=10, role=Bound, code=Ordinary}
-uses	571	{name="d", index=2214, line=321, column=20, role=Bound, code=Ordinary}
-uses	572	{name="d", index=2223, line=322, column=6, role=Read, code=Ordinary}
-uses	573	{name="d", index=2230, line=322, column=26, role=Read, code=Ordinary}
-uses	574	{name="d", index=2234, line=323, column=6, role=Read, code=Ordinary}
-uses	575	{name="d", index=2243, line=324, column=6, role=Read, code=Ordinary}
-uses	576	{name="d", index=2252, line=325, column=6, role=Read, code=Ordinary}
-uses	577	{name="d", index=2261, line=326, column=6, role=Read, code=Ordinary}
-uses	578	{name="d", index=2270, line=327, column=6, role=Read, code=Ordinary}
-uses	579	{name="hex8", index=2282, line=331, column=10, role=Bound, code=Ordinary}
-uses	580	{name="h", index=2284, line=331, column=15, role=Bound, code=Ordinary}
-uses	581	{name="s", index=2292, line=332, column=6, role=Bound, code=Ordinary}
-uses	582	{name="v", index=2299, line=333, column=6, role=Bound, code=Ordinary}
-uses	583	{name="h", index=2303, line=333, column=15, role=Read, code=Ordinary}
-uses	584	{name="k", index=2308, line=334, column=11, role=Bound, code=Ordinary}
-uses	585	{name="k", index=2314, line=334, column=23, role=Read, code=Ordinary}
-uses	586	{name="k", index=2319, line=334, column=32, role=Updated, code=Ordinary}
-uses	587	{name="s", index=2322, line=335, column=3, role=Assigned, code=Ordinary}
-uses	588	{name="hex_digit", index=2324, line=335, column=7, role=Read, code=Ordinary}
-uses	589	{name="v", index=2326, line=335, column=17, role=Read, code=Ordinary}
-uses	590	{name="s", index=2331, line=335, column=27, role=Read, code=Ordinary}
-uses	591	{name="v", index=2333, line=336, column=3, role=Assigned, code=Ordinary}
-uses	592	{name="div_trunc", index=2335, line=336, column=7, role=Read, code=Ordinary}
-uses	593	{name="v", index=2337, line=336, column=17, role=Read, code=Ordinary}
-uses	594	{name="s", index=2344, line=338, column=9, role=Read, code=Ordinary}
-uses	595	{name="unit_poly", index=2348, line=341, column=10, role=Bound, code=Ordinary}
-uses	596	{name="pts", index=2350, line=341, column=20, role=Bound, code=Ordinary}
-uses	597	{name="r", index=2356, line=341, column=35, role=Bound, code=Ordinary}
-uses	598	{name="g", index=2360, line=341, column=46, role=Bound, code=Ordinary}
-uses	599	{name="b", index=2364, line=341, column=57, role=Bound, code=Ordinary}
-uses	600	{name="a", index=2368, line=341, column=68, role=Bound, code=Ordinary}
-uses	601	{name="add", index=2372, line=341, column=79, role=Bound, code=Ordinary}
-uses	602	{name="pts", index=2383, line=342, column=16, role=Read, code=Ordinary}
-uses	603	{name="r", index=2387, line=342, column=24, role=Read, code=Ordinary}
-uses	604	{name="g", index=2391, line=342, column=30, role=Read, code=Ordinary}
-uses	605	{name="b", index=2395, line=342, column=36, role=Read, code=Ordinary}
-uses	606	{name="a", index=2399, line=342, column=42, role=Read, code=Ordinary}
-uses	607	{name="add", index=2403, line=342, column=50, role=Read, code=Ordinary}
-uses	608	{name="hashed", index=2416, line=345, column=10, role=Bound, code=Ordinary}
-uses	609	{name="name", index=2418, line=345, column=17, role=Bound, code=Ordinary}
-uses	610	{name="polys", index=2422, line=345, column=31, role=Bound, code=Ordinary}
-uses	611	{name="w", index=2428, line=345, column=46, role=Bound, code=Ordinary}
-uses	612	{name="h", index=2432, line=345, column=54, role=Bound, code=Ordinary}
-uses	613	{name="px", index=2441, line=346, column=10, role=Bound, code=Ordinary}
-uses	614	{name="raster_black", index=2447, line=346, column=24, role=Read, code=Ordinary}
-uses	615	{name="w", index=2449, line=346, column=37, role=Read, code=Ordinary}
-uses	616	{name="h", index=2451, line=346, column=40, role=Read, code=Ordinary}
-uses	617	{name="raster", index=2454, line=347, column=2, role=Read, code=Ordinary}
-uses	618	{name="polys", index=2456, line=347, column=9, role=Read, code=Ordinary}
-uses	619	{name="w", index=2458, line=347, column=16, role=Read, code=Ordinary}
-uses	620	{name="h", index=2460, line=347, column=19, role=Read, code=Ordinary}
-uses	621	{name="px", index=2463, line=347, column=28, role=Read, code=Ordinary}
-uses	622	{name="name", index=2467, line=348, column=9, role=Read, code=Ordinary}
-uses	623	{name="hex8", index=2471, line=348, column=28, role=Read, code=Ordinary}
-uses	624	{name="fnv1a", index=2473, line=348, column=33, role=Read, code=Ordinary}
-uses	625	{name="px", index=2476, line=348, column=44, role=Read, code=Ordinary}
-uses	626	{name="hand_cases", index=2482, line=352, column=10, role=Bound, code=Ordinary}
-uses	627	{name="out", index=2491, line=353, column=8, role=Bound, code=Ordinary}
-uses	628	{name="out", index=2500, line=354, column=2, role=Read, code=Ordinary}
-uses	629	{name="push", index=2502, line=354, column=6, role=Field, code=Ordinary}
-uses	630	{name="hashed", index=2504, line=354, column=11, role=Read, code=Ordinary}
-uses	631	{name="unit_poly", index=2509, line=354, column=31, role=Read, code=Ordinary}
-uses	632	{name="out", index=2543, line=355, column=2, role=Read, code=Ordinary}
-uses	633	{name="push", index=2545, line=355, column=6, role=Field, code=Ordinary}
-uses	634	{name="hashed", index=2547, line=355, column=11, role=Read, code=Ordinary}
-uses	635	{name="unit_poly", index=2552, line=355, column=34, role=Read, code=Ordinary}
-uses	636	{name="unit_poly", index=2579, line=355, column=86, role=Read, code=Ordinary}
-uses	637	{name="four", index=2614, line=356, column=8, role=Bound, code=Ordinary}
-uses	638	{name="k", index=2626, line=357, column=11, role=Bound, code=Ordinary}
-uses	639	{name="k", index=2632, line=357, column=23, role=Read, code=Ordinary}
-uses	640	{name="k", index=2637, line=357, column=32, role=Updated, code=Ordinary}
-uses	641	{name="four", index=2640, line=358, column=3, role=Read, code=Ordinary}
-uses	642	{name="push", index=2642, line=358, column=8, role=Field, code=Ordinary}
-uses	643	{name="unit_poly", index=2644, line=358, column=13, role=Read, code=Ordinary}
-uses	644	{name="n", index=2677, line=359, column=9, role=Bound, code=Ordinary}
-uses	645	{name="k", index=2681, line=359, column=21, role=Read, code=Ordinary}
-uses	646	{name="k", index=2687, line=359, column=40, role=Read, code=Ordinary}
-uses	647	{name="k", index=2693, line=359, column=60, role=Read, code=Ordinary}
-uses	648	{name="out", index=2701, line=360, column=3, role=Read, code=Ordinary}
-uses	649	{name="push", index=2703, line=360, column=7, role=Field, code=Ordinary}
-uses	650	{name="hashed", index=2705, line=360, column=12, role=Read, code=Ordinary}
-uses	651	{name="n", index=2709, line=360, column=33, role=Read, code=Ordinary}
-uses	652	{name="four", index=2711, line=360, column=36, role=Read, code=Ordinary}
-uses	653	{name="out", index=2720, line=362, column=2, role=Read, code=Ordinary}
-uses	654	{name="push", index=2722, line=362, column=6, role=Field, code=Ordinary}
-uses	655	{name="hashed", index=2724, line=362, column=11, role=Read, code=Ordinary}
-uses	656	{name="unit_poly", index=2729, line=362, column=36, role=Read, code=Ordinary}
-uses	657	{name="unit_poly", index=2760, line=362, column=90, role=Read, code=Ordinary}
-uses	658	{name="out", index=2798, line=363, column=2, role=Read, code=Ordinary}
-uses	659	{name="push", index=2800, line=363, column=6, role=Field, code=Ordinary}
-uses	660	{name="hashed", index=2802, line=363, column=11, role=Read, code=Ordinary}
-uses	661	{name="unit_poly", index=2807, line=363, column=30, role=Read, code=Ordinary}
-uses	662	{name="out", index=2848, line=364, column=9, role=Read, code=Ordinary}
+uses	359	{name="fill_polygon", index=1392, line=228, column=10, role=Bound, code=Ordinary}
+uses	360	{name="p", index=1394, line=228, column=23, role=Bound, code=Ordinary}
+uses	361	{name="w", index=1398, line=228, column=32, role=Bound, code=Ordinary}
+uses	362	{name="h", index=1402, line=228, column=40, role=Bound, code=Ordinary}
+uses	363	{name="px", index=1407, line=228, column=54, role=Bound, code=Ordinary}
+uses	364	{name="edges", index=1417, line=229, column=8, role=Bound, code=Ordinary}
+uses	365	{name="edge_setup", index=1423, line=229, column=23, role=Read, code=Ordinary}
+uses	366	{name="p", index=1425, line=229, column=34, role=Read, code=Ordinary}
+uses	367	{name="pts", index=1427, line=229, column=36, role=Field, code=Ordinary}
+uses	368	{name="edges", index=1432, line=230, column=6, role=Read, code=Ordinary}
+uses	369	{name="length", index=1434, line=230, column=12, role=Field, code=Ordinary}
+uses	370	{name="top", index=1442, line=231, column=6, role=Bound, code=Ordinary}
+uses	371	{name="edges", index=1446, line=231, column=17, role=Read, code=Ordinary}
+uses	372	{name="bottom", index=1452, line=232, column=6, role=Bound, code=Ordinary}
+uses	373	{name="top", index=1456, line=232, column=20, role=Read, code=Ordinary}
+uses	374	{name="edges", index=1458, line=232, column=26, role=Read, code=Ordinary}
+uses	375	{name="field", index=1464, line=233, column=6, role=Bound, code=Ordinary}
+uses	376	{name="et", index=1471, line=234, column=6, role=Bound, code=Ordinary}
+uses	377	{name="v", index=1480, line=235, column=13, role=Bound, code=Ordinary}
+uses	378	{name="edges", index=1482, line=235, column=18, role=Read, code=Ordinary}
+uses	379	{name="field", index=1487, line=236, column=7, role=Read, code=Ordinary}
+uses	380	{name="et", index=1491, line=236, column=20, role=Assigned, code=Ordinary}
+uses	381	{name="v", index=1493, line=236, column=25, role=Read, code=Ordinary}
+uses	382	{name="field", index=1497, line=237, column=7, role=Read, code=Ordinary}
+uses	383	{name="et", index=1504, line=238, column=8, role=Read, code=Ordinary}
+uses	384	{name="top", index=1506, line=238, column=13, role=Read, code=Ordinary}
+uses	385	{name="top", index=1508, line=238, column=18, role=Assigned, code=Ordinary}
+uses	386	{name="et", index=1510, line=238, column=24, role=Read, code=Ordinary}
+uses	387	{name="et", index=1514, line=239, column=8, role=Read, code=Ordinary}
+uses	388	{name="v", index=1516, line=239, column=13, role=Read, code=Ordinary}
+uses	389	{name="bottom", index=1518, line=239, column=17, role=Read, code=Ordinary}
+uses	390	{name="bottom", index=1520, line=239, column=25, role=Assigned, code=Ordinary}
+uses	391	{name="et", index=1522, line=239, column=34, role=Read, code=Ordinary}
+uses	392	{name="v", index=1524, line=239, column=39, role=Read, code=Ordinary}
+uses	393	{name="field", index=1527, line=241, column=3, role=Assigned, code=Ordinary}
+uses	394	{name="field", index=1529, line=241, column=11, role=Read, code=Ordinary}
+uses	395	{name="field", index=1535, line=241, column=29, role=Read, code=Ordinary}
+uses	396	{name="y0", index=1541, line=244, column=6, role=Bound, code=Ordinary}
+uses	397	{name="ceil_div", index=1545, line=244, column=16, role=Read, code=Ordinary}
+uses	398	{name="top", index=1547, line=244, column=25, role=Read, code=Ordinary}
+uses	399	{name="RASTER_HALF", index=1549, line=244, column=31, role=Read, code=Ordinary}
+uses	400	{name="RASTER_SUB", index=1551, line=244, column=44, role=Read, code=Ordinary}
+uses	401	{name="y1", index=1555, line=245, column=6, role=Bound, code=Ordinary}
+uses	402	{name="ceil_div", index=1559, line=245, column=16, role=Read, code=Ordinary}
+uses	403	{name="bottom", index=1561, line=245, column=25, role=Read, code=Ordinary}
+uses	404	{name="RASTER_HALF", index=1563, line=245, column=34, role=Read, code=Ordinary}
+uses	405	{name="RASTER_SUB", index=1565, line=245, column=47, role=Read, code=Ordinary}
+uses	406	{name="y0", index=1570, line=246, column=6, role=Read, code=Ordinary}
+uses	407	{name="y0", index=1574, line=246, column=14, role=Assigned, code=Ordinary}
+uses	408	{name="y1", index=1580, line=247, column=6, role=Read, code=Ordinary}
+uses	409	{name="h", index=1582, line=247, column=11, role=Read, code=Ordinary}
+uses	410	{name="y1", index=1584, line=247, column=14, role=Assigned, code=Ordinary}
+uses	411	{name="h", index=1586, line=247, column=19, role=Read, code=Ordinary}
+uses	412	{name="a", index=1589, line=248, column=8, role=Bound, code=Ordinary}
+uses	413	{name="math_round", index=1593, line=248, column=20, role=Read, code=Ordinary}
+uses	414	{name="p", index=1595, line=248, column=31, role=Read, code=Ordinary}
+uses	415	{name="a", index=1597, line=248, column=33, role=Field, code=Ordinary}
+uses	416	{name="a", index=1604, line=249, column=6, role=Read, code=Ordinary}
+uses	417	{name="alpha", index=1612, line=250, column=8, role=Bound, code=Ordinary}
+uses	418	{name="byte_clamped", index=1616, line=250, column=22, role=Read, code=Ordinary}
+uses	419	{name="a", index=1618, line=250, column=35, role=Read, code=Ordinary}
+uses	420	{name="to_i32", index=1624, line=250, column=51, role=Read, code=Ordinary}
+uses	421	{name="a", index=1626, line=250, column=58, role=Read, code=Ordinary}
+uses	422	{name="r", index=1631, line=251, column=8, role=Bound, code=Ordinary}
+uses	423	{name="byte_clamped", index=1635, line=251, column=18, role=Read, code=Ordinary}
+uses	424	{name="to_i32", index=1637, line=251, column=31, role=Read, code=Ordinary}
+uses	425	{name="p", index=1639, line=251, column=38, role=Read, code=Ordinary}
+uses	426	{name="r", index=1641, line=251, column=40, role=Field, code=Ordinary}
+uses	427	{name="g", index=1646, line=252, column=8, role=Bound, code=Ordinary}
+uses	428	{name="byte_clamped", index=1650, line=252, column=18, role=Read, code=Ordinary}
+uses	429	{name="to_i32", index=1652, line=252, column=31, role=Read, code=Ordinary}
+uses	430	{name="p", index=1654, line=252, column=38, role=Read, code=Ordinary}
+uses	431	{name="g", index=1656, line=252, column=40, role=Field, code=Ordinary}
+uses	432	{name="b", index=1661, line=253, column=8, role=Bound, code=Ordinary}
+uses	433	{name="byte_clamped", index=1665, line=253, column=18, role=Read, code=Ordinary}
+uses	434	{name="to_i32", index=1667, line=253, column=31, role=Read, code=Ordinary}
+uses	435	{name="p", index=1669, line=253, column=38, role=Read, code=Ordinary}
+uses	436	{name="b", index=1671, line=253, column=40, role=Field, code=Ordinary}
+uses	437	{name="filled", index=1676, line=254, column=6, role=Bound, code=Ordinary}
+uses	438	{name="xs", index=1684, line=255, column=10, role=Bound, code=Ordinary}
+uses	439	{name="ws", index=1695, line=256, column=10, role=Bound, code=Ordinary}
+uses	440	{name="y", index=1707, line=257, column=11, role=Bound, code=Ordinary}
+uses	441	{name="y0", index=1711, line=257, column=20, role=Read, code=Ordinary}
+uses	442	{name="y", index=1713, line=257, column=24, role=Read, code=Ordinary}
+uses	443	{name="y1", index=1715, line=257, column=28, role=Read, code=Ordinary}
+uses	444	{name="y", index=1718, line=257, column=34, role=Updated, code=Ordinary}
+uses	445	{name="m", index=1722, line=258, column=9, role=Bound, code=Ordinary}
+uses	446	{name="row_crossings", index=1726, line=258, column=18, role=Read, code=Ordinary}
+uses	447	{name="edges", index=1728, line=258, column=32, role=Read, code=Ordinary}
+uses	448	{name="y", index=1730, line=258, column=39, role=Read, code=Ordinary}
+uses	449	{name="RASTER_SUB", index=1732, line=258, column=43, role=Read, code=Ordinary}
+uses	450	{name="RASTER_HALF", index=1734, line=258, column=56, role=Read, code=Ordinary}
+uses	451	{name="xs", index=1737, line=258, column=75, role=Read, code=Ordinary}
+uses	452	{name="ws", index=1740, line=258, column=85, role=Read, code=Ordinary}
+uses	453	{name="winding", index=1744, line=259, column=7, role=Bound, code=Ordinary}
+uses	454	{name="from", index=1751, line=260, column=7, role=Bound, code=Ordinary}
+uses	455	{name="c", index=1760, line=261, column=12, role=Bound, code=Ordinary}
+uses	456	{name="c", index=1766, line=261, column=24, role=Read, code=Ordinary}
+uses	457	{name="m", index=1768, line=261, column=28, role=Read, code=Ordinary}
+uses	458	{name="c", index=1771, line=261, column=33, role=Updated, code=Ordinary}
+uses	459	{name="x", index=1775, line=262, column=10, role=Bound, code=Ordinary}
+uses	460	{name="xs", index=1779, line=262, column=19, role=Read, code=Ordinary}
+uses	461	{name="c", index=1781, line=262, column=22, role=Read, code=Ordinary}
+uses	462	{name="c", index=1786, line=263, column=8, role=Read, code=Ordinary}
+uses	463	{name="winding", index=1790, line=263, column=17, role=Read, code=Ordinary}
+uses	464	{name="x0", index=1796, line=265, column=9, role=Bound, code=Ordinary}
+uses	465	{name="from", index=1800, line=265, column=19, role=Read, code=Ordinary}
+uses	466	{name="x0", index=1804, line=266, column=9, role=Read, code=Ordinary}
+uses	467	{name="x0", index=1808, line=266, column=17, role=Assigned, code=Ordinary}
+uses	468	{name="x1", index=1813, line=267, column=9, role=Bound, code=Ordinary}
+uses	469	{name="x", index=1817, line=267, column=19, role=Read, code=Ordinary}
+uses	470	{name="x1", index=1821, line=268, column=9, role=Read, code=Ordinary}
+uses	471	{name="w", index=1823, line=268, column=14, role=Read, code=Ordinary}
+uses	472	{name="x1", index=1825, line=268, column=17, role=Assigned, code=Ordinary}
+uses	473	{name="w", index=1827, line=268, column=22, role=Read, code=Ordinary}
+uses	474	{name="x0", index=1831, line=269, column=9, role=Read, code=Ordinary}
+uses	475	{name="x1", index=1833, line=269, column=14, role=Read, code=Ordinary}
+uses	476	{name="filled", index=1835, line=269, column=18, role=Updated, code=Ordinary}
+uses	477	{name="span_fill", index=1837, line=269, column=28, role=Read, code=Ordinary}
+uses	478	{name="px", index=1840, line=269, column=44, role=Read, code=Ordinary}
+uses	479	{name="w", index=1842, line=269, column=48, role=Read, code=Ordinary}
+uses	480	{name="h", index=1844, line=269, column=51, role=Read, code=Ordinary}
+uses	481	{name="y", index=1846, line=269, column=54, role=Read, code=Ordinary}
+uses	482	{name="x0", index=1848, line=269, column=57, role=Read, code=Ordinary}
+uses	483	{name="x1", index=1850, line=269, column=61, role=Read, code=Ordinary}
+uses	484	{name="r", index=1852, line=269, column=65, role=Read, code=Ordinary}
+uses	485	{name="g", index=1854, line=269, column=68, role=Read, code=Ordinary}
+uses	486	{name="b", index=1856, line=269, column=71, role=Read, code=Ordinary}
+uses	487	{name="alpha", index=1858, line=269, column=74, role=Read, code=Ordinary}
+uses	488	{name="p", index=1860, line=269, column=81, role=Read, code=Ordinary}
+uses	489	{name="add", index=1862, line=269, column=83, role=Field, code=Ordinary}
+uses	490	{name="winding", index=1866, line=271, column=4, role=Updated, code=Ordinary}
+uses	491	{name="ws", index=1868, line=271, column=15, role=Read, code=Ordinary}
+uses	492	{name="c", index=1870, line=271, column=18, role=Read, code=Ordinary}
+uses	493	{name="from", index=1873, line=272, column=4, role=Assigned, code=Ordinary}
+uses	494	{name="x", index=1875, line=272, column=11, role=Read, code=Ordinary}
+uses	495	{name="filled", index=1880, line=275, column=9, role=Read, code=Ordinary}
+uses	496	{name="raster", index=1884, line=280, column=10, role=Bound, code=Ordinary}
+uses	497	{name="polys", index=1886, line=280, column=17, role=Bound, code=Ordinary}
+uses	498	{name="w", index=1892, line=280, column=32, role=Bound, code=Ordinary}
+uses	499	{name="h", index=1896, line=280, column=40, role=Bound, code=Ordinary}
+uses	500	{name="px", index=1901, line=280, column=54, role=Bound, code=Ordinary}
+uses	501	{name="filled", index=1911, line=281, column=6, role=Bound, code=Ordinary}
+uses	502	{name="p", index=1920, line=282, column=13, role=Bound, code=Ordinary}
+uses	503	{name="polys", index=1922, line=282, column=18, role=Read, code=Ordinary}
+uses	504	{name="filled", index=1924, line=282, column=25, role=Updated, code=Ordinary}
+uses	505	{name="fill_polygon", index=1926, line=282, column=35, role=Read, code=Ordinary}
+uses	506	{name="p", index=1928, line=282, column=48, role=Read, code=Ordinary}
+uses	507	{name="w", index=1930, line=282, column=51, role=Read, code=Ordinary}
+uses	508	{name="h", index=1932, line=282, column=54, role=Read, code=Ordinary}
+uses	509	{name="px", index=1935, line=282, column=63, role=Read, code=Ordinary}
+uses	510	{name="filled", index=1939, line=283, column=9, role=Read, code=Ordinary}
+uses	511	{name="raster_black", index=1943, line=287, column=10, role=Bound, code=Ordinary}
+uses	512	{name="w", index=1945, line=287, column=23, role=Bound, code=Ordinary}
+uses	513	{name="h", index=1949, line=287, column=31, role=Bound, code=Ordinary}
+uses	514	{name="px", index=1961, line=288, column=10, role=Bound, code=Ordinary}
+uses	515	{name="black", index=1971, line=289, column=8, role=Bound, code=Ordinary}
+uses	516	{name="pack", index=1975, line=289, column=23, role=Read, code=Ordinary}
+uses	517	{name="i", index=1989, line=290, column=11, role=Bound, code=Ordinary}
+uses	518	{name="i", index=1995, line=290, column=23, role=Read, code=Ordinary}
+uses	519	{name="w", index=1997, line=290, column=27, role=Read, code=Ordinary}
+uses	520	{name="h", index=1999, line=290, column=31, role=Read, code=Ordinary}
+uses	521	{name="i", index=2002, line=290, column=36, role=Updated, code=Ordinary}
+uses	522	{name="px", index=2004, line=290, column=39, role=Read, code=Ordinary}
+uses	523	{name="push", index=2006, line=290, column=42, role=Field, code=Ordinary}
+uses	524	{name="black", index=2008, line=290, column=47, role=Read, code=Ordinary}
+uses	525	{name="px", index=2012, line=291, column=9, role=Read, code=Ordinary}
+uses	526	{name="fnv_step", index=2016, line=297, column=10, role=Bound, code=Ordinary}
+uses	527	{name="h", index=2018, line=297, column=19, role=Bound, code=Ordinary}
+uses	528	{name="d", index=2022, line=297, column=27, role=Bound, code=Ordinary}
+uses	529	{name="d", index=2031, line=297, column=55, role=Read, code=Clausal}
+uses	530	{name="d", index=2033, line=297, column=60, role=Read, code=Clausal}
+uses	531	{name="low", index=2038, line=298, column=8, role=Bound, code=Ordinary}
+uses	532	{name="to_i32", index=2042, line=298, column=19, role=Read, code=Ordinary}
+uses	533	{name="h", index=2044, line=298, column=26, role=Read, code=Ordinary}
+uses	534	{name="x", index=2050, line=299, column=8, role=Bound, code=Ordinary}
+uses	535	{name="h", index=2054, line=299, column=17, role=Read, code=Ordinary}
+uses	536	{name="to_i64", index=2056, line=299, column=21, role=Read, code=Ordinary}
+uses	537	{name="low", index=2058, line=299, column=28, role=Read, code=Ordinary}
+uses	538	{name="to_i64", index=2061, line=299, column=35, role=Read, code=Ordinary}
+uses	539	{name="low", index=2063, line=299, column=42, role=Read, code=Ordinary}
+uses	540	{name="d", index=2065, line=299, column=48, role=Read, code=Ordinary}
+uses	541	{name="x", index=2071, line=300, column=11, role=Read, code=Ordinary}
+uses	542	{name="x", index=2078, line=300, column=33, role=Read, code=Ordinary}
+uses	543	{name="fnv1a", index=2087, line=304, column=10, role=Bound, code=Ordinary}
+uses	544	{name="px", index=2089, line=304, column=16, role=Bound, code=Ordinary}
+uses	545	{name="h", index=2099, line=305, column=6, role=Bound, code=Ordinary}
+uses	546	{name="d", index=2108, line=306, column=13, role=Bound, code=Ordinary}
+uses	547	{name="px", index=2110, line=306, column=18, role=Read, code=Ordinary}
+uses	548	{name="h", index=2113, line=307, column=3, role=Assigned, code=Ordinary}
+uses	549	{name="fnv_step", index=2115, line=307, column=7, role=Read, code=Ordinary}
+uses	550	{name="h", index=2117, line=307, column=16, role=Read, code=Ordinary}
+uses	551	{name="d", index=2119, line=307, column=19, role=Read, code=Ordinary}
+uses	552	{name="h", index=2124, line=308, column=3, role=Assigned, code=Ordinary}
+uses	553	{name="fnv_step", index=2126, line=308, column=7, role=Read, code=Ordinary}
+uses	554	{name="h", index=2128, line=308, column=16, role=Read, code=Ordinary}
+uses	555	{name="d", index=2131, line=308, column=20, role=Read, code=Ordinary}
+uses	556	{name="h", index=2139, line=309, column=3, role=Assigned, code=Ordinary}
+uses	557	{name="fnv_step", index=2141, line=309, column=7, role=Read, code=Ordinary}
+uses	558	{name="h", index=2143, line=309, column=16, role=Read, code=Ordinary}
+uses	559	{name="d", index=2146, line=309, column=20, role=Read, code=Ordinary}
+uses	560	{name="h", index=2154, line=310, column=3, role=Assigned, code=Ordinary}
+uses	561	{name="fnv_step", index=2156, line=310, column=7, role=Read, code=Ordinary}
+uses	562	{name="h", index=2158, line=310, column=16, role=Read, code=Ordinary}
+uses	563	{name="d", index=2161, line=310, column=20, role=Read, code=Ordinary}
+uses	564	{name="h", index=2171, line=312, column=9, role=Read, code=Ordinary}
+uses	565	{name="hex_digit", index=2175, line=316, column=10, role=Bound, code=Ordinary}
+uses	566	{name="d", index=2177, line=316, column=20, role=Bound, code=Ordinary}
+uses	567	{name="d", index=2186, line=317, column=6, role=Read, code=Ordinary}
+uses	568	{name="d", index=2193, line=317, column=26, role=Read, code=Ordinary}
+uses	569	{name="d", index=2197, line=318, column=6, role=Read, code=Ordinary}
+uses	570	{name="d", index=2206, line=319, column=6, role=Read, code=Ordinary}
+uses	571	{name="d", index=2215, line=320, column=6, role=Read, code=Ordinary}
+uses	572	{name="d", index=2224, line=321, column=6, role=Read, code=Ordinary}
+uses	573	{name="d", index=2233, line=322, column=6, role=Read, code=Ordinary}
+uses	574	{name="hex8", index=2245, line=326, column=10, role=Bound, code=Ordinary}
+uses	575	{name="h", index=2247, line=326, column=15, role=Bound, code=Ordinary}
+uses	576	{name="s", index=2255, line=327, column=6, role=Bound, code=Ordinary}
+uses	577	{name="v", index=2262, line=328, column=6, role=Bound, code=Ordinary}
+uses	578	{name="h", index=2266, line=328, column=15, role=Read, code=Ordinary}
+uses	579	{name="k", index=2271, line=329, column=11, role=Bound, code=Ordinary}
+uses	580	{name="k", index=2277, line=329, column=23, role=Read, code=Ordinary}
+uses	581	{name="k", index=2282, line=329, column=32, role=Updated, code=Ordinary}
+uses	582	{name="s", index=2285, line=330, column=3, role=Assigned, code=Ordinary}
+uses	583	{name="hex_digit", index=2287, line=330, column=7, role=Read, code=Ordinary}
+uses	584	{name="v", index=2289, line=330, column=17, role=Read, code=Ordinary}
+uses	585	{name="s", index=2294, line=330, column=27, role=Read, code=Ordinary}
+uses	586	{name="v", index=2296, line=331, column=3, role=Assigned, code=Ordinary}
+uses	587	{name="div_trunc", index=2298, line=331, column=7, role=Read, code=Ordinary}
+uses	588	{name="v", index=2300, line=331, column=17, role=Read, code=Ordinary}
+uses	589	{name="s", index=2307, line=333, column=9, role=Read, code=Ordinary}
+uses	590	{name="unit_poly", index=2311, line=336, column=10, role=Bound, code=Ordinary}
+uses	591	{name="pts", index=2313, line=336, column=20, role=Bound, code=Ordinary}
+uses	592	{name="r", index=2319, line=336, column=35, role=Bound, code=Ordinary}
+uses	593	{name="g", index=2323, line=336, column=46, role=Bound, code=Ordinary}
+uses	594	{name="b", index=2327, line=336, column=57, role=Bound, code=Ordinary}
+uses	595	{name="a", index=2331, line=336, column=68, role=Bound, code=Ordinary}
+uses	596	{name="add", index=2335, line=336, column=79, role=Bound, code=Ordinary}
+uses	597	{name="pts", index=2346, line=337, column=16, role=Read, code=Ordinary}
+uses	598	{name="r", index=2350, line=337, column=24, role=Read, code=Ordinary}
+uses	599	{name="g", index=2354, line=337, column=30, role=Read, code=Ordinary}
+uses	600	{name="b", index=2358, line=337, column=36, role=Read, code=Ordinary}
+uses	601	{name="a", index=2362, line=337, column=42, role=Read, code=Ordinary}
+uses	602	{name="add", index=2366, line=337, column=50, role=Read, code=Ordinary}
+uses	603	{name="hashed", index=2379, line=340, column=10, role=Bound, code=Ordinary}
+uses	604	{name="name", index=2381, line=340, column=17, role=Bound, code=Ordinary}
+uses	605	{name="polys", index=2385, line=340, column=31, role=Bound, code=Ordinary}
+uses	606	{name="w", index=2391, line=340, column=46, role=Bound, code=Ordinary}
+uses	607	{name="h", index=2395, line=340, column=54, role=Bound, code=Ordinary}
+uses	608	{name="px", index=2404, line=341, column=10, role=Bound, code=Ordinary}
+uses	609	{name="raster_black", index=2410, line=341, column=24, role=Read, code=Ordinary}
+uses	610	{name="w", index=2412, line=341, column=37, role=Read, code=Ordinary}
+uses	611	{name="h", index=2414, line=341, column=40, role=Read, code=Ordinary}
+uses	612	{name="raster", index=2417, line=342, column=2, role=Read, code=Ordinary}
+uses	613	{name="polys", index=2419, line=342, column=9, role=Read, code=Ordinary}
+uses	614	{name="w", index=2421, line=342, column=16, role=Read, code=Ordinary}
+uses	615	{name="h", index=2423, line=342, column=19, role=Read, code=Ordinary}
+uses	616	{name="px", index=2426, line=342, column=28, role=Read, code=Ordinary}
+uses	617	{name="name", index=2430, line=343, column=9, role=Read, code=Ordinary}
+uses	618	{name="hex8", index=2434, line=343, column=28, role=Read, code=Ordinary}
+uses	619	{name="fnv1a", index=2436, line=343, column=33, role=Read, code=Ordinary}
+uses	620	{name="px", index=2439, line=343, column=44, role=Read, code=Ordinary}
+uses	621	{name="hand_cases", index=2445, line=347, column=10, role=Bound, code=Ordinary}
+uses	622	{name="out", index=2454, line=348, column=8, role=Bound, code=Ordinary}
+uses	623	{name="out", index=2463, line=349, column=2, role=Read, code=Ordinary}
+uses	624	{name="push", index=2465, line=349, column=6, role=Field, code=Ordinary}
+uses	625	{name="hashed", index=2467, line=349, column=11, role=Read, code=Ordinary}
+uses	626	{name="unit_poly", index=2472, line=349, column=31, role=Read, code=Ordinary}
+uses	627	{name="out", index=2506, line=350, column=2, role=Read, code=Ordinary}
+uses	628	{name="push", index=2508, line=350, column=6, role=Field, code=Ordinary}
+uses	629	{name="hashed", index=2510, line=350, column=11, role=Read, code=Ordinary}
+uses	630	{name="unit_poly", index=2515, line=350, column=34, role=Read, code=Ordinary}
+uses	631	{name="unit_poly", index=2542, line=350, column=86, role=Read, code=Ordinary}
+uses	632	{name="four", index=2577, line=351, column=8, role=Bound, code=Ordinary}
+uses	633	{name="k", index=2589, line=352, column=11, role=Bound, code=Ordinary}
+uses	634	{name="k", index=2595, line=352, column=23, role=Read, code=Ordinary}
+uses	635	{name="k", index=2600, line=352, column=32, role=Updated, code=Ordinary}
+uses	636	{name="four", index=2603, line=353, column=3, role=Read, code=Ordinary}
+uses	637	{name="push", index=2605, line=353, column=8, role=Field, code=Ordinary}
+uses	638	{name="unit_poly", index=2607, line=353, column=13, role=Read, code=Ordinary}
+uses	639	{name="n", index=2640, line=354, column=9, role=Bound, code=Ordinary}
+uses	640	{name="k", index=2644, line=354, column=21, role=Read, code=Ordinary}
+uses	641	{name="k", index=2650, line=354, column=40, role=Read, code=Ordinary}
+uses	642	{name="k", index=2656, line=354, column=60, role=Read, code=Ordinary}
+uses	643	{name="out", index=2664, line=355, column=3, role=Read, code=Ordinary}
+uses	644	{name="push", index=2666, line=355, column=7, role=Field, code=Ordinary}
+uses	645	{name="hashed", index=2668, line=355, column=12, role=Read, code=Ordinary}
+uses	646	{name="n", index=2672, line=355, column=33, role=Read, code=Ordinary}
+uses	647	{name="four", index=2674, line=355, column=36, role=Read, code=Ordinary}
+uses	648	{name="out", index=2683, line=357, column=2, role=Read, code=Ordinary}
+uses	649	{name="push", index=2685, line=357, column=6, role=Field, code=Ordinary}
+uses	650	{name="hashed", index=2687, line=357, column=11, role=Read, code=Ordinary}
+uses	651	{name="unit_poly", index=2692, line=357, column=36, role=Read, code=Ordinary}
+uses	652	{name="unit_poly", index=2723, line=357, column=90, role=Read, code=Ordinary}
+uses	653	{name="out", index=2761, line=358, column=2, role=Read, code=Ordinary}
+uses	654	{name="push", index=2763, line=358, column=6, role=Field, code=Ordinary}
+uses	655	{name="hashed", index=2765, line=358, column=11, role=Read, code=Ordinary}
+uses	656	{name="unit_poly", index=2770, line=358, column=30, role=Read, code=Ordinary}
+uses	657	{name="out", index=2811, line=359, column=9, role=Read, code=Ordinary}
 constants	45
 constants	0	55
 constants	1	62
@@ -870,23 +864,23 @@ constants	24	1234
 constants	25	1243
 constants	26	1256
 constants	27	1269
-constants	28	1454
-constants	29	1517
-constants	30	1626
-constants	31	1649
-constants	32	1668
-constants	33	1683
-constants	34	1698
-constants	35	1759
-constants	36	1812
-constants	37	1957
-constants	38	2008
-constants	39	2075
-constants	40	2087
-constants	41	2145
-constants	42	2491
-constants	43	2614
-constants	44	2677
+constants	28	1417
+constants	29	1480
+constants	30	1589
+constants	31	1612
+constants	32	1631
+constants	33	1646
+constants	34	1661
+constants	35	1722
+constants	36	1775
+constants	37	1920
+constants	38	1971
+constants	39	2038
+constants	40	2050
+constants	41	2108
+constants	42	2454
+constants	43	2577
+constants	44	2640
 loops	14
 loops	0	{first=224, past=241}
 loops	1	{first=294, past=366}
@@ -894,15 +888,15 @@ loops	2	{first=724, past=768}
 loops	3	{first=619, past=787}
 loops	4	{first=1173, past=1198}
 loops	5	{first=1204, past=1385}
-loops	6	{first=1514, past=1577}
-loops	7	{first=1794, past=1915}
-loops	8	{first=1741, past=1916}
-loops	9	{first=1954, past=1975}
-loops	10	{first=2023, past=2048}
-loops	11	{first=2142, past=2207}
-loops	12	{first=2305, past=2343}
-loops	13	{first=2623, past=2720}
-bodies	22
+loops	6	{first=1477, past=1540}
+loops	7	{first=1757, past=1878}
+loops	8	{first=1704, past=1879}
+loops	9	{first=1917, past=1938}
+loops	10	{first=1986, past=2011}
+loops	11	{first=2105, past=2170}
+loops	12	{first=2268, past=2306}
+loops	13	{first=2586, past=2683}
+bodies	21
 bodies	0	{first=93, past=121}
 bodies	1	{first=140, past=150}
 bodies	2	{first=161, past=199}
@@ -914,17 +908,16 @@ bodies	7	{first=813, past=834}
 bodies	8	{first=873, past=891}
 bodies	9	{first=910, past=931}
 bodies	10	{first=1048, past=1390}
-bodies	11	{first=1397, past=1427}
-bodies	12	{first=1453, past=1919}
-bodies	13	{first=1947, past=1978}
-bodies	14	{first=1996, past=2051}
-bodies	15	{first=2074, past=2122}
-bodies	16	{first=2135, past=2210}
-bodies	17	{first=2221, past=2280}
-bodies	18	{first=2291, past=2346}
-bodies	19	{first=2379, past=2414}
-bodies	20	{first=2439, past=2480}
-bodies	21	{first=2490, past=2850}
+bodies	11	{first=1416, past=1882}
+bodies	12	{first=1910, past=1941}
+bodies	13	{first=1959, past=2014}
+bodies	14	{first=2037, past=2085}
+bodies	15	{first=2098, past=2173}
+bodies	16	{first=2184, past=2243}
+bodies	17	{first=2254, past=2309}
+bodies	18	{first=2342, past=2377}
+bodies	19	{first=2402, past=2443}
+bodies	20	{first=2453, past=2813}
 loop_bodies	14
 loop_bodies	0	{line=79, first=231, past=241}
 loop_bodies	1	{line=87, first=301, past=366}
@@ -932,14 +925,14 @@ loop_bodies	2	{line=147, first=739, past=768}
 loop_bodies	3	{line=140, first=638, past=787}
 loop_bodies	4	{line=209, first=1189, past=1198}
 loop_bodies	5	{line=212, first=1220, past=1385}
-loop_bodies	6	{line=240, first=1521, past=1577}
-loop_bodies	7	{line=266, first=1810, past=1915}
-loop_bodies	8	{line=262, first=1757, past=1916}
-loop_bodies	9	{line=287, first=1961, past=1975}
-loop_bodies	10	{line=295, first=2041, past=2048}
-loop_bodies	11	{line=311, first=2149, past=2207}
-loop_bodies	12	{line=334, first=2321, past=2343}
-loop_bodies	13	{line=357, first=2639, past=2720}
+loop_bodies	6	{line=235, first=1484, past=1540}
+loop_bodies	7	{line=261, first=1773, past=1878}
+loop_bodies	8	{line=257, first=1720, past=1879}
+loop_bodies	9	{line=282, first=1924, past=1938}
+loop_bodies	10	{line=290, first=2004, past=2011}
+loop_bodies	11	{line=306, first=2112, past=2170}
+loop_bodies	12	{line=329, first=2284, past=2306}
+loop_bodies	13	{line=352, first=2602, past=2683}
 sites	22
 sites	0	{index=233, kind=Called("push")}
 sites	1	{index=442, kind=Called("push")}
@@ -953,19 +946,17 @@ sites	8	{index=498, kind=Called("push")}
 sites	9	{index=507, kind=Called("push")}
 sites	10	{index=516, kind=Called("push")}
 sites	11	{index=634, kind=Grown("k")}
-sites	12	{index=1872, kind=Grown("filled")}
-sites	13	{index=1903, kind=Grown("winding")}
-sites	14	{index=1961, kind=Grown("filled")}
-sites	15	{index=2043, kind=Called("push")}
-sites	16	{index=2502, kind=Called("push")}
-sites	17	{index=2545, kind=Called("push")}
-sites	18	{index=2642, kind=Called("push")}
-sites	19	{index=2703, kind=Called("push")}
-sites	20	{index=2722, kind=Called("push")}
-sites	21	{index=2800, kind=Called("push")}
+sites	12	{index=1835, kind=Grown("filled")}
+sites	13	{index=1866, kind=Grown("winding")}
+sites	14	{index=1924, kind=Grown("filled")}
+sites	15	{index=2006, kind=Called("push")}
+sites	16	{index=2465, kind=Called("push")}
+sites	17	{index=2508, kind=Called("push")}
+sites	18	{index=2605, kind=Called("push")}
+sites	19	{index=2666, kind=Called("push")}
+sites	20	{index=2685, kind=Called("push")}
+sites	21	{index=2763, kind=Called("push")}
 cost_claims	0
-sizes	1
-sizes	0	"span_fill"
 functions	21
 functions	0	{name="floor_div", first=93, past=121}
 functions	1	{name="ceil_div", first=140, past=150}
@@ -978,17 +969,17 @@ functions	7	{name="pack", first=813, past=834}
 functions	8	{name="add_clamped", first=873, past=891}
 functions	9	{name="byte_clamped", first=910, past=931}
 functions	10	{name="span_fill", first=1048, past=1390}
-functions	11	{name="fill_polygon", first=1453, past=1919}
-functions	12	{name="raster", first=1947, past=1978}
-functions	13	{name="raster_black", first=1996, past=2051}
-functions	14	{name="fnv_step", first=2074, past=2122}
-functions	15	{name="fnv1a", first=2135, past=2210}
-functions	16	{name="hex_digit", first=2221, past=2280}
-functions	17	{name="hex8", first=2291, past=2346}
-functions	18	{name="unit_poly", first=2379, past=2414}
-functions	19	{name="hashed", first=2439, past=2480}
-functions	20	{name="hand_cases", first=2490, past=2850}
-bodies_typed	22
+functions	11	{name="fill_polygon", first=1416, past=1882}
+functions	12	{name="raster", first=1910, past=1941}
+functions	13	{name="raster_black", first=1959, past=2014}
+functions	14	{name="fnv_step", first=2037, past=2085}
+functions	15	{name="fnv1a", first=2098, past=2173}
+functions	16	{name="hex_digit", first=2184, past=2243}
+functions	17	{name="hex8", first=2254, past=2309}
+functions	18	{name="unit_poly", first=2342, past=2377}
+functions	19	{name="hashed", first=2402, past=2443}
+functions	20	{name="hand_cases", first=2453, past=2813}
+bodies_typed	21
 bodies_typed	0	{first=93, past=121, typed=true}
 bodies_typed	1	{first=140, past=150, typed=true}
 bodies_typed	2	{first=161, past=199, typed=true}
@@ -1000,17 +991,16 @@ bodies_typed	7	{first=813, past=834, typed=true}
 bodies_typed	8	{first=873, past=891, typed=true}
 bodies_typed	9	{first=910, past=931, typed=true}
 bodies_typed	10	{first=1048, past=1390, typed=true}
-bodies_typed	11	{first=1397, past=1427, typed=false}
-bodies_typed	12	{first=1453, past=1919, typed=true}
-bodies_typed	13	{first=1947, past=1978, typed=true}
-bodies_typed	14	{first=1996, past=2051, typed=true}
-bodies_typed	15	{first=2074, past=2122, typed=true}
-bodies_typed	16	{first=2135, past=2210, typed=true}
-bodies_typed	17	{first=2221, past=2280, typed=true}
-bodies_typed	18	{first=2291, past=2346, typed=true}
-bodies_typed	19	{first=2379, past=2414, typed=true}
-bodies_typed	20	{first=2439, past=2480, typed=true}
-bodies_typed	21	{first=2490, past=2850, typed=true}
+bodies_typed	11	{first=1416, past=1882, typed=true}
+bodies_typed	12	{first=1910, past=1941, typed=true}
+bodies_typed	13	{first=1959, past=2014, typed=true}
+bodies_typed	14	{first=2037, past=2085, typed=true}
+bodies_typed	15	{first=2098, past=2173, typed=true}
+bodies_typed	16	{first=2184, past=2243, typed=true}
+bodies_typed	17	{first=2254, past=2309, typed=true}
+bodies_typed	18	{first=2342, past=2377, typed=true}
+bodies_typed	19	{first=2402, past=2443, typed=true}
+bodies_typed	20	{first=2453, past=2813, typed=true}
 drafted	0
 contracts	Proved
 contracted_functions	0

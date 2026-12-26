@@ -35,7 +35,6 @@ loop_bodies	0	{line=8, first=32, past=47}
 sites	1
 sites	0	{index=42, kind=Called("pop")}
 cost_claims	0
-sizes	0
 functions	1
 functions	0	{name="shrink", first=16, past=52}
 bodies_typed	1

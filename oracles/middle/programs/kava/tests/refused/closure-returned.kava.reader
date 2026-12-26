@@ -44,7 +44,6 @@ sites	2	{index=79, kind=Called("push")}
 sites	3	{index=83, kind=Called("value")}
 sites	4	{index=93, kind=Called("join")}
 cost_claims	0
-sizes	0
 functions	1
 functions	0	{name="makeChecksum", first=5, past=52}
 bodies_typed	3

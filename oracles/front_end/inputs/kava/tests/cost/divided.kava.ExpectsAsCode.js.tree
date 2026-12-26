@@ -136,9 +136,9 @@ n	49	cost_size	Member
 n	51	1	Name
 a	52	1	xs
 a	52	2	Local	0	0
-a	52	3	16	45
+a	52	3	12	45
 a	51	2	length
-a	51	3	16	47
+a	51	3	12	47
 a	49	names	xs
 a	49	names	third
 a	49	names	s
@@ -149,27 +149,27 @@ n	54	pattern	Leaf
 n	55	1	ToName
 a	56	1	third
 a	56	2	Local	0	1
-a	56	3	17	9
+a	56	3	13	9
 n	54	init	Initialized
 n	57	1	Call
 n	58	1	Name
 a	59	1	div_floor
 a	59	2	Undeclared
-a	59	3	17	17
+a	59	3	13	17
 n	58	2	Single
 n	60	1	Member
 n	61	1	Name
 a	62	1	xs
 a	62	2	Local	0	0
-a	62	3	17	27
+a	62	3	13	27
 a	61	2	length
-a	61	3	17	29
+a	61	3	13	29
 n	58	2	Single
 n	63	1	Number
 a	64	1	4008000000000000
 a	64	2	Integer
-a	58	3	17	26
-a	54	at	17	9
+a	58	3	13	26
+a	54	at	13	9
 n	49	statements	Declare
 a	65	1	Let
 n	65	2	Declarator
@@ -177,13 +177,13 @@ n	66	pattern	Leaf
 n	67	1	ToName
 a	68	1	s
 a	68	2	Local	0	2
-a	68	3	18	7
+a	68	3	14	7
 a	66	written	i64
 n	66	init	Initialized
 n	69	1	Number
 a	70	1	0000000000000000
 a	70	2	Integer
-a	66	at	18	7
+a	66	at	14	7
 n	49	statements	For
 n	71	1	ForLoop
 a	72	names	i
@@ -194,66 +194,66 @@ n	74	pattern	Leaf
 n	75	1	ToName
 a	76	1	i
 a	76	2	Local	0	0
-a	76	3	19	12
+a	76	3	15	12
 a	74	written	i64
 n	74	init	Initialized
 n	77	1	Number
 a	78	1	0000000000000000
 a	78	2	Integer
-a	74	at	19	12
+a	74	at	15	12
 n	72	test	Tested
 n	79	1	Binary
 a	80	1	Less
 n	80	2	Name
 a	81	1	i
 a	81	2	Local	0	0
-a	81	3	19	24
+a	81	3	15	24
 n	80	3	Name
 a	82	1	third
 a	82	2	Local	1	1
-a	82	3	19	28
-a	80	4	19	26
+a	82	3	15	28
+a	80	4	15	26
 n	72	update	Updated
 n	83	1	Update
 n	84	1	ToName
 a	85	1	i
 a	85	2	Local	0	0
-a	85	3	19	37
+a	85	3	15	37
 a	84	2	Increment
-a	84	3	19	35
+a	84	3	15	35
 n	72	body	Expression
 n	86	1	Assign
 n	87	1	ToName
 a	88	1	s
 a	88	2	Local	1	2
-a	88	3	19	40
+a	88	3	15	40
 a	87	2	Combine	Add
 n	87	3	Index
 n	89	1	Name
 a	90	1	xs
 a	90	2	Local	1	0
-a	90	3	19	45
+a	90	3	15	45
 n	89	2	Name
 a	91	1	i
 a	91	2	Local	0	0
-a	91	3	19	48
-a	89	3	19	47
-a	87	4	19	40
+a	91	3	15	48
+a	89	3	15	47
+a	87	4	15	40
 a	72	capture	CapturesNothing
 n	49	statements	Return
 n	92	1	Name
 a	93	1	s
 a	93	2	Local	0	2
-a	93	3	20	10
+a	93	3	16	10
 a	49	capture	CapturesNothing
-a	49	at	16	1
+a	49	at	12	1
 a	48	2	Local	0	1
 n	1	statements	Expression
 n	94	1	Call
 n	95	1	Name
 a	96	1	print_line
 a	96	2	Global	12
-a	96	3	27	1
+a	96	3	19	1
 n	95	2	Single
 n	97	1	Template
 a	98	1	
@@ -263,7 +263,7 @@ n	98	2	Call
 n	99	1	Name
 a	100	1	halved
 a	100	2	Local	0	0
-a	100	3	27	15
+a	100	3	19	15
 n	99	2	Single
 n	101	1	ArrayLit
 n	102	1	Single
@@ -278,13 +278,13 @@ n	102	1	Single
 n	107	1	Number
 a	108	1	4018000000000000
 a	108	2	Integer
-a	102	2	27	22
-a	99	3	27	21
+a	102	2	19	22
+a	99	3	19	21
 n	98	2	Call
 n	109	1	Name
 a	110	1	thirds
 a	110	2	Local	0	1
-a	110	3	27	36
+a	110	3	19	36
 n	109	2	Single
 n	111	1	ArrayLit
 n	112	1	Single
@@ -299,11 +299,11 @@ n	112	1	Single
 n	117	1	Number
 a	118	1	4022000000000000
 a	118	2	Integer
-a	112	2	27	43
-a	109	3	27	42
-a	98	3	27	13
-a	98	3	27	34
-a	95	3	27	11
+a	112	2	19	43
+a	109	3	19	42
+a	98	3	19	13
+a	98	3	19	34
+a	95	3	19	11
 n	1	scoping	Scoped
 a	119	1	halved
 a	119	1	thirds

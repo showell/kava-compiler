@@ -7,8 +7,4 @@ function total(xs, n: i64): i64 cost linear(xs.length + n) {
   return s;
 }
 
-size total(n) {
-  return [range(n), n];
-}
-
 print_line(`${total([1, 2], 2)}`);

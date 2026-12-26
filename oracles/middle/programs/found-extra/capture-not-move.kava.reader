@@ -25,7 +25,6 @@ bodies	1	{first=5, past=41}
 loop_bodies	0
 sites	0
 cost_claims	0
-sizes	0
 functions	1
 functions	0	{name="f", first=5, past=41}
 bodies_typed	2

@@ -8,7 +8,4 @@ function main(xs) cost constant {
   return h(xs);
 }
 
-              
-                                 
- 
 print_line(`${main([1, 2])}`);

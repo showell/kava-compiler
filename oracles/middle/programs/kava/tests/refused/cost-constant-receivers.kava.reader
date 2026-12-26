@@ -1,12 +1,11 @@
 kava-reader 1
 file	"cost-constant-receivers.kava"
-strip_edits	5
+strip_edits	4
 strip_edits	0	{start=22, end=32, text=""}
 strip_edits	1	{start=33, end=38, text=""}
 strip_edits	2	{start=38, end=61, text=""}
 strip_edits	3	{start=76, end=86, text=""}
-strip_edits	4	{start=270, end=333, text=""}
-uses	27
+uses	21
 uses	0	{name="consonants", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=1, column=21, role=Bound, code=Ordinary}
 uses	2	{name="xs", index=14, line=1, column=52, role=Read, code=Clausal}
@@ -28,39 +27,26 @@ uses	17	{name="push", index=76, line=5, column=46, role=Field, code=Ordinary}
 uses	18	{name="x", index=78, line=5, column=51, role=Read, code=Ordinary}
 uses	19	{name="seen", index=83, line=7, column=10, role=Read, code=Ordinary}
 uses	20	{name="length", index=85, line=7, column=15, role=Field, code=Ordinary}
-uses	21	{name="n", index=91, line=10, column=17, role=Bound, code=Ordinary}
-uses	22	{name="range", index=96, line=11, column=11, role=Read, code=Ordinary}
-uses	23	{name="n", index=98, line=11, column=17, role=Read, code=Ordinary}
-uses	24	{name="map", index=101, line=11, column=20, role=Field, code=Ordinary}
-uses	25	{name="i", index=104, line=11, column=25, role=Bound, code=Ordinary}
-uses	26	{name="i", index=109, line=11, column=37, role=Read, code=Ordinary}
 constants	3
 constants	0	20
 constants	1	32
 constants	2	38
 loops	1
 loops	0	{first=29, past=82}
-bodies	3
+bodies	1
 bodies	0	{first=19, past=87}
-bodies	1	{first=107, past=110}
-bodies	2	{first=94, past=113}
 loop_bodies	1
 loop_bodies	0	{line=3, first=36, past=82}
-sites	5
+sites	4
 sites	0	{index=42, kind=Called("index_of")}
 sites	1	{index=55, kind=Called("includes")}
 sites	2	{index=67, kind=Called("index_of")}
 sites	3	{index=76, kind=Called("push")}
-sites	4	{index=101, kind=Called("map")}
 cost_claims	0
-sizes	1
-sizes	0	"consonants"
 functions	1
 functions	0	{name="consonants", first=19, past=87}
-bodies_typed	3
+bodies_typed	1
 bodies_typed	0	{first=19, past=87, typed=true}
-bodies_typed	1	{first=107, past=110, typed=false}
-bodies_typed	2	{first=94, past=113, typed=false}
 drafted	0
 contracts	Proved
 contracted_functions	0

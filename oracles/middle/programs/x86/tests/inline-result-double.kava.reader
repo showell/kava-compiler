@@ -53,7 +53,6 @@ sites	1	{index=92, kind=GrownBy("total")}
 sites	2	{index=101, kind=GrownBy("twice")}
 sites	3	{index=112, kind=Called("push")}
 cost_claims	0
-sizes	0
 functions	3
 functions	0	{name="scaled", first=6, past=29}
 functions	1	{name="label", first=36, past=50}

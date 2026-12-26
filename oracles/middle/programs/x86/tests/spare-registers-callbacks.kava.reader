@@ -107,7 +107,6 @@ sites	8	{index=199, kind=GrownBy("b")}
 sites	9	{index=222, kind=GrownBy("d")}
 sites	10	{index=232, kind=GrownBy("i")}
 cost_claims	0
-sizes	0
 functions	2
 functions	0	{name="spin", first=6, past=41}
 functions	1	{name="walk", first=48, past=250}

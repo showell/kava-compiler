@@ -1,22 +1,22 @@
 kava-proved 1
 traps	2
 trap	0	3	23	Compound("+=")	i32
-trap	1	11	27	Compound("+=")	i32
+trap	1	8	27	Compound("+=")	i32
 bindings	6
 binding	0	1	16	Items(i32)
 binding	1	2	7	i32
 binding	2	3	14	i32
-binding	3	9	16	Items(Items(i32))
-binding	4	10	7	i32
-binding	5	11	14	Items(i32)
+binding	3	6	16	Items(Items(i32))
+binding	4	7	7	i32
+binding	5	8	14	Items(i32)
 expressions	7
 expression	0	3	23	Binary	i32
-expression	1	11	27	Binary	i32
-expression	2	11	37	Call	i32
-expression	3	17	20	Call	i32
-expression	4	17	21	ArrayLit	Items(Items(i32))
-expression	5	17	22	ArrayLit	Items(i32)
-expression	6	17	30	ArrayLit	Items(i32)
+expression	1	8	27	Binary	i32
+expression	2	8	37	Call	i32
+expression	3	11	20	Call	i32
+expression	4	11	21	ArrayLit	Items(Items(i32))
+expression	5	11	22	ArrayLit	Items(i32)
+expression	6	11	30	ArrayLit	Items(i32)
 signatures	2
 signature	0	1	1	"total"	Proved(i32)	[("vs", Proved(Items(i32)))]
-signature	1	9	1	"cells"	Proved(i32)	[("grid", Proved(Items(Items(i32))))]
+signature	1	6	1	"cells"	Proved(i32)	[("grid", Proved(Items(Items(i32))))]

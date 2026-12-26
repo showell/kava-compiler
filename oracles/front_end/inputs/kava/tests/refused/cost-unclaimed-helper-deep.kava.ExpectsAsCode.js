@@ -9,7 +9,4 @@ function h(a: i64[], b: i64[]): i64 {
 function main(xs: i64[], ys: i64[]): i64 cost linear(xs.length) {
   return h(xs, ys);
 }
-              
-                                                        
- 
 print_line(`${main([1], [2])}`);

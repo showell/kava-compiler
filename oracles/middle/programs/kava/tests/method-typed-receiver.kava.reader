@@ -19,7 +19,6 @@ loop_bodies	0
 sites	1
 sites	0	{index=22, kind=Called("index_of")}
 cost_claims	0
-sizes	0
 functions	0
 bodies_typed	0
 drafted	0

@@ -1,6 +1,6 @@
 kava-reader 1
 file	"difference_number.kava"
-strip_edits	8
+strip_edits	7
 strip_edits	0	{start=136, end=141, text=""}
 strip_edits	1	{start=144, end=149, text=""}
 strip_edits	2	{start=150, end=155, text=""}
@@ -8,8 +8,7 @@ strip_edits	3	{start=155, end=181, text=""}
 strip_edits	4	{start=181, end=200, text=""}
 strip_edits	5	{start=210, end=215, text=""}
 strip_edits	6	{start=233, end=238, text=""}
-strip_edits	7	{start=278, end=308, text=""}
-uses	20
+uses	18
 uses	0	{name="f", index=1, line=3, column=10, role=Bound, code=Ordinary}
 uses	1	{name="n", index=3, line=3, column=12, role=Bound, code=Ordinary}
 uses	2	{name="k", index=7, line=3, column=20, role=Bound, code=Ordinary}
@@ -26,28 +25,22 @@ uses	12	{name="n", index=47, line=5, column=28, role=Read, code=Ordinary}
 uses	13	{name="i", index=50, line=5, column=33, role=Updated, code=Ordinary}
 uses	14	{name="s", index=52, line=5, column=36, role=Updated, code=Ordinary}
 uses	15	{name="s", index=57, line=6, column=10, role=Read, code=Ordinary}
-uses	16	{name="n", index=63, line=8, column=8, role=Bound, code=Ordinary}
-uses	17	{name="n", index=68, line=9, column=11, role=Read, code=Ordinary}
-uses	18	{name="print_line", index=74, line=11, column=1, role=Read, code=Ordinary}
-uses	19	{name="f", index=77, line=11, column=15, role=Read, code=Ordinary}
+uses	16	{name="print_line", index=60, line=8, column=1, role=Read, code=Ordinary}
+uses	17	{name="f", index=63, line=8, column=15, role=Read, code=Ordinary}
 constants	0
 loops	1
 loops	0	{first=36, past=56}
-bodies	2
+bodies	1
 bodies	0	{first=29, past=59}
-bodies	1	{first=66, past=73}
 loop_bodies	1
 loop_bodies	0	{line=5, first=52, past=56}
 sites	1
 sites	0	{index=52, kind=Grown("s")}
 cost_claims	0
-sizes	1
-sizes	0	"f"
 functions	1
 functions	0	{name="f", first=29, past=59}
-bodies_typed	2
+bodies_typed	1
 bodies_typed	0	{first=29, past=59, typed=true}
-bodies_typed	1	{first=66, past=73, typed=false}
 drafted	0
 contracts	Proved
 contracted_functions	0

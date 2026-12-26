@@ -147,7 +147,6 @@ sites	26	{index=346, kind=Called("sort")}
 sites	27	{index=377, kind=Called("join")}
 sites	28	{index=384, kind=Called("join")}
 cost_claims	0
-sizes	0
 functions	0
 bodies_typed	1
 bodies_typed	0	{first=354, past=370, typed=false}

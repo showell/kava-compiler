@@ -38,7 +38,6 @@ loop_bodies	0	{line=8, first=33, past=49}
 sites	1
 sites	0	{index=35, kind=GrownBy("picked")}
 cost_claims	0
-sizes	0
 functions	2
 functions	0	{name="evens", first=10, past=52}
 functions	1	{name="doubled", first=63, past=78}

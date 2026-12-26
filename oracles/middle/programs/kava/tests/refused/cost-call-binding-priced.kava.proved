@@ -17,8 +17,8 @@ expression	4	6	30	Member	i64
 expression	5	6	39	Step	i64
 expression	6	7	19	Member	i64
 expression	7	7	29	Binary	i64
-expression	8	15	19	Call	i64
-expression	9	15	20	ArrayLit	Items(i64)
+expression	8	12	19	Call	i64
+expression	9	12	20	ArrayLit	Items(i64)
 signatures	4
 signature	0	1	1	"g"	Unknown	[("a", Unknown)]
 signature	1	2	1	"work"	Unknown	[("n", Unknown)]

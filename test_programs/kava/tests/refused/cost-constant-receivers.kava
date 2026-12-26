@@ -6,7 +6,3 @@ function consonants(xs: string[]): i64 cost linear(xs.length) {
   }
   return seen.length;
 }
-
-size consonants(n) {
-  return [range(n).map((i) => "b" + i)];
-}

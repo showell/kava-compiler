@@ -246,7 +246,6 @@ sites	7	{index=503, kind=Called("push")}
 sites	8	{index=511, kind=Called("push")}
 sites	9	{index=591, kind=GrownBy("total")}
 cost_claims	0
-sizes	0
 functions	8
 functions	0	{name="weighed", first=6, past=45}
 functions	1	{name="sumPair", first=52, past=63}

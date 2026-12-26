@@ -4,7 +4,4 @@ function f(xs: i64[], ys: i64[]): i64 cost linear(xs.length) {
   while (i < ys.length) { s += i; ++i; }
   return s + xs.length;
 }
-           
-                              
- 
 print_line(`${f([1], [2])}`);

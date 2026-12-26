@@ -1,14 +1,13 @@
 kava-reader 1
 file	"cost-self-negate.kava"
-strip_edits	7
+strip_edits	6
 strip_edits	0	{start=13, end=20, text=""}
 strip_edits	1	{start=21, end=26, text=""}
 strip_edits	2	{start=26, end=49, text=""}
 strip_edits	3	{start=59, end=64, text=""}
 strip_edits	4	{start=130, end=135, text=""}
 strip_edits	5	{start=153, end=158, text=""}
-strip_edits	6	{start=198, end=232, text=""}
-uses	25
+uses	22
 uses	0	{name="f", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=1, column=12, role=Bound, code=Ordinary}
 uses	2	{name="xs", index=14, line=1, column=40, role=Read, code=Clausal}
@@ -29,32 +28,25 @@ uses	16	{name="n", index=65, line=5, column=28, role=Read, code=Ordinary}
 uses	17	{name="i", index=68, line=5, column=33, role=Updated, code=Ordinary}
 uses	18	{name="s", index=70, line=5, column=36, role=Updated, code=Ordinary}
 uses	19	{name="s", index=75, line=6, column=10, role=Read, code=Ordinary}
-uses	20	{name="n", index=81, line=8, column=8, role=Bound, code=Ordinary}
-uses	21	{name="range", index=86, line=9, column=11, role=Read, code=Ordinary}
-uses	22	{name="n", index=88, line=9, column=17, role=Read, code=Ordinary}
-uses	23	{name="print_line", index=93, line=11, column=1, role=Read, code=Ordinary}
-uses	24	{name="f", index=96, line=11, column=15, role=Read, code=Ordinary}
+uses	20	{name="print_line", index=78, line=8, column=1, role=Read, code=Ordinary}
+uses	21	{name="f", index=81, line=8, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	31
 loops	2
 loops	0	{first=28, past=47}
 loops	1	{first=54, past=74}
-bodies	2
+bodies	1
 bodies	0	{first=19, past=77}
-bodies	1	{first=84, past=92}
 loop_bodies	2
 loop_bodies	0	{line=3, first=35, past=47}
 loop_bodies	1	{line=5, first=70, past=74}
 sites	1
 sites	0	{index=70, kind=Grown("s")}
 cost_claims	0
-sizes	1
-sizes	0	"f"
 functions	1
 functions	0	{name="f", first=19, past=77}
-bodies_typed	2
+bodies_typed	1
 bodies_typed	0	{first=19, past=77, typed=true}
-bodies_typed	1	{first=84, past=92, typed=false}
 drafted	0
 contracts	Proved
 contracted_functions	0

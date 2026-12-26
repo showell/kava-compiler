@@ -11,10 +11,6 @@ function rest_of(xs: i64[]): i64 cost linear(xs.length) {
   return r.length + xs.length;
 }
 
-                 
-                                 
- 
-
 function rows_by_name(xs: i64[]): i64 cost linear(xs.length) {
   let t = 0;
   xs.for_each((r) => {
@@ -22,10 +18,6 @@ function rows_by_name(xs: i64[]): i64 cost linear(xs.length) {
   });
   return xs.length;
 }
-
-                      
-                                 
- 
 
 function copied(g: i64[]): i64 {
   const [...r] = g;
@@ -36,10 +28,6 @@ function copies(xs: i64[]): i64 cost linear(xs.length) {
   return copied(xs) + xs.length;
 }
 
-                
-                                 
- 
-
 function nested_first(grid: i64[][]): i64 cost linear(grid.length) {
   function first(r: i64[]): i64 {
     return r[0];
@@ -49,19 +37,11 @@ function nested_first(grid: i64[][]): i64 cost linear(grid.length) {
   return t;
 }
 
-                      
-                                      
- 
-
 function object_named(xs: i64[]): i64 cost linear(xs.length) {
   const { 0: a } = xs;
   const c: i64[] = [...xs];
   return c.length;
 }
-
-                      
-                                 
- 
 
 function head(xs) {
   const [a] = xs;
@@ -71,10 +51,6 @@ function head(xs) {
 function first_item(xs) cost constant {
   return head(xs);
 }
-
-                    
-                                 
- 
 
 function passed(a: i64[], c: i64): i64 {
   return c + a.length;
@@ -86,17 +62,9 @@ function passes(xs: i64[]): i64 cost linear(xs.length) {
   return t;
 }
 
-                
-                                 
- 
-
 function given(xs, c) cost constant {
   return c + xs.length;
 }
-
-               
-                                    
- 
 
 function literal_default(grid: i64[][]): i64 cost linear(grid.length) {
   let t: i64 = 0;
@@ -104,20 +72,12 @@ function literal_default(grid: i64[][]): i64 cost linear(grid.length) {
   return t;
 }
 
-                         
-                                  
- 
-
 function tested_default(grid: i64[][]): i64 cost linear(grid.length) {
   const fallback: i64 = 0;
   let t: i64 = 0;
   for (const inner of grid) t += inner.length > 0 ? inner[0] : fallback;
   return t;
 }
-
-                        
-                                  
- 
 
 // A literal default on a pattern that binds no name: the near miss of
 // refused/cost-pattern-default-unnamed.kava.
@@ -127,20 +87,12 @@ function unnamed_default(grid: i64[][]): i64 cost linear(grid.length) {
   return t;
 }
 
-                         
-                                  
- 
-
 // A rest at the top of `const [...] = name` that binds no name: the near
 // miss of refused/cost-rest-unnamed-nested.kava.
 function unnamed_rest(xs: i64[]): i64 cost linear(xs.length) {
   const [a, ...[]] = xs;
   return xs.length;
 }
-
-                      
-                                 
- 
 
 print_untyped(
   literal_default([[], [2]]),

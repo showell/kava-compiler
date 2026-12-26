@@ -96,7 +96,6 @@ sites	3	{index=95, kind=Called("push")}
 sites	4	{index=111, kind=Called("join")}
 sites	5	{index=135, kind=Called("index_of")}
 cost_claims	0
-sizes	0
 functions	3
 functions	0	{name="cells_of", first=34, past=104}
 functions	1	{name="width_of", first=128, past=151}

@@ -39,7 +39,6 @@ sites	0	{index=9, kind=Called("slice")}
 sites	1	{index=69, kind=Called("slice")}
 sites	2	{index=86, kind=Called("to_string")}
 cost_claims	0
-sizes	0
 functions	1
 functions	0	{name="tail", first=6, past=14}
 bodies_typed	4

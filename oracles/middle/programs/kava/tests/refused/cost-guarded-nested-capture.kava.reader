@@ -1,6 +1,6 @@
 kava-reader 1
 file	"cost-guarded-nested-capture.kava"
-strip_edits	14
+strip_edits	12
 strip_edits	0	{start=12, end=19, text=""}
 strip_edits	1	{start=22, end=29, text=""}
 strip_edits	2	{start=30, end=35, text=""}
@@ -10,12 +10,10 @@ strip_edits	5	{start=113, end=118, text=""}
 strip_edits	6	{start=226, end=232, text=""}
 strip_edits	7	{start=267, end=274, text=""}
 strip_edits	8	{start=275, end=281, text=""}
-strip_edits	9	{start=305, end=343, text=""}
-strip_edits	10	{start=357, end=364, text=""}
-strip_edits	11	{start=365, end=370, text=""}
-strip_edits	12	{start=370, end=393, text=""}
-strip_edits	13	{start=418, end=452, text=""}
-uses	43
+strip_edits	9	{start=318, end=325, text=""}
+strip_edits	10	{start=326, end=331, text=""}
+strip_edits	11	{start=331, end=354, text=""}
+uses	37
 uses	0	{name="g", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="a", index=3, line=1, column=12, role=Bound, code=Ordinary}
 uses	2	{name="b", index=9, line=1, column=22, role=Bound, code=Ordinary}
@@ -44,53 +42,40 @@ uses	24	{name="add", index=94, line=12, column=12, role=Bound, code=Ordinary}
 uses	25	{name="p", index=96, line=12, column=16, role=Bound, code=Ordinary}
 uses	26	{name="p", index=105, line=13, column=5, role=Read, code=Ordinary}
 uses	27	{name="push", index=107, line=13, column=7, role=Field, code=Ordinary}
-uses	28	{name="n", index=117, line=16, column=8, role=Bound, code=Ordinary}
-uses	29	{name="range", index=122, line=17, column=11, role=Read, code=Ordinary}
-uses	30	{name="n", index=124, line=17, column=17, role=Read, code=Ordinary}
-uses	31	{name="f", index=133, line=19, column=10, role=Bound, code=Ordinary}
-uses	32	{name="xs", index=135, line=19, column=12, role=Bound, code=Ordinary}
-uses	33	{name="xs", index=146, line=19, column=40, role=Read, code=Clausal}
-uses	34	{name="length", index=148, line=19, column=43, role=Field, code=Clausal}
-uses	35	{name="g", index=152, line=20, column=10, role=Read, code=Ordinary}
-uses	36	{name="xs", index=154, line=20, column=12, role=Read, code=Ordinary}
-uses	37	{name="xs", index=156, line=20, column=16, role=Read, code=Ordinary}
-uses	38	{name="n", index=163, line=22, column=8, role=Bound, code=Ordinary}
-uses	39	{name="range", index=168, line=23, column=11, role=Read, code=Ordinary}
-uses	40	{name="n", index=170, line=23, column=17, role=Read, code=Ordinary}
-uses	41	{name="print_line", index=175, line=25, column=1, role=Read, code=Ordinary}
-uses	42	{name="f", index=178, line=25, column=15, role=Read, code=Ordinary}
+uses	28	{name="f", index=115, line=16, column=10, role=Bound, code=Ordinary}
+uses	29	{name="xs", index=117, line=16, column=12, role=Bound, code=Ordinary}
+uses	30	{name="xs", index=128, line=16, column=40, role=Read, code=Clausal}
+uses	31	{name="length", index=130, line=16, column=43, role=Field, code=Clausal}
+uses	32	{name="g", index=134, line=17, column=10, role=Read, code=Ordinary}
+uses	33	{name="xs", index=136, line=17, column=12, role=Read, code=Ordinary}
+uses	34	{name="xs", index=138, line=17, column=16, role=Read, code=Ordinary}
+uses	35	{name="print_line", index=142, line=19, column=1, role=Read, code=Ordinary}
+uses	36	{name="f", index=145, line=19, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	26
 loops	1
 loops	0	{first=39, past=77}
-bodies	6
+bodies	4
 bodies	0	{first=87, past=92}
 bodies	1	{first=105, past=112}
 bodies	2	{first=25, past=113}
-bodies	3	{first=120, past=131}
-bodies	4	{first=151, past=159}
-bodies	5	{first=166, past=174}
+bodies	3	{first=133, past=141}
 loop_bodies	1
 loop_bodies	0	{line=4, first=57, past=77}
 sites	2
 sites	0	{index=58, kind=Grown("s")}
 sites	1	{index=107, kind=Called("push")}
 cost_claims	0
-sizes	2
-sizes	0	"g"
-sizes	1	"f"
 functions	4
 functions	0	{name="grow", first=87, past=92}
 functions	1	{name="add", first=105, past=112}
 functions	2	{name="g", first=25, past=113}
-functions	3	{name="f", first=151, past=159}
-bodies_typed	6
+functions	3	{name="f", first=133, past=141}
+bodies_typed	4
 bodies_typed	0	{first=87, past=92, typed=true}
 bodies_typed	1	{first=105, past=112, typed=true}
 bodies_typed	2	{first=25, past=113, typed=true}
-bodies_typed	3	{first=120, past=131, typed=false}
-bodies_typed	4	{first=151, past=159, typed=true}
-bodies_typed	5	{first=166, past=174, typed=false}
+bodies_typed	3	{first=133, past=141, typed=true}
 drafted	0
 contracts	Proved
 contracted_functions	0

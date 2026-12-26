@@ -21,7 +21,6 @@ sites	2
 sites	0	{index=23, kind=Called("map")}
 sites	1	{index=32, kind=Called("pop")}
 cost_claims	0
-sizes	0
 functions	0
 bodies_typed	1
 bodies_typed	0	{first=30, past=39, typed=false}

@@ -4,7 +4,3 @@ function work(xs: i64[], ys: i64[]): i64 cost linear(xs.length) {
   for (const z of zs) ++count;
   return count;
 }
-
-              
-                              
- 

@@ -168,7 +168,6 @@ loop_bodies	3	{line=41, first=337, past=359}
 sites	1
 sites	0	{index=261, kind=GrownBy("total")}
 cost_claims	0
-sizes	0
 functions	4
 functions	0	{name="kept", first=24, past=109}
 functions	1	{name="skipped", first=134, past=198}

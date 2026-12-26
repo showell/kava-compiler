@@ -26,7 +26,6 @@ sites	2
 sites	0	{index=23, kind=Called("take")}
 sites	1	{index=38, kind=Called("take")}
 cost_claims	0
-sizes	0
 functions	1
 functions	0	{name="pop", first=35, past=43}
 bodies_typed	1

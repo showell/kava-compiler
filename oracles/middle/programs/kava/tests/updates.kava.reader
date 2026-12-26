@@ -41,7 +41,6 @@ loop_bodies	0
 sites	1
 sites	0	{index=33, kind=Spread}
 cost_claims	0
-sizes	0
 functions	1
 functions	0	{name="deposited", first=31, past=53}
 bodies_typed	1

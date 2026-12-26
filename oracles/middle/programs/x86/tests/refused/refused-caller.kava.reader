@@ -19,7 +19,6 @@ sites	2
 sites	0	{index=8, kind=Called("push")}
 sites	1	{index=26, kind=Called("flat")}
 cost_claims	0
-sizes	0
 functions	1
 functions	0	{name="wrap", first=6, past=16}
 bodies_typed	1

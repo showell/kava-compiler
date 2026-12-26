@@ -32,7 +32,6 @@ bodies	1	{first=40, past=51}
 loop_bodies	0
 sites	0
 cost_claims	0
-sizes	0
 functions	2
 functions	0	{name="small", first=14, past=17}
 functions	1	{name="share", first=40, past=51}

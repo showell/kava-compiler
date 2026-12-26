@@ -148,7 +148,7 @@ n	51	1	Call
 n	52	1	Name
 a	53	1	print_line
 a	53	2	Global	12
-a	53	3	12	1
+a	53	3	9	1
 n	52	2	Single
 n	54	1	Template
 a	55	1	
@@ -157,7 +157,7 @@ n	55	2	Call
 n	56	1	Name
 a	57	1	main
 a	57	2	Local	0	1
-a	57	3	12	15
+a	57	3	9	15
 n	56	2	Single
 n	58	1	ArrayLit
 n	59	1	Single
@@ -172,7 +172,7 @@ n	59	1	Single
 n	64	1	Number
 a	65	1	4008000000000000
 a	65	2	Integer
-a	59	2	12	20
+a	59	2	9	20
 n	56	2	Single
 n	66	1	Number
 a	67	1	4000000000000000
@@ -185,9 +185,9 @@ a	71	key	length
 n	71	value	Number
 a	72	1	0000000000000000
 a	72	2	Integer
-a	56	3	12	19
-a	55	3	12	13
-a	52	3	12	11
+a	56	3	9	19
+a	55	3	9	13
+a	52	3	9	11
 n	1	scoping	Scoped
 a	73	1	setlen
 a	73	1	main

@@ -5,7 +5,4 @@ function widest(grid: i64[][]): i64 cost linear(grid.length) {
   for (let i: i64 = 0; i < w; ++i) ++t;
   return t;
 }
-                
-                                      
- 
 print_line(`${widest([[1, 2], [3]])}`);

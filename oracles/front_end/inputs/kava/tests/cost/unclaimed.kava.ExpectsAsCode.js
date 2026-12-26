@@ -12,8 +12,4 @@ function main(xs: i64[], ys: i64[]): i64 cost linear(xs.length) {
   return walk(xs) + ys.length;
 }
 
-              
-                                                        
- 
-
 print_line(`${main([1], [2])}`);

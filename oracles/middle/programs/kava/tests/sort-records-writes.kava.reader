@@ -27,7 +27,6 @@ loop_bodies	0
 sites	1
 sites	0	{index=44, kind=Called("sort")}
 cost_claims	0
-sizes	0
 functions	0
 bodies_typed	1
 bodies_typed	0	{first=53, past=68, typed=false}

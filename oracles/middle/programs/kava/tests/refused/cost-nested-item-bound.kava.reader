@@ -1,13 +1,12 @@
 kava-reader 1
 file	"cost-nested-item-bound.kava"
-strip_edits	6
+strip_edits	5
 strip_edits	0	{start=17, end=24, text=""}
 strip_edits	1	{start=25, end=30, text=""}
 strip_edits	2	{start=30, end=56, text=""}
 strip_edits	3	{start=66, end=71, text=""}
 strip_edits	4	{start=115, end=120, text=""}
-strip_edits	5	{start=161, end=212, text=""}
-uses	19
+uses	15
 uses	0	{name="spans", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=1, column=16, role=Bound, code=Ordinary}
 uses	2	{name="xs", index=14, line=1, column=47, role=Read, code=Clausal}
@@ -21,35 +20,24 @@ uses	9	{name="x", index=45, line=4, column=30, role=Read, code=Ordinary}
 uses	10	{name="i", index=48, line=4, column=35, role=Updated, code=Ordinary}
 uses	11	{name="t", index=51, line=4, column=40, role=Updated, code=Ordinary}
 uses	12	{name="t", index=55, line=6, column=10, role=Read, code=Ordinary}
-uses	13	{name="n", index=61, line=8, column=12, role=Bound, code=Ordinary}
-uses	14	{name="range", index=66, line=9, column=11, role=Read, code=Ordinary}
-uses	15	{name="n", index=68, line=9, column=17, role=Read, code=Ordinary}
-uses	16	{name="map", index=71, line=9, column=20, role=Field, code=Ordinary}
-uses	17	{name="print_line", index=81, line=11, column=1, role=Read, code=Ordinary}
-uses	18	{name="spans", index=84, line=11, column=15, role=Read, code=Ordinary}
+uses	13	{name="print_line", index=58, line=8, column=1, role=Read, code=Ordinary}
+uses	14	{name="spans", index=61, line=8, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	29
 loops	2
 loops	0	{first=34, past=53}
 loops	1	{first=26, past=54}
-bodies	3
+bodies	1
 bodies	0	{first=19, past=57}
-bodies	1	{first=76, past=77}
-bodies	2	{first=64, past=80}
 loop_bodies	2
 loop_bodies	0	{line=4, first=50, past=53}
 loop_bodies	1	{line=3, first=33, past=54}
-sites	1
-sites	0	{index=71, kind=Called("map")}
+sites	0
 cost_claims	0
-sizes	1
-sizes	0	"spans"
 functions	1
 functions	0	{name="spans", first=19, past=57}
-bodies_typed	3
+bodies_typed	1
 bodies_typed	0	{first=19, past=57, typed=true}
-bodies_typed	1	{first=76, past=77, typed=false}
-bodies_typed	2	{first=64, past=80, typed=false}
 drafted	0
 contracts	Proved
 contracted_functions	0

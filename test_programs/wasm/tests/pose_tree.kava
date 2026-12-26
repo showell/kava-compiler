@@ -4,9 +4,7 @@
 // parent's composed with its own, the parent read by index. Each frame turns
 // every local pose, composes the tree, and sums a bend per node and a placed
 // point per point; the run prints a checksum every few frames. Held to node
-// by the wasm compare and the programs compare. The design's
-// `cost linear(...)` claim on `frame` is left out: a claim on a function
-// with no `size` generator isn't enforced yet.
+// by the wasm compare and the programs compare.
 type Vec3 = { x: number, y: number, z: number };
 type Quat = { x: number, y: number, z: number, w: number };
 type Pose = { pos: Vec3, rot: Quat };

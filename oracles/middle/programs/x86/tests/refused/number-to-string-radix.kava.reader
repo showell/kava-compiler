@@ -23,7 +23,6 @@ sites	2
 sites	0	{index=18, kind=Called("to_string")}
 sites	1	{index=28, kind=Called("to_string")}
 cost_claims	0
-sizes	0
 functions	0
 bodies_typed	0
 drafted	0

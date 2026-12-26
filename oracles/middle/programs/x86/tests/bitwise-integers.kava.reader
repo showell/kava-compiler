@@ -166,7 +166,6 @@ sites	6	{index=413, kind=GrownBy("flips")}
 sites	7	{index=471, kind=Grown("v")}
 sites	8	{index=512, kind=Grown("v")}
 cost_claims	0
-sizes	0
 functions	1
 functions	0	{name="hash", first=152, past=201}
 bodies_typed	1

@@ -50,7 +50,6 @@ sites	0	{index=32, kind=Grown("units")}
 sites	1	{index=40, kind=GrownBy("out")}
 sites	2	{index=83, kind=Called("char_code_at")}
 cost_claims	0
-sizes	0
 functions	0
 bodies_typed	0
 drafted	0

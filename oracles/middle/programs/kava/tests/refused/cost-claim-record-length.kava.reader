@@ -1,13 +1,12 @@
 kava-reader 1
 file	"cost-claim-record-length.kava"
-strip_edits	6
+strip_edits	5
 strip_edits	0	{start=123, end=140, text=""}
 strip_edits	1	{start=141, end=146, text=""}
 strip_edits	2	{start=146, end=168, text=""}
 strip_edits	3	{start=178, end=183, text=""}
 strip_edits	4	{start=201, end=206, text=""}
-strip_edits	5	{start=254, end=297, text=""}
-uses	17
+uses	15
 uses	0	{name="total", index=1, line=3, column=10, role=Bound, code=Ordinary}
 uses	1	{name="r", index=3, line=3, column=16, role=Bound, code=Ordinary}
 uses	2	{name="r", index=16, line=3, column=53, role=Read, code=Clausal}
@@ -21,28 +20,22 @@ uses	9	{name="i", index=44, line=5, column=40, role=Updated, code=Ordinary}
 uses	10	{name="s", index=46, line=5, column=43, role=Updated, code=Ordinary}
 uses	11	{name="i", index=48, line=5, column=48, role=Read, code=Ordinary}
 uses	12	{name="s", index=51, line=6, column=10, role=Read, code=Ordinary}
-uses	13	{name="n", index=57, line=9, column=12, role=Bound, code=Ordinary}
-uses	14	{name="n", index=65, line=10, column=21, role=Read, code=Ordinary}
-uses	15	{name="print_line", index=70, line=13, column=1, role=Read, code=Ordinary}
-uses	16	{name="total", index=73, line=13, column=15, role=Read, code=Ordinary}
+uses	13	{name="print_line", index=54, line=9, column=1, role=Read, code=Ordinary}
+uses	14	{name="total", index=57, line=9, column=15, role=Read, code=Ordinary}
 constants	0
 loops	1
 loops	0	{first=28, past=50}
-bodies	2
+bodies	1
 bodies	0	{first=21, past=53}
-bodies	1	{first=60, past=69}
 loop_bodies	1
 loop_bodies	0	{line=5, first=46, past=50}
 sites	1
 sites	0	{index=46, kind=Grown("s")}
 cost_claims	0
-sizes	1
-sizes	0	"total"
 functions	1
 functions	0	{name="total", first=21, past=53}
-bodies_typed	2
+bodies_typed	1
 bodies_typed	0	{first=21, past=53, typed=true}
-bodies_typed	1	{first=60, past=69, typed=false}
 drafted	0
 contracts	Proved
 contracted_functions	0

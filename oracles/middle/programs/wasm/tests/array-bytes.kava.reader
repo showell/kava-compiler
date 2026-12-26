@@ -256,7 +256,6 @@ sites	11	{index=541, kind=GrownBy("said")}
 sites	12	{index=614, kind=Called("push")}
 sites	13	{index=625, kind=Called("push")}
 cost_claims	0
-sizes	0
 functions	3
 functions	0	{name="grown", first=6, past=40}
 functions	1	{name="text", first=47, past=74}

@@ -6,7 +6,4 @@ function f(xs: i64[]): i64 cost quadratic(xs.length) {
   for (const v of b) t += v;
   return t;
 }
-           
-                    
- 
 print_line(`${f([1, 2, 3])}`);

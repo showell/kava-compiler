@@ -4,16 +4,8 @@ function scan(k: i32): i32 requires 0 <= k cost linear(k) {
   return t;
 }
 
-              
-             
- 
-
 function rows(k: i32, n: i32): i32 requires 0 <= k cost quadratic(n) {
   let t: i32 = 0;
   for (let j: i32 = 0; j < n; ++j) t += scan(k);
   return t;
 }
-
-              
-                
- 

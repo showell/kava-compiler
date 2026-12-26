@@ -16,7 +16,6 @@ bodies	0	{first=5, past=8}
 loop_bodies	0
 sites	0
 cost_claims	0
-sizes	0
 functions	1
 functions	0	{name="load", first=5, past=8}
 bodies_typed	1

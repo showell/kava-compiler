@@ -15,19 +15,11 @@ function shadowed(xs: i64[]): i64 cost linear(xs.length) {
   return s + inner();
 }
 
-                  
-                    
- 
-
 function declarators(xs: i64[]): i64 cost linear(xs.length) {
   let a: i64 = 0, zs = xs;
   for (const z of zs) a += z;
   return a;
 }
-
-                     
-                    
- 
 
 function countdown(xs: i64[]): i64 cost linear(xs.length) {
   let s: i64 = 0;
@@ -35,10 +27,6 @@ function countdown(xs: i64[]): i64 cost linear(xs.length) {
   for (let j: i64 = 0; xs.length > j; ++j) s += j;
   return s;
 }
-
-                   
-                    
- 
 
 function chained(xs: i64[]): i64 cost linear(xs.length) {
   let zs: i64[] = [];
@@ -52,10 +40,6 @@ function chained(xs: i64[]): i64 cost linear(xs.length) {
   return s;
 }
 
-                 
-                    
- 
-
 function joined(xs: i64[]): i64 cost linear(xs.length) {
   let t: i64 = 0;
   for (let k: i64 = 0; k < 3; ++k) {
@@ -65,19 +49,11 @@ function joined(xs: i64[]): i64 cost linear(xs.length) {
   return t;
 }
 
-                
-                    
- 
-
 function stepped(n: i32, step: i32): i32 requires 0 <= n && step >= 1 cost linear(n) {
   let t: i32 = 0;
   for (let i: i32 = 0; i < n; i += step) ++t;
   return t;
 }
-
-                 
-                
- 
 
 function floored(n: i32, from: i32): i32 requires 0 <= from && from <= n cost linear(n) {
   let t: i32 = 0;
@@ -85,19 +61,11 @@ function floored(n: i32, from: i32): i32 requires 0 <= from && from <= n cost li
   return t;
 }
 
-                 
-                
- 
-
 function scan(k: i32): i32 requires 0 <= k cost linear(k) {
   let t: i32 = 0;
   for (let i: i32 = 0; i < k; ++i) ++t;
   return t;
 }
-
-              
-             
- 
 
 function helper(): i32 {
   function rows(k: i32, n: i32): i32 requires 0 <= k && k <= n {
@@ -109,10 +77,6 @@ function helper(): i32 {
 function rows(k: i32, n: i32): i32 requires 0 <= k && k <= n cost linear(n) {
   return scan(k);
 }
-
-              
-                
- 
 
 print_line(`${shadowed([1, 2])} ${declarators([3, 4])} ${countdown([5, 6])} ${chained([7])} ${joined([8, 9])}`);
 print_line(`${stepped(6, 2)} ${floored(5, 1)} ${scan(3)} ${helper()} ${rows(2, 4)}`);

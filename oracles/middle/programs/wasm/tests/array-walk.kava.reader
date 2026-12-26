@@ -85,7 +85,6 @@ sites	1	{index=83, kind=GrownBy("n")}
 sites	2	{index=130, kind=GrownBy("s")}
 sites	3	{index=193, kind=GrownBy("pairs")}
 cost_claims	0
-sizes	0
 functions	0
 bodies_typed	0
 drafted	0

@@ -2,66 +2,66 @@ kava-proved 1
 traps	11
 trap	0	8	39	Stepped(Increment)	i64
 trap	1	8	44	Stepped(Increment)	i64
-trap	2	18	38	Stepped(Increment)	i64
-trap	3	18	43	Stepped(Increment)	i64
-trap	4	29	39	Stepped(Increment)	i64
-trap	5	29	44	Stepped(Increment)	i64
-trap	6	39	39	Stepped(Decrement)	i64
-trap	7	39	44	Stepped(Increment)	i64
-trap	8	49	30	Overflow	i64
-trap	9	49	35	Stepped(Decrement)	i64
-trap	10	49	40	Stepped(Increment)	i64
+trap	2	14	38	Stepped(Increment)	i64
+trap	3	14	43	Stepped(Increment)	i64
+trap	4	21	39	Stepped(Increment)	i64
+trap	5	21	44	Stepped(Increment)	i64
+trap	6	27	39	Stepped(Decrement)	i64
+trap	7	27	44	Stepped(Increment)	i64
+trap	8	33	30	Overflow	i64
+trap	9	33	35	Stepped(Decrement)	i64
+trap	10	33	40	Stepped(Increment)	i64
 bindings	19
 binding	0	6	22	i64
 binding	1	6	30	Items(i64)
 binding	2	7	7	i64
 binding	3	8	12	i64
-binding	4	16	23	i64
-binding	5	16	31	string
-binding	6	17	7	i64
-binding	7	18	12	i64
-binding	8	26	18	i64
-binding	9	27	7	i64
-binding	10	29	12	i64
-binding	11	37	25	i64
-binding	12	37	33	Items(i64)
-binding	13	38	7	i64
-binding	14	39	12	i64
-binding	15	47	20	i64
-binding	16	47	28	i64
-binding	17	48	7	i64
-binding	18	49	12	i64
+binding	4	12	23	i64
+binding	5	12	31	string
+binding	6	13	7	i64
+binding	7	14	12	i64
+binding	8	18	18	i64
+binding	9	19	7	i64
+binding	10	21	12	i64
+binding	11	25	25	i64
+binding	12	25	33	Items(i64)
+binding	13	26	7	i64
+binding	14	27	12	i64
+binding	15	31	20	i64
+binding	16	31	28	i64
+binding	17	32	7	i64
+binding	18	33	12	i64
 expressions	27
 expression	0	8	23	Member	i64
 expression	1	8	34	Binary	boolean
 expression	2	8	39	Step	i64
 expression	3	8	44	Step	i64
-expression	4	18	22	Member	i32
-expression	5	18	33	Binary	boolean
-expression	6	18	38	Step	i64
-expression	7	18	43	Step	i64
-expression	8	29	23	Member	i64
-expression	9	29	34	Binary	boolean
-expression	10	29	39	Step	i64
-expression	11	29	44	Step	i64
-expression	12	39	26	Binary	boolean
-expression	13	39	30	Member	i64
-expression	14	39	39	Step	i64
-expression	15	39	44	Step	i64
-expression	16	49	26	Binary	boolean
-expression	17	49	30	Binary	i64
-expression	18	49	35	Step	i64
-expression	19	49	40	Step	i64
-expression	20	57	26	Call	i64
-expression	21	57	30	ArrayLit	Items(i64)
-expression	22	57	53	Call	i64
-expression	23	57	73	Call	i64
-expression	24	58	29	Call	i64
-expression	25	58	33	ArrayLit	Items(i64)
-expression	26	58	53	Call	i64
+expression	4	14	22	Member	i32
+expression	5	14	33	Binary	boolean
+expression	6	14	38	Step	i64
+expression	7	14	43	Step	i64
+expression	8	21	23	Member	i64
+expression	9	21	34	Binary	boolean
+expression	10	21	39	Step	i64
+expression	11	21	44	Step	i64
+expression	12	27	26	Binary	boolean
+expression	13	27	30	Member	i64
+expression	14	27	39	Step	i64
+expression	15	27	44	Step	i64
+expression	16	33	26	Binary	boolean
+expression	17	33	30	Binary	i64
+expression	18	33	35	Step	i64
+expression	19	33	40	Step	i64
+expression	20	37	26	Call	i64
+expression	21	37	30	ArrayLit	Items(i64)
+expression	22	37	53	Call	i64
+expression	23	37	73	Call	i64
+expression	24	38	29	Call	i64
+expression	25	38	33	ArrayLit	Items(i64)
+expression	26	38	53	Call	i64
 signatures	5
 signature	0	6	1	"typed_array"	Proved(i64)	[("n", Proved(i64)), ("xs", Proved(Items(i64)))]
-signature	1	16	1	"typed_string"	Proved(i64)	[("n", Proved(i64)), ("s", Proved(string))]
-signature	2	26	1	"literal"	Proved(i64)	[("n", Proved(i64))]
-signature	3	37	1	"down_to_length"	Proved(i64)	[("n", Proved(i64)), ("xs", Proved(Items(i64)))]
-signature	4	47	1	"down_plus"	Proved(i64)	[("n", Proved(i64)), ("k", Proved(i64))]
+signature	1	12	1	"typed_string"	Proved(i64)	[("n", Proved(i64)), ("s", Proved(string))]
+signature	2	18	1	"literal"	Proved(i64)	[("n", Proved(i64))]
+signature	3	25	1	"down_to_length"	Proved(i64)	[("n", Proved(i64)), ("xs", Proved(Items(i64)))]
+signature	4	31	1	"down_plus"	Proved(i64)	[("n", Proved(i64)), ("k", Proved(i64))]

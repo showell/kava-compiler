@@ -1,6 +1,6 @@
 kava-reader 1
 file	"cost-self-sum-two-locals.kava"
-strip_edits	8
+strip_edits	7
 strip_edits	0	{start=13, end=20, text=""}
 strip_edits	1	{start=21, end=26, text=""}
 strip_edits	2	{start=26, end=49, text=""}
@@ -8,8 +8,7 @@ strip_edits	3	{start=59, end=64, text=""}
 strip_edits	4	{start=85, end=90, text=""}
 strip_edits	5	{start=163, end=168, text=""}
 strip_edits	6	{start=186, end=191, text=""}
-strip_edits	7	{start=231, end=265, text=""}
-uses	30
+uses	27
 uses	0	{name="f", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=1, column=12, role=Bound, code=Ordinary}
 uses	2	{name="xs", index=14, line=1, column=40, role=Read, code=Clausal}
@@ -35,32 +34,25 @@ uses	21	{name="n", index=76, line=6, column=28, role=Read, code=Ordinary}
 uses	22	{name="i", index=79, line=6, column=33, role=Updated, code=Ordinary}
 uses	23	{name="s", index=81, line=6, column=36, role=Updated, code=Ordinary}
 uses	24	{name="s", index=86, line=7, column=10, role=Read, code=Ordinary}
-uses	25	{name="n", index=92, line=9, column=8, role=Bound, code=Ordinary}
-uses	26	{name="range", index=97, line=10, column=11, role=Read, code=Ordinary}
-uses	27	{name="n", index=99, line=10, column=17, role=Read, code=Ordinary}
-uses	28	{name="print_line", index=104, line=12, column=1, role=Read, code=Ordinary}
-uses	29	{name="f", index=107, line=12, column=15, role=Read, code=Ordinary}
+uses	25	{name="print_line", index=89, line=9, column=1, role=Read, code=Ordinary}
+uses	26	{name="f", index=92, line=9, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	40
 loops	2
 loops	0	{first=37, past=58}
 loops	1	{first=65, past=85}
-bodies	2
+bodies	1
 bodies	0	{first=19, past=88}
-bodies	1	{first=95, past=103}
 loop_bodies	2
 loop_bodies	0	{line=4, first=44, past=58}
 loop_bodies	1	{line=6, first=81, past=85}
 sites	1
 sites	0	{index=81, kind=Grown("s")}
 cost_claims	0
-sizes	1
-sizes	0	"f"
 functions	1
 functions	0	{name="f", first=19, past=88}
-bodies_typed	2
+bodies_typed	1
 bodies_typed	0	{first=19, past=88, typed=true}
-bodies_typed	1	{first=95, past=103, typed=false}
 drafted	0
 contracts	Proved
 contracted_functions	0

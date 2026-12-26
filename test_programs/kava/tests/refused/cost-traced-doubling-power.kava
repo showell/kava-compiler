@@ -6,7 +6,4 @@ function f(xs: i64[], ys: i64[]): i64 cost linearithmic(xs.length) {
   }
   return c;
 }
-size f(n) {
-  return [range(n), range(n)];
-}
 print_line(`${f([1], [2])}`);

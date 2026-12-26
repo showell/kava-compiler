@@ -138,7 +138,6 @@ loop_bodies	1
 loop_bodies	0	{line=23, first=406, past=475}
 sites	0
 cost_claims	0
-sizes	0
 functions	12
 functions	0	{name="by1", first=10, past=24}
 functions	1	{name="byMinus1", first=35, past=51}

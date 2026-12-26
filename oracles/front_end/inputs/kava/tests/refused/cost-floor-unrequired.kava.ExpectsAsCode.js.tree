@@ -129,7 +129,7 @@ n	44	1	Call
 n	45	1	Name
 a	46	1	print_line
 a	46	2	Global	12
-a	46	3	12	1
+a	46	3	8	1
 n	45	2	Single
 n	47	1	Template
 a	48	1	
@@ -138,7 +138,7 @@ n	48	2	Call
 n	49	1	Name
 a	50	1	tail
 a	50	2	Local	0	0
-a	50	3	12	15
+a	50	3	8	15
 n	49	2	Single
 n	51	1	ArrayLit
 n	52	1	Single
@@ -153,7 +153,7 @@ n	52	1	Single
 n	57	1	Number
 a	58	1	4008000000000000
 a	58	2	Integer
-a	52	2	12	20
+a	52	2	8	20
 n	49	2	Single
 n	59	1	Number
 a	60	1	0000000000000000
@@ -162,9 +162,9 @@ n	49	2	Single
 n	61	1	Number
 a	62	1	4008000000000000
 a	62	2	Integer
-a	49	3	12	19
-a	48	3	12	13
-a	45	3	12	11
+a	49	3	8	19
+a	48	3	8	13
+a	45	3	8	11
 n	1	scoping	Scoped
 a	63	1	tail
 a	1	capture	Captures

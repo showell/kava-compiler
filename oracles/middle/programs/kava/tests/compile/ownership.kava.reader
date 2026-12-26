@@ -43,7 +43,6 @@ sites	1	{index=46, kind=Grown("part_K")}
 sites	2	{index=57, kind=GrownBy("total")}
 sites	3	{index=70, kind=GrownBy("total")}
 cost_claims	0
-sizes	0
 functions	2
 functions	0	{name="written", first=11, past=16}
 functions	1	{name="report", first=27, past=80}

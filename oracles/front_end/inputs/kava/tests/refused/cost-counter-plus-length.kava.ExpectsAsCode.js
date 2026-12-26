@@ -3,9 +3,6 @@ function total(vs: i64[]): i64 cost linear(vs.length) {
   for (const v of vs) s += v;
   return s;
 }
-               
-                    
- 
 function work(xs: i64[], ys: i64[]): i64 cost linear(xs.length) {
   let m: i64 = 0;
   m += ys.length;
@@ -14,7 +11,4 @@ function work(xs: i64[], ys: i64[]): i64 cost linear(xs.length) {
   return s + xs.length;
 }
 
-              
-                              
- 
 print_line(`${work([1, 2], [3, 4])}`);

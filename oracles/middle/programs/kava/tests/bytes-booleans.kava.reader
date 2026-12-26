@@ -147,7 +147,6 @@ sites	5	{index=365, kind=Called("push")}
 sites	6	{index=389, kind=Called("join")}
 sites	7	{index=402, kind=Called("join")}
 cost_claims	0
-sizes	0
 functions	4
 functions	0	{name="grown", first=12, past=52}
 functions	1	{name="ones", first=65, past=112}

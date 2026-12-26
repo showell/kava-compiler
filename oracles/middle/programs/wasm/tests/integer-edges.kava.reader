@@ -95,7 +95,6 @@ loop_bodies	5	{line=46, first=327, past=335}
 sites	1
 sites	0	{index=217, kind=GrownBy("k")}
 cost_claims	0
-sizes	0
 functions	0
 bodies_typed	0
 drafted	0

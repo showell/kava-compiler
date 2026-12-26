@@ -53,7 +53,6 @@ sites	1	{index=60, kind=Grown("t")}
 sites	2	{index=95, kind=Grown("u")}
 sites	3	{index=104, kind=Grown("u")}
 cost_claims	0
-sizes	0
 functions	0
 bodies_typed	0
 drafted	0

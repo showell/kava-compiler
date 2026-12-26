@@ -12,9 +12,9 @@ n	3	cost_size	Member
 n	5	1	Name
 a	6	1	xs
 a	6	2	Local	0	0
-a	6	3	17	46
+a	6	3	14	46
 a	5	2	length
-a	5	3	17	48
+a	5	3	14	48
 a	3	names	xs
 a	3	names	hits
 n	3	statements	Declare
@@ -24,13 +24,13 @@ n	8	pattern	Leaf
 n	9	1	ToName
 a	10	1	hits
 a	10	2	Local	0	1
-a	10	3	18	7
+a	10	3	15	7
 a	8	written	i32
 n	8	init	Initialized
 n	11	1	Number
 a	12	1	0000000000000000
 a	12	2	Integer
-a	8	at	18	7
+a	8	at	15	7
 n	3	statements	ForOf
 n	13	1	ForOfLoop
 a	14	binding	Const
@@ -38,12 +38,12 @@ n	14	pattern	Leaf
 n	15	1	ToName
 a	16	1	x
 a	16	2	Local	0	0
-a	16	3	19	14
+a	16	3	16	14
 a	14	names	x
 n	14	iterable	Name
 a	17	1	xs
 a	17	2	Local	0	0
-a	17	3	19	19
+a	17	3	16	19
 n	14	body	BlockStatement
 n	18	1	Block
 n	19	statements	If
@@ -52,48 +52,48 @@ a	21	1	Greater
 n	21	2	Name
 a	22	1	x
 a	22	2	Local	0	0
-a	22	3	20	9
+a	22	3	17	9
 n	21	3	Number
 a	23	1	4008000000000000
 a	23	2	Integer
-a	21	4	20	11
+a	21	4	17	11
 n	20	2	Expression
 n	24	1	Assign
 n	25	1	ToName
 a	26	1	hits
 a	26	2	Local	1	1
-a	26	3	20	16
+a	26	3	17	16
 a	25	2	Set
 n	25	3	Binary
 a	27	1	Add
 n	27	2	Name
 a	28	1	hits
 a	28	2	Local	1	1
-a	28	3	20	23
+a	28	3	17	23
 n	27	3	Number
 a	29	1	3ff0000000000000
 a	29	2	Integer
-a	27	4	20	28
-a	25	4	20	16
+a	27	4	17	28
+a	25	4	17	16
 n	20	3	Empty
 n	19	scoping	Unscoped
 a	19	capture	CapturesNothing
 a	14	capture	CapturesNothing
-a	14	at	19	14
+a	14	at	16	14
 n	3	statements	Return
 n	32	1	Name
 a	33	1	hits
 a	33	2	Local	0	1
-a	33	3	22	10
+a	33	3	19	10
 a	3	capture	CapturesNothing
-a	3	at	17	1
+a	3	at	14	1
 a	2	2	Local	0	0
 n	1	statements	Expression
 n	34	1	Call
 n	35	1	Name
 a	36	1	print_line
 a	36	2	Global	12
-a	36	3	32	1
+a	36	3	23	1
 n	35	2	Single
 n	37	1	Template
 a	38	1	
@@ -102,7 +102,7 @@ n	38	2	Call
 n	39	1	Name
 a	40	1	count_N
 a	40	2	Undeclared
-a	40	3	32	15
+a	40	3	23	15
 n	39	2	Single
 n	41	1	ArrayLit
 n	42	1	Single
@@ -117,10 +117,10 @@ n	42	1	Single
 n	47	1	Number
 a	48	1	4022000000000000
 a	48	2	Integer
-a	42	2	32	23
-a	39	3	32	22
-a	38	3	32	13
-a	35	3	32	11
+a	42	2	23	23
+a	39	3	23	22
+a	38	3	23	13
+a	35	3	23	11
 n	1	scoping	Scoped
 a	49	1	count_K
 a	1	capture	Captures

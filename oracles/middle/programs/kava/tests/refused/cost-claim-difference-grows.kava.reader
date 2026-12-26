@@ -1,14 +1,13 @@
 kava-reader 1
 file	"cost-claim-difference-grows.kava"
-strip_edits	7
+strip_edits	6
 strip_edits	0	{start=16, end=23, text=""}
 strip_edits	1	{start=29, end=34, text=""}
 strip_edits	2	{start=35, end=40, text=""}
 strip_edits	3	{start=40, end=80, text=""}
 strip_edits	4	{start=80, end=110, text=""}
 strip_edits	5	{start=120, end=125, text=""}
-strip_edits	6	{start=218, end=258, text=""}
-uses	24
+uses	21
 uses	0	{name="main", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=1, column=15, role=Bound, code=Ordinary}
 uses	2	{name="from", index=9, line=1, column=26, role=Bound, code=Ordinary}
@@ -30,27 +29,20 @@ uses	17	{name="t", index=60, line=4, column=7, role=Updated, code=Ordinary}
 uses	18	{name="xs", index=62, line=5, column=5, role=Read, code=Ordinary}
 uses	19	{name="push", index=64, line=5, column=8, role=Field, code=Ordinary}
 uses	20	{name="t", index=71, line=7, column=10, role=Read, code=Ordinary}
-uses	21	{name="n", index=77, line=10, column=11, role=Bound, code=Ordinary}
-uses	22	{name="range", index=82, line=11, column=11, role=Read, code=Ordinary}
-uses	23	{name="n", index=84, line=11, column=17, role=Read, code=Ordinary}
 constants	0
 loops	1
 loops	0	{first=42, past=70}
-bodies	2
+bodies	1
 bodies	0	{first=35, past=73}
-bodies	1	{first=80, past=90}
 loop_bodies	1
 loop_bodies	0	{line=3, first=58, past=70}
 sites	1
 sites	0	{index=64, kind=Called("push")}
 cost_claims	0
-sizes	1
-sizes	0	"main"
 functions	1
 functions	0	{name="main", first=35, past=73}
-bodies_typed	2
+bodies_typed	1
 bodies_typed	0	{first=35, past=73, typed=true}
-bodies_typed	1	{first=80, past=90, typed=false}
 drafted	0
 contracts	Proved
 contracted_functions	0

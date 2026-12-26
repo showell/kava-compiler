@@ -15,7 +15,4 @@ function f(xs: i64[]): i64 cost quadratic(xs.length) {
 function grow(a: i64[]): void {
   a.push(0);
 }
-size f(n) {
-  return [range(n)];
-}
 print_line(`${f([1, 2, 3])}`);

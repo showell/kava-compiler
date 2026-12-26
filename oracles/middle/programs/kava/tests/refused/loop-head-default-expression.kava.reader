@@ -28,7 +28,6 @@ loop_bodies	0	{line=5, first=34, past=38}
 sites	1
 sites	0	{index=34, kind=Grown("t")}
 cost_claims	0
-sizes	0
 functions	1
 functions	0	{name="firsts", first=14, past=41}
 bodies_typed	1

@@ -60,7 +60,6 @@ loop_bodies	2	{line=12, first=21, past=167}
 sites	1
 sites	0	{index=162, kind=Grown("count")}
 cost_claims	0
-sizes	0
 functions	0
 bodies_typed	0
 drafted	0

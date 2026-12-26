@@ -19,21 +19,11 @@ function uniqueCount(xs: i64[]): i64 cost linear(xs.length) {
   return count;
 }
 
-                     
-                
-                                               
-              
- 
-
 function sum(xs: i64[]): i64 cost linear(xs.length) {
   let s: i64 = 0;
   for (const x of xs) s += x;
   return s;
 }
-
-             
-                    
- 
 
 function total(rows: i64[][]): i64 cost quadratic(rows.length) {
   let t: i64 = 0;
@@ -41,18 +31,10 @@ function total(rows: i64[][]): i64 cost quadratic(rows.length) {
   return t;
 }
 
-               
-                                         
- 
-
 function joined(words: string[]): string cost quadratic(words.length) {
   let s = "";
   for (const w of words) s += w;
   return s;
 }
-
-                
-                                    
- 
 
 print_line(`${uniqueCount([1, 2, 1, 3])} ${total([[1, 2], [3]])} ${joined(["ka", "va"])}`);

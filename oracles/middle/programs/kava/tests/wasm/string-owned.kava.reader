@@ -464,7 +464,6 @@ sites	22	{index=927, kind=GrownBy("w")}
 sites	23	{index=997, kind=Called("push")}
 sites	24	{index=1075, kind=GrownBy("total")}
 cost_claims	0
-sizes	0
 functions	14
 functions	0	{name="joined", first=25, past=50}
 functions	1	{name="returned", first=61, past=89}

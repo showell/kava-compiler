@@ -4,7 +4,4 @@ function f(xs: i64[], ys: i64[]): i64 cost linear(xs.length) {
   for (const z of zs) s += z;
   return s;
 }
-           
-                              
- 
 print_line(`${f([1], [2])}`);

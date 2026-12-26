@@ -80,9 +80,9 @@ n	25	cost_size	Member
 n	27	1	Name
 a	28	1	xs
 a	28	2	Local	0	0
-a	28	3	9	57
+a	28	3	6	57
 a	27	2	length
-a	27	3	9	59
+a	27	3	6	59
 a	25	names	xs
 a	25	names	ys
 a	25	names	s
@@ -93,24 +93,24 @@ n	30	pattern	Leaf
 n	31	1	ToName
 a	32	1	s
 a	32	2	Local	0	2
-a	32	3	10	7
+a	32	3	7	7
 a	30	written	i64
 n	30	init	Initialized
 n	33	1	Number
 a	34	1	0000000000000000
 a	34	2	Integer
-a	30	at	10	7
+a	30	at	7	7
 n	25	statements	If
 n	35	1	Binary
 a	36	1	StrictEqual
 n	36	2	Name
 a	37	1	s
 a	37	2	Local	0	2
-a	37	3	11	7
+a	37	3	8	7
 n	36	3	Number
 a	38	1	0000000000000000
 a	38	2	Integer
-a	36	4	11	9
+a	36	4	8	9
 n	35	2	BlockStatement
 n	39	1	Block
 n	40	statements	Declare
@@ -122,15 +122,15 @@ n	44	1	Leaf
 n	45	1	ToName
 a	46	1	xs
 a	46	2	Local	0	0
-a	46	3	12	12
+a	46	3	9	12
 n	44	2	NoDefault
 n	43	2	NoRest
 n	42	init	Initialized
 n	49	1	Name
 a	50	1	ys
 a	50	2	Local	1	1
-a	50	3	12	18
-a	42	at	12	11
+a	50	3	9	18
+a	42	at	9	11
 n	40	statements	ForOf
 n	51	1	ForOfLoop
 a	52	binding	Const
@@ -138,22 +138,22 @@ n	52	pattern	Leaf
 n	53	1	ToName
 a	54	1	x
 a	54	2	Local	0	0
-a	54	3	13	16
+a	54	3	10	16
 a	52	names	x
 n	52	iterable	Name
 a	55	1	xs
 a	55	2	Local	0	0
-a	55	3	13	21
+a	55	3	10	21
 n	52	body	Expression
 n	56	1	Update
 n	57	1	ToName
 a	58	1	s
 a	58	2	Local	2	2
-a	58	3	13	27
+a	58	3	10	27
 a	57	2	Increment
-a	57	3	13	25
+a	57	3	10	25
 a	52	capture	CapturesNothing
-a	52	at	13	16
+a	52	at	10	16
 n	40	scoping	Scoped
 a	59	1	xs
 a	40	capture	CapturesNothing
@@ -164,24 +164,24 @@ a	62	1	Add
 n	62	2	Name
 a	63	1	s
 a	63	2	Local	0	2
-a	63	3	15	10
+a	63	3	12	10
 n	62	3	Member
 n	64	1	Name
 a	65	1	xs
 a	65	2	Local	0	0
-a	65	3	15	14
+a	65	3	12	14
 a	64	2	length
-a	64	3	15	16
-a	62	4	15	12
+a	64	3	12	16
+a	62	4	12	12
 a	25	capture	CapturesNothing
-a	25	at	9	1
+a	25	at	6	1
 a	24	2	Local	0	1
 n	1	statements	Expression
 n	66	1	Call
 n	67	1	Name
 a	68	1	print_line
 a	68	2	Global	12
-a	68	3	21	1
+a	68	3	15	1
 n	67	2	Single
 n	69	1	Template
 a	70	1	
@@ -190,7 +190,7 @@ n	70	2	Call
 n	71	1	Name
 a	72	1	work
 a	72	2	Local	0	1
-a	72	3	21	15
+a	72	3	15	15
 n	71	2	Single
 n	73	1	ArrayLit
 n	74	1	Single
@@ -201,7 +201,7 @@ n	74	1	Single
 n	77	1	Number
 a	78	1	4000000000000000
 a	78	2	Integer
-a	74	2	21	20
+a	74	2	15	20
 n	71	2	Single
 n	79	1	ArrayLit
 n	80	1	Single
@@ -210,10 +210,10 @@ a	82	1	ab
 n	80	1	Single
 n	83	1	Text
 a	84	1	c
-a	80	2	21	28
-a	71	3	21	19
-a	70	3	21	13
-a	67	3	21	11
+a	80	2	15	28
+a	71	3	15	19
+a	70	3	15	13
+a	67	3	15	11
 n	1	scoping	Scoped
 a	85	1	total
 a	85	1	work

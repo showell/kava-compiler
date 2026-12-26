@@ -19,7 +19,6 @@ loop_bodies	0
 sites	1
 sites	0	{index=31, kind=Called("map")}
 cost_claims	0
-sizes	0
 functions	1
 functions	0	{name="keep", first=6, past=11}
 bodies_typed	1

@@ -68,7 +68,6 @@ sites	1	{index=146, kind=GrownBy("odd")}
 sites	2	{index=166, kind=GrownBy("total")}
 sites	3	{index=182, kind=GrownBy("total")}
 cost_claims	0
-sizes	0
 functions	3
 functions	0	{name="bucket", first=6, past=36}
 functions	1	{name="clamp", first=43, past=64}

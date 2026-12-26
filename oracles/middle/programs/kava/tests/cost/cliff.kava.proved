@@ -9,8 +9,8 @@ expression	0	5	25	ArrayLit	Items(string)
 expression	1	7	9	Unary	boolean
 expression	2	7	22	Call	boolean
 expression	3	7	35	Call	i64
-expression	4	19	18	Call	Items(string)
-expression	5	19	19	ArrayLit	Items(string)
-expression	6	19	56	Call	string
+expression	4	12	18	Call	Items(string)
+expression	5	12	19	ArrayLit	Items(string)
+expression	6	12	56	Call	string
 signatures	1
 signature	0	4	1	"dedupe"	Proved(Items(string))	[("xs", Proved(Items(string)))]

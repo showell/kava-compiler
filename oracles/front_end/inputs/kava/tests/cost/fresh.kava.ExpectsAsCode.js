@@ -14,9 +14,6 @@ function pairs(xs: i64[]): i64 cost linear(xs.length) {
   }
   return t;
 }
-               
-                    
- 
 
 // A row made fresh on each pass, so only the inner loop grows it, and
 // walked: a fresh array is taken as n long, so the walk is n a pass.
@@ -30,9 +27,6 @@ function rows(xs: i64[]): i64 cost quadratic(xs.length) {
   }
   return t;
 }
-              
-                    
- 
 
 // A counter stepped by `++` in one loop is sized by that loop (near
 // cost-fresh-self-counter, `n = n + 1` in nested loops).
@@ -43,9 +37,6 @@ function counted(xs: i64[]): i64 cost linear(xs.length) {
   for (let i: i64 = 0; i < n; ++i) t += i;
   return t;
 }
-                 
-                    
- 
 
 // Written from itself once, outside any loop (near cost-fresh-self-concat),
 // and grown by a push in a loop, not a callback (near
@@ -58,9 +49,6 @@ function joined(xs: i64[]): i64 cost linear(xs.length) {
   for (const y of ys) t += y;
   return t;
 }
-                
-                    
- 
 
 // A buffer declared once and reset to `[]` as its loop body's first
 // statement, so only the inner loop grows it; walked as `rows` walks
@@ -76,9 +64,6 @@ function reset(xs: i64[]): i64 cost quadratic(xs.length) {
   }
   return t;
 }
-               
-                    
- 
 
 // Overwritten by index below its length, in nested loops (near
 // cost-fresh-index-overwrite and cost-fresh-index-sparse).
@@ -92,9 +77,6 @@ function overwritten(xs: i64[]): i64 cost linear(xs.length) {
   for (const v of out) t += v;
   return t;
 }
-                     
-                    
- 
 
 // Grown once a trip of one loop, one value a push, and read through an
 // alias that grows nothing (near cost-fresh-alias-push).
@@ -106,9 +88,6 @@ function spread(xs: i64[]): i64 cost linear(xs.length) {
   for (const v of a) t += v;
   return t;
 }
-                
-                    
- 
 
 // Read in a callback as a receiver alone (near cost-fresh-captured).
 function looked_up(xs: i64[]): i64 cost linear(xs.length) {
@@ -119,9 +98,6 @@ function looked_up(xs: i64[]): i64 cost linear(xs.length) {
   for (const v of b) t += v;
   return t;
 }
-                   
-                    
- 
 
 print_line(`${pairs([1, 2, 3])}`);
 print_line(`${rows([1, 2, 3])}`);

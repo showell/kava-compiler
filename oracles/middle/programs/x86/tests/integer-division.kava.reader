@@ -182,7 +182,6 @@ sites	8	{index=424, kind=Called("push")}
 sites	9	{index=439, kind=Called("push")}
 sites	10	{index=453, kind=Called("push")}
 cost_claims	0
-sizes	0
 functions	5
 functions	0	{name="hot", first=5, past=136}
 functions	1	{name="signs", first=142, past=259}

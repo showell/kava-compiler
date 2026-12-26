@@ -235,7 +235,6 @@ sites	2
 sites	0	{index=243, kind=GrownBy("a")}
 sites	1	{index=369, kind=GrownBy("sum")}
 cost_claims	0
-sizes	0
 functions	8
 functions	0	{name="forward", first=14, past=42}
 functions	1	{name="reverse", first=57, past=85}

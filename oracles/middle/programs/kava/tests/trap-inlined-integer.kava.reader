@@ -39,7 +39,6 @@ loop_bodies	1
 loop_bodies	0	{line=10, first=53, past=69}
 sites	0
 cost_claims	0
-sizes	0
 functions	2
 functions	0	{name="down", first=10, past=15}
 functions	1	{name="stepped", first=30, past=72}

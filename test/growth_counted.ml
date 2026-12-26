@@ -5,8 +5,8 @@ external counting_stop : string -> bool -> unit = "growth_counting_stop"
 
 let claimed n =
   let names = List.init n (fun i -> Printf.sprintf "p%d" i) in
-  Printf.sprintf "function f(%s): i64 cost linear(%s) {\n  return 0;\n}\nsize f(%s) {\n  return [%s];\n}\nprint_line(`${1}`);\n"
-    (String.concat ", " (List.map (fun name -> name ^ ": i64") names)) (String.concat " + " names) (String.concat ", " names) (String.concat ", " names)
+  Printf.sprintf "function f(%s): i64 cost linear(%s) {\n  return 0;\n}\nprint_line(`${1}`);\n"
+    (String.concat ", " (List.map (fun name -> name ^ ": i64") names)) (String.concat " + " names)
 
 let expects ~typed n =
   (if typed then "const a: number = 1;\n" else "const a = 1;\n") ^ String.concat "" (List.init n (fun _ -> "expect a + 1 === 2;\n")) ^ "print_line(`${a}`);\n"

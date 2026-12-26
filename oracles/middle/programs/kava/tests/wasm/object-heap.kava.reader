@@ -41,7 +41,6 @@ loop_bodies	0	{line=12, first=70, past=110}
 sites	1
 sites	0	{index=95, kind=GrownBy("sum")}
 cost_claims	0
-sizes	0
 functions	1
 functions	0	{name="point", first=22, past=41}
 bodies_typed	1

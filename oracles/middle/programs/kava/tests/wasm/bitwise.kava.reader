@@ -149,7 +149,6 @@ sites	2
 sites	0	{index=323, kind=GrownBy("i")}
 sites	1	{index=383, kind=GrownBy("count")}
 cost_claims	0
-sizes	0
 functions	4
 functions	0	{name="wrap", first=10, past=68}
 functions	1	{name="show", first=83, past=138}

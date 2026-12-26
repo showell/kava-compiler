@@ -156,7 +156,6 @@ let facts_lines (facts : Reader_facts.t) =
              ("body", body); ("kind", function_kind_text costed.kind); ("parameters", listed (Long_lists.map checks_parameter_text costed.parameters));
              ("result_said", bool_text costed.is_result_said); ("bound_to", name_text costed.binding_name) ])
        facts.cost_claims);
-  section "sizes" (Long_lists.map quoted facts.sized_functions);
   section "functions"
     (Long_lists.map
        (fun (declared : Reader_facts.declared_function) ->

@@ -22,7 +22,6 @@ bodies	1	{first=25, past=28}
 loop_bodies	0
 sites	0
 cost_claims	0
-sizes	0
 functions	2
 functions	0	{name="index", first=14, past=17}
 functions	1	{name="source", first=25, past=28}

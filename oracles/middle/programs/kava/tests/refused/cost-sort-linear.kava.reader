@@ -1,13 +1,12 @@
 kava-reader 1
 file	"cost-sort-linear.kava"
-strip_edits	6
+strip_edits	5
 strip_edits	0	{start=86, end=93, text=""}
 strip_edits	1	{start=94, end=99, text=""}
 strip_edits	2	{start=99, end=122, text=""}
 strip_edits	3	{start=136, end=143, text=""}
 strip_edits	4	{start=195, end=200, text=""}
-strip_edits	5	{start=327, end=432, text=""}
-uses	31
+uses	20
 uses	0	{name="ranked", index=1, line=2, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=2, column=17, role=Bound, code=Ordinary}
 uses	2	{name="xs", index=14, line=2, column=45, role=Read, code=Clausal}
@@ -26,47 +25,28 @@ uses	14	{name="out", index=58, line=6, column=19, role=Read, code=Ordinary}
 uses	15	{name="total", index=60, line=6, column=24, role=Updated, code=Ordinary}
 uses	16	{name="x", index=62, line=6, column=33, role=Read, code=Ordinary}
 uses	17	{name="total", index=65, line=7, column=10, role=Read, code=Ordinary}
-uses	18	{name="n", index=71, line=11, column=13, role=Bound, code=Ordinary}
-uses	19	{name="xs", index=75, line=12, column=9, role=Bound, code=Ordinary}
-uses	20	{name="i", index=83, line=13, column=12, role=Bound, code=Ordinary}
-uses	21	{name="i", index=87, line=13, column=19, role=Read, code=Ordinary}
-uses	22	{name="n", index=89, line=13, column=23, role=Read, code=Ordinary}
-uses	23	{name="i", index=92, line=13, column=28, role=Updated, code=Ordinary}
-uses	24	{name="xs", index=94, line=13, column=31, role=Read, code=Ordinary}
-uses	25	{name="push", index=96, line=13, column=34, role=Field, code=Ordinary}
-uses	26	{name="i", index=99, line=13, column=40, role=Read, code=Ordinary}
-uses	27	{name="n", index=104, line=13, column=52, role=Read, code=Ordinary}
-uses	28	{name="xs", index=109, line=14, column=11, role=Read, code=Ordinary}
-uses	29	{name="print_line", index=113, line=17, column=1, role=Read, code=Ordinary}
-uses	30	{name="ranked", index=116, line=17, column=15, role=Read, code=Ordinary}
-constants	3
+uses	18	{name="print_line", index=68, line=10, column=1, role=Read, code=Ordinary}
+uses	19	{name="ranked", index=71, line=10, column=15, role=Read, code=Ordinary}
+constants	2
 constants	0	20
 constants	1	56
-constants	2	75
-loops	2
+loops	1
 loops	0	{first=53, past=64}
-loops	1	{first=80, past=107}
-bodies	3
+bodies	2
 bodies	0	{first=41, past=44}
 bodies	1	{first=19, past=67}
-bodies	2	{first=74, past=112}
-loop_bodies	2
+loop_bodies	1
 loop_bodies	0	{line=6, first=60, past=64}
-loop_bodies	1	{line=13, first=94, past=107}
-sites	4
+sites	3
 sites	0	{index=27, kind=Spread}
 sites	1	{index=33, kind=Called("sort")}
 sites	2	{index=60, kind=Grown("total")}
-sites	3	{index=96, kind=Called("push")}
 cost_claims	0
-sizes	1
-sizes	0	"ranked"
 functions	1
 functions	0	{name="ranked", first=19, past=67}
-bodies_typed	3
+bodies_typed	2
 bodies_typed	0	{first=41, past=44, typed=false}
 bodies_typed	1	{first=19, past=67, typed=true}
-bodies_typed	2	{first=74, past=112, typed=false}
 drafted	0
 contracts	Proved
 contracted_functions	0

@@ -63,7 +63,8 @@ and statement st =
   | Name ("break" | "continue") -> jump st
   | Name "ghost" when on_line && Reader_syntax.is_ghost_start next_kind ->
     S.refuse st "unsupported: ghost code: kava has none: take the `ghost` code out, or write the check as an `expect` at the top level"
-  | Name "size" when on_line && Reader_syntax.is_size_start st -> size_generator st
+  | Name "size" when on_line && Reader_syntax.is_size_start st ->
+    S.refuse st "unsupported: size generators: kava has none: take the `size` generator out; a `cost` claim needs none"
   | Name "expect" -> Reader_expects.refuse_misplaced st
   | Name "type" when Type_aliases.alias_name_at (S.tokens st) (S.at st) <> None -> type_alias st
   | Name (("requires" | "ensures" | "invariant") as word) when on_line && Parser_basics.is_clause_start next_kind ->
@@ -614,16 +615,3 @@ and do_while st =
   S.add_loop_body st ~code { keyword; body = { first = Tokens.next keyword; past = body_past } };
   S.record st (fun b -> { b with loops = { first = keyword; past = S.at st } :: b.loops })
 
-and size_generator st =
-  let keyword = S.at st in
-  let named = Tokens.next keyword in
-  let name = S.one_line st { first = named; past = Tokens.next named } in
-  if S.code st <> Ordinary || S.is_in_function st then S.refuse st "a `size` generator stands at the top level";
-  if List.mem name (S.building st).sized_functions then S.refuse st ("a second `size` generator for `" ^ name ^ "`");
-  let kept = (S.building st).strip_cuts in
-  S.set_place st (Tokens.plus keyword 2);
-  S.cut_from_tree st (fun () -> method_rest st { F.kind = Function; name = None; site = keyword; is_declared = false });
-  let whole =
-    Edits.deletion (S.text st) { start = start_offset st keyword; stop = end_offset st (Tokens.previous (S.at st)) } Edits.Spaces_after
-  in
-  S.record st (fun b -> { b with strip_cuts = Reader_facts.Cut_for_both whole :: kept; sized_functions = name :: b.sized_functions })

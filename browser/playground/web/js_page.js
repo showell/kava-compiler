@@ -64,7 +64,6 @@ const KAVA_FEATURES = [
   ["function f(xs: string[], n: i64): i64, let count: i64 = 0", "a type goes after a parameter, after the parameters for the result (void when there is none), and after a let's or a const's name; each value that reaches a typed place is proved to fit"],
   ["requires 1 <= width, ensures result >= 0", "contracts after the result type, integer comparisons joined by && and ||; a requires is proved at every call and an ensures at every return, so nothing is checked as it runs"],
   ["cost constant, logarithmic(e), linear(e), linearithmic(e), quadratic(e)", "a cost claim in the size e, and an exact one: kava refuses a body that costs more, and a claim looser than the cheapest class that holds"],
-  ["size f(n) { ... return [args]; }", "builds f's arguments at size n, to measure its claim by; every cost claim needs one"],
   ["own let, f(own a), lent, inout", "ownership: a value handed over with own is spent, and a later use is refused; lent and inout lend a value to a call, to read or to change in place"],
 ];
 

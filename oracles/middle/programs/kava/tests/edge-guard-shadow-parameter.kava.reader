@@ -32,7 +32,6 @@ loop_bodies	0
 sites	1
 sites	0	{index=62, kind=Called("join")}
 cost_claims	0
-sizes	0
 functions	3
 functions	0	{name="half", first=10, past=18}
 functions	1	{name="untyped", first=25, past=31}

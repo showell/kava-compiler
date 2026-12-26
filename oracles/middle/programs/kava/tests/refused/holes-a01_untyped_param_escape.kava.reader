@@ -24,7 +24,6 @@ bodies	1	{first=21, past=41}
 loop_bodies	0
 sites	0
 cost_claims	0
-sizes	0
 functions	2
 functions	0	{name="u", first=6, past=13}
 functions	1	{name="g", first=21, past=41}

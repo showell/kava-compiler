@@ -57,7 +57,6 @@ sites	0	{index=97, kind=Called("sort")}
 sites	1	{index=132, kind=Called("push")}
 sites	2	{index=143, kind=Called("join")}
 cost_claims	0
-sizes	0
 functions	1
 functions	0	{name="byAgeThenId", first=27, past=55}
 bodies_typed	2

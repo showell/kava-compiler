@@ -191,7 +191,6 @@ sites	1	{index=577, kind=GrownBy("near")}
 sites	2	{index=608, kind=GrownBy("near")}
 sites	3	{index=641, kind=GrownBy("walked")}
 cost_claims	0
-sizes	0
 functions	7
 functions	0	{name="wide", first=10, past=17}
 functions	1	{name="lin", first=28, past=35}

@@ -1,6 +1,6 @@
 kava-reader 1
 file	"cost-traced-doubling-power.kava"
-strip_edits	9
+strip_edits	8
 strip_edits	0	{start=13, end=20, text=""}
 strip_edits	1	{start=24, end=31, text=""}
 strip_edits	2	{start=32, end=37, text=""}
@@ -9,8 +9,7 @@ strip_edits	4	{start=80, end=85, text=""}
 strip_edits	5	{start=111, end=116, text=""}
 strip_edits	6	{start=134, end=139, text=""}
 strip_edits	7	{start=178, end=183, text=""}
-strip_edits	8	{start=232, end=276, text=""}
-uses	27
+uses	22
 uses	0	{name="f", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=1, column=12, role=Bound, code=Ordinary}
 uses	2	{name="ys", index=9, line=1, column=23, role=Bound, code=Ordinary}
@@ -31,33 +30,24 @@ uses	16	{name="length", index=74, line=5, column=33, role=Field, code=Ordinary}
 uses	17	{name="i", index=77, line=5, column=43, role=Updated, code=Ordinary}
 uses	18	{name="c", index=80, line=5, column=48, role=Updated, code=Ordinary}
 uses	19	{name="c", index=84, line=7, column=10, role=Read, code=Ordinary}
-uses	20	{name="n", index=90, line=9, column=8, role=Bound, code=Ordinary}
-uses	21	{name="range", index=95, line=10, column=11, role=Read, code=Ordinary}
-uses	22	{name="n", index=97, line=10, column=17, role=Read, code=Ordinary}
-uses	23	{name="range", index=100, line=10, column=21, role=Read, code=Ordinary}
-uses	24	{name="n", index=102, line=10, column=27, role=Read, code=Ordinary}
-uses	25	{name="print_line", index=107, line=12, column=1, role=Read, code=Ordinary}
-uses	26	{name="f", index=110, line=12, column=15, role=Read, code=Ordinary}
+uses	20	{name="print_line", index=87, line=9, column=1, role=Read, code=Ordinary}
+uses	21	{name="f", index=90, line=9, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	26
 loops	2
 loops	0	{first=61, past=82}
 loops	1	{first=43, past=83}
-bodies	2
+bodies	1
 bodies	0	{first=25, past=86}
-bodies	1	{first=93, past=106}
 loop_bodies	2
 loop_bodies	0	{line=5, first=79, past=82}
 loop_bodies	1	{line=4, first=60, past=83}
 sites	0
 cost_claims	0
-sizes	1
-sizes	0	"f"
 functions	1
 functions	0	{name="f", first=25, past=86}
-bodies_typed	2
+bodies_typed	1
 bodies_typed	0	{first=25, past=86, typed=true}
-bodies_typed	1	{first=93, past=106, typed=false}
 drafted	0
 contracts	Proved
 contracted_functions	0

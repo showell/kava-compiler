@@ -1,69 +1,49 @@
 kava-reader 1
 file	"cost-param-default-walk.kava"
-strip_edits	7
+strip_edits	5
 strip_edits	0	{start=158, end=172, text=""}
-strip_edits	1	{start=190, end=229, text=""}
-strip_edits	2	{start=247, end=257, text=""}
-strip_edits	3	{start=258, end=263, text=""}
-strip_edits	4	{start=263, end=286, text=""}
-strip_edits	5	{start=296, end=301, text=""}
-strip_edits	6	{start=359, end=411, text=""}
-uses	26
+strip_edits	1	{start=206, end=216, text=""}
+strip_edits	2	{start=217, end=222, text=""}
+strip_edits	3	{start=222, end=245, text=""}
+strip_edits	4	{start=255, end=260, text=""}
+uses	19
 uses	0	{name="h", index=1, line=3, column=10, role=Bound, code=Ordinary}
 uses	1	{name="a", index=3, line=3, column=12, role=Bound, code=Ordinary}
 uses	2	{name="k", index=5, line=3, column=15, role=Bound, code=Ordinary}
 uses	3	{name="a", index=7, line=3, column=19, role=Read, code=Ordinary}
 uses	4	{name="index_of", index=9, line=3, column=21, role=Field, code=Ordinary}
 uses	5	{name="k", index=18, line=4, column=10, role=Read, code=Ordinary}
-uses	6	{name="n", index=24, line=7, column=8, role=Bound, code=Ordinary}
-uses	7	{name="repeat", index=31, line=8, column=15, role=Field, code=Ordinary}
-uses	8	{name="n", index=33, line=8, column=22, role=Read, code=Ordinary}
-uses	9	{name="main", index=39, line=11, column=10, role=Bound, code=Ordinary}
-uses	10	{name="xs", index=41, line=11, column=15, role=Bound, code=Ordinary}
-uses	11	{name="xs", index=52, line=11, column=46, role=Read, code=Clausal}
-uses	12	{name="length", index=54, line=11, column=49, role=Field, code=Clausal}
-uses	13	{name="t", index=58, line=12, column=7, role=Bound, code=Ordinary}
-uses	14	{name="s", index=67, line=13, column=14, role=Bound, code=Ordinary}
-uses	15	{name="xs", index=69, line=13, column=19, role=Read, code=Ordinary}
-uses	16	{name="h", index=72, line=13, column=25, role=Read, code=Ordinary}
-uses	17	{name="s", index=74, line=13, column=27, role=Read, code=Ordinary}
-uses	18	{name="t", index=78, line=13, column=33, role=Updated, code=Ordinary}
-uses	19	{name="t", index=82, line=14, column=10, role=Read, code=Ordinary}
-uses	20	{name="n", index=88, line=17, column=11, role=Bound, code=Ordinary}
-uses	21	{name="range", index=93, line=18, column=11, role=Read, code=Ordinary}
-uses	22	{name="n", index=95, line=18, column=17, role=Read, code=Ordinary}
-uses	23	{name="map", index=98, line=18, column=20, role=Field, code=Ordinary}
-uses	24	{name="print_line", index=108, line=20, column=1, role=Read, code=Ordinary}
-uses	25	{name="main", index=111, line=20, column=15, role=Read, code=Ordinary}
+uses	6	{name="main", index=22, line=7, column=10, role=Bound, code=Ordinary}
+uses	7	{name="xs", index=24, line=7, column=15, role=Bound, code=Ordinary}
+uses	8	{name="xs", index=35, line=7, column=46, role=Read, code=Clausal}
+uses	9	{name="length", index=37, line=7, column=49, role=Field, code=Clausal}
+uses	10	{name="t", index=41, line=8, column=7, role=Bound, code=Ordinary}
+uses	11	{name="s", index=50, line=9, column=14, role=Bound, code=Ordinary}
+uses	12	{name="xs", index=52, line=9, column=19, role=Read, code=Ordinary}
+uses	13	{name="h", index=55, line=9, column=25, role=Read, code=Ordinary}
+uses	14	{name="s", index=57, line=9, column=27, role=Read, code=Ordinary}
+uses	15	{name="t", index=61, line=9, column=33, role=Updated, code=Ordinary}
+uses	16	{name="t", index=65, line=10, column=10, role=Read, code=Ordinary}
+uses	17	{name="print_line", index=68, line=13, column=1, role=Read, code=Ordinary}
+uses	18	{name="main", index=71, line=13, column=15, role=Read, code=Ordinary}
 constants	1
-constants	0	67
+constants	0	50
 loops	1
-loops	0	{first=64, past=81}
-bodies	5
+loops	0	{first=47, past=64}
+bodies	2
 bodies	0	{first=17, past=20}
-bodies	1	{first=27, past=37}
-bodies	2	{first=57, past=84}
-bodies	3	{first=103, past=104}
-bodies	4	{first=91, past=107}
+bodies	1	{first=40, past=67}
 loop_bodies	1
-loop_bodies	0	{line=13, first=71, past=81}
-sites	3
+loop_bodies	0	{line=9, first=54, past=64}
+sites	1
 sites	0	{index=9, kind=Called("index_of")}
-sites	1	{index=31, kind=Called("repeat")}
-sites	2	{index=98, kind=Called("map")}
 cost_claims	0
-sizes	2
-sizes	0	"h"
-sizes	1	"main"
 functions	2
 functions	0	{name="h", first=17, past=20}
-functions	1	{name="main", first=57, past=84}
-bodies_typed	5
+functions	1	{name="main", first=40, past=67}
+bodies_typed	2
 bodies_typed	0	{first=17, past=20, typed=false}
-bodies_typed	1	{first=27, past=37, typed=false}
-bodies_typed	2	{first=57, past=84, typed=true}
-bodies_typed	3	{first=103, past=104, typed=false}
-bodies_typed	4	{first=91, past=107, typed=false}
+bodies_typed	1	{first=40, past=67, typed=true}
 drafted	0
 contracts	Proved
 contracted_functions	0

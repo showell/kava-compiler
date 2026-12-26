@@ -60,7 +60,6 @@ loop_bodies	0	{line=15, first=67, past=76}
 loop_bodies	1	{line=28, first=123, past=161}
 sites	0
 cost_claims	0
-sizes	0
 functions	4
 functions	0	{name="step", first=8, past=46}
 functions	1	{name="walk", first=55, past=79}

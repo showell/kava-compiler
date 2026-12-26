@@ -1,12 +1,12 @@
 kava-proved 1
 traps	1
-trap	0	20	28	Overflow	i32
+trap	0	17	28	Overflow	i32
 bindings	3
-binding	0	17	18	Items(i32)
-binding	1	18	7	i32
-binding	2	19	14	i32
+binding	0	14	18	Items(i32)
+binding	1	15	7	i32
+binding	2	16	14	i32
 expressions	2
-expression	0	20	11	Binary	boolean
-expression	1	20	28	Binary	i32
+expression	0	17	11	Binary	boolean
+expression	1	17	28	Binary	i32
 signatures	1
-signature	0	17	1	"count_K"	Proved(i32)	[("xs", Proved(Items(i32)))]
+signature	0	14	1	"count_K"	Proved(i32)	[("xs", Proved(Items(i32)))]

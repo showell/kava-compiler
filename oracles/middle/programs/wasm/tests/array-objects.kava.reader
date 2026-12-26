@@ -166,7 +166,6 @@ sites	1	{index=116, kind=Called("push")}
 sites	2	{index=155, kind=Called("push")}
 sites	3	{index=384, kind=Called("push")}
 cost_claims	0
-sizes	0
 functions	4
 functions	0	{name="point", first=8, past=19}
 functions	1	{name="moved", first=28, past=47}

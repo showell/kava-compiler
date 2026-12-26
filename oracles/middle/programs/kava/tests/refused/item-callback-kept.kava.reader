@@ -22,7 +22,6 @@ sites	2
 sites	0	{index=22, kind=Called("for_each")}
 sites	1	{index=30, kind=Called("push")}
 cost_claims	0
-sizes	0
 functions	0
 bodies_typed	1
 bodies_typed	0	{first=28, past=34, typed=false}

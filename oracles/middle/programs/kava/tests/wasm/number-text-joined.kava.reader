@@ -106,7 +106,6 @@ sites	1	{index=194, kind=Grown("s")}
 sites	2	{index=198, kind=Grown("s")}
 sites	3	{index=252, kind=GrownBy("t")}
 cost_claims	0
-sizes	0
 functions	2
 functions	0	{name="label", first=10, past=15}
 functions	1	{name="inner", first=26, past=33}

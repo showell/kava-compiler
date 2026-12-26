@@ -109,7 +109,6 @@ sites	17	{index=285, kind=Called("join")}
 sites	18	{index=296, kind=Called("join")}
 sites	19	{index=303, kind=Called("join")}
 cost_claims	0
-sizes	0
 functions	1
 functions	0	{name="digits", first=12, past=50}
 bodies_typed	1

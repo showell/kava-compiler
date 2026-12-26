@@ -1,14 +1,13 @@
 kava-reader 1
 file	"cost-divided-unknown.kava"
-strip_edits	7
+strip_edits	6
 strip_edits	0	{start=160, end=167, text=""}
 strip_edits	1	{start=170, end=175, text=""}
 strip_edits	2	{start=176, end=181, text=""}
 strip_edits	3	{start=181, end=204, text=""}
 strip_edits	4	{start=254, end=259, text=""}
 strip_edits	5	{start=277, end=282, text=""}
-strip_edits	6	{start=326, end=368, text=""}
-uses	23
+uses	20
 uses	0	{name="halved", index=1, line=3, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=3, column=17, role=Bound, code=Ordinary}
 uses	2	{name="k", index=9, line=3, column=28, role=Bound, code=Ordinary}
@@ -27,30 +26,23 @@ uses	14	{name="i", index=56, line=6, column=36, role=Updated, code=Ordinary}
 uses	15	{name="s", index=58, line=6, column=39, role=Updated, code=Ordinary}
 uses	16	{name="i", index=60, line=6, column=44, role=Read, code=Ordinary}
 uses	17	{name="s", index=63, line=7, column=10, role=Read, code=Ordinary}
-uses	18	{name="n", index=69, line=10, column=13, role=Bound, code=Ordinary}
-uses	19	{name="range", index=74, line=11, column=11, role=Read, code=Ordinary}
-uses	20	{name="n", index=76, line=11, column=17, role=Read, code=Ordinary}
-uses	21	{name="print_line", index=83, line=14, column=1, role=Read, code=Ordinary}
-uses	22	{name="halved", index=86, line=14, column=15, role=Read, code=Ordinary}
+uses	18	{name="print_line", index=66, line=10, column=1, role=Read, code=Ordinary}
+uses	19	{name="halved", index=69, line=10, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	24
 loops	1
 loops	0	{first=42, past=62}
-bodies	2
+bodies	1
 bodies	0	{first=23, past=65}
-bodies	1	{first=72, past=82}
 loop_bodies	1
 loop_bodies	0	{line=6, first=58, past=62}
 sites	1
 sites	0	{index=58, kind=Grown("s")}
 cost_claims	0
-sizes	1
-sizes	0	"halved"
 functions	1
 functions	0	{name="halved", first=23, past=65}
-bodies_typed	2
+bodies_typed	1
 bodies_typed	0	{first=23, past=65, typed=true}
-bodies_typed	1	{first=72, past=82, typed=false}
 drafted	0
 contracts	Proved
 contracted_functions	0

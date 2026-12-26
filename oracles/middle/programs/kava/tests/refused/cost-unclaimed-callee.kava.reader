@@ -1,6 +1,6 @@
 kava-reader 1
 file	"cost-unclaimed-callee.kava"
-strip_edits	9
+strip_edits	8
 strip_edits	0	{start=22, end=29, text=""}
 strip_edits	1	{start=32, end=37, text=""}
 strip_edits	2	{start=38, end=47, text=""}
@@ -9,8 +9,7 @@ strip_edits	4	{start=117, end=122, text=""}
 strip_edits	5	{start=122, end=145, text=""}
 strip_edits	6	{start=159, end=164, text=""}
 strip_edits	7	{start=182, end=187, text=""}
-strip_edits	8	{start=275, end=319, text=""}
-uses	26
+uses	23
 uses	0	{name="seenBefore", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=1, column=21, role=Bound, code=Ordinary}
 uses	2	{name="i", index=9, line=1, column=32, role=Bound, code=Ordinary}
@@ -34,30 +33,23 @@ uses	19	{name="xs", index=80, line=8, column=21, role=Read, code=Ordinary}
 uses	20	{name="i", index=82, line=8, column=25, role=Read, code=Ordinary}
 uses	21	{name="count", index=86, line=8, column=31, role=Updated, code=Ordinary}
 uses	22	{name="count", index=90, line=10, column=10, role=Read, code=Ordinary}
-uses	23	{name="n", index=96, line=13, column=18, role=Bound, code=Ordinary}
-uses	24	{name="range", index=101, line=14, column=11, role=Read, code=Ordinary}
-uses	25	{name="n", index=103, line=14, column=17, role=Read, code=Ordinary}
 constants	0
 loops	1
 loops	0	{first=56, past=89}
-bodies	3
+bodies	2
 bodies	0	{first=16, past=29}
 bodies	1	{first=49, past=92}
-bodies	2	{first=99, past=107}
 loop_bodies	1
 loop_bodies	0	{line=7, first=74, past=89}
 sites	1
 sites	0	{index=19, kind=Called("index_of")}
 cost_claims	0
-sizes	1
-sizes	0	"uniqueCount"
 functions	2
 functions	0	{name="seenBefore", first=16, past=29}
 functions	1	{name="uniqueCount", first=49, past=92}
-bodies_typed	3
+bodies_typed	2
 bodies_typed	0	{first=16, past=29, typed=true}
 bodies_typed	1	{first=49, past=92, typed=true}
-bodies_typed	2	{first=99, past=107, typed=false}
 drafted	0
 contracts	Proved
 contracted_functions	0

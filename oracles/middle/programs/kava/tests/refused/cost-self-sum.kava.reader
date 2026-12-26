@@ -1,14 +1,13 @@
 kava-reader 1
 file	"cost-self-sum.kava"
-strip_edits	7
+strip_edits	6
 strip_edits	0	{start=13, end=20, text=""}
 strip_edits	1	{start=21, end=26, text=""}
 strip_edits	2	{start=26, end=49, text=""}
 strip_edits	3	{start=59, end=64, text=""}
 strip_edits	4	{start=85, end=90, text=""}
 strip_edits	5	{start=108, end=113, text=""}
-strip_edits	6	{start=209, end=243, text=""}
-uses	26
+uses	23
 uses	0	{name="f", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=1, column=12, role=Bound, code=Ordinary}
 uses	2	{name="xs", index=14, line=1, column=40, role=Read, code=Clausal}
@@ -30,29 +29,22 @@ uses	17	{name="length", index=66, line=6, column=28, role=Field, code=Ordinary}
 uses	18	{name="n", index=68, line=6, column=36, role=Assigned, code=Ordinary}
 uses	19	{name="n", index=72, line=6, column=44, role=Read, code=Ordinary}
 uses	20	{name="s", index=76, line=8, column=10, role=Read, code=Ordinary}
-uses	21	{name="n", index=82, line=10, column=8, role=Bound, code=Ordinary}
-uses	22	{name="range", index=87, line=11, column=11, role=Read, code=Ordinary}
-uses	23	{name="n", index=89, line=11, column=17, role=Read, code=Ordinary}
-uses	24	{name="print_line", index=94, line=13, column=1, role=Read, code=Ordinary}
-uses	25	{name="f", index=97, line=13, column=15, role=Read, code=Ordinary}
+uses	21	{name="print_line", index=79, line=10, column=1, role=Read, code=Ordinary}
+uses	22	{name="f", index=82, line=10, column=15, role=Read, code=Ordinary}
 constants	0
 loops	1
 loops	0	{first=35, past=75}
-bodies	2
+bodies	1
 bodies	0	{first=19, past=78}
-bodies	1	{first=85, past=93}
 loop_bodies	1
 loop_bodies	0	{line=4, first=51, past=75}
 sites	1
 sites	0	{index=52, kind=Grown("s")}
 cost_claims	0
-sizes	1
-sizes	0	"f"
 functions	1
 functions	0	{name="f", first=19, past=78}
-bodies_typed	2
+bodies_typed	1
 bodies_typed	0	{first=19, past=78, typed=true}
-bodies_typed	1	{first=85, past=93, typed=false}
 drafted	0
 contracts	Proved
 contracted_functions	0

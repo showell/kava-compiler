@@ -1,12 +1,11 @@
 kava-reader 1
 file	"cost-grown-string.kava"
-strip_edits	5
+strip_edits	4
 strip_edits	0	{start=17, end=22, text=""}
 strip_edits	1	{start=23, end=28, text=""}
 strip_edits	2	{start=28, end=43, text=""}
 strip_edits	3	{start=72, end=77, text=""}
-strip_edits	4	{start=131, end=163, text=""}
-uses	14
+uses	12
 uses	0	{name="copied", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="n", index=3, line=1, column=17, role=Bound, code=Ordinary}
 uses	2	{name="n", index=12, line=1, column=42, role=Read, code=Clausal}
@@ -19,26 +18,20 @@ uses	8	{name="s", index=36, line=3, column=36, role=Assigned, code=Ordinary}
 uses	9	{name="s", index=38, line=3, column=40, role=Read, code=Ordinary}
 uses	10	{name="s", index=43, line=4, column=10, role=Read, code=Ordinary}
 uses	11	{name="length", index=45, line=4, column=12, role=Field, code=Ordinary}
-uses	12	{name="n", index=51, line=7, column=13, role=Bound, code=Ordinary}
-uses	13	{name="n", index=56, line=8, column=11, role=Read, code=Ordinary}
 constants	0
 loops	1
 loops	0	{first=20, past=42}
-bodies	2
+bodies	1
 bodies	0	{first=15, past=47}
-bodies	1	{first=54, past=59}
 loop_bodies	1
 loop_bodies	0	{line=3, first=36, past=42}
 sites	1
 sites	0	{index=38, kind=GrownBy("s")}
 cost_claims	0
-sizes	1
-sizes	0	"copied"
 functions	1
 functions	0	{name="copied", first=15, past=47}
-bodies_typed	2
+bodies_typed	1
 bodies_typed	0	{first=15, past=47, typed=true}
-bodies_typed	1	{first=54, past=59, typed=false}
 drafted	0
 contracts	Proved
 contracted_functions	0

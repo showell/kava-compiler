@@ -22,7 +22,7 @@ expression	5	9	11	Index	number
 expression	6	9	17	Binary	boolean
 expression	7	9	31	Binary	i32
 expression	8	10	19	Binary	i32
-expression	9	21	29	Call	i32
-expression	10	21	30	ArrayLit	Items(number)
+expression	9	15	29	Call	i32
+expression	10	15	30	ArrayLit	Items(number)
 signatures	1
 signature	0	4	1	"first_at_least"	Proved(i32)	[("xs", Proved(Items(number))), ("x", Proved(number))]

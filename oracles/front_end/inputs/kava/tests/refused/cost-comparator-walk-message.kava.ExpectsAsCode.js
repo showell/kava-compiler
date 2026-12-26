@@ -6,7 +6,4 @@ function ranked(xs: i64[]): i64 cost linearithmic(xs.length) {
   return g.length;
 }
 
-                
-                                             
- 
 print_line(`${ranked([3, 1, 2])}`);

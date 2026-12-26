@@ -4,7 +4,4 @@ function main(xs, c = [...xs]) cost constant {
   return c.length;
 }
 
-size main(n) {
-  return [range(n).map(() => 1)];
-}
 print_line(`${main([1, 2])}`);

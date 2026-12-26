@@ -19,7 +19,6 @@ bodies	0	{first=12, past=24}
 loop_bodies	0
 sites	0
 cost_claims	0
-sizes	0
 functions	1
 functions	0	{name="first", first=12, past=24}
 bodies_typed	1

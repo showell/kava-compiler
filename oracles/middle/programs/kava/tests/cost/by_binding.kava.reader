@@ -1,6 +1,6 @@
 kava-reader 1
 file	"by_binding.kava"
-strip_edits	12
+strip_edits	11
 strip_edits	0	{start=270, end=277, text=""}
 strip_edits	1	{start=278, end=283, text=""}
 strip_edits	2	{start=324, end=331, text=""}
@@ -12,8 +12,7 @@ strip_edits	7	{start=424, end=429, text=""}
 strip_edits	8	{start=447, end=452, text=""}
 strip_edits	9	{start=521, end=526, text=""}
 strip_edits	10	{start=625, end=630, text=""}
-strip_edits	11	{start=662, end=703, text=""}
-uses	41
+uses	38
 uses	0	{name="g", index=1, line=5, column=10, role=Bound, code=Ordinary}
 uses	1	{name="a", index=3, line=5, column=12, role=Bound, code=Ordinary}
 uses	2	{name="a", index=13, line=6, column=10, role=Read, code=Ordinary}
@@ -50,23 +49,19 @@ uses	32	{name="s", index=127, line=21, column=10, role=Read, code=Ordinary}
 uses	33	{name="peek", index=130, line=22, column=12, role=Bound, code=Ordinary}
 uses	34	{name="xs", index=137, line=23, column=12, role=Read, code=Ordinary}
 uses	35	{name="length", index=139, line=23, column=15, role=Field, code=Ordinary}
-uses	36	{name="n", index=146, line=27, column=15, role=Bound, code=Ordinary}
-uses	37	{name="range", index=151, line=28, column=11, role=Read, code=Ordinary}
-uses	38	{name="n", index=153, line=28, column=17, role=Read, code=Ordinary}
-uses	39	{name="print_line", index=158, line=31, column=1, role=Read, code=Ordinary}
-uses	40	{name="measured", index=161, line=31, column=15, role=Read, code=Ordinary}
+uses	36	{name="print_line", index=143, line=27, column=1, role=Read, code=Ordinary}
+uses	37	{name="measured", index=146, line=27, column=15, role=Read, code=Ordinary}
 constants	2
 constants	0	95
 constants	1	104
 loops	2
 loops	0	{first=101, past=119}
 loops	1	{first=63, past=126}
-bodies	5
+bodies	4
 bodies	0	{first=12, past=17}
 bodies	1	{first=30, past=36}
 bodies	2	{first=136, past=141}
 bodies	3	{first=56, past=142}
-bodies	4	{first=149, past=157}
 loop_bodies	2
 loop_bodies	0	{line=18, first=110, past=119}
 loop_bodies	1	{line=15, first=81, past=126}
@@ -75,19 +70,16 @@ sites	0	{index=82, kind=Grown("s")}
 sites	1	{index=110, kind=Grown("s")}
 sites	2	{index=119, kind=Grown("s")}
 cost_claims	0
-sizes	1
-sizes	0	"measured"
 functions	4
 functions	0	{name="g", first=12, past=17}
 functions	1	{name="apply", first=30, past=36}
 functions	2	{name="peek", first=136, past=141}
 functions	3	{name="measured", first=56, past=142}
-bodies_typed	5
+bodies_typed	4
 bodies_typed	0	{first=12, past=17, typed=true}
 bodies_typed	1	{first=30, past=36, typed=true}
 bodies_typed	2	{first=136, past=141, typed=true}
 bodies_typed	3	{first=56, past=142, typed=true}
-bodies_typed	4	{first=149, past=157, typed=false}
 drafted	0
 contracts	Proved
 contracted_functions	0

@@ -9,7 +9,3 @@ function uniqueCount(xs: i64[]): i64 cost linear(xs.length) {
   }
   return count;
 }
-
-size uniqueCount(n) {
-  return [range(n)];
-}

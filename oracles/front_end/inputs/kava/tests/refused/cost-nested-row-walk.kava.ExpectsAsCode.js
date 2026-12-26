@@ -5,7 +5,4 @@ function cells(grid: i32[][]): i32 cost quadratic(grid.length) {
   }
   return t;
 }
-               
-                                      
- 
 print_line(`${cells([[1, 2], [3]])}`);

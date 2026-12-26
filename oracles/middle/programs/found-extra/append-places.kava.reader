@@ -16,7 +16,6 @@ sites	2
 sites	0	{index=8, kind=GrownBy("s")}
 sites	1	{index=12, kind=Grown("s")}
 cost_claims	0
-sizes	0
 functions	0
 bodies_typed	0
 drafted	0

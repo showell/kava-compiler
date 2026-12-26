@@ -123,7 +123,6 @@ sites	2
 sites	0	{index=79, kind=Called("push")}
 sites	1	{index=159, kind=Grown("total")}
 cost_claims	0
-sizes	0
 functions	2
 functions	0	{name="seeded_cells", first=24, past=92}
 functions	1	{name="race_line", first=136, past=198}

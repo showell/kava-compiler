@@ -62,7 +62,6 @@ sites	2	{index=47, kind=Called("push")}
 sites	3	{index=107, kind=GrownBy("t")}
 sites	4	{index=137, kind=Called("push")}
 cost_claims	0
-sizes	0
 functions	0
 bodies_typed	0
 drafted	0

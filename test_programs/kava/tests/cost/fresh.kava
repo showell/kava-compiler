@@ -14,9 +14,6 @@ function pairs(xs: i64[]): i64 cost linear(xs.length) {
   }
   return t;
 }
-size pairs(n) {
-  return [range(n)];
-}
 
 // A row made fresh on each pass, so only the inner loop grows it, and
 // walked: a fresh array is taken as n long, so the walk is n a pass.
@@ -30,9 +27,6 @@ function rows(xs: i64[]): i64 cost quadratic(xs.length) {
   }
   return t;
 }
-size rows(n) {
-  return [range(n)];
-}
 
 // A counter stepped by `++` in one loop is sized by that loop (near
 // cost-fresh-self-counter, `n = n + 1` in nested loops).
@@ -42,9 +36,6 @@ function counted(xs: i64[]): i64 cost linear(xs.length) {
   let t: i64 = 0;
   for (let i: i64 = 0; i < n; ++i) t += i;
   return t;
-}
-size counted(n) {
-  return [range(n)];
 }
 
 // Written from itself once, outside any loop (near cost-fresh-self-concat),
@@ -57,9 +48,6 @@ function joined(xs: i64[]): i64 cost linear(xs.length) {
   let t: i64 = 0;
   for (const y of ys) t += y;
   return t;
-}
-size joined(n) {
-  return [range(n)];
 }
 
 // A buffer declared once and reset to `[]` as its loop body's first
@@ -76,9 +64,6 @@ function reset(xs: i64[]): i64 cost quadratic(xs.length) {
   }
   return t;
 }
-size reset(n) {
-  return [range(n)];
-}
 
 // Overwritten by index below its length, in nested loops (near
 // cost-fresh-index-overwrite and cost-fresh-index-sparse).
@@ -92,9 +77,6 @@ function overwritten(xs: i64[]): i64 cost linear(xs.length) {
   for (const v of out) t += v;
   return t;
 }
-size overwritten(n) {
-  return [range(n)];
-}
 
 // Grown once a trip of one loop, one value a push, and read through an
 // alias that grows nothing (near cost-fresh-alias-push).
@@ -106,9 +88,6 @@ function spread(xs: i64[]): i64 cost linear(xs.length) {
   for (const v of a) t += v;
   return t;
 }
-size spread(n) {
-  return [range(n)];
-}
 
 // Read in a callback as a receiver alone (near cost-fresh-captured).
 function looked_up(xs: i64[]): i64 cost linear(xs.length) {
@@ -118,9 +97,6 @@ function looked_up(xs: i64[]): i64 cost linear(xs.length) {
   let t: i64 = 0;
   for (const v of b) t += v;
   return t;
-}
-size looked_up(n) {
-  return [range(n)];
 }
 
 print_line(`${pairs([1, 2, 3])}`);

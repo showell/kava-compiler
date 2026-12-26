@@ -198,7 +198,6 @@ sites	12	{index=432, kind=GrownBy("second")}
 sites	13	{index=541, kind=GrownBy("accepted")}
 sites	14	{index=547, kind=GrownBy("total")}
 cost_claims	0
-sizes	0
 functions	6
 functions	0	{name="step", first=8, past=68}
 functions	1	{name="machine", first=77, past=101}

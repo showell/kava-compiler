@@ -116,7 +116,7 @@ n	41	1	Call
 n	42	1	Name
 a	43	1	print_line
 a	43	2	Global	12
-a	43	3	14	1
+a	43	3	10	1
 n	42	2	Single
 n	44	1	Template
 a	45	1	
@@ -125,7 +125,7 @@ n	45	2	Call
 n	46	1	Name
 a	47	1	spin
 a	47	2	Local	0	0
-a	47	3	14	15
+a	47	3	10	15
 n	46	2	Single
 n	48	1	Number
 a	49	1	4008000000000000
@@ -138,9 +138,9 @@ a	53	key	length
 n	53	value	Number
 a	54	1	0000000000000000
 a	54	2	Integer
-a	46	3	14	19
-a	45	3	14	13
-a	42	3	14	11
+a	46	3	10	19
+a	45	3	10	13
+a	42	3	10	11
 n	1	scoping	Scoped
 a	55	1	spin
 a	1	capture	Captures

@@ -7,8 +7,4 @@ function halved(xs: i64[], k: i64): i64 cost linear(xs.length) {
   return s;
 }
 
-size halved(n) {
-  return [range(n), 1];
-}
-
 print_line(`${halved([4, 5, 6], 2)}`);

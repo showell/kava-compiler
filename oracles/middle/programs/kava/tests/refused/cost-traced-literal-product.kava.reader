@@ -1,14 +1,13 @@
 kava-reader 1
 file	"cost-traced-literal-product.kava"
-strip_edits	7
+strip_edits	6
 strip_edits	0	{start=16, end=23, text=""}
 strip_edits	1	{start=24, end=29, text=""}
 strip_edits	2	{start=29, end=52, text=""}
 strip_edits	3	{start=66, end=73, text=""}
 strip_edits	4	{start=128, end=133, text=""}
 strip_edits	5	{start=151, end=156, text=""}
-strip_edits	6	{start=194, end=231, text=""}
-uses	21
+uses	18
 uses	0	{name="main", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=1, column=15, role=Bound, code=Ordinary}
 uses	2	{name="xs", index=14, line=1, column=43, role=Read, code=Clausal}
@@ -27,28 +26,21 @@ uses	14	{name="k", index=62, line=5, column=28, role=Read, code=Ordinary}
 uses	15	{name="i", index=65, line=5, column=33, role=Updated, code=Ordinary}
 uses	16	{name="c", index=68, line=5, column=38, role=Updated, code=Ordinary}
 uses	17	{name="c", index=71, line=6, column=10, role=Read, code=Ordinary}
-uses	18	{name="n", index=77, line=9, column=11, role=Bound, code=Ordinary}
-uses	19	{name="range", index=82, line=10, column=11, role=Read, code=Ordinary}
-uses	20	{name="n", index=84, line=10, column=17, role=Read, code=Ordinary}
 constants	2
 constants	0	20
 constants	1	37
 loops	1
 loops	0	{first=51, past=70}
-bodies	2
+bodies	1
 bodies	0	{first=19, past=73}
-bodies	1	{first=80, past=88}
 loop_bodies	1
 loop_bodies	0	{line=5, first=67, past=70}
 sites	0
 cost_claims	0
-sizes	1
-sizes	0	"main"
 functions	1
 functions	0	{name="main", first=19, past=73}
-bodies_typed	2
+bodies_typed	1
 bodies_typed	0	{first=19, past=73, typed=true}
-bodies_typed	1	{first=80, past=88, typed=false}
 drafted	0
 contracts	Proved
 contracted_functions	0

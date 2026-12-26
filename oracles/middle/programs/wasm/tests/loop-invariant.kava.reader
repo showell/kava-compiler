@@ -93,7 +93,6 @@ sites	2	{index=131, kind=GrownBy("sum")}
 sites	3	{index=173, kind=GrownBy("sum")}
 sites	4	{index=183, kind=GrownBy("a")}
 cost_claims	0
-sizes	0
 functions	4
 functions	0	{name="grid", first=8, past=56}
 functions	1	{name="sevens", first=65, past=99}

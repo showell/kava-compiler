@@ -6,7 +6,4 @@ function f(xs: i64[], ys: i64[]): i64 cost linearithmic(xs.length) {
   }
   return c;
 }
-           
-                              
- 
 print_line(`${f([1], [2])}`);

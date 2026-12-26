@@ -237,7 +237,6 @@ sites	6	{index=338, kind=GrownBy("s")}
 sites	7	{index=407, kind=GrownBy("s")}
 sites	8	{index=486, kind=GrownBy("s")}
 cost_claims	0
-sizes	0
 functions	8
 functions	0	{name="total", first=12, past=49}
 functions	1	{name="grown", first=62, past=114}

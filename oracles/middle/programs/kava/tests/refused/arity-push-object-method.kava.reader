@@ -24,7 +24,6 @@ sites	2
 sites	0	{index=18, kind=Called("push")}
 sites	1	{index=34, kind=Called("push")}
 cost_claims	0
-sizes	0
 functions	0
 bodies_typed	1
 bodies_typed	0	{first=10, past=11, typed=false}

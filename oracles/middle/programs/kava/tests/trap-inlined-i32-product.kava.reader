@@ -72,7 +72,6 @@ loop_bodies	0	{line=14, first=73, past=92}
 loop_bodies	1	{line=19, first=129, past=151}
 sites	0
 cost_claims	0
-sizes	0
 functions	4
 functions	0	{name="mul", first=14, past=19}
 functions	1	{name="wide", first=34, past=39}

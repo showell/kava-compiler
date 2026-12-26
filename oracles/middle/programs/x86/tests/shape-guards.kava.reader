@@ -370,7 +370,6 @@ sites	8	{index=800, kind=GrownBy("s")}
 sites	9	{index=884, kind=GrownBy("s")}
 sites	10	{index=979, kind=GrownBy("s")}
 cost_claims	0
-sizes	0
 functions	14
 functions	0	{name="state", first=6, past=22}
 functions	1	{name="addKey", first=31, past=54}

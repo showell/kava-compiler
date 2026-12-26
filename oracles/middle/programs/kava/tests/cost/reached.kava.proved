@@ -3,33 +3,33 @@ traps	13
 trap	0	9	39	Stepped(Increment)	i64
 trap	1	9	44	Compound("+=")	i64
 trap	2	18	14	Indexed	-
-trap	3	33	38	Stepped(Increment)	i64
-trap	4	33	57	Overflow	i64
-trap	5	33	43	Compound("+=")	i64
-trap	6	42	12	Overflow	i64
-trap	7	50	39	Stepped(Increment)	i64
-trap	8	51	18	Indexed	-
-trap	9	52	16	Indexed	-
-trap	10	52	20	Overflow	i64
-trap	11	52	35	Overflow	i64
-trap	12	52	5	Compound("+=")	i64
+trap	3	29	38	Stepped(Increment)	i64
+trap	4	29	57	Overflow	i64
+trap	5	29	43	Compound("+=")	i64
+trap	6	34	12	Overflow	i64
+trap	7	42	39	Stepped(Increment)	i64
+trap	8	43	18	Indexed	-
+trap	9	44	16	Indexed	-
+trap	10	44	20	Overflow	i64
+trap	11	44	35	Overflow	i64
+trap	12	44	5	Compound("+=")	i64
 bindings	16
 binding	0	7	12	Items(i64)
 binding	1	8	7	i64
 binding	2	9	12	i64
-binding	3	26	15	Items(i64)
-binding	4	30	12	Items(i64)
-binding	5	30	22	Items(i64)
-binding	6	31	9	Items(i64)
-binding	7	32	7	i64
-binding	8	33	12	i64
-binding	9	41	15	i64
-binding	10	41	23	Items(i64)
-binding	11	45	12	Items(i64)
-binding	12	46	9	Items(i64)
-binding	13	47	9	Items(i64)
-binding	14	49	7	i64
-binding	15	50	12	i64
+binding	3	22	15	Items(i64)
+binding	4	26	12	Items(i64)
+binding	5	26	22	Items(i64)
+binding	6	27	9	Items(i64)
+binding	7	28	7	i64
+binding	8	29	12	i64
+binding	9	33	15	i64
+binding	10	33	23	Items(i64)
+binding	11	37	12	Items(i64)
+binding	12	38	9	Items(i64)
+binding	13	39	9	Items(i64)
+binding	14	41	7	i64
+binding	15	42	12	i64
 expressions	38
 expression	0	9	26	Binary	boolean
 expression	1	9	30	Member	i64
@@ -39,42 +39,42 @@ expression	4	9	50	Call	i64
 expression	5	12	13	Call	i64
 expression	6	15	13	Call	i64
 expression	7	18	14	Index	i64
-expression	8	27	11	Member	i64
-expression	9	33	26	Binary	boolean
-expression	10	33	29	Member	i64
-expression	11	33	38	Step	i64
-expression	12	33	43	Binary	i64
-expression	13	33	49	Member	i64
-expression	14	33	57	Binary	i64
-expression	15	33	63	Call	i64
-expression	16	42	12	Binary	i64
-expression	17	42	18	Member	i64
-expression	18	46	23	ArrayLit	Items(i64)
-expression	19	47	25	ArrayLit	Items(i64)
-expression	20	50	26	Binary	boolean
-expression	21	50	30	Member	i64
-expression	22	50	39	Step	i64
-expression	23	51	18	Index	i64
-expression	24	52	5	Binary	i64
-expression	25	52	16	Index	i64
-expression	26	52	20	Binary	i64
-expression	27	52	26	Call	i64
-expression	28	52	30	ArrayLit	Items(i64)
-expression	29	52	35	Binary	i64
-expression	30	52	41	Member	i64
-expression	31	61	16	Call	i64
-expression	32	61	17	ArrayLit	Items(i64)
-expression	33	61	29	Call	i64
-expression	34	61	30	ArrayLit	Items(i64)
-expression	35	61	38	ArrayLit	Items(i64)
-expression	36	61	47	Call	i64
-expression	37	61	48	ArrayLit	Items(i64)
+expression	8	23	11	Member	i64
+expression	9	29	26	Binary	boolean
+expression	10	29	29	Member	i64
+expression	11	29	38	Step	i64
+expression	12	29	43	Binary	i64
+expression	13	29	49	Member	i64
+expression	14	29	57	Binary	i64
+expression	15	29	63	Call	i64
+expression	16	34	12	Binary	i64
+expression	17	34	18	Member	i64
+expression	18	38	23	ArrayLit	Items(i64)
+expression	19	39	25	ArrayLit	Items(i64)
+expression	20	42	26	Binary	boolean
+expression	21	42	30	Member	i64
+expression	22	42	39	Step	i64
+expression	23	43	18	Index	i64
+expression	24	44	5	Binary	i64
+expression	25	44	16	Index	i64
+expression	26	44	20	Binary	i64
+expression	27	44	26	Call	i64
+expression	28	44	30	ArrayLit	Items(i64)
+expression	29	44	35	Binary	i64
+expression	30	44	41	Member	i64
+expression	31	49	16	Call	i64
+expression	32	49	17	ArrayLit	Items(i64)
+expression	33	49	29	Call	i64
+expression	34	49	30	ArrayLit	Items(i64)
+expression	35	49	38	ArrayLit	Items(i64)
+expression	36	49	47	Call	i64
+expression	37	49	48	ArrayLit	Items(i64)
 signatures	8
 signature	0	7	1	"f"	Proved(i64)	[("xs", Proved(Items(i64)))]
 signature	1	11	3	"a"	Proved(i64)	[]
 signature	2	14	3	"b"	Proved(i64)	[]
 signature	3	17	3	"c"	Proved(i64)	[]
-signature	4	26	1	"peek"	Proved(i64)	[("p", Proved(Items(i64)))]
-signature	5	30	1	"g"	Proved(i64)	[("a", Proved(Items(i64))), ("b", Proved(Items(i64)))]
-signature	6	41	1	"note"	Proved(i64)	[("p", Proved(i64)), ("rest", Proved(Items(i64)))]
-signature	7	45	1	"h"	Proved(i64)	[("xs", Proved(Items(i64)))]
+signature	4	22	1	"peek"	Proved(i64)	[("p", Proved(Items(i64)))]
+signature	5	26	1	"g"	Proved(i64)	[("a", Proved(Items(i64))), ("b", Proved(Items(i64)))]
+signature	6	33	1	"note"	Proved(i64)	[("p", Proved(i64)), ("rest", Proved(Items(i64)))]
+signature	7	37	1	"h"	Proved(i64)	[("xs", Proved(Items(i64)))]

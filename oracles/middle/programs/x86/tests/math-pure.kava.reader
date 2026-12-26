@@ -132,7 +132,6 @@ sites	2	{index=187, kind=Called("push")}
 sites	3	{index=229, kind=GrownBy("s")}
 sites	4	{index=315, kind=Called("push")}
 cost_claims	0
-sizes	0
 functions	5
 functions	0	{name="walked", first=8, past=53}
 functions	1	{name="counted", first=60, past=116}

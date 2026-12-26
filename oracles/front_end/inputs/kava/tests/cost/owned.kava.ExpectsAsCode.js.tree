@@ -103,7 +103,7 @@ a	37	cost	linear
 n	37	cost_size	Name
 a	39	1	n
 a	39	2	Local	0	0
-a	39	3	15	42
+a	39	3	11	42
 a	37	names	n
 a	37	names	s
 n	37	statements	Declare
@@ -113,11 +113,11 @@ n	41	pattern	Leaf
 n	42	1	ToName
 a	43	1	s
 a	43	2	Local	0	1
-a	43	3	16	7
+a	43	3	12	7
 n	41	init	Initialized
 n	44	1	Text
 a	45	1	
-a	41	at	16	7
+a	41	at	12	7
 n	37	statements	For
 n	46	1	ForLoop
 a	47	names	i
@@ -128,68 +128,68 @@ n	49	pattern	Leaf
 n	50	1	ToName
 a	51	1	i
 a	51	2	Local	0	0
-a	51	3	17	12
+a	51	3	13	12
 a	49	written	i64
 n	49	init	Initialized
 n	52	1	Number
 a	53	1	0000000000000000
 a	53	2	Integer
-a	49	at	17	12
+a	49	at	13	12
 n	47	test	Tested
 n	54	1	Binary
 a	55	1	Less
 n	55	2	Name
 a	56	1	i
 a	56	2	Local	0	0
-a	56	3	17	24
+a	56	3	13	24
 n	55	3	Name
 a	57	1	n
 a	57	2	Local	1	0
-a	57	3	17	28
-a	55	4	17	26
+a	57	3	13	28
+a	55	4	13	26
 n	47	update	Updated
 n	58	1	Update
 n	59	1	ToName
 a	60	1	i
 a	60	2	Local	0	0
-a	60	3	17	33
+a	60	3	13	33
 a	59	2	Increment
-a	59	3	17	31
+a	59	3	13	31
 n	47	body	Expression
 n	61	1	Assign
 n	62	1	ToName
 a	63	1	s
 a	63	2	Local	1	1
-a	63	3	17	36
+a	63	3	13	36
 a	62	2	Set
 n	62	3	Binary
 a	64	1	Add
 n	64	2	Name
 a	65	1	s
 a	65	2	Local	1	1
-a	65	3	17	40
+a	65	3	13	40
 n	64	3	Text
 a	66	1	ab
-a	64	4	17	42
-a	62	4	17	36
+a	64	4	13	42
+a	62	4	13	36
 a	47	capture	CapturesNothing
 n	37	statements	Return
 n	67	1	Member
 n	68	1	Name
 a	69	1	s
 a	69	2	Local	0	1
-a	69	3	18	10
+a	69	3	14	10
 a	68	2	length
-a	68	3	18	11
+a	68	3	14	11
 a	37	capture	CapturesNothing
-a	37	at	15	1
+a	37	at	11	1
 a	36	2	Local	0	1
 n	1	statements	Expression
 n	70	1	Call
 n	71	1	Name
 a	72	1	print_line
 a	72	2	Global	12
-a	72	3	25	1
+a	72	3	17	1
 n	71	2	Single
 n	73	1	Template
 a	74	1	
@@ -199,25 +199,25 @@ n	74	2	Call
 n	75	1	Name
 a	76	1	owned
 a	76	2	Local	0	0
-a	76	3	25	15
+a	76	3	17	15
 n	75	2	Single
 n	77	1	Number
 a	78	1	4010000000000000
 a	78	2	Integer
-a	75	3	25	20
+a	75	3	17	20
 n	74	2	Call
 n	79	1	Name
 a	80	1	copied
 a	80	2	Local	0	1
-a	80	3	25	27
+a	80	3	17	27
 n	79	2	Single
 n	81	1	Number
 a	82	1	4010000000000000
 a	82	2	Integer
-a	79	3	25	33
-a	74	3	25	13
-a	74	3	25	25
-a	71	3	25	11
+a	79	3	17	33
+a	74	3	17	13
+a	74	3	17	25
+a	71	3	17	11
 n	1	scoping	Scoped
 a	83	1	owned
 a	83	1	copied

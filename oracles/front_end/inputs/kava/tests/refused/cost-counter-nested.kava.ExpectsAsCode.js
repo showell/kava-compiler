@@ -9,7 +9,4 @@ function f(xs: i64[], ys: i64[]): i64 cost quadratic(xs.length) {
   }
   return s;
 }
-           
-                              
- 
 print_line(`${f([1], [2])}`);

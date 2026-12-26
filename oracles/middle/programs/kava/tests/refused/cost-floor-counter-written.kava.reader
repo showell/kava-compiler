@@ -1,6 +1,6 @@
 kava-reader 1
 file	"cost-floor-counter-written.kava"
-strip_edits	10
+strip_edits	9
 strip_edits	0	{start=20, end=31, text=""}
 strip_edits	1	{start=38, end=43, text=""}
 strip_edits	2	{start=44, end=49, text=""}
@@ -10,8 +10,7 @@ strip_edits	5	{start=129, end=134, text=""}
 strip_edits	6	{start=163, end=168, text=""}
 strip_edits	7	{start=211, end=216, text=""}
 strip_edits	8	{start=248, end=253, text=""}
-strip_edits	9	{start=337, end=478, text=""}
-uses	40
+uses	28
 uses	0	{name="pairs", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="cells", index=3, line=1, column=16, role=Bound, code=Ordinary}
 uses	2	{name="width", index=9, line=1, column=34, role=Bound, code=Ordinary}
@@ -38,46 +37,25 @@ uses	22	{name="count", index=86, line=6, column=63, role=Updated, code=Ordinary}
 uses	23	{name="i", index=88, line=7, column=5, role=Assigned, code=Ordinary}
 uses	24	{name="i", index=90, line=7, column=9, role=Read, code=Ordinary}
 uses	25	{name="count", index=96, line=9, column=10, role=Read, code=Ordinary}
-uses	26	{name="n", index=102, line=12, column=12, role=Bound, code=Ordinary}
-uses	27	{name="width", index=106, line=13, column=9, role=Bound, code=Ordinary}
-uses	28	{name="n", index=108, line=13, column=17, role=Read, code=Ordinary}
-uses	29	{name="cells", index=113, line=14, column=9, role=Bound, code=Ordinary}
-uses	30	{name="i", index=121, line=15, column=12, role=Bound, code=Ordinary}
-uses	31	{name="i", index=125, line=15, column=19, role=Read, code=Ordinary}
-uses	32	{name="width", index=129, line=15, column=27, role=Read, code=Ordinary}
-uses	33	{name="i", index=132, line=15, column=36, role=Updated, code=Ordinary}
-uses	34	{name="cells", index=134, line=15, column=39, role=Read, code=Ordinary}
-uses	35	{name="push", index=136, line=15, column=45, role=Field, code=Ordinary}
-uses	36	{name="cells", index=143, line=16, column=11, role=Read, code=Ordinary}
-uses	37	{name="width", index=145, line=16, column=18, role=Read, code=Ordinary}
-uses	38	{name="print_line", index=149, line=19, column=1, role=Read, code=Ordinary}
-uses	39	{name="pairs", index=152, line=19, column=15, role=Read, code=Ordinary}
-constants	4
+uses	26	{name="print_line", index=99, line=12, column=1, role=Read, code=Ordinary}
+uses	27	{name="pairs", index=102, line=12, column=15, role=Read, code=Ordinary}
+constants	2
 constants	0	33
 constants	1	59
-constants	2	106
-constants	3	113
-loops	3
+loops	2
 loops	0	{first=67, past=88}
 loops	1	{first=41, past=95}
-loops	2	{first=118, past=141}
-bodies	2
+bodies	1
 bodies	0	{first=25, past=98}
-bodies	1	{first=105, past=148}
-loop_bodies	3
+loop_bodies	2
 loop_bodies	0	{line=6, first=85, past=88}
 loop_bodies	1	{line=4, first=57, past=95}
-loop_bodies	2	{line=15, first=134, past=141}
-sites	1
-sites	0	{index=136, kind=Called("push")}
+sites	0
 cost_claims	0
-sizes	1
-sizes	0	"pairs"
 functions	1
 functions	0	{name="pairs", first=25, past=98}
-bodies_typed	2
+bodies_typed	1
 bodies_typed	0	{first=25, past=98, typed=true}
-bodies_typed	1	{first=105, past=148, typed=false}
 drafted	0
 contracts	Proved
 contracted_functions	0

@@ -10,10 +10,10 @@ binding	4	8	15	Items(Items(i64))
 expressions	6
 expression	0	4	26	Step	i64
 expression	1	9	14	Call	i64
-expression	2	14	19	Call	i64
-expression	3	14	20	ArrayLit	Items(Items(i64))
-expression	4	14	21	ArrayLit	Items(i64)
-expression	5	14	29	ArrayLit	Items(i64)
+expression	2	11	19	Call	i64
+expression	3	11	20	ArrayLit	Items(Items(i64))
+expression	4	11	21	ArrayLit	Items(i64)
+expression	5	11	29	ArrayLit	Items(i64)
 signatures	2
 signature	0	1	1	"walk"	Proved(i64)	[("g", Proved(Items(Items(i64))))]
 signature	1	8	1	"main"	Proved(i64)	[("grid", Proved(Items(Items(i64))))]

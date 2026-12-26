@@ -151,7 +151,6 @@ sites	2
 sites	0	{index=208, kind=GrownBy("b")}
 sites	1	{index=271, kind=GrownBy("total")}
 cost_claims	0
-sizes	0
 functions	10
 functions	0	{name="quarter", first=14, past=19}
 functions	1	{name="quarterUnproved", first=30, past=35}

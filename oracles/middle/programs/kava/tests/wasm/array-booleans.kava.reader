@@ -99,7 +99,6 @@ sites	1	{index=91, kind=GrownBy("j")}
 sites	2	{index=166, kind=GrownBy("list")}
 sites	3	{index=200, kind=Called("push")}
 cost_claims	0
-sizes	0
 functions	1
 functions	0	{name="sieve", first=12, past=107}
 bodies_typed	1

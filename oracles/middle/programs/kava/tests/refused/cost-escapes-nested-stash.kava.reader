@@ -1,6 +1,6 @@
 kava-reader 1
 file	"cost-escapes-nested-stash.kava"
-strip_edits	9
+strip_edits	8
 strip_edits	0	{start=13, end=20, text=""}
 strip_edits	1	{start=21, end=26, text=""}
 strip_edits	2	{start=26, end=49, text=""}
@@ -9,8 +9,7 @@ strip_edits	4	{start=124, end=129, text=""}
 strip_edits	5	{start=147, end=152, text=""}
 strip_edits	6	{start=288, end=295, text=""}
 strip_edits	7	{start=296, end=302, text=""}
-strip_edits	8	{start=329, end=363, text=""}
-uses	36
+uses	33
 uses	0	{name="f", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=1, column=12, role=Bound, code=Ordinary}
 uses	2	{name="xs", index=14, line=1, column=40, role=Read, code=Clausal}
@@ -42,11 +41,8 @@ uses	27	{name="a", index=104, line=11, column=18, role=Bound, code=Ordinary}
 uses	28	{name="keep", index=113, line=12, column=5, role=Read, code=Ordinary}
 uses	29	{name="push", index=115, line=12, column=10, role=Field, code=Ordinary}
 uses	30	{name="a", index=117, line=12, column=15, role=Read, code=Ordinary}
-uses	31	{name="n", index=125, line=15, column=8, role=Bound, code=Ordinary}
-uses	32	{name="range", index=130, line=16, column=11, role=Read, code=Ordinary}
-uses	33	{name="n", index=132, line=16, column=17, role=Read, code=Ordinary}
-uses	34	{name="print_line", index=137, line=18, column=1, role=Read, code=Ordinary}
-uses	35	{name="f", index=140, line=18, column=15, role=Read, code=Ordinary}
+uses	31	{name="print_line", index=122, line=15, column=1, role=Read, code=Ordinary}
+uses	32	{name="f", index=125, line=15, column=15, role=Read, code=Ordinary}
 constants	3
 constants	0	20
 constants	1	27
@@ -54,10 +50,9 @@ constants	2	86
 loops	2
 loops	0	{first=83, past=97}
 loops	1	{first=50, past=98}
-bodies	3
+bodies	2
 bodies	0	{first=113, past=120}
 bodies	1	{first=19, past=121}
-bodies	2	{first=128, past=136}
 loop_bodies	2
 loop_bodies	0	{line=8, first=90, past=97}
 loop_bodies	1	{line=6, first=68, past=98}
@@ -66,15 +61,12 @@ sites	0	{index=69, kind=Grown("s")}
 sites	1	{index=92, kind=Called("push")}
 sites	2	{index=115, kind=Called("push")}
 cost_claims	0
-sizes	1
-sizes	0	"f"
 functions	2
 functions	0	{name="stash", first=113, past=120}
 functions	1	{name="f", first=19, past=121}
-bodies_typed	3
+bodies_typed	2
 bodies_typed	0	{first=113, past=120, typed=true}
 bodies_typed	1	{first=19, past=121, typed=true}
-bodies_typed	2	{first=128, past=136, typed=false}
 drafted	0
 contracts	Proved
 contracted_functions	0

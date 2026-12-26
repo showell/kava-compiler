@@ -1,13 +1,12 @@
 kava-reader 1
 file	"cost-claim-untyped.kava"
-strip_edits	6
+strip_edits	5
 strip_edits	0	{start=218, end=223, text=""}
 strip_edits	1	{start=224, end=229, text=""}
 strip_edits	2	{start=229, end=256, text=""}
 strip_edits	3	{start=266, end=271, text=""}
 strip_edits	4	{start=289, end=294, text=""}
-strip_edits	5	{start=335, end=376, text=""}
-uses	19
+uses	15
 uses	0	{name="total", index=1, line=4, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=4, column=16, role=Bound, code=Ordinary}
 uses	2	{name="n", index=5, line=4, column=20, role=Bound, code=Ordinary}
@@ -21,30 +20,22 @@ uses	9	{name="n", index=39, line=6, column=28, role=Read, code=Ordinary}
 uses	10	{name="i", index=42, line=6, column=33, role=Updated, code=Ordinary}
 uses	11	{name="s", index=44, line=6, column=36, role=Updated, code=Ordinary}
 uses	12	{name="s", index=49, line=7, column=10, role=Read, code=Ordinary}
-uses	13	{name="n", index=55, line=10, column=12, role=Bound, code=Ordinary}
-uses	14	{name="range", index=60, line=11, column=11, role=Read, code=Ordinary}
-uses	15	{name="n", index=62, line=11, column=17, role=Read, code=Ordinary}
-uses	16	{name="n", index=65, line=11, column=21, role=Read, code=Ordinary}
-uses	17	{name="print_line", index=69, line=14, column=1, role=Read, code=Ordinary}
-uses	18	{name="total", index=72, line=14, column=15, role=Read, code=Ordinary}
+uses	13	{name="print_line", index=52, line=10, column=1, role=Read, code=Ordinary}
+uses	14	{name="total", index=55, line=10, column=15, role=Read, code=Ordinary}
 constants	0
 loops	1
 loops	0	{first=28, past=48}
-bodies	2
+bodies	1
 bodies	0	{first=21, past=51}
-bodies	1	{first=58, past=68}
 loop_bodies	1
 loop_bodies	0	{line=6, first=44, past=48}
 sites	1
 sites	0	{index=44, kind=Grown("s")}
 cost_claims	0
-sizes	1
-sizes	0	"total"
 functions	1
 functions	0	{name="total", first=21, past=51}
-bodies_typed	2
+bodies_typed	1
 bodies_typed	0	{first=21, past=51, typed=true}
-bodies_typed	1	{first=58, past=68, typed=false}
 drafted	0
 contracts	Proved
 contracted_functions	0

@@ -248,7 +248,6 @@ sites	14	{index=566, kind=Called("push")}
 sites	15	{index=575, kind=GrownBy("i")}
 sites	16	{index=610, kind=Called("push")}
 cost_claims	0
-sizes	0
 functions	8
 functions	0	{name="summed", first=6, past=39}
 functions	1	{name="grown", first=45, past=115}

@@ -16,21 +16,11 @@ function vowels(s: string): i64 cost linear(s.length) {
   return count;
 }
 
-                
-             
-                                                 
-             
- 
-
 function firstThree(xs: i64[]): i64 cost constant {
   let t: i64 = 0;
   for (let i: i64 = 0; i < 3; ++i) t += xs[i];
   return t;
 }
-
-                    
-                    
- 
 
 function sum(xs: i64[]): i64 cost linear(xs.length) {
   let s: i64 = 0;
@@ -38,18 +28,10 @@ function sum(xs: i64[]): i64 cost linear(xs.length) {
   return s;
 }
 
-             
-                    
- 
-
 function weighted(xs: i64[]): i64 cost quadratic(xs.length) {
   let count: i64 = 0;
   for (const x of xs) count += x * sum(xs);
   return count;
 }
-
-                  
-                                      
- 
 
 print_line(`${vowels("javascript")} ${firstThree([4, 5, 6, 7])} ${sum([1, 2])} ${weighted([1, 2, 3])}`);

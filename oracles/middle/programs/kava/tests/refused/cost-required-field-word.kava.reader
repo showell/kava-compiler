@@ -1,21 +1,19 @@
 kava-reader 1
 file	"cost-required-field-word.kava"
-strip_edits	14
+strip_edits	12
 strip_edits	0	{start=15, end=20, text=""}
 strip_edits	1	{start=21, end=26, text=""}
 strip_edits	2	{start=26, end=42, text=""}
 strip_edits	3	{start=42, end=57, text=""}
 strip_edits	4	{start=67, end=72, text=""}
 strip_edits	5	{start=90, end=95, text=""}
-strip_edits	6	{start=132, end=162, text=""}
-strip_edits	7	{start=179, end=186, text=""}
-strip_edits	8	{start=189, end=194, text=""}
-strip_edits	9	{start=202, end=207, text=""}
-strip_edits	10	{start=208, end=213, text=""}
-strip_edits	11	{start=213, end=244, text=""}
-strip_edits	12	{start=244, end=267, text=""}
-strip_edits	13	{start=310, end=353, text=""}
-uses	35
+strip_edits	6	{start=148, end=155, text=""}
+strip_edits	7	{start=158, end=163, text=""}
+strip_edits	8	{start=171, end=176, text=""}
+strip_edits	9	{start=177, end=182, text=""}
+strip_edits	10	{start=182, end=213, text=""}
+strip_edits	11	{start=213, end=236, text=""}
+uses	28
 uses	0	{name="scan", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="k", index=3, line=1, column=15, role=Bound, code=Ordinary}
 uses	2	{name="k", index=12, line=1, column=42, role=Read, code=Clausal}
@@ -27,53 +25,39 @@ uses	7	{name="k", index=37, line=3, column=28, role=Read, code=Ordinary}
 uses	8	{name="i", index=40, line=3, column=33, role=Updated, code=Ordinary}
 uses	9	{name="t", index=43, line=3, column=38, role=Updated, code=Ordinary}
 uses	10	{name="t", index=46, line=4, column=10, role=Read, code=Ordinary}
-uses	11	{name="n", index=52, line=6, column=11, role=Bound, code=Ordinary}
-uses	12	{name="n", index=57, line=7, column=11, role=Read, code=Ordinary}
-uses	13	{name="rows", index=62, line=9, column=10, role=Bound, code=Ordinary}
-uses	14	{name="xs", index=64, line=9, column=15, role=Bound, code=Ordinary}
-uses	15	{name="k", index=70, line=9, column=26, role=Bound, code=Ordinary}
-uses	16	{name="length", index=74, line=9, column=34, role=Bound, code=Ordinary}
-uses	17	{name="k", index=83, line=9, column=66, role=Read, code=Clausal}
-uses	18	{name="k", index=85, line=9, column=71, role=Read, code=Clausal}
-uses	19	{name="length", index=87, line=9, column=76, role=Read, code=Clausal}
-uses	20	{name="xs", index=91, line=9, column=95, role=Read, code=Clausal}
-uses	21	{name="length", index=93, line=9, column=98, role=Field, code=Clausal}
-uses	22	{name="scan", index=97, line=10, column=10, role=Read, code=Ordinary}
-uses	23	{name="k", index=99, line=10, column=15, role=Read, code=Ordinary}
-uses	24	{name="to_i32", index=102, line=10, column=20, role=Read, code=Ordinary}
-uses	25	{name="xs", index=104, line=10, column=27, role=Read, code=Ordinary}
-uses	26	{name="length", index=106, line=10, column=30, role=Field, code=Ordinary}
-uses	27	{name="n", index=113, line=12, column=11, role=Bound, code=Ordinary}
-uses	28	{name="range", index=118, line=13, column=11, role=Read, code=Ordinary}
-uses	29	{name="n", index=120, line=13, column=17, role=Read, code=Ordinary}
-uses	30	{name="n", index=123, line=13, column=21, role=Read, code=Ordinary}
-uses	31	{name="n", index=125, line=13, column=24, role=Read, code=Ordinary}
-uses	32	{name="print_line", index=129, line=15, column=1, role=Read, code=Ordinary}
-uses	33	{name="scan", index=132, line=15, column=15, role=Read, code=Ordinary}
-uses	34	{name="rows", index=137, line=15, column=26, role=Read, code=Ordinary}
+uses	11	{name="rows", index=50, line=6, column=10, role=Bound, code=Ordinary}
+uses	12	{name="xs", index=52, line=6, column=15, role=Bound, code=Ordinary}
+uses	13	{name="k", index=58, line=6, column=26, role=Bound, code=Ordinary}
+uses	14	{name="length", index=62, line=6, column=34, role=Bound, code=Ordinary}
+uses	15	{name="k", index=71, line=6, column=66, role=Read, code=Clausal}
+uses	16	{name="k", index=73, line=6, column=71, role=Read, code=Clausal}
+uses	17	{name="length", index=75, line=6, column=76, role=Read, code=Clausal}
+uses	18	{name="xs", index=79, line=6, column=95, role=Read, code=Clausal}
+uses	19	{name="length", index=81, line=6, column=98, role=Field, code=Clausal}
+uses	20	{name="scan", index=85, line=7, column=10, role=Read, code=Ordinary}
+uses	21	{name="k", index=87, line=7, column=15, role=Read, code=Ordinary}
+uses	22	{name="to_i32", index=90, line=7, column=20, role=Read, code=Ordinary}
+uses	23	{name="xs", index=92, line=7, column=27, role=Read, code=Ordinary}
+uses	24	{name="length", index=94, line=7, column=30, role=Field, code=Ordinary}
+uses	25	{name="print_line", index=98, line=9, column=1, role=Read, code=Ordinary}
+uses	26	{name="scan", index=101, line=9, column=15, role=Read, code=Ordinary}
+uses	27	{name="rows", index=106, line=9, column=26, role=Read, code=Ordinary}
 constants	0
 loops	1
 loops	0	{first=26, past=45}
-bodies	4
+bodies	2
 bodies	0	{first=19, past=48}
-bodies	1	{first=55, past=60}
-bodies	2	{first=96, past=109}
-bodies	3	{first=116, past=128}
+bodies	1	{first=84, past=97}
 loop_bodies	1
 loop_bodies	0	{line=3, first=42, past=45}
 sites	0
 cost_claims	0
-sizes	2
-sizes	0	"scan"
-sizes	1	"rows"
 functions	2
 functions	0	{name="scan", first=19, past=48}
-functions	1	{name="rows", first=96, past=109}
-bodies_typed	4
+functions	1	{name="rows", first=84, past=97}
+bodies_typed	2
 bodies_typed	0	{first=19, past=48, typed=true}
-bodies_typed	1	{first=55, past=60, typed=false}
-bodies_typed	2	{first=96, past=109, typed=true}
-bodies_typed	3	{first=116, past=128, typed=false}
+bodies_typed	1	{first=84, past=97, typed=true}
 drafted	0
 contracts	Proved
 contracted_functions	0

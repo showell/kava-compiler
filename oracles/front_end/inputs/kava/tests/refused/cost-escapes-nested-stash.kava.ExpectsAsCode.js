@@ -12,7 +12,4 @@ function f(xs: i64[]): i64 cost linear(xs.length) {
     keep.push(a);
   }
 }
-           
-                    
- 
 print_line(`${f([1, 2, 3])}`);

@@ -1,17 +1,15 @@
 kava-reader 1
 file	"owned.kava"
-strip_edits	10
+strip_edits	8
 strip_edits	0	{start=279, end=284, text=""}
 strip_edits	1	{start=285, end=290, text=""}
 strip_edits	2	{start=290, end=305, text=""}
 strip_edits	3	{start=338, end=343, text=""}
-strip_edits	4	{start=397, end=428, text=""}
-strip_edits	5	{start=447, end=452, text=""}
-strip_edits	6	{start=453, end=458, text=""}
-strip_edits	7	{start=458, end=473, text=""}
-strip_edits	8	{start=502, end=507, text=""}
-strip_edits	9	{start=561, end=593, text=""}
-uses	31
+strip_edits	4	{start=414, end=419, text=""}
+strip_edits	5	{start=420, end=425, text=""}
+strip_edits	6	{start=425, end=440, text=""}
+strip_edits	7	{start=469, end=474, text=""}
+uses	27
 uses	0	{name="owned", index=1, line=5, column=10, role=Bound, code=Ordinary}
 uses	1	{name="n", index=3, line=5, column=16, role=Bound, code=Ordinary}
 uses	2	{name="n", index=12, line=5, column=41, role=Read, code=Clausal}
@@ -24,52 +22,41 @@ uses	8	{name="s", index=37, line=7, column=36, role=Assigned, code=Ordinary}
 uses	9	{name="s", index=39, line=7, column=40, role=Read, code=Ordinary}
 uses	10	{name="s", index=44, line=8, column=10, role=Read, code=Ordinary}
 uses	11	{name="length", index=46, line=8, column=12, role=Field, code=Ordinary}
-uses	12	{name="n", index=52, line=11, column=12, role=Bound, code=Ordinary}
-uses	13	{name="n", index=57, line=12, column=11, role=Read, code=Ordinary}
-uses	14	{name="copied", index=62, line=15, column=10, role=Bound, code=Ordinary}
-uses	15	{name="n", index=64, line=15, column=17, role=Bound, code=Ordinary}
-uses	16	{name="n", index=73, line=15, column=42, role=Read, code=Clausal}
-uses	17	{name="s", index=77, line=16, column=7, role=Bound, code=Ordinary}
-uses	18	{name="i", index=84, line=17, column=12, role=Bound, code=Ordinary}
-uses	19	{name="i", index=90, line=17, column=24, role=Read, code=Ordinary}
-uses	20	{name="n", index=92, line=17, column=28, role=Read, code=Ordinary}
-uses	21	{name="i", index=95, line=17, column=33, role=Updated, code=Ordinary}
-uses	22	{name="s", index=97, line=17, column=36, role=Assigned, code=Ordinary}
-uses	23	{name="s", index=99, line=17, column=40, role=Read, code=Ordinary}
-uses	24	{name="s", index=104, line=18, column=10, role=Read, code=Ordinary}
-uses	25	{name="length", index=106, line=18, column=12, role=Field, code=Ordinary}
-uses	26	{name="n", index=112, line=21, column=13, role=Bound, code=Ordinary}
-uses	27	{name="n", index=117, line=22, column=11, role=Read, code=Ordinary}
-uses	28	{name="print_line", index=121, line=25, column=1, role=Read, code=Ordinary}
-uses	29	{name="owned", index=124, line=25, column=15, role=Read, code=Ordinary}
-uses	30	{name="copied", index=129, line=25, column=27, role=Read, code=Ordinary}
+uses	12	{name="copied", index=50, line=11, column=10, role=Bound, code=Ordinary}
+uses	13	{name="n", index=52, line=11, column=17, role=Bound, code=Ordinary}
+uses	14	{name="n", index=61, line=11, column=42, role=Read, code=Clausal}
+uses	15	{name="s", index=65, line=12, column=7, role=Bound, code=Ordinary}
+uses	16	{name="i", index=72, line=13, column=12, role=Bound, code=Ordinary}
+uses	17	{name="i", index=78, line=13, column=24, role=Read, code=Ordinary}
+uses	18	{name="n", index=80, line=13, column=28, role=Read, code=Ordinary}
+uses	19	{name="i", index=83, line=13, column=33, role=Updated, code=Ordinary}
+uses	20	{name="s", index=85, line=13, column=36, role=Assigned, code=Ordinary}
+uses	21	{name="s", index=87, line=13, column=40, role=Read, code=Ordinary}
+uses	22	{name="s", index=92, line=14, column=10, role=Read, code=Ordinary}
+uses	23	{name="length", index=94, line=14, column=12, role=Field, code=Ordinary}
+uses	24	{name="print_line", index=97, line=17, column=1, role=Read, code=Ordinary}
+uses	25	{name="owned", index=100, line=17, column=15, role=Read, code=Ordinary}
+uses	26	{name="copied", index=105, line=17, column=27, role=Read, code=Ordinary}
 constants	0
 loops	2
 loops	0	{first=21, past=43}
-loops	1	{first=81, past=103}
-bodies	4
+loops	1	{first=69, past=91}
+bodies	2
 bodies	0	{first=15, past=48}
-bodies	1	{first=55, past=60}
-bodies	2	{first=76, past=108}
-bodies	3	{first=115, past=120}
+bodies	1	{first=64, past=96}
 loop_bodies	2
 loop_bodies	0	{line=7, first=37, past=43}
-loop_bodies	1	{line=17, first=97, past=103}
+loop_bodies	1	{line=13, first=85, past=91}
 sites	2
 sites	0	{index=39, kind=GrownBy("s")}
-sites	1	{index=99, kind=GrownBy("s")}
+sites	1	{index=87, kind=GrownBy("s")}
 cost_claims	0
-sizes	2
-sizes	0	"owned"
-sizes	1	"copied"
 functions	2
 functions	0	{name="owned", first=15, past=48}
-functions	1	{name="copied", first=76, past=108}
-bodies_typed	4
+functions	1	{name="copied", first=64, past=96}
+bodies_typed	2
 bodies_typed	0	{first=15, past=48, typed=true}
-bodies_typed	1	{first=55, past=60, typed=false}
-bodies_typed	2	{first=76, past=108, typed=true}
-bodies_typed	3	{first=115, past=120, typed=false}
+bodies_typed	1	{first=64, past=96, typed=true}
 drafted	0
 contracts	Proved
 contracted_functions	0

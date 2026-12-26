@@ -5,7 +5,4 @@ function cells(grid: i64[][]): i64 cost quadratic(grid.length) {
   }
   return t;
 }
-size cells(n) {
-  return [range(n).map(() => [1, 2])];
-}
 print_line(`${cells([[1, 2], [3]])}`);

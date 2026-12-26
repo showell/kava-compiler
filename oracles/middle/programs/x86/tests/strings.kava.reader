@@ -81,7 +81,6 @@ sites	2
 sites	0	{index=103, kind=Grown("s")}
 sites	1	{index=337, kind=GrownBy("mixed")}
 cost_claims	0
-sizes	0
 functions	2
 functions	0	{name="shout", first=238, past=243}
 functions	1	{name="pick", first=273, past=285}

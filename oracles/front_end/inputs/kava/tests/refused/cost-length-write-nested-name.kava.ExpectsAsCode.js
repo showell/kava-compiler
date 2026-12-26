@@ -9,7 +9,4 @@ function f(rs: { length: i64 }, xs: i64[]): i64 cost linear(xs.length) {
   for (const x of xs) ++c;
   return c;
 }
-           
-                                   
- 
 print_line(`${f({ length: 3 }, [1, 2])}`);

@@ -80,7 +80,6 @@ loop_bodies	2	{line=25, first=275, past=281}
 sites	1
 sites	0	{index=98, kind=GrownBy("sum")}
 cost_claims	0
-sizes	0
 functions	3
 functions	0	{name="blend", first=10, past=17}
 functions	1	{name="less", first=28, past=35}

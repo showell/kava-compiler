@@ -9,11 +9,4 @@ function dedupe(xs: string[]): string[] cost linear(xs.length) {
   return out;
 }
 
-// n words, every second one a repeat of the one before it.
-                
-                
-                                                               
-              
- 
-
 print_line(dedupe(["kava", "java", "kava", "roc"]).join(","));

@@ -1,12 +1,11 @@
 kava-reader 1
 file	"cost-rest-assigned.kava"
-strip_edits	5
+strip_edits	4
 strip_edits	0	{start=129, end=139, text=""}
 strip_edits	1	{start=140, end=145, text=""}
 strip_edits	2	{start=145, end=171, text=""}
 strip_edits	3	{start=181, end=186, text=""}
-strip_edits	4	{start=286, end=348, text=""}
-uses	20
+uses	14
 uses	0	{name="main", index=1, line=3, column=10, role=Bound, code=Ordinary}
 uses	1	{name="words", index=3, line=3, column=15, role=Bound, code=Ordinary}
 uses	2	{name="words", index=14, line=3, column=49, role=Read, code=Clausal}
@@ -19,37 +18,23 @@ uses	8	{name="r", index=43, line=7, column=10, role=Read, code=Ordinary}
 uses	9	{name="words", index=47, line=7, column=16, role=Read, code=Ordinary}
 uses	10	{name="t", index=49, line=8, column=5, role=Updated, code=Ordinary}
 uses	11	{name="t", index=55, line=10, column=10, role=Read, code=Ordinary}
-uses	12	{name="n", index=61, line=13, column=11, role=Bound, code=Ordinary}
-uses	13	{name="range", index=66, line=14, column=11, role=Read, code=Ordinary}
-uses	14	{name="n", index=68, line=14, column=17, role=Read, code=Ordinary}
-uses	15	{name="map", index=71, line=14, column=20, role=Field, code=Ordinary}
-uses	16	{name="repeat", index=78, line=14, column=34, role=Field, code=Ordinary}
-uses	17	{name="n", index=80, line=14, column=41, role=Read, code=Ordinary}
-uses	18	{name="print_line", index=86, line=16, column=1, role=Read, code=Ordinary}
-uses	19	{name="main", index=89, line=16, column=15, role=Read, code=Ordinary}
+uses	12	{name="print_line", index=58, line=13, column=1, role=Read, code=Ordinary}
+uses	13	{name="main", index=61, line=13, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	35
 loops	1
 loops	0	{first=32, past=54}
-bodies	3
+bodies	1
 bodies	0	{first=19, past=57}
-bodies	1	{first=76, past=82}
-bodies	2	{first=64, past=85}
 loop_bodies	1
 loop_bodies	0	{line=6, first=39, past=54}
-sites	3
+sites	1
 sites	0	{index=49, kind=Grown("t")}
-sites	1	{index=71, kind=Called("map")}
-sites	2	{index=78, kind=Called("repeat")}
 cost_claims	0
-sizes	1
-sizes	0	"main"
 functions	1
 functions	0	{name="main", first=19, past=57}
-bodies_typed	3
+bodies_typed	1
 bodies_typed	0	{first=19, past=57, typed=true}
-bodies_typed	1	{first=76, past=82, typed=false}
-bodies_typed	2	{first=64, past=85, typed=false}
 drafted	0
 contracts	Proved
 contracted_functions	0

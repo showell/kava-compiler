@@ -1,12 +1,11 @@
 kava-reader 1
 file	"cost-grows-for-of.kava"
-strip_edits	5
+strip_edits	4
 strip_edits	0	{start=13, end=20, text=""}
 strip_edits	1	{start=21, end=26, text=""}
 strip_edits	2	{start=26, end=49, text=""}
 strip_edits	3	{start=83, end=88, text=""}
-strip_edits	4	{start=189, end=223, text=""}
-uses	24
+uses	21
 uses	0	{name="f", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=1, column=12, role=Bound, code=Ordinary}
 uses	2	{name="xs", index=14, line=1, column=40, role=Read, code=Clausal}
@@ -26,32 +25,25 @@ uses	15	{name="xs", index=55, line=6, column=30, role=Read, code=Ordinary}
 uses	16	{name="push", index=57, line=6, column=33, role=Field, code=Ordinary}
 uses	17	{name="x", index=59, line=6, column=38, role=Read, code=Ordinary}
 uses	18	{name="s", index=64, line=8, column=10, role=Read, code=Ordinary}
-uses	19	{name="n", index=70, line=10, column=8, role=Bound, code=Ordinary}
-uses	20	{name="range", index=75, line=11, column=11, role=Read, code=Ordinary}
-uses	21	{name="n", index=77, line=11, column=17, role=Read, code=Ordinary}
-uses	22	{name="print_line", index=82, line=13, column=1, role=Read, code=Ordinary}
-uses	23	{name="f", index=85, line=13, column=15, role=Read, code=Ordinary}
+uses	19	{name="print_line", index=67, line=10, column=1, role=Read, code=Ordinary}
+uses	20	{name="f", index=70, line=10, column=15, role=Read, code=Ordinary}
 constants	2
 constants	0	20
 constants	1	36
 loops	1
 loops	0	{first=33, past=63}
-bodies	2
+bodies	1
 bodies	0	{first=19, past=66}
-bodies	1	{first=73, past=81}
 loop_bodies	1
 loop_bodies	0	{line=4, first=40, past=63}
 sites	2
 sites	0	{index=41, kind=Grown("s")}
 sites	1	{index=57, kind=Called("push")}
 cost_claims	0
-sizes	1
-sizes	0	"f"
 functions	1
 functions	0	{name="f", first=19, past=66}
-bodies_typed	2
+bodies_typed	1
 bodies_typed	0	{first=19, past=66, typed=true}
-bodies_typed	1	{first=73, past=81, typed=false}
 drafted	0
 contracts	Proved
 contracted_functions	0

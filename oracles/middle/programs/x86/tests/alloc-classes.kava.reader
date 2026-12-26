@@ -109,7 +109,6 @@ sites	4	{index=115, kind=Called("push")}
 sites	5	{index=122, kind=Called("push")}
 sites	6	{index=209, kind=Grown("total")}
 cost_claims	0
-sizes	0
 functions	0
 bodies_typed	1
 bodies_typed	0	{first=205, past=208, typed=false}

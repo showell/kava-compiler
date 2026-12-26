@@ -10,9 +10,9 @@ binding	4	6	26	Items(i64)
 expressions	5
 expression	0	3	22	Step	i64
 expression	1	7	11	Call	i64
-expression	2	12	19	Call	i64
-expression	3	12	20	ArrayLit	Items(i64)
-expression	4	12	25	ArrayLit	Items(i64)
+expression	2	9	19	Call	i64
+expression	3	9	20	ArrayLit	Items(i64)
+expression	4	9	25	ArrayLit	Items(i64)
 signatures	2
 signature	0	1	1	"h"	Proved(i64)	[("g", Proved(Items(i64)))]
 signature	1	6	1	"main"	Proved(i64)	[("xs", Proved(Items(i64))), ("ys", Proved(Items(i64)))]

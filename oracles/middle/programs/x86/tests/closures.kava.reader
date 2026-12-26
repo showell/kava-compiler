@@ -146,7 +146,6 @@ sites	2	{index=115, kind=Called("down")}
 sites	3	{index=124, kind=Called("get")}
 sites	4	{index=208, kind=Called("push")}
 cost_claims	0
-sizes	0
 functions	6
 functions	0	{name="f", first=10, past=13}
 functions	1	{name="makeCounter", first=54, past=92}

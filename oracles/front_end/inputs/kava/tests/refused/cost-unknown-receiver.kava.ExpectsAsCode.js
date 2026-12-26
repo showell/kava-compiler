@@ -4,7 +4,4 @@ function f(xs: i64[]): i64 cost linear(xs.length) {
   for (const x of xs) { box.push(x); ++s; }
   return s;
 }
-           
-                    
- 
 print_line(`${f([1, 2, 3])}`);

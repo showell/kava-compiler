@@ -236,7 +236,6 @@ loop_bodies	1	{line=74, first=649, past=680}
 sites	1
 sites	0	{index=403, kind=GrownBy("k")}
 cost_claims	0
-sizes	0
 functions	8
 functions	0	{name="rem", first=14, past=19}
 functions	1	{name="quotient", first=34, past=42}

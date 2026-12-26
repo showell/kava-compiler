@@ -1,13 +1,12 @@
 kava-reader 1
 file	"cost-halving-power-range.kava"
-strip_edits	6
+strip_edits	5
 strip_edits	0	{start=16, end=23, text=""}
 strip_edits	1	{start=24, end=29, text=""}
 strip_edits	2	{start=29, end=57, text=""}
 strip_edits	3	{start=68, end=73, text=""}
 strip_edits	4	{start=87, end=92, text=""}
-strip_edits	5	{start=277, end=314, text=""}
-uses	27
+uses	24
 uses	0	{name="main", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=1, column=15, role=Bound, code=Ordinary}
 uses	2	{name="xs", index=14, line=1, column=48, role=Read, code=Clausal}
@@ -32,27 +31,20 @@ uses	20	{name="mid", index=74, line=6, column=23, role=Read, code=Ordinary}
 uses	21	{name="lo", index=79, line=6, column=37, role=Assigned, code=Ordinary}
 uses	22	{name="mid", index=81, line=6, column=42, role=Read, code=Ordinary}
 uses	23	{name="lo", index=87, line=8, column=10, role=Read, code=Ordinary}
-uses	24	{name="n", index=93, line=11, column=11, role=Bound, code=Ordinary}
-uses	25	{name="range", index=98, line=12, column=11, role=Read, code=Ordinary}
-uses	26	{name="n", index=100, line=12, column=17, role=Read, code=Ordinary}
 constants	1
 constants	0	55
 loops	1
 loops	0	{first=47, past=86}
-bodies	2
+bodies	1
 bodies	0	{first=19, past=89}
-bodies	1	{first=96, past=104}
 loop_bodies	1
 loop_bodies	0	{line=4, first=53, past=86}
 sites	0
 cost_claims	0
-sizes	1
-sizes	0	"main"
 functions	1
 functions	0	{name="main", first=19, past=89}
-bodies_typed	2
+bodies_typed	1
 bodies_typed	0	{first=19, past=89, typed=true}
-bodies_typed	1	{first=96, past=104, typed=false}
 drafted	0
 contracts	Proved
 contracted_functions	0

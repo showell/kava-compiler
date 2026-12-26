@@ -78,7 +78,6 @@ sites	7	{index=146, kind=GrownBy("apart")}
 sites	8	{index=159, kind=GrownBy("apart")}
 sites	9	{index=197, kind=Called("push")}
 cost_claims	0
-sizes	0
 functions	1
 functions	0	{name="main", first=5, past=226}
 bodies_typed	1

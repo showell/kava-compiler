@@ -53,7 +53,6 @@ sites	1	{index=64, kind=Called("push")}
 sites	2	{index=71, kind=Called("push")}
 sites	3	{index=117, kind=Called("push")}
 cost_claims	0
-sizes	0
 functions	0
 bodies_typed	0
 drafted	0

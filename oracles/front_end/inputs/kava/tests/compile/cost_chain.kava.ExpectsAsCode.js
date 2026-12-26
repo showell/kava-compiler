@@ -1,6 +1,6 @@
-// A chain of counting functions, each claiming O(n) with its size generator
-// beside it and calling the one before it (kava/compile_scaling.shale writes
-// the `//@ repeat` block n times).
+// A chain of counting functions, each claiming O(n) and calling the one
+// before it (kava/compile_scaling.shale writes the `//@ repeat` block n
+// times).
 //
 // **IT STRESSES** the static cost check's call graph (KavaCostCheck.roc):
 // each claimed function's summary and its judgment look up which functions
@@ -19,12 +19,6 @@ function chain_0(xs: i32[]): i32 cost linear(xs.length) {
   return hits;
 }
 
-                 
-                
-                                             
-              
- 
-
 //@ repeat
 function chain_K(xs: i32[]): i32 cost linear(xs.length) {
   let hits: i32 = 0;
@@ -33,12 +27,6 @@ function chain_K(xs: i32[]): i32 cost linear(xs.length) {
   }
   return hits + chain_J(xs);
 }
-
-                 
-                
-                                             
-              
- 
 
 //@ end
 print_line(`${chain_N([1, 5, 9])}`);

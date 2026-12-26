@@ -5,7 +5,4 @@ function f(n: i64, k: i64): i64 requires 0 <= k && k <= n cost linear(n - k) {
   for (let i: i64 = k; i < n; ++i) s += 1;
   return s;
 }
-size f(n) {
-  return [n, 0];
-}
 print_line(`${f(3, 1)}`);

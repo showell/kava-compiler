@@ -145,7 +145,6 @@ loop_bodies	2	{line=69, first=484, past=490}
 sites	1
 sites	0	{index=486, kind=GrownBy("i")}
 cost_claims	0
-sizes	0
 functions	9
 functions	0	{name="same", first=15, past=27}
 functions	1	{name="differ", first=36, past=48}

@@ -19,7 +19,6 @@ sites	2
 sites	0	{index=23, kind=Called("take")}
 sites	1	{index=28, kind=Called("take")}
 cost_claims	0
-sizes	0
 functions	0
 bodies_typed	0
 drafted	0

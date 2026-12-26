@@ -149,7 +149,6 @@ sites	2
 sites	0	{index=83, kind=Grown("total")}
 sites	1	{index=122, kind=Called("slice")}
 cost_claims	0
-sizes	0
 functions	4
 functions	0	{name="greet", first=10, past=19}
 functions	1	{name="sum", first=71, past=90}

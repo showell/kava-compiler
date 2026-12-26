@@ -1,6 +1,6 @@
 kava-reader 1
 file	"cost-claim-difference-array.kava"
-strip_edits	8
+strip_edits	7
 strip_edits	0	{start=152, end=159, text=""}
 strip_edits	1	{start=162, end=169, text=""}
 strip_edits	2	{start=170, end=175, text=""}
@@ -8,8 +8,7 @@ strip_edits	3	{start=175, end=202, text=""}
 strip_edits	4	{start=202, end=233, text=""}
 strip_edits	5	{start=243, end=248, text=""}
 strip_edits	6	{start=266, end=271, text=""}
-strip_edits	7	{start=326, end=364, text=""}
-uses	25
+uses	22
 uses	0	{name="f", index=1, line=3, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=3, column=12, role=Bound, code=Ordinary}
 uses	2	{name="k", index=9, line=3, column=23, role=Bound, code=Ordinary}
@@ -30,29 +29,22 @@ uses	16	{name="length", index=57, line=5, column=38, role=Field, code=Ordinary}
 uses	17	{name="i", index=60, line=5, column=48, role=Updated, code=Ordinary}
 uses	18	{name="s", index=62, line=5, column=51, role=Updated, code=Ordinary}
 uses	19	{name="s", index=67, line=6, column=10, role=Read, code=Ordinary}
-uses	20	{name="n", index=73, line=8, column=8, role=Bound, code=Ordinary}
-uses	21	{name="range", index=78, line=9, column=11, role=Read, code=Ordinary}
-uses	22	{name="n", index=80, line=9, column=17, role=Read, code=Ordinary}
-uses	23	{name="print_line", index=88, line=11, column=1, role=Read, code=Ordinary}
-uses	24	{name="f", index=91, line=11, column=15, role=Read, code=Ordinary}
+uses	20	{name="print_line", index=70, line=8, column=1, role=Read, code=Ordinary}
+uses	21	{name="f", index=73, line=8, column=15, role=Read, code=Ordinary}
 constants	0
 loops	1
 loops	0	{first=42, past=66}
-bodies	2
+bodies	1
 bodies	0	{first=35, past=69}
-bodies	1	{first=76, past=87}
 loop_bodies	1
 loop_bodies	0	{line=5, first=62, past=66}
 sites	1
 sites	0	{index=62, kind=Grown("s")}
 cost_claims	0
-sizes	1
-sizes	0	"f"
 functions	1
 functions	0	{name="f", first=35, past=69}
-bodies_typed	2
+bodies_typed	1
 bodies_typed	0	{first=35, past=69, typed=true}
-bodies_typed	1	{first=76, past=87, typed=false}
 drafted	0
 contracts	Proved
 contracted_functions	0

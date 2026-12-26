@@ -45,7 +45,6 @@ loop_bodies	0
 sites	1
 sites	0	{index=43, kind=Called("pop")}
 cost_claims	0
-sizes	0
 functions	3
 functions	0	{name="positive", first=25, past=28}
 functions	1	{name="drop", first=39, past=47}

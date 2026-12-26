@@ -1,13 +1,12 @@
 kava-reader 1
 file	"cost-grows-rest-parameter.kava"
-strip_edits	6
+strip_edits	5
 strip_edits	0	{start=55, end=62, text=""}
 strip_edits	1	{start=63, end=68, text=""}
 strip_edits	2	{start=68, end=91, text=""}
 strip_edits	3	{start=125, end=130, text=""}
 strip_edits	4	{start=148, end=153, text=""}
-strip_edits	5	{start=252, end=286, text=""}
-uses	30
+uses	27
 uses	0	{name="grow", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="p", index=3, line=1, column=15, role=Bound, code=Ordinary}
 uses	2	{name="rest", index=6, line=1, column=21, role=Bound, code=Ordinary}
@@ -33,33 +32,26 @@ uses	21	{name="n0", index=77, line=9, column=26, role=Read, code=Ordinary}
 uses	22	{name="grow", index=79, line=9, column=30, role=Read, code=Ordinary}
 uses	23	{name="i", index=83, line=9, column=38, role=Read, code=Ordinary}
 uses	24	{name="s", index=88, line=11, column=10, role=Read, code=Ordinary}
-uses	25	{name="n", index=94, line=13, column=8, role=Bound, code=Ordinary}
-uses	26	{name="range", index=99, line=14, column=11, role=Read, code=Ordinary}
-uses	27	{name="n", index=101, line=14, column=17, role=Read, code=Ordinary}
-uses	28	{name="print_line", index=106, line=16, column=1, role=Read, code=Ordinary}
-uses	29	{name="f", index=109, line=16, column=15, role=Read, code=Ordinary}
+uses	25	{name="print_line", index=91, line=13, column=1, role=Read, code=Ordinary}
+uses	26	{name="f", index=94, line=13, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	33
 loops	1
 loops	0	{first=46, past=87}
-bodies	3
+bodies	2
 bodies	0	{first=9, past=12}
 bodies	1	{first=32, past=90}
-bodies	2	{first=97, past=105}
 loop_bodies	1
 loop_bodies	0	{line=7, first=64, past=87}
 sites	1
 sites	0	{index=65, kind=Grown("s")}
 cost_claims	0
-sizes	1
-sizes	0	"f"
 functions	2
 functions	0	{name="grow", first=9, past=12}
 functions	1	{name="f", first=32, past=90}
-bodies_typed	3
+bodies_typed	2
 bodies_typed	0	{first=9, past=12, typed=false}
 bodies_typed	1	{first=32, past=90, typed=true}
-bodies_typed	2	{first=97, past=105, typed=false}
 drafted	0
 contracts	Proved
 contracted_functions	0

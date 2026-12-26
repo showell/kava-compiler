@@ -181,7 +181,6 @@ sites	5	{index=440, kind=GrownBy("r")}
 sites	6	{index=491, kind=Grown("i")}
 sites	7	{index=497, kind=GrownBy("q")}
 cost_claims	0
-sizes	0
 functions	2
 functions	0	{name="digit", first=14, past=30}
 functions	1	{name="count_below", first=41, past=80}

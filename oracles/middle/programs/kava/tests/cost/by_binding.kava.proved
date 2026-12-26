@@ -30,8 +30,8 @@ expression	11	18	39	Binary	i64
 expression	12	19	5	Binary	i64
 expression	13	19	14	Call	i64
 expression	14	23	14	Member	i64
-expression	15	31	23	Call	i64
-expression	16	31	24	ArrayLit	Items(i64)
+expression	15	27	23	Call	i64
+expression	16	27	24	ArrayLit	Items(i64)
 signatures	4
 signature	0	5	1	"g"	Proved(i64)	[("a", Proved(Items(i64)))]
 signature	1	9	1	"apply"	Proved(i64)	[("a", Proved(Items(i64)))]

@@ -82,9 +82,7 @@ let size_fault ~is_result_said ~named ~by_name ~destructured terms =
 
 let unusable = "isn't enforced yet, so a program can't use it"
 
-let unmeasured named = Printf.sprintf "a `cost` claim on %s, which has no `size` generator, %s" named unusable
-
-let read_fault (reader : Reader_facts.t) sized (costed : costed) =
+let read_fault (reader : Reader_facts.t) (costed : costed) =
   let name = match costed.function_name with Some "" | None -> None | Some name -> Some name in
   let given_name = match costed.binding_name with Some "" | None -> None | Some bound -> Some bound in
   let named =
@@ -97,8 +95,7 @@ let read_fault (reader : Reader_facts.t) sized (costed : costed) =
   match (unbuilt, name, given_name) with
   | Some unbuilt, _, _ -> Some (Printf.sprintf "a `cost` claim on %s %s" unbuilt unusable)
   | None, None, Some bound -> Some (Printf.sprintf "a `cost` claim on %s %s: declare it, `function %s(...)`" named unusable bound)
-  | None, None, None -> Some (unmeasured named)
-  | None, Some name, _ when not (Hashtbl.mem sized name) -> Some (unmeasured named)
+  | None, None, None -> Some (Printf.sprintf "a `cost` claim on %s %s" named unusable)
   | None, Some _, _ -> (
     match costed.claim.over with
     | Constant -> None
@@ -135,20 +132,18 @@ let declared_parameters types (parameters : Ast.parameters) =
   Option.iter (fun (rest : Ast.rest) -> match rest with Named_rest { name; written; _ } -> named name written | Destructured_rest { pattern; _ } -> patterned pattern) parameters.rest;
   (by_name, destructured)
 
-let declared_fault types sized (definition : Ast.declared_function) (claim : Ast.claim) =
+let declared_fault types (definition : Ast.declared_function) (claim : Ast.claim) =
   let named = "`" ^ definition.name ^ "`" in
-  if not (Hashtbl.mem sized definition.name) then Some (unmeasured named)
-  else
-    match claim.over with
-    | Constant -> None
-    | Over { size; _ } ->
-      let terms =
-        match Claim_sizes.terms_of_expression size with
-        | Some terms -> terms
-        | None -> invalid_arg (Printf.sprintf "Rules_on_reader: at byte %d, a claim's size the reader read and the tree's reading refuses" claim.position.offset)
-      in
-      let by_name, destructured = declared_parameters types definition.parameters in
-      size_fault ~is_result_said:(definition.result <> Unsaid) ~named ~by_name ~destructured:(fun () -> destructured) terms
+  match claim.over with
+  | Constant -> None
+  | Over { size; _ } ->
+    let terms =
+      match Claim_sizes.terms_of_expression size with
+      | Some terms -> terms
+      | None -> invalid_arg (Printf.sprintf "Rules_on_reader: at byte %d, a claim's size the reader read and the tree's reading refuses" claim.position.offset)
+    in
+    let by_name, destructured = declared_parameters types definition.parameters in
+    size_fault ~is_result_said:(definition.result <> Unsaid) ~named ~by_name ~destructured:(fun () -> destructured) terms
 
 let declared_claims (tree : Resolve.resolved_program) =
   let found = ref [] in
@@ -163,14 +158,12 @@ let claims_measured (reader : Reader_facts.t) types (tree : Resolve.resolved_pro
       (fun least (draft : draft) -> let offset = Tokens.start_offset reader.tokens draft.index in match least with Some first when first <= offset -> least | _ -> Some offset)
       None reader.drafted
   in
-  let sized = Hashtbl.create 16 in
-  List.iter (fun name -> Hashtbl.replace sized name ()) reader.sized_functions;
   let read =
     Long_lists.map
-      (fun (costed : costed) -> (Tokens.start_offset reader.tokens costed.claim.cost_word, (Tokens.get reader.tokens costed.claim.cost_word).position, read_fault reader sized costed))
+      (fun (costed : costed) -> (Tokens.start_offset reader.tokens costed.claim.cost_word, (Tokens.get reader.tokens costed.claim.cost_word).position, read_fault reader costed))
       reader.cost_claims
   in
-  let declared = Long_lists.map (fun (definition, (claim : Ast.claim)) -> (claim.position.offset, claim.position, declared_fault types sized definition claim)) (declared_claims tree) in
+  let declared = Long_lists.map (fun (definition, (claim : Ast.claim)) -> (claim.position.offset, claim.position, declared_fault types definition claim)) (declared_claims tree) in
   let claims = List.stable_sort (fun (a, _, _) (b, _, _) -> compare a b) (Long_lists.append read declared) in
   match List.find_map (fun (offset, position, fault) -> Option.map (fun why -> (offset, position, why)) fault) claims with
   | None -> Ok ()

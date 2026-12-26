@@ -12,8 +12,8 @@ expression	0	3	22	ArrayLit	Items(i64)
 expression	1	4	11	Call	Items(i64)
 expression	2	4	24	Binary	i64
 expression	3	6	24	Binary	i64
-expression	4	17	21	Call	i64
-expression	5	17	22	ArrayLit	Items(i64)
+expression	4	10	21	Call	i64
+expression	5	10	22	ArrayLit	Items(i64)
 signatures	2
 signature	0	2	1	"ranked"	Proved(i64)	[("xs", Proved(Items(i64)))]
 signature	1	4	12	""	Proved(i64)	[("a", Proved(i64)), ("b", Proved(i64))]

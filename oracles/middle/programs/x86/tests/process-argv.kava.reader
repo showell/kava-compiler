@@ -27,7 +27,6 @@ sites	2
 sites	0	{index=38, kind=Called("slice")}
 sites	1	{index=49, kind=Called("join")}
 cost_claims	0
-sizes	0
 functions	0
 bodies_typed	0
 drafted	0

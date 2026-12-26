@@ -1,9 +1,8 @@
 kava-reader 1
 file	"cost-param-default.kava"
-strip_edits	2
+strip_edits	1
 strip_edits	0	{start=200, end=214, text=""}
-strip_edits	1	{start=236, end=286, text=""}
-uses	16
+uses	12
 uses	0	{name="h", index=1, line=3, column=10, role=Bound, code=Ordinary}
 uses	1	{name="a", index=3, line=3, column=12, role=Bound, code=Ordinary}
 uses	2	{name="c", index=5, line=3, column=15, role=Bound, code=Ordinary}
@@ -14,34 +13,23 @@ uses	6	{name="main", index=20, line=7, column=10, role=Bound, code=Ordinary}
 uses	7	{name="xs", index=22, line=7, column=15, role=Bound, code=Ordinary}
 uses	8	{name="h", index=28, line=8, column=10, role=Read, code=Ordinary}
 uses	9	{name="xs", index=30, line=8, column=12, role=Read, code=Ordinary}
-uses	10	{name="n", index=37, line=11, column=11, role=Bound, code=Ordinary}
-uses	11	{name="range", index=42, line=12, column=11, role=Read, code=Ordinary}
-uses	12	{name="n", index=44, line=12, column=17, role=Read, code=Ordinary}
-uses	13	{name="map", index=47, line=12, column=20, role=Field, code=Ordinary}
-uses	14	{name="print_line", index=57, line=14, column=1, role=Read, code=Ordinary}
-uses	15	{name="main", index=60, line=14, column=15, role=Read, code=Ordinary}
+uses	10	{name="print_line", index=34, line=11, column=1, role=Read, code=Ordinary}
+uses	11	{name="main", index=37, line=11, column=15, role=Read, code=Ordinary}
 constants	0
 loops	0
-bodies	4
+bodies	2
 bodies	0	{first=13, past=18}
 bodies	1	{first=27, past=33}
-bodies	2	{first=52, past=53}
-bodies	3	{first=40, past=56}
 loop_bodies	0
-sites	2
+sites	1
 sites	0	{index=8, kind=Spread}
-sites	1	{index=47, kind=Called("map")}
 cost_claims	0
-sizes	1
-sizes	0	"main"
 functions	2
 functions	0	{name="h", first=13, past=18}
 functions	1	{name="main", first=27, past=33}
-bodies_typed	4
+bodies_typed	2
 bodies_typed	0	{first=13, past=18, typed=false}
 bodies_typed	1	{first=27, past=33, typed=false}
-bodies_typed	2	{first=52, past=53, typed=false}
-bodies_typed	3	{first=40, past=56, typed=false}
 drafted	0
 contracts	Proved
 contracted_functions	0

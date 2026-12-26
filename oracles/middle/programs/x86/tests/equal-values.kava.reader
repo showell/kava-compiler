@@ -149,7 +149,6 @@ sites	4	{index=312, kind=GrownBy("hits")}
 sites	5	{index=387, kind=GrownBy("k")}
 sites	6	{index=466, kind=GrownBy("n")}
 cost_claims	0
-sizes	0
 functions	1
 functions	0	{name="against", first=234, past=320}
 bodies_typed	4

@@ -88,7 +88,6 @@ sites	6	{index=158, kind=Called("slice")}
 sites	7	{index=189, kind=Called("slice")}
 sites	8	{index=198, kind=Called("join")}
 cost_claims	0
-sizes	0
 functions	0
 bodies_typed	0
 drafted	0

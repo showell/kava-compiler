@@ -57,7 +57,6 @@ sites	2
 sites	0	{index=99, kind=GrownBy("p")}
 sites	1	{index=105, kind=GrownBy("total")}
 cost_claims	0
-sizes	0
 functions	2
 functions	0	{name="quarters", first=16, past=48}
 functions	1	{name="main", first=56, past=135}

@@ -234,7 +234,6 @@ sites	0	{index=230, kind=GrownBy("total")}
 sites	1	{index=300, kind=GrownBy("total")}
 sites	2	{index=351, kind=GrownBy("s")}
 cost_claims	0
-sizes	0
 functions	14
 functions	0	{name="narrowRem", first=14, past=19}
 functions	1	{name="narrowQuot", first=34, past=42}

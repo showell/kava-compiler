@@ -172,7 +172,6 @@ sites	0	{index=178, kind=GrownBy("total")}
 sites	1	{index=329, kind=GrownBy("total")}
 sites	2	{index=477, kind=Called("join")}
 cost_claims	0
-sizes	0
 functions	10
 functions	0	{name="step", first=14, past=30}
 functions	1	{name="quarters", first=47, past=80}

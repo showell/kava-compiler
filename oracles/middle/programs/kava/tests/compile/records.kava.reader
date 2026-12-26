@@ -56,7 +56,6 @@ loop_bodies	0	{line=46, first=114, past=122}
 sites	1
 sites	0	{index=102, kind=Called("push")}
 cost_claims	0
-sizes	0
 functions	3
 functions	0	{name="reading", first=18, past=31}
 functions	1	{name="summed", first=50, past=72}

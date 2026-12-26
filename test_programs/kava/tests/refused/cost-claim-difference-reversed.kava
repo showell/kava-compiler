@@ -3,7 +3,4 @@ function f(from: i32, to: i32): i32 requires 0 <= from && to <= from cost linear
   for (let i: i32 = from; i < to; ++i) ++t;
   return t;
 }
-size f(n) {
-  return [n, 0];
-}
 print_line(`${f(4, 1)}`);

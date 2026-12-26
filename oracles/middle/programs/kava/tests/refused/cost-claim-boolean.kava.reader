@@ -1,35 +1,29 @@
 kava-reader 1
 file	"cost-claim-boolean.kava"
-strip_edits	5
+strip_edits	4
 strip_edits	0	{start=41, end=50, text=""}
 strip_edits	1	{start=51, end=56, text=""}
 strip_edits	2	{start=56, end=71, text=""}
 strip_edits	3	{start=81, end=86, text=""}
-strip_edits	4	{start=107, end=141, text=""}
-uses	8
+uses	7
 uses	0	{name="total", index=1, line=2, column=10, role=Bound, code=Ordinary}
 uses	1	{name="b", index=3, line=2, column=16, role=Bound, code=Ordinary}
 uses	2	{name="b", index=12, line=2, column=45, role=Read, code=Clausal}
 uses	3	{name="t", index=16, line=3, column=7, role=Bound, code=Ordinary}
 uses	4	{name="t", index=23, line=4, column=10, role=Read, code=Ordinary}
-uses	5	{name="n", index=29, line=7, column=12, role=Bound, code=Ordinary}
-uses	6	{name="print_line", index=38, line=11, column=1, role=Read, code=Ordinary}
-uses	7	{name="total", index=41, line=11, column=15, role=Read, code=Ordinary}
+uses	5	{name="print_line", index=26, line=7, column=1, role=Read, code=Ordinary}
+uses	6	{name="total", index=29, line=7, column=15, role=Read, code=Ordinary}
 constants	0
 loops	0
-bodies	2
+bodies	1
 bodies	0	{first=15, past=25}
-bodies	1	{first=32, past=37}
 loop_bodies	0
 sites	0
 cost_claims	0
-sizes	1
-sizes	0	"total"
 functions	1
 functions	0	{name="total", first=15, past=25}
-bodies_typed	2
+bodies_typed	1
 bodies_typed	0	{first=15, past=25, typed=true}
-bodies_typed	1	{first=32, past=37, typed=false}
 drafted	0
 contracts	Proved
 contracted_functions	0

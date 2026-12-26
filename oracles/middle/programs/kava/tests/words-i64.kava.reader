@@ -126,7 +126,6 @@ sites	1	{index=99, kind=GrownBy("sum")}
 sites	2	{index=317, kind=Called("push")}
 sites	3	{index=335, kind=GrownBy("k")}
 cost_claims	0
-sizes	0
 functions	3
 functions	0	{name="grown", first=12, past=52}
 functions	1	{name="total", first=65, past=109}

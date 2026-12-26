@@ -72,7 +72,6 @@ loop_bodies	1	{line=11, first=60, past=72}
 loop_bodies	2	{line=20, first=161, past=168}
 sites	0
 cost_claims	0
-sizes	0
 functions	0
 bodies_typed	0
 drafted	0

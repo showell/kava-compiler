@@ -1,11 +1,10 @@
 kava-reader 1
 file	"cost-unpriced-method.kava"
-strip_edits	4
+strip_edits	3
 strip_edits	0	{start=17, end=24, text=""}
 strip_edits	1	{start=25, end=32, text=""}
 strip_edits	2	{start=32, end=55, text=""}
-strip_edits	3	{start=104, end=142, text=""}
-uses	13
+uses	10
 uses	0	{name="pairs", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=1, column=16, role=Bound, code=Ordinary}
 uses	2	{name="xs", index=16, line=1, column=46, role=Read, code=Clausal}
@@ -16,27 +15,20 @@ uses	6	{name="x", index=26, line=2, column=16, role=Bound, code=Ordinary}
 uses	7	{name="x", index=30, line=2, column=23, role=Read, code=Ordinary}
 uses	8	{name="x", index=32, line=2, column=26, role=Read, code=Ordinary}
 uses	9	{name="xs", index=37, line=3, column=10, role=Read, code=Ordinary}
-uses	10	{name="n", index=43, line=6, column=12, role=Bound, code=Ordinary}
-uses	11	{name="range", index=48, line=7, column=11, role=Read, code=Ordinary}
-uses	12	{name="n", index=50, line=7, column=17, role=Read, code=Ordinary}
 constants	0
 loops	0
-bodies	3
+bodies	2
 bodies	0	{first=29, past=34}
 bodies	1	{first=21, past=39}
-bodies	2	{first=46, past=54}
 loop_bodies	0
 sites	1
 sites	0	{index=23, kind=Called("flat_map")}
 cost_claims	0
-sizes	1
-sizes	0	"pairs"
 functions	1
 functions	0	{name="pairs", first=21, past=39}
-bodies_typed	3
+bodies_typed	2
 bodies_typed	0	{first=29, past=34, typed=false}
 bodies_typed	1	{first=21, past=39, typed=true}
-bodies_typed	2	{first=46, past=54, typed=false}
 drafted	0
 contracts	Proved
 contracted_functions	0

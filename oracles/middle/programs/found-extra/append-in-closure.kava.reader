@@ -20,7 +20,6 @@ sites	2
 sites	0	{index=6, kind=Grown("s")}
 sites	1	{index=17, kind=Grown("s")}
 cost_claims	0
-sizes	0
 functions	0
 bodies_typed	1
 bodies_typed	0	{first=17, past=26, typed=false}

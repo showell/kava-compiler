@@ -11,9 +11,4 @@ function searched(xs: number[], x: number): i32 cost logarithmic(xs.length) {
   return lo;
 }
 
-                  
-                
-                                         
-                       
- 
 print_line(`${searched([1, 3, 5, 7], 5)}`);

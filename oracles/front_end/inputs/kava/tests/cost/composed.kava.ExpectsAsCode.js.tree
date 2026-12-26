@@ -167,9 +167,9 @@ n	60	cost_size	Member
 n	62	1	Name
 a	63	1	xs
 a	63	2	Local	0	0
-a	63	3	28	42
+a	63	3	22	42
 a	62	2	length
-a	62	3	28	44
+a	62	3	22	44
 a	60	names	xs
 a	60	names	s
 n	60	statements	Declare
@@ -179,13 +179,13 @@ n	65	pattern	Leaf
 n	66	1	ToName
 a	67	1	s
 a	67	2	Local	0	1
-a	67	3	29	7
+a	67	3	23	7
 a	65	written	i64
 n	65	init	Initialized
 n	68	1	Number
 a	69	1	0000000000000000
 a	69	2	Integer
-a	65	at	29	7
+a	65	at	23	7
 n	60	statements	ForOf
 n	70	1	ForOfLoop
 a	71	binding	Const
@@ -193,33 +193,33 @@ n	71	pattern	Leaf
 n	72	1	ToName
 a	73	1	x
 a	73	2	Local	0	0
-a	73	3	30	14
+a	73	3	24	14
 a	71	names	x
 n	71	iterable	Name
 a	74	1	xs
 a	74	2	Local	0	0
-a	74	3	30	19
+a	74	3	24	19
 n	71	body	Expression
 n	75	1	Assign
 n	76	1	ToName
 a	77	1	s
 a	77	2	Local	1	1
-a	77	3	30	23
+a	77	3	24	23
 a	76	2	Combine	Add
 n	76	3	Name
 a	78	1	x
 a	78	2	Local	0	0
-a	78	3	30	28
-a	76	4	30	23
+a	78	3	24	28
+a	76	4	24	23
 a	71	capture	CapturesNothing
-a	71	at	30	14
+a	71	at	24	14
 n	60	statements	Return
 n	79	1	Name
 a	80	1	s
 a	80	2	Local	0	1
-a	80	3	31	10
+a	80	3	25	10
 a	60	capture	CapturesNothing
-a	60	at	28	1
+a	60	at	22	1
 a	59	2	Local	0	2
 n	1	statements	FunctionDeclaration
 n	81	1	FunctionDefinition
@@ -233,9 +233,9 @@ n	82	cost_size	Member
 n	84	1	Name
 a	85	1	rows
 a	85	2	Local	0	0
-a	85	3	38	51
+a	85	3	28	51
 a	84	2	length
-a	84	3	38	55
+a	84	3	28	55
 a	82	names	rows
 a	82	names	t
 n	82	statements	Declare
@@ -245,13 +245,13 @@ n	87	pattern	Leaf
 n	88	1	ToName
 a	89	1	t
 a	89	2	Local	0	1
-a	89	3	39	7
+a	89	3	29	7
 a	87	written	i64
 n	87	init	Initialized
 n	90	1	Number
 a	91	1	0000000000000000
 a	91	2	Integer
-a	87	at	39	7
+a	87	at	29	7
 n	82	statements	ForOf
 n	92	1	ForOfLoop
 a	93	binding	Const
@@ -259,40 +259,40 @@ n	93	pattern	Leaf
 n	94	1	ToName
 a	95	1	row
 a	95	2	Local	0	0
-a	95	3	40	14
+a	95	3	30	14
 a	93	names	row
 n	93	iterable	Name
 a	96	1	rows
 a	96	2	Local	0	0
-a	96	3	40	21
+a	96	3	30	21
 n	93	body	Expression
 n	97	1	Assign
 n	98	1	ToName
 a	99	1	t
 a	99	2	Local	1	1
-a	99	3	40	27
+a	99	3	30	27
 a	98	2	Combine	Add
 n	98	3	Call
 n	100	1	Name
 a	101	1	sum
 a	101	2	Local	2	2
-a	101	3	40	32
+a	101	3	30	32
 n	100	2	Single
 n	102	1	Name
 a	103	1	row
 a	103	2	Local	0	0
-a	103	3	40	36
-a	100	3	40	35
-a	98	4	40	27
+a	103	3	30	36
+a	100	3	30	35
+a	98	4	30	27
 a	93	capture	CapturesNothing
-a	93	at	40	14
+a	93	at	30	14
 n	82	statements	Return
 n	104	1	Name
 a	105	1	t
 a	105	2	Local	0	1
-a	105	3	41	10
+a	105	3	31	10
 a	82	capture	CapturesNothing
-a	82	at	38	1
+a	82	at	28	1
 a	81	2	Local	0	3
 n	1	statements	FunctionDeclaration
 n	106	1	FunctionDefinition
@@ -306,9 +306,9 @@ n	107	cost_size	Member
 n	109	1	Name
 a	110	1	words
 a	110	2	Local	0	0
-a	110	3	48	57
+a	110	3	34	57
 a	109	2	length
-a	109	3	48	62
+a	109	3	34	62
 a	107	names	words
 a	107	names	s
 n	107	statements	Declare
@@ -318,11 +318,11 @@ n	112	pattern	Leaf
 n	113	1	ToName
 a	114	1	s
 a	114	2	Local	0	1
-a	114	3	49	7
+a	114	3	35	7
 n	112	init	Initialized
 n	115	1	Text
 a	116	1	
-a	112	at	49	7
+a	112	at	35	7
 n	107	statements	ForOf
 n	117	1	ForOfLoop
 a	118	binding	Const
@@ -330,40 +330,40 @@ n	118	pattern	Leaf
 n	119	1	ToName
 a	120	1	w
 a	120	2	Local	0	0
-a	120	3	50	14
+a	120	3	36	14
 a	118	names	w
 n	118	iterable	Name
 a	121	1	words
 a	121	2	Local	0	0
-a	121	3	50	19
+a	121	3	36	19
 n	118	body	Expression
 n	122	1	Assign
 n	123	1	ToName
 a	124	1	s
 a	124	2	Local	1	1
-a	124	3	50	26
+a	124	3	36	26
 a	123	2	Combine	Add
 n	123	3	Name
 a	125	1	w
 a	125	2	Local	0	0
-a	125	3	50	31
-a	123	4	50	26
+a	125	3	36	31
+a	123	4	36	26
 a	118	capture	CapturesNothing
-a	118	at	50	14
+a	118	at	36	14
 n	107	statements	Return
 n	126	1	Name
 a	127	1	s
 a	127	2	Local	0	1
-a	127	3	51	10
+a	127	3	37	10
 a	107	capture	CapturesNothing
-a	107	at	48	1
+a	107	at	34	1
 a	106	2	Local	0	4
 n	1	statements	Expression
 n	128	1	Call
 n	129	1	Name
 a	130	1	print_line
 a	130	2	Global	12
-a	130	3	58	1
+a	130	3	40	1
 n	129	2	Single
 n	131	1	Template
 a	132	1	
@@ -374,7 +374,7 @@ n	132	2	Call
 n	133	1	Name
 a	134	1	uniqueCount
 a	134	2	Local	0	1
-a	134	3	58	15
+a	134	3	40	15
 n	133	2	Single
 n	135	1	ArrayLit
 n	136	1	Single
@@ -393,13 +393,13 @@ n	136	1	Single
 n	143	1	Number
 a	144	1	4008000000000000
 a	144	2	Integer
-a	136	2	58	27
-a	133	3	58	26
+a	136	2	40	27
+a	133	3	40	26
 n	132	2	Call
 n	145	1	Name
 a	146	1	total
 a	146	2	Local	0	3
-a	146	3	58	44
+a	146	3	40	44
 n	145	2	Single
 n	147	1	ArrayLit
 n	148	1	Single
@@ -412,21 +412,21 @@ n	150	1	Single
 n	153	1	Number
 a	154	1	4000000000000000
 a	154	2	Integer
-a	150	2	58	51
+a	150	2	40	51
 n	148	1	Single
 n	155	1	ArrayLit
 n	156	1	Single
 n	157	1	Number
 a	158	1	4008000000000000
 a	158	2	Integer
-a	156	2	58	59
-a	148	2	58	50
-a	145	3	58	49
+a	156	2	40	59
+a	148	2	40	50
+a	145	3	40	49
 n	132	2	Call
 n	159	1	Name
 a	160	1	joined
 a	160	2	Local	0	4
-a	160	3	58	68
+a	160	3	40	68
 n	159	2	Single
 n	161	1	ArrayLit
 n	162	1	Single
@@ -435,12 +435,12 @@ a	164	1	ka
 n	162	1	Single
 n	165	1	Text
 a	166	1	va
-a	162	2	58	75
-a	159	3	58	74
-a	132	3	58	13
-a	132	3	58	42
-a	132	3	58	66
-a	129	3	58	11
+a	162	2	40	75
+a	159	3	40	74
+a	132	3	40	13
+a	132	3	40	42
+a	132	3	40	66
+a	129	3	40	11
 n	1	scoping	Scoped
 a	167	1	seenBefore
 a	167	1	uniqueCount

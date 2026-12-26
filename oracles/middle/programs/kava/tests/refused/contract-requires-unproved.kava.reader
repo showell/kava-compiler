@@ -27,7 +27,6 @@ bodies	1	{first=28, past=39}
 loop_bodies	0
 sites	0
 cost_claims	0
-sizes	0
 functions	2
 functions	0	{name="half", first=14, past=17}
 functions	1	{name="twice", first=28, past=39}

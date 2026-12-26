@@ -98,7 +98,6 @@ sites	4	{index=184, kind=Called("push")}
 sites	5	{index=217, kind=GrownBy("words")}
 sites	6	{index=257, kind=GrownBy("half")}
 cost_claims	0
-sizes	0
 functions	4
 functions	0	{name="clamp", first=11, past=32}
 functions	1	{name="scaled", first=41, past=57}

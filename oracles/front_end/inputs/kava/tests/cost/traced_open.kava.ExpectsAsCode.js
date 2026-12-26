@@ -14,10 +14,6 @@ function copied(xs: i64[]): i64 cost linear(xs.length) {
   return s;
 }
 
-                
-                    
- 
-
 function chosen(xs: i64[], ys: i64[]): i64 cost linear(xs.length + ys.length) {
   const zs = xs.length > ys.length ? xs : ys;
   let s: i64 = 0;
@@ -25,20 +21,12 @@ function chosen(xs: i64[], ys: i64[]): i64 cost linear(xs.length + ys.length) {
   return s;
 }
 
-                
-                                      
- 
-
 function halved(xs: i64[]): i64 cost linear(xs.length) {
   const half = div_trunc(xs.length, 2);
   let s: i64 = 0;
   for (let i: i64 = 0; i < half; ++i) s += xs[i];
   return s;
 }
-
-                
-                    
- 
 
 function counted(xs: i64[]): i64 cost linear(xs.length) {
   let n: i64 = 0;
@@ -48,28 +36,16 @@ function counted(xs: i64[]): i64 cost linear(xs.length) {
   return s;
 }
 
-                 
-                    
- 
-
 function span(from: i32, to: i32): i32 requires 0 <= from && from <= to cost linear(to - from) {
   let t: i32 = 0;
   for (let i: i32 = from; i < to; ++i) ++t;
   return t;
 }
 
-              
-                
- 
-
 function sliced(xs: i32[], from: i32, to: i32): i32 requires 0 <= from && from <= to cost linear(to - from) {
   const ys: i32[] = xs.slice(from, to);
   return to_i32(ys.length);
 }
-
-                
-                          
- 
 
 function boxed(xs: i64[]): i64 cost linear(xs.length) {
   const box: i64[] = [xs.length];
@@ -78,10 +54,6 @@ function boxed(xs: i64[]): i64 cost linear(xs.length) {
   return s;
 }
 
-               
-                    
- 
-
 function listed(xs: i64[]): i64 cost linear(xs.length) {
   let s: i64 = 0;
   for (const k of [xs.length]) {
@@ -89,10 +61,6 @@ function listed(xs: i64[]): i64 cost linear(xs.length) {
   }
   return s;
 }
-
-                
-                    
- 
 
 function searched(xs: i64[]): i64 cost logarithmic(xs.length) {
   let lo: i64 = 0;
@@ -103,9 +71,5 @@ function searched(xs: i64[]): i64 cost logarithmic(xs.length) {
   }
   return lo;
 }
-
-                  
-                    
- 
 
 print_line(`${searched([1, 2])} ${listed([1, 2])} ${boxed([1, 2])} ${copied([1, 2])} ${chosen([1], [2, 3])} ${halved([4, 5, 6])} ${counted([7, 8])} ${span(1, 4)} ${sliced([1, 2, 3], 1, 2)}`);

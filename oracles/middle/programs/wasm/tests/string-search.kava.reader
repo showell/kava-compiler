@@ -65,7 +65,6 @@ sites	10	{index=135, kind=Called("index_of")}
 sites	11	{index=165, kind=Called("includes")}
 sites	12	{index=172, kind=Called("index_of")}
 cost_claims	0
-sizes	0
 functions	0
 bodies_typed	0
 drafted	0

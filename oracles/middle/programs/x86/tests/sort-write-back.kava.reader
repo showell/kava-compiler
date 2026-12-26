@@ -155,7 +155,6 @@ sites	20	{index=398, kind=Called("join")}
 sites	21	{index=405, kind=Called("slice")}
 sites	22	{index=414, kind=Called("join")}
 cost_claims	0
-sizes	0
 functions	0
 bodies_typed	6
 bodies_typed	0	{first=29, past=54, typed=false}

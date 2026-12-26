@@ -1,12 +1,11 @@
 kava-reader 1
 file	"cost-nested-destructured-item.kava"
-strip_edits	5
+strip_edits	4
 strip_edits	0	{start=17, end=27, text=""}
 strip_edits	1	{start=28, end=33, text=""}
 strip_edits	2	{start=33, end=59, text=""}
 strip_edits	3	{start=69, end=74, text=""}
-strip_edits	4	{start=155, end=209, text=""}
-uses	18
+uses	14
 uses	0	{name="spans", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="ps", index=3, line=1, column=16, role=Bound, code=Ordinary}
 uses	2	{name="ps", index=14, line=1, column=50, role=Read, code=Clausal}
@@ -19,12 +18,8 @@ uses	8	{name="c", index=41, line=4, column=16, role=Bound, code=Ordinary}
 uses	9	{name="a", index=43, line=4, column=21, role=Read, code=Ordinary}
 uses	10	{name="t", index=46, line=4, column=26, role=Updated, code=Ordinary}
 uses	11	{name="t", index=50, line=6, column=10, role=Read, code=Ordinary}
-uses	12	{name="n", index=56, line=8, column=12, role=Bound, code=Ordinary}
-uses	13	{name="range", index=61, line=9, column=11, role=Read, code=Ordinary}
-uses	14	{name="n", index=63, line=9, column=17, role=Read, code=Ordinary}
-uses	15	{name="map", index=66, line=9, column=20, role=Field, code=Ordinary}
-uses	16	{name="print_line", index=76, line=11, column=1, role=Read, code=Ordinary}
-uses	17	{name="spans", index=79, line=11, column=15, role=Read, code=Ordinary}
+uses	12	{name="print_line", index=53, line=8, column=1, role=Read, code=Ordinary}
+uses	13	{name="spans", index=56, line=8, column=15, role=Read, code=Ordinary}
 constants	3
 constants	0	30
 constants	1	32
@@ -32,24 +27,17 @@ constants	2	41
 loops	2
 loops	0	{first=38, past=48}
 loops	1	{first=26, past=49}
-bodies	3
+bodies	1
 bodies	0	{first=19, past=52}
-bodies	1	{first=71, past=72}
-bodies	2	{first=59, past=75}
 loop_bodies	2
 loop_bodies	0	{line=4, first=45, past=48}
 loop_bodies	1	{line=3, first=37, past=49}
-sites	1
-sites	0	{index=66, kind=Called("map")}
+sites	0
 cost_claims	0
-sizes	1
-sizes	0	"spans"
 functions	1
 functions	0	{name="spans", first=19, past=52}
-bodies_typed	3
+bodies_typed	1
 bodies_typed	0	{first=19, past=52, typed=true}
-bodies_typed	1	{first=71, past=72, typed=false}
-bodies_typed	2	{first=59, past=75, typed=false}
 drafted	0
 contracts	Proved
 contracted_functions	0

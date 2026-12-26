@@ -122,7 +122,7 @@ n	45	1	Call
 n	46	1	Name
 a	47	1	print_line
 a	47	2	Global	12
-a	47	3	11	1
+a	47	3	8	1
 n	46	2	Single
 n	48	1	Template
 a	49	1	
@@ -131,7 +131,7 @@ n	49	2	Call
 n	50	1	Name
 a	51	1	cells
 a	51	2	Local	0	0
-a	51	3	11	15
+a	51	3	8	15
 n	50	2	Single
 n	52	1	ArrayLit
 n	53	1	Single
@@ -144,18 +144,18 @@ n	55	1	Single
 n	58	1	Number
 a	59	1	4000000000000000
 a	59	2	Integer
-a	55	2	11	22
+a	55	2	8	22
 n	53	1	Single
 n	60	1	ArrayLit
 n	61	1	Single
 n	62	1	Number
 a	63	1	4008000000000000
 a	63	2	Integer
-a	61	2	11	30
-a	53	2	11	21
-a	50	3	11	20
-a	49	3	11	13
-a	46	3	11	11
+a	61	2	8	30
+a	53	2	8	21
+a	50	3	8	20
+a	49	3	8	13
+a	46	3	8	11
 n	1	scoping	Scoped
 a	64	1	cells
 a	1	capture	Captures

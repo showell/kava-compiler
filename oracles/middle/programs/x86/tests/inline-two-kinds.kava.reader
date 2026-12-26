@@ -65,7 +65,6 @@ sites	2
 sites	0	{index=47, kind=GrownBy("i")}
 sites	1	{index=131, kind=Called("slice")}
 cost_claims	0
-sizes	0
 functions	2
 functions	0	{name="pair", first=8, past=13}
 functions	1	{name="main", first=19, past=178}

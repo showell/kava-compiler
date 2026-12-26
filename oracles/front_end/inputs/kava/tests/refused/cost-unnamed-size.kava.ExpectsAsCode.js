@@ -7,7 +7,3 @@ function pairs(xs: i64[], ys: i64[]): i64 cost quadratic(xs.length) {
   }
   return count;
 }
-
-               
-                              
- 

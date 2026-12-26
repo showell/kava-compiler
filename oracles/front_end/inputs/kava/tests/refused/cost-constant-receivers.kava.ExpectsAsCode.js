@@ -6,7 +6,3 @@ function consonants(xs: string[]): i64 cost linear(xs.length) {
   }
   return seen.length;
 }
-
-                    
-                                        
- 

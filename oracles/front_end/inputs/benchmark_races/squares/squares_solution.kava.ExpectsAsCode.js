@@ -34,18 +34,6 @@ function count_squares(cells: boolean[], width: i64): i64 cost quadratic(cells.l
   return count;
 }
 
-// kava/cost.shale's input: count_squares' arguments whose size,
-// cells.length + width, is n. The map is the densest, every cell a tree, so
-// each tree scans the rest of its row. It has 7 rows of n / 8 columns, so
-// cells.length + width is 7n / 8 + n / 8 = n, and its few rows keep the
-// claim tight: the work, cells.length × width, is 7n² / 64.
-                       
-                      
-                   
-                                                       
-                        
- 
-
 // Two rows of three trees: two squares of side 1, and none of side 2, whose
 // bottom row the map doesn't hold.
 expect count_squares([true, true, true, true, true, true], 3) === 2;

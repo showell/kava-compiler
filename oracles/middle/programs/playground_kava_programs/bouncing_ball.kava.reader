@@ -54,7 +54,6 @@ sites	2
 sites	0	{index=72, kind=Grown("x")}
 sites	1	{index=76, kind=Grown("y")}
 cost_claims	0
-sizes	0
 functions	1
 functions	0	{name="frame", first=49, past=114}
 bodies_typed	1

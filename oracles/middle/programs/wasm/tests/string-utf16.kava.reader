@@ -171,7 +171,6 @@ sites	2
 sites	0	{index=181, kind=Grown("s")}
 sites	1	{index=185, kind=Grown("s")}
 cost_claims	0
-sizes	0
 functions	3
 functions	0	{name="grown", first=161, past=195}
 functions	1	{name="kind", first=338, past=365}

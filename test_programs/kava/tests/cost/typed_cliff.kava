@@ -9,10 +9,4 @@ function window_sums(xs: number[], runs: number[]): number cost linear(xs.length
   return total;
 }
 
-size window_sums(n) {
-  const xs = [];
-  for (let i = 0; i < n; ++i) xs.push(1);
-  return [xs, xs];
-}
-
 print_line(`${window_sums([1, 2, 3], [1, 2])}`);

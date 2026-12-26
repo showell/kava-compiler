@@ -4,7 +4,3 @@ function firstOf(xs: number[], ys: number[]): number cost constant {
   }
   return -1;
 }
-
-size firstOf(n) {
-  return [range(n), range(n)];
-}

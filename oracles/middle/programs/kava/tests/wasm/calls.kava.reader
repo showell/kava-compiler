@@ -70,7 +70,6 @@ bodies	5	{first=194, past=199}
 loop_bodies	0
 sites	0
 cost_claims	0
-sizes	0
 functions	6
 functions	0	{name="square", first=10, past=15}
 functions	1	{name="hypotenuse_squared", first=30, past=41}

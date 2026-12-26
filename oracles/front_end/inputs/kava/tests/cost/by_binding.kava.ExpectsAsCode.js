@@ -24,8 +24,4 @@ function measured(xs: i64[]): i64 cost linear(xs.length) {
   }
 }
 
-                  
-                    
- 
-
 print_line(`${measured([1, 2, 3])}`);

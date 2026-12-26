@@ -57,7 +57,6 @@ sites	2
 sites	0	{index=60, kind=GrownBy("total")}
 sites	1	{index=69, kind=GrownBy("i")}
 cost_claims	0
-sizes	0
 functions	3
 functions	0	{name="at", first=16, past=22}
 functions	1	{name="sum", first=35, past=77}

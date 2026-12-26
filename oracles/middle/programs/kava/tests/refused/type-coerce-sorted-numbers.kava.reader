@@ -22,7 +22,6 @@ sites	2
 sites	0	{index=17, kind=Called("slice")}
 sites	1	{index=26, kind=Called("sort")}
 cost_claims	0
-sizes	0
 functions	1
 functions	0	{name="f", first=14, past=30}
 bodies_typed	1

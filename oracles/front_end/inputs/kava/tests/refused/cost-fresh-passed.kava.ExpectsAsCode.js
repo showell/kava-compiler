@@ -13,7 +13,4 @@ function f(xs: i64[]): i64 cost quadratic(xs.length) {
   }
   return t;
 }
-           
-                    
- 
 print_line(`${f([1, 2, 3])}`);

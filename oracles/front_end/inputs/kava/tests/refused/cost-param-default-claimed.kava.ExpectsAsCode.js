@@ -4,7 +4,4 @@ function main(xs, c = [...xs]) cost constant {
   return c.length;
 }
 
-              
-                                 
- 
 print_line(`${main([1, 2])}`);

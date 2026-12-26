@@ -10,7 +10,7 @@ binding	1	1	22	Record([("length", i64)])
 binding	2	2	9	i64
 binding	3	3	7	i64
 binding	4	4	12	i64
-binding	5	13	12	Items(i64)
+binding	5	10	12	Items(i64)
 expressions	13
 expression	0	2	15	Member	i64
 expression	1	4	26	Binary	boolean
@@ -22,9 +22,9 @@ expression	6	6	18	Binary	boolean
 expression	7	6	23	Binary	i64
 expression	8	6	29	Member	i64
 expression	9	6	29	Step	i64
-expression	10	14	11	Call	i64
-expression	11	19	16	Call	i64
-expression	12	19	17	ArrayLit	Items(i64)
+expression	10	11	11	Call	i64
+expression	11	13	16	Call	i64
+expression	12	13	17	ArrayLit	Items(i64)
 signatures	2
 signature	0	1	1	"g"	Proved(i64)	[("a", Proved(Items(i64))), ("b", Proved(Record([("length", i64)])))]
-signature	1	13	1	"f"	Proved(i64)	[("xs", Proved(Items(i64)))]
+signature	1	10	1	"f"	Proved(i64)	[("xs", Proved(Items(i64)))]

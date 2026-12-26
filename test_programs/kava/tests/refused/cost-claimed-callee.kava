@@ -9,11 +9,3 @@ function total(rows: i64[]): i64 cost linear(rows.length) {
   for (const row of rows) t += sum(rows);
   return t;
 }
-
-size sum(n) {
-  return [range(n)];
-}
-
-size total(n) {
-  return [range(n)];
-}

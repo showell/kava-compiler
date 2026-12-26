@@ -4,7 +4,4 @@ function main(words: string[]): i64 cost linear(words.length) {
   return words.length;
 }
 
-              
-                                                 
- 
 print_line(`${main(["ab", "c"])}`);

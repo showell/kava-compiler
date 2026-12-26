@@ -106,7 +106,6 @@ sites	3	{index=102, kind=Grown("small")}
 sites	4	{index=213, kind=Grown("total")}
 sites	5	{index=271, kind=Grown("mixed")}
 cost_claims	0
-sizes	0
 functions	2
 functions	0	{name="kept", first=10, past=13}
 functions	1	{name="kept32", first=24, past=27}

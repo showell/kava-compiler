@@ -1,6 +1,6 @@
 kava-reader 1
 file	"cost-halving-walk-message.kava"
-strip_edits	8
+strip_edits	7
 strip_edits	0	{start=174, end=184, text=""}
 strip_edits	1	{start=187, end=195, text=""}
 strip_edits	2	{start=196, end=201, text=""}
@@ -8,8 +8,7 @@ strip_edits	3	{start=201, end=229, text=""}
 strip_edits	4	{start=240, end=245, text=""}
 strip_edits	5	{start=259, end=264, text=""}
 strip_edits	6	{start=319, end=324, text=""}
-strip_edits	7	{start=437, end=540, text=""}
-uses	38
+uses	27
 uses	0	{name="searched", index=1, line=3, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=3, column=19, role=Bound, code=Ordinary}
 uses	2	{name="x", index=9, line=3, column=33, role=Bound, code=Ordinary}
@@ -35,42 +34,23 @@ uses	21	{name="mid", index=76, line=8, column=36, role=Read, code=Ordinary}
 uses	22	{name="hi", index=81, line=9, column=10, role=Assigned, code=Ordinary}
 uses	23	{name="mid", index=83, line=9, column=15, role=Read, code=Ordinary}
 uses	24	{name="lo", index=89, line=11, column=10, role=Read, code=Ordinary}
-uses	25	{name="n", index=95, line=14, column=15, role=Bound, code=Ordinary}
-uses	26	{name="xs", index=99, line=15, column=9, role=Bound, code=Ordinary}
-uses	27	{name="i", index=107, line=16, column=12, role=Bound, code=Ordinary}
-uses	28	{name="i", index=111, line=16, column=19, role=Read, code=Ordinary}
-uses	29	{name="n", index=113, line=16, column=23, role=Read, code=Ordinary}
-uses	30	{name="i", index=116, line=16, column=28, role=Updated, code=Ordinary}
-uses	31	{name="xs", index=118, line=16, column=31, role=Read, code=Ordinary}
-uses	32	{name="push", index=120, line=16, column=34, role=Field, code=Ordinary}
-uses	33	{name="i", index=122, line=16, column=39, role=Read, code=Ordinary}
-uses	34	{name="xs", index=127, line=17, column=11, role=Read, code=Ordinary}
-uses	35	{name="n", index=129, line=17, column=15, role=Read, code=Ordinary}
-uses	36	{name="print_line", index=135, line=19, column=1, role=Read, code=Ordinary}
-uses	37	{name="searched", index=138, line=19, column=15, role=Read, code=Ordinary}
-constants	2
+uses	25	{name="print_line", index=92, line=14, column=1, role=Read, code=Ordinary}
+uses	26	{name="searched", index=95, line=14, column=15, role=Read, code=Ordinary}
+constants	1
 constants	0	50
-constants	1	99
-loops	2
+loops	1
 loops	0	{first=42, past=88}
-loops	1	{first=104, past=125}
-bodies	2
+bodies	1
 bodies	0	{first=23, past=91}
-bodies	1	{first=98, past=134}
-loop_bodies	2
+loop_bodies	1
 loop_bodies	0	{line=6, first=48, past=88}
-loop_bodies	1	{line=16, first=118, past=125}
-sites	2
+sites	1
 sites	0	{index=67, kind=Called("index_of")}
-sites	1	{index=120, kind=Called("push")}
 cost_claims	0
-sizes	1
-sizes	0	"searched"
 functions	1
 functions	0	{name="searched", first=23, past=91}
-bodies_typed	2
+bodies_typed	1
 bodies_typed	0	{first=23, past=91, typed=true}
-bodies_typed	1	{first=98, past=134, typed=false}
 drafted	0
 contracts	Proved
 contracted_functions	0

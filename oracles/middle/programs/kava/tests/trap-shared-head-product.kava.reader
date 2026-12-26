@@ -65,7 +65,6 @@ sites	0	{index=79, kind=GrownBy("count")}
 sites	1	{index=101, kind=GrownBy("count")}
 sites	2	{index=146, kind=Called("push")}
 cost_claims	0
-sizes	0
 functions	1
 functions	0	{name="f", first=16, past=117}
 bodies_typed	1

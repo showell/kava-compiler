@@ -7,10 +7,6 @@ function difference(ys: i64[]): i64 cost linear(ys.length) {
   return count;
 }
 
-                    
-                    
- 
-
 function sum(ys: i64[]): i64 cost linear(ys.length) {
   let count: i64 = 0;
   const k = 1 + ys.length;
@@ -18,19 +14,11 @@ function sum(ys: i64[]): i64 cost linear(ys.length) {
   return count;
 }
 
-             
-                    
- 
-
 function bound(ys: i64[]): i64 cost linear(ys.length) {
   let count: i64 = 0;
   for (let j: i64 = 0; j < ys.length; ++j) ++count;
   return count;
 }
-
-               
-                    
- 
 
 function scan(k: i64): i64 cost linear(k) {
   let count: i64 = 0;
@@ -38,16 +26,8 @@ function scan(k: i64): i64 cost linear(k) {
   return count;
 }
 
-              
-             
- 
-
 function passed(ys: i64[]): i64 cost linear(ys.length) {
   return scan(ys.length);
 }
-
-                
-                    
- 
 
 print_line(`${difference([5])} ${sum([5])} ${bound([5])} ${passed([5])}`);

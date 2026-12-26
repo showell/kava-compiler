@@ -99,7 +99,6 @@ sites	7	{index=220, kind=Called("sort")}
 sites	8	{index=233, kind=Called("join")}
 sites	9	{index=280, kind=Called("join")}
 cost_claims	0
-sizes	0
 functions	2
 functions	0	{name="f", first=38, past=239}
 functions	1	{name="print_untyped", first=276, past=286}

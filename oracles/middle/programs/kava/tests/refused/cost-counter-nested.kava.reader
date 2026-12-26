@@ -1,6 +1,6 @@
 kava-reader 1
 file	"cost-counter-nested.kava"
-strip_edits	8
+strip_edits	7
 strip_edits	0	{start=13, end=20, text=""}
 strip_edits	1	{start=24, end=31, text=""}
 strip_edits	2	{start=32, end=37, text=""}
@@ -8,8 +8,7 @@ strip_edits	3	{start=37, end=63, text=""}
 strip_edits	4	{start=73, end=78, text=""}
 strip_edits	5	{start=148, end=153, text=""}
 strip_edits	6	{start=197, end=202, text=""}
-strip_edits	7	{start=246, end=290, text=""}
-uses	27
+uses	22
 uses	0	{name="f", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=1, column=12, role=Bound, code=Ordinary}
 uses	2	{name="ys", index=9, line=1, column=23, role=Bound, code=Ordinary}
@@ -30,13 +29,8 @@ uses	16	{name="n", index=77, line=8, column=30, role=Read, code=Ordinary}
 uses	17	{name="i", index=80, line=8, column=35, role=Updated, code=Ordinary}
 uses	18	{name="s", index=82, line=8, column=38, role=Updated, code=Ordinary}
 uses	19	{name="s", index=88, line=10, column=10, role=Read, code=Ordinary}
-uses	20	{name="n", index=94, line=12, column=8, role=Bound, code=Ordinary}
-uses	21	{name="range", index=99, line=13, column=11, role=Read, code=Ordinary}
-uses	22	{name="n", index=101, line=13, column=17, role=Read, code=Ordinary}
-uses	23	{name="range", index=104, line=13, column=21, role=Read, code=Ordinary}
-uses	24	{name="n", index=106, line=13, column=27, role=Read, code=Ordinary}
-uses	25	{name="print_line", index=111, line=15, column=1, role=Read, code=Ordinary}
-uses	26	{name="f", index=114, line=15, column=15, role=Read, code=Ordinary}
+uses	20	{name="print_line", index=91, line=12, column=1, role=Read, code=Ordinary}
+uses	21	{name="f", index=94, line=12, column=15, role=Read, code=Ordinary}
 constants	3
 constants	0	35
 constants	1	43
@@ -46,9 +40,8 @@ loops	0	{first=40, past=50}
 loops	1	{first=32, past=51}
 loops	2	{first=66, past=86}
 loops	3	{first=58, past=87}
-bodies	2
+bodies	1
 bodies	0	{first=25, past=90}
-bodies	1	{first=97, past=110}
 loop_bodies	4
 loop_bodies	0	{line=4, first=47, past=50}
 loop_bodies	1	{line=3, first=39, past=51}
@@ -57,13 +50,10 @@ loop_bodies	3	{line=7, first=65, past=87}
 sites	1
 sites	0	{index=82, kind=Grown("s")}
 cost_claims	0
-sizes	1
-sizes	0	"f"
 functions	1
 functions	0	{name="f", first=25, past=90}
-bodies_typed	2
+bodies_typed	1
 bodies_typed	0	{first=25, past=90, typed=true}
-bodies_typed	1	{first=97, past=110, typed=false}
 drafted	0
 contracts	Proved
 contracted_functions	0

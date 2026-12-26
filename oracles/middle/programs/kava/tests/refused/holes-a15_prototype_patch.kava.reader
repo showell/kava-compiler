@@ -32,7 +32,6 @@ loop_bodies	0
 sites	1
 sites	0	{index=35, kind=Called("push")}
 cost_claims	0
-sizes	0
 functions	1
 functions	0	{name="g", first=23, past=57}
 bodies_typed	2

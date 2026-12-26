@@ -139,36 +139,36 @@ n	49	cost_size	Member
 n	51	1	Name
 a	52	1	xs
 a	52	2	Local	0	0
-a	52	3	13	40
+a	52	3	10	40
 a	51	2	length
-a	51	3	13	42
+a	51	3	10	42
 a	49	names	xs
 n	49	statements	Return
 n	53	1	Call
 n	54	1	Name
 a	55	1	g
 a	55	2	Local	1	0
-a	55	3	14	10
+a	55	3	11	10
 n	54	2	Single
 n	56	1	Name
 a	57	1	xs
 a	57	2	Local	0	0
-a	57	3	14	12
+a	57	3	11	12
 n	54	2	Single
 n	58	1	Name
 a	59	1	xs
 a	59	2	Local	0	0
-a	59	3	14	16
-a	54	3	14	11
+a	59	3	11	16
+a	54	3	11	11
 a	49	capture	CapturesNothing
-a	49	at	13	1
+a	49	at	10	1
 a	48	2	Local	0	1
 n	1	statements	Expression
 n	60	1	Call
 n	61	1	Name
 a	62	1	print_line
 a	62	2	Global	12
-a	62	3	19	1
+a	62	3	13	1
 n	61	2	Single
 n	63	1	Template
 a	64	1	
@@ -177,7 +177,7 @@ n	64	2	Call
 n	65	1	Name
 a	66	1	f
 a	66	2	Local	0	1
-a	66	3	19	15
+a	66	3	13	15
 n	65	2	Single
 n	67	1	ArrayLit
 n	68	1	Single
@@ -192,10 +192,10 @@ n	68	1	Single
 n	73	1	Number
 a	74	1	4008000000000000
 a	74	2	Integer
-a	68	2	19	17
-a	65	3	19	16
-a	64	3	19	13
-a	61	3	19	11
+a	68	2	13	17
+a	65	3	13	16
+a	64	3	13	13
+a	61	3	13	11
 n	1	scoping	Scoped
 a	75	1	g
 a	75	1	f

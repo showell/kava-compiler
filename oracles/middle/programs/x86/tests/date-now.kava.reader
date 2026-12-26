@@ -58,7 +58,6 @@ sites	3	{index=87, kind=GrownBy("i")}
 sites	4	{index=97, kind=Called("now")}
 sites	5	{index=119, kind=Called("now")}
 cost_claims	0
-sizes	0
 functions	0
 bodies_typed	0
 drafted	0

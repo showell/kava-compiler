@@ -25,7 +25,6 @@ loop_bodies	0
 sites	1
 sites	0	{index=19, kind=Called("assign")}
 cost_claims	0
-sizes	0
 functions	1
 functions	0	{name="g", first=7, past=43}
 bodies_typed	1

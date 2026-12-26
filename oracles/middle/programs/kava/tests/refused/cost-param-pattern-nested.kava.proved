@@ -7,8 +7,8 @@ binding	1	7	7	i64
 binding	2	8	14	string
 expressions	3
 expression	0	8	36	Step	i64
-expression	1	15	19	Call	i64
-expression	2	15	20	ArrayLit	Items(string)
+expression	1	12	19	Call	i64
+expression	2	12	20	ArrayLit	Items(string)
 signatures	2
 signature	0	3	1	"main"	Proved(i64)	[("words", Proved(Items(string)))]
 signature	1	4	3	"len"	Unknown	[("r", Unknown)]

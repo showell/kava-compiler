@@ -12,10 +12,4 @@ function first_at_least(xs: number[], x: number): i32 cost logarithmic(xs.length
   return lo;
 }
 
-                        
-                
-                                         
-                       
- 
-
 print_line(`${first_at_least([1, 3, 5, 7], 5)}`);

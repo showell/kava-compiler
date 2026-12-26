@@ -22,7 +22,6 @@ bodies	0	{first=7, past=12}
 loop_bodies	0
 sites	0
 cost_claims	0
-sizes	0
 functions	1
 functions	0	{name="keep", first=7, past=12}
 bodies_typed	1

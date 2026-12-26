@@ -16,8 +16,8 @@ expression	1	5	26	Binary	boolean
 expression	2	5	30	Member	i64
 expression	3	5	39	Step	i64
 expression	4	5	44	Step	i64
-expression	5	12	19	Call	i64
-expression	6	12	20	ArrayLit	Items(i64)
+expression	5	9	19	Call	i64
+expression	6	9	20	ArrayLit	Items(i64)
 signatures	2
 signature	0	1	1	"setlen"	Proved(i64)	[("a", Proved(Record([("length", i64)]))), ("k", Proved(i64))]
 signature	1	2	1	"main"	Proved(i64)	[("xs", Proved(Items(i64))), ("k", Proved(i64)), ("rs", Proved(Record([("length", i64)])))]

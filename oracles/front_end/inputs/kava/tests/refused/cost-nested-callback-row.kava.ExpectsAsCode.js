@@ -5,7 +5,4 @@ function main(grid: string[]): i64 cost quadratic(grid.length) {
   });
   return t;
 }
-              
-                                    
- 
 print_line(`${main(["ab", "c"])}`);

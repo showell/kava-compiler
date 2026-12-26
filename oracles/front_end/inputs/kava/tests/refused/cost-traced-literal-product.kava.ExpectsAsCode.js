@@ -5,7 +5,3 @@ function main(xs: i64[]): i64 cost linear(xs.length) {
   for (let i: i64 = 0; i < k; ++i) ++c;
   return c;
 }
-
-              
-                    
- 

@@ -108,7 +108,7 @@ a	36	cost	linear
 n	36	cost_size	Name
 a	38	1	n
 a	38	2	Local	0	1
-a	38	3	9	92
+a	38	3	6	92
 n	36	requires	Logical
 a	39	1	And
 n	39	2	Logical
@@ -121,19 +121,19 @@ a	42	2	Integer
 n	41	3	Name
 a	43	1	k
 a	43	2	Local	0	0
-a	43	3	9	58
-a	41	4	9	55
+a	43	3	6	58
+a	41	4	6	55
 n	40	3	Binary
 a	44	1	LessOrEqual
 n	44	2	Name
 a	45	1	k
 a	45	2	Local	0	0
-a	45	3	9	63
+a	45	3	6	63
 n	44	3	Name
 a	46	1	n
 a	46	2	Local	0	1
-a	46	3	9	68
-a	44	4	9	65
+a	46	3	6	68
+a	44	4	6	65
 n	39	3	Binary
 a	47	1	LessOrEqual
 n	47	2	Number
@@ -142,9 +142,9 @@ a	48	2	Integer
 n	47	3	Name
 a	49	1	m
 a	49	2	Local	0	2
-a	49	3	9	78
-a	47	4	9	75
-a	36	requires_at	9	44
+a	49	3	6	78
+a	47	4	6	75
+a	36	requires_at	6	44
 a	36	names	k
 a	36	names	n
 a	36	names	m
@@ -157,13 +157,13 @@ n	51	pattern	Leaf
 n	52	1	ToName
 a	53	1	t
 a	53	2	Local	0	3
-a	53	3	10	7
+a	53	3	7	7
 a	51	written	i32
 n	51	init	Initialized
 n	54	1	Number
 a	55	1	0000000000000000
 a	55	2	Integer
-a	51	at	10	7
+a	51	at	7	7
 n	36	statements	FunctionDeclaration
 n	56	1	FunctionDefinition
 a	57	name	inner
@@ -179,58 +179,58 @@ a	60	2	Integer
 n	59	3	Name
 a	61	1	k
 a	61	2	Local	0	0
-a	61	3	11	45
-a	59	4	11	42
-a	57	requires_at	11	31
+a	61	3	8	45
+a	59	4	8	42
+a	57	requires_at	8	31
 a	57	names	k
 n	57	statements	Return
 n	62	1	Call
 n	63	1	Name
 a	64	1	scan
 a	64	2	Local	2	0
-a	64	3	11	56
+a	64	3	8	56
 n	63	2	Single
 n	65	1	Name
 a	66	1	k
 a	66	2	Local	0	0
-a	66	3	11	61
-a	63	3	11	60
+a	66	3	8	61
+a	63	3	8	60
 a	57	capture	CapturesNothing
-a	57	at	11	3
+a	57	at	8	3
 a	56	2	Local	0	4
 n	36	statements	Expression
 n	67	1	Assign
 n	68	1	ToName
 a	69	1	t
 a	69	2	Local	0	3
-a	69	3	12	3
+a	69	3	9	3
 a	68	2	Combine	Add
 n	68	3	Call
 n	70	1	Name
 a	71	1	inner
 a	71	2	Local	0	4
-a	71	3	12	8
+a	71	3	9	8
 n	70	2	Single
 n	72	1	Name
 a	73	1	m
 a	73	2	Local	0	2
-a	73	3	12	14
-a	70	3	12	13
-a	68	4	12	3
+a	73	3	9	14
+a	70	3	9	13
+a	68	4	9	3
 n	36	statements	Return
 n	74	1	Name
 a	75	1	t
 a	75	2	Local	0	3
-a	75	3	13	10
+a	75	3	10	10
 a	36	capture	Captures
-a	36	at	9	1
+a	36	at	6	1
 a	35	2	Local	0	1
 n	1	statements	Expression
 n	76	1	Call
 n	77	1	Name
 a	78	1	print_line
 a	78	2	Global	12
-a	78	3	18	1
+a	78	3	12	1
 n	77	2	Single
 n	79	1	Template
 a	80	1	
@@ -240,17 +240,17 @@ n	80	2	Call
 n	81	1	Name
 a	82	1	scan
 a	82	2	Local	0	0
-a	82	3	18	15
+a	82	3	12	15
 n	81	2	Single
 n	83	1	Number
 a	84	1	4008000000000000
 a	84	2	Integer
-a	81	3	18	19
+a	81	3	12	19
 n	80	2	Call
 n	85	1	Name
 a	86	1	rows
 a	86	2	Local	0	1
-a	86	3	18	26
+a	86	3	12	26
 n	85	2	Single
 n	87	1	Number
 a	88	1	4000000000000000
@@ -263,10 +263,10 @@ n	85	2	Single
 n	91	1	Number
 a	92	1	4014000000000000
 a	92	2	Integer
-a	85	3	18	30
-a	80	3	18	13
-a	80	3	18	24
-a	77	3	18	11
+a	85	3	12	30
+a	80	3	12	13
+a	80	3	12	24
+a	77	3	12	11
 n	1	scoping	Scoped
 a	93	1	scan
 a	93	1	rows
