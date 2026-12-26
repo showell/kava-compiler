@@ -70,6 +70,19 @@ When a decision touches one of these, the call is already made.
   with no such design leaves whole: refused by name, with its code and its
   programs deleted, not rewritten to stay alive. Its tests are cheap to make
   again when its column comes, and git keeps the old ones.
+- **A correct destination, not a smooth transition** (12-26): "We are
+  after a correct destination, not a smooth transition." A transition held
+  to agreeing with the old code makes the old code's mistakes the new
+  code's specification, pays for the old system, the new one and the bridge
+  between them (two readers merged by offset, cross-checks, scaffolding),
+  lets the bridge bend the design (the parser's refusal of a function in a
+  clause existed only so the VM's blanked text numbered functions alike),
+  grows each step's cost with the old system, and never ends. So the
+  destination is built narrowly and correctly, one column end to end, and
+  everything outside the built columns is refused by name; a column
+  replaces refusals. Steve, the same day: "A passing test on broken code is
+  way more harmful than a simple refusal test that acknowledges we are in
+  the process of a rewrite." Working on it is q362.
 - **Engaged, each real design decision is one short question with a strong
   lean;** away, decide and record where each lives. Language changes and
   anything hard to undo wait for Steve. Thoroughness over speed.
