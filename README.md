@@ -1,5 +1,13 @@
 # kava-compiler
 
+> **Deprecated (12-26).** kava-compiler is no longer developed. Kava starts
+> fresh at [github.com/showell/kava](https://github.com/showell/kava). This
+> repository stays as a reference to crib from, carefully: much of it is
+> debt from two iterations (structures carried over from the Roc port, a
+> second grammar in the reader, a VM that runs JavaScript-like text), so
+> nothing here moves to the new repository without a design of its own.
+> Its open queue was cleared the same day; git keeps the items.
+
 The compiler for Kava, in OCaml. Kava is a cousin of TypeScript: familiar
 JavaScript syntax, with types and constraints the compiler enforces,
 compiled to WebAssembly and native x86-64, and run by its VM. Kava is still mostly

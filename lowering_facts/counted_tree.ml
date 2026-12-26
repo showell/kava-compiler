@@ -277,7 +277,6 @@ let local b name binding : local =
 let declared_local b binding : local =
   match Program_facts.Binding_table.find_opt b.locals binding with Some l -> l | None -> failwith "kava bug: a proved loop's local, never declared"
 
-(* debt q279: loop_span converts Loop_spans' AST limit; Loop_spans returns the typed limit once wasm reads the tree (q282) *)
 let loop_span b (s : Ast.statement) : span option * (Loop_spans.access * proved_access) list =
   match Loop_spans.of_loop ~lays_out:(fun shape -> Classes.of_shape shape <> None) b.facts s with
   | None -> (None, [])
@@ -1259,7 +1258,6 @@ let counted_nodes (p : program) : (counted * key * key) list =
   block p.entry;
   List.rev !found
 
-(* debt q279: lookups by key (node_key, Key_table), each deleted when its fact moves onto the node *)
 let node_key (e : Ast.expression) : key = e
 
 module Key_table = Program_facts.Node_table
